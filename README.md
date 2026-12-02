@@ -48,10 +48,8 @@ and the Kayak, 600 kg on the Mule (its crew and some gear), 2 t on the Dromedary
 The off-road tyres hold sand at 0.75 with 0.06 rolling resistance (stock: 0.58 and 0.16), a climb of about 35 degrees of dune (stock about
 22); balloon tyres 0.7 and 0.08. The Cart and the Kayak have no parts.
 
-Console commands: `mb-spawn <rat|geep|puma|mule|cart|kayak|dromedary|pelican>` puts an empty one at the middle of the camera's view (a boat on the
-nearest water deep enough within 200 m); `mb-recover [vehicle]` moves the selected vehicle (or the one of that number in `vehicles`) upright
-to the nearest level spot round the middle of the camera's view, a boat to the nearest water, its riders seated (the framework's
-`RecoverVehicle.At`). Seats are named (Driver, Passenger, Paddler) and taken in that order. The Rat and the Geep drive their rear wheels (or all four, picked), the Puma its rear ones, the Mule its rear ones (or all four, picked); the four
+The framework's `vehicle-spawn <rat|geep|puma|mule|cart|kayak|dromedary|pelican>` and `vehicle-recover [vehicle]` spawn and move them
+([Dev tools](../MeitouVehicleFramework/README.md#dev-tools)). Seats are named (Driver, Passenger, Paddler) and taken in that order. The Rat and the Geep drive their rear wheels (or all four, picked), the Puma its rear ones, the Mule its rear ones (or all four, picked); the four
 hit the characters they run into (`CharacterImpacts`: 120 blunt and 15 cut for a 1000 kg, 10 m/s hit, scaled by mass and speed); the Cart
 and the Kayak pass through them.
 The Rat, the Geep, the Puma and the Dromedary have a driveshaft and a differential on each axle in their meshes; the game draws the drive

@@ -1,4 +1,3 @@
-using System.Globalization;
 using System.Numerics;
 using Meitou.Modding;
 using VehicleFramework;
@@ -9,8 +8,8 @@ namespace MadBeep;
 /// <summary>
 /// The test vehicles: the Rat (a two-seat buggy with an engine and an attachment bay), the Geep (a one-seat scout), the Puma (a muscle
 /// pickup with an attachment bed), the Mule (a medium truck whose frame takes an attachment), the Cart (pedalled by its
-/// driver's strength), the Kayak, the Dromedary (the land barge) and the Pelican (the landing craft); the <c>mb-spawn</c> console command that
-/// puts an empty one at the middle of the camera's view and <c>mb-recover</c> that moves the selected one there.
+/// driver's strength), the Kayak, the Dromedary (the land barge) and the Pelican (the landing craft). The framework's <c>vehicle-spawn</c> and
+/// <c>vehicle-recover</c> spawn and move them.
 /// </summary>
 public sealed class MadBeepMod : IMod
 {
@@ -19,19 +18,6 @@ public sealed class MadBeepMod : IMod
     /// </summary>
     public const string RatId = "meitou-rat", CartId = "meitou-cart", KayakId = "meitou-kayak", DromedaryId = "meitou-dromedary",
         PelicanId = "meitou-pelican", GeepId = "meitou-geep", PumaId = "meitou-puma", MuleId = "meitou-mule";
-
-    /// <summary>
-    /// The vehicles by the name <c>mb-spawn</c> takes (any case).
-    /// </summary>
-    static readonly Dictionary<string, string> Names = new(StringComparer.OrdinalIgnoreCase)
-    {
-        ["rat"] = RatId, ["geep"] = GeepId, ["puma"] = PumaId, ["mule"] = MuleId, ["cart"] = CartId, ["kayak"] = KayakId, ["dromedary"] = DromedaryId, ["pelican"] = PelicanId,
-    };
-
-    /// <summary>
-    /// The vehicle framework (set in <see cref="Initialize"/>).
-    /// </summary>
-    VehicleFrameworkMod? _vehicles;
 
     /// <summary>
     /// The Mounted Crossbow mkII (the game's BUILDING; it needs no power), the Rat's turret.
@@ -61,13 +47,12 @@ public sealed class MadBeepMod : IMod
     static readonly DrivetrainDefinition Drivetrain = new("meitou_drivetrain_rod.mesh");
 
     /// <summary>
-    /// Registers the vehicles and the console command.
+    /// Registers the vehicles.
     /// </summary>
     public void Initialize(ModContext c)
     {
         var vehicles = c.Dependency<VehicleFrameworkMod>(VehicleFrameworkMod.Id)
             ?? throw new InvalidOperationException("The vehicle framework (VehicleFramework) is not loaded.");
-        _vehicles = vehicles;
         vehicles.AddVehicle(Rat(RatId, "Rat"));
         vehicles.AddVehicle(Geep(GeepId, "Geep"));
         vehicles.AddVehicle(Puma(PumaId, "Puma"));
@@ -76,14 +61,6 @@ public sealed class MadBeepMod : IMod
         vehicles.AddVehicle(Kayak(KayakId, "Kayak"));
         vehicles.AddVehicle(Dromedary(DromedaryId, "Dromedary"));
         vehicles.AddVehicle(Pelican(PelicanId, "Pelican"));
-        c.AddConsoleCommand("mb-spawn", "mb-spawn <rat|geep|puma|mule|cart|kayak|dromedary|pelican>",
-            "put an empty vehicle at the middle of the camera's view, with its stock parts: the Rat (buggy), the Geep (scout), the Puma "
-            + "(muscle pickup), the Mule (truck), the Cart (its "
-            + "driver's strength), the Kayak (on the nearest water), the Dromedary (land barge) or the Pelican (landing craft, on the nearest "
-            + "water)", Spawn);
-        c.AddConsoleCommand("mb-recover", "mb-recover [vehicle]",
-            "move the selected vehicle (or vehicle [vehicle], its number in vehicles) upright to the nearest level spot round the middle of the "
-            + "camera's view (a boat to the nearest water); its riders stay seated", Recover);
     }
 
     /// <summary>
@@ -668,42 +645,4 @@ public sealed class MadBeepMod : IMod
             new WheelDefinition(new Vector3(-x, y, -z), radius) { Driven = true, Mesh = mesh, Mirrored = true },
         ];
     }
-
-    /// <summary>
-    /// <c>mb-spawn &lt;name&gt;</c>: an empty vehicle of that name at the camera's target (a boat on the nearest water), facing north; a missing
-    /// or unknown name throws (the console's error line).
-    /// </summary>
-    static string Spawn(ConsoleCommandContext c)
-    {
-        if (c.Arguments.Count != 1 || !Names.TryGetValue(c.Arguments[0], out var id))
-            throw new ArgumentException("usage: mb-spawn <" + string.Join('|', Names.Keys) + ">");
-
-        c.Enqueue(new SpawnVehicle(id, c.Target, 0) { Tick = c.Tick });
-        return $"{id} at {Where(c.Target)}";
-    }
-
-    /// <summary>
-    /// <c>mb-recover [vehicle]</c>: the selected vehicle (or the numbered one) moved upright to the nearest level spot round the camera's target,
-    /// a boat to the nearest water (<see cref="RecoverVehicle.At"/>); with none selected or no such vehicle it throws.
-    /// </summary>
-    string Recover(ConsoleCommandContext c)
-    {
-        var target = c.Arguments.Count switch
-        {
-            0 => _vehicles?.SelectedVehicle ?? throw new ArgumentException("no vehicle selected: select one, or give its number (vehicles)"),
-            1 when int.TryParse(c.Arguments[0], NumberStyles.Integer, CultureInfo.InvariantCulture, out int n) => new VehicleId(n),
-            _ => throw new ArgumentException("usage: mb-recover [vehicle]"),
-        };
-        if (c.Snapshot.Vehicles.FirstOrDefault(v => v.Id == target) is not { } vehicle)
-            throw new ArgumentException($"no vehicle {target.Value}");
-
-        c.Enqueue(new RecoverVehicle(target) { At = c.Target, Tick = c.Tick });
-        return $"{vehicle.Definition.Name} ({target.Value}) to {Where(c.Target)}";
-    }
-
-    /// <summary>
-    /// A point's X and Z as the console shows them.
-    /// </summary>
-    static string Where(Vector3 p) =>
-        p.X.ToString("0", CultureInfo.InvariantCulture) + ", " + p.Z.ToString("0", CultureInfo.InvariantCulture);
 }
