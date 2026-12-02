@@ -1,0 +1,1 @@
+Seamless tileable texture, flat orthographic top-down view of a dirty cast iron engine surface, dark grey metal coated in black grease, oil and sandy dust, with rough casting texture and small rust stains. Even diffuse lighting, no shadows, no perspective, texture only, uniform detail across the whole image, game asset albedo map.

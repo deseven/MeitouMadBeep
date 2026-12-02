@@ -1,0 +1,1 @@
+Seamless tileable texture, flat orthographic top-down view of old cracked brown leather upholstery, sun-faded and scuffed, with a few stitched seams and patches of dust. Even diffuse lighting, no shadows, no perspective, texture only, uniform detail across the whole image, game asset albedo map.

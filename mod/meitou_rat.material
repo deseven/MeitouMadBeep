@@ -1,0 +1,109 @@
+material MeitouRatSteel
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture basicGate.dds
+            }
+            texture_unit normal
+            {
+                texture basicGate_n.dds
+            }
+        }
+    }
+}
+
+material MeitouRatEngine
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture basicGate.dds
+            }
+            texture_unit normal
+            {
+                texture basicGate_n.dds
+            }
+        }
+    }
+}
+
+material MeitouRatPaint
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture horange1-cropped.dds
+            }
+            texture_unit normal
+            {
+                texture horange1-cropped_n.dds
+            }
+        }
+    }
+}
+
+material MeitouRatGlass
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture MeitouRatGlass.png
+            }
+        }
+    }
+}
+
+material MeitouRatLeather
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture MeitouRatLeather.png
+            }
+            texture_unit normal
+            {
+                texture MeitouRatLeather_n.png
+            }
+        }
+    }
+}
+
+material MeitouRatRubber
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture MeitouRatRubber.png
+            }
+            texture_unit normal
+            {
+                texture MeitouRatRubber_n.png
+            }
+        }
+    }
+}

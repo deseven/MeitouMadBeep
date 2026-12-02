@@ -1,0 +1,243 @@
+using VehicleFramework.Vehicles;
+
+namespace MadBeep;
+
+/// <summary>
+/// The parts a player picks in a vehicle's info window (the framework's option slots): engines, drives, suspensions and tyres, the stock one first
+/// (what a new vehicle has). An engine sets the power, the top speed, the engine sound's rpm and adds its mass; a drive picks the powered
+/// wheels (the engine's power shared over them); a suspension scales the wheels' travel
+/// (the definitions' wheels have the off-road travel); tyres replace the ground response, add their mass and cut the steering lock.
+/// </summary>
+static class VehicleParts
+{
+    /// <summary>
+    /// World units per second in a km/h.
+    /// </summary>
+    const float KmH = 1 / 0.36f;
+
+    /// <summary>
+    /// Off-road tyres: deep tread for loose ground (sand and ash hold far better, and they sink in less), a little less grip on roads.
+    /// </summary>
+    static readonly GroundResponse OffRoad = new(
+    [
+        new(0.06f, 0.75f),   // Sand
+        new(0.05f, 0.8f),    // Grass
+        new(0.025f, 0.9f),   // Concrete
+        new(0.03f, 0.8f),    // Wood
+        new(0.025f, 0.75f),  // Metal
+        new(0.15f, 0.45f),   // Water
+        new(0.06f, 0.75f),   // Mud
+        new(0.06f, 0.65f),   // Snow (ash)
+        new(0.04f, 0.85f),   // Dirt
+    ]);
+
+    /// <summary>
+    /// Balloon tyres: low-pressure flotation tyres for a heavy hull, riding over sand and ash rather than through them.
+    /// </summary>
+    static readonly GroundResponse Balloon = new(
+    [
+        new(0.08f, 0.7f),    // Sand
+        new(0.06f, 0.75f),   // Grass
+        new(0.03f, 0.9f),    // Concrete
+        new(0.03f, 0.8f),    // Wood
+        new(0.025f, 0.75f),  // Metal
+        new(0.12f, 0.45f),   // Water
+        new(0.08f, 0.7f),    // Mud
+        new(0.08f, 0.6f),    // Snow (ash)
+        new(0.05f, 0.8f),    // Dirt
+    ]);
+
+    /// <summary>
+    /// The Rat's: a 2-stroke single, the twin it was built with, or the twin with a blower; rear-wheel drive or 4x4; three suspensions; stock tyres or sand paddles.
+    /// </summary>
+    public static OptionSlot[] Rat() =>
+    [
+        Slot("engine", "Engine",
+            Engine("single", "Rattler single", 11, 75, 35, 2400, 10000, EngineKind.TwoStrokeTwin),
+            Engine("twin", "Twin 2-stroke", 16.1f, 90, 55, 2200, 9500, EngineKind.TwoStrokeTwin),
+            Engine("blower", "Blower twin", 24, 105, 75, 2500, 10500, EngineKind.TwoStrokeTwin, turbo: true)),
+        Slot("drive", "Drive", Drive("rwd", "RWD", Rear), Drive("4x4", "4x4", _ => true)),
+        Slot("suspension", "Suspension",
+            Suspension("stock", "Stock", 0.6f),
+            Suspension("offroad", "Off-road", 1),
+            Suspension("long", "Long-travel", 1.4f, frequency: 1.2f)),
+        Slot("tyres", "Tires",
+            Tyres("stock", "Stock"),
+            Tyres("offroad", "Sand paddles", OffRoad, kg: 40, steer: 0.85f)),
+    ];
+
+    /// <summary>
+    /// The Geep's: a scrap inline-four, the rebored one it was built with, or a turbo; rear-wheel drive or 4x4; stock or off-road suspension and tyres.
+    /// </summary>
+    public static OptionSlot[] Geep() =>
+    [
+        Slot("engine", "Engine",
+            Engine("scrap", "Scrap inline-four", 28, 85, 95, 750, 6000, EngineKind.Inline4),
+            Engine("rebored", "Rebored inline-four", 37.3f, 100, 110, 800, 6800, EngineKind.Inline4),
+            Engine("turbo", "Turbo inline-four", 50, 115, 125, 850, 7000, EngineKind.Inline4, turbo: true)),
+        Slot("drive", "Drive", Drive("rwd", "RWD", Rear), Drive("4x4", "4x4", _ => true)),
+        Slot("suspension", "Suspension",
+            Suspension("stock", "Stock", 0.6f),
+            Suspension("offroad", "Off-road", 1)),
+        Slot("tyres", "Tires",
+            Tyres("stock", "Stock"),
+            Tyres("offroad", "Off-road", OffRoad, kg: 40, steer: 0.85f)),
+    ];
+
+    /// <summary>
+    /// The Puma's: a scrap V6, the big-block V8 or the V8 with a turbo (poor scrap engines: 70 to 110 kW); rear-wheel drive only; stock or lifted suspension (the
+    /// body 10 cm higher on longer, softer travel, with its own axles' mesh); stock street tyres or off-road ones (their own knobby mesh).
+    /// </summary>
+    public static OptionSlot[] Puma() =>
+    [
+        Slot("engine", "Engine",
+            Engine("v6", "Scrap V6", 70, 70, 170, 700, 5000, EngineKind.V6),
+            Engine("v8", "Big-block V8", 90, 85, 250, 650, 5200, EngineKind.V8, louder: 2),
+            Engine("v8turbo", "Turbo V8", 110, 100, 285, 700, 5500, EngineKind.V8, turbo: true, louder: 3)),
+        Slot("drive", "Drive", Drive("rwd", "RWD", Rear)),
+        Slot("suspension", "Suspension",
+            Ride("stock", "Stock", 1, 0, "meitou_puma_axles.mesh"),
+            Ride("lifted", "Lifted", 1.5f, 1, "meitou_puma_axles_lifted.mesh", frequency: 1.2f)),
+        Slot("tyres", "Tires",
+            Tyres("stock", "Stock"),
+            Tyres("offroad", "Off-road", OffRoad, kg: 60, steer: 0.85f, mesh: "meitou_puma_wheel_offroad.mesh")),
+    ];
+
+    /// <summary>
+    /// The Mule's: a scrap V6, a big-block V8 or a turbo V8 (a medium truck's power for its 4 to 7 t); rear-wheel drive or all four; stock or
+    /// off-road suspension (the body 15 cm higher on longer, softer travel, with its own axles' mesh); stock truck tyres or off-road ones (their
+    /// own knobby mesh).
+    /// </summary>
+    public static OptionSlot[] Mule() =>
+    [
+        Slot("engine", "Engine",
+            Engine("v6", "Scrap V6", 110, 65, 400, 600, 3400, EngineKind.V6),
+            Engine("v8", "Big-block V8", 150, 75, 550, 550, 3200, EngineKind.V8, louder: 2),
+            Engine("v8turbo", "Turbo V8", 190, 85, 620, 600, 3400, EngineKind.V8, turbo: true, louder: 3)),
+        Slot("drive", "Drive", Drive("rwd", "RWD", Rear), Drive("awd", "AWD", _ => true)),
+        Slot("suspension", "Suspension",
+            Ride("stock", "Stock", 1, 0, "meitou_mule_axles.mesh"),
+            Ride("offroad", "Off-road", 1.5f, 1.5f, "meitou_mule_axles_lifted.mesh", frequency: 1.2f)),
+        Slot("tyres", "Tires",
+            Tyres("stock", "Stock"),
+            Tyres("offroad", "Off-road", OffRoad, kg: 200, steer: 0.85f, mesh: "meitou_mule_wheel_offroad.mesh")),
+    ];
+
+    /// <summary>
+    /// The Dromedary's: a pump diesel, a twin diesel or a ship's diesel (a 40 t hull's: a heavy truck's power, not the old test value); all five
+    /// axles driven (10x10 only); stock or
+    /// heavy-duty suspension; stock or balloon tyres.
+    /// </summary>
+    public static OptionSlot[] Dromedary() =>
+    [
+        Slot("engine", "Engine",
+            Engine("pump", "Pump diesel", 250, 25, 2000, 650, 2200, EngineKind.Diesel),
+            Engine("twin", "Twin diesel", 400, 32, 3000, 600, 2100, EngineKind.Diesel),
+            Engine("ship", "Ship diesel", 600, 40, 4500, 400, 1400, EngineKind.Diesel, louder: 3)),
+        // Truck wheel formulas (wheels x driven wheels): all five axles (fewer could not move its mass).
+        Slot("drive", "Drive", Drive("10x10", "10x10", _ => true)),
+        Slot("suspension", "Suspension",
+            Suspension("stock", "Stock", 0.6f),
+            Suspension("heavy", "Heavy-duty", 1)),
+        Slot("tyres", "Tires",
+            Tyres("stock", "Stock"),
+            Tyres("balloon", "Balloon tyres", Balloon, kg: 600, steer: 0.85f)),
+    ];
+
+    /// <summary>
+    /// The Pelican's engines: a marine diesel, the Tidewater V8 it was built with, or two marine diesels.
+    /// </summary>
+    public static OptionSlot[] Pelican() =>
+    [
+        Slot("engine", "Engine",
+            Engine("marine", "Marine diesel", 110, 14, 900, 600, 2300, EngineKind.Diesel),
+            Engine("tidewater", "Tidewater V8", 150, 16.5f, 1100, 650, 2800, EngineKind.Diesel),
+            Engine("twin", "Twin marine", 225, 20, 1600, 600, 2300, EngineKind.Diesel, louder: 2)),
+    ];
+
+    /// <summary>
+    /// An option slot of <paramref name="choices"/>, the first the stock one.
+    /// </summary>
+    static OptionSlot Slot(string id, string name, params VehicleOption[] choices) => new(id) { Name = name, Choices = choices };
+
+    /// <summary>
+    /// An engine of <paramref name="kw"/> kW for a top speed of <paramref name="kmh"/> km/h, weighing <paramref name="kg"/> kg on top of the
+    /// chassis, idling at <paramref name="idle"/> rpm and running up to <paramref name="top"/>, sounding like <paramref name="kind"/>, with a
+    /// turbocharger's whistle or not, <paramref name="louder"/> dB louder than the vehicle's own engine sound.
+    /// </summary>
+    static VehicleOption Engine(string id, string name, float kw, float kmh, float kg, float idle, float top, EngineKind kind,
+        bool turbo = false, float louder = 0) => new(id)
+    {
+        Name = name,
+        Apply = d => d with
+        {
+            Power = VehiclePower.Engine(kw * 1000),
+            TopSpeed = kmh * KmH,
+            Mass = d.Mass + kg,
+            EngineSound = d.EngineSound is { } sound
+                ? sound with { IdleRpm = idle, MaxRpm = top, Kind = kind, Turbo = turbo, VolumeDb = sound.VolumeDb + louder }
+                : new EngineSoundDefinition(idle, top) { Kind = kind, Turbo = turbo, VolumeDb = louder },
+        },
+    };
+
+    /// <summary>
+    /// The wheels behind the middle.
+    /// </summary>
+    static bool Rear(WheelDefinition wheel) => wheel.Mount.Z < 0;
+
+    /// <summary>
+    /// A drive: the wheels <paramref name="driven"/> picks powered, the others not.
+    /// </summary>
+    static VehicleOption Drive(string id, string name, Func<WheelDefinition, bool> driven) => new(id)
+    {
+        Name = name,
+        Apply = d => d with { Wheels = [.. d.Wheels.Select(w => w with { Driven = driven(w) })] },
+    };
+
+    /// <summary>
+    /// A suspension: the wheels' travel times <paramref name="travel"/>, and their spring's natural frequency set when given (softer for a
+    /// longer travel).
+    /// </summary>
+    static VehicleOption Suspension(string id, string name, float travel, float? frequency = null) => new(id)
+    {
+        Name = name,
+        Apply = d => d with { Wheels = [.. d.Wheels.Select(w => w with { Travel = w.Travel * travel, Frequency = frequency ?? w.Frequency })] },
+    };
+
+    /// <summary>
+    /// A suspension drawn with its own axles' mesh <paramref name="part"/>: the wheels' travel times <paramref name="travel"/> and their rest
+    /// position <paramref name="lift"/> units lower than the definition's (the body rides that much higher; a wheel rests (1 - Rest) of its
+    /// travel below its mount, so the mount moves with the travel to keep the wheels under the drawn axles; the drive axles start as much
+    /// lower, from the mesh's differentials), the spring's frequency set when given.
+    /// </summary>
+    static VehicleOption Ride(string id, string name, float travel, float lift, string part, float? frequency = null) => new(id)
+    {
+        Name = name,
+        Apply = d => d with
+        {
+            Parts = [.. d.Parts, new VehiclePart(part)],
+            Wheels = [.. d.Wheels.Select(w => w with
+            {
+                Mount = w.Mount with { Y = w.Mount.Y - lift + (1 - w.Rest) * w.Travel * (travel - 1) },
+                Travel = w.Travel * travel,
+                Frequency = frequency ?? w.Frequency,
+            })],
+            Drivetrain = d.Drivetrain is { } axles ? axles with { Height = (axles.Height ?? -d.Size.Y / 2) - lift } : null,
+        },
+    };
+
+    /// <summary>
+    /// Tyres: their ground response (null: the vehicle's own), <paramref name="kg"/> kg more for the set, the steering lock times
+    /// <paramref name="steer"/> (heavier, wider tyres turn less far), and their own wheel mesh when given.
+    /// </summary>
+    static VehicleOption Tyres(string id, string name, GroundResponse? ground = null, float kg = 0, float steer = 1, string? mesh = null) =>
+        new(id)
+        {
+            Name = name,
+            Apply = d => d with
+            {
+                Ground = ground ?? d.Ground, Mass = d.Mass + kg, MaxSteer = d.MaxSteer * steer,
+                Wheels = mesh is null ? d.Wheels : [.. d.Wheels.Select(w => w with { Mesh = mesh })],
+            },
+        };
+}

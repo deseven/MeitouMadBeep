@@ -1,0 +1,28 @@
+material MeitouPelicanBody
+{
+    technique
+    {
+        pass
+        {
+            texture_unit diffuse
+            {
+                texture meitou_pelican_body.png
+            }
+        }
+    }
+}
+
+material MeitouPelicanRamp
+{
+    technique
+    {
+        pass
+        {
+            texture_unit diffuse
+            {
+                texture meitou_pelican_ramp.png
+            }
+        }
+    }
+}
+

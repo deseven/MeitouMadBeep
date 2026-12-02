@@ -1,0 +1,1 @@
+Seamless tileable texture, flat orthographic top-down view of worn black tyre rubber with a chunky off-road tread pattern of deep blocks running across the image, the rubber cracked and dusted with pale desert sand in the grooves. Even diffuse lighting, no shadows, no perspective, texture only, uniform detail across the whole image, game asset albedo map.

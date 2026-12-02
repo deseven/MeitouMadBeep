@@ -1,0 +1,1 @@
+Seamless tileable texture, flat orthographic top-down view of worn dark grey bare steel, scratched and scuffed metal with light surface rust spots, oil stains and sandy dust in the scratches. Even diffuse lighting with no shadows and no reflections, no perspective, no objects, texture only, uniform detail across the whole image, game asset albedo map.

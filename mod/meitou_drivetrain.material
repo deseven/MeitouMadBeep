@@ -1,0 +1,13 @@
+material MeitouDrivetrain
+{
+    technique
+    {
+        pass
+        {
+            texture_unit diffuse
+            {
+                texture meitou_drivetrain.png
+            }
+        }
+    }
+}

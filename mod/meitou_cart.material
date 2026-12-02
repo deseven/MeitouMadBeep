@@ -1,0 +1,42 @@
+material MeitouCartBody
+{
+    technique
+    {
+        pass
+        {
+            texture_unit diffuse
+            {
+                texture meitou_cart_body.png
+            }
+        }
+    }
+}
+
+material MeitouCartSeat
+{
+    technique
+    {
+        pass
+        {
+            texture_unit diffuse
+            {
+                texture meitou_cart_seat.png
+            }
+        }
+    }
+}
+
+material MeitouCartWheel
+{
+    technique
+    {
+        pass
+        {
+            texture_unit diffuse
+            {
+                texture meitou_cart_wheel.png
+            }
+        }
+    }
+}
+

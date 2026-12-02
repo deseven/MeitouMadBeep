@@ -1,0 +1,1 @@
+Seamless tileable texture, flat orthographic top-down view of tightly wrapped frayed hemp rope and cord binding running across the image, pale straw colour with darker dirty strands. Even diffuse lighting with no shadows, no perspective, no objects, texture only, uniform detail across the whole image, game asset albedo map.

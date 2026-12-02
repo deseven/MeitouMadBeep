@@ -1,0 +1,1 @@
+Seamless tileable texture, flat orthographic top-down view of old weathered grey-brown wooden planks with long straight grain running along the image, worn smooth by water, with cracks, darker damp stains and a few rusty nail heads. Even diffuse lighting with no shadows, no perspective, no objects, texture only, uniform detail across the whole image, game asset albedo map.

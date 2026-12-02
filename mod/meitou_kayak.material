@@ -1,0 +1,14 @@
+material MeitouKayak
+{
+    technique
+    {
+        pass
+        {
+            texture_unit diffuse
+            {
+                texture meitou_kayak.png
+            }
+        }
+    }
+}
+
