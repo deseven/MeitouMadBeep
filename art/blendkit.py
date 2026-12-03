@@ -87,6 +87,8 @@ def tiled_material(name, diffuse, tile, normal=None, own=False, rough=0.8, metal
         coords, mapping, image = nodes.new("ShaderNodeTexCoord"), nodes.new("ShaderNodeMapping"), nodes.new("ShaderNodeTexImage")
         mapping.inputs["Scale"].default_value = (1 / tile, 1 / tile, 1 / tile)
         image.image = bpy.data.images.load(path)
+        # The alpha is the shininess, not a coverage: the colour is shown as it is.
+        image.image.alpha_mode = "CHANNEL_PACKED"
         image.projection, image.projection_blend = "BOX", 0.25
         links.new(coords.outputs["Object"], mapping.inputs["Vector"])
         links.new(mapping.outputs["Vector"], image.inputs["Vector"])

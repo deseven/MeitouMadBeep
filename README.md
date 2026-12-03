@@ -15,13 +15,31 @@ Example code mod for Meitou's vehicle framework (`../MeitouVehicleFramework/READ
   frame round open windows, ten seats facing ahead in five rows either side of an aisle, held in, a doorway at the back; Gun platform:
   three Mounted Crossbow mkII down its middle on tiers stepping up toward the back, each gunner on a stool behind armour plates, held in).
 
-The Rat (two bucket lamps on stalks on its bonnet), the Geep and the Puma (two in their grilles) and the Mule (two on brackets by its grille) have headlamps (the framework's `Lights`): lit at night
+The Rat (two bucket lamps on stalks on its bonnet), the Geep and the Puma (two in their grilles), the Mule (two on brackets by its grille), the Pelican (one on each bow post), the Dogfish (a searchlight on its bridge's roof and one either side of its bow) and, as soft paper lanterns, the Goby (on a post on its foredeck) and the Cod (on a bamboo pole at its bow) have lamps (the framework's `Lights`): lit at night
 while the driver sits in, switched off or back to auto from the vehicle's menu.
 The Rat (a two-stroke's expansion chambers along its sides, their stingers up and back), the Geep (a tailpipe under its back, through a
-muffler), the Puma (a pipe a bank, out under the rear bumper), the Mule (a pipe out under its right side behind the cab) and the Dromedary (two stacks at its cabin's back corners) smoke from their exhausts while their engine runs (the framework's
+muffler), the Puma (a pipe a bank, out under the rear bumper), the Mule (a pipe out under its right side behind the cab), the Dromedary (two stacks at its cabin's back corners) and the boats (a pipe over the Goby's and the Cod's engines, a stack at the Pelican's station, the Dogfish's funnel, two stacks up the Dugong's tower) smoke from their exhausts while their engine runs (the framework's
 `Exhausts`), as their engine's kind smokes: bluish, light, or dark and puffing.
 - **Cart** (`meitou-cart`): a pedal cart driven by its rider's strength (a stand-in box model).
-- **Kayak** (`meitou-kayak`), **Dromedary** (`meitou-dromedary`, the land barge) and **Pelican** (`meitou-pelican`, the landing craft).
+- **Goby** (`meitou-goby`): a 5.5 m flat-bottomed plank skiff patched with steel, a fast scout. A bench for two behind a console (a bare
+  windshield frame), a 5 by 5 inventory without stacking, a scrap engine clamped on the transom; ahead of the console one attachment
+  (2 seats: a second bench; Cargo boxes: a 20 by 20 inventory, stacking).
+- **Cod** (`meitou-cod`): a 9 m plank sampan, a common workhorse. The helmsman sits on the stern deck's edge by the tiller of an engine on
+  a pivot with a long shaft over the transom, two more on a thwart under an arched straw-mat canopy; a 10 by 10 inventory without stacking;
+  between the canopy and the bow deck one attachment (4 seats: two thwarts; Cargo: a 30 by 30 inventory, stacking; Turret: the Mounted
+  Crossbow mkII on a pedestal, its gunner on a stool ahead of it).
+- **Dogfish** (`meitou-dogfish`): a 22 m steel corvette on the lines of the wartime escort ones, much smaller. The bridge at the
+  forecastle's break (bare window frames) seats the helmsman and two on a bench, a lookout sits on each wing; a 10 by 10 inventory without
+  stacking. Two attachment points (the framework's `Points`), each its own dropdown: **Aft deck** (Crew cabin: ten seats; Cargo: a 30 by 30
+  inventory, stacking; 3 turrets: gun tubs, one each side facing out and one at the stern facing astern) and **Forecastle** (6 seats: two
+  benches of three; 2 turrets: gun tubs facing ahead, the rear one on a bandstand).
+- **Dugong** (`meitou-dugong`): a 12 by 40 m carrier barge, loosely after the first aircraft carriers: a steel pontoon with a plank deck
+  carried over it on a lattice, slow. People and vehicles stand on its deck; five gun pockets hang off each side, a turret node in each and
+  one at each bow corner (build mode); the helmsman sits alone in the wheelhouse on a tall tower at the stern. Its 9 by 14 m ramp is stowed
+  under the deck at the bow behind a gate and slides out as the Dromedary's does (no kneeling); it runs onto the beach as the Pelican does.
+  No lamps yet.
+- **Kayak** (`meitou-kayak`), **Dromedary** (`meitou-dromedary`, the land barge) and **Pelican** (`meitou-pelican`, the landing craft: an
+  open armoured station across its stern under an awning, the coxswain seated in it).
   The Dromedary's 13.8 m ramp is stowed under its deck: lowered, the gate across the stern sinks, the plate slides out of a slot in the
   stern and tilts to the ground while the hull kneels 35 cm (about 15 degrees on flat ground, at most 26 over a dip; the framework's sliding
   ramp, gate and kneel).
@@ -39,16 +57,34 @@ replace the ground response, add their mass and cut the steering lock by 15 %.
 | Mule (3800 kg) | Scrap V6 110 kW, 65 km/h, 400 kg; Big-block V8 150 kW, 75, 550; Turbo V8 190 kW, 85, 620 | RWD; AWD | Stock 0.25 m, Off-road 0.375 (15 cm higher, softer; its own axles' mesh) | Stock; Off-road (+200 kg, knobby wheels) |
 | Dromedary (37 t) | Pump diesel 250 kW, 25 km/h, 2 t; Twin diesel 400 kW, 32, 3 t; Ship diesel 600 kW, 40, 4.5 t | 10x10 only | Stock 0.84 m, Heavy-duty 1.4 | Stock; Balloon tyres (+600 kg) |
 | Pelican (10.9 t) | Marine diesel 110 kW, 14 km/h, 0.9 t; Tidewater V8 150 kW, 16.5, 1.1 t; Twin marine 225 kW, 20, 1.6 t | none | none | none |
+| Goby (350 kg) | Scrap twin 15 kW, 30 km/h, 45 kg; Inline-four 25 kW, 37, 70; Turbo four 40 kW, 45, 90 | none | none | none |
+| Cod (1.5 t) | Thumper single 20 kW, 16 km/h, 150 kg; Scrap diesel 35 kW, 20, 220; Truck diesel 60 kW, 24, 320 | none | none | none |
+| Dogfish (35 t) | Marine diesel 300 kW, 23 km/h, 2.5 t; Twin marine 450 kW, 26.5, 3.5 t; Ship diesel 600 kW, 29, 5 t | none | none | none |
+| Dugong (120 t) | Twin diesel 400 kW, 10 km/h, 6 t; Ship diesel 650 kW, 12, 9 t; Twin ship diesel 900 kW, 13.5, 14 t | none | none | none |
+
+The powered boats also pick a **Propeller**, applied after the engine: Stock; Fast screw (a tenth more top speed, a fifth less drag at it,
+turning 15 % slower); Tug screw (turning 30 % faster, a tenth less top speed, heavier: 15 kg on the Goby and the Cod, 120 on the Pelican,
+300 on the Dogfish, 800 on the Dugong). Their `Braking` is the screw astern (the framework's [Water](../MeitouVehicleFramework/README.md#water)):
+3 m/s² on the Goby, 1.4 on the Cod, 1.2 on the Pelican, 1 on the Kayak, 0.8 on the Dogfish, 0.5 on the Dugong. They float 15 cm (Goby),
+35 cm (Cod), 0.9 m (Pelican), 1.4 m (Dogfish) and 1.6 m (Dugong) deep at their design load: the water paths keep each to water that deep
+and 10 cm more.
 
 Attachments weigh (the framework's attachment `Mass`) 20 kg a seat and 50 kg a turret with its gunner's seat: the Rat's 2 seats 40 kg, its
 turret 50, its trunk 30; the Puma's 4 seats 80 kg, its 2 turrets 100, its cargo racks 100; the Mule's covered bed 1200 kg, its passenger box 1400, its gun platform 2200 (a truck's bodies). The springs, brakes and buoyancy are set for a
 `DesignLoad` (the framework's [Load](../MeitouVehicleFramework/README.md#load)) of one rider with their gear (100 kg) on the cars, the Cart
-and the Kayak, 600 kg on the Mule (its crew and some gear), 2 t on the Dromedary and 600 kg on the Pelican.
+and the Kayak, 600 kg on the Mule (its crew and some gear), 2 t on the Dromedary and 600 kg on the Pelican, 300 kg on the Goby, 800 on the
+Cod, 2 t on the Dogfish and 8 t on the Dugong. A light open boat sinks fast under more (the buoyancy is a spring through the design mass at
+the draft), and the water is drawn inside a hull whose floor is under it: the Goby's and the Cod's floors are over the water with a full
+boat. The boats' attachments weigh: the Goby's 2 seats 40 kg, its cargo boxes 60; the Cod's 4 seats 80 kg, its cargo 150, its turret 90;
+the Dogfish's crew cabin 2.5 t, its cargo 1.5 t, its 3 turrets 1.2 t, its 6 seats 150 kg, its 2 turrets 900.
 
 The off-road tyres hold sand at 0.75 with 0.06 rolling resistance (stock: 0.58 and 0.16), a climb of about 35 degrees of dune (stock about
 22); balloon tyres 0.7 and 0.08. The Cart and the Kayak have no parts.
 
-The framework's `vehicle-spawn <rat|geep|puma|mule|cart|kayak|dromedary|pelican>` and `vehicle-recover [vehicle]` spawn and move them
+In a convoy at sea (the framework's [Columns](../MeitouVehicleFramework/README.md#columns), at sea) the Pelican and the Dugong are
+carriers, the Dogfish is a medium hull and the Kayak, the Goby and the Cod are small ones (`WaterHull.Class`).
+
+The framework's `vehicle-spawn <rat|geep|puma|mule|cart|kayak|dromedary|pelican|goby|cod|dogfish|dugong>` and `vehicle-recover [vehicle]` spawn and move them
 ([Dev tools](../MeitouVehicleFramework/README.md#dev-tools)). Seats are named (Driver, Passenger, Paddler) and taken in that order. The Rat and the Geep drive their rear wheels (or all four, picked), the Puma its rear ones, the Mule its rear ones (or all four, picked); the four
 hit the characters they run into (`CharacterImpacts`: 120 blunt and 15 cut for a 1000 kg, 10 m/s hit, scaled by mass and speed); the Cart
 and the Kayak pass through them.
@@ -76,6 +112,13 @@ Art:
 - `art/build_mule.py`: the Mule (7.8 m), drawn as the Puma is, the same arguments; writes the body (cab and bare frame), the stock and
   off-road wheels, the suspensions' axles and the attachments' meshes (covered bed, passenger box, gun platform); its tarp is the kayak's
   patched hide texture; `--preview` renders each attachment and the off-road parts.
+- `art/boatkit.py`: the boats' shared helpers on blendkit: a hard-chine hull lofted from cross-sections as a thick shell (`Hull`: the
+  planking, transoms, boards and decks fitted inside it, plates and rails on it), the materials the boats share (the game's boards for
+  planking, cloth for a straw mat, riveted plating, grey paint, galvanised sheet), deckhouses of bare window frames, guard rails, gun tubs,
+  lanterns, lamps, tyre fenders, and the previews (EEVEE, the hull sitting in a water plane at its water line).
+- `art/build_goby.py`, `art/build_cod.py`, `art/build_pelican.py`, `art/build_dogfish.py`, `art/build_dugong.py`: the boats and their
+  attachments' meshes (the Pelican's and the Dugong's ramps, the Dugong's gate), drawn as the Geep is (tiled game textures, ambient
+  occlusion and grime toward the water line in the vertex colours), the same arguments; `--preview` renders each attachment too.
 - `art/build_kayak.py`: the kayak (lofted hide hull, cockpit rim and cover, deck lines, bundle, paddle), the same arguments.
   It models the body and one wheel from primitives in the vehicle's space, tiles `art/textures/*.png` over the parts by box projection, and bakes
   each mesh's atlas (colour x ambient occlusion; alpha = shininess, which the game's object shader reads from a diffuse map's alpha).

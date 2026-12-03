@@ -1,0 +1,310 @@
+material MeitouCodHull
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture ConcretePlates0097_23_M.dds
+            }
+            texture_unit normal
+            {
+                texture ConcretePlates0097_23_M_n.dds
+            }
+        }
+    }
+}
+
+material MeitouCodWood
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture ConcretePlates0097_23_M.dds
+            }
+            texture_unit normal
+            {
+                texture ConcretePlates0097_23_M_n.dds
+            }
+        }
+    }
+}
+
+material MeitouCodDeck
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture ConcretePlates0097_23_M.dds
+            }
+            texture_unit normal
+            {
+                texture ConcretePlates0097_23_M_n.dds
+            }
+        }
+    }
+}
+
+material MeitouCodPost
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture OldTimber_DIF.dds
+            }
+            texture_unit normal
+            {
+                texture OldTimber_NML.dds
+            }
+        }
+    }
+}
+
+material MeitouCodMat
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Tiling_Cloth_diffuse.dds
+            }
+            texture_unit normal
+            {
+                texture Tiling_Cloth_normal.dds
+            }
+        }
+    }
+}
+
+material MeitouCodDark
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture basicGate.dds
+            }
+            texture_unit normal
+            {
+                texture basicGate_n.dds
+            }
+        }
+    }
+}
+
+material MeitouCodRust
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Corrosion_C_12.dds
+            }
+            texture_unit normal
+            {
+                texture Corrosion_C_12_n.dds
+            }
+        }
+    }
+}
+
+material MeitouCodRed
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture redpaintrust.dds
+            }
+            texture_unit normal
+            {
+                texture redpaintrust_n.dds
+            }
+        }
+    }
+}
+
+material MeitouCodBamboo
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture ConcretePlates0097_23_M.dds
+            }
+            texture_unit normal
+            {
+                texture ConcretePlates0097_23_M_n.dds
+            }
+        }
+    }
+}
+
+material MeitouCodCrate
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture ConcretePlates0097_23_M.dds
+            }
+            texture_unit normal
+            {
+                texture ConcretePlates0097_23_M_n.dds
+            }
+        }
+    }
+}
+
+material MeitouCodCanvas
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Tiling_Cloth_diffuse.dds
+            }
+            texture_unit normal
+            {
+                texture Tiling_Cloth_normal.dds
+            }
+        }
+    }
+}
+
+material MeitouCodRope
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture MeitouCodRope.png
+            }
+            texture_unit normal
+            {
+                texture MeitouCodRope_n.png
+            }
+        }
+    }
+}
+
+material MeitouCodSteel
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture basicGate.dds
+            }
+            texture_unit normal
+            {
+                texture basicGate_n.dds
+            }
+        }
+    }
+}
+
+material MeitouCodAmber
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture MeitouCodAmber.png
+            }
+        }
+    }
+}
+
+material MeitouCodPlate
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Diamondplate2.dds
+            }
+        }
+    }
+}
+
+material MeitouCodLeather
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture MeitouCodLeather.png
+            }
+            texture_unit normal
+            {
+                texture MeitouCodLeather_n.png
+            }
+        }
+    }
+}
+
+material MeitouCodPaint
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Severe_C_01.dds
+            }
+        }
+    }
+}

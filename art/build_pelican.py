@@ -1,119 +1,170 @@
-"""Builds the landing craft in Blender (headless), bakes its textures and writes the game meshes.
+"""Builds the Pelican in Blender (headless) and writes the game meshes: a flat-bottomed 4.4 by 13 m landing craft after the D-day LCVP,
+patched together from scrap plating. A hull with a raked forefoot, a plank well deck between high ribbed sides, the coxswain's open armoured
+station across the stern under a canvas awning (vision slits, the engine's hatch and its stack beside it), a lamp on each bow post, old tyres
+for fenders, and a bow ramp (its own mesh, drawn turned about the hinge).
 
-    Blender -b --factory-startup --python build_pelican.py -- <textures dir> <out dir> [--preview <png>] [--no-bake]
+    KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python build_pelican.py -- <textures dir> <out dir> [--preview <png>]
 
-A flat-bottomed 4.4 by 13 m landing craft after the D-day LCVP: a steel hull with a raked forefoot, a plank well deck between high armoured
-sides, the coxswain's armoured station across the stern, and a bow ramp (its own mesh, drawn turned about the hinge). Output: meitou_pelican_body
-and meitou_pelican_ramp (.mesh / .png) and meitou_pelican.material.
+Drawn with boatkit (the game's building textures tiled, ambient occlusion and grime in the vertex colours). Writes meitou_pelican_body.mesh,
+meitou_pelican_ramp.mesh and meitou_pelican.material.
 
 Geometry is in the game's vehicle space (units of 10 cm; x across, y up, z forward, origin at the physics box's middle): the hull box is 44 by
-14 by 130, the deck at y 7 inside the sides, x +-19, z +-62; the station's box spans x -20..20, y 7..27, z -63..-47; the ramp is hinged at
-(0, 7, 65), 30 wide and 22 long, lying along -z from its hinge in its own mesh (the game turns it round to the bow).
+14 by 130, floating 9 deep, so the water is at y 2; the deck at y 7 inside the sides, x +-19, z +-62; the station's box spans x -20..20,
+y 7..27, z -63..-47 (the coxswain sits in it); the ramp is hinged at (0, 7, 65), 30 wide and 22 long, lying along -z from its hinge in its
+own mesh (the game turns it round to the bow).
 """
 import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from blendkit import (BAKE, OUT_DIR, PREVIEW, B, atlas, box, cylinder, export, hull, join, material, preview, reset, show_baked, tube,
-                      unwrap, write_material)
+from blendkit import OUT_DIR, PREVIEW, B, bake_vertex_ao, box, cylinder, export_tiled, hull, join, reset, torus, tube, write_tiled_materials
+from boatkit import fender, headlamp, materials, propeller, render, render_setup, show_tints, views
 
-HALF_X, HALF_Z, DECK, BOTTOM = 22.0, 65.0, 7.0, -7.0
+HALF_X, HALF_Z, DECK, BOTTOM, WATER = 22.0, 65.0, 7.0, -7.0, 2.0
 SIDE_IN, SIDE_TOP = 19.0, 23.0
 STATION = ((-20.0, DECK, -63.0), (20.0, 27.0, -47.0))
+# The station's walls' top (the coxswain looks over it) and the awning over it.
+WALL_TOP, AWNING = 21.0, 31.0
 RAMP_W, RAMP_L = 30.0, 22.0
+# The bow posts' lamps (+-x, y, z of their glass): MadBeepMod's lights.
+LAMP = (20.5, 29.0, 64.4)
+# The stack's end at the station's right back corner, pointing up and back (0, 1, -0.6): MadBeepMod's outlet.
+EXHAUST_END = (16.0, 38.0, -62.4)
 
 
 def build_hull(m):
-    """The hull: a flat bottom rising to the bow in a raked forefoot under the ramp, a rubbing strake, the plank deck and skegs aft."""
+    """The hull: a flat bottom rising to the bow in a raked forefoot under the ramp, a rubbing strake, the plank deck, skegs and the screw."""
     lo, hi = BOTTOM, DECK - 0.4
     points = [(x, lo, z) for x in (-HALF_X + 1, HALF_X - 1) for z in (-HALF_Z + 2, HALF_Z - 16)]
     points += [(x, hi, z) for x in (-HALF_X, HALF_X) for z in (-HALF_Z, HALF_Z)]
-    parts = [hull("hull", points, m["paint"], 0.5)]
-    parts.append(box("deck", (-SIDE_IN, DECK - 0.6, -HALF_Z + 2), (SIDE_IN, DECK, HALF_Z - 1), m["wood"], 0.1))
+    parts = [hull("hull", points, m["plating"], 0.5)]
+    add = parts.append
+    add(box("deck", (-SIDE_IN, DECK - 0.6, -HALF_Z + 2), (SIDE_IN, DECK, HALF_Z - 1), m["deck"], 0.1))
+    for i, z in enumerate((-30.0, 0.0, 30.0)):
+        add(box(f"deck_strip{i}", (-SIDE_IN, DECK - 0.05, z - 0.6), (SIDE_IN, DECK + 0.12, z + 0.6), m["steel"], 0.04))
     for side in (-1, 1):
-        parts.append(tube(f"strake{side}", [(side * (HALF_X + 0.4), 2, -HALF_Z), (side * (HALF_X + 0.4), 2, HALF_Z - 7)], 0.7, m["steel"]))
-        parts.append(box(f"skeg{side}", (side * 8 - 0.6, BOTTOM - 2.5, -HALF_Z + 2), (side * 8 + 0.6, BOTTOM, -HALF_Z + 30), m["steel"], 0.2))
-    parts.append(cylinder("prop", (0, BOTTOM - 1.5, -HALF_Z + 1), 2.2, 1.2, m["engine"], axis="z", segments=12))
+        add(tube(f"strake{side}", [(side * (HALF_X + 0.4), 3.5, -HALF_Z), (side * (HALF_X + 0.4), 3.5, HALF_Z - 7)], 0.7, m["steel"]))
+        add(box(f"skeg{side}", (side * 8 - 0.6, BOTTOM - 2.5, -HALF_Z + 2), (side * 8 + 0.6, BOTTOM, -HALF_Z + 30), m["dark"], 0.2))
+    add(tube("shaft", [(0, BOTTOM + 0.5, -HALF_Z + 14), (0, BOTTOM - 1.6, -HALF_Z + 2.4)], 0.35, m["dark"]))
+    propeller(add, "screw", (0, BOTTOM - 1.7, -HALF_Z + 2.0), 2.3, m)
+    add(box("rudder", (-0.25, BOTTOM - 4.2, -HALF_Z - 1.6), (0.25, BOTTOM + 0.6, -HALF_Z + 0.8), m["dark"], 0.1))
     return parts
 
 
 def build_sides(m):
-    """The high armoured sides along both flanks and across the stern, ribbed outside, and the short pieces either side of the ramp."""
+    """The high sides along both flanks and across the stern, ribbed outside, with scrap plates over their holes and old tyres hung on them;
+    the bow posts either side of the ramp, a lamp on each."""
     parts = []
+    add = parts.append
+    lx, ly, lz = LAMP
     for side in (-1, 1):
         x0, x1 = sorted((side * SIDE_IN, side * HALF_X))
-        parts.append(box(f"side{side}", (x0, DECK - 0.5, -HALF_Z), (x1, SIDE_TOP, HALF_Z), m["paint"], 0.4))
-        parts.append(box(f"cap{side}", (x0 - 0.3, SIDE_TOP, -HALF_Z), (x1 + 0.3, SIDE_TOP + 0.8, HALF_Z), m["steel"], 0.2))
+        add(box(f"side{side}", (x0, DECK - 0.5, -HALF_Z), (x1, SIDE_TOP, HALF_Z), m["plating"], 0.4))
+        add(box(f"cap{side}", (x0 - 0.3, SIDE_TOP, -HALF_Z), (x1 + 0.3, SIDE_TOP + 0.8, HALF_Z), m["steel"], 0.2))
         for i in range(8):   # not over the raked forefoot
             z = -HALF_Z + 8 + 14.5 * i
-            parts.append(box(f"rib{side}{i}", (side * HALF_X - 0.6, BOTTOM + 3, z - 0.7), (side * HALF_X + 0.6, SIDE_TOP, z + 0.7), m["steel"], 0.2))
+            add(box(f"rib{side}{i}", (side * HALF_X - 0.6, BOTTOM + 3, z - 0.7), (side * HALF_X + 0.6, SIDE_TOP, z + 0.7), m["steel"], 0.2))
         bx0, bx1 = sorted((side * RAMP_W / 2, side * HALF_X))
-        parts.append(box(f"bow{side}", (bx0, DECK - 0.5, HALF_Z - 3), (bx1, SIDE_TOP + 4, HALF_Z), m["paint"], 0.4))
-    parts.append(box("transom", (-HALF_X, DECK - 0.5, -HALF_Z), (HALF_X, SIDE_TOP, -HALF_Z + 2), m["paint"], 0.4))
+        add(box(f"bow{side}", (bx0, DECK - 0.5, HALF_Z - 3), (bx1, SIDE_TOP + 4, HALF_Z), m["plating"], 0.4))
+        add(tube(f"lamp_stalk{side}", [(side * lx, SIDE_TOP + 4, HALF_Z - 1.5), (side * lx, ly, HALF_Z - 1.5)], 0.3, m["dark"]))
+        headlamp(add, f"lamp{side}", (side * lx, ly, lz), m, radius=1.3)
+        for i, z in enumerate((-36.0, 4.0, 40.0)):
+            fender(add, f"fender{side}{i}", (side * (HALF_X + 1.6), 6.0, z + side * 3), m, radius=2.6)
+    for name, side, z0, z1, y0, y1, mat in (("patch_a", 1, -20.0, -6.0, 9.0, 19.0, "rust"), ("patch_b", 1, 22.0, 31.0, 12.0, 21.0, "red"),
+                                            ("patch_c", -1, -44.0, -34.0, 10.0, 20.0, "red"), ("patch_d", -1, 8.0, 22.0, 8.0, 16.0, "rust"),
+                                            ("patch_e", -1, 38.0, 46.0, 13.0, 21.0, "galv")):
+        x0, x1 = sorted((side * (HALF_X - 0.1), side * (HALF_X + 0.25)))
+        add(box(name, (x0, y0, z0), (x1, y1, z1), m[mat], 0.05))
+    add(box("transom", (-HALF_X, DECK - 0.5, -HALF_Z), (HALF_X, SIDE_TOP, -HALF_Z + 2), m["plating"], 0.4))
     return parts
 
 
 def build_station(m):
-    """The coxswain's armoured station across the stern: a low box with vision slits, an open cockpit hatch and two gun rings either side."""
+    """The coxswain's station across the stern, open on top: armoured walls with vision slits round where he stands (a doorway onto the well
+    deck in the front wall's middle), the wheel, the engine's hatch on its right with the stack behind it, and a canvas awning on four posts."""
     (x0, y0, z0), (x1, y1, z1) = STATION
-    parts = [box("station", (x0, y0, z0), (x1, y1, z1), m["paint"], 0.4)]
-    parts.append(box("hatch", (-6, y1, z0 + 3), (6, y1 + 1.5, z1 - 3), m["engine"], 0.3))
-    for i in range(3):
-        x = -12 + 12 * i
-        parts.append(box(f"slit{i}", (x - 3.5, y1 - 6, z1 - 0.2), (x + 3.5, y1 - 4.5, z1 + 0.3), m["engine"], 0.1))
+    parts = []
+    add = parts.append
     for side in (-1, 1):
-        ring = (side * 14, y1 + 1, z0 + 8)
-        parts.append(cylinder(f"ring{side}", ring, 4, 1.2, m["steel"], axis="y", segments=16, bevel=0.2))
-        parts.append(tube(f"gun{side}", [(side * 14, y1 + 3, z0 + 8), (side * 14, y1 + 4, z1 + 8)], 0.5, m["engine"], sides=8))
-    parts.append(tube("stack", [(x1 - 4, y1, z0 + 3), (x1 - 4, y1 + 8, z0 + 3)], 1.2, m["engine"], sides=10))
+        a, b = sorted((side * 5.0, side * x1))
+        add(box(f"front{side}", (a, y0, z1 - 1.2), (b, WALL_TOP, z1), m["grey"], 0.25))
+        add(box(f"slit{side}", (side * 12.5 - 3.5, WALL_TOP - 5.0, z1 - 0.15), (side * 12.5 + 3.5, WALL_TOP - 3.6, z1 + 0.12), m["dark"], 0.05))
+        add(box(f"wall{side}", (min(side * (x1 - 1.2), side * x1), y0, z0), (max(side * (x1 - 1.2), side * x1), WALL_TOP, z1), m["grey"], 0.25))
+        add(tube(f"post_f{side}", [(side * (x1 - 0.6), WALL_TOP, z1 - 0.6), (side * (x1 - 0.6), AWNING, z1 - 0.6)], 0.35, m["steel"]))
+        add(tube(f"post_b{side}", [(side * (x1 - 0.6), WALL_TOP, z0 + 0.6), (side * (x1 - 0.6), AWNING - 1.5, z0 + 0.6)], 0.35, m["steel"]))
+    add(box("back", (x0, y0, z0), (x1, WALL_TOP, z0 + 1.2), m["grey"], 0.25))
+    add(hull("awning", [(x, y, z) for x in (x0 - 1.0, x1 + 1.0) for (y, z) in ((AWNING, z1 + 1.5), (AWNING + 0.4, z1 + 1.5),
+                                                                              (AWNING - 1.5, z0 - 1.0), (AWNING - 1.1, z0 - 1.0))],
+             m["canvas"], 0.1))
+    for i, z in enumerate((z1 - 0.6, z0 + 0.6)):
+        y = AWNING - 0.2 if i == 0 else AWNING - 1.7
+        add(tube(f"awning_bar{i}", [(x0 + 0.6, y, z), (x1 - 0.6, y, z)], 0.28, m["steel"]))
+    # The coxswain's seat on its pedestal (its cushion's top 4.5 over the deck, its middle at z -54.5: MadBeepMod's seat) and the wheel on
+    # its column ahead of it.
+    add(cylinder("seat_post", (0, y0 + 2.0, -54.5), 0.6, 4.0, m["dark"], axis="y", segments=10, bevel=0.05))
+    add(box("seat", (-2.4, y0 + 3.7, -56.6), (2.4, y0 + 4.5, -52.4), m["leather"], 0.25))
+    add(hull("seat_back", [(x, y, z) for x in (-2.4, 2.4) for (y, z) in ((y0 + 4.3, -56.4), (y0 + 9.5, -57.4), (y0 + 4.3, -57.2), (y0 + 9.5, -58.2))],
+             m["leather"], 0.2))
+    hub = (0.0, 15.5, z1 - 3.0)
+    add(tube("column", [(0, y0, z1 - 2.0), hub], 0.4, m["dark"]))
+    add(torus("wheel", hub, 2.4, 0.2, m["dark"], axis="z"))
+    for i, (dx, dy) in enumerate(((0, 2.3), (2.0, -1.15), (-2.0, -1.15))):
+        add(tube(f"spoke{i}", [hub, (dx, hub[1] + dy, hub[2])], 0.1, m["dark"]))
+    # The engine under a hatch on the right, its stack up the back corner to EXHAUST_END; a fuel drum and a locker on the left.
+    add(box("engine", (8.0, y0, z0 + 1.2), (x1 - 1.2, y0 + 8.0, z1 - 1.2), m["rust"], 0.3))
+    add(box("engine_hatch", (9.0, y0 + 8.0, z0 + 2.4), (x1 - 2.4, y0 + 8.6, z1 - 2.6), m["plate"], 0.1))
+    ex, ey, ez = EXHAUST_END
+    add(tube("stack", [(ex, y0 + 8.0, z0 + 3.0), (ex, ey - 2.4, z0 + 3.0), EXHAUST_END], 1.1, m["dark"], sides=12))
+    add(cylinder("stack_band", (ex, WALL_TOP + 3.0, z0 + 3.0), 1.4, 1.0, m["steel"], axis="y", segments=12, bevel=0.1))
+    add(cylinder("drum", (-14.0, y0 + 4.5, z0 + 5.0), 3.0, 9.0, m["red"], axis="y", segments=14, bevel=0.3))
+    add(box("locker", (-18.6, y0, z0 + 9.0), (-9.5, y0 + 5.0, z1 - 1.4), m["galv"], 0.2))
     return parts
 
 
 def build_ramp(m):
-    """The bow ramp, its origin on the hinge line's middle, lying flat along -z: a steel plate with side beams, cleats across its walking face
-    and the hinge knuckle (the game turns it round to the bow and makes it longer to reach the bed or the shore)."""
-    parts = [box("plate", (-RAMP_W / 2, -1.5, -RAMP_L), (RAMP_W / 2, 0, 0), m["paint"], 0.3)]
+    """The bow ramp, its origin on the hinge line's middle, lying flat along -z: a plate with side beams, chequer plate and cleats on its
+    walking face and the hinge knuckle (the game turns it round to the bow and makes it longer to reach the bed or the shore)."""
+    parts = [box("plate", (-RAMP_W / 2, -1.5, -RAMP_L), (RAMP_W / 2, -0.2, 0), m["plating"], 0.3)]
+    add = parts.append
+    add(box("tread", (-RAMP_W / 2 + 1.2, -0.25, -RAMP_L + 0.4), (RAMP_W / 2 - 1.2, 0.0, -0.6), m["plate"], 0.05))
     for side in (-1, 1):
-        parts.append(box(f"beam{side}", (side * RAMP_W / 2 - 1.2, -2.5, -RAMP_L), (side * RAMP_W / 2 + 1.2, 1.2, 0), m["steel"], 0.3))
+        add(box(f"beam{side}", (side * RAMP_W / 2 - 1.2, -2.5, -RAMP_L), (side * RAMP_W / 2 + 1.2, 1.2, 0), m["steel"], 0.3))
     for i in range(5):
         z = -3 - 4 * i
-        parts.append(box(f"cleat{i}", (-RAMP_W / 2 + 1.5, 0, z - 0.4), (RAMP_W / 2 - 1.5, 0.5, z + 0.4), m["steel"], 0.1))
+        add(box(f"cleat{i}", (-RAMP_W / 2 + 1.5, 0, z - 0.4), (RAMP_W / 2 - 1.5, 0.5, z + 0.4), m["steel"], 0.1))
     for i in range(3):
         z = -4 - 7 * i
-        parts.append(box(f"brace{i}", (-RAMP_W / 2 + 1, -2.6, z - 0.6), (RAMP_W / 2 - 1, -1.5, z + 0.6), m["steel"], 0.2))
-    parts.append(cylinder("hinge", (0, -0.8, 0), 1.2, RAMP_W, m["engine"], axis="x", segments=12))
+        add(box(f"brace{i}", (-RAMP_W / 2 + 1, -2.6, z - 0.6), (RAMP_W / 2 - 1, -1.5, z + 0.6), m["steel"], 0.2))
+    add(cylinder("hinge", (0, -0.8, 0), 1.2, RAMP_W, m["dark"], axis="x", segments=12))
     return parts
+
+
+def grime(p):
+    """The dirt on the craft (a vertex colour factor, 1 clean): darker at and under the water line."""
+    return 0.68 + 0.32 * max(0.0, min(1.0, (p[1] - WATER + 1) / 6))
 
 
 def main():
     reset()
     os.makedirs(OUT_DIR, exist_ok=True)
-    m = {
-        "paint": material("paint", "paint.png", 30, 0.85),
-        "steel": material("steel", "steel.png", 10, 0.55, 0.6),
-        "wood": material("wood", "wood.png", 20, 0.8),
-        "engine": material("engine", "engine.png", 8, 0.7, 0.4),
-    }
+    prefix = "MeitouPelican"
+    m = materials()
     body = join("body", build_hull(m) + build_sides(m) + build_station(m))
     ramp = join("ramp", build_ramp(m))
-    meshes = [(body, "meitou_pelican_body", "MeitouPelicanBody", 2048), (ramp, "meitou_pelican_ramp", "MeitouPelicanRamp", 1024)]
-    for ob, *_ in meshes:
-        unwrap(ob)
-
-    for ob, name, material_name, size in meshes:
-        if BAKE:
-            atlas(ob, size, os.path.join(OUT_DIR, name + ".png"))
-        export(ob, material_name, os.path.join(OUT_DIR, name + ".mesh"))
-    write_material(os.path.join(OUT_DIR, "meitou_pelican.material"), [(material_name, name + ".png") for _, name, material_name, _ in meshes])
+    used = []
+    for ob, name, dirt in ((body, "body", grime), (ramp, "ramp", None)):
+        bake_vertex_ao(ob)
+        used += export_tiled(ob, prefix, os.path.join(OUT_DIR, f"meitou_pelican_{name}.mesh"), dirt)
+    write_tiled_materials(os.path.join(OUT_DIR, "meitou_pelican.material"), prefix, used, OUT_DIR)
 
     if PREVIEW:
-        if BAKE:
-            for ob, name, *_ in meshes:
-                show_baked(ob, name + ".png")
+        show_tints(m)
         # The ramp raised at the bow, as it sails: turned round, then up about its hinge.
         ramp.location = B((0, DECK, HALF_Z))
         ramp.rotation_euler = (-1.5708, 0, 3.1416)
-        preview([body, ramp], PREVIEW, scale=3)
+        cam = render_setup(WATER)
+        render(cam, PREVIEW, views(3.4), target=(0, 10, 0))
+        render(cam, PREVIEW, [("-station", (-30, 70, -20))], target=(0, 14, -55))
 
 
 main()

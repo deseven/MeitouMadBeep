@@ -1,0 +1,187 @@
+"""Builds the Goby in Blender (headless) and writes the game meshes: a 5.5 m flat-bottomed plank skiff patched with steel, a fast scout. A
+raised foredeck with a lantern on a post, a steel console with a bare windshield frame on the driver's side, a bench for two behind it, a
+scrap engine clamped on the transom with its pipe turned up and back.
+
+    KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python build_goby.py -- <textures dir> <out dir> [--preview <png>]
+
+Drawn with boatkit (the game's building textures tiled, ambient occlusion and grime in the vertex colours). Writes meitou_goby_body.mesh,
+the attachments' meitou_goby_seats.mesh (a second bench ahead of the console) and meitou_goby_cargo.mesh (crates on the floor and the
+foredeck), and meitou_goby.material.
+
+Geometry is in the game's vehicle space (units of 10 cm; x across, -x the driver's side, y up, z forward, origin at the physics box's middle):
+the box is 18 by 6 by 55, floating 1.5 deep, so the water is at y -1.5 (the floor is over it with a full load too, or the water would show
+inside). The floor's top is at FLOOR, the benches' cushions' tops at SEAT_TOP,
+their middles at BENCH_Z (the stock one) and FRONT_BENCH_Z (the attachment's); MadBeepMod's seats are 4.5 under and 1.5 behind those.
+"""
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from blendkit import OUT_DIR, PREVIEW, bake_vertex_ao, box, cylinder, export_tiled, hull, join, reset, torus, tube, write_tiled_materials
+from boatkit import Hull, bench, crate, ease, lantern, materials, propeller, render, render_setup, show_tints, views
+
+STERN, BOW, HALF, BOTTOM, WATER = -27.5, 27.5, 9.0, -3.0, -1.5
+FLOOR, FOREDECK, FOREDECK_Z = 0.0, 2.6, 14.0
+SEAT_TOP, BENCH_Z, FRONT_BENCH_Z, SEAT_X = 4.5, -12.0, 8.0, 3.6
+# The console's middle across (the driver's side) and its faces along z.
+CONSOLE_X, CONSOLE_BACK, CONSOLE_FRONT, CONSOLE_TOP = -3.6, -5.2, -2.2, 6.6
+# The lantern's middle, on the bow post: MadBeepMod's light.
+LAMP = (0.0, 7.0, 25.6)
+# The exhaust's end over the engine, pointing up and back (0, 1, -1): MadBeepMod's outlet.
+EXHAUST_END = (2.4, 11.6, -30.6)
+
+HULL = Hull(
+    STERN, BOW,
+    beam=lambda z: HALF - 4.5 * ease((z - 4) / 23.5),
+    bottom=lambda z: BOTTOM + 3.2 * ease((z - 6) / 21.5),
+    sheer=lambda z: 4.0 + 0.8 * ease((z - 4) / 23.5),
+    flat=0.82, vee=0.5, thick=0.5, stations=23)
+
+
+def build_body(m):
+    parts = []
+    add = parts.append
+    add(HULL.shell("hull", m["hull"], m["wood"]))
+    add(HULL.transom("transom", STERN, m["hull"], thick=0.8))
+    add(HULL.transom("bow", BOW, m["rust"], thick=0.6))
+    parts.extend(HULL.boards("floor", STERN + 0.8, FOREDECK_Z, FLOOR, m["deck"]))
+    parts.extend(HULL.boards("foredeck", FOREDECK_Z, BOW - 0.6, FOREDECK, m["deck"]))
+    w = HULL.half(FOREDECK_Z, FLOOR) - 0.3
+    add(box("bulkhead", (-w, FLOOR - 0.3, FOREDECK_Z - 0.4), (w, FOREDECK - 0.3, FOREDECK_Z), m["post"], 0.05))
+    for side in (-1, 1):
+        add(HULL.rail(f"strake{side}", m["steel"], 0.32, side=side, lift=-0.1, inset=-0.15))
+    # Scrap plates over the planking's holes.
+    add(HULL.plate("patch_r", 1, -20.0, -11.0, -1.6, 3.0, m["rust"]))
+    add(HULL.plate("patch_r2", 1, 9.0, 15.0, -0.6, 3.4, m["red"]))
+    add(HULL.plate("patch_l", -1, -4.0, 6.0, -2.0, 2.0, m["paint"]))
+    add(HULL.plate("patch_l2", -1, -24.0, -19.0, 0.6, 3.6, m["rust"]))
+    cockpit(m, add)
+    engine(m, add)
+    bow(m, add)
+    return parts
+
+
+def cockpit(m, add):
+    """The bench for two across the boat, and ahead of the driver a steel console with its wheel and a bare windshield frame; a grab bar ahead
+    of the passenger."""
+    w = HULL.half(BENCH_Z, SEAT_TOP) - 0.4
+    bench(add, "bench", -w, w, SEAT_TOP, BENCH_Z, FLOOR, m, cushion=m["leather"])
+    add(tube("backrest", [(-w, SEAT_TOP, BENCH_Z - 2.2), (-w, SEAT_TOP + 3.2, BENCH_Z - 2.9), (w, SEAT_TOP + 3.2, BENCH_Z - 2.9),
+                          (w, SEAT_TOP, BENCH_Z - 2.2)], 0.18, m["steel"]))
+    add(box("backpad", (-w + 0.6, SEAT_TOP + 1.2, BENCH_Z - 3.0), (w - 0.6, SEAT_TOP + 3.0, BENCH_Z - 2.6), m["leather"], 0.15))
+
+    x0, x1 = CONSOLE_X - 3.0, CONSOLE_X + 3.0
+    add(hull("console", [(x, y, z) for x in (x0, x1) for (y, z) in ((FLOOR, CONSOLE_BACK), (CONSOLE_TOP - 1.0, CONSOLE_BACK),
+                                                                   (CONSOLE_TOP, CONSOLE_BACK + 1.2), (CONSOLE_TOP, CONSOLE_FRONT),
+                                                                   (FLOOR, CONSOLE_FRONT))], m["paint"], 0.15))
+    add(box("console_patch", (x0 - 0.1, 1.4, CONSOLE_BACK + 0.5), (x0 + 0.05, 4.6, CONSOLE_FRONT - 0.4), m["rust"], 0.03))
+    for i, x in enumerate((CONSOLE_X - 1.8, CONSOLE_X + 1.8)):
+        add(cylinder(f"gauge{i}", (x, CONSOLE_TOP - 0.45, CONSOLE_BACK + 0.55), 0.45, 0.2, m["dark"], axis="z", segments=12, bevel=0.03))
+    hub = (CONSOLE_X, 5.0, CONSOLE_BACK - 0.9)
+    add(tube("column", [(CONSOLE_X, 4.6, CONSOLE_BACK + 0.2), hub], 0.18, m["dark"]))
+    add(torus("wheel", hub, 1.5, 0.15, m["dark"], axis="z"))
+    for i, (dx, dy) in enumerate(((0, 1.4), (1.2, -0.7), (-1.2, -0.7))):
+        add(tube(f"spoke{i}", [hub, (hub[0] + dx, hub[1] + dy, hub[2])], 0.07, m["dark"]))
+    # The windshield's frame, no glass in it: two posts, a top bar and a middle one.
+    top = CONSOLE_TOP + 4.2
+    add(tube("screen", [(x0 + 0.3, CONSOLE_TOP, CONSOLE_FRONT - 0.3), (x0 + 0.3, top, CONSOLE_FRONT - 1.4), (x1 - 0.3, top, CONSOLE_FRONT - 1.4),
+                        (x1 - 0.3, CONSOLE_TOP, CONSOLE_FRONT - 0.3)], 0.16, m["steel"]))
+    add(tube("screen_mid", [(CONSOLE_X, CONSOLE_TOP, CONSOLE_FRONT - 0.3), (CONSOLE_X, top, CONSOLE_FRONT - 1.4)], 0.12, m["steel"]))
+    # The passenger's grab bar, on two stays from the floor.
+    add(tube("grab", [(1.2, FLOOR, CONSOLE_FRONT - 0.6), (1.2, 5.6, CONSOLE_BACK + 0.6), (6.0, 5.6, CONSOLE_BACK + 0.6),
+                      (6.0, FLOOR, CONSOLE_FRONT - 0.6)], 0.16, m["steel"]))
+    # A fuel can and a coil of rope by the stern.
+    add(box("can", (4.2, FLOOR, -24.5), (6.6, 3.6, -21.5), m["red"], 0.2))
+    add(tube("can_handle", [(4.8, 3.6, -23.0), (4.8, 4.1, -23.0), (6.0, 4.1, -23.0), (6.0, 3.6, -23.0)], 0.08, m["dark"]))
+    add(tube("fuel_line", [(5.4, 3.4, -24.4), (4.0, 2.0, -26.0), (1.2, 5.2, -27.2)], 0.08, m["dark"]))
+    for i in range(3):
+        add(torus(f"coil{i}", (-5.2, FLOOR + 0.2 + 0.3 * i, -22.5), 1.3 - 0.1 * i, 0.16, m["rope"], axis="y", segments=14))
+
+
+def engine(m, add):
+    """The scrap engine clamped on the transom: its block with a flywheel on top, its leg and screw under the water, the exhaust turned up
+    and back to EXHAUST_END."""
+    add(box("clamp", (-1.6, 2.4, STERN - 0.5), (1.6, 4.8, STERN + 1.4), m["dark"], 0.1))
+    add(box("block", (-1.7, 4.6, STERN - 3.6), (1.7, 8.4, STERN + 0.9), m["rust"], 0.25))
+    add(box("head", (-1.3, 5.2, STERN - 4.4), (1.3, 7.8, STERN - 3.5), m["steel"], 0.15))
+    add(cylinder("flywheel", (0, 8.75, STERN - 1.4), 1.5, 0.6, m["steel"], axis="y", segments=16, bevel=0.1))
+    add(cylinder("starter", (0, 9.2, STERN - 1.4), 0.5, 0.5, m["dark"], axis="y", segments=10, bevel=0.05))
+    add(box("tank", (-1.5, 8.4, STERN - 0.2), (1.5, 9.6, STERN + 1.0), m["red"], 0.2))
+    add(box("leg", (-0.45, -4.6, STERN - 2.8), (0.45, 4.6, STERN - 1.2), m["dark"], 0.12))
+    add(box("fin", (-1.3, -3.3, STERN - 4.0), (1.3, -3.0, STERN - 0.9), m["dark"], 0.05))
+    add(cylinder("gearcase", (0, -4.4, STERN - 2.2), 0.6, 2.6, m["dark"], axis="z", segments=10, bevel=0.15))
+    propeller(add, "screw", (0, -4.4, STERN - 3.8), 1.3, m)
+    ex, ey, ez = EXHAUST_END
+    add(tube("exhaust", [(1.6, 6.6, STERN - 1.6), (ex, 6.6, STERN - 1.6), (ex, ey - 1.0, ez + 1.0), EXHAUST_END], 0.3, m["dark"]))
+    add(cylinder("muffler", (ex, 8.6, STERN - 1.6), 0.55, 2.2, m["rust"], axis="y", segments=10, bevel=0.1))
+    # The steering cables' arm.
+    add(tube("steer_arm", [(0, 5.4, STERN + 0.9), (0, 5.0, STERN + 2.6), (-3.0, 2.0, STERN + 3.0)], 0.1, m["dark"]))
+
+
+def bow(m, add):
+    """The foredeck's fittings: the lantern on its post, a cleat, a towing ring and a rolled tarp."""
+    lx, ly, lz = LAMP
+    add(tube("lamp_post", [(0, FOREDECK, lz - 2.2), (0, ly + 2.6, lz - 2.2), (0, ly + 2.9, lz - 1.4), (0, ly + 2.4, lz)], 0.16, m["steel"]))
+    add(tube("lamp_hang", [(0, ly + 2.4, lz), (0, ly + 1.6, lz)], 0.05, m["dark"]))
+    lantern(add, "lamp", LAMP, m, radius=0.8, height=1.8)
+    add(box("cleat", (-0.25, FOREDECK, 19.0), (0.25, FOREDECK + 0.5, 21.0), m["dark"], 0.08))
+    add(tube("cleat_bar", [(0, FOREDECK + 0.55, 18.4), (0, FOREDECK + 0.55, 21.6)], 0.14, m["steel"]))
+    add(torus("tow", (0, 2.4, BOW + 0.25), 0.5, 0.12, m["dark"], axis="x", segments=12))
+    add(cylinder("tarp_roll", (0, FOREDECK + 0.6, 16.0), 0.6, 6.0, m["canvas"], axis="x", segments=12, bevel=0.2))
+
+
+def build_seats(m):
+    """The attachment's bench ahead of the console."""
+    parts = []
+    w = HULL.half(FRONT_BENCH_Z, SEAT_TOP) - 0.4
+    bench(parts.append, "bench2", -w, w, SEAT_TOP, FRONT_BENCH_Z, FLOOR, m, cushion=m["leather"])
+    parts.append(tube("backrest2", [(-w, SEAT_TOP, FRONT_BENCH_Z - 2.2), (-w, SEAT_TOP + 2.6, FRONT_BENCH_Z - 2.7),
+                                    (w, SEAT_TOP + 2.6, FRONT_BENCH_Z - 2.7), (w, SEAT_TOP, FRONT_BENCH_Z - 2.2)], 0.18, m["steel"]))
+    return parts
+
+
+def build_cargo(m):
+    """The attachment's cargo: crates on the floor ahead of the console and one on the foredeck, lashed down, a sack beside them."""
+    parts = []
+    add = parts.append
+    crate(add, "crate_a", (-7.0, FLOOR, 5.8), (-1.2, 4.0, 12.6), m["crate"], m["dark"])
+    crate(add, "crate_b", (0.2, FLOOR, 4.6), (6.4, 3.4, 10.6), m["crate"], m["steel"])
+    crate(add, "crate_c", (-3.0, FOREDECK, 15.2), (3.0, 5.6, 20.4), m["crate"], m["steel"])
+    add(box("sack", (1.0, FLOOR, 11.0), (6.0, 2.2, 13.4), m["canvas"], 0.6))
+    add(box("bundle", (-6.4, 4.0, 6.6), (-1.8, 5.6, 12.0), m["canvas"], 0.7))
+    for i, z in enumerate((7.6, 11.0)):
+        add(tube(f"lash{i}", [(-7.3, FLOOR, z), (-7.2, 5.4, z), (-6.0, 5.75, z), (-2.2, 5.75, z), (-1.0, 5.4, z), (-0.9, FLOOR, z)], 0.1, m["rope"]))
+    add(tube("lash_c", [(-3.3, FOREDECK, 17.8), (-3.2, 5.75, 17.8), (3.2, 5.75, 17.8), (3.3, FOREDECK, 17.8)], 0.1, m["rope"]))
+    return parts
+
+
+def grime(p):
+    """The dirt on the boat (a vertex colour factor, 1 clean): darker at and under the water line."""
+    return 0.7 + 0.3 * max(0.0, min(1.0, (p[1] - WATER + 0.5) / 3))
+
+
+def main():
+    reset()
+    os.makedirs(OUT_DIR, exist_ok=True)
+    prefix = "MeitouGoby"
+    m = materials()
+    used, objects = [], {}
+    for name, parts in (("body", build_body(m)), ("seats", build_seats(m)), ("cargo", build_cargo(m))):
+        ob = objects[name] = join(name, parts)
+        bake_vertex_ao(ob)
+        used += export_tiled(ob, prefix, os.path.join(OUT_DIR, f"meitou_goby_{name}.mesh"), grime)
+    write_tiled_materials(os.path.join(OUT_DIR, "meitou_goby.material"), prefix, used, OUT_DIR)
+
+    if PREVIEW:
+        show_tints(m)
+        cam = render_setup(WATER)
+        for name in ("seats", "cargo"):
+            objects[name].hide_render = True
+        render(cam, PREVIEW, views(1.5))
+        for name in ("seats", "cargo"):
+            objects[name].hide_render = False
+            render(cam, PREVIEW, [(f"-{name}", (22, 30, 30))])
+            objects[name].hide_render = True
+
+
+main()

@@ -1,0 +1,323 @@
+"""Shared helpers of the boats' art scripts (build_goby.py, build_cod.py, ...), on blendkit: a hull lofted from cross-sections as a thick
+shell, the boards fitted inside it, the materials the boats share, a lantern, and the previews (the hull sitting in a water plane).
+
+Game vehicle space as blendkit's: units of 10 cm, x across, y up, z forward.
+"""
+import math
+
+import bmesh
+import bpy
+
+from blendkit import B, box, cylinder, hull, mesh_object, tiled_material, torus, tube
+
+
+class Hull:
+    """A hard-chine hull: at each z a half beam, the bottom's and the sheer's heights; the bottom is `flat` of the beam wide with a keel
+    `vee` under its middle; `thick` planking. Its ends are cut square (close them with transom)."""
+
+    def __init__(self, z0, z1, beam, bottom, sheer, flat=0.75, vee=0.0, thick=0.5, stations=25):
+        self.z0, self.z1, self.beam, self.bottom, self.sheer = z0, z1, beam, bottom, sheer
+        self.flat, self.vee, self.thick, self.stations = flat, vee, thick, stations
+
+    def zs(self):
+        return [self.z0 + (self.z1 - self.z0) * i / (self.stations - 1) for i in range(self.stations)]
+
+    def outer(self, z):
+        """The outer section at z from the right gunwale round the keel to the left one (x, y)."""
+        b, lo, hi = self.beam(z), self.bottom(z), self.sheer(z)
+        f = b * self.flat
+        return [(b, hi), (f, lo), (0.0, lo - self.vee), (-f, lo), (-b, hi)]
+
+    def inner(self, z):
+        """The inner section at z, from the left gunwale to the right one."""
+        b, lo, hi, t = self.beam(z), self.bottom(z), self.sheer(z), self.thick
+        f, w = max(0.05, b * self.flat - t), max(0.1, b - t)
+        return [(-w, hi), (-f, lo + t), (0.0, lo + t - self.vee), (f, lo + t), (w, hi)]
+
+    def half(self, z, y):
+        """The inside's half width at z and height y."""
+        b, lo, hi, t = self.beam(z), self.bottom(z) + self.thick, self.sheer(z), self.thick
+        f, w = max(0.05, b * self.flat - t), max(0.1, b - t)
+        k = max(0.0, min(1.0, (y - lo) / max(1e-6, hi - lo)))
+        return f + (w - f) * k
+
+    def side(self, z, y):
+        """The outside's half width at z and height y."""
+        b, lo, hi = self.beam(z), self.bottom(z), self.sheer(z)
+        k = max(0.0, min(1.0, (y - lo) / max(1e-6, hi - lo)))
+        return b * self.flat + (b - b * self.flat) * k
+
+    def plate(self, name, side, za, zb, ya, yb, mat, proud=0.12):
+        """A plate lying on the outside of the planking on side (1 or -1), from za to zb and ya to yb."""
+        pts = [(side * (self.side(z, y) + d), y, z) for z in (za, (za + zb) / 2, zb) for y in (ya, yb) for d in (-0.1, proud)]
+        return hull(name, pts, mat, 0.03)
+
+    def shell(self, name, outside, inside, rail=None):
+        """The planking: the outside, the inside and the gunwales' tops (rail, the inside's material by default)."""
+        bm = bmesh.new()
+        rings = [[bm.verts.new(B((x, y, z))) for x, y in self.outer(z) + self.inner(z)] for z in self.zs()]
+        n = len(rings[0])
+        for a, b in zip(rings, rings[1:]):
+            for k in range(n):
+                face = bm.faces.new((a[k], a[(k + 1) % n], b[(k + 1) % n], b[k]))
+                face.material_index = 0 if k < 4 else 2 if k in (4, 9) else 1
+        for ring, flip in ((rings[0], False), (rings[-1], True)):
+            for k in (0, 1, 2, 3):   # the planking's cut edge, a quad from each outer segment to the inner one facing it
+                quad = (ring[k], ring[k + 1], ring[8 - k], ring[9 - k])
+                bm.faces.new(quad[::-1] if flip else quad).material_index = 2
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        ob = mesh_object(name, bm, outside)
+        ob.data.materials.append(inside)
+        ob.data.materials.append(rail or inside)
+        return ob
+
+    def transom(self, name, z, mat, thick=None, top=None):
+        """A board closing the hull at z (an end), its top at the sheer or at top."""
+        t = thick or self.thick
+        pts = self.outer(z)
+        if top is not None:
+            pts = [(x, min(y, top)) for x, y in pts]
+        inward = t if z <= (self.z0 + self.z1) / 2 else -t
+        return hull(name, [(x, y, zz) for x, y in pts for zz in (z, z + inward)], mat, 0.08)
+
+    def boards(self, name, za, zb, y, mat, thick=0.4, step=None, gap=0.3):
+        """Boards across the inside from za to zb, their tops at y, fitted to the planking (gap short of it)."""
+        step = step or (self.z1 - self.z0) / (self.stations - 1)
+        count = max(1, round(abs(zb - za) / step))
+        parts = []
+        for i in range(count):
+            a, b = za + (zb - za) * i / count, za + (zb - za) * (i + 1) / count
+            pts = [(s * max(0.1, self.half(z, yy) - gap), yy, z) for z in (a, b) for yy in (y, y - thick) for s in (-1, 1)]
+            parts.append(hull(f"{name}{i}", pts, mat, 0.04))
+        return parts
+
+    def rail(self, name, mat, radius=0.3, za=None, zb=None, side=1, lift=0.0, inset=0.0):
+        """A rubbing strake or a rail along a gunwale from za to zb."""
+        za, zb = self.z0 if za is None else za, self.z1 if zb is None else zb
+        pts = [(side * (self.beam(z) - inset), self.sheer(z) + lift, z) for z in self.zs() if za - 1e-6 <= z <= zb + 1e-6]
+        return tube(name, pts, radius, mat, sides=8)
+
+
+def ease(t, power=2.0):
+    """0 below 0, rising as t to the power above."""
+    return max(0.0, t) ** power
+
+
+def materials():
+    """The boats' materials: the game's building textures tiled (its boards for the planking, lying along a hull's sides and across its
+    decks; dark old timber for posts; cloth for a straw mat; riveted plating, grey paint and galvanised sheet for the steel hulls; painted and
+    bare steel), the mod's own rope, leather and lamp glass."""
+    return {
+        "hull": tiled_material("Hull", "ConcretePlates0097_23_M.dds", 20, "ConcretePlates0097_23_M_n.dds", rough=0.8, tint=(0.56, 0.6, 0.5)),
+        "wood": tiled_material("Wood", "ConcretePlates0097_23_M.dds", 20, "ConcretePlates0097_23_M_n.dds", rough=0.8, tint=(0.8, 0.74, 0.6)),
+        "crate": tiled_material("Crate", "ConcretePlates0097_23_M.dds", 12, "ConcretePlates0097_23_M_n.dds", rough=0.8, tint=(0.85, 0.7, 0.5)),
+        "post": tiled_material("Post", "OldTimber_DIF.dds", 12, "OldTimber_NML.dds", rough=0.8, tint=(1.0, 0.88, 0.7)),
+        "deck": tiled_material("Deck", "ConcretePlates0097_23_M.dds", 24, "ConcretePlates0097_23_M_n.dds", rough=0.75, tint=(0.95, 0.86, 0.7)),
+        "bamboo": tiled_material("Bamboo", "ConcretePlates0097_23_M.dds", 10, "ConcretePlates0097_23_M_n.dds", rough=0.6, tint=(1.0, 0.86, 0.52)),
+        "mat": tiled_material("Mat", "Tiling_Cloth_diffuse.dds", 12, "Tiling_Cloth_normal.dds", rough=0.9, tint=(1.0, 0.94, 0.7)),
+        "canvas": tiled_material("Canvas", "Tiling_Cloth_diffuse.dds", 10, "Tiling_Cloth_normal.dds", rough=0.9, tint=(0.62, 0.58, 0.48)),
+        "paint": tiled_material("Paint", "Severe_C_01.dds", 14, rough=0.7, tint=(0.8, 0.8, 0.75)),
+        "plating": tiled_material("Plating", "metalplates01.dds", 40, "metalplates01_n.dds", rough=0.7, metal=0.3, tint=(0.72, 0.78, 0.8)),
+        "grey": tiled_material("Grey", "Scratch_C_13.dds", 40, "Scratch_C_13_n.dds", rough=0.7, metal=0.3, tint=(0.72, 0.76, 0.8)),
+        "galv": tiled_material("Galv", "GalvRoof.dds", 30, rough=0.6, metal=0.4, tint=(0.8, 0.82, 0.8)),
+        "red": tiled_material("Red", "redpaintrust.dds", 12, "redpaintrust_n.dds", rough=0.7, tint=(0.75, 0.45, 0.38)),
+        "rust": tiled_material("Rust", "Corrosion_C_12.dds", 10, "Corrosion_C_12_n.dds", rough=0.8, metal=0.4, tint=(0.75, 0.72, 0.7)),
+        "steel": tiled_material("Steel", "basicGate.dds", 8, "basicGate_n.dds", rough=0.5, metal=0.6, tint=(0.75, 0.77, 0.75)),
+        "dark": tiled_material("Dark", "basicGate.dds", 6, "basicGate_n.dds", rough=0.55, metal=0.5, tint=(0.4, 0.4, 0.4)),
+        "plate": tiled_material("Plate", "Diamondplate2.dds", 6, rough=0.5, metal=0.6, tint=(0.6, 0.6, 0.55)),
+        "rope": tiled_material("Rope", "rope.png", 3, own=True, rough=0.9),
+        "leather": tiled_material("Leather", "leather.png", 6, own=True, rough=0.8),
+        "amber": tiled_material("Amber", "engine.png", 30, own=True, rough=0.2, bump=False, tint=(1.0, 0.7, 0.3)),
+        "glass": tiled_material("Glass", "engine.png", 30, own=True, rough=0.2, bump=False, tint=(0.55, 0.62, 0.7)),
+    }
+
+
+def lantern(add, name, at, m, radius=1.0, height=2.2):
+    """A paper lantern, its middle at the game point at: a glowing drum between two dark caps, a ring to hang it by."""
+    x, y, z = at
+    add(cylinder(f"{name}_paper", at, radius, height, m["amber"], axis="y", segments=12, bevel=0.25))
+    for k, s in ((0, -1), (1, 1)):
+        add(cylinder(f"{name}_cap{k}", (x, y + s * (height / 2 + 0.1), z), radius * 0.75, 0.3, m["dark"], axis="y", segments=12, bevel=0.05))
+    add(torus(f"{name}_ring", (x, y + height / 2 + 0.55, z), 0.3, 0.07, m["dark"], axis="x", segments=10))
+
+
+def crate(add, name, lo, hi, mat, edge, slat=0.25):
+    """A crate from game corners lo..hi: a box with a frame of edge round its long faces."""
+    add(box(name, lo, hi, mat, 0.08))
+    (x0, y0, z0), (x1, y1, z1) = lo, hi
+    for i, (x, z) in enumerate(((x0, z0), (x0, z1), (x1, z0), (x1, z1))):
+        add(box(f"{name}_post{i}", (x - slat / 2, y0, z - slat / 2), (x + slat / 2, y1 + 0.05, z + slat / 2), edge, 0.04))
+    for i, y in enumerate((y0 + slat, y1 - slat)):
+        add(box(f"{name}_band{i}", (x0 - 0.08, y - slat / 2, z0 - 0.08), (x1 + 0.08, y + slat / 2, z1 + 0.08), edge, 0.04))
+
+
+def bench(add, name, x0, x1, top, z, floor, m, depth=3.6, cushion=None):
+    """A thwart bench across x0..x1, its cushion's top at top and middle at z, on board legs down to floor."""
+    add(box(f"{name}_seat", (x0, top - 0.5, z - depth / 2), (x1, top, z + depth / 2), cushion or m["post"], 0.12))
+    for i, x in enumerate((x0 + 0.6, x1 - 0.6)):
+        add(box(f"{name}_leg{i}", (x - 0.3, floor, z - depth / 2 + 0.4), (x + 0.3, top - 0.5, z + depth / 2 - 0.4), m["post"], 0.06))
+
+
+def propeller(add, name, at, radius, m, blades=3):
+    """A screw at the game point at, its shaft along z."""
+    x, y, z = at
+    add(cylinder(f"{name}_boss", at, radius * 0.28, radius * 0.6, m["dark"], axis="z", segments=10, bevel=0.05))
+    for i in range(blades):
+        a = 2 * math.pi * i / blades
+        blade = box(f"{name}_blade{i}", (-radius * 0.3, 0.0, -0.08), (radius * 0.3, radius, 0.08), m["steel"], 0.04)
+        blade.location = B(at)
+        # About the shaft (game z is Blender y).
+        blade.rotation_euler = (0, a, 0)
+        add(blade)
+
+
+def show_tints(materials):
+    """For the preview only: each material's colour times its tint (the game multiplies it in through the vertex colours)."""
+    for mat in materials.values():
+        nodes, links = mat.node_tree.nodes, mat.node_tree.links
+        bsdf = nodes.get("Principled BSDF")
+        image = next((n for n in nodes if n.type == "TEX_IMAGE"), None)
+        mix = nodes.new("ShaderNodeMix")
+        mix.data_type, mix.blend_type = "RGBA", "MULTIPLY"
+        mix.inputs["Factor"].default_value = 1.0
+        mix.inputs["B"].default_value = (*mat["tint"], 1.0)
+        if image:
+            links.new(image.outputs["Color"], mix.inputs["A"])
+        else:
+            mix.inputs["A"].default_value = (0.6, 0.6, 0.6, 1.0)
+        links.new(mix.outputs["Result"], bsdf.inputs["Base Color"])
+
+
+def render_setup(waterline, size=4000):
+    """EEVEE, a sky, a sun and the water's plane at the game height waterline (None: no water)."""
+    scene = bpy.context.scene
+    scene.render.engine = "BLENDER_EEVEE"
+    scene.render.resolution_x, scene.render.resolution_y = 1280, 900
+    world = bpy.data.worlds.new("sky")
+    world.use_nodes = True
+    world.node_tree.nodes["Background"].inputs["Color"].default_value = (0.55, 0.6, 0.65, 1)
+    world.node_tree.nodes["Background"].inputs["Strength"].default_value = 1.2
+    scene.world = world
+    sun = bpy.data.objects.new("sun", bpy.data.lights.new("sun", "SUN"))
+    sun.data.energy = 4
+    sun.rotation_euler = (math.radians(40), math.radians(15), math.radians(30))
+    bpy.context.collection.objects.link(sun)
+    if waterline is not None:
+        bpy.ops.mesh.primitive_plane_add(size=size, location=B((0, waterline, 0)))
+        water = bpy.data.materials.new("water")
+        water.use_nodes = True
+        bsdf = water.node_tree.nodes["Principled BSDF"]
+        bsdf.inputs["Base Color"].default_value = (0.1, 0.2, 0.24, 1)
+        bsdf.inputs["Roughness"].default_value = 0.35
+        bpy.context.active_object.data.materials.append(water)
+    cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam"))
+    bpy.context.collection.objects.link(cam)
+    cam.data.lens = 40
+    cam.data.clip_end = 5000
+    scene.camera = cam
+    return cam
+
+
+def render(cam, path, views, target=(0, 0, 0)):
+    """Renders each (suffix, eye) view looking at target; the first suffix is usually ""."""
+    for suffix, eye in views:
+        cam.location = B(eye)
+        cam.rotation_euler = (B(target) - cam.location).to_track_quat("-Z", "Y").to_euler()
+        bpy.context.scene.render.filepath = path.replace(".png", suffix + ".png")
+        bpy.ops.render.render(write_still=True)
+
+
+def views(scale):
+    """The usual three: front and rear three-quarters and the left side, scale times the Geep's distances."""
+    return [("", (26 * scale, 16 * scale, 34 * scale)), ("-rear", (-28 * scale, 18 * scale, -32 * scale)), ("-side", (-40 * scale, 6 * scale, 2 * scale))]
+
+
+def headlamp(add, name, at, m, radius=1.2, way=1):
+    """A bucket lamp at the game point at (its glass's middle), facing along z (way 1 ahead, -1 astern)."""
+    x, y, z = at
+    add(cylinder(f"{name}_bucket", (x, y, z - way * 0.9), radius, 1.8, m["dark"], axis="z", segments=14, bevel=0.2))
+    add(torus(f"{name}_ring", (x, y, z - way * 0.05), radius, 0.14, m["steel"], axis="z", segments=16))
+    add(cylinder(f"{name}_glass", (x, y, z - way * 0.1), radius * 0.9, 0.25, m["glass"], axis="z", segments=14, bevel=0.05))
+
+
+def fender(add, name, at, m, radius=2.2):
+    """An old tyre hung on a hull's side as a fender, at the game point at, flat against a side across x, on a rope up to the rail."""
+    x, y, z = at
+    add(torus(f"{name}_tyre", at, radius, radius * 0.38, m["dark"], axis="x", segments=16))
+    add(tube(f"{name}_rope", [(x, y + radius, z), (x, y + radius * 2.6, z)], 0.12, m["rope"]))
+
+
+def window_wall(add, name, along, at, lo, hi, y0, sill, head, y1, panes, mat, thick=0.8, post=1.0, door=None):
+    """A wall with a row of bare window frames (no glass): along game axis along ("x" or "z") from lo to hi at the other axis' at, solid from
+    y0 to sill and from head to y1, panes openings between posts; door (a, b): a doorway from a to b down to y0 instead of the sill there."""
+    def piece(n, a, b, ya, yb):
+        if b - a < 1e-3 or yb - ya < 1e-3:
+            return
+        if along == "x":
+            add(box(f"{name}_{n}", (a, ya, at - thick / 2), (b, yb, at + thick / 2), mat, 0.08))
+        else:
+            add(box(f"{name}_{n}", (at - thick / 2, ya, a), (at + thick / 2, yb, b), mat, 0.08))
+
+    if door:
+        piece("sill_a", lo, door[0], y0, sill)
+        piece("sill_b", door[1], hi, y0, sill)
+    else:
+        piece("sill", lo, hi, y0, sill)
+    piece("head", lo, hi, head, y1)
+    for i in range(panes + 1):
+        c = lo + post / 2 + (hi - lo - post) * i / panes
+        if door and door[0] < c < door[1]:
+            continue
+        piece(f"post{i}", c - post / 2, c + post / 2, sill, head)
+    if door:
+        for i, c in enumerate(door):
+            piece(f"jamb{i}", c - post / 2, c + post / 2, y0, head)
+
+
+def house(add, name, x0, x1, z0, z1, y0, sill, head, y1, panes_x, panes_z, mat, roof, thick=0.8, door=None, overhang=1.2):
+    """A deckhouse of four window walls (panes_x across its front and back, panes_z along its sides) under a roof slab; door (a, b): a
+    doorway across x in its back wall."""
+    window_wall(add, f"{name}_front", "x", z1 - thick / 2, x0, x1, y0, sill, head, y1, panes_x, mat, thick)
+    window_wall(add, f"{name}_back", "x", z0 + thick / 2, x0, x1, y0, sill, head, y1, panes_x, mat, thick, door=door)
+    for side, x in ((0, x0 + thick / 2), (1, x1 - thick / 2)):
+        window_wall(add, f"{name}_side{side}", "z", x, z0, z1, y0, sill, head, y1, panes_z, mat, thick)
+    add(box(f"{name}_roof", (x0 - overhang, y1, z0 - overhang), (x1 + overhang, y1 + 0.7, z1 + overhang), roof, 0.15))
+
+
+def rails(add, name, points, m, height=9.0, every=12.0):
+    """A guard rail through game points (a deck's edge): stanchions about every units apart and two wires."""
+    posts = []
+    for (a, b) in zip(points, points[1:]):
+        length = math.dist(a, b)
+        n = max(1, round(length / every))
+        posts += [tuple(a[k] + (b[k] - a[k]) * i / n for k in range(3)) for i in range(n)]
+    posts.append(points[-1])
+    for i, (x, y, z) in enumerate(posts):
+        add(tube(f"{name}_post{i}", [(x, y, z), (x, y + height, z)], 0.22, m["steel"], sides=6))
+    for k, h in enumerate((height, height * 0.5)):
+        add(tube(f"{name}_wire{k}", [(x, y + h, z) for x, y, z in posts], 0.12, m["dark"], sides=6))
+
+
+def turret_tub(add, name, at, floor, m, radius=7.0, wall=4.5, gap=None):
+    """A gun tub: a pedestal up to the turret's foot at the game point at from a floor at floor, inside a ring of armour plates wall high
+    (gap: the yaw, radians from +z toward +x, of a plate left out for the gunner's way in)."""
+    x, y, z = at
+    add(cylinder(f"{name}_column", (x, (floor + y) / 2, z), 1.5, y - floor - 0.3, m["rust"], axis="y", segments=12, bevel=0.1))
+    add(cylinder(f"{name}_ring", (x, y - 0.3, z), 2.4, 0.6, m["steel"], axis="y", segments=16, bevel=0.1))
+    add(cylinder(f"{name}_foot", (x, floor + 0.3, z), 3.0, 0.6, m["plate"], axis="y", segments=16, bevel=0.1))
+    plates = 10
+    for i in range(plates):
+        a0, a1 = 2 * math.pi * i / plates, 2 * math.pi * (i + 1) / plates
+        mid = (a0 + a1) / 2
+        if gap is not None and abs(math.remainder(mid - gap, 2 * math.pi)) < math.pi / plates + 1e-3:
+            continue
+        pts = [(x + math.sin(a) * r, yy, z + math.cos(a) * r) for a in (a0, a1) for r in (radius, radius + 0.35) for yy in (floor, floor + wall)]
+        add(hull(f"{name}_plate{i}", pts, m["grey"] if i % 3 else m["rust"], 0.05))
+    add(torus(f"{name}_rim", (x, floor + wall, z), radius + 0.18, 0.3, m["steel"], axis="y", segments=20))
+
+
+def stool(add, name, at, top, m, radius=1.8):
+    """A gunner's stool: its cushion's middle at the game point at (x, floor, z), its top at top."""
+    x, floor, z = at
+    add(cylinder(f"{name}_leg", (x, (floor + top) / 2, z), 0.4, top - floor - 0.4, m["dark"], axis="y", segments=10, bevel=0.05))
+    add(cylinder(f"{name}_seat", (x, top - 0.3, z), radius, 0.6, m["leather"], axis="y", segments=14, bevel=0.2))

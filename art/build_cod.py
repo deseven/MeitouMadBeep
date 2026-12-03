@@ -1,0 +1,252 @@
+"""Builds the Cod in Blender (headless) and writes the game meshes: a 9 m plank sampan, a common workhorse. Upswept square ends, an arched
+straw-mat canopy on posts amidships over a thwart for two, a helmsman's deck at the stern with a scrap engine on a pivot driving a long
+shaft over the transom (a long-tail), a lantern on a bamboo pole at the bow, a sculling oar lashed along the side.
+
+    KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python build_cod.py -- <textures dir> <out dir> [--preview <png>]
+
+Drawn with boatkit (the game's building textures tiled, ambient occlusion and grime in the vertex colours). Writes meitou_cod_body.mesh,
+the attachments' meitou_cod_seats.mesh (two thwarts ahead of the canopy), meitou_cod_cargo.mesh (crates, sacks and baskets under a net) and
+meitou_cod_turret.mesh (a pedestal and its gunner's stool), and meitou_cod.material.
+
+Geometry is in the game's vehicle space (units of 10 cm; x across, y up, z forward, origin at the physics box's middle): the box is 24 by 8
+by 90, floating 3.5 deep, so the water is at y -0.5 (the floor is over it with a full load too, or the water would show inside). The floor's
+top is at FLOOR; whoever sits has their feet on it and their seat's top at SEAT_TOP: the helmsman on the stern deck's edge (HELM_Z), two on
+the thwart under the canopy (THWART_Z), the attachment's on its thwarts (ROWS) or its stool (GUNNER_Z, the turret's foot at TURRET).
+MadBeepMod's seats are 4.5 under and 1.5 behind those.
+"""
+import math
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from blendkit import OUT_DIR, PREVIEW, bake_vertex_ao, box, cylinder, export_tiled, hull, join, reset, torus, tube, write_tiled_materials
+from boatkit import Hull, bench, crate, ease, lantern, materials, propeller, render, render_setup, show_tints, views
+
+STERN, BOW, BOTTOM, WATER = -45.0, 45.0, -4.0, -0.5
+FLOOR, SEAT_TOP = 0.6, 5.1
+# The stern deck (the helmsman sits on its front edge) and the bow deck.
+STERN_DECK_Z, BOW_DECK, BOW_DECK_Z = -28.0, 6.5, 30.0
+HELM_Z, THWART_Z, ROWS, SEAT_X = -29.5, -12.0, (15.0, 23.0), 4.5
+# The canopy: its ends, its posts' x, its eaves and how high its arch rises over them.
+CANOPY_BACK, CANOPY_FRONT, POST_X, EAVE, RISE = -20.0, 8.0, 10.3, 14.5, 4.5
+# The turret attachment: the stool's middle, and the turret's foot on the pedestal.
+GUNNER_Z, TURRET = 21.5, (0.0, 8.9, 16.5)
+# The lantern's middle, on the bow pole: MadBeepMod's light.
+LAMP = (0.0, 13.4, 43.2)
+# The exhaust's end over the engine, pointing up and back (0, 1, -1): MadBeepMod's outlet.
+EXHAUST_END = (3.2, 18.4, -41.8)
+# The engine's pivot on the stern deck.
+PIVOT = (0.0, 9.6, -40.0)
+
+HULL = Hull(
+    STERN, BOW,
+    beam=lambda z: 12.0 - 5.0 * ease((-z - 5) / 40) - 7.0 * ease((z + 5) / 50),
+    bottom=lambda z: BOTTOM + 4.5 * ease((-z - 14) / 31) + 6.5 * ease((z - 12) / 33),
+    sheer=lambda z: 5.5 + 4.0 * ease(-z / 45) + 5.0 * ease(z / 45),
+    flat=0.7, thick=0.6, stations=31)
+
+
+def build_body(m):
+    parts = []
+    add = parts.append
+    add(HULL.shell("hull", m["hull"], m["wood"]))
+    add(HULL.transom("transom", STERN, m["hull"], thick=0.8))
+    add(HULL.transom("bow", BOW, m["hull"], thick=0.8))
+    parts.extend(HULL.boards("floor", STERN_DECK_Z, BOW_DECK_Z, FLOOR, m["deck"]))
+    parts.extend(HULL.boards("stern_deck", STERN + 0.8, STERN_DECK_Z, SEAT_TOP, m["deck"]))
+    parts.extend(HULL.boards("bow_deck", BOW_DECK_Z, BOW - 0.8, BOW_DECK, m["deck"]))
+    for name, z, top in (("stern_bulkhead", STERN_DECK_Z, SEAT_TOP), ("bow_bulkhead", BOW_DECK_Z - 0.4, BOW_DECK)):
+        w = HULL.half(z, FLOOR) - 0.3
+        add(box(name, (-w, FLOOR - 0.3, z), (w, top - 0.3, z + 0.4), m["post"], 0.05))
+    for side in (-1, 1):
+        add(HULL.rail(f"strake{side}", m["post"], 0.4, side=side, lift=-0.2, inset=-0.2))
+        # The eye painted either side of the bow.
+        x = side * (HULL.side(39.0, 6.5) + 0.05)
+        add(cylinder(f"eye{side}", (x, 6.5, 39.0), 1.5, 0.25, m["mat"], axis="x", segments=14, bevel=0.03))
+        add(cylinder(f"pupil{side}", (x + side * 0.1, 6.5, 39.3), 0.6, 0.25, m["dark"], axis="x", segments=10, bevel=0.03))
+    add(HULL.plate("patch_r", 1, -8.0, 4.0, -2.4, 2.0, m["rust"]))
+    add(HULL.plate("patch_l", -1, 14.0, 22.0, -1.0, 3.0, m["red"]))
+    add(HULL.plate("patch_l2", -1, -34.0, -27.0, 0.0, 4.0, m["rust"]))
+    canopy(m, add)
+    midships(m, add)
+    stern(m, add)
+    bow(m, add)
+    return parts
+
+
+def arch(x):
+    """The canopy's height at x."""
+    return EAVE + RISE * math.cos(math.pi / 2 * min(1.0, abs(x) / (POST_X + 1.4)))
+
+
+def canopy(m, add):
+    """The arched canopy amidships: posts from the floor, eave beams, bamboo ribs and purlins, the straw mat over them and poles lashed on
+    top to hold it down."""
+    edge = POST_X + 1.4
+    zs = (CANOPY_BACK, (CANOPY_BACK + CANOPY_FRONT) / 2, CANOPY_FRONT)
+    xs = [edge * (i / 6 - 1) for i in range(13)]
+    for i, z in enumerate(zs):
+        for side in (-1, 1):
+            add(tube(f"post{i}{side}", [(side * POST_X, FLOOR, z), (side * POST_X, arch(POST_X), z)], 0.38, m["post"]))
+        add(tube(f"rib{i}", [(x, arch(x) - 0.25, z) for x in xs], 0.28, m["bamboo"]))
+    for side in (-1, 1):
+        add(tube(f"eave{side}", [(side * POST_X, arch(POST_X) - 0.3, CANOPY_BACK - 1.0), (side * POST_X, arch(POST_X) - 0.3, CANOPY_FRONT + 1.0)],
+                 0.3, m["bamboo"]))
+        add(tube(f"rail{side}", [(side * POST_X, 9.5, CANOPY_BACK), (side * POST_X, 9.5, CANOPY_FRONT)], 0.22, m["bamboo"]))
+    for i, (xa, xb) in enumerate(zip(xs, xs[1:])):
+        pts = [(x, arch(x) + dy, z) for x in (xa, xb) for dy in (0.0, 0.3) for z in (CANOPY_BACK - 1.5, CANOPY_FRONT + 1.5)]
+        add(hull(f"mat{i}", pts, m["mat"], 0.03))
+    for i, x in enumerate((-8.0, -3.0, 3.0, 8.0)):
+        add(tube(f"batten{i}", [(x, arch(x) + 0.5, CANOPY_BACK - 2.2), (x, arch(x) + 0.5, CANOPY_FRONT + 2.2)], 0.2, m["bamboo"]))
+
+
+def midships(m, add):
+    """Under the canopy: the thwart for two, and what the boat carries of its own (baskets, a crate, a sack) at the canopy's front."""
+    w = HULL.half(THWART_Z, SEAT_TOP) - 0.4
+    bench(add, "thwart", -w, w, SEAT_TOP, THWART_Z, FLOOR, m)
+    for i, x in enumerate((-SEAT_X, SEAT_X)):
+        add(box(f"pad{i}", (x - 2.2, SEAT_TOP - 0.05, THWART_Z - 1.6), (x + 2.2, SEAT_TOP + 0.2, THWART_Z + 1.6), m["mat"], 0.08))
+    for i, (x, z, r, h) in enumerate(((-7.0, 3.0, 1.9, 3.0), (-6.4, -1.4, 1.5, 2.4), (7.2, 4.2, 1.7, 2.6))):
+        add(cylinder(f"basket{i}", (x, FLOOR + h / 2, z), r, h, m["mat"], axis="y", segments=12, bevel=0.2))
+        add(torus(f"basket_rim{i}", (x, FLOOR + h, z), r, 0.14, m["bamboo"], axis="y", segments=12))
+    crate(add, "box", (4.6, FLOOR, -3.4), (8.8, 3.6, 1.2), m["crate"], m["post"])
+    add(box("sack", (-3.0, FLOOR, 3.0), (2.4, 2.0, 6.6), m["canvas"], 0.7))
+    # The sculling oar lashed along the right gunwale.
+    oar = [(HULL.beam(z) + 0.9, HULL.sheer(z) + 0.3, z) for z in (-34.0, -20.0, -4.0, 12.0)]
+    add(tube("oar", oar, 0.22, m["bamboo"]))
+    (x0, y0, z0), (x1, y1, z1) = oar[0], oar[1]
+    add(hull("oar_blade", [(x, y0 + dy, z) for x in (x0 - 0.12, x0 + 0.12) for (dy, z) in ((-0.9, z0 - 9.0), (0.9, z0 - 9.0), (-0.3, z0), (0.3, z0))],
+             m["post"], 0.03))
+    for i, z in enumerate((-20.0, 12.0)):
+        add(torus(f"oar_lash{i}", (HULL.beam(z) + 0.9, HULL.sheer(z) + 0.3, z), 0.4, 0.1, m["rope"], axis="z", segments=10))
+
+
+def stern(m, add):
+    """The helmsman's deck: the engine on its pivot post with the long shaft over the transom down to the screw, the tiller forward to the
+    helmsman's hand, the exhaust turned up and back to EXHAUST_END, a fuel drum; the helmsman's mat on the deck's edge."""
+    add(box("helm_mat", (-2.6, SEAT_TOP - 0.05, HELM_Z - 2.0), (2.6, SEAT_TOP + 0.2, HELM_Z + 1.4), m["mat"], 0.08))
+    px, py, pz = PIVOT
+    add(tube("pivot", [(0, SEAT_TOP, pz), PIVOT], 0.55, m["dark"]))
+    add(box("pivot_foot", (-1.6, SEAT_TOP, pz - 1.6), (1.6, SEAT_TOP + 0.4, pz + 1.6), m["steel"], 0.08))
+    add(box("cradle", (-1.4, py, pz - 3.6), (1.4, py + 0.5, pz + 3.6), m["steel"], 0.08))
+    add(box("block", (-2.0, py + 0.5, pz - 3.4), (2.0, py + 4.3, pz + 3.2), m["rust"], 0.3))
+    add(box("head", (-1.6, py + 4.2, pz - 2.8), (1.6, py + 5.2, pz + 2.6), m["steel"], 0.2))
+    add(cylinder("flywheel", (0, py + 2.2, pz + 3.6), 1.9, 0.7, m["steel"], axis="z", segments=18, bevel=0.1))
+    add(box("tank", (-1.5, py + 5.2, pz - 0.6), (1.5, py + 6.6, pz + 2.4), m["red"], 0.3))
+    ex, ey, ez = EXHAUST_END
+    add(tube("exhaust", [(2.0, py + 3.4, pz - 1.0), (ex, py + 3.4, pz - 1.0), (ex, ey - 1.2, ez + 1.2), EXHAUST_END], 0.34, m["dark"]))
+    add(cylinder("muffler", (ex, py + 6.0, pz - 1.0), 0.65, 2.6, m["rust"], axis="y", segments=10, bevel=0.1))
+    # The shaft in its tube, from the engine's back over the transom down into the water.
+    start, end = (0, py + 1.6, pz - 3.4), (0, -3.0, STERN - 19.0)
+    add(tube("shaft", [start, end], 0.3, m["steel"]))
+    add(tube("shaft_stay", [(0, py + 0.2, pz - 3.4), (0, 2.6, STERN - 10.0), (0, 1.3, STERN - 12.0)], 0.14, m["dark"]))
+    propeller(add, "screw", (0, end[1] - 0.15, end[2] - 0.3), 1.5, m)
+    add(hull("skeg", [(x, y, z) for x in (-0.08, 0.08) for (y, z) in ((-3.0, STERN - 16.0), (-5.2, STERN - 18.6), (-5.0, STERN - 20.0),
+                                                                    (-3.3, STERN - 18.8))], m["dark"], 0.02))
+    add(tube("tiller", [(-1.2, py + 3.0, pz + 3.2), (-3.4, py + 1.4, HELM_Z + 0.6), (-3.4, py + 1.4, HELM_Z + 3.0)], 0.16, m["steel"]))
+    add(cylinder("tiller_grip", (-3.4, py + 1.4, HELM_Z + 3.4), 0.26, 1.6, m["rope"], axis="z", segments=8, bevel=0.03))
+    add(cylinder("drum", (4.4, SEAT_TOP + 2.0, -35.0), 1.5, 4.0, m["rust"], axis="y", segments=14, bevel=0.15))
+    add(tube("fuel_line", [(4.4, SEAT_TOP + 4.0, -35.6), (3.2, py + 5.0, -37.0), (1.2, py + 6.0, pz + 1.6)], 0.09, m["dark"]))
+    for i in range(3):
+        add(torus(f"coil{i}", (-4.6, SEAT_TOP + 0.2 + 0.32 * i, -36.5), 1.5 - 0.1 * i, 0.18, m["rope"], axis="y", segments=14))
+
+
+def bow(m, add):
+    """The bow deck: the lantern on a bamboo pole leaning ahead, a mooring post, an anchor stone on its rope."""
+    lx, ly, lz = LAMP
+    add(tube("pole", [(0, BOW_DECK, 38.0), (0, ly + 2.2, lz - 2.4), (0, ly + 2.8, lz + 0.2)], 0.24, m["bamboo"]))
+    add(tube("pole_stay", [(0, BOW_DECK, 34.5), (0, ly - 1.0, lz - 3.4)], 0.12, m["bamboo"]))
+    add(tube("lamp_hang", [(0, ly + 2.75, lz), (0, ly + 1.7, lz)], 0.05, m["dark"]))
+    lantern(add, "lamp", LAMP, m, radius=1.0, height=2.2)
+    add(tube("bitt", [(-2.6, BOW_DECK, 41.5), (-2.6, BOW_DECK + 2.0, 41.5)], 0.4, m["post"]))
+    add(tube("bitt_bar", [(-3.6, BOW_DECK + 1.4, 41.5), (-1.6, BOW_DECK + 1.4, 41.5)], 0.2, m["post"]))
+    add(box("anchor", (1.6, BOW_DECK, 33.6), (4.2, BOW_DECK + 1.5, 36.6), m["dark"], 0.5))
+    for i in range(2):
+        add(torus(f"anchor_rope{i}", (3.0, BOW_DECK + 0.2 + 0.3 * i, 39.2), 1.2, 0.16, m["rope"], axis="y", segments=12))
+
+
+def build_seats(m):
+    """The attachment's two thwarts between the canopy and the bow deck, a mat for each of their four riders."""
+    parts = []
+    add = parts.append
+    for r, z in enumerate(ROWS):
+        w = HULL.half(z, SEAT_TOP) - 0.4
+        bench(add, f"row{r}", -w, w, SEAT_TOP, z, FLOOR, m)
+        for i, x in enumerate((-SEAT_X + 0.5, SEAT_X - 0.5)):
+            add(box(f"row{r}_pad{i}", (x - 2.0, SEAT_TOP - 0.05, z - 1.6), (x + 2.0, SEAT_TOP + 0.2, z + 1.6), m["mat"], 0.08))
+    return parts
+
+
+def build_cargo(m):
+    """The attachment's cargo between the canopy and the bow deck: crates in two layers, sacks and baskets, under a rope net."""
+    parts = []
+    add = parts.append
+    crate(add, "crate_a", (-7.6, FLOOR, 11.0), (-0.6, 4.6, 18.4), m["crate"], m["post"])
+    crate(add, "crate_b", (0.4, FLOOR, 11.4), (7.4, 4.2, 17.6), m["crate"], m["dark"])
+    crate(add, "crate_c", (-6.4, FLOOR, 19.4), (0.2, 4.0, 25.6), m["crate"], m["steel"])
+    crate(add, "crate_d", (-5.0, 4.6, 12.0), (1.6, 8.0, 17.6), m["crate"], m["post"])
+    add(box("sack_a", (1.2, FLOOR, 18.6), (6.6, 2.4, 22.4), m["canvas"], 0.8))
+    add(box("sack_b", (1.6, 2.2, 19.0), (6.2, 4.4, 22.0), m["mat"], 0.8))
+    add(box("sack_c", (1.0, FLOOR, 23.2), (5.6, 2.2, 26.6), m["canvas"], 0.8))
+    add(cylinder("basket", (-2.6, FLOOR + 1.5, 27.6), 1.6, 3.0, m["mat"], axis="y", segments=12, bevel=0.2))
+    add(box("bundle", (2.4, 4.2, 12.0), (7.0, 6.2, 17.0), m["canvas"], 0.8))
+    for i, z in enumerate((13.4, 16.4)):
+        add(tube(f"lash{i}", [(-8.0, FLOOR, z), (-7.8, 4.8, z), (-5.2, 4.9, z), (-5.1, 8.15, z), (1.7, 8.15, z), (2.2, 6.4, z), (7.2, 6.3, z),
+                              (7.7, 4.0, z), (7.8, FLOOR, z)], 0.11, m["rope"]))
+    add(tube("lash_c", [(-6.7, FLOOR, 22.4), (-6.6, 4.15, 22.4), (0.4, 4.15, 22.4), (1.4, 4.5, 20.6), (6.4, 4.5, 20.6), (6.9, FLOOR, 20.6)],
+             0.11, m["rope"]))
+    return parts
+
+
+def build_turret(m):
+    """The attachment's turret pedestal ahead of the canopy (the turret's foot on its ring at TURRET), braced to the floor, the gunner's
+    stool ahead of it and a scrap plate across the bow deck's edge."""
+    parts = []
+    add = parts.append
+    tx, ty, tz = TURRET
+    add(box("base", (-3.0, FLOOR, tz - 3.0), (3.0, FLOOR + 0.5, tz + 3.0), m["plate"], 0.08))
+    add(cylinder("column", (0, (FLOOR + ty) / 2, tz), 1.3, ty - FLOOR - 0.4, m["rust"], axis="y", segments=12, bevel=0.1))
+    add(cylinder("ring", (0, ty - 0.25, tz), 2.2, 0.5, m["steel"], axis="y", segments=16, bevel=0.1))
+    for i, (dx, dz) in enumerate(((-1, -1), (1, -1), (-1, 1), (1, 1))):
+        add(tube(f"brace{i}", [(dx * 2.6, FLOOR + 0.4, tz + dz * 2.6), (dx * 0.9, ty - 1.6, tz + dz * 0.9)], 0.2, m["dark"]))
+    add(cylinder("stool_leg", (0, (FLOOR + SEAT_TOP) / 2, GUNNER_Z), 0.4, SEAT_TOP - FLOOR - 0.4, m["dark"], axis="y", segments=10, bevel=0.05))
+    add(cylinder("stool", (0, SEAT_TOP - 0.3, GUNNER_Z), 1.8, 0.6, m["leather"], axis="y", segments=14, bevel=0.2))
+    add(box("stool_foot", (-1.6, FLOOR, GUNNER_Z - 1.6), (1.6, FLOOR + 0.3, GUNNER_Z + 1.6), m["steel"], 0.06))
+    for i, x in enumerate((-5.2, 5.2)):
+        add(box(f"ammo{i}", (x - 1.4, FLOOR, tz + 1.0), (x + 1.4, FLOOR + 2.2, tz + 5.0), m["red"] if i else m["paint"], 0.1))
+    w = HULL.half(BOW_DECK_Z, BOW_DECK + 2) - 0.2
+    add(box("shield", (-w, BOW_DECK - 0.4, BOW_DECK_Z - 0.2), (w, BOW_DECK + 3.4, BOW_DECK_Z + 0.2), m["rust"], 0.08))
+    return parts
+
+
+def grime(p):
+    """The dirt on the boat (a vertex colour factor, 1 clean): darker at and under the water line."""
+    return 0.7 + 0.3 * max(0.0, min(1.0, (p[1] - WATER + 0.5) / 3))
+
+
+def main():
+    reset()
+    os.makedirs(OUT_DIR, exist_ok=True)
+    prefix = "MeitouCod"
+    m = materials()
+    used, objects = [], {}
+    extras = ("seats", "cargo", "turret")
+    for name, parts in (("body", build_body(m)), ("seats", build_seats(m)), ("cargo", build_cargo(m)), ("turret", build_turret(m))):
+        ob = objects[name] = join(name, parts)
+        bake_vertex_ao(ob)
+        used += export_tiled(ob, prefix, os.path.join(OUT_DIR, f"meitou_cod_{name}.mesh"), grime)
+    write_tiled_materials(os.path.join(OUT_DIR, "meitou_cod.material"), prefix, used, OUT_DIR)
+
+    if PREVIEW:
+        show_tints(m)
+        cam = render_setup(WATER)
+        for name in extras:
+            objects[name].hide_render = True
+        render(cam, PREVIEW, views(2.4), target=(0, 4, 0))
+        for name in extras:
+            objects[name].hide_render = False
+            render(cam, PREVIEW, [(f"-{name}", (30, 40, 62))], target=(0, 4, 16))
+            objects[name].hide_render = True
+
+
+main()

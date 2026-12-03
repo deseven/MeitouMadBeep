@@ -3,7 +3,7 @@ using VehicleFramework.Vehicles;
 namespace MadBeep;
 
 /// <summary>
-/// The parts a player picks in a vehicle's info window (the framework's option slots): engines, drives, suspensions and tyres, the stock one first
+/// The parts a player picks in a vehicle's info window (the framework's option slots): engines, drives, suspensions, tyres and a boat's screws, the stock one first
 /// (what a new vehicle has). An engine sets the power, the top speed, the engine sound's rpm and adds its mass; a drive picks the powered
 /// wheels (the engine's power shared over them); a suspension scales the wheels' travel
 /// (the definitions' wheels have the off-road travel); tyres replace the ground response, add their mass and cut the steering lock.
@@ -145,7 +145,7 @@ static class VehicleParts
     ];
 
     /// <summary>
-    /// The Pelican's engines: a marine diesel, the Tidewater V8 it was built with, or two marine diesels.
+    /// The Pelican's: a marine diesel, the Tidewater V8 it was built with, or two marine diesels; a stock, fast or tug screw.
     /// </summary>
     public static OptionSlot[] Pelican() =>
     [
@@ -153,7 +153,81 @@ static class VehicleParts
             Engine("marine", "Marine diesel", 110, 14, 900, 600, 2300, EngineKind.Diesel),
             Engine("tidewater", "Tidewater V8", 150, 16.5f, 1100, 650, 2800, EngineKind.Diesel),
             Engine("twin", "Twin marine", 225, 20, 1600, 600, 2300, EngineKind.Diesel, louder: 2)),
+        Screws(kg: 120),
     ];
+
+    /// <summary>
+    /// The Goby's: a scrap two-stroke twin, an inline-four or a turbo four off a car; a stock, fast or tug screw.
+    /// </summary>
+    public static OptionSlot[] Goby() =>
+    [
+        Slot("engine", "Engine",
+            Engine("twin", "Scrap twin", 15, 30, 45, 1400, 6500, EngineKind.TwoStrokeTwin),
+            Engine("four", "Inline-four", 25, 37, 70, 800, 6000, EngineKind.Inline4),
+            Engine("turbo", "Turbo four", 40, 45, 90, 850, 6800, EngineKind.Inline4, turbo: true, louder: 2)),
+        Screws(),
+    ];
+
+    /// <summary>
+    /// The Cod's: a one-cylinder thumper, a scrap diesel or a truck's diesel; a stock, fast or tug screw.
+    /// </summary>
+    public static OptionSlot[] Cod() =>
+    [
+        Slot("engine", "Engine",
+            Engine("thumper", "Thumper single", 20, 16, 150, 450, 1900, EngineKind.Diesel),
+            Engine("diesel", "Scrap diesel", 35, 20, 220, 600, 2400, EngineKind.Diesel),
+            Engine("truck", "Truck diesel", 60, 24, 320, 600, 2600, EngineKind.Diesel, louder: 2)),
+        Screws(),
+    ];
+
+    /// <summary>
+    /// The Dogfish's: a marine diesel, two of them or a ship's diesel; a stock, fast or tug screw.
+    /// </summary>
+    public static OptionSlot[] Dogfish() =>
+    [
+        Slot("engine", "Engine",
+            Engine("marine", "Marine diesel", 300, 23, 2500, 450, 1700, EngineKind.Diesel),
+            Engine("twin", "Twin marine", 450, 26.5f, 3500, 500, 1900, EngineKind.Diesel, louder: 2),
+            Engine("ship", "Ship diesel", 600, 29, 5000, 350, 1300, EngineKind.Diesel, louder: 3)),
+        Screws(kg: 300),
+    ];
+
+    /// <summary>
+    /// The Dugong's: twin diesels, a ship's diesel or two of them; a stock, fast or tug screw.
+    /// </summary>
+    public static OptionSlot[] Dugong() =>
+    [
+        Slot("engine", "Engine",
+            Engine("twin", "Twin diesel", 400, 10, 6000, 380, 1300, EngineKind.Diesel),
+            Engine("ship", "Ship diesel", 650, 12, 9000, 320, 1100, EngineKind.Diesel, louder: 2),
+            Engine("twinship", "Twin ship diesel", 900, 13.5f, 14000, 320, 1100, EngineKind.Diesel, louder: 3)),
+        Screws(kg: 800),
+    ];
+
+    /// <summary>
+    /// A boat's screws, after its engine (they scale what the engine set): the stock one; a fast one of coarse pitch (a tenth more top
+    /// speed, a fifth less drag at it, turning slower); a tug's big slow one (turning a third faster, a tenth less top speed, heavier by
+    /// <paramref name="kg"/>).
+    /// </summary>
+    static OptionSlot Screws(float kg = 15) => Slot("screw", "Propeller",
+        Screw("stock", "Stock"),
+        Screw("fast", "Fast screw", speed: 1.1f, drag: 0.8f, turn: 0.85f),
+        Screw("tug", "Tug screw", speed: 0.9f, turn: 1.3f, kg: kg));
+
+    /// <summary>
+    /// A screw: the top speed times <paramref name="speed"/>, the hull's drag times <paramref name="drag"/> and its turn rate times
+    /// <paramref name="turn"/>, <paramref name="kg"/> kg more.
+    /// </summary>
+    static VehicleOption Screw(string id, string name, float speed = 1, float drag = 1, float turn = 1, float kg = 0) => new(id)
+    {
+        Name = name,
+        Apply = d => d with
+        {
+            TopSpeed = d.TopSpeed * speed,
+            Mass = d.Mass + kg,
+            Hull = d.Hull is { } hull ? hull with { Drag = hull.Drag * drag, TurnRate = hull.TurnRate * turn } : null,
+        },
+    };
 
     /// <summary>
     /// An option slot of <paramref name="choices"/>, the first the stock one.
