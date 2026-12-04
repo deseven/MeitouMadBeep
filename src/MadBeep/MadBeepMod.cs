@@ -142,7 +142,7 @@ public sealed class MadBeepMod : IMod
     static WheelDefinition[] FlyWheels()
     {
         const string main = "meitou_fly_wheel.mesh", small = "meitou_fly_wheel_small.mesh";
-        WheelDefinition Leg(float x, float y, float z, float radius, string mesh) =>
+        static WheelDefinition Leg(float x, float y, float z, float radius, string mesh) =>
             new(new Vector3(x, y, z), radius) { Travel = 2, Frequency = 2.5f, Damping = 0.6f, Mesh = mesh, Mirrored = x < 0 };
 
         return [Leg(11, -8, 11, 2, main), Leg(-11, -8, 11, 2, main), Leg(0, -8.8f, 35, 1.2f, small), Leg(0, -8.8f, -22, 1.2f, small)];
@@ -245,7 +245,7 @@ public sealed class MadBeepMod : IMod
     /// </summary>
     static WheelDefinition[] FireflySkids()
     {
-        WheelDefinition Leg(float x, float z) => new(new Vector3(x, -13.5f, z), 0.6f) { Travel = 1.5f, Frequency = 3, Damping = 0.7f };
+        static WheelDefinition Leg(float x, float z) => new(new Vector3(x, -13.5f, z), 0.6f) { Travel = 1.5f, Frequency = 3, Damping = 0.7f };
 
         return [Leg(13.5f, 14), Leg(-13.5f, 14), Leg(13.5f, -22), Leg(-13.5f, -22)];
     }
@@ -258,7 +258,7 @@ public sealed class MadBeepMod : IMod
     /// </summary>
     static AttachmentPoint[] FireflyPoints()
     {
-        AttachmentDefinition[] Gun(int side, string mesh) =>
+        static AttachmentDefinition[] Gun(int side, string mesh) =>
         [
             new AttachmentDefinition("turret")
             {
