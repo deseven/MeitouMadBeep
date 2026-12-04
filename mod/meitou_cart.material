@@ -1,42 +1,242 @@
-material MeitouCartBody
+material MeitouCartPost
 {
     technique
     {
         pass
         {
+            diffuse vertexcolour
             texture_unit diffuse
             {
-                texture meitou_cart_body.png
+                texture OldTimber_DIF.dds
+            }
+            texture_unit normal
+            {
+                texture OldTimber_NML.dds
             }
         }
     }
 }
 
-material MeitouCartSeat
+material MeitouCartLeather
 {
     technique
     {
         pass
         {
+            diffuse vertexcolour
             texture_unit diffuse
             {
-                texture meitou_cart_seat.png
+                texture MeitouCartLeather.png
+            }
+            texture_unit normal
+            {
+                texture MeitouCartLeather_n.png
             }
         }
     }
 }
 
-material MeitouCartWheel
+material MeitouCartSteel
 {
     technique
     {
         pass
         {
+            diffuse vertexcolour
             texture_unit diffuse
             {
-                texture meitou_cart_wheel.png
+                texture basicGate.dds
+            }
+            texture_unit normal
+            {
+                texture basicGate_n.dds
             }
         }
     }
 }
 
+material MeitouCartDeck
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture ConcretePlates0097_23_M.dds
+            }
+            texture_unit normal
+            {
+                texture ConcretePlates0097_23_M_n.dds
+            }
+        }
+    }
+}
+
+material MeitouCartWood
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture ConcretePlates0097_23_M.dds
+            }
+            texture_unit normal
+            {
+                texture ConcretePlates0097_23_M_n.dds
+            }
+        }
+    }
+}
+
+material MeitouCartCrate
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture ConcretePlates0097_23_M.dds
+            }
+            texture_unit normal
+            {
+                texture ConcretePlates0097_23_M_n.dds
+            }
+        }
+    }
+}
+
+material MeitouCartRust
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Corrosion_C_12.dds
+            }
+            texture_unit normal
+            {
+                texture Corrosion_C_12_n.dds
+            }
+        }
+    }
+}
+
+material MeitouCartRed
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture redpaintrust.dds
+            }
+            texture_unit normal
+            {
+                texture redpaintrust_n.dds
+            }
+        }
+    }
+}
+
+material MeitouCartDark
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture basicGate.dds
+            }
+            texture_unit normal
+            {
+                texture basicGate_n.dds
+            }
+        }
+    }
+}
+
+material MeitouCartCanvas
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Tiling_Cloth_diffuse.dds
+            }
+            texture_unit normal
+            {
+                texture Tiling_Cloth_normal.dds
+            }
+        }
+    }
+}
+
+material MeitouCartMat
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Tiling_Cloth_diffuse.dds
+            }
+            texture_unit normal
+            {
+                texture Tiling_Cloth_normal.dds
+            }
+        }
+    }
+}
+
+material MeitouCartRope
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture MeitouCartRope.png
+            }
+            texture_unit normal
+            {
+                texture MeitouCartRope_n.png
+            }
+        }
+    }
+}
+
+material MeitouCartGalv
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture GalvRoof.dds
+            }
+        }
+    }
+}

@@ -7,8 +7,8 @@ namespace MadBeep;
 
 /// <summary>
 /// The test vehicles: the Rat (a two-seat buggy with an engine and an attachment bay), the Geep (a one-seat scout), the Puma (a muscle
-/// pickup with an attachment bed), the Mule (a medium truck whose frame takes an attachment), the Cart (pedalled by its
-/// driver's strength), the Kayak, the Dromedary (the land barge), the Pelican (the landing craft), the Goby (a fast skiff), the Cod (a
+/// pickup with an attachment bed), the Mule (a medium truck whose frame takes an attachment), the Cart (a hand cart, pushed
+/// by whoever walks behind its bar), the Rickshaw (a carriage pulled by up to four), the Kayak, the Dromedary (the land barge), the Pelican (the landing craft), the Goby (a fast skiff), the Cod (a
 /// sampan with an attachment bay), the Dogfish (a corvette with two attachment points), the Dugong (a carrier barge), the Fly (a
 /// one-seat helicopter) and the Firefly (a utility helicopter with three attachment points). The framework's <c>vehicle-spawn</c> and
 /// <c>vehicle-recover</c> spawn and move them.
@@ -22,7 +22,7 @@ public sealed class MadBeepMod : IMod
     public const string RatId = "meitou-rat", CartId = "meitou-cart", KayakId = "meitou-kayak", DromedaryId = "meitou-dromedary",
         PelicanId = "meitou-pelican", GeepId = "meitou-geep", PumaId = "meitou-puma", MuleId = "meitou-mule", GobyId = "meitou-goby",
         CodId = "meitou-cod", DogfishId = "meitou-dogfish", DugongId = "meitou-dugong", FlyId = "meitou-fly",
-        FireflyId = "meitou-firefly";
+        FireflyId = "meitou-firefly", RickshawId = "meitou-rickshaw";
 
     /// <summary>
     /// The Mounted Crossbow mkII (the game's BUILDING; it needs no power), the Rat's turret.
@@ -62,7 +62,8 @@ public sealed class MadBeepMod : IMod
         vehicles.AddVehicle(Geep(GeepId, "Geep"));
         vehicles.AddVehicle(Puma(PumaId, "Puma"));
         vehicles.AddVehicle(Mule(MuleId, "Mule"));
-        vehicles.AddVehicle(Cart(CartId, "Cart", VehiclePower.Manual(0.9f)) with { TopSpeed = 90, Mass = 120, DesignLoad = OneRider });
+        vehicles.AddVehicle(Cart(CartId, "Cart"));
+        vehicles.AddVehicle(Rickshaw(RickshawId, "Rickshaw"));
         vehicles.AddVehicle(Kayak(KayakId, "Kayak"));
         vehicles.AddVehicle(Dromedary(DromedaryId, "Dromedary"));
         vehicles.AddVehicle(Pelican(PelicanId, "Pelican"));
@@ -684,7 +685,8 @@ public sealed class MadBeepMod : IMod
     }
 
     /// <summary>
-    /// The kayak: 0.7 by 0.4 by 4 m, floating 15 cm deep, paddled by its rider's strength, who sits on its floor (art/build_kayak.py).
+    /// The kayak: 0.7 by 0.4 by 4 m, floating 15 cm deep, paddled by its rider's strength, who sits on its floor in the cockpit: the seat's
+    /// point is ahead of the cockpit's middle, as the clip's body sits behind it (art/build_kayak.py).
     /// </summary>
     static VehicleDefinition Kayak(string id, string name) => new(id)
     {
@@ -701,7 +703,7 @@ public sealed class MadBeepMod : IMod
         // Back-paddling.
         Braking = 10,
         Parts = [new VehiclePart("meitou_kayak.mesh")],
-        Seats = [new SeatDefinition(new Vector3(0, -1.2f, -3.5f)) { Name = "Paddler", Driver = true, Clip = "sitting idle" }],
+        Seats = [new SeatDefinition(new Vector3(0, -0.9f, 1)) { Name = "Paddler", Driver = true, Clip = "sitting idle" }],
     };
 
     /// <summary>
@@ -1249,18 +1251,144 @@ public sealed class MadBeepMod : IMod
     }
 
     /// <summary>
-    /// The pedal cart: the same frame drawn as a box with a seat block.
+    /// The Cart: a hand cart 0.9 m wide and 1.6 m long, pushed by its bar (art/build_cart.py makes the meshes and has these numbers). It
+    /// drives as any ground vehicle does, on its pusher's strength: two big wheels under its back (driven: where the push goes), two
+    /// casters under its nose that steer it, a turning circle of about 1.8 m. Its only seat is a walking one (the framework's): the pusher
+    /// walks 36 cm behind the bar. Big narrow wheels roll easier over sand than a car's. A 20 by 20 inventory, stacking.
     /// </summary>
-    static VehicleDefinition Cart(string id, string name, VehiclePower power) => Frame(id, name, power) with
+    static VehicleDefinition Cart(string id, string name)
     {
-        Parts = [new VehiclePart("meitou_cart_body.mesh"), new VehiclePart("meitou_cart_seat.mesh") { Offset = new Vector3(0, 3, -4) }],
-        Wheels = Wheels("meitou_cart_wheel.mesh"),
-        Drivetrain = Drivetrain,
-        Seats = [new SeatDefinition(new Vector3(0, 3, -5.5f)) { Name = "Driver", Driver = true, Secured = false }],
-    };
+        const float ground = -5, radius = 3.5f, wheelX = 5.3f, axleZ = -2, caster = 1.4f, casterX = 2.6f, casterZ = 6.5f;
+        // The wheels' centres stand this far under their mounts at rest (the travel past its rest share).
+        const float travel = 1.5f, drop = travel * 0.6f;
+        const string wheel = "meitou_cart_wheel.mesh", small = "meitou_cart_caster.mesh";
+        var big = new WheelDefinition(new Vector3(wheelX, ground + radius + drop, axleZ), radius)
+        {
+            Travel = travel, Frequency = 3, Damping = 0.5f, Driven = true, Mesh = wheel,
+        };
+        var front = new WheelDefinition(new Vector3(casterX, ground + caster + drop, casterZ), caster)
+        {
+            Travel = travel, Frequency = 3, Damping = 0.5f, Steers = true, Mesh = small,
+        };
+        var rolling = GroundResponse.Default;
+        return new(id)
+        {
+            Name = name,
+            Size = new Vector3(9, 8, 16),
+            Mass = 45,
+            DesignLoad = 60,
+            Health = 200,
+            CentreOfMass = new Vector3(0, -2.5f, 0),
+            Power = VehiclePower.Manual(2),
+            // Past any runner's: its pusher's legs set its pace (the framework's walking seats).
+            TopSpeed = 150,
+            MaxSteer = 0.45f,
+            Braking = 30,
+            Ground = new GroundResponse(
+            [
+                .. Enum.GetValues<Meitou.Data.World.GroundType>().Take(GroundResponse.Count)
+                    .Select(type => rolling[type] with { Rolling = MathF.Min(rolling[type].Rolling, 0.07f) }),
+            ]),
+            Parts = [new VehiclePart("meitou_cart_body.mesh")],
+            Wheels =
+            [
+                front, front with { Mount = front.Mount with { X = -casterX }, Mirrored = true },
+                big, big with { Mount = big.Mount with { X = -wheelX }, Mirrored = true },
+            ],
+            Seats = [new SeatDefinition(new Vector3(0, ground, -13 - 3.6f)) { Name = "Push", Driver = true, Walks = true }],
+            Inventory = new InventoryDefinition(20, 20),
+            Horn = null,
+        };
+    }
 
     /// <summary>
-    /// The shared frame: its box, mass and centre of mass.
+    /// The Rickshaw: a carriage on two tall wheels pulled by a team of up to four, 1.5 m wide and 5 m long with its pulling frame
+    /// (art/build_rickshaw.py makes the meshes and has these numbers). Four walking seats (the framework's) in two lanes of two between
+    /// the frame's poles, behind its front and its middle bar (nobody behind the one by the footboard), any of them
+    /// driving it where it is told: they are its engine, each adding its strength's work, and it goes no faster than the slowest of them runs. Twice a
+    /// pedaller's work each, as the Cart's pusher: four of strength 100 make 3.2 kW (4.3 hp), under a third of the weakest car
+    /// engine's 11 kW, on a fifth of its mass; four of strength 40 make 1.6 kW, one alone 0.4. It rides on its
+    /// two wheels (driven: where the pull goes) and, at the front, on its team: two wheels that are not drawn stand for them and steer
+    /// it (a turning circle of about 6.8 m). One attachment, never none: the Seat (a cushioned bench under a hood for one, not held in)
+    /// or the Cargo (a 35 by 35 inventory, stacking). A paper lantern by its footboard.
+    /// </summary>
+    static VehicleDefinition Rickshaw(string id, string name)
+    {
+        const float ground = -8, radius = 5.5f, wheelX = 7.4f, axleZ = -18, lane = 3.1f, floor = -1.6f;
+        const float travel = 1.5f, drop = travel * 0.6f;
+        float[] rows = [19, 7];
+        string[] rowNames = ["front", "back"];
+        var big = new WheelDefinition(new Vector3(wheelX, ground + radius + drop, axleZ), radius)
+        {
+            Travel = travel, Frequency = 3, Damping = 0.5f, Driven = true, Mesh = "meitou_rickshaw_wheel.mesh",
+        };
+        // The team at the front, as two wheels under its first row: they carry the frame and turn it.
+        var team = new WheelDefinition(new Vector3(lane, ground + 3 + drop, rows[0]), 3) { Travel = travel, Frequency = 3, Damping = 0.5f, Steers = true };
+        var rolling = GroundResponse.Default;
+        return new(id)
+        {
+            Name = name,
+            Size = new Vector3(15, 12, 50),
+            Mass = 110,
+            DesignLoad = 120,
+            Health = 350,
+            CentreOfMass = new Vector3(0, -4, -13),
+            Power = VehiclePower.Manual(2),
+            // Past any runner's: its team's legs set its pace.
+            TopSpeed = 150,
+            MaxSteer = 0.5f,
+            Braking = 30,
+            Ground = new GroundResponse(
+            [
+                .. Enum.GetValues<Meitou.Data.World.GroundType>().Take(GroundResponse.Count)
+                    .Select(type => rolling[type] with { Rolling = MathF.Min(rolling[type].Rolling, 0.07f) }),
+            ]),
+            Parts = [new VehiclePart("meitou_rickshaw_body.mesh")],
+            Wheels =
+            [
+                team, team with { Mount = team.Mount with { X = -lane } },
+                big, big with { Mount = big.Mount with { X = -wheelX }, Mirrored = true },
+            ],
+            Seats =
+            [
+                .. rows.SelectMany((z, row) => new[]
+                {
+                    new SeatDefinition(new Vector3(-lane, ground, z)) { Name = $"Pull: {rowNames[row]} left", Walks = true, Driver = row == 0 },
+                    new SeatDefinition(new Vector3(lane, ground, z)) { Name = $"Pull: {rowNames[row]} right", Walks = true, Side = 1 },
+                }),
+            ],
+            Points =
+            [
+                new AttachmentPoint("carriage")
+                {
+                    Name = "Carriage",
+                    Required = true,
+                    Attachments =
+                    [
+                        new AttachmentDefinition("seat")
+                        {
+                            Name = "Seat",
+                            Mass = 25,
+                            Parts = [new VehiclePart("meitou_rickshaw_seat.mesh")],
+                            Seats = [new SeatDefinition(new Vector3(0, floor, -21)) { Name = "Passenger", Secured = false }],
+                        },
+                        new AttachmentDefinition("cargo")
+                        {
+                            Name = "Cargo",
+                            Mass = 40,
+                            Parts = [new VehiclePart("meitou_rickshaw_cargo.mesh")],
+                            Inventory = new InventoryDefinition(35, 35),
+                        },
+                    ],
+                },
+            ],
+            Lights = [Lantern(new Vector3(-5.6f, 6.8f, -11.1f))],
+            Horn = null,
+        };
+    }
+
+    /// <summary>
+    /// The Rat's frame: its box, mass and centre of mass.
     /// </summary>
     static VehicleDefinition Frame(string id, string name, VehiclePower power) => new(id)
     {

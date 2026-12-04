@@ -20,7 +20,25 @@ while the driver sits in, switched off or back to auto from the vehicle's menu.
 The Rat (a two-stroke's expansion chambers along its sides, their stingers up and back), the Geep (a tailpipe under its back, through a
 muffler), the Puma (a pipe a bank, out under the rear bumper), the Mule (a pipe out under its right side behind the cab), the Dromedary (two stacks at its cabin's back corners) and the boats (a pipe over the Goby's and the Cod's engines, a stack at the Pelican's station, the Dogfish's funnel, two stacks up the Dugong's tower) smoke from their exhausts while their engine runs (the framework's
 `Exhausts`), as their engine's kind smokes: bluish, light, or dark and puffing.
-- **Cart** (`meitou-cart`): a pedal cart driven by its rider's strength (a stand-in box model).
+- **Cart** (`meitou-cart`): a hand cart, 0.9 m wide and 1.6 m long, pushed by its bar: a plank tray on a timber frame, two spoked
+  wheels with iron tyres under its back, two iron casters under its nose, a lashed load. It drives as the cars do, on its pusher's
+  strength (twice a pedaller's power for it: how fast it gets going and what it hauls) and at most as fast as its pusher runs now
+  (the game's own running speed: athletics, what they carry, their injuries): the big wheels are the driven ones, the casters steer, its turning
+  circle is about 1.8 m in radius. Its only seat is a walking one (the framework's
+  [Walking seats](../MeitouVehicleFramework/README.md#walking-seats)): whoever takes the bar walks behind it. Narrow wheels: no
+  ground rolls harder for it than 0.07. A 20 by 20 inventory, stacking; 45 kg, 200 health; no parts, no horn.
+- **Rickshaw** (`meitou-rickshaw`): a carriage pulled by a team of up to four, 1.5 m wide and 5 m long with its pulling frame: a
+  lacquered tub on two tall spoked wheels with mudguards, a footboard, a paper lantern on a post (lit at night with its driver in),
+  and ahead of it three bamboo poles with three crossbars: two lanes, a puller in each behind the front bar and behind the middle
+  one, walking between two poles (the framework's [Walking seats](../MeitouVehicleFramework/README.md#walking-seats); a move order to
+  any of them drives it, the front row is taken first; nobody walks behind the bar by the footboard). The team is its engine: each
+  adds its strength's work (twice a pedaller's, as the Cart's pusher), and it goes no faster than the slowest of them runs now (the
+  game's own running speed: athletics, what they carry, their injuries). Four of strength 100 make 3.2 kW (4.3 hp), under a third of
+  the Rat's weakest engine (11 kW) on a fifth of its mass, so it gets going briskly and hauls well but tops out at a runner's pace
+  (the Rat's is 75 km/h and up); four of strength 40 make 1.6 kW, one alone 0.4. It rides on its two wheels and, at the front, on
+  its team (two wheels that are not drawn stand for them and steer it; a turning circle of about 6.8 m in radius). One attachment,
+  never none: **Seat** (the default: a cushioned bench under a folding hood of straw mat for one, not held in; 25 kg) or **Cargo**
+  (lacquered chests, sacks and jars under ropes: a 35 by 35 inventory, stacking; 40 kg). 110 kg, 350 health; no parts, no horn.
 - **Goby** (`meitou-goby`): a 5.5 m flat-bottomed plank skiff patched with steel, a fast scout. A bench for two behind a console (a bare
   windshield frame), a 5 by 5 inventory without stacking, a scrap engine clamped on the transom; ahead of the console one attachment
   (2 seats: a second bench; Cargo boxes: a 20 by 20 inventory, stacking).
@@ -57,7 +75,7 @@ muffler), the Puma (a pipe a bank, out under the rear bumper), the Mule (a pipe 
   15 by 15 inventory, stacking; 450 kg). 2450 kg with its stock engine, which lifts 3760 kg at most: bare with three aboard it climbs
   about 4.7 m/s; with every attachment and three armoured riders (3683 kg) about 1 m/s at full lift, and a little more load (or the
   armour) keeps it on the ground until its parts are upgraded.
-- **Kayak** (`meitou-kayak`), **Dromedary** (`meitou-dromedary`, the land barge) and **Pelican** (`meitou-pelican`, the landing craft: an
+- **Kayak** (`meitou-kayak`, a 4 m skin-on-frame kayak for one, paddled by its rider's strength, no inventory), **Dromedary** (`meitou-dromedary`, the land barge) and **Pelican** (`meitou-pelican`, the landing craft: an
   open armoured station across its stern under an awning, the coxswain seated in it).
   The Dromedary's 13.8 m ramp is stowed under its deck: lowered, the gate across the stern sinks, the plate slides out of a slot in the
   stern and tilts to the ground while the hull kneels 35 cm (about 15 degrees on flat ground, at most 26 over a dip; the framework's sliding
@@ -90,7 +108,7 @@ and 10 cm more.
 
 Attachments weigh (the framework's attachment `Mass`) 20 kg a seat and 50 kg a turret with its gunner's seat: the Rat's 2 seats 40 kg, its
 turret 50, its trunk 30; the Puma's 4 seats 80 kg, its 2 turrets 100, its cargo racks 100; the Mule's covered bed 1200 kg, its passenger box 1400, its gun platform 2200 (a truck's bodies). The springs, brakes and buoyancy are set for a
-`DesignLoad` (the framework's [Load](../MeitouVehicleFramework/README.md#load)) of one rider with their gear (100 kg) on the cars, the Cart
+`DesignLoad` (the framework's [Load](../MeitouVehicleFramework/README.md#load)) of one rider with their gear (100 kg) on the cars
 and the Kayak, 600 kg on the Mule (its crew and some gear), 2 t on the Dromedary and 600 kg on the Pelican, 300 kg on the Goby, 800 on the
 Cod, 2 t on the Dogfish and 8 t on the Dugong. A light open boat sinks fast under more (the buoyancy is a spring through the design mass at
 the draft), and the water is drawn inside a hull whose floor is under it: the Goby's and the Cod's floors are over the water with a full
@@ -116,13 +134,13 @@ The off-road tyres hold sand at 0.75 with 0.06 rolling resistance (stock: 0.58 a
 In a convoy at sea (the framework's [Columns](../MeitouVehicleFramework/README.md#columns), at sea) the Pelican and the Dugong are
 carriers, the Dogfish is a medium hull and the Kayak, the Goby and the Cod are small ones (`WaterHull.Class`).
 
-The framework's `vehicle-spawn <rat|geep|puma|mule|cart|kayak|dromedary|pelican|goby|cod|dogfish|dugong|fly|firefly>` and `vehicle-recover [vehicle]` spawn and move them
-([Dev tools](../MeitouVehicleFramework/README.md#dev-tools)). Seats are named (Driver, Passenger, Paddler) and taken in that order. The Rat and the Geep drive their rear wheels (or all four, picked), the Puma its rear ones, the Mule its rear ones (or all four, picked); the four
+The framework's `vehicle-spawn <rat|geep|puma|mule|cart|rickshaw|kayak|dromedary|pelican|goby|cod|dogfish|dugong|fly|firefly>` and `vehicle-recover [vehicle]` spawn and move them
+([Dev tools](../MeitouVehicleFramework/README.md#dev-tools)). Seats are named (Driver, Passenger, Paddler; the Cart's is Push, the Rickshaw's Pull and their places) and taken in that order. The Rat and the Geep drive their rear wheels (or all four, picked), the Puma its rear ones, the Mule its rear ones (or all four, picked); the four
 hit the characters they run into (`CharacterImpacts`: 120 blunt and 15 cut for a 1000 kg, 10 m/s hit, scaled by mass and speed); the Cart
 and the Kayak pass through them.
 The Rat, the Geep, the Puma and the Dromedary have a driveshaft and a differential on each axle in their meshes; the game draws the drive
 axles (the framework's `Drivetrain`: black rods 5 cm thick, the Dromedary's 20 cm) from the differentials to the wheels, following their
-travel. The Cart's come from under its box.
+travel.
 
 Build: `./build.sh build`. `./build.sh` also installs into `$KENSHI_PATH/mods/MadBeep/` and enables the mod in `mods.cfg`;
 `./build.sh release` writes a zip to `dist/`. Build the engine first (`meitou`). Defaults and overrides are listed at the top of `build.sh`.
@@ -130,7 +148,9 @@ Build: `./build.sh build`. `./build.sh` also installs into `$KENSHI_PATH/mods/Ma
 Layout: `src/MadBeep/` (code), `mod/` (installed as is: manifest, `MadBeep.mod`, meshes, materials, textures), `art/` (asset sources and generators).
 
 Art:
-- `art/make_assets.py`: the cart's box meshes, flat textures and their material; the drivetrain's black rod (`meitou_drivetrain_rod.mesh`); also the Ogre `.mesh` writer the buggy build uses.
+- `art/make_assets.py`: the drivetrain's black rod (`meitou_drivetrain_rod.mesh`); also the Ogre `.mesh` writer the Blender scripts use.
+- `art/build_cart.py`: the Cart, drawn as the boats are (boatkit's materials), the same arguments; writes the body with its load and
+  the wheel and the caster; `--preview` renders it with a standing dummy behind its bar.
 - `art/blendkit.py`: the shared Blender helpers (primitives in vehicle space, tiled materials, unwrap, bake, Ogre export, previews).
 - `art/build_rat.py`: the Rat (4.4 m, a short bonnet, two headlamps on stalks on it) and its attachments' meshes (the second row; the gunner's seat and the turret platform), in Blender
   headless, drawn like the barge (below: game textures, vertex shading), the frame drawn at 3.4 m and stretched ahead of the dash and behind
@@ -142,8 +162,8 @@ Art:
 - `art/build_puma.py`: the Puma (4.7 m), drawn as the Geep is, the same arguments; writes the body, the stock and off-road wheels and
   the suspensions' axles and the attachments' meshes (bed seats, cargo racks, turret pedestals); `--preview` renders each attachment and the off-road wheels.
 - `art/build_mule.py`: the Mule (7.8 m), drawn as the Puma is, the same arguments; writes the body (cab and bare frame), the stock and
-  off-road wheels, the suspensions' axles and the attachments' meshes (covered bed, passenger box, gun platform); its tarp is the kayak's
-  patched hide texture; `--preview` renders each attachment and the off-road parts.
+  off-road wheels, the suspensions' axles and the attachments' meshes (covered bed, passenger box, gun platform); its tarp is the mod's
+  patched hide texture (`art/textures/hide.png`); `--preview` renders each attachment and the off-road parts.
 - `art/boatkit.py`: the boats' shared helpers on blendkit: a hard-chine hull lofted from cross-sections as a thick shell (`Hull`: the
   planking, transoms, boards and decks fitted inside it, plates and rails on it), the materials the boats share (the game's boards for
   planking, cloth for a straw mat, riveted plating, grey paint, galvanised sheet), deckhouses of bare window frames, guard rails, gun tubs,
@@ -166,9 +186,13 @@ Art:
   blades, a mesh for each side's turret pylon, the cargo, the armour plates and `meitou_firefly.material`. It checks on every build
   that nothing stands in the seven seated characters' spaces, the rotors' discs or the ground; `--preview` renders the stock machine
   from all sides, the cabin with seated dummies, and the full fit with the upgrades.
-- `art/build_kayak.py`: the kayak (lofted hide hull, cockpit rim and cover, deck lines, bundle, paddle), the same arguments.
-  It models the body and one wheel from primitives in the vehicle's space, tiles `art/textures/*.png` over the parts by box projection, and bakes
-  each mesh's atlas (colour x ambient occlusion; alpha = shininess, which the game's object shader reads from a diffuse map's alpha).
+- `art/build_rickshaw.py`: the Rickshaw, drawn as the Cart is, the same arguments; writes the body with its pulling frame, the wheel
+  and the attachments' meshes (seat with its hood, cargo); `--preview` renders it with four standing dummies in its lanes and a seated
+  one, and the cargo.
+- `art/build_kayak.py`: the kayak, drawn as the boats are (the game's leather, cloth and timber tiled; the mod's rope and leather for
+  its lines): hide over a hard-chine frame with raked ends and stem posts, a foredeck rising to a tilted coaming with a spray cover,
+  seams, deck lines, a bundle, sewn patches; no paddle (the game has no paddling animation); `--preview` renders it in its water with a
+  seated dummy. The rider's clip sits its body about half a metre behind the seat's point.
 - `art/textures/*.txt`: the prompts the textures were generated from (Kroma-Turbo, 1024²).
 - `art/build_dromedary.py`: the Dromedary (land barge), drawn with the game's own building textures and their normal maps (no bake): each part tiled at the
   texture's size along its face's axis (`blendkit.project`), with tangents, one submesh per material, ambient occlusion baked into the vertex
