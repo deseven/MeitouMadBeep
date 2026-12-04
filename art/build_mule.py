@@ -6,12 +6,12 @@ bumper; a three-seat cab with a split windshield (empty frames, no glass); behin
 
 Drawn as the Puma is (blendkit's tiled export: the game's building textures tiled over the parts, ambient occlusion and grime in the vertex
 colours; the tyres and the seats are the mod's own rubber and leather). Writes meitou_mule_body.mesh, meitou_mule_wheel.mesh,
-meitou_mule_wheel_offroad.mesh, the suspensions' meitou_mule_axles.mesh and meitou_mule_axles_lifted.mesh, the attachments'
+meitou_mule_wheel_offroad.mesh, the rear twins meitou_mule_wheel_twin.mesh and meitou_mule_wheel_twin_offroad.mesh, the suspensions' meitou_mule_axles.mesh and meitou_mule_axles_lifted.mesh, the attachments'
 meitou_mule_cargo.mesh (a covered bed), meitou_mule_bus.mesh (a windowed box of seats) and meitou_mule_turrets.mesh (a fortified,
 stepped platform of three turret pedestals), and meitou_mule.material.
 
 Geometry is drawn in the game's vehicle space (units of 10 cm; x across, -x the driver's side, y up, z forward), its length centred on the
-origin (the physics box's middle): the box is 24 by 10 by 78, the wheels at rest at (+-WHEEL_X, -3, FRONT_Z) and (+-WHEEL_X, -3, REAR_Z)
+origin (the physics box's middle): the box is 24 by 10 by 78, the wheels at rest at (+-WHEEL_X, -3, FRONT_Z) and, twins, (+-REAR_X, -3, REAR_Z)
 (LIFT lower on the lifted suspension), radius 5, so the ground at rest is at y -8. The cab's bench has its cushions' tops at SEAT_TOP and their
 middles at SEAT_Z; the attachments' floor tops are at BED_TOP from BED_FRONT to BED_BACK. MadBeepMod's positions are these.
 Blender gets (-x, z, y).
@@ -27,7 +27,13 @@ from blendkit import (OUT_DIR, PREVIEW, B, bake_vertex_ao, box, cylinder, export
                       write_tiled_materials)
 
 WHEEL_RADIUS, WHEEL_WIDTH = 5.0, 3.2
-WHEEL_X, FRONT_Z, REAR_Z = 9.4, 25.0, -18.0
+WHEEL_X, FRONT_Z, REAR_Z = 10.0, 25.0, -18.0
+# The rear wheels are twins: each pair's middle across (MadBeepMod's rear wheels), one tyre's width and the gap between the two.
+REAR_X, TWIN_WIDTH, TWIN_GAP = 8.9, 2.9, 0.3
+# The bigger engines' exhaust stack behind the cab's right corner: its middle (x, z) and its tip's height (MadBeepMod's exhaust outlet with
+# them: the tip, pointing up and back).
+STACK_X, STACK_Z, STACK_TOP = 9.4, 1.3, 24.0
+TWIN_HALF = TWIN_WIDTH + TWIN_GAP / 2
 # The frame rails' middles across and their top; the front bumper's face and the frame's back end.
 RAIL_X, RAIL_TOP, NOSE_Z, TAIL_Z = 4.6, 3.0, 39.0, -38.8
 # The bonnet: its half width, its top at the cowl and at the grille, the grille's face; the cowl (the cab's front).
@@ -74,9 +80,9 @@ def chassis(m, add):
         add(box(f"cross{i}", (-RAIL_X, 0.4, z - 0.4), (RAIL_X, 2.6, z + 0.4), m["dark"], 0.08))
     # The rear mudguards: an arc of plate over each rear wheel, held off the rail by two brackets.
     for side in (-1, 1):
-        arc(add, f"guard{side}", side, WHEEL_X - 1.9, WHEEL_X + 1.9, REAR_Z, WHEEL_RADIUS + 0.9, 30, 150, m["rust"] if side < 0 else m["salvage"])
+        arc(add, f"guard{side}", side, REAR_X - TWIN_HALF - 0.3, REAR_X + TWIN_HALF + 0.3, REAR_Z, WHEEL_RADIUS + 0.9, 30, 150, m["rust"] if side < 0 else m["salvage"])
         for dz in (-3.0, 3.0):
-            add(tube(f"guard_arm{side}{dz}", [(side * (RAIL_X + 0.5), 1.5, REAR_Z + dz), (side * (WHEEL_X - 1.6), 2.4, REAR_Z + dz * 1.15)], 0.2,
+            add(tube(f"guard_arm{side}{dz}", [(side * (RAIL_X + 0.5), 1.5, REAR_Z + dz), (side * (REAR_X - TWIN_HALF + 0.2), 2.4, REAR_Z + dz * 1.15)], 0.2,
                      m["dark"]))
     # The fuel tank hung under the left rail, the battery and tool box under the right one, between the cab and the rear wheels.
     add(cylinder("tank", (-7.6, -0.2, -4.0), 2.0, 9.0, m["paint"], axis="z", segments=20, bevel=0.3))
@@ -448,6 +454,43 @@ def build_turrets(m):
     return parts
 
 
+def build_engine(m, turbo):
+    """What shows of a bigger engine (the V8s): an exhaust stack up the cab's back corner in a perforated heat shield, its tip cut on a
+    slant, and an oil-bath air cleaner on the bonnet's right side piped into it. The turbo one adds the blower on the bonnet's left side with
+    its pipe forward to an intercooler before the grille."""
+    parts = []
+    add = parts.append
+    x, z = STACK_X, STACK_Z
+    add(tube("stack_feed", [(5.8, -1.4, 4.0), (x, -1.0, 2.6), (x, 1.0, z)], 0.4, m["dark"]))
+    add(tube("stack", [(x, 1.0, z), (x, STACK_TOP - 0.6, z), (x, STACK_TOP, z - 0.5)], 0.45, m["rust"], sides=12))
+    add(cylinder("stack_shield", (x, 11.5, z), 0.75, 9.0, m["steel"], axis="y", segments=14, bevel=0.1))
+    for y in (7.4, 15.6):
+        add(torus(f"stack_clamp{y}", (x, y, z), 0.78, 0.1, m["dark"], axis="y", segments=14))
+        add(box(f"stack_bracket{y}", (x - 0.3, y - 0.2, z), (x + 0.3, y + 0.2, CAB_BACK + 0.1), m["dark"], 0.03))
+    ax, ay, az = BONNET_X + 1.5, 8.2, 22.0
+    add(cylinder("cleaner", (ax, ay, az), 1.3, 2.6, m["patch"], axis="y", segments=18, bevel=0.2))
+    add(cylinder("cleaner_lid", (ax, ay + 1.5, az), 1.45, 0.4, m["steel"], axis="y", segments=18, bevel=0.1))
+    add(cylinder("cleaner_cap", (ax, ay + 1.9, az), 0.4, 0.5, m["chrome"], axis="y", segments=10, bevel=0.08))
+    add(tube("cleaner_pipe", [(ax, ay - 0.6, az), (BONNET_X + 0.6, ay - 1.0, az), (BONNET_X - 0.2, ay - 1.0, az)], 0.4, m["dark"]))
+    add(box("cleaner_bracket", (BONNET_X, ay - 1.6, az - 0.4), (ax, ay - 1.3, az + 0.4), m["dark"], 0.04))
+    if turbo:
+        tx, ty, tz = -BONNET_X - 0.9, 8.6, 24.0
+        add(cylinder("turbo", (tx, ty, tz), 1.1, 0.9, m["steel"], axis="z", segments=18, bevel=0.2))
+        add(cylinder("turbo_hot", (tx, ty, tz - 0.9), 0.95, 0.9, m["rust"], axis="z", segments=18, bevel=0.2))
+        add(cylinder("turbo_mouth", (tx, ty, tz + 0.7), 0.6, 0.6, m["dark"], axis="z", segments=12, bevel=0.05))
+        add(tube("turbo_in", [(-BONNET_X + 0.2, ty - 0.6, tz - 0.9), (tx, ty - 0.2, tz - 0.9)], 0.35, m["rust"]))
+        add(tube("turbo_out", [(tx, ty + 1.0, tz), (tx, ty + 1.3, tz + 4.0), (-5.6, 6.5, GRILLE_Z + 0.2), (-4.4, 5.0, GRILLE_Z + 1.2)], 0.4, m["steel"]))
+        add(box("cooler", (-4.6, 2.2, GRILLE_Z + 0.9), (4.6, 5.6, GRILLE_Z + 1.7), m["steel"], 0.1))
+        for i in range(9):
+            fx = -4.0 + i
+            add(box(f"cooler_fin{i}", (fx - 0.12, 2.5, GRILLE_Z + 1.7), (fx + 0.12, 5.3, GRILLE_Z + 1.85), m["dark"], 0.0))
+        add(tube("cooler_back", [(4.4, 5.0, GRILLE_Z + 1.2), (5.6, 6.5, GRILLE_Z + 0.2), (BONNET_X + 0.3, 7.4, 30.0), (BONNET_X - 0.3, 7.4, 28.0)], 0.4,
+                 m["steel"]))
+        for sx in (-1, 1):
+            add(tube(f"cooler_stay{sx}", [(sx * 3.8, 2.3, GRILLE_Z + 1.3), (sx * 3.8, 1.0, NOSE_Z - 0.6)], 0.15, m["dark"]))
+    return parts
+
+
 def build_axles(m, lifted):
     """The suspension: a differential at each axle at the wheels' rest height (LIFT lower when lifted; the game draws the drive axles from
     their middles to the wheels), the driveshafts from a transfer box, a leaf spring pack under each rail at each axle with its hangers, and a
@@ -468,7 +511,9 @@ def build_axles(m, lifted):
                 add(box(f"block{side}{z}", (side * RAIL_X - 0.55, y - 0.5, z - 1.2), (side * RAIL_X + 0.55, 0.0, z + 1.2), m["patch"], 0.05))
             shocks = ((1.4, 0.32), (-1.4, 0.32)) if lifted else ((1.4, 0.3),)
             for dz, r in shocks:
-                top, bottom = (side * (RAIL_X + 1.0), 2.4, z + dz), (side * (RAIL_X + 2.2), y, z + dz * 0.6)
+                # The rear ones stand inboard of the rails: the twin wheels fill the space outside them.
+                tx, bx = (RAIL_X + 1.0, RAIL_X + 2.2) if z == FRONT_Z else (RAIL_X - 1.0, RAIL_X - 1.5)
+                top, bottom = (side * tx, 2.4, z + dz), (side * bx, y, z + dz * 0.6)
                 add(tube(f"shock{side}{z}{dz}", [top, bottom], r, m["dark"]))
                 add(tube(f"shock_body{side}{z}{dz}", [top, ((top[0] + bottom[0]) / 2, (top[1] + y) / 2 + 0.3, z + dz * 0.8)], r + 0.2,
                          m["patch"] if lifted else m["steel"]))
@@ -482,34 +527,44 @@ def build_axles(m, lifted):
 
 # --- the wheels ---------------------------------------------------------------------------------------------------------------------------
 
-def build_wheel(m, offroad):
-    """One wheel centred on the origin, its axle along x: a truck's tyre with ribs round it, or a knobby off-road one with chevron lugs; a
-    dished steel disc painted red long ago, a ring of holes in it, a hub with its studs."""
+def build_wheel(m, offroad, width=WHEEL_WIDTH, dx=0.0, tag="", faces=(-1, 1)):
+    """One wheel centred on the origin (dx along its axle from it), its axle along x: a truck's tyre with ribs round it, or a knobby off-road
+    one with chevron lugs; a dished steel disc painted red long ago, a ring of holes in it, a hub with its studs, on each of its faces."""
     core = WHEEL_RADIUS - (0.55 if offroad else 0.05)
-    parts = [cylinder("tyre", (0, 0, 0), core, WHEEL_WIDTH, m["rubber"], axis="x", segments=36, bevel=0.7)]
+    parts = [cylinder(f"tyre{tag}", (dx, 0, 0), core, width, m["rubber"], axis="x", segments=36, bevel=0.7)]
     if offroad:
+        reach = width / 2 - 0.1
         for i in range(22):
             for row, side in enumerate((-1, 1)):
                 a = 2 * math.pi * (i + 0.5 * row) / 22
-                lug = box(f"lug{i}_{row}", (min(0, side * 1.5), -0.6, -0.6), (max(0, side * 1.5), 0.6, 0.6), m["rubber"], 0.15)
-                lug.location = B((0, math.cos(a) * core, math.sin(a) * core))
+                lug = box(f"lug{tag}{i}_{row}", (min(0, side * reach), -0.6, -0.6), (max(0, side * reach), 0.6, 0.6), m["rubber"], 0.15)
+                lug.location = B((dx, math.cos(a) * core, math.sin(a) * core))
                 lug.rotation_euler = (-a, math.radians(12 * side), 0)
                 parts.append(lug)
     else:
-        for x in (-0.7, 0.7):
-            parts.append(torus(f"groove{x}", (x, 0, 0), WHEEL_RADIUS - 0.02, 0.14, m["dark"], axis="x", segments=36))
-    for side in (-1, 1):
-        x = side * (WHEEL_WIDTH / 2 - 0.15)
-        parts.append(torus(f"rim{side}", (x, 0, 0), 3.0, 0.3, m["patch"], axis="x", segments=28))
-        parts.append(cylinder(f"disc{side}", (side * (WHEEL_WIDTH / 2 - 0.5), 0, 0), 2.9, 0.4, m["patch"], axis="x", segments=28, bevel=0.1))
-        parts.append(cylinder(f"hub{side}", (x, 0, 0), 1.2, 0.9, m["dark"], axis="x", segments=14, bevel=0.15))
+        for x in (-0.22 * width, 0.22 * width):
+            parts.append(torus(f"groove{tag}{x}", (dx + x, 0, 0), WHEEL_RADIUS - 0.02, 0.14, m["dark"], axis="x", segments=36))
+    for side in faces:
+        x = dx + side * (width / 2 - 0.15)
+        parts.append(torus(f"rim{tag}{side}", (x, 0, 0), 3.0, 0.3, m["patch"], axis="x", segments=28))
+        parts.append(cylinder(f"disc{tag}{side}", (dx + side * (width / 2 - 0.5), 0, 0), 2.9, 0.4, m["patch"], axis="x", segments=28, bevel=0.1))
+        parts.append(cylinder(f"hub{tag}{side}", (x, 0, 0), 1.2, 0.9, m["dark"], axis="x", segments=14, bevel=0.15))
         for i in range(6):
             a = 2 * math.pi * i / 6
-            parts.append(cylinder(f"hole{side}{i}", (side * (WHEEL_WIDTH / 2 - 0.3), math.cos(a) * 2.0, math.sin(a) * 2.0), 0.5, 0.12,
+            parts.append(cylinder(f"hole{tag}{side}{i}", (dx + side * (width / 2 - 0.3), math.cos(a) * 2.0, math.sin(a) * 2.0), 0.5, 0.12,
                                   m["dark"], axis="x", segments=10, bevel=0.0))
             b = a + math.pi / 6
-            parts.append(cylinder(f"stud{side}{i}", (side * (WHEEL_WIDTH / 2 + 0.2), math.cos(b) * 0.9, math.sin(b) * 0.9), 0.17, 0.4,
+            parts.append(cylinder(f"stud{tag}{side}{i}", (dx + side * (width / 2 + 0.2), math.cos(b) * 0.9, math.sin(b) * 0.9), 0.17, 0.4,
                                   m["chrome"], axis="x", segments=6, bevel=0.0))
+    return parts
+
+
+def build_twin(m, offroad):
+    """A rear pair on one hub, centred on the origin: two narrower tyres side by side, each showing its disc on its outer face, and the
+    axle's end between them."""
+    off = (TWIN_WIDTH + TWIN_GAP) / 2
+    parts = build_wheel(m, offroad, TWIN_WIDTH, -off, "a", faces=(-1,)) + build_wheel(m, offroad, TWIN_WIDTH, off, "b", faces=(1,))
+    parts.append(cylinder("spacer", (0, 0, 0), 2.2, TWIN_GAP + 1.4, m["dark"], axis="x", segments=20, bevel=0.1))
     return parts
 
 
@@ -608,14 +663,17 @@ def main():
     bake_vertex_ao(body)
     used = export_tiled(body, prefix, os.path.join(OUT_DIR, "meitou_mule_body.mesh"), grime)
     wheels = {}
-    for name, offroad in (("meitou_mule_wheel", False), ("meitou_mule_wheel_offroad", True)):
-        wheel = join(name, build_wheel(m, offroad))
+    for name, build in (("meitou_mule_wheel", lambda: build_wheel(m, False)), ("meitou_mule_wheel_offroad", lambda: build_wheel(m, True)),
+                        ("meitou_mule_wheel_twin", lambda: build_twin(m, False)),
+                        ("meitou_mule_wheel_twin_offroad", lambda: build_twin(m, True))):
+        wheel = join(name, build())
         bake_vertex_ao(wheel)
         used += export_tiled(wheel, prefix, os.path.join(OUT_DIR, name + ".mesh"))
         wheels[name] = wheel
     extras = {}
     for name, build in (("meitou_mule_axles", lambda m: build_axles(m, False)), ("meitou_mule_axles_lifted", lambda m: build_axles(m, True)),
-                        ("meitou_mule_cargo", build_cargo), ("meitou_mule_bus", build_bus), ("meitou_mule_turrets", build_turrets)):
+                        ("meitou_mule_cargo", build_cargo), ("meitou_mule_bus", build_bus), ("meitou_mule_turrets", build_turrets),
+                        ("meitou_mule_v8", lambda m: build_engine(m, False)), ("meitou_mule_v8turbo", lambda m: build_engine(m, True))):
         extra = join(name, build(m))
         bake_vertex_ao(extra)
         used += export_tiled(extra, prefix, os.path.join(OUT_DIR, name + ".mesh"), grime)
@@ -627,16 +685,18 @@ def main():
         show_tints(m)
         render_setup()
         stock, offroad = wheels["meitou_mule_wheel"], wheels["meitou_mule_wheel_offroad"]
+        twins = {stock: wheels["meitou_mule_wheel_twin"], offroad: wheels["meitou_mule_wheel_twin_offroad"]}
         for label, shown, wheel, lifted in (("", None, stock, False), ("-cargo", "meitou_mule_cargo", stock, False),
                                             ("-bus", "meitou_mule_bus", stock, False), ("-turrets", "meitou_mule_turrets", stock, False),
-                                            ("-offroad", None, offroad, True)):
-            for ob in [stock, offroad, *extras.values()]:
+                                            ("-offroad", "meitou_mule_v8turbo", offroad, True)):
+            for ob in [*wheels.values(), *extras.values()]:
                 ob.hide_render = True
             axles = extras["meitou_mule_axles_lifted" if lifted else "meitou_mule_axles"]
             axles.hide_render = False
             if shown:
                 extras[shown].hide_render = False
-            copies = [place(wheel, (x, -3.0, z)) for x in (-WHEEL_X, WHEEL_X) for z in (FRONT_Z, REAR_Z)]
+            copies = ([place(wheel, (x, -3.0, FRONT_Z)) for x in (-WHEEL_X, WHEEL_X)]
+                      + [place(twins[wheel], (x, -3.0, REAR_Z)) for x in (-REAR_X, REAR_X)])
             for c in copies:
                 c.hide_render = False
                 if c.location.x > 0:   # game -x: the left side, mirrored as the game draws it

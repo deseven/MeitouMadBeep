@@ -53,9 +53,9 @@ static class VehicleParts
     public static OptionSlot[] Rat() =>
     [
         Slot("engine", "Engine",
-            Engine("single", "Rattler single", 11, 75, 35, 2400, 10000, EngineKind.TwoStrokeTwin),
-            Engine("twin", "Twin 2-stroke", 16.1f, 90, 55, 2200, 9500, EngineKind.TwoStrokeTwin),
-            Engine("blower", "Blower twin", 24, 105, 75, 2500, 10500, EngineKind.TwoStrokeTwin, turbo: true)),
+            Engine("single", "Rattler single", 11, 75, 35, 2400, 10000, EngineKind.TwoStrokeTwin, part: "meitou_rat_engine_single.mesh"),
+            Engine("twin", "Twin 2-stroke", 16.1f, 90, 55, 2200, 9500, EngineKind.TwoStrokeTwin, part: "meitou_rat_engine_twin.mesh"),
+            Engine("blower", "Blower twin", 24, 105, 75, 2500, 10500, EngineKind.TwoStrokeTwin, turbo: true, part: "meitou_rat_engine_blower.mesh")),
         Slot("drive", "Drive", Drive("rwd", "RWD", Rear), Drive("4x4", "4x4", _ => true)),
         Slot("suspension", "Suspension",
             Suspension("stock", "Stock", 0.6f),
@@ -63,7 +63,7 @@ static class VehicleParts
             Suspension("long", "Long-travel", 1.4f, frequency: 1.2f)),
         Slot("tyres", "Tires",
             Tyres("stock", "Stock"),
-            Tyres("offroad", "Sand paddles", OffRoad, kg: 40, steer: 0.85f)),
+            Tyres("offroad", "Sand paddles", OffRoad, kg: 40, steer: 0.85f, mesh: "meitou_rat_wheel_paddle.mesh", rear: "meitou_rat_wheel_rear_paddle.mesh")),
     ];
 
     /// <summary>
@@ -74,27 +74,27 @@ static class VehicleParts
         Slot("engine", "Engine",
             Engine("scrap", "Scrap inline-four", 28, 85, 95, 750, 6000, EngineKind.Inline4),
             Engine("rebored", "Rebored inline-four", 37.3f, 100, 110, 800, 6800, EngineKind.Inline4),
-            Engine("turbo", "Turbo inline-four", 50, 115, 125, 850, 7000, EngineKind.Inline4, turbo: true)),
+            Engine("turbo", "Turbo inline-four", 50, 115, 125, 850, 7000, EngineKind.Inline4, turbo: true, part: "meitou_geep_turbo.mesh")),
         Slot("drive", "Drive", Drive("rwd", "RWD", Rear), Drive("4x4", "4x4", _ => true)),
         Slot("suspension", "Suspension",
             Suspension("stock", "Stock", 0.6f),
             Suspension("offroad", "Off-road", 1)),
         Slot("tyres", "Tires",
             Tyres("stock", "Stock"),
-            Tyres("offroad", "Off-road", OffRoad, kg: 40, steer: 0.85f)),
+            Tyres("offroad", "Off-road", OffRoad, kg: 40, steer: 0.85f, mesh: "meitou_geep_wheel_offroad.mesh")),
     ];
 
     /// <summary>
-    /// The Puma's: a scrap V6, the big-block V8 or the V8 with a turbo (poor scrap engines: 70 to 110 kW); rear-wheel drive only; stock or lifted suspension (the
+    /// The Puma's: a scrap V6, the big-block V8 or the V8 with a turbo (poor scrap engines: 70 to 110 kW); rear-wheel drive or 4x4; stock or lifted suspension (the
     /// body 10 cm higher on longer, softer travel, with its own axles' mesh); stock street tyres or off-road ones (their own knobby mesh).
     /// </summary>
     public static OptionSlot[] Puma() =>
     [
         Slot("engine", "Engine",
             Engine("v6", "Scrap V6", 70, 70, 170, 700, 5000, EngineKind.V6),
-            Engine("v8", "Big-block V8", 90, 85, 250, 650, 5200, EngineKind.V8, louder: 2),
-            Engine("v8turbo", "Turbo V8", 110, 100, 285, 700, 5500, EngineKind.V8, turbo: true, louder: 3)),
-        Slot("drive", "Drive", Drive("rwd", "RWD", Rear)),
+            Engine("v8", "Big-block V8", 90, 85, 250, 650, 5200, EngineKind.V8, louder: 2, part: "meitou_puma_v8.mesh"),
+            Engine("v8turbo", "Turbo V8", 110, 100, 285, 700, 5500, EngineKind.V8, turbo: true, louder: 3, part: "meitou_puma_v8turbo.mesh")),
+        Slot("drive", "Drive", Drive("rwd", "RWD", Rear), Drive("4x4", "4x4", _ => true)),
         Slot("suspension", "Suspension",
             Ride("stock", "Stock", 1, 0, "meitou_puma_axles.mesh"),
             Ride("lifted", "Lifted", 1.5f, 1, "meitou_puma_axles_lifted.mesh", frequency: 1.2f)),
@@ -102,6 +102,11 @@ static class VehicleParts
             Tyres("stock", "Stock"),
             Tyres("offroad", "Off-road", OffRoad, kg: 60, steer: 0.85f, mesh: "meitou_puma_wheel_offroad.mesh")),
     ];
+
+    /// <summary>
+    /// The Mule's V8s breathe out of a stack up the cab's back right corner (art/build_mule.py), up and back.
+    /// </summary>
+    static readonly ExhaustPipe[] MuleStack = [new(new System.Numerics.Vector3(9.4f, 24, 0.8f), new System.Numerics.Vector3(0, 1, -0.4f))];
 
     /// <summary>
     /// The Mule's: a scrap V6, a big-block V8 or a turbo V8 (a medium truck's power for its 4 to 7 t); rear-wheel drive or all four; stock or
@@ -112,15 +117,15 @@ static class VehicleParts
     [
         Slot("engine", "Engine",
             Engine("v6", "Scrap V6", 110, 65, 400, 600, 3400, EngineKind.V6),
-            Engine("v8", "Big-block V8", 150, 75, 550, 550, 3200, EngineKind.V8, louder: 2),
-            Engine("v8turbo", "Turbo V8", 190, 85, 620, 600, 3400, EngineKind.V8, turbo: true, louder: 3)),
+            Engine("v8", "Big-block V8", 150, 75, 550, 550, 3200, EngineKind.V8, louder: 2, part: "meitou_mule_v8.mesh", exhausts: MuleStack),
+            Engine("v8turbo", "Turbo V8", 190, 85, 620, 600, 3400, EngineKind.V8, turbo: true, louder: 3, part: "meitou_mule_v8turbo.mesh", exhausts: MuleStack)),
         Slot("drive", "Drive", Drive("rwd", "RWD", Rear), Drive("awd", "AWD", _ => true)),
         Slot("suspension", "Suspension",
             Ride("stock", "Stock", 1, 0, "meitou_mule_axles.mesh"),
             Ride("offroad", "Off-road", 1.5f, 1.5f, "meitou_mule_axles_lifted.mesh", frequency: 1.2f)),
         Slot("tyres", "Tires",
             Tyres("stock", "Stock"),
-            Tyres("offroad", "Off-road", OffRoad, kg: 200, steer: 0.85f, mesh: "meitou_mule_wheel_offroad.mesh")),
+            Tyres("offroad", "Off-road", OffRoad, kg: 200, steer: 0.85f, mesh: "meitou_mule_wheel_offroad.mesh", rear: "meitou_mule_wheel_twin_offroad.mesh")),
     ];
 
     /// <summary>
@@ -132,8 +137,8 @@ static class VehicleParts
     [
         Slot("engine", "Engine",
             Engine("pump", "Pump diesel", 250, 25, 2000, 650, 2200, EngineKind.Diesel),
-            Engine("twin", "Twin diesel", 400, 32, 3000, 600, 2100, EngineKind.Diesel),
-            Engine("ship", "Ship diesel", 600, 40, 4500, 400, 1400, EngineKind.Diesel, louder: 3)),
+            Engine("twin", "Twin diesel", 400, 32, 3000, 600, 2100, EngineKind.Diesel, part: "meitou_dromedary_engine_twin.mesh"),
+            Engine("ship", "Ship diesel", 600, 40, 4500, 400, 1400, EngineKind.Diesel, louder: 3, part: "meitou_dromedary_engine_ship.mesh")),
         // Truck wheel formulas (wheels x driven wheels): all five axles (fewer could not move its mass).
         Slot("drive", "Drive", Drive("10x10", "10x10", _ => true)),
         Slot("suspension", "Suspension",
@@ -141,7 +146,7 @@ static class VehicleParts
             Suspension("heavy", "Heavy-duty", 1)),
         Slot("tyres", "Tires",
             Tyres("stock", "Stock"),
-            Tyres("balloon", "Balloon tyres", Balloon, kg: 600, steer: 0.85f)),
+            Tyres("balloon", "Balloon tyres", Balloon, kg: 600, steer: 0.85f, mesh: "meitou_dromedary_wheel_balloon.mesh")),
     ];
 
     /// <summary>
@@ -316,14 +321,18 @@ static class VehicleParts
     /// <summary>
     /// An engine of <paramref name="kw"/> kW for a top speed of <paramref name="kmh"/> km/h, weighing <paramref name="kg"/> kg on top of the
     /// chassis, idling at <paramref name="idle"/> rpm and running up to <paramref name="top"/>, sounding like <paramref name="kind"/>, with a
-    /// turbocharger's whistle or not, <paramref name="louder"/> dB louder than the vehicle's own engine sound.
+    /// turbocharger's whistle or not, <paramref name="louder"/> dB louder than the vehicle's own engine sound; <paramref name="part"/> is
+    /// the mesh of what shows of it on the body (null: nothing more than the body has) and <paramref name="exhausts"/> its own outlets
+    /// (null: the vehicle's).
     /// </summary>
     static VehicleOption Engine(string id, string name, float kw, float kmh, float kg, float idle, float top, EngineKind kind,
-        bool turbo = false, float louder = 0) => new(id)
+        bool turbo = false, float louder = 0, string? part = null, ExhaustPipe[]? exhausts = null) => new(id)
     {
         Name = name,
         Apply = d => d with
         {
+            Parts = part is null ? d.Parts : [.. d.Parts, new VehiclePart(part)],
+            Exhausts = exhausts ?? d.Exhausts,
             Power = VehiclePower.Engine(kw * 1000),
             TopSpeed = kmh * KmH,
             Mass = d.Mass + kg,
@@ -381,16 +390,18 @@ static class VehicleParts
 
     /// <summary>
     /// Tyres: their ground response (null: the vehicle's own), <paramref name="kg"/> kg more for the set, the steering lock times
-    /// <paramref name="steer"/> (heavier, wider tyres turn less far), and their own wheel mesh when given.
+    /// <paramref name="steer"/> (heavier, wider tyres turn less far), and their own wheel mesh when given (<paramref name="rear"/> the one
+    /// of the wheels that do not steer, when they are drawn differently: a truck's twins).
     /// </summary>
-    static VehicleOption Tyres(string id, string name, GroundResponse? ground = null, float kg = 0, float steer = 1, string? mesh = null) =>
+    static VehicleOption Tyres(string id, string name, GroundResponse? ground = null, float kg = 0, float steer = 1, string? mesh = null,
+        string? rear = null) =>
         new(id)
         {
             Name = name,
             Apply = d => d with
             {
                 Ground = ground ?? d.Ground, Mass = d.Mass + kg, MaxSteer = d.MaxSteer * steer,
-                Wheels = mesh is null ? d.Wheels : [.. d.Wheels.Select(w => w with { Mesh = mesh })],
+                Wheels = mesh is null ? d.Wheels : [.. d.Wheels.Select(w => w with { Mesh = w.Steers ? mesh : rear ?? mesh })],
             },
         };
 }

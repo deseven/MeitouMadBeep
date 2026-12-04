@@ -205,7 +205,9 @@ def stretch(parts, front_cut, front, rear_cut, rear, rigid_front=(), rigid_rear=
             move = whole if whole is not None else front if z > front_cut else -rear if z < rear_cut else 0.0
             v.co.y = z + move + centre
 
-def join(name, parts):
+def join(name, parts, angle=35, weighted=True):
+    """Joins parts into one mesh, smooth across edges flatter than angle degrees; with weighted its normals are weighted by face area, so a
+    flat face stays flat up to its bevel instead of bending toward it (not for a model of thin tubes and plates without bevels)."""
     bpy.ops.object.select_all(action="DESELECT")
     for ob in parts:
         ob.select_set(True)
@@ -215,7 +217,13 @@ def join(name, parts):
     ob = bpy.context.active_object
     ob.name = name
     bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
-    bpy.ops.object.shade_auto_smooth(angle=math.radians(35))
+    # The smoothing is a modifier the export does not read: applied here.
+    bpy.ops.object.shade_auto_smooth(angle=math.radians(angle))
+    bpy.ops.object.modifier_apply(modifier=ob.modifiers[-1].name)
+    if weighted:
+        mod = ob.modifiers.new("weighted", "WEIGHTED_NORMAL")
+        mod.keep_sharp = True
+        bpy.ops.object.modifier_apply(modifier=mod.name)
     return ob
 
 

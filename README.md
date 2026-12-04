@@ -1,21 +1,22 @@
 # MeitouMadBeep
 
 Example code mod for Meitou's vehicle framework (`../MeitouVehicleFramework/README.md`, a dependency). Its vehicles:
-- **Rat** (`meitou-rat`): a two-seat buggy with a 5 by 5 inventory and a bay behind its seats for one attachment (Trunk: the game's chest, a
+- **Rat** (`meitou-rat`): a two-seat dune buggy of welded tube and scrap sheet (a narrow front, a wide rear on fat tyres, an air-cooled twin in the open
+  behind the bay, a spare and a fuel can on its back, a scrap roof under a bar of dead spot lamps) with a 5 by 5 inventory and a bay behind its seats for one attachment (Trunk: the game's chest, a
   20 by 20 inventory without stacking; 2 seats; Turret: the Mounted Crossbow mkII on a platform over the engine, its gunner seated in the bay),
   picked in its Vehicle info window.
-- **Geep** (`meitou-geep`): a one-seat scout cobbled from scrap on the lines of the quarter-ton field car, its seat on the centreline (no
-  windshield), a 10 by 10 inventory without stacking, no attachments.
+- **Geep** (`meitou-geep`): a one-seat scout cobbled from scrap on the lines of the quarter-ton field car, its seat on the centreline (the
+  windshield's bare frame folded on the bonnet, a roll hoop with a dead spotlight behind the seat), a 10 by 10 inventory without stacking, no attachments.
 - **Puma** (`meitou-puma`): a muscle car's front (long bonnet with a scoop, full-width grille) on a pickup's back, cobbled from scrap; two
-  seats in the cab (held in: their riders are not thrown out), a 5 by 5 inventory, rear-wheel drive, and a bed for one attachment (4 seats; Cargo racks: a 20 by 20 inventory, stacking;
-  2 turrets: two Mounted Crossbow mkII on pedestals one behind the other, the rear one higher, each gunner on a stool in the bed).
-- **Mule** (`meitou-mule`): a bonneted medium truck of the 1950s cobbled from scrap, 7.8 m long; a tall bonnet between round fenders, a
+  seats in the cab (held in: their riders are not thrown out), a 5 by 5 inventory, rear-wheel drive (or 4x4), and a bed for one attachment (4 seats; Cargo racks: a 20 by 20 inventory, stacking;
+  Turret: the Mounted Crossbow mkII on a pedestal over the rear axle, tall enough to fire over the cab, its gunner on a stool ahead of it).
+- **Mule** (`meitou-mule`): a bonneted medium truck of the 1950s cobbled from scrap, 7.8 m long, on twin rear wheels; a tall bonnet between round fenders, a
   three-seat cab (a bench, its riders held in; no glass in the windshield's frames), a 5 by 5 inventory, and behind it a bare frame for one
   attachment, all heavy (Covered bed: drop sides and a patched tarp over hoops, a 45 by 45 inventory, stacking; Passenger box: a steel
   frame round open windows, ten seats facing ahead in five rows either side of an aisle, held in, a doorway at the back; Gun platform:
   three Mounted Crossbow mkII down its middle on tiers stepping up toward the back, each gunner on a stool behind armour plates, held in).
 
-The Rat (two bucket lamps on stalks on its bonnet), the Geep and the Puma (two in their grilles), the Mule (two on brackets by its grille), the Pelican (one on each bow post), the Dogfish (a searchlight on its bridge's roof and one either side of its bow) and, as soft paper lanterns, the Goby (on a post on its foredeck) and the Cod (on a bamboo pole at its bow) have lamps (the framework's `Lights`): lit at night
+The Rat (two bucket lamps on stalks on its bonnet), the Geep and the Puma (two in their grilles), the Mule (two on brackets by its grille), the Dromedary (two on its ram beam), the Pelican (one on each bow post), the Dogfish (a searchlight on its bridge's roof and one either side of its bow) and, as soft paper lanterns, the Goby (on a post on its foredeck) and the Cod (on a bamboo pole at its bow) have lamps (the framework's `Lights`): lit at night
 while the driver sits in, switched off or back to auto from the vehicle's menu.
 The Rat (a two-stroke's expansion chambers along its sides, their stingers up and back), the Geep (a tailpipe under its back, through a
 muffler), the Puma (a pipe a bank, out under the rear bumper), the Mule (a pipe out under its right side behind the cab), the Dromedary (two stacks at its cabin's back corners) and the boats (a pipe over the Goby's and the Cod's engines, a stack at the Pelican's station, the Dogfish's funnel, two stacks up the Dugong's tower) smoke from their exhausts while their engine runs (the framework's
@@ -75,7 +76,8 @@ muffler), the Puma (a pipe a bank, out under the rear bumper), the Mule (a pipe 
   15 by 15 inventory, stacking; 450 kg). 2450 kg with its stock engine, which lifts 3760 kg at most: bare with three aboard it climbs
   about 4.7 m/s; with every attachment and three armoured riders (3683 kg) about 1 m/s at full lift, and a little more load (or the
   armour) keeps it on the ground until its parts are upgraded.
-- **Kayak** (`meitou-kayak`, a 4 m skin-on-frame kayak for one, paddled by its rider's strength, no inventory), **Dromedary** (`meitou-dromedary`, the land barge) and **Pelican** (`meitou-pelican`, the landing craft: an
+- **Kayak** (`meitou-kayak`, a 4 m skin-on-frame kayak for one, paddled by its rider's strength, no inventory), **Dromedary** (`meitou-dromedary`, the land barge: a scrap-plated hull with a raked bow and a ram beam on five pairs of earthmover wheels, tanks and
+  lockers hung between them, a bulwark of uneven sheets, a wheelhouse of bare window frames at the bow) and **Pelican** (`meitou-pelican`, the landing craft: an
   open armoured station across its stern under an awning, the coxswain seated in it).
   The Dromedary's 13.8 m ramp is stowed under its deck: lowered, the gate across the stern sinks, the plate slides out of a slot in the
   stern and tilts to the ground while the hull kneels 35 cm (about 15 degrees on flat ground, at most 26 over a dip; the framework's sliding
@@ -86,11 +88,23 @@ of each. An engine sets the power, top speed and engine sound (its rpm range, th
 Geep, a V6 and V8s on the Puma and the Mule, diesels on the Dromedary and the Pelican; the Rat's blower and the Geep's turbo whistle) and adds its mass to the chassis; a drive picks the powered wheels (the engine's power shared equally over them); a suspension scales the wheels' travel (the Puma's lift also rides the body higher); tyres
 replace the ground response, add their mass and cut the steering lock by 15 %.
 
+What is picked shows on the model where it can: the Rat's engine (one cylinder, two, or the two under a belt-driven blower) and its sand
+tyres (ribbed front ones, paddles at the back); the Geep's turbo (a snorkel up the cowl, the blower on the bonnet) and its off-road tyres; the
+Puma's V8 (an air cleaner standing out of the scoop) and turbo V8 (a blower with three stacks through the bonnet, an intercooler before the
+grille), its lift and its off-road tyres; the Mule's V8s (an exhaust stack up the cab's back corner, which then smokes instead of the pipe
+under its side, an air cleaner on the bonnet, the turbo's blower and intercooler), its lift and its off-road tyres; the Dromedary's bigger
+diesels and its balloon tyres; the helicopters' rotors, bracing and armour. Drives, the plain suspensions and the boats' parts do not show.
+
+The cars differ in gauge and tyre, and so in the ruts they leave (the framework's tyre tracks, as wide as each wheel's `Width`): the Geep
+1.26 m on 0.2 m tyres; the Puma 1.56 m at the front and 1.74 m at the back on 0.26 m ones; the Rat 1.52 m on small 0.24 m front wheels and
+1.88 m on tall 0.34 m rear ones; the Mule 2 m at the front on 0.32 m tyres and 1.78 m at the back on twins 0.61 m wide together; the
+Dromedary 11.2 m on 1 m tyres.
+
 | Vehicle | Engine (power, top speed, mass) | Drive | Suspension (travel) | Tires |
 |---|---|---|---|---|
 | Rat (765 kg chassis) | Rattler single 11 kW, 75 km/h, 35 kg; Twin 2-stroke 16.1 kW, 90, 55; Blower twin 24 kW, 105, 75 | RWD; 4x4 | Stock 0.18 m, Off-road 0.3, Long-travel 0.42 (softer) | Stock; Sand paddles (+40 kg) |
 | Geep (490 kg) | Scrap inline-four 28 kW, 85 km/h, 95 kg; Rebored 37.3 kW, 100, 110; Turbo 50 kW, 115, 125 | RWD; 4x4 | Stock 0.18 m, Off-road 0.3 | Stock; Off-road (+40 kg) |
-| Puma (1150 kg) | Scrap V6 70 kW, 70 km/h, 170 kg; Big-block V8 90 kW, 85, 250; Turbo V8 110 kW, 100, 285 | RWD only | Stock 0.2 m, Lifted 0.3 (10 cm higher, softer; its own axles' mesh) | Stock; Off-road (+60 kg, knobby wheels) |
+| Puma (1150 kg) | Scrap V6 70 kW, 70 km/h, 170 kg; Big-block V8 90 kW, 85, 250; Turbo V8 110 kW, 100, 285 | RWD; 4x4 | Stock 0.2 m, Lifted 0.3 (10 cm higher, softer; its own axles' mesh) | Stock; Off-road (+60 kg, knobby wheels) |
 | Mule (3800 kg) | Scrap V6 110 kW, 65 km/h, 400 kg; Big-block V8 150 kW, 75, 550; Turbo V8 190 kW, 85, 620 | RWD; AWD | Stock 0.25 m, Off-road 0.375 (15 cm higher, softer; its own axles' mesh) | Stock; Off-road (+200 kg, knobby wheels) |
 | Dromedary (37 t) | Pump diesel 250 kW, 25 km/h, 2 t; Twin diesel 400 kW, 32, 3 t; Ship diesel 600 kW, 40, 4.5 t | 10x10 only | Stock 0.84 m, Heavy-duty 1.4 | Stock; Balloon tyres (+600 kg) |
 | Pelican (10.9 t) | Marine diesel 110 kW, 14 km/h, 0.9 t; Tidewater V8 150 kW, 16.5, 1.1 t; Twin marine 225 kW, 20, 1.6 t | none | none | none |
@@ -107,7 +121,7 @@ turning 15 % slower); Tug screw (turning 30 % faster, a tenth less top speed, he
 and 10 cm more.
 
 Attachments weigh (the framework's attachment `Mass`) 20 kg a seat and 50 kg a turret with its gunner's seat: the Rat's 2 seats 40 kg, its
-turret 50, its trunk 30; the Puma's 4 seats 80 kg, its 2 turrets 100, its cargo racks 100; the Mule's covered bed 1200 kg, its passenger box 1400, its gun platform 2200 (a truck's bodies). The springs, brakes and buoyancy are set for a
+turret 50, its trunk 30; the Puma's 4 seats 80 kg, its turret 50, its cargo racks 100; the Mule's covered bed 1200 kg, its passenger box 1400, its gun platform 2200 (a truck's bodies). The springs, brakes and buoyancy are set for a
 `DesignLoad` (the framework's [Load](../MeitouVehicleFramework/README.md#load)) of one rider with their gear (100 kg) on the cars
 and the Kayak, 600 kg on the Mule (its crew and some gear), 2 t on the Dromedary and 600 kg on the Pelican, 300 kg on the Goby, 800 on the
 Cod, 2 t on the Dogfish and 8 t on the Dugong. A light open boat sinks fast under more (the buoyancy is a spring through the design mass at
@@ -135,7 +149,7 @@ In a convoy at sea (the framework's [Columns](../MeitouVehicleFramework/README.m
 carriers, the Dogfish is a medium hull and the Kayak, the Goby and the Cod are small ones (`WaterHull.Class`).
 
 The framework's `vehicle-spawn <rat|geep|puma|mule|cart|rickshaw|kayak|dromedary|pelican|goby|cod|dogfish|dugong|fly|firefly>` and `vehicle-recover [vehicle]` spawn and move them
-([Dev tools](../MeitouVehicleFramework/README.md#dev-tools)). Seats are named (Driver, Passenger, Paddler; the Cart's is Push, the Rickshaw's Pull and their places) and taken in that order. The Rat and the Geep drive their rear wheels (or all four, picked), the Puma its rear ones, the Mule its rear ones (or all four, picked); the four
+([Dev tools](../MeitouVehicleFramework/README.md#dev-tools)). Seats are named (Driver, Passenger, Paddler; the Cart's is Push, the Rickshaw's Pull and their places) and taken in that order. The Rat, the Geep, the Puma and the Mule drive their rear wheels (or all four, picked); the four
 hit the characters they run into (`CharacterImpacts`: 120 blunt and 15 cut for a 1000 kg, 10 m/s hit, scaled by mass and speed); the Cart
 and the Kayak pass through them.
 The Rat, the Geep, the Puma and the Dromedary have a driveshaft and a differential on each axle in their meshes; the game draws the drive
@@ -151,18 +165,19 @@ Art:
 - `art/make_assets.py`: the drivetrain's black rod (`meitou_drivetrain_rod.mesh`); also the Ogre `.mesh` writer the Blender scripts use.
 - `art/build_cart.py`: the Cart, drawn as the boats are (boatkit's materials), the same arguments; writes the body with its load and
   the wheel and the caster; `--preview` renders it with a standing dummy behind its bar.
-- `art/blendkit.py`: the shared Blender helpers (primitives in vehicle space, tiled materials, unwrap, bake, Ogre export, previews).
-- `art/build_rat.py`: the Rat (4.4 m, a short bonnet, two headlamps on stalks on it) and its attachments' meshes (the second row; the gunner's seat and the turret platform), in Blender
-  headless, drawn like the barge (below: game textures, vertex shading), the frame drawn at 3.4 m and stretched ahead of the dash and behind
-  the seats (`blendkit.stretch`; the rear's stretch is the bay):
+- `art/blendkit.py`: the shared Blender helpers (primitives in vehicle space, tiled materials, unwrap, bake, Ogre export, previews). `join` applies
+  the smoothing (edges sharper than its angle stay sharp) and weights the normals by face area, so bevelled plates come out flat with soft edges.
+- `art/build_rat.py`: the Rat (4.4 m: a tube frame under scrap sheet, a short bonnet with two headlamps on stalks, the twin and its expansion chambers, static
+  suspension arms at the wheels' rest), its front and rear wheels and its attachments' meshes (the second row; the gunner's seat and the armoured housing), in Blender
+  headless, drawn as the Geep is (game textures, vertex shading); `--preview` renders it from all sides, the cockpit with seated dummies and each attachment (EEVEE):
   `KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python art/build_rat.py -- art/textures mod [--preview /tmp/rat.png]`.
 - `art/build_geep.py`: the Geep (2.4 m), drawn as the Rat is (game textures tiled: its rusted paint and steel, green-painted
   and corroded scrap, red-painted patches, canvas, chequer plate; its own rubber and leather), the same arguments; `--preview` renders with
-  EEVEE, the tints shown.
-- `art/build_puma.py`: the Puma (4.7 m), drawn as the Geep is, the same arguments; writes the body, the stock and off-road wheels and
-  the suspensions' axles and the attachments' meshes (bed seats, cargo racks, turret pedestals); `--preview` renders each attachment and the off-road wheels.
+  EEVEE, the tints shown. Its fittings (the folded windshield frame, the roll hoop, tools, straps, steps) are `fittings`.
+- `art/build_puma.py`: the Puma (4.7 m), drawn as the Geep is, the same arguments; writes the body (the rear wheels stand wider than the front ones, under flares bolted to the bed), the stock and off-road wheels and
+  the suspensions' axles and the attachments' meshes (bed seats, cargo racks, the turret's pedestal); `--preview` renders each attachment and the off-road wheels.
 - `art/build_mule.py`: the Mule (7.8 m), drawn as the Puma is, the same arguments; writes the body (cab and bare frame), the stock and
-  off-road wheels, the suspensions' axles and the attachments' meshes (covered bed, passenger box, gun platform); its tarp is the mod's
+  off-road wheels and the rear twins of each (two tyres on one hub, drawn as one wheel), the suspensions' axles and the attachments' meshes (covered bed, passenger box, gun platform); its tarp is the mod's
   patched hide texture (`art/textures/hide.png`); `--preview` renders each attachment and the off-road parts.
 - `art/boatkit.py`: the boats' shared helpers on blendkit: a hard-chine hull lofted from cross-sections as a thick shell (`Hull`: the
   planking, transoms, boards and decks fitted inside it, plates and rails on it), the materials the boats share (the game's boards for
@@ -176,8 +191,7 @@ Art:
   drawn as the Geep is (game textures tiled: rusted and painted tube, steel, chequer plate, canvas; its own rubber and leather), the
   same arguments; writes the body, the main rotor (three patched plank blades, coned up a little so the long ones clear the tail rotor)
   and its long upgrade, the tail rotor, the two wheels, the bracing upgrade's mesh (second diagonals, a skid plate, gussets, in another
-  steel) and `meitou_fly.material`. It applies the smoothing before the export (tubes round, plate edges sharp; `blendkit.join` leaves
-  it in a modifier the export does not read, so the other vehicles go out all smooth) and checks on every build that nothing stands in
+  steel) and `meitou_fly.material`. It is smooth up to 62 degrees without weighted normals (tubes round, plate edges sharp: `join`'s arguments) and checks on every build that nothing stands in
   the pilot's space, the rotors' discs or the ground; `--preview` renders the stock machine from four sides, the cockpit with a seated
   dummy, the engine, the tail and the upgrades (EEVEE, the tints shown).
 - `art/build_firefly.py`: the Firefly (13 m), built as the Fly is and with the same arguments, from the game's textures only (painted
@@ -194,9 +208,7 @@ Art:
   seams, deck lines, a bundle, sewn patches; no paddle (the game has no paddling animation); `--preview` renders it in its water with a
   seated dummy. The rider's clip sits its body about half a metre behind the seat's point.
 - `art/textures/*.txt`: the prompts the textures were generated from (Kroma-Turbo, 1024²).
-- `art/build_dromedary.py`: the Dromedary (land barge), drawn with the game's own building textures and their normal maps (no bake): each part tiled at the
-  texture's size along its face's axis (`blendkit.project`), with tangents, one submesh per material, ambient occlusion baked into the vertex
-  colours times each material's tint, and a material script naming the textures by bare name with `diffuse vertexcolour`
-  (`blendkit.tiled_material`, `export_tiled`, `write_tiled_materials`). The tyres and the glass are the mod's own textures, with a normal map
-  made from the tyre's. Needs `KENSHI_PATH` only for the preview's textures:
-  `KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python art/build_dromedary.py -- art/textures mod [--preview /tmp/dromedary.png]`.
+- `art/build_dromedary.py`: the Dromedary (land barge), drawn as the Geep is (the game's building textures tiled, ambient occlusion and grime in the vertex
+  colours; each bulwark sheet with its own offset and shade, `blendkit.vary`): the hull, the bow, the pockets, the gear hung on its sides, the bulwark, the
+  wheelhouse, the wheel, the ramp and the gate. `--preview` renders it with the ramp down, the wheelhouse, a wheel and the bow (EEVEE); `--fast` bakes roughly, for a look:
+  `KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python art/build_dromedary.py -- art/textures mod [--preview /tmp/dromedary.png] [--fast]`.

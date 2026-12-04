@@ -299,8 +299,8 @@ public sealed class MadBeepMod : IMod
     }
 
     /// <summary>
-    /// The Rat: a 4.4 m buggy frame (its physics box 18 by 6 by 44) under a roll cage, a short bonnet, four wheels of 0.4 m radius 3.2 m
-    /// apart, the rear ones driven (VehicleParts' 4x4 drives all), the front ones steering, two headlamps on the bonnet, two bucket seats side by side (the driver's on its -x side) and behind them an empty bay for one of its
+    /// The Rat: a 4.4 m buggy frame (its physics box 18 by 6 by 44) under a roll cage, a short bonnet, four wheels 3.2 m
+    /// apart (a narrow front pair of 0.33 m radius, a wider rear one of 0.42 m on fat tyres), the rear ones driven (VehicleParts' 4x4 drives all), the front ones steering, two headlamps on the bonnet, two bucket seats side by side (the driver's on its -x side) and behind them an empty bay for one of its
     /// attachments, a 5 by 5 inventory of its own (art/build_rat.py makes its meshes); it hits the characters it runs into. A 765 kg chassis;
     /// its engine, suspension and tyres are picked (<see cref="VehicleParts.Rat"/>: the twin 2-stroke makes it 820 kg, 16.1 kW).
     /// </summary>
@@ -312,11 +312,11 @@ public sealed class MadBeepMod : IMod
         // A car's air drag for its frame: flat out about 90 km/h on dirt with the twin 2-stroke.
         Drag = 0.051f,
         Parts = [new VehiclePart("meitou_rat_body.mesh")],
-        Wheels = Wheels("meitou_rat_wheel.mesh", z: 16),
+        Wheels = RatWheels(),
         Drivetrain = Drivetrain with { Height = -3.9f },
         Impacts = Impacts,
         // The sitting clip puts the hips 1.5 ahead of and 4.5 above the feet: the hips on the low cushion (its top at y 0, its middle at z
-        // 3.9), the head under the roof bars; the legs, bent as the clip has them, reach below the floor pan.
+        // 3.9), the head under the roof bars; the legs, bent as the clip has them, reach into the foot wells sunk in the floor.
         Seats =
         [
             new SeatDefinition(new Vector3(-3.4f, -4.5f, 2.4f)) { Name = "Driver", Driver = true, Side = -1, Secured = false },
@@ -416,9 +416,9 @@ public sealed class MadBeepMod : IMod
 
     /// <summary>
     /// The Puma: a muscle car's front on a pickup's back, cobbled from scrap, 4.7 m long (its physics box 19 by 8 by 48); its rear wheels of
-    /// 0.36 m radius driven, the front ones steering, 2.8 m apart. A bonnet with a scoop, two round headlamps in the grille's ends, a two-seat
+    /// 0.36 m radius driven (or all four), the front ones steering, 2.8 m apart. A bonnet with a scoop, two round headlamps in the grille's ends, a two-seat
     /// cab and a pickup bed behind it that takes one of its attachments; a 5 by 5 inventory of its own (art/build_puma.py makes its meshes). It
-    /// hits the characters it runs into. A 1150 kg chassis; its engine, suspension and tyres are picked (<see cref="VehicleParts.Puma"/>: the
+    /// hits the characters it runs into. A 1150 kg chassis; its engine, drive, suspension and tyres are picked (<see cref="VehicleParts.Puma"/>: the
     /// scrap V6 makes it 1320 kg, 70 kW, 70 km/h).
     /// </summary>
     static VehicleDefinition Puma(string id, string name) => new(id)
@@ -462,8 +462,8 @@ public sealed class MadBeepMod : IMod
 
     /// <summary>
     /// What the Puma's bed takes (its floor at y -0.4, z -1.55 to -21.35; art/build_puma.py): four seats in two rows (their cushions' tops at y
-    /// 2, their middles at z -6.35 and -14.95), cargo racks (a 20 by 20 inventory, stacking), or two crossbow turrets on pedestals down its middle,
-    /// the rear one higher to fire over the front one, each gunner on a stool in front of theirs.
+    /// 2, their middles at z -6.35 and -14.95), cargo racks (a 20 by 20 inventory, stacking), or a crossbow turret on a pedestal over the rear axle,
+    /// tall enough to fire over the cab, its gunner on a stool in front of it.
     /// </summary>
     static AttachmentDefinition[] PumaAttachments() =>
     [
@@ -487,41 +487,37 @@ public sealed class MadBeepMod : IMod
             Parts = [new VehiclePart("meitou_puma_cargo.mesh")],
             Inventory = new InventoryDefinition(20, 20),
         },
-        new AttachmentDefinition("turrets")
+        new AttachmentDefinition("turret")
         {
-            Name = "2 turrets",
-            Mass = 2 * TurretMass,
-            Parts = [new VehiclePart("meitou_puma_turrets.mesh")],
-            // The turrets' feet on the pedestals' rings; the gunners' stools' tops at y 1.
+            Name = "Turret",
+            Mass = TurretMass,
+            Parts = [new VehiclePart("meitou_puma_turret.mesh")],
+            // The turret's foot on the pedestal's ring; the gunner's stool's top at y 1.
             Seats =
             [
-                new SeatDefinition(new Vector3(0, -3.5f, -5.65f))
+                new SeatDefinition(new Vector3(0, -3.5f, -8.65f))
                 {
-                    Name = "Front gunner", Secured = false, Turret = new TurretSeat(CrossbowTurret, new Vector3(0, 4.8f, -9.15f), 0),
-                },
-                new SeatDefinition(new Vector3(0, -3.5f, -14.25f))
-                {
-                    Name = "Rear gunner", Secured = false, Turret = new TurretSeat(CrossbowTurret, new Vector3(0, 6.8f, -18.35f), 0),
+                    Name = "Gunner", Secured = false, Turret = new TurretSeat(CrossbowTurret, new Vector3(0, 6.8f, -12.75f), 0),
                 },
             ],
         },
     ];
 
     /// <summary>
-    /// The Puma's four wheels resting at (+-8.2, -3, 15.25) and (+-8.2, -3, -12.75) under the drawn axles (their mounts (1 - Rest) of the 2-unit travel above), radius
-    /// 3.6: the rear ones driven, the front ones steering, the left ones mirrored.
+    /// The Puma's four wheels resting at (+-7.8, -3, 15.25) and, wider under the bed's flares, (+-8.7, -3, -12.75) under the drawn axles (their mounts (1 - Rest) of the 2-unit travel above), radius
+    /// 3.6: the rear ones driven (VehicleParts' 4x4 drives all), the front ones steering, the left ones mirrored.
     /// </summary>
     static WheelDefinition[] PumaWheels()
     {
-        const float x = 8.2f, front = 15.25f, rear = -12.75f, radius = 3.6f, travel = 2;
-        var wheel = new WheelDefinition(Vector3.Zero, radius) { Travel = travel, Mesh = "meitou_puma_wheel.mesh" };
+        const float frontX = 7.8f, rearX = 8.7f, front = 15.25f, rear = -12.75f, radius = 3.6f, travel = 2;
+        var wheel = new WheelDefinition(Vector3.Zero, radius) { Travel = travel, Width = 2.6f, Mesh = "meitou_puma_wheel.mesh" };
         float y = -3 + (1 - wheel.Rest) * travel;
         return
         [
-            wheel with { Mount = new Vector3(x, y, front), Steers = true },
-            wheel with { Mount = new Vector3(-x, y, front), Steers = true, Mirrored = true },
-            wheel with { Mount = new Vector3(x, y, rear), Driven = true },
-            wheel with { Mount = new Vector3(-x, y, rear), Driven = true, Mirrored = true },
+            wheel with { Mount = new Vector3(frontX, y, front), Steers = true },
+            wheel with { Mount = new Vector3(-frontX, y, front), Steers = true, Mirrored = true },
+            wheel with { Mount = new Vector3(rearX, y, rear), Driven = true },
+            wheel with { Mount = new Vector3(-rearX, y, rear), Driven = true, Mirrored = true },
         ];
     }
 
@@ -631,20 +627,20 @@ public sealed class MadBeepMod : IMod
     }
 
     /// <summary>
-    /// The Mule's four wheels resting at (+-9.4, -3, 25) and (+-9.4, -3, -18) under the drawn axles (their mounts (1 - Rest) of the 2.5-unit
+    /// The Mule's wheels resting at (+-10, -3, 25) and, twins on one hub drawn as one wheel 0.61 m wide, (+-8.9, -3, -18) under the drawn axles (their mounts (1 - Rest) of the 2.5-unit
     /// travel above), radius 5: the rear ones driven (VehicleParts' AWD drives all), the front ones steering, the left ones mirrored.
     /// </summary>
     static WheelDefinition[] MuleWheels()
     {
-        const float x = 9.4f, front = 25, rear = -18, radius = 5, travel = 2.5f;
-        var wheel = new WheelDefinition(Vector3.Zero, radius) { Travel = travel, Mesh = "meitou_mule_wheel.mesh" };
+        const float x = 10, rearX = 8.9f, front = 25, rear = -18, radius = 5, travel = 2.5f;
+        var wheel = new WheelDefinition(Vector3.Zero, radius) { Travel = travel, Width = 3.2f, Mesh = "meitou_mule_wheel.mesh" };
         float y = -3 + (1 - wheel.Rest) * travel;
         return
         [
             wheel with { Mount = new Vector3(x, y, front), Steers = true },
             wheel with { Mount = new Vector3(-x, y, front), Steers = true, Mirrored = true },
-            wheel with { Mount = new Vector3(x, y, rear), Driven = true },
-            wheel with { Mount = new Vector3(-x, y, rear), Driven = true, Mirrored = true },
+            wheel with { Mount = new Vector3(rearX, y, rear), Driven = true, Width = 6.1f, Mesh = "meitou_mule_wheel_twin.mesh" },
+            wheel with { Mount = new Vector3(-rearX, y, rear), Driven = true, Mirrored = true, Width = 6.1f, Mesh = "meitou_mule_wheel_twin.mesh" },
         ];
     }
 
@@ -751,8 +747,10 @@ public sealed class MadBeepMod : IMod
         Horn = new HornDefinition { Pitch = 110, Interval = 1, Harmonics = 16, VolumeDb = 6, Reach = 4000 },
         // The two stacks at the cabin's back corners, their tops turned back (art/build_dromedary.py).
         Exhausts = Pair(18.5f, 58.5f, 111.6f, new Vector3(0, 2.5f, -1.4f)),
-        // The cabin roof's back between the stacks, over the engine.
-        WreckFire = new Vector3(0, 38.2f, 116),
+        // The lamps on the ram beam's brackets at the bow, their glass at z 153.6 (art/build_dromedary.py).
+        Lights = HeadLights(40, 3.5f, 154),
+        // Over the wheelhouse roof's back between the stacks.
+        WreckFire = new Vector3(0, 42, 116),
         Options = VehicleParts.Dromedary(),
         // The driver's chair in the cabin, its door at the back; the clip puts the hips 4.5 above and 1.5 ahead of the feet.
         Seats = [new SeatDefinition(new Vector3(0, 10, 130)) { Name = "Driver", Driver = true, Side = -1, Exit = new Vector3(0, 10, 100) }],
@@ -1241,7 +1239,7 @@ public sealed class MadBeepMod : IMod
         {
             var wheel = new WheelDefinition(new Vector3(x, y, z), radius)
             {
-                Travel = 14, Rest = 0.5f, Steers = z > 30, Driven = true, Mesh = "meitou_dromedary_wheel.mesh",
+                Travel = 14, Rest = 0.5f, Width = 10, Steers = z > 30, Driven = true, Mesh = "meitou_dromedary_wheel.mesh",
             };
             wheels.Add(wheel);
             wheels.Add(wheel with { Mount = new Vector3(-x, y, z), Mirrored = true });
@@ -1401,18 +1399,22 @@ public sealed class MadBeepMod : IMod
     };
 
     /// <summary>
-    /// Four wheels of <paramref name="mesh"/> at <paramref name="z"/> ahead of and behind the middle: the front ones steer, the rear ones are
-    /// driven (all four with <paramref name="allDriven"/>), the left ones mirrored.
+    /// The Rat's four wheels, 3.2 m apart, the ground 7 under its origin at rest: a narrow front pair of radius 3.3 at x +-7.6 that steers,
+    /// a wider rear pair of radius 4.2 on fat tyres at x +-9.4, driven (VehicleParts' 4x4 drives all), with their own mesh; the left ones
+    /// mirrored (art/build_rat.py).
     /// </summary>
-    static WheelDefinition[] Wheels(string mesh, bool allDriven = false, float z = 12)
+    static WheelDefinition[] RatWheels()
     {
-        const float x = 10, y = -3, radius = 4;
+        // The mounts a radius over the same line, so the frame sits level on wheels of two sizes.
+        const float frontX = 7.6f, rearX = 9.4f, z = 16, ground = -7;
+        var front = new WheelDefinition(Vector3.Zero, 3.3f) { Width = 2.4f, Steers = true, Mesh = "meitou_rat_wheel.mesh" };
+        var rear = new WheelDefinition(Vector3.Zero, 4.2f) { Width = 3.4f, Driven = true, Mesh = "meitou_rat_wheel_rear.mesh" };
         return
         [
-            new WheelDefinition(new Vector3(x, y, z), radius) { Steers = true, Driven = allDriven, Mesh = mesh },
-            new WheelDefinition(new Vector3(-x, y, z), radius) { Steers = true, Driven = allDriven, Mesh = mesh, Mirrored = true },
-            new WheelDefinition(new Vector3(x, y, -z), radius) { Driven = true, Mesh = mesh },
-            new WheelDefinition(new Vector3(-x, y, -z), radius) { Driven = true, Mesh = mesh, Mirrored = true },
+            front with { Mount = new Vector3(frontX, ground + front.Radius, z) },
+            front with { Mount = new Vector3(-frontX, ground + front.Radius, z), Mirrored = true },
+            rear with { Mount = new Vector3(rearX, ground + rear.Radius, -z) },
+            rear with { Mount = new Vector3(-rearX, ground + rear.Radius, -z), Mirrored = true },
         ];
     }
 }

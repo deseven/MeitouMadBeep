@@ -1,4 +1,4 @@
-material MeitouDromedaryPaint
+material MeitouDromedaryPlating
 {
     technique
     {
@@ -7,11 +7,11 @@ material MeitouDromedaryPaint
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture horange1-cropped.dds
+                texture metalplates01.dds
             }
             texture_unit normal
             {
-                texture horange1-cropped_n.dds
+                texture metalplates01_n.dds
             }
         }
     }
@@ -55,7 +55,7 @@ material MeitouDromedarySteel
     }
 }
 
-material MeitouDromedaryDark
+material MeitouDromedaryPlate
 {
     technique
     {
@@ -64,11 +64,7 @@ material MeitouDromedaryDark
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture basicGate.dds
-            }
-            texture_unit normal
-            {
-                texture basicGate_n.dds
+                texture Diamondplate2.dds
             }
         }
     }
@@ -93,6 +89,44 @@ material MeitouDromedaryYellow
     }
 }
 
+material MeitouDromedaryWhite
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Scratch_C_13.dds
+            }
+            texture_unit normal
+            {
+                texture Scratch_C_13_n.dds
+            }
+        }
+    }
+}
+
+material MeitouDromedaryDark
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture basicGate.dds
+            }
+            texture_unit normal
+            {
+                texture basicGate_n.dds
+            }
+        }
+    }
+}
+
 material MeitouDromedaryPaint2
 {
     technique
@@ -112,6 +146,25 @@ material MeitouDromedaryPaint2
     }
 }
 
+material MeitouDromedaryPaint
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture horange1-cropped.dds
+            }
+            texture_unit normal
+            {
+                texture horange1-cropped_n.dds
+            }
+        }
+    }
+}
+
 material MeitouDromedarySteel2
 {
     technique
@@ -126,6 +179,21 @@ material MeitouDromedarySteel2
             texture_unit normal
             {
                 texture Corrosion_C_12_n.dds
+            }
+        }
+    }
+}
+
+material MeitouDromedaryTail
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture MeitouDromedaryTail.png
             }
         }
     }
@@ -160,6 +228,78 @@ material MeitouDromedaryRubber
             texture_unit normal
             {
                 texture MeitouDromedaryRubber_n.png
+            }
+        }
+    }
+}
+
+material MeitouDromedaryAmber
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture MeitouDromedaryAmber.png
+            }
+        }
+    }
+}
+
+material MeitouDromedaryLeather
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture MeitouDromedaryLeather.png
+            }
+            texture_unit normal
+            {
+                texture MeitouDromedaryLeather_n.png
+            }
+        }
+    }
+}
+
+material MeitouDromedaryCanvas
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Tiling_Cloth_diffuse.dds
+            }
+            texture_unit normal
+            {
+                texture Tiling_Cloth_normal.dds
+            }
+        }
+    }
+}
+
+material MeitouDromedaryFlag
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Tiling_Cloth_diffuse.dds
+            }
+            texture_unit normal
+            {
+                texture Tiling_Cloth_normal.dds
             }
         }
     }

@@ -47,6 +47,7 @@ def build_body(m):
     cockpit(m, add)
     load(m, add)
     rear(m, add)
+    fittings(m, add)
     return parts
 
 
@@ -234,7 +235,9 @@ def rear(m, add):
     along the left side."""
     sz = BACK_Z - 0.3 - WHEEL_WIDTH / 2
     add(cylinder("spare", (2.6, 0.8, sz), WHEEL_RADIUS - 0.2, WHEEL_WIDTH, m["rubber"], axis="z", segments=28, bevel=0.5))
-    add(cylinder("spare_rim", (2.6, 0.8, sz - 0.2), 1.75, WHEEL_WIDTH, m["steel"], axis="z", segments=20, bevel=0.1))
+    add(cylinder("spare_rim", (2.6, 0.8, sz - 0.2), 1.8, WHEEL_WIDTH - 0.2, m["dark"], axis="z", segments=20, bevel=0.1))
+    add(torus("spare_edge", (2.6, 0.8, sz - WHEEL_WIDTH / 2 + 0.05), 1.85, 0.16, m["steel"], axis="z", segments=24))
+    add(cylinder("spare_disc", (2.6, 0.8, sz - WHEEL_WIDTH / 2 + 0.22), 1.35, 0.3, m["patch"], axis="z", segments=20, bevel=0.1))
     add(cylinder("spare_hub", (2.6, 0.8, sz - WHEEL_WIDTH / 2), 0.65, 0.6, m["dark"], axis="z", segments=10, bevel=0.1))
     add(box("can", (-5.6, -1.8, BACK_Z - 1.8), (-3.2, 3.4, BACK_Z - 0.3), m["patch"], 0.2))
     add(box("can_bracket", (-5.8, -2.0, BACK_Z - 1.0), (-3.0, -1.6, BACK_Z - 0.3), m["dark"], 0.05))
@@ -251,19 +254,134 @@ def rear(m, add):
                                                                                                (-0.1, -6.6))], m["dark"], 0.05))
 
 
-def build_wheel(m):
-    """One wheel centred on the origin, its axle along x: a narrow tyre with chevron lugs (two rows offset), a steel disc and a hub."""
-    parts = [cylinder("tyre", (0, 0, 0), WHEEL_RADIUS - 0.35, WHEEL_WIDTH, m["rubber"], axis="x", segments=28, bevel=0.5)]
-    for i in range(18):
+def fittings(m, add):
+    """What makes it a scout's car: the windshield's bare frame folded flat on the bonnet, a roll hoop behind the seat with a spotlight and
+    a whip aerial, a mirror on the cowl, the gear levers and the handbrake, a strap across each entry, a blackout lamp on the left fender,
+    a tow rope on the bumper, an axe over the shovel, a water bag on the right side and a step under each entry."""
+    # The windshield frame, folded forward onto two blocks on the bonnet (no glass in it), its hinges on the cowl.
+    y = 4.3
+    add(tube("screen", [(-4.0, y, COWL_Z + 0.5), (-4.0, y, NOSE_Z - 0.9), (4.0, y, NOSE_Z - 0.9), (4.0, y, COWL_Z + 0.5), (-4.0, y, COWL_Z + 0.5)],
+             0.16, m["steel"]))
+    add(tube("screen_mid", [(0, y, COWL_Z + 0.5), (0, y, NOSE_Z - 0.9)], 0.11, m["steel"]))
+    for side in (-1, 1):
+        add(box(f"screen_block{side}", (side * 3.4 - 0.4, 3.9, NOSE_Z - 1.6), (side * 3.4 + 0.4, y - 0.1, NOSE_Z - 0.9), m["rubber"], 0.08))
+        add(box(f"screen_hinge{side}", (side * 4.0 - 0.3, 3.5, COWL_Z - 0.1), (side * 4.0 + 0.3, y + 0.15, COWL_Z + 0.7), m["dark"], 0.06))
+        add(tube(f"screen_strap{side}", [(side * 2.0, 3.9, NOSE_Z - 2.6), (side * 2.0, y + 0.2, NOSE_Z - 2.3), (side * 2.0, y + 0.2, NOSE_Z - 1.2)], 0.07,
+                 m["leather"]))
+
+    # The roll hoop behind the seat, from the tub's floor up past its rim, braced back to the wheel wells; a gusset in each corner.
+    hz, top, hx = -6.15, 9.6, 5.0
+    add(tube("hoop", [(-5.6, FLOOR_Y, hz), (-5.6, 5.5, hz), (-hx + 0.9, top, hz), (hx - 0.9, top, hz), (5.6, 5.5, hz), (5.6, FLOOR_Y, hz)], 0.28,
+             m["steel"], sides=12))
+    for side in (-1, 1):
+        add(tube(f"hoop_stay{side}", [(side * 5.55, 6.4, hz - 0.1), (side * 5.4, 2.9, BACK_Z + 0.7)], 0.2, m["steel"]))
+        add(hull(f"hoop_gusset{side}", [(side * 5.6, 5.7, hz), (side * 5.6, 7.6, hz), (side * 4.3, top - 0.1, hz), (side * 5.6, 5.7, hz - 0.12),
+                                        (side * 5.6, 7.6, hz - 0.12), (side * 4.3, top - 0.1, hz - 0.12)], m["rust"], 0.02))
+        add(box(f"hoop_foot{side}", (side * 5.6 - 0.6, FLOOR_Y, hz - 0.6), (side * 5.6 + 0.6, FLOOR_Y + 0.15, hz + 0.6), m["steel"], 0.04))
+    # The spotlight on the hoop's left corner, turned ahead, and the aerial on its right with a rag for a pennant.
+    sx = -3.2
+    add(tube("spot_arm", [(sx, top, hz), (sx, top + 0.9, hz + 0.2)], 0.12, m["dark"]))
+    add(cylinder("spot", (sx, top + 1.55, hz + 0.35), 0.85, 1.1, m["dark"], axis="z", segments=18, bevel=0.15))
+    add(torus("spot_ring", (sx, top + 1.55, hz + 0.9), 0.8, 0.1, m["steel"], axis="z", segments=18))
+    add(cylinder("spot_glass", (sx, top + 1.55, hz + 0.88), 0.74, 0.1, m["glass"], axis="z", segments=18, bevel=0.02))
+    add(cylinder("aerial_base", (4.6, top + 0.3, hz), 0.22, 0.7, m["dark"], axis="y", segments=8, bevel=0.04))
+    add(tube("aerial", [(4.6, top + 0.6, hz), (4.6, top + 7.0, hz - 0.5), (4.55, top + 12.5, hz - 1.6)], 0.05, m["dark"], sides=4))
+    add(hull("pennant", [(4.58, top + 11.9, hz - 1.5), (4.58, top + 10.7, hz - 1.3), (4.5, top + 11.2, hz - 3.4), (4.62, top + 11.9, hz - 1.5),
+                         (4.62, top + 10.7, hz - 1.3)], m["patch"], 0.0))
+
+    # The mirror on a stalk on the cowl's left, the gear levers and the handbrake right of the seat.
+    add(tube("mirror_arm", [(-SIDE_X + 0.2, RIM_Y + 0.5, COWL_Z - 0.6), (-SIDE_X - 0.7, RIM_Y + 2.0, COWL_Z - 0.7)], 0.08, m["dark"]))
+    add(cylinder("mirror", (-SIDE_X - 0.8, RIM_Y + 2.5, COWL_Z - 0.75), 0.6, 0.15, m["dark"], axis="z", segments=14, bevel=0.03))
+    add(cylinder("mirror_glass", (-SIDE_X - 0.8, RIM_Y + 2.5, COWL_Z - 0.84), 0.5, 0.04, m["glass"], axis="z", segments=14, bevel=0.0))
+    for i, (x, lean, h) in enumerate(((3.0, 0.5, 2.4), (3.7, 0.2, 1.7))):
+        add(tube(f"lever{i}", [(x, FLOOR_Y, 0.6), (x, FLOOR_Y + h, 0.6 - lean)], 0.09, m["dark"]))
+        add(cylinder(f"lever_knob{i}", (x, FLOOR_Y + h + 0.15, 0.6 - lean), 0.2, 0.3, m["rubber"], axis="y", segments=8, bevel=0.08))
+    add(tube("handbrake", [(-3.2, FLOOR_Y, 0.2), (-3.2, FLOOR_Y + 0.8, -0.2), (-3.2, FLOOR_Y + 1.5, -1.6)], 0.1, m["steel"]))
+    add(cylinder("boot", (3.35, FLOOR_Y + 0.25, 0.5), 0.75, 0.5, m["rubber"], axis="y", segments=10, bevel=0.15))
+
+    for side in (-1, 1):
+        # A strap across the entry, hooked to the rim either end, sagging; a step on two hangers under it.
+        x = side * (SIDE_X - 0.1)
+        add(tube(f"entry_strap{side}", [(x, 2.3, 2.7), (x, 1.5, 1.2), (x, 1.2, -1.6), (x, 1.5, -4.4), (x, 2.0, -5.6)], 0.1, m["leather"], sides=6))
+        sx0, sx1 = sorted((side * (SIDE_X + 0.1), side * (SIDE_X + 1.4)))
+        add(box(f"step{side}", (sx0, -3.5, -2.6), (sx1, -3.3, 0.6), m["plate"], 0.04))
+        for z in (-2.3, 0.3):
+            add(tube(f"step_hanger{side}{z}", [(side * (SIDE_X - 0.1), -2.5, z), (side * (SIDE_X + 0.6), -3.4, z)], 0.1, m["dark"]))
+
+    # The blackout lamp on the left fender, its hood over a slit.
+    add(cylinder("blackout", (-6.0, 3.0, NOSE_Z - 0.6), 0.4, 0.9, m["dark"], axis="z", segments=12, bevel=0.08))
+    add(tube("blackout_stalk", [(-6.0, 2.4, NOSE_Z - 0.7), (-6.0, 2.7, NOSE_Z - 0.7)], 0.1, m["dark"]))
+    add(box("blackout_hood", (-6.45, 3.15, NOSE_Z - 0.3), (-5.55, 3.45, NOSE_Z + 0.15), m["dark"], 0.04))
+    add(cylinder("blackout_glass", (-6.0, 2.95, NOSE_Z - 0.13), 0.3, 0.05, m["glass"], axis="z", segments=10, bevel=0.0))
+
+    # A tow rope wound round the bumper's middle.
+    bz = NOSE_Z + 1.5
+    for i in range(7):
+        add(torus(f"rope{i}", (-1.5 + 0.5 * i, -2.0, bz), 0.62, 0.17, m["canvas"], axis="x", segments=12))
+
+    # The axe over the shovel on the left side, its head ahead, on two clips.
+    ax = -SIDE_X - 0.25
+    add(tube("axe_handle", [(ax, 0.3, -4.2), (ax, 0.25, 1.2)], 0.11, m["canvas"]))
+    add(hull("axe_head", [(xx, yy, zz) for xx in (ax - 0.12, ax + 0.12) for (yy, zz) in ((0.75, 1.0), (0.75, 1.8), (-0.65, 0.8), (-0.75, 1.9))],
+             m["dark"], 0.03))
+    for z in (-3.0, -0.6):
+        add(box(f"tool_clip{z}", (ax - 0.2, -0.85, z - 0.2), (-SIDE_X + 0.05, 0.55, z + 0.2), m["steel"], 0.03))
+
+    # A canvas water bag hung on the right side's rear quarter.
+    add(box("waterbag", (SIDE_X + 0.05, -1.2, -9.4), (SIDE_X + 0.9, 1.0, -7.6), m["canvas"], 0.35))
+    add(tube("waterbag_cord", [(SIDE_X + 0.45, 0.9, -9.0), (SIDE_X + 0.1, RIM_Y, -8.5), (SIDE_X + 0.45, 0.9, -8.0)], 0.05, m["dark"], sides=4))
+    add(cylinder("waterbag_spout", (SIDE_X + 0.5, 1.15, -8.5), 0.18, 0.35, m["dark"], axis="y", segments=8, bevel=0.03))
+
+
+def build_turbo(m):
+    """What shows of the turbo engine: a snorkel up the cowl's right corner with a mushroom cap, its pipe along the bonnet's side, and the
+    blower's snail on the bonnet under a heat plate."""
+    parts = []
+    add = parts.append
+    x = SIDE_X - 0.6
+    add(tube("snorkel", [(4.5, 3.2, 7.4), (x, 3.4, COWL_Z + 0.3), (x, 4.2, COWL_Z - 0.2), (x, 8.8, COWL_Z - 0.2)], 0.38, m["dark"], sides=12))
+    add(cylinder("snorkel_cap", (x, 9.2, COWL_Z - 0.2), 0.75, 0.6, m["steel"], axis="y", segments=14, bevel=0.15))
+    add(cylinder("snorkel_neck", (x, 8.75, COWL_Z - 0.2), 0.5, 0.3, m["dark"], axis="y", segments=12, bevel=0.03))
+    add(box("snorkel_clamp", (x - 0.5, 5.0, COWL_Z - 0.75), (x + 0.5, 5.3, COWL_Z + 0.35), m["steel"], 0.03))
+    add(tube("snorkel_stay", [(x, 5.15, COWL_Z - 0.6), (x - 1.2, RIM_Y + 0.5, COWL_Z - 0.6)], 0.1, m["steel"]))
+    add(cylinder("snail", (3.0, 4.35, 8.2), 0.85, 0.7, m["steel"], axis="y", segments=16, bevel=0.2))
+    add(cylinder("snail_hub", (3.0, 4.8, 8.2), 0.4, 0.4, m["dark"], axis="y", segments=10, bevel=0.08))
+    add(tube("snail_pipe", [(3.7, 4.3, 8.2), (4.3, 3.8, 7.8), (4.5, 3.2, 7.4)], 0.3, m["rust"]))
+    add(box("heat_plate", (2.0, 3.9, 7.0), (4.2, 4.0, 9.4), m["rust"], 0.02))
+    return parts
+
+
+def build_wheel(m, offroad=False):
+    """One wheel centred on the origin, its axle along x: a narrow tyre with chevron lugs (two rows offset) and ribbed shoulders, a dished
+    steel wheel on each face: the rim's edge, a disc set back in it with five holes, the hub's cap and the five nuts round it."""
+    half = WHEEL_WIDTH / 2
+    parts = [cylinder("tyre", (0, 0, 0), WHEEL_RADIUS - 0.35, WHEEL_WIDTH, m["rubber"], axis="x", segments=32, bevel=0.5)]
+    # The off-road tyre: fewer, taller and longer lugs, standing proud of the sidewalls.
+    count, tall, reach, long = (12, 0.6, 1.15, 0.55) if offroad else (18, 0.35, 0.9, 0.4)
+    for i in range(count):
         for row, side in enumerate((-1, 1)):
-            a = 2 * math.pi * (i + 0.5 * row) / 18
-            lug = box(f"lug{i}_{row}", (min(0, side * 0.9), -0.35, -0.4), (max(0, side * 0.9), 0.35, 0.4), m["rubber"], 0.12)
+            a = 2 * math.pi * (i + 0.5 * row) / count
+            lug = box(f"lug{i}_{row}", (min(0, side * reach), -tall, -long), (max(0, side * reach), tall, long), m["rubber"], 0.12)
             lug.location = B((0, math.cos(a) * (WHEEL_RADIUS - 0.4), math.sin(a) * (WHEEL_RADIUS - 0.4)))
             lug.rotation_euler = (-a, side * math.radians(20), 0)
             parts.append(lug)
+            # A shoulder block on the sidewall under each lug's outer end.
+            block = box(f"shoulder{i}_{row}", (side * (half - 0.12), -0.3, -0.3), (side * (half + 0.06), 0.3, 0.3), m["rubber"], 0)
+            block.location = B((0, math.cos(a) * (WHEEL_RADIUS - 0.85), math.sin(a) * (WHEEL_RADIUS - 0.85)))
+            block.rotation_euler = (-a, 0, 0)
+            parts.append(block)
     for side in (-1, 1):
-        parts.append(cylinder(f"disc{side}", (side * (WHEEL_WIDTH / 2 - 0.1), 0, 0), 1.75, 0.35, m["steel"], axis="x", segments=20, bevel=0.1))
-        parts.append(cylinder(f"hub{side}", (side * (WHEEL_WIDTH / 2 + 0.1), 0, 0), 0.65, 0.5, m["dark"], axis="x", segments=10, bevel=0.1))
+        parts.append(torus(f"rim{side}", (side * (half - 0.05), 0, 0), 1.85, 0.16, m["steel"], axis="x", segments=24))
+        parts.append(cylinder(f"well{side}", (side * (half - 0.3), 0, 0), 1.8, 0.3, m["dark"], axis="x", segments=24, bevel=0.05))
+        parts.append(cylinder(f"disc{side}", (side * (half - 0.22), 0, 0), 1.35, 0.3, m["patch"], axis="x", segments=20, bevel=0.1))
+        parts.append(cylinder(f"hub{side}", (side * (half - 0.02), 0, 0), 0.5, 0.45, m["steel"], axis="x", segments=10, bevel=0.1))
+        for i in range(5):
+            a = 2 * math.pi * i / 5
+            parts.append(cylinder(f"hole{side}{i}", (side * (half - 0.09), math.cos(a) * 1.02, math.sin(a) * 1.02), 0.22, 0.08, m["dark"],
+                                  axis="x", segments=8, bevel=0.0))
+            b2 = a + math.pi / 5
+            parts.append(cylinder(f"nut{side}{i}", (side * (half - 0.02), math.cos(b2) * 0.75, math.sin(b2) * 0.75), 0.1, 0.2, m["dark"],
+                                  axis="x", segments=6, bevel=0.0))
     return parts
 
 
@@ -294,20 +412,22 @@ def render_preview(objects, path):
     scene = bpy.context.scene
     scene.render.engine = "BLENDER_EEVEE"
     scene.render.resolution_x, scene.render.resolution_y = 1280, 900
-    world = bpy.data.worlds.new("sky")
-    world.use_nodes = True
-    world.node_tree.nodes["Background"].inputs["Color"].default_value = (0.55, 0.6, 0.65, 1)
-    world.node_tree.nodes["Background"].inputs["Strength"].default_value = 1.2
-    scene.world = world
-    sun = bpy.data.objects.new("sun", bpy.data.lights.new("sun", "SUN"))
-    sun.data.energy = 4
-    sun.rotation_euler = (math.radians(40), math.radians(15), math.radians(30))
-    bpy.context.collection.objects.link(sun)
-    bpy.ops.mesh.primitive_plane_add(size=400, location=B((0, -3.0 - WHEEL_RADIUS, 0)))
-    cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam"))
-    bpy.context.collection.objects.link(cam)
-    cam.data.lens = 40
-    scene.camera = cam
+    if scene.camera is None:
+        world = bpy.data.worlds.new("sky")
+        world.use_nodes = True
+        world.node_tree.nodes["Background"].inputs["Color"].default_value = (0.55, 0.6, 0.65, 1)
+        world.node_tree.nodes["Background"].inputs["Strength"].default_value = 1.2
+        scene.world = world
+        sun = bpy.data.objects.new("sun", bpy.data.lights.new("sun", "SUN"))
+        sun.data.energy = 4
+        sun.rotation_euler = (math.radians(40), math.radians(15), math.radians(30))
+        bpy.context.collection.objects.link(sun)
+        bpy.ops.mesh.primitive_plane_add(size=400, location=B((0, -3.0 - WHEEL_RADIUS, 0)))
+        cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam"))
+        bpy.context.collection.objects.link(cam)
+        cam.data.lens = 40
+        scene.camera = cam
+    cam = scene.camera
     for eye, out in (((26, 14, 34), path), ((-28, 16, -32), path.replace(".png", "-rear.png")), ((-34, 4, 4), path.replace(".png", "-side.png"))):
         cam.location = B(eye)
         cam.rotation_euler = (B((0, -1, 0)) - cam.location).to_track_quat("-Z", "Y").to_euler()
@@ -334,16 +454,25 @@ def main():
         "glass": tiled_material("Glass", "engine.png", 30, own=True, rough=0.2, bump=False, tint=(0.55, 0.62, 0.7)),
         "tail": tiled_material("Tail", "engine.png", 30, own=True, rough=0.2, bump=False, tint=(1.0, 0.25, 0.18)),
     }
+    extras = []
+    for name, build in (("meitou_geep_wheel_offroad", lambda: build_wheel(m, True)), ("meitou_geep_turbo", lambda: build_turbo(m))):
+        extra = join(name, build())
+        bake_vertex_ao(extra)
+        extras.append(extra)
     body = join("body", build_body(m))
     bake_vertex_ao(body)
     used = export_tiled(body, prefix, os.path.join(OUT_DIR, "meitou_geep_body.mesh"), grime)
     wheel = join("wheel", build_wheel(m))
     bake_vertex_ao(wheel)
     used += export_tiled(wheel, prefix, os.path.join(OUT_DIR, "meitou_geep_wheel.mesh"))
+    for extra in extras:
+        used += export_tiled(extra, prefix, os.path.join(OUT_DIR, extra.name + ".mesh"))
     write_tiled_materials(os.path.join(OUT_DIR, "meitou_geep.material"), prefix, used, OUT_DIR)
 
     if PREVIEW:
         show_tints(m)
+        for extra in extras:
+            extra.hide_render = True
         wheels = []
         for x in (-WHEEL_X, WHEEL_X):
             for z in (-WHEEL_Z, WHEEL_Z):
@@ -354,6 +483,13 @@ def main():
                 wheels.append(w)
         bpy.data.objects.remove(wheel)
         render_preview([body] + wheels, PREVIEW)
+        # Again as upgraded: the turbo's parts and the off-road tyres.
+        offroad = extras[0]
+        for w in wheels:
+            w.data = offroad.data
+        extras[1].hide_render = False
+        render_preview([], PREVIEW.replace(".png", "-turbo.png"))
+    
 
 
 main()

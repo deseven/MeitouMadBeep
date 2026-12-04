@@ -629,13 +629,8 @@ def main():
     def write(name, parts, file, dirt=None, what=None):
         if what:
             check(parts, what)
-        ob = join(name, parts)
-        # blendkit's join leaves its smoothing in a modifier the export does not see (every edge comes out smooth): applied here, so a
-        # tube is round and a plate's edge is sharp in the game as in the preview.
-        for mod in list(ob.modifiers):
-            ob.modifiers.remove(mod)
-        bpy.ops.object.shade_auto_smooth(angle=math.radians(62))
-        bpy.ops.object.modifier_apply(modifier=ob.modifiers[-1].name)
+        # Tubes round, plate edges sharp: smooth only up to 62 degrees, the normals as they are.
+        ob = join(name, parts, angle=62, weighted=False)
         bake_vertex_ao(ob)
         used.extend(export_tiled(ob, prefix, os.path.join(OUT_DIR, file), dirt))
         print(f"{file}: {triangles(ob)} triangles")

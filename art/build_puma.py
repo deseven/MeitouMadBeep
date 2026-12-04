@@ -9,11 +9,11 @@ Drawn as the Geep is (blendkit's tiled export: the game's building textures tile
 colours; the tyres and the seats are the mod's own rubber and leather). Writes meitou_puma_body.mesh, meitou_puma_wheel.mesh,
 meitou_puma_wheel_offroad.mesh, the suspensions' meitou_puma_axles.mesh and meitou_puma_axles_lifted.mesh (axles, springs and shocks
 at the wheels' rest height), the attachments' meitou_puma_seats.mesh (four seats in the bed), meitou_puma_cargo.mesh (racks and the load)
-and meitou_puma_turrets.mesh (two gunners' stools and two turret pedestals), and meitou_puma.material.
+and meitou_puma_turret.mesh (the gunner's stool, one turret pedestal and its bolt crates), and meitou_puma.material.
 
 Geometry is drawn in the game's vehicle space (units of 10 cm; x across, -x the left, y up, z forward) with the cab's back near z -4, then
 moved SHIFT forward so the length is centred on the origin (the physics box's middle): the box is 19 by 8 by 48, the wheels at rest at
-(+-8.2, -3, FRONT_Z) and (+-8.2, -3, REAR_Z) as drawn (LIFT lower on the lifted suspension), radius 3.6, so the ground at
+(+-FRONT_X, -3, FRONT_Z) and (+-REAR_X, -3, REAR_Z) as drawn (LIFT lower on the lifted suspension), radius 3.6, so the ground at
 rest is at y -6.6. The front seats' cushions have their tops at SEAT_TOP (low: the riders' heads under the roof) and their middles at z
 SEAT_Z; the bed's floor is at BED_FLOOR from BED_FRONT to BED_BACK (all as drawn: MadBeepMod's positions are SHIFT further forward).
 Blender gets (-x, z, y).
@@ -29,7 +29,8 @@ from blendkit import (OUT_DIR, PREVIEW, B, bake_vertex_ao, box, cylinder, export
                       write_tiled_materials)
 
 WHEEL_RADIUS, WHEEL_WIDTH = 3.6, 2.6
-WHEEL_X, FRONT_Z, REAR_Z = 8.2, 12.0, -16.0
+# The front wheels stand inside the wings, the rear ones wider, out past the bed's sides under bolted-on flares.
+FRONT_X, REAR_X, FRONT_Z, REAR_Z = 7.8, 8.7, 12.0, -16.0
 # The body's side, the sill's bottom, the beltline (the bonnet's and the bed rails' height), the cowl (the windshield's foot) and the nose.
 SIDE_X, SILL_Y, BELT_Y, COWL_Z, NOSE_Z = 9.2, -3.2, 3.6, 7.0, 19.0
 # How far the drawn model moves forward to centre its length (the front bumper at NOSE_Z + 1.3, the hitch at BED_BACK - 2.2) on the origin.
@@ -46,10 +47,10 @@ LIFT = 1.0
 LAMP = (6.9, 0.9, NOSE_Z + 0.55)
 # The exhaust tips under the back (+-x, y, z), pointing back: MadBeepMod's exhaust outlets.
 EXHAUST_END = (5.4, -3.6, BED_BACK - 1.6)
-# The attachments: the bed seats' rows (cushions' middles), the gunners' cushions and the turrets' feet (y the pedestal's top, z).
+# The attachments: the bed seats' rows (cushions' middles), the gunner's cushion and the turret's foot (y the pedestal's top, z).
 BED_SEAT_ZS = (-9.6, -18.2)
-GUNNER_ZS = (-7.4, -16.0)
-TURRET_FEET = ((4.8, -12.4), (6.8, -21.6))
+GUNNER_Z = -10.4
+TURRET_FOOT = (6.8, REAR_Z)
 
 
 # --- the body -----------------------------------------------------------------------------------------------------------------------------
@@ -234,6 +235,17 @@ def bed(m, parts):
                     REAR_Z, WHEEL_RADIUS + 0.9)
         add(box(f"bed_rail{side}", (side * SIDE_X - 0.35, BED_TOP, BED_BACK - 0.4), (side * SIDE_X + 0.35, BED_TOP + 0.4, CAB_BACK - 0.3),
                 m["steel"], 0.08))
+        # A flare bolted round the arch, out over the wider rear wheel.
+        r, steps = WHEEL_RADIUS + 0.9, 10
+        f0, f1 = sorted((side * (SIDE_X - 0.05), side * (REAR_X + WHEEL_WIDTH / 2 + 0.25)))
+        angles = [math.radians(8 + 164 * i / steps) for i in range(steps + 1)]
+        for i, (p, q) in enumerate(zip(angles, angles[1:])):
+            pts = [(x, -3.0 + rr * math.sin(a), REAR_Z + rr * math.cos(a)) for a in (p, q) for rr in (r, r + 0.3) for x in (f0, f1)]
+            add(hull(f"flare{side}_{i}", pts, m["dark"], 0.04))
+            if i % 3 == 1:
+                a = (p + q) / 2
+                add(cylinder(f"flare_bolt{side}_{i}", (side * (SIDE_X + 0.45), -3.0 + (r + 0.32) * math.sin(a), REAR_Z + (r + 0.32) * math.cos(a)),
+                             0.14, 0.12, m["steel"], axis="y", segments=6, bevel=0.0))
         w0, w1 = sorted((side * 5.6, side * (SIDE_X - 0.3)))
         add(box(f"well{side}", (w0, BED_FLOOR, REAR_Z - 4.2), (w1, 1.8, REAR_Z + 4.2), m["paint"], 0.25))
         for i, z in enumerate((-7.0, -13.0, -19.5)):
@@ -315,21 +327,71 @@ def build_cargo(m):
     return parts
 
 
-def build_turrets(m):
-    """Two turret pedestals down the bed's middle, one behind the other, the rear one higher to fire over the front one; a gunner's stool in
-    front of each (cushions at GUNNER_ZS)."""
+def build_turret(m):
+    """One turret pedestal over the rear axle, tall enough to fire over the cab, on a braced plinth; the gunner's stool ahead of it (its
+    cushion at GUNNER_Z), a foot rail round the pedestal, bolt crates and a bundle of spare bolts lashed in behind it."""
     parts = []
     add = parts.append
-    for i, ((y, z), gz) in enumerate(zip(TURRET_FEET, GUNNER_ZS)):
-        add(box(f"plinth{i}", (-2.8, BED_FLOOR, z - 2.4), (2.8, BED_FLOOR + 0.8, z + 2.4), m["steel"], 0.1))
-        for sx in (-1, 1):
-            for sz in (-1, 1):
-                add(tube(f"leg{i}{sx}{sz}", [(sx * 2.2, BED_FLOOR + 0.8, z + sz * 1.8), (sx * 1.1, y - 0.6, z + sz * 0.9)], 0.25, m["dark"]))
-        add(cylinder(f"column{i}", (0, (BED_FLOOR + y) / 2, z), 0.8, y - BED_FLOOR - 1.0, m["dark"], axis="y", segments=14, bevel=0.1))
-        add(cylinder(f"ring{i}", (0, y - 0.35, z), 1.9, 0.7, m["steel"], axis="y", segments=20, bevel=0.15))
-        stool = [(-1.6, BED_FLOOR + 1.2, gz - 1.6), (1.6, BED_FLOOR + 1.2, gz + 1.6)]
-        add(box(f"stool{i}", stool[0], (1.6, 1.0, gz + 1.6), m["leather"], 0.3))
-        add(tube(f"stool_post{i}", [(0, BED_FLOOR, gz), (0, BED_FLOOR + 1.2, gz)], 0.35, m["dark"]))
+    y, z = TURRET_FOOT
+    add(box("plinth", (-3.4, BED_FLOOR, z - 3.0), (3.4, BED_FLOOR + 0.6, z + 3.0), m["plate"], 0.1))
+    for sx in (-1, 1):
+        for sz in (-1, 1):
+            add(tube(f"leg{sx}{sz}", [(sx * 3.0, BED_FLOOR + 0.6, z + sz * 2.6), (sx * 0.9, y - 1.0, z + sz * 0.8)], 0.25, m["dark"]))
+            add(cylinder(f"bolt{sx}{sz}", (sx * 3.0, BED_FLOOR + 0.7, z + sz * 2.6), 0.4, 0.3, m["steel"], axis="y", segments=8, bevel=0.05))
+        # A stay from each bed side to the pedestal's collar, so it does not rock.
+        add(tube(f"stay{sx}", [(sx * (SIDE_X - 0.5), BED_TOP - 0.2, z), (sx * 0.9, y - 1.4, z)], 0.18, m["steel"]))
+    add(cylinder("column", (0, (BED_FLOOR + y) / 2, z), 0.9, y - BED_FLOOR - 1.0, m["dark"], axis="y", segments=14, bevel=0.1))
+    add(cylinder("collar", (0, y - 1.3, z), 1.3, 0.6, m["steel"], axis="y", segments=16, bevel=0.1))
+    add(cylinder("ring", (0, y - 0.35, z), 1.9, 0.7, m["steel"], axis="y", segments=20, bevel=0.15))
+    gz = GUNNER_Z
+    add(box("stool", (-1.6, BED_FLOOR + 1.2, gz - 1.6), (1.6, 1.0, gz + 1.6), m["leather"], 0.3))
+    add(tube("stool_post", [(0, BED_FLOOR, gz), (0, BED_FLOOR + 1.2, gz)], 0.35, m["dark"]))
+    add(cylinder("stool_foot", (0, BED_FLOOR + 0.1, gz), 1.2, 0.2, m["steel"], axis="y", segments=12, bevel=0.05))
+    # Bolt crates against the tailgate and the headboard's corner, a bundle of bolts on the left wheel well.
+    add(box("crate0", (-7.8, BED_FLOOR, BED_BACK + 0.3), (-3.6, BED_FLOOR + 2.6, BED_BACK + 3.4), m["wood"], 0.12))
+    add(box("crate1", (-7.4, BED_FLOOR + 2.6, BED_BACK + 0.5), (-4.2, BED_FLOOR + 4.4, BED_BACK + 3.0), m["salvage"], 0.12))
+    add(box("crate2", (3.8, BED_FLOOR, BED_BACK + 0.3), (7.8, BED_FLOOR + 2.2, BED_BACK + 3.2), m["wood"], 0.12))
+    add(box("crate3", (4.6, BED_FLOOR, BED_FRONT - 3.2), (7.8, BED_FLOOR + 2.4, BED_FRONT - 0.3), m["patch"], 0.12))
+    for i, (dy, dz) in enumerate(((0.0, -0.35), (0.0, 0.35), (0.55, 0.0))):
+        add(cylinder(f"bolts{i}", (-7.2, 2.2 + dy, REAR_Z + dz), 0.3, 7.0, m["wood"], axis="z", segments=8, bevel=0.05))
+    for dz in (-2.4, 2.4):
+        add(torus(f"bolt_tie{dz}", (-7.2, 2.4, REAR_Z + dz), 0.75, 0.08, m["dark"], axis="z", segments=12))
+    return parts
+
+
+def build_engine(m, turbo):
+    """What shows of a bigger engine through the bonnet: the V8's air cleaner standing out of the scoop under a chromed lid, a breather
+    either side of it. The turbo one stands a blower's case on the scoop instead, a belt down its front, three stacks on top, and an
+    intercooler low before the grille with a pipe up each side of the bonnet."""
+    parts = []
+    add = parts.append
+    y, z = BELT_Y + 1.6, 11.2
+    if not turbo:
+        add(cylinder("cleaner", (0, y + 0.5, z), 1.7, 1.0, m["dark"], axis="y", segments=20, bevel=0.15))
+        add(cylinder("cleaner_lid", (0, y + 1.1, z), 1.85, 0.3, m["chrome"], axis="y", segments=20, bevel=0.1))
+        add(cylinder("cleaner_nut", (0, y + 1.35, z), 0.25, 0.3, m["chrome"], axis="y", segments=6, bevel=0.0))
+        for side in (-1, 1):
+            add(cylinder(f"breather{side}", (side * 2.9, BELT_Y + 1.1, z - 1.5), 0.4, 0.9, m["chrome"], axis="y", segments=10, bevel=0.1))
+        return parts
+    add(box("blower", (-1.6, y - 0.2, z - 2.2), (1.6, y + 1.5, z + 1.6), m["steel"], 0.3))
+    for i in range(5):
+        add(box(f"blower_rib{i}", (-1.7, y - 0.1, z - 1.9 + i * 0.8), (1.7, y + 1.4, z - 1.7 + i * 0.8), m["chrome"], 0.03))
+    add(cylinder("blower_pulley", (0, y + 0.6, z + 1.9), 0.9, 0.4, m["dark"], axis="z", segments=16, bevel=0.05))
+    add(cylinder("crank_pulley", (0, BELT_Y + 0.9, z + 1.9), 0.6, 0.4, m["dark"], axis="z", segments=14, bevel=0.05))
+    for sx in (-1, 1):
+        add(tube(f"belt{sx}", [(sx * 0.75, y + 0.6, z + 1.9), (sx * 0.5, BELT_Y + 0.9, z + 1.9)], 0.1, m["rubber"], sides=4))
+    add(box("hat", (-1.5, y + 1.5, z - 1.8), (1.5, y + 2.0, z + 1.0), m["patch"], 0.1))
+    for i in range(3):
+        sz = z - 1.3 + i * 0.9
+        add(cylinder(f"stack{i}", (0, y + 2.5, sz), 0.42, 1.0, m["chrome"], axis="y", segments=12, bevel=0.05))
+        add(torus(f"stack_lip{i}", (0, y + 3.0, sz), 0.45, 0.09, m["chrome"], axis="y", segments=12))
+    add(box("cooler", (-4.2, -1.0, NOSE_Z + 0.45), (4.2, 1.4, NOSE_Z + 1.1), m["steel"], 0.1))
+    for i in range(8):
+        fx = -3.5 + i
+        add(box(f"cooler_fin{i}", (fx - 0.1, -0.8, NOSE_Z + 1.1), (fx + 0.1, 1.2, NOSE_Z + 1.22), m["dark"], 0.0))
+    for side in (-1, 1):
+        add(tube(f"cooler_pipe{side}", [(side * 4.0, 1.0, NOSE_Z + 0.8), (side * 5.0, BELT_Y + 0.5, NOSE_Z - 0.6), (side * 4.6, BELT_Y + 0.6, z + 3.0),
+                                        (side * 1.6, y + 0.4, z + 0.6)], 0.32, m["chrome"]))
     return parts
 
 
@@ -485,7 +547,8 @@ def main():
         wheels[name] = wheel
     extras = {}
     for name, build in (("meitou_puma_axles", lambda m: build_axles(m, False)), ("meitou_puma_axles_lifted", lambda m: build_axles(m, True)),
-                        ("meitou_puma_seats", build_seats), ("meitou_puma_cargo", build_cargo), ("meitou_puma_turrets", build_turrets)):
+                        ("meitou_puma_seats", build_seats), ("meitou_puma_cargo", build_cargo), ("meitou_puma_turret", build_turret),
+                        ("meitou_puma_v8", lambda m: build_engine(m, False)), ("meitou_puma_v8turbo", lambda m: build_engine(m, True))):
         extra = centred(join(name, build(m)))
         bake_vertex_ao(extra)
         used += export_tiled(extra, prefix, os.path.join(OUT_DIR, name + ".mesh"), grime)
@@ -493,18 +556,18 @@ def main():
     write_tiled_materials(os.path.join(OUT_DIR, "meitou_puma.material"), prefix, used, OUT_DIR)
 
     if PREVIEW:
-        # One preview per attachment (none, seats, cargo, turrets) on the stock wheels, and the bare one on the off-road wheels.
+        # One preview per attachment (none, seats, cargo, turret) on the stock wheels, and the bare one on the off-road wheels.
         show_tints(m)
         stock, offroad = wheels["meitou_puma_wheel"], wheels["meitou_puma_wheel_offroad"]
         render_setup = False
         for label, shown, wheel in (("", None, stock), ("-seats", "meitou_puma_seats", stock), ("-cargo", "meitou_puma_cargo", stock),
-                                    ("-turrets", "meitou_puma_turrets", stock), ("-offroad", None, offroad)):
+                                    ("-turret", "meitou_puma_v8", stock), ("-offroad", "meitou_puma_v8turbo", offroad)):
             for ob in [stock, offroad, *extras.values()]:
                 ob.hide_render = True
             extras["meitou_puma_axles"].hide_render = False
             if shown:
                 extras[shown].hide_render = False
-            copies = [place(wheel, (x, -3.0, z)) for x in (-WHEEL_X, WHEEL_X) for z in (FRONT_Z + SHIFT, REAR_Z + SHIFT)]
+            copies = [place(wheel, (side * x, -3.0, z + SHIFT)) for side in (-1, 1) for x, z in ((FRONT_X, FRONT_Z), (REAR_X, REAR_Z))]
             for c in copies:
                 c.hide_render = False
             if not render_setup:
