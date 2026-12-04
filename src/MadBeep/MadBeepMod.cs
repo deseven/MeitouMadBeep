@@ -9,7 +9,8 @@ namespace MadBeep;
 /// The test vehicles: the Rat (a two-seat buggy with an engine and an attachment bay), the Geep (a one-seat scout), the Puma (a muscle
 /// pickup with an attachment bed), the Mule (a medium truck whose frame takes an attachment), the Cart (pedalled by its
 /// driver's strength), the Kayak, the Dromedary (the land barge), the Pelican (the landing craft), the Goby (a fast skiff), the Cod (a
-/// sampan with an attachment bay), the Dogfish (a corvette with two attachment points) and the Dugong (a carrier barge). The framework's <c>vehicle-spawn</c> and
+/// sampan with an attachment bay), the Dogfish (a corvette with two attachment points), the Dugong (a carrier barge), the Fly (a
+/// one-seat helicopter) and the Firefly (a utility helicopter with three attachment points). The framework's <c>vehicle-spawn</c> and
 /// <c>vehicle-recover</c> spawn and move them.
 /// </summary>
 public sealed class MadBeepMod : IMod
@@ -20,7 +21,8 @@ public sealed class MadBeepMod : IMod
     /// </summary>
     public const string RatId = "meitou-rat", CartId = "meitou-cart", KayakId = "meitou-kayak", DromedaryId = "meitou-dromedary",
         PelicanId = "meitou-pelican", GeepId = "meitou-geep", PumaId = "meitou-puma", MuleId = "meitou-mule", GobyId = "meitou-goby",
-        CodId = "meitou-cod", DogfishId = "meitou-dogfish", DugongId = "meitou-dugong";
+        CodId = "meitou-cod", DogfishId = "meitou-dogfish", DugongId = "meitou-dugong", FlyId = "meitou-fly",
+        FireflyId = "meitou-firefly";
 
     /// <summary>
     /// The Mounted Crossbow mkII (the game's BUILDING; it needs no power), the Rat's turret.
@@ -68,6 +70,231 @@ public sealed class MadBeepMod : IMod
         vehicles.AddVehicle(Cod(CodId, "Cod"));
         vehicles.AddVehicle(Dogfish(DogfishId, "Dogfish"));
         vehicles.AddVehicle(Dugong(DugongId, "Dugong"));
+        vehicles.AddVehicle(Fly(FlyId, "Fly"));
+        vehicles.AddVehicle(Firefly(FireflyId, "Firefly"));
+    }
+
+    /// <summary>
+    /// The Fly: a one-seat helicopter cobbled from scrap on the lines of the first practical one, an open tube lattice 7.8 m long (its
+    /// physics box 16 by 16 by 78, and its rotor's sweep as a thin box) under a three-bladed rotor of 4.2 m radius whose hub stands at
+    /// (0, 14, 13), a small rotor at the end of its tail boom; the pilot sits in the open at the front, the engine behind under the mast.
+    /// It stands on four small wheels: two main ones beside the engine, one at the nose and one under the boom (art/build_fly.py makes its
+    /// meshes). Light and fragile: a 330 kg frame of 250 health that a hard knock breaks, and its pilot is not held in. Its engine, rotor
+    /// and frame are picked (<see cref="VehicleParts.Fly"/>: the scrap flat-four makes it 420 kg, 70 kW, 80 km/h, climbing about 2 m/s
+    /// with its pilot). No inventory, no attachments.
+    /// </summary>
+    static VehicleDefinition Fly(string id, string name) => new(id)
+    {
+        Name = name,
+        Medium = VehicleMedium.Air,
+        Size = new Vector3(16, 16, 78),
+        Mass = 330,
+        DesignLoad = OneRider,
+        Health = 250,
+        // Where its four wheels carry alike, so it stands level.
+        CentreOfMass = new Vector3(0, -2, 8.75f),
+        Power = VehiclePower.Engine(70000),
+        TopSpeed = 80 / 0.36f,
+        // An open lattice's drag: it leans about 10 degrees at its stock top speed.
+        Drag = 0.18f,
+        Parts = [new VehiclePart("meitou_fly_body.mesh")],
+        Wheels = FlyWheels(),
+        Boxes = [FlySweep(FlyRotor)],
+        // The cushion's top at y -3, its middle at z 23: the sitting clip's hips 4.5 above and 1.5 ahead of the feet.
+        Seats = [new SeatDefinition(new Vector3(0, -7.5f, 21.5f)) { Name = "Pilot", Driver = true, Side = -1, Secured = false }],
+        Flight = new FlightDefinition
+        {
+            RotorRadius = FlyRotor,
+            Hub = FlyHub,
+            Rotors =
+            [
+                new RotorDefinition("meitou_fly_rotor.mesh", FlyHub, Vector3.UnitY) { Rpm = 260, Blades = 3 },
+                new RotorDefinition("meitou_fly_tailrotor.mesh", new Vector3(2, 9, -36), Vector3.UnitX) { Rpm = 1300, Blades = 2 },
+            ],
+            Sound = new RotorSoundDefinition { Blades = 3, Rpm = 260 },
+        },
+        // No frame to take a knock: a hard landing counts in full, a 6 m/s blow past the harmless breaks it, and its pilot feels it all.
+        Crashes = new CrashDefinition { VerticalShare = 1, BreakSpeed = 6, RiderFullG = 15, RiderBlunt = 120 },
+        EngineSound = new EngineSoundDefinition(900, 2700) { Kind = EngineKind.Inline4, Reach = 1500 },
+        Horn = null,
+        // The pipe's end beside the engine, back, out and up a little (art/build_fly.py).
+        Exhausts = [new ExhaustPipe(new Vector3(3.5f, 1, 0), new Vector3(1, 0.3f, -1))],
+        // On the engine's air filter (art/build_fly.py).
+        WreckFire = new Vector3(0, -1.2f, 5),
+        Options = VehicleParts.Fly(),
+    };
+
+    /// <summary>
+    /// The Fly's rotor hub and its stock blades' radius.
+    /// </summary>
+    internal static readonly Vector3 FlyHub = new(0, 14, 13);
+    internal const float FlyRotor = 42;
+
+    /// <summary>
+    /// The Fly's rotor's sweep as a solid box (the square inside its circle, a hand thick): what its blades strike.
+    /// </summary>
+    internal static BodyBox FlySweep(float radius) => new(FlyHub, new Vector3(radius * 1.4f, 1.2f, radius * 1.4f));
+
+    /// <summary>
+    /// The Fly's wheels: the main ones of radius 2 at (+-11, -8, 11), the nose and the tail one of radius 1.2 at (0, -8.8, 35) and
+    /// (0, -8.8, -22); short, stiff, well damped legs (it stands on them 11.2 under its origin).
+    /// </summary>
+    static WheelDefinition[] FlyWheels()
+    {
+        const string main = "meitou_fly_wheel.mesh", small = "meitou_fly_wheel_small.mesh";
+        WheelDefinition Leg(float x, float y, float z, float radius, string mesh) =>
+            new(new Vector3(x, y, z), radius) { Travel = 2, Frequency = 2.5f, Damping = 0.6f, Mesh = mesh, Mirrored = x < 0 };
+
+        return [Leg(11, -8, 11, 2, main), Leg(-11, -8, 11, 2, main), Leg(0, -8.8f, 35, 1.2f, small), Leg(0, -8.8f, -22, 1.2f, small)];
+    }
+
+    /// <summary>
+    /// The Firefly: a utility helicopter cobbled from scrap on the lines of the single-rotor troop carrier of the 1960s, 13 m from its
+    /// nose to its fin under a two-bladed rotor of 6.7 m radius whose hub stands at (0, 20, -4), a small rotor at the top of its fin
+    /// (art/build_firefly.py makes its meshes). Its physics box is the cabin's (24 by 18 by 60, its floor's top at y -8); the tail boom,
+    /// the fin and the rotor's sweep are boxes of their own, so one walks under the boom. Two seats in front (the pilot's on the right,
+    /// -x) and a bench of three across the cabin's back, all held in; no glass and no doors. It stands on two skids: four legs without
+    /// wheels at the skids' ends. A 5 by 5 inventory without stacking, a lamp under its nose, and three attachment points
+    /// (<see cref="FireflyPoints"/>). An 1850 kg airframe of 1100 health; its engine, rotor and frame are picked
+    /// (<see cref="VehicleParts.Firefly"/>: the scrap V12 makes it 2450 kg, 660 kW, 140 km/h, lifting 3760 kg at most: with every
+    /// attachment and three aboard it barely leaves the ground).
+    /// </summary>
+    static VehicleDefinition Firefly(string id, string name) => new(id)
+    {
+        Name = name,
+        Medium = VehicleMedium.Air,
+        Size = new Vector3(24, 18, 60),
+        Mass = 1850,
+        // A crew of five with their gear.
+        DesignLoad = 500,
+        Health = 1100,
+        // Under the mast, between the skids' ends, so it stands level.
+        CentreOfMass = new Vector3(0, -2, -4),
+        Power = VehiclePower.Engine(660000),
+        TopSpeed = 140 / 0.36f,
+        // A blunt open cabin's drag: it leans about 9 degrees at its stock top speed.
+        Drag = 0.3f,
+        Parts = [new VehiclePart("meitou_firefly_body.mesh")],
+        Wheels = FireflySkids(),
+        Boxes =
+        [
+            // The tail boom and the fin.
+            new BodyBox(new Vector3(0, 5, -62), new Vector3(5, 6, 62)),
+            new BodyBox(new Vector3(0, 15, -94), new Vector3(1.5f, 20, 12)),
+            FireflySweep(FireflyRotor),
+        ],
+        // The cushions' tops 4.5 over the floor: the sitting clip's hips 4.5 above and 1.5 ahead of the feet.
+        Seats =
+        [
+            new SeatDefinition(new Vector3(-6, -8, 12.5f)) { Name = "Pilot", Driver = true, Side = -1 },
+            new SeatDefinition(new Vector3(6, -8, 12.5f)) { Name = "Co-pilot", Side = 1 },
+            new SeatDefinition(new Vector3(-7, -8, -9.5f)) { Name = "Bench right", Side = -1 },
+            new SeatDefinition(new Vector3(0, -8, -9.5f)) { Name = "Bench middle", Side = -1 },
+            new SeatDefinition(new Vector3(7, -8, -9.5f)) { Name = "Bench left", Side = 1 },
+        ],
+        Inventory = new InventoryDefinition(5, 5) { Stacks = false },
+        // The lamp under the nose, looking ahead and down (art/build_firefly.py).
+        Lights = [new VehicleLight(new Vector3(0, -10.6f, 25.6f), new Vector3(0, -0.35f, 1)) { Radius = 500 }],
+        Flight = new FlightDefinition
+        {
+            RotorRadius = FireflyRotor,
+            Hub = FireflyHub,
+            // Heavier than the Fly and a real airframe: slower to turn and to run its rotor up, and steady in the air (the Fly's 0).
+            TurnRate = 0.9f,
+            SpoolSeconds = 5,
+            Gusts = 10,
+            Steadiness = 0.7f,
+            // On skids, a firm touch: 1.2 m/s (the Fly's wheels and thin frame keep the framework's 0.6).
+            TouchRate = 12,
+            // On skids 60 cm tall: it stands in 40 cm of water, its floor dry.
+            Wade = 4,
+            Rotors =
+            [
+                new RotorDefinition("meitou_firefly_rotor.mesh", FireflyHub, Vector3.UnitY) { Rpm = 324, Blades = 2 },
+                new RotorDefinition("meitou_firefly_tailrotor.mesh", new Vector3(2.8f, 22, -99.5f), Vector3.UnitX) { Rpm = 1650, Blades = 2 },
+            ],
+            // Two broad blades: a slow, heavy beat heard far.
+            Sound = new RotorSoundDefinition { Blades = 2, Rpm = 324, VolumeDb = 3, Reach = 3500 },
+        },
+        // Skids and a real frame under it: sturdier than the Fly, a hard landing still counts for most.
+        Crashes = new CrashDefinition { VerticalShare = 0.8f, BreakSpeed = 8, RiderFullG = 18, RiderBlunt = 100 },
+        EngineSound = new EngineSoundDefinition(600, 2800) { Kind = EngineKind.V12, VolumeDb = 3, Reach = 2500 },
+        Horn = null,
+        // One pipe a bank, their ends behind the engine, back, out and up a little (art/build_firefly.py).
+        Exhausts = Pair(4.6f, 11.4f, -33, new Vector3(0.25f, 0.35f, -1)),
+        // On the engine's air box (art/build_firefly.py).
+        WreckFire = new Vector3(0, 13.5f, -18),
+        Points = FireflyPoints(),
+        Options = VehicleParts.Firefly(),
+    };
+
+    /// <summary>
+    /// The Firefly's rotor hub and its stock blades' radius.
+    /// </summary>
+    internal static readonly Vector3 FireflyHub = new(0, 20, -4);
+    internal const float FireflyRotor = 67;
+
+    /// <summary>
+    /// The Firefly's rotor's sweep as a solid box (the square inside its circle, a hand thick): what its blades strike.
+    /// </summary>
+    internal static BodyBox FireflySweep(float radius) => new(FireflyHub, new Vector3(radius * 1.4f, 1.2f, radius * 1.4f));
+
+    /// <summary>
+    /// The Firefly's skids: four short, stiff legs without wheels at the skids' ends (+-13.5, z 14 and -22), the skids' undersides 15
+    /// under its origin (the skids themselves are in the body's mesh).
+    /// </summary>
+    static WheelDefinition[] FireflySkids()
+    {
+        WheelDefinition Leg(float x, float z) => new(new Vector3(x, -13.5f, z), 0.6f) { Travel = 1.5f, Frequency = 3, Damping = 0.7f };
+
+        return [Leg(13.5f, 14), Leg(-13.5f, 14), Leg(13.5f, -22), Leg(-13.5f, -22)];
+    }
+
+    /// <summary>
+    /// What the Firefly takes, each point one or none (art/build_firefly.py): at each of the cabin's open sides a crossbow turret on a
+    /// pylon outside it (on a deck level with the cabin's floor), facing out, its gunner on a stool at the cabin's edge (not held in); in the cargo bay, the cabin's middle,
+    /// lashed cargo (a 15 by 15 inventory, stacking, in place of its own). All heavy for what lifts them: 200 kg a gun with its pylon,
+    /// plate and ammunition, 450 kg the bay's racks.
+    /// </summary>
+    static AttachmentPoint[] FireflyPoints()
+    {
+        AttachmentDefinition[] Gun(int side, string mesh) =>
+        [
+            new AttachmentDefinition("turret")
+            {
+                Name = "Turret",
+                Mass = 200,
+                Parts = [new VehiclePart(mesh)],
+                Seats =
+                [
+                    new SeatDefinition(new Vector3(side * 9, -8, 1.5f))
+                    {
+                        Name = side > 0 ? "Left gunner" : "Right gunner", Side = side, Secured = false,
+                        Turret = new TurretSeat(CrossbowTurret, new Vector3(side * 19, -8, 3), side * MathF.PI / 2),
+                    },
+                ],
+            },
+        ];
+
+        return
+        [
+            new AttachmentPoint("left") { Name = "Left side", Attachments = Gun(1, "meitou_firefly_turret_left.mesh") },
+            new AttachmentPoint("right") { Name = "Right side", Attachments = Gun(-1, "meitou_firefly_turret_right.mesh") },
+            new AttachmentPoint("bay")
+            {
+                Name = "Cargo bay",
+                Attachments =
+                [
+                    new AttachmentDefinition("cargo")
+                    {
+                        Name = "Cargo",
+                        Mass = 450,
+                        Parts = [new VehiclePart("meitou_firefly_cargo.mesh")],
+                        Inventory = new InventoryDefinition(15, 15),
+                    },
+                ],
+            },
+        ];
     }
 
     /// <summary>

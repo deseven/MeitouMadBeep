@@ -230,6 +230,85 @@ static class VehicleParts
     };
 
     /// <summary>
+    /// The Fly's: a scrap flat-four, a salvaged six or the six with a blower (more power lifts more and climbs faster, and each has its
+    /// top speed); its scrap blades or long ones (a larger disc lifts more with the same power, so it climbs faster and carries more;
+    /// heavier, a little slower, and a wider sweep to keep clear); its bare frame or a braced one (heavier, takes more before it breaks).
+    /// </summary>
+    public static OptionSlot[] Fly() =>
+    [
+        Slot("engine", "Engine",
+            Engine("flat4", "Scrap flat-four", 70, 80, 90, 900, 2700, EngineKind.Inline4),
+            Engine("six", "Salvaged six", 95, 95, 120, 900, 2900, EngineKind.Inline6),
+            Engine("blown", "Blown six", 125, 110, 150, 950, 3100, EngineKind.Inline6, turbo: true)),
+        Slot("rotor", "Rotor",
+            new VehicleOption("stock") { Name = "Scrap blades" },
+            Blades("long", "Long blades", 48, "meitou_fly_rotor_long.mesh", kg: 25, speed: 0.95f, MadBeepMod.FlySweep)),
+        Slot("frame", "Frame",
+            new VehicleOption("stock") { Name = "Bare frame" },
+            new VehicleOption("braced")
+            {
+                Name = "Braced frame",
+                Apply = d => d with
+                {
+                    Mass = d.Mass + 45,
+                    Health = d.Health * 1.6f,
+                    Crashes = d.Crashes with { BreakSpeed = d.Crashes.BreakSpeed + 2 },
+                    Parts = [.. d.Parts, new VehiclePart("meitou_fly_bracing.mesh")],
+                },
+            }),
+    ];
+
+    /// <summary>
+    /// The Firefly's: a scrap V12, the V12 with a blower or with two (as much power as the troop carriers it copies had, 660 to
+    /// 1000 kW; more lifts more and climbs faster, and each has its top speed); its scrap blades or long ones (a larger disc lifts
+    /// more with the same power; heavier, a little slower, a wider sweep); its bare skin or armour plates (heavier, takes more before
+    /// it breaks).
+    /// </summary>
+    public static OptionSlot[] Firefly() =>
+    [
+        Slot("engine", "Engine",
+            Engine("v12", "Scrap V12", 660, 140, 600, 600, 2800, EngineKind.V12),
+            Engine("blown", "Blown V12", 820, 160, 680, 600, 3000, EngineKind.V12, turbo: true, louder: 2),
+            Engine("twin", "Twin-blown V12", 1000, 180, 760, 650, 3200, EngineKind.V12, turbo: true, louder: 3)),
+        Slot("rotor", "Rotor",
+            new VehicleOption("stock") { Name = "Scrap blades" },
+            Blades("long", "Long blades", 73, "meitou_firefly_rotor_long.mesh", kg: 60, speed: 0.96f, MadBeepMod.FireflySweep)),
+        Slot("frame", "Frame",
+            new VehicleOption("stock") { Name = "Bare skin" },
+            new VehicleOption("armour")
+            {
+                Name = "Armour plates",
+                Apply = d => d with
+                {
+                    Mass = d.Mass + 320,
+                    Health = d.Health * 1.5f,
+                    Crashes = d.Crashes with { BreakSpeed = d.Crashes.BreakSpeed + 2 },
+                    Parts = [.. d.Parts, new VehiclePart("meitou_firefly_armour.mesh")],
+                },
+            }),
+    ];
+
+    /// <summary>
+    /// A lifting rotor of <paramref name="radius"/> drawn with <paramref name="mesh"/>: <paramref name="kg"/> kg more, the top speed
+    /// times <paramref name="speed"/>, and its sweep's solid box (<paramref name="sweep"/>, the last of the definition's boxes) as wide.
+    /// </summary>
+    static VehicleOption Blades(string id, string name, float radius, string mesh, float kg, float speed, Func<float, BodyBox> sweep) => new(id)
+    {
+        Name = name,
+        Apply = d => d.Flight is not { } flight ? d : d with
+        {
+            Mass = d.Mass + kg,
+            TopSpeed = d.TopSpeed * speed,
+            Boxes = [.. d.Boxes.SkipLast(1), sweep(radius)],
+            Flight = flight with
+            {
+                RotorRadius = radius,
+                Rotors = [.. flight.Rotors.Select((r, i) => i == 0 ? r with { Mesh = mesh } : r)],
+            },
+        },
+    };
+
+    /// <summary>
     /// An option slot of <paramref name="choices"/>, the first the stock one.
     /// </summary>
     static OptionSlot Slot(string id, string name, params VehicleOption[] choices) => new(id) { Name = name, Choices = choices };

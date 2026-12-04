@@ -38,6 +38,25 @@ muffler), the Puma (a pipe a bank, out under the rear bumper), the Mule (a pipe 
   one at each bow corner (build mode); the helmsman sits alone in the wheelhouse on a tall tower at the stern. Its 9 by 14 m ramp is stowed
   under the deck at the bow behind a gate and slides out as the Dromedary's does (no kneeling); it runs onto the beach as the Pelican does.
   No lamps yet.
+- **Fly** (`meitou-fly`): a one-seat helicopter cobbled from scrap on the lines of the first practical one (the framework's
+  [Flight](../MeitouVehicleFramework/README.md#flight)): an open lattice of welded tube 7.8 m long, the pilot on a bare seat out in the
+  open at the front (not held in), a flat-four under the mast of a three-bladed rotor of 4.2 m radius, a drum for a tank, a lattice tail
+  boom with a small rotor at its end, four barrow wheels on struts. Light and fragile: 420 kg with its stock engine, 250 health, and a
+  knock of 6 m/s past the harmless breaks it. No inventory, no attachments, no horn. It flies at about 22 m over the ground; with
+  its pilot (100 kg with gear) the stock machine climbs about 2 m/s and has little lift to spare: a heavy pilot with a full pack
+  climbs slower, and too heavy a one does not take off.
+- **Firefly** (`meitou-firefly`): a utility helicopter cobbled from scrap on the lines of the single-rotor troop carrier of the 1960s
+  (the framework's [Flight](../MeitouVehicleFramework/README.md#flight)), 13 m from its nose to its fin: a blunt dark nose under bare
+  windshield frames (no glass, no doors), two seats in front (the pilot's on the right) and a sling bench of three across the cabin's
+  back, all held in; a V12 in the open on its back behind the gearbox of a two-bladed rotor of 6.7 m radius with a stabiliser bar, a
+  tapering tail boom with a swept fin and a small rotor at its top, two skids (four legs without wheels at their ends); a lamp under the
+  nose, a 5 by 5 inventory without stacking, 1100 health, a knock of 8 m/s past the harmless breaks it. Its physics box is the cabin's;
+  the boom, the fin and the rotor's sweep are boxes of their own (one walks under the boom). Three attachment points (the framework's
+  `Points`): **Left side** and **Right side** (Turret: the Mounted Crossbow mkII on a deck level with the cabin's floor outside the open side, facing out, its
+  gunner on a stool at the cabin's edge, not held in; 200 kg each) and **Cargo bay** (Cargo: crates lashed down the cabin's middle, a
+  15 by 15 inventory, stacking; 450 kg). 2450 kg with its stock engine, which lifts 3760 kg at most: bare with three aboard it climbs
+  about 4.7 m/s; with every attachment and three armoured riders (3683 kg) about 1 m/s at full lift, and a little more load (or the
+  armour) keeps it on the ground until its parts are upgraded.
 - **Kayak** (`meitou-kayak`), **Dromedary** (`meitou-dromedary`, the land barge) and **Pelican** (`meitou-pelican`, the landing craft: an
   open armoured station across its stern under an awning, the coxswain seated in it).
   The Dromedary's 13.8 m ramp is stowed under its deck: lowered, the gate across the stern sinks, the plate slides out of a slot in the
@@ -78,13 +97,26 @@ the draft), and the water is drawn inside a hull whose floor is under it: the Go
 boat. The boats' attachments weigh: the Goby's 2 seats 40 kg, its cargo boxes 60; the Cod's 4 seats 80 kg, its cargo 150, its turret 90;
 the Dogfish's crew cabin 2.5 t, its cargo 1.5 t, its 3 turrets 1.2 t, its 6 seats 150 kg, its 2 turrets 900.
 
+The Fly's parts: an **Engine** (Scrap flat-four 70 kW, 80 km/h, 90 kg; Salvaged six 95 kW, 95 km/h, 120 kg; Blown six 125 kW,
+110 km/h, 150 kg, with a blower's whistle): more power lifts more and climbs faster (about 2, 4.5 and 7 m/s with a 100 kg pilot);
+a **Rotor** (Scrap blades of 4.2 m radius; Long blades of 4.8 m, 25 kg more and 5 % slower: a larger disc lifts about a tenth more
+with the same power, so it climbs faster and carries more, and its sweep needs more room to land in; the sweep's solid box
+is the wider one from the next load on); a **Frame** (Bare; Braced, 45 kg more: 1.6 times the health and a knock of 8 m/s to
+break it).
+
+The Firefly's parts: an **Engine** (Scrap V12 660 kW, 140 km/h, 600 kg; Blown V12 820 kW, 160 km/h, 680 kg; Twin-blown V12 1000 kW,
+180 km/h, 760 kg, the blown ones with a blower's whistle: about what the troop carriers it copies had, 860 to 1340 hp; they lift
+3760, 4350 and 4960 kg at most with the stock rotor); a **Rotor** (Scrap blades of 6.7 m radius; Long blades of 7.3 m, 60 kg more and
+4 % slower, lifting about 6 % more: 3980, 4600 and 5250 kg); a **Frame** (Bare skin; Armour plates, 320 kg more: 1.5 times the health
+and a knock of 10 m/s to break it).
+
 The off-road tyres hold sand at 0.75 with 0.06 rolling resistance (stock: 0.58 and 0.16), a climb of about 35 degrees of dune (stock about
 22); balloon tyres 0.7 and 0.08. The Cart and the Kayak have no parts.
 
 In a convoy at sea (the framework's [Columns](../MeitouVehicleFramework/README.md#columns), at sea) the Pelican and the Dugong are
 carriers, the Dogfish is a medium hull and the Kayak, the Goby and the Cod are small ones (`WaterHull.Class`).
 
-The framework's `vehicle-spawn <rat|geep|puma|mule|cart|kayak|dromedary|pelican|goby|cod|dogfish|dugong>` and `vehicle-recover [vehicle]` spawn and move them
+The framework's `vehicle-spawn <rat|geep|puma|mule|cart|kayak|dromedary|pelican|goby|cod|dogfish|dugong|fly|firefly>` and `vehicle-recover [vehicle]` spawn and move them
 ([Dev tools](../MeitouVehicleFramework/README.md#dev-tools)). Seats are named (Driver, Passenger, Paddler) and taken in that order. The Rat and the Geep drive their rear wheels (or all four, picked), the Puma its rear ones, the Mule its rear ones (or all four, picked); the four
 hit the characters they run into (`CharacterImpacts`: 120 blunt and 15 cut for a 1000 kg, 10 m/s hit, scaled by mass and speed); the Cart
 and the Kayak pass through them.
@@ -119,6 +151,21 @@ Art:
 - `art/build_goby.py`, `art/build_cod.py`, `art/build_pelican.py`, `art/build_dogfish.py`, `art/build_dugong.py`: the boats and their
   attachments' meshes (the Pelican's and the Dugong's ramps, the Dugong's gate), drawn as the Geep is (tiled game textures, ambient
   occlusion and grime toward the water line in the vertex colours), the same arguments; `--preview` renders each attachment too.
+- `art/build_fly.py`: the Fly (7.8 m, a one-seat scrap helicopter: an open lattice of mismatched welded tubes, the seat out in the
+  open ahead of a flat-four engine under the rotor mast, a drum for a tank, a triangular lattice tail boom, barrow wheels on struts),
+  drawn as the Geep is (game textures tiled: rusted and painted tube, steel, chequer plate, canvas; its own rubber and leather), the
+  same arguments; writes the body, the main rotor (three patched plank blades, coned up a little so the long ones clear the tail rotor)
+  and its long upgrade, the tail rotor, the two wheels, the bracing upgrade's mesh (second diagonals, a skid plate, gussets, in another
+  steel) and `meitou_fly.material`. It applies the smoothing before the export (tubes round, plate edges sharp; `blendkit.join` leaves
+  it in a modifier the export does not read, so the other vehicles go out all smooth) and checks on every build that nothing stands in
+  the pilot's space, the rotors' discs or the ground; `--preview` renders the stock machine from four sides, the cockpit with a seated
+  dummy, the engine, the tail and the upgrades (EEVEE, the tints shown).
+- `art/build_firefly.py`: the Firefly (13 m), built as the Fly is and with the same arguments, from the game's textures only (painted
+  and corroded sheet, steel, chequer plate, cloth for the seats, boards for the crates; none of the mod's own): the body (a hollow cabin
+  of slabs, the nose, the rear fuselage and the boom lofted from sections, the V12, the skids, the seats), the two rotors and the long
+  blades, a mesh for each side's turret pylon, the cargo, the armour plates and `meitou_firefly.material`. It checks on every build
+  that nothing stands in the seven seated characters' spaces, the rotors' discs or the ground; `--preview` renders the stock machine
+  from all sides, the cabin with seated dummies, and the full fit with the upgrades.
 - `art/build_kayak.py`: the kayak (lofted hide hull, cockpit rim and cover, deck lines, bundle, paddle), the same arguments.
   It models the body and one wheel from primitives in the vehicle's space, tiles `art/textures/*.png` over the parts by box projection, and bakes
   each mesh's atlas (colour x ambient occlusion; alpha = shininess, which the game's object shader reads from a diffuse map's alpha).
