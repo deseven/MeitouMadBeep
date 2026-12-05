@@ -1,9 +1,9 @@
-# Mad Beep
+# Mad Beep: Bugman Road
 **Tech preview.** Fifteen vehicles for Kenshi, cobbled together from scrap as everything else in that world: cars, a truck, a land barge, a hand cart and a rickshaw, boats from a kayak to a carrier barge, and two helicopters.
 
 **This is a code mod for Meitou, the open reimplementation of Kenshi's engine. It does nothing in the original game.**
 
-**Requires the Meitou Vehicle Framework**, which does all the driving, floating and flying.
+**Requires the [Meitou Vehicle Framework](https://steamcommunity.com/sharedfiles/filedetails/?id=3851326722)**, which does all the driving, floating and flying.
 
 ## Vehicles
 - **Rat**: a dune buggy for two, with a bay for more seats, a trunk or a turret

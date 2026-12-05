@@ -16,7 +16,7 @@ This file is a map plus what is easy to break. The general approach (balance, fi
 | `art/make_assets.py` | The Ogre `.mesh` writer the scripts use, and the drivetrain's rod. |
 | `art/zcheck.py` | Lists coplanar overlapping faces (z-fighting) of a build script; usage in its docstring. |
 | `art/textures/` | The mod's own textures with the prompts they were generated from. |
-| `workshop.py`, `workshop/` | Publishing to the Steam Workshop: the script (shared with the other published mods as an identical copy) and this mod's page (`description.md`), settings (`workshop.json`: item id, title, tags, visibility) and `preview.png`. `./workshop.py stage` lays the item out in `dist/workshop/` without uploading; `create` and `upload` publish and are the owner's to run. |
+| `workshop.py`, `workshop/` | Publishing to the Steam Workshop: the script (shared with the other published mods as an identical copy) and this mod's page (`description.md`), settings (`workshop.json`: item id, title, tags, visibility) and `preview.png` (the logo, also shown in the README; generated from the prompt in `preview.txt`). `./workshop.py stage` lays the item out in `dist/workshop/` without uploading; `create`, `upload` and `page` (the page without the content) publish and are the owner's to run. The picture is optional. |
 | `build.sh`, `Directory.Build.props`, `global.json`, `.gitignore` | Shared with the other Meitou mods as identical copies: a change goes to all of them. |
 
 ## Worth knowing before you change things
