@@ -1,0 +1,468 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "10x10"
+msgstr ""
+
+msgid "2 seats"
+msgstr ""
+
+msgid "2 turrets"
+msgstr ""
+
+msgid "3 turrets"
+msgstr ""
+
+msgid "4 seats"
+msgstr ""
+
+msgid "4x4"
+msgstr ""
+
+msgid "6 seats"
+msgstr ""
+
+msgid "AWD"
+msgstr ""
+
+msgid "Aft deck"
+msgstr ""
+
+msgid "Armour plates"
+msgstr ""
+
+msgid "Balloon tyres"
+msgstr ""
+
+msgid "Bandstand gunner"
+msgstr ""
+
+msgid "Bare frame"
+msgstr ""
+
+msgid "Bare skin"
+msgstr ""
+
+msgid "Bed front left"
+msgstr ""
+
+msgid "Bed front right"
+msgstr ""
+
+msgid "Bed rear left"
+msgstr ""
+
+msgid "Bed rear right"
+msgstr ""
+
+msgid "Bench 1 left"
+msgstr ""
+
+msgid "Bench 1 middle"
+msgstr ""
+
+msgid "Bench 1 right"
+msgstr ""
+
+msgid "Bench 2 left"
+msgstr ""
+
+msgid "Bench 2 middle"
+msgstr ""
+
+msgid "Bench 2 right"
+msgstr ""
+
+msgid "Bench left"
+msgstr ""
+
+msgid "Bench middle"
+msgstr ""
+
+msgid "Bench right"
+msgstr ""
+
+msgid "Big-block V8"
+msgstr ""
+
+msgid "Blower twin"
+msgstr ""
+
+msgid "Blown V12"
+msgstr ""
+
+msgid "Blown six"
+msgstr ""
+
+msgid "Bow gunner"
+msgstr ""
+
+msgid "Braced frame"
+msgstr ""
+
+msgid "Bridge left"
+msgstr ""
+
+msgid "Bridge right"
+msgstr ""
+
+msgid "Cabin 1 left"
+msgstr ""
+
+msgid "Cabin 1 right"
+msgstr ""
+
+msgid "Cabin 2 left"
+msgstr ""
+
+msgid "Cabin 2 right"
+msgstr ""
+
+msgid "Cabin 3 left"
+msgstr ""
+
+msgid "Cabin 3 right"
+msgstr ""
+
+msgid "Cabin 4 left"
+msgstr ""
+
+msgid "Cabin 4 right"
+msgstr ""
+
+msgid "Cabin 5 left"
+msgstr ""
+
+msgid "Cabin 5 right"
+msgstr ""
+
+msgid "Cargo"
+msgstr ""
+
+msgid "Cargo bay"
+msgstr ""
+
+msgid "Cargo boxes"
+msgstr ""
+
+msgid "Cargo racks"
+msgstr ""
+
+msgid "Carriage"
+msgstr ""
+
+msgid "Cart"
+msgstr ""
+
+msgid "Co-pilot"
+msgstr ""
+
+msgid "Cod"
+msgstr ""
+
+msgid "Covered bed"
+msgstr ""
+
+msgid "Coxswain"
+msgstr ""
+
+msgid "Crew cabin"
+msgstr ""
+
+msgid "Dogfish"
+msgstr ""
+
+msgid "Drive"
+msgstr ""
+
+msgid "Driver"
+msgstr ""
+
+msgid "Dromedary"
+msgstr ""
+
+msgid "Dugong"
+msgstr ""
+
+msgid "Engine"
+msgstr ""
+
+msgid "Fast screw"
+msgstr ""
+
+msgid "Firefly"
+msgstr ""
+
+msgid "Fly"
+msgstr ""
+
+msgid "Forecastle"
+msgstr ""
+
+msgid "Frame"
+msgstr ""
+
+msgid "Front gunner"
+msgstr ""
+
+msgid "Front left"
+msgstr ""
+
+msgid "Front right"
+msgstr ""
+
+msgid "Geep"
+msgstr ""
+
+msgid "Goby"
+msgstr ""
+
+msgid "Gun platform"
+msgstr ""
+
+msgid "Gunner"
+msgstr ""
+
+msgid "Heavy-duty"
+msgstr ""
+
+msgid "Helmsman"
+msgstr ""
+
+msgid "Inline-four"
+msgstr ""
+
+msgid "Kayak"
+msgstr ""
+
+msgid "Left gunner"
+msgstr ""
+
+msgid "Left side"
+msgstr ""
+
+msgid "Lifted"
+msgstr ""
+
+msgid "Long blades"
+msgstr ""
+
+msgid "Long-travel"
+msgstr ""
+
+msgid "Lookout left"
+msgstr ""
+
+msgid "Lookout right"
+msgstr ""
+
+msgid "Marine diesel"
+msgstr ""
+
+msgid "Middle"
+msgstr ""
+
+msgid "Middle gunner"
+msgstr ""
+
+msgid "Mule"
+msgstr ""
+
+msgid "Off-road"
+msgstr ""
+
+msgid "Paddler"
+msgstr ""
+
+msgid "Passenger"
+msgstr ""
+
+msgid "Passenger box"
+msgstr ""
+
+msgid "Pelican"
+msgstr ""
+
+msgid "Pilot"
+msgstr ""
+
+msgid "Propeller"
+msgstr ""
+
+msgid "Pull: back left"
+msgstr ""
+
+msgid "Pull: back right"
+msgstr ""
+
+msgid "Pull: front left"
+msgstr ""
+
+msgid "Pull: front right"
+msgstr ""
+
+msgid "Puma"
+msgstr ""
+
+msgid "Pump diesel"
+msgstr ""
+
+msgid "Push"
+msgstr ""
+
+msgid "RWD"
+msgstr ""
+
+msgid "Rat"
+msgstr ""
+
+msgid "Rattler single"
+msgstr ""
+
+msgid "Rear gunner"
+msgstr ""
+
+msgid "Rear left"
+msgstr ""
+
+msgid "Rear right"
+msgstr ""
+
+msgid "Rebored inline-four"
+msgstr ""
+
+msgid "Rickshaw"
+msgstr ""
+
+msgid "Right gunner"
+msgstr ""
+
+msgid "Right side"
+msgstr ""
+
+msgid "Rotor"
+msgstr ""
+
+msgid "Row 1 left"
+msgstr ""
+
+msgid "Row 1 right"
+msgstr ""
+
+msgid "Row 2 left"
+msgstr ""
+
+msgid "Row 2 right"
+msgstr ""
+
+msgid "Row 3 left"
+msgstr ""
+
+msgid "Row 3 right"
+msgstr ""
+
+msgid "Row 4 left"
+msgstr ""
+
+msgid "Row 4 right"
+msgstr ""
+
+msgid "Row 5 left"
+msgstr ""
+
+msgid "Row 5 right"
+msgstr ""
+
+msgid "Salvaged six"
+msgstr ""
+
+msgid "Sand paddles"
+msgstr ""
+
+msgid "Scrap V12"
+msgstr ""
+
+msgid "Scrap V6"
+msgstr ""
+
+msgid "Scrap blades"
+msgstr ""
+
+msgid "Scrap diesel"
+msgstr ""
+
+msgid "Scrap flat-four"
+msgstr ""
+
+msgid "Scrap inline-four"
+msgstr ""
+
+msgid "Scrap twin"
+msgstr ""
+
+msgid "Seat"
+msgstr ""
+
+msgid "Ship diesel"
+msgstr ""
+
+msgid "Stern gunner"
+msgstr ""
+
+msgid "Stock"
+msgstr ""
+
+msgid "Suspension"
+msgstr ""
+
+msgid "Thumper single"
+msgstr ""
+
+msgid "Thwart left"
+msgstr ""
+
+msgid "Thwart right"
+msgstr ""
+
+msgid "Tidewater V8"
+msgstr ""
+
+msgid "Tires"
+msgstr ""
+
+msgid "Truck diesel"
+msgstr ""
+
+msgid "Trunk"
+msgstr ""
+
+msgid "Tug screw"
+msgstr ""
+
+msgid "Turbo V8"
+msgstr ""
+
+msgid "Turbo four"
+msgstr ""
+
+msgid "Turbo inline-four"
+msgstr ""
+
+msgid "Turret"
+msgstr ""
+
+msgid "Twin 2-stroke"
+msgstr ""
+
+msgid "Twin diesel"
+msgstr ""
+
+msgid "Twin marine"
+msgstr ""
+
+msgid "Twin ship diesel"
+msgstr ""
+
+msgid "Twin-blown V12"
+msgstr ""

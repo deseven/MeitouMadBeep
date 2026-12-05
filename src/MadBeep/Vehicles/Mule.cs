@@ -69,7 +69,8 @@ public sealed partial class MadBeepMod
         float[] rows = [-4.6f, -11.6f, -18.6f, -25.6f, -32.6f];
         // The tiers' floors and their gunners' cushions' middles (the turrets' feet 3.5 behind and 8.3 over the gunners' feet, as the Puma's).
         (float Floor, float Z)[] gunners = [(5.5f, -3.6f), (8, -16.6f), (10.5f, -29.6f)];
-        string[] places = ["Front", "Middle", "Rear"];
+        string[] rowNames = ["Row 1 right", "Row 1 left", "Row 2 right", "Row 2 left", "Row 3 right", "Row 3 left", "Row 4 right", "Row 4 left", "Row 5 right", "Row 5 left"];
+        string[] gunnerNames = ["Front gunner", "Middle gunner", "Rear gunner"];
         return
         [
             new AttachmentDefinition("cargo")
@@ -89,8 +90,8 @@ public sealed partial class MadBeepMod
                 [
                     .. rows.SelectMany((z, i) => new[]
                     {
-                        new SeatDefinition(new Vector3(-7.4f, 5, z - 1.5f)) { Name = $"Row {i + 1} right", Side = -1 },
-                        new SeatDefinition(new Vector3(7.4f, 5, z - 1.5f)) { Name = $"Row {i + 1} left", Side = 1 },
+                        new SeatDefinition(new Vector3(-7.4f, 5, z - 1.5f)) { Name = rowNames[2 * i], Side = -1 },
+                        new SeatDefinition(new Vector3(7.4f, 5, z - 1.5f)) { Name = rowNames[2 * i + 1], Side = 1 },
                     }),
                 ],
             },
@@ -103,7 +104,7 @@ public sealed partial class MadBeepMod
                 [
                     .. gunners.Select((g, i) => new SeatDefinition(new Vector3(0, g.Floor, g.Z - 1.5f))
                     {
-                        Name = places[i] + " gunner",
+                        Name = gunnerNames[i],
                         Turret = new TurretSeat(CrossbowTurret, new Vector3(0, g.Floor + 8.3f, g.Z - 5), 0),
                     }),
                 ],

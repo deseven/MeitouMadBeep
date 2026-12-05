@@ -9,6 +9,8 @@ This file is a map plus what is easy to break. The general approach (balance, fi
 | `src/MadBeep/MadBeepMod.cs` | The general code, all of it: the entry point that registers the vehicles with the framework's `AddVehicle`, and what the vehicles share (ids, common constants, helpers for lights, exhausts and gunners' seats, and the part builders for engines, drives, suspensions, tyres, propellers and rotors). |
 | `src/MadBeep/Vehicles/<Vehicle>.cs` | One file per vehicle: its definition with its wheels, attachments and the like, and its parts (the options picked in the info window). Each is a piece of the partial types `MadBeepMod` and `VehicleParts`. A new vehicle gets a file of its own here; what two vehicles share goes to the general file. |
 | `mod/` | Installed as is: manifest (`meitou.json`), `MadBeep.mod`, meshes, materials, textures. The meshes and materials are generated: don't edit them by hand. |
+| `mod/locale/` | Translations: `MadBeep.pot` (the template) and `<language>/LC_MESSAGES/MadBeep.po` for nine languages. |
+| `tools/texts.py` | Lists every translatable text found in the sources, to keep the template in step. |
 | `art/build_<vehicle>.py` | One Blender script per vehicle (headless): builds the model and writes its meshes and material to `mod/`. `--preview <png>` renders it. |
 | `art/blendkit.py`, `art/boatkit.py` | Shared helpers: primitives in vehicle space, tiled materials, bake, Ogre export, previews; hulls and the boats' common parts. |
 | `art/make_assets.py` | The Ogre `.mesh` writer the scripts use, and the drivetrain's rod. |
@@ -30,6 +32,10 @@ This file is a map plus what is easy to break. The general approach (balance, fi
 **Seats and poses**
 - A seat's pose is its `Clip`, the name of one of the game's ANIMATION clips (default `sitting chair`); a walking seat plays none. Almost every seat here uses the default: stand-ins until proper poses exist.
 - The `sitting idle` clip sits its body about half a metre behind the seat's point (the Kayak's seat is ahead of its cockpit's middle for it). A new clip needs its seat's point checked in the game.
+
+**Texts**
+- Every name the player sees (vehicles, seats, attachments, points, slots, options) is an English literal looked up in the catalogues: `MadBeepMod.Initialize` sets each definition's `Translate`. Don't build a name from pieces at run time (`$"Row {n}"`): it can't be looked up. Use an array of literal names.
+- A new or renamed text goes into `MadBeep.pot` and all nine `.po` files. Vehicles' names are transliterated only in languages with another script; invented engine names stay untranslated (an empty `msgstr`).
 
 **Art**
 - Look at the pictures: run a script with `--preview` after changing it, and check the model in the game with riders seated.

@@ -17,6 +17,9 @@ Modelling, texturing and animation work is very welcome. Many of the vehicles st
 - **Textures** of your own go to `art/textures/` with their source or the prompt they were generated from. Don't add anything you have no right to share.
 - **Animations and poses** for seats are named per seat (`SeatDefinition.Clip`), so a seat can have a clip of its own.
 
+## Translations
+The mod's texts are translated in `mod/locale/` (gettext `.po` files, one per language). Corrections from native speakers are very welcome: most of the current translations were not read by one. A new text needs an entry in `MadBeep.pot` and in every language's file; leave the translation empty if you don't know it.
+
 ## General rules
 - Content ids and resource names (vehicles, meshes, materials, textures) keep the `meitou` prefix: they share one namespace with every other mod.
 - One vehicle per file in `src/MadBeep/Vehicles/`, with its parts; what several vehicles share lives in `MadBeepMod.cs`.

@@ -1,0 +1,469 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ko_KR\n"
+
+msgid "10x10"
+msgstr ""
+
+msgid "2 seats"
+msgstr "좌석 2개"
+
+msgid "2 turrets"
+msgstr "포탑 2기"
+
+msgid "3 turrets"
+msgstr "포탑 3기"
+
+msgid "4 seats"
+msgstr "좌석 4개"
+
+msgid "4x4"
+msgstr ""
+
+msgid "6 seats"
+msgstr "좌석 6개"
+
+msgid "AWD"
+msgstr "사륜구동"
+
+msgid "Aft deck"
+msgstr "후갑판"
+
+msgid "Armour plates"
+msgstr "장갑판"
+
+msgid "Balloon tyres"
+msgstr "벌룬 타이어"
+
+msgid "Bandstand gunner"
+msgstr "사수 단상"
+
+msgid "Bare frame"
+msgstr "맨 프레임"
+
+msgid "Bare skin"
+msgstr "맨 외피"
+
+msgid "Bed front left"
+msgstr "적재함 왼쪽 앞"
+
+msgid "Bed front right"
+msgstr "적재함 오른쪽 앞"
+
+msgid "Bed rear left"
+msgstr "적재함 왼쪽 뒤"
+
+msgid "Bed rear right"
+msgstr "적재함 오른쪽 뒤"
+
+msgid "Bench 1 left"
+msgstr "벤치 1 왼쪽"
+
+msgid "Bench 1 middle"
+msgstr "벤치 1 가운데"
+
+msgid "Bench 1 right"
+msgstr "벤치 1 오른쪽"
+
+msgid "Bench 2 left"
+msgstr "벤치 2 왼쪽"
+
+msgid "Bench 2 middle"
+msgstr "벤치 2 가운데"
+
+msgid "Bench 2 right"
+msgstr "벤치 2 오른쪽"
+
+msgid "Bench left"
+msgstr "벤치 왼쪽"
+
+msgid "Bench middle"
+msgstr "벤치 가운데"
+
+msgid "Bench right"
+msgstr "벤치 오른쪽"
+
+msgid "Big-block V8"
+msgstr ""
+
+msgid "Blower twin"
+msgstr ""
+
+msgid "Blown V12"
+msgstr ""
+
+msgid "Blown six"
+msgstr ""
+
+msgid "Bow gunner"
+msgstr "사수 선수"
+
+msgid "Braced frame"
+msgstr "보강 프레임"
+
+msgid "Bridge left"
+msgstr "함교 왼쪽"
+
+msgid "Bridge right"
+msgstr "함교 오른쪽"
+
+msgid "Cabin 1 left"
+msgstr "선실 1 왼쪽"
+
+msgid "Cabin 1 right"
+msgstr "선실 1 오른쪽"
+
+msgid "Cabin 2 left"
+msgstr "선실 2 왼쪽"
+
+msgid "Cabin 2 right"
+msgstr "선실 2 오른쪽"
+
+msgid "Cabin 3 left"
+msgstr "선실 3 왼쪽"
+
+msgid "Cabin 3 right"
+msgstr "선실 3 오른쪽"
+
+msgid "Cabin 4 left"
+msgstr "선실 4 왼쪽"
+
+msgid "Cabin 4 right"
+msgstr "선실 4 오른쪽"
+
+msgid "Cabin 5 left"
+msgstr "선실 5 왼쪽"
+
+msgid "Cabin 5 right"
+msgstr "선실 5 오른쪽"
+
+msgid "Cargo"
+msgstr "화물"
+
+msgid "Cargo bay"
+msgstr "화물칸"
+
+msgid "Cargo boxes"
+msgstr "화물 상자"
+
+msgid "Cargo racks"
+msgstr "화물 선반"
+
+msgid "Carriage"
+msgstr "마차"
+
+msgid "Cart"
+msgstr "카트"
+
+msgid "Co-pilot"
+msgstr "부조종사"
+
+msgid "Cod"
+msgstr "코드"
+
+msgid "Covered bed"
+msgstr "덮개 적재함"
+
+msgid "Coxswain"
+msgstr "정장"
+
+msgid "Crew cabin"
+msgstr "승무원 선실"
+
+msgid "Dogfish"
+msgstr "도그피시"
+
+msgid "Drive"
+msgstr "구동"
+
+msgid "Driver"
+msgstr "운전사"
+
+msgid "Dromedary"
+msgstr "드로메더리"
+
+msgid "Dugong"
+msgstr "듀공"
+
+msgid "Engine"
+msgstr "엔진"
+
+msgid "Fast screw"
+msgstr "고속 스크루"
+
+msgid "Firefly"
+msgstr "파이어플라이"
+
+msgid "Fly"
+msgstr "플라이"
+
+msgid "Forecastle"
+msgstr "선수루"
+
+msgid "Frame"
+msgstr "프레임"
+
+msgid "Front gunner"
+msgstr "사수 앞"
+
+msgid "Front left"
+msgstr "왼쪽 앞"
+
+msgid "Front right"
+msgstr "오른쪽 앞"
+
+msgid "Geep"
+msgstr "지프"
+
+msgid "Goby"
+msgstr "고비"
+
+msgid "Gun platform"
+msgstr "포대"
+
+msgid "Gunner"
+msgstr "사수"
+
+msgid "Heavy-duty"
+msgstr "대형"
+
+msgid "Helmsman"
+msgstr "조타수"
+
+msgid "Inline-four"
+msgstr ""
+
+msgid "Kayak"
+msgstr "카약"
+
+msgid "Left gunner"
+msgstr "사수 왼쪽"
+
+msgid "Left side"
+msgstr "왼쪽 측면"
+
+msgid "Lifted"
+msgstr "리프트"
+
+msgid "Long blades"
+msgstr "긴 날개"
+
+msgid "Long-travel"
+msgstr "롱 스트로크"
+
+msgid "Lookout left"
+msgstr "감시병 왼쪽"
+
+msgid "Lookout right"
+msgstr "감시병 오른쪽"
+
+msgid "Marine diesel"
+msgstr ""
+
+msgid "Middle"
+msgstr "가운데"
+
+msgid "Middle gunner"
+msgstr "사수 가운데"
+
+msgid "Mule"
+msgstr "뮬"
+
+msgid "Off-road"
+msgstr "오프로드"
+
+msgid "Paddler"
+msgstr "노 젓는 사람"
+
+msgid "Passenger"
+msgstr "승객"
+
+msgid "Passenger box"
+msgstr "승객 칸"
+
+msgid "Pelican"
+msgstr "펠리컨"
+
+msgid "Pilot"
+msgstr "조종사"
+
+msgid "Propeller"
+msgstr "프로펠러"
+
+msgid "Pull: back left"
+msgstr "끌기: 왼쪽 뒤"
+
+msgid "Pull: back right"
+msgstr "끌기: 오른쪽 뒤"
+
+msgid "Pull: front left"
+msgstr "끌기: 왼쪽 앞"
+
+msgid "Pull: front right"
+msgstr "끌기: 오른쪽 앞"
+
+msgid "Puma"
+msgstr "퓨마"
+
+msgid "Pump diesel"
+msgstr ""
+
+msgid "Push"
+msgstr "밀기"
+
+msgid "RWD"
+msgstr "후륜구동"
+
+msgid "Rat"
+msgstr "랫"
+
+msgid "Rattler single"
+msgstr ""
+
+msgid "Rear gunner"
+msgstr "사수 뒤"
+
+msgid "Rear left"
+msgstr "왼쪽 뒤"
+
+msgid "Rear right"
+msgstr "오른쪽 뒤"
+
+msgid "Rebored inline-four"
+msgstr ""
+
+msgid "Rickshaw"
+msgstr "릭샤"
+
+msgid "Right gunner"
+msgstr "사수 오른쪽"
+
+msgid "Right side"
+msgstr "오른쪽 측면"
+
+msgid "Rotor"
+msgstr "로터"
+
+msgid "Row 1 left"
+msgstr "1열 왼쪽"
+
+msgid "Row 1 right"
+msgstr "1열 오른쪽"
+
+msgid "Row 2 left"
+msgstr "2열 왼쪽"
+
+msgid "Row 2 right"
+msgstr "2열 오른쪽"
+
+msgid "Row 3 left"
+msgstr "3열 왼쪽"
+
+msgid "Row 3 right"
+msgstr "3열 오른쪽"
+
+msgid "Row 4 left"
+msgstr "4열 왼쪽"
+
+msgid "Row 4 right"
+msgstr "4열 오른쪽"
+
+msgid "Row 5 left"
+msgstr "5열 왼쪽"
+
+msgid "Row 5 right"
+msgstr "5열 오른쪽"
+
+msgid "Salvaged six"
+msgstr ""
+
+msgid "Sand paddles"
+msgstr "모래 패들"
+
+msgid "Scrap V12"
+msgstr ""
+
+msgid "Scrap V6"
+msgstr ""
+
+msgid "Scrap blades"
+msgstr "고철 날개"
+
+msgid "Scrap diesel"
+msgstr ""
+
+msgid "Scrap flat-four"
+msgstr ""
+
+msgid "Scrap inline-four"
+msgstr ""
+
+msgid "Scrap twin"
+msgstr ""
+
+msgid "Seat"
+msgstr "좌석"
+
+msgid "Ship diesel"
+msgstr ""
+
+msgid "Stern gunner"
+msgstr "사수 선미"
+
+msgid "Stock"
+msgstr "기본"
+
+msgid "Suspension"
+msgstr "서스펜션"
+
+msgid "Thumper single"
+msgstr ""
+
+msgid "Thwart left"
+msgstr "노 젓는 자리 왼쪽"
+
+msgid "Thwart right"
+msgstr "노 젓는 자리 오른쪽"
+
+msgid "Tidewater V8"
+msgstr ""
+
+msgid "Tires"
+msgstr "타이어"
+
+msgid "Truck diesel"
+msgstr ""
+
+msgid "Trunk"
+msgstr "트렁크"
+
+msgid "Tug screw"
+msgstr "예인용 스크루"
+
+msgid "Turbo V8"
+msgstr ""
+
+msgid "Turbo four"
+msgstr ""
+
+msgid "Turbo inline-four"
+msgstr ""
+
+msgid "Turret"
+msgstr "포탑"
+
+msgid "Twin 2-stroke"
+msgstr ""
+
+msgid "Twin diesel"
+msgstr ""
+
+msgid "Twin marine"
+msgstr ""
+
+msgid "Twin ship diesel"
+msgstr ""
+
+msgid "Twin-blown V12"
+msgstr ""

@@ -1,0 +1,469 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ja_JP\n"
+
+msgid "10x10"
+msgstr ""
+
+msgid "2 seats"
+msgstr "2 席"
+
+msgid "2 turrets"
+msgstr "砲塔 2 基"
+
+msgid "3 turrets"
+msgstr "砲塔 3 基"
+
+msgid "4 seats"
+msgstr "4 席"
+
+msgid "4x4"
+msgstr ""
+
+msgid "6 seats"
+msgstr "6 席"
+
+msgid "AWD"
+msgstr "全輪駆動"
+
+msgid "Aft deck"
+msgstr "後部甲板"
+
+msgid "Armour plates"
+msgstr "装甲板"
+
+msgid "Balloon tyres"
+msgstr "バルーンタイヤ"
+
+msgid "Bandstand gunner"
+msgstr "銃手 高台"
+
+msgid "Bare frame"
+msgstr "むき出しのフレーム"
+
+msgid "Bare skin"
+msgstr "むき出しの外板"
+
+msgid "Bed front left"
+msgstr "荷台 左前"
+
+msgid "Bed front right"
+msgstr "荷台 右前"
+
+msgid "Bed rear left"
+msgstr "荷台 左後ろ"
+
+msgid "Bed rear right"
+msgstr "荷台 右後ろ"
+
+msgid "Bench 1 left"
+msgstr "ベンチ 1 左"
+
+msgid "Bench 1 middle"
+msgstr "ベンチ 1 中央"
+
+msgid "Bench 1 right"
+msgstr "ベンチ 1 右"
+
+msgid "Bench 2 left"
+msgstr "ベンチ 2 左"
+
+msgid "Bench 2 middle"
+msgstr "ベンチ 2 中央"
+
+msgid "Bench 2 right"
+msgstr "ベンチ 2 右"
+
+msgid "Bench left"
+msgstr "ベンチ 左"
+
+msgid "Bench middle"
+msgstr "ベンチ 中央"
+
+msgid "Bench right"
+msgstr "ベンチ 右"
+
+msgid "Big-block V8"
+msgstr ""
+
+msgid "Blower twin"
+msgstr ""
+
+msgid "Blown V12"
+msgstr ""
+
+msgid "Blown six"
+msgstr ""
+
+msgid "Bow gunner"
+msgstr "銃手 船首"
+
+msgid "Braced frame"
+msgstr "補強フレーム"
+
+msgid "Bridge left"
+msgstr "ブリッジ 左"
+
+msgid "Bridge right"
+msgstr "ブリッジ 右"
+
+msgid "Cabin 1 left"
+msgstr "キャビン 1 左"
+
+msgid "Cabin 1 right"
+msgstr "キャビン 1 右"
+
+msgid "Cabin 2 left"
+msgstr "キャビン 2 左"
+
+msgid "Cabin 2 right"
+msgstr "キャビン 2 右"
+
+msgid "Cabin 3 left"
+msgstr "キャビン 3 左"
+
+msgid "Cabin 3 right"
+msgstr "キャビン 3 右"
+
+msgid "Cabin 4 left"
+msgstr "キャビン 4 左"
+
+msgid "Cabin 4 right"
+msgstr "キャビン 4 右"
+
+msgid "Cabin 5 left"
+msgstr "キャビン 5 左"
+
+msgid "Cabin 5 right"
+msgstr "キャビン 5 右"
+
+msgid "Cargo"
+msgstr "貨物"
+
+msgid "Cargo bay"
+msgstr "貨物室"
+
+msgid "Cargo boxes"
+msgstr "貨物箱"
+
+msgid "Cargo racks"
+msgstr "貨物ラック"
+
+msgid "Carriage"
+msgstr "客車"
+
+msgid "Cart"
+msgstr "カート"
+
+msgid "Co-pilot"
+msgstr "副操縦士"
+
+msgid "Cod"
+msgstr "コッド"
+
+msgid "Covered bed"
+msgstr "幌付き荷台"
+
+msgid "Coxswain"
+msgstr "艇長"
+
+msgid "Crew cabin"
+msgstr "乗員室"
+
+msgid "Dogfish"
+msgstr "ドッグフィッシュ"
+
+msgid "Drive"
+msgstr "駆動"
+
+msgid "Driver"
+msgstr "運転手"
+
+msgid "Dromedary"
+msgstr "ドロメダリー"
+
+msgid "Dugong"
+msgstr "ジュゴン"
+
+msgid "Engine"
+msgstr "エンジン"
+
+msgid "Fast screw"
+msgstr "高速スクリュー"
+
+msgid "Firefly"
+msgstr "ファイアフライ"
+
+msgid "Fly"
+msgstr "フライ"
+
+msgid "Forecastle"
+msgstr "船首楼"
+
+msgid "Frame"
+msgstr "フレーム"
+
+msgid "Front gunner"
+msgstr "銃手 前"
+
+msgid "Front left"
+msgstr "左前"
+
+msgid "Front right"
+msgstr "右前"
+
+msgid "Geep"
+msgstr "ジープ"
+
+msgid "Goby"
+msgstr "ゴビー"
+
+msgid "Gun platform"
+msgstr "銃座台"
+
+msgid "Gunner"
+msgstr "銃手"
+
+msgid "Heavy-duty"
+msgstr "大型"
+
+msgid "Helmsman"
+msgstr "操舵手"
+
+msgid "Inline-four"
+msgstr ""
+
+msgid "Kayak"
+msgstr "カヤック"
+
+msgid "Left gunner"
+msgstr "銃手 左"
+
+msgid "Left side"
+msgstr "左舷"
+
+msgid "Lifted"
+msgstr "リフトアップ"
+
+msgid "Long blades"
+msgstr "長い翼"
+
+msgid "Long-travel"
+msgstr "ロングストローク"
+
+msgid "Lookout left"
+msgstr "見張り 左"
+
+msgid "Lookout right"
+msgstr "見張り 右"
+
+msgid "Marine diesel"
+msgstr ""
+
+msgid "Middle"
+msgstr "中央"
+
+msgid "Middle gunner"
+msgstr "銃手 中央"
+
+msgid "Mule"
+msgstr "ミュール"
+
+msgid "Off-road"
+msgstr "オフロード"
+
+msgid "Paddler"
+msgstr "漕ぎ手"
+
+msgid "Passenger"
+msgstr "乗客"
+
+msgid "Passenger box"
+msgstr "客室"
+
+msgid "Pelican"
+msgstr "ペリカン"
+
+msgid "Pilot"
+msgstr "パイロット"
+
+msgid "Propeller"
+msgstr "プロペラ"
+
+msgid "Pull: back left"
+msgstr "牽引: 左後ろ"
+
+msgid "Pull: back right"
+msgstr "牽引: 右後ろ"
+
+msgid "Pull: front left"
+msgstr "牽引: 左前"
+
+msgid "Pull: front right"
+msgstr "牽引: 右前"
+
+msgid "Puma"
+msgstr "プーマ"
+
+msgid "Pump diesel"
+msgstr ""
+
+msgid "Push"
+msgstr "押す"
+
+msgid "RWD"
+msgstr "後輪駆動"
+
+msgid "Rat"
+msgstr "ラット"
+
+msgid "Rattler single"
+msgstr ""
+
+msgid "Rear gunner"
+msgstr "銃手 後ろ"
+
+msgid "Rear left"
+msgstr "左後ろ"
+
+msgid "Rear right"
+msgstr "右後ろ"
+
+msgid "Rebored inline-four"
+msgstr ""
+
+msgid "Rickshaw"
+msgstr "リキシャ"
+
+msgid "Right gunner"
+msgstr "銃手 右"
+
+msgid "Right side"
+msgstr "右舷"
+
+msgid "Rotor"
+msgstr "ローター"
+
+msgid "Row 1 left"
+msgstr "1列目 左"
+
+msgid "Row 1 right"
+msgstr "1列目 右"
+
+msgid "Row 2 left"
+msgstr "2列目 左"
+
+msgid "Row 2 right"
+msgstr "2列目 右"
+
+msgid "Row 3 left"
+msgstr "3列目 左"
+
+msgid "Row 3 right"
+msgstr "3列目 右"
+
+msgid "Row 4 left"
+msgstr "4列目 左"
+
+msgid "Row 4 right"
+msgstr "4列目 右"
+
+msgid "Row 5 left"
+msgstr "5列目 左"
+
+msgid "Row 5 right"
+msgstr "5列目 右"
+
+msgid "Salvaged six"
+msgstr ""
+
+msgid "Sand paddles"
+msgstr "サンドパドル"
+
+msgid "Scrap V12"
+msgstr ""
+
+msgid "Scrap V6"
+msgstr ""
+
+msgid "Scrap blades"
+msgstr "スクラップ翼"
+
+msgid "Scrap diesel"
+msgstr ""
+
+msgid "Scrap flat-four"
+msgstr ""
+
+msgid "Scrap inline-four"
+msgstr ""
+
+msgid "Scrap twin"
+msgstr ""
+
+msgid "Seat"
+msgstr "座席"
+
+msgid "Ship diesel"
+msgstr ""
+
+msgid "Stern gunner"
+msgstr "銃手 船尾"
+
+msgid "Stock"
+msgstr "標準"
+
+msgid "Suspension"
+msgstr "サスペンション"
+
+msgid "Thumper single"
+msgstr ""
+
+msgid "Thwart left"
+msgstr "漕ぎ座 左"
+
+msgid "Thwart right"
+msgstr "漕ぎ座 右"
+
+msgid "Tidewater V8"
+msgstr ""
+
+msgid "Tires"
+msgstr "タイヤ"
+
+msgid "Truck diesel"
+msgstr ""
+
+msgid "Trunk"
+msgstr "トランク"
+
+msgid "Tug screw"
+msgstr "タグ用スクリュー"
+
+msgid "Turbo V8"
+msgstr ""
+
+msgid "Turbo four"
+msgstr ""
+
+msgid "Turbo inline-four"
+msgstr ""
+
+msgid "Turret"
+msgstr "砲塔"
+
+msgid "Twin 2-stroke"
+msgstr ""
+
+msgid "Twin diesel"
+msgstr ""
+
+msgid "Twin marine"
+msgstr ""
+
+msgid "Twin ship diesel"
+msgstr ""
+
+msgid "Twin-blown V12"
+msgstr ""

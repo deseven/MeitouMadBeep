@@ -1,0 +1,469 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: it_IT\n"
+
+msgid "10x10"
+msgstr ""
+
+msgid "2 seats"
+msgstr "2 posti"
+
+msgid "2 turrets"
+msgstr "2 torrette"
+
+msgid "3 turrets"
+msgstr "3 torrette"
+
+msgid "4 seats"
+msgstr "4 posti"
+
+msgid "4x4"
+msgstr ""
+
+msgid "6 seats"
+msgstr "6 posti"
+
+msgid "AWD"
+msgstr "Trazione integrale"
+
+msgid "Aft deck"
+msgstr "Ponte di poppa"
+
+msgid "Armour plates"
+msgstr "Piastre corazzate"
+
+msgid "Balloon tyres"
+msgstr "Pneumatici a palloncino"
+
+msgid "Bandstand gunner"
+msgstr "Artigliere pedana"
+
+msgid "Bare frame"
+msgstr "Telaio nudo"
+
+msgid "Bare skin"
+msgstr "Scafo nudo"
+
+msgid "Bed front left"
+msgstr "Cassone davanti sinistra"
+
+msgid "Bed front right"
+msgstr "Cassone davanti destra"
+
+msgid "Bed rear left"
+msgstr "Cassone dietro sinistra"
+
+msgid "Bed rear right"
+msgstr "Cassone dietro destra"
+
+msgid "Bench 1 left"
+msgstr "Panca 1 sinistra"
+
+msgid "Bench 1 middle"
+msgstr "Panca 1 centro"
+
+msgid "Bench 1 right"
+msgstr "Panca 1 destra"
+
+msgid "Bench 2 left"
+msgstr "Panca 2 sinistra"
+
+msgid "Bench 2 middle"
+msgstr "Panca 2 centro"
+
+msgid "Bench 2 right"
+msgstr "Panca 2 destra"
+
+msgid "Bench left"
+msgstr "Panca sinistra"
+
+msgid "Bench middle"
+msgstr "Panca centro"
+
+msgid "Bench right"
+msgstr "Panca destra"
+
+msgid "Big-block V8"
+msgstr ""
+
+msgid "Blower twin"
+msgstr ""
+
+msgid "Blown V12"
+msgstr ""
+
+msgid "Blown six"
+msgstr ""
+
+msgid "Bow gunner"
+msgstr "Artigliere prua"
+
+msgid "Braced frame"
+msgstr "Telaio rinforzato"
+
+msgid "Bridge left"
+msgstr "Ponte sinistra"
+
+msgid "Bridge right"
+msgstr "Ponte destra"
+
+msgid "Cabin 1 left"
+msgstr "Cabina 1 sinistra"
+
+msgid "Cabin 1 right"
+msgstr "Cabina 1 destra"
+
+msgid "Cabin 2 left"
+msgstr "Cabina 2 sinistra"
+
+msgid "Cabin 2 right"
+msgstr "Cabina 2 destra"
+
+msgid "Cabin 3 left"
+msgstr "Cabina 3 sinistra"
+
+msgid "Cabin 3 right"
+msgstr "Cabina 3 destra"
+
+msgid "Cabin 4 left"
+msgstr "Cabina 4 sinistra"
+
+msgid "Cabin 4 right"
+msgstr "Cabina 4 destra"
+
+msgid "Cabin 5 left"
+msgstr "Cabina 5 sinistra"
+
+msgid "Cabin 5 right"
+msgstr "Cabina 5 destra"
+
+msgid "Cargo"
+msgstr "Carico"
+
+msgid "Cargo bay"
+msgstr "Stiva"
+
+msgid "Cargo boxes"
+msgstr "Casse da carico"
+
+msgid "Cargo racks"
+msgstr "Portapacchi"
+
+msgid "Carriage"
+msgstr "Carrozza"
+
+msgid "Cart"
+msgstr ""
+
+msgid "Co-pilot"
+msgstr "Copilota"
+
+msgid "Cod"
+msgstr ""
+
+msgid "Covered bed"
+msgstr "Cassone coperto"
+
+msgid "Coxswain"
+msgstr "Nostromo"
+
+msgid "Crew cabin"
+msgstr "Cabina dell'equipaggio"
+
+msgid "Dogfish"
+msgstr ""
+
+msgid "Drive"
+msgstr "Trazione"
+
+msgid "Driver"
+msgstr "Autista"
+
+msgid "Dromedary"
+msgstr ""
+
+msgid "Dugong"
+msgstr ""
+
+msgid "Engine"
+msgstr "Motore"
+
+msgid "Fast screw"
+msgstr "Elica veloce"
+
+msgid "Firefly"
+msgstr ""
+
+msgid "Fly"
+msgstr ""
+
+msgid "Forecastle"
+msgstr "Castello di prua"
+
+msgid "Frame"
+msgstr "Telaio"
+
+msgid "Front gunner"
+msgstr "Artigliere davanti"
+
+msgid "Front left"
+msgstr "Davanti sinistra"
+
+msgid "Front right"
+msgstr "Davanti destra"
+
+msgid "Geep"
+msgstr ""
+
+msgid "Goby"
+msgstr ""
+
+msgid "Gun platform"
+msgstr "Piattaforma armata"
+
+msgid "Gunner"
+msgstr "Artigliere"
+
+msgid "Heavy-duty"
+msgstr "Rinforzate"
+
+msgid "Helmsman"
+msgstr "Timoniere"
+
+msgid "Inline-four"
+msgstr ""
+
+msgid "Kayak"
+msgstr ""
+
+msgid "Left gunner"
+msgstr "Artigliere sinistra"
+
+msgid "Left side"
+msgstr "Lato sinistro"
+
+msgid "Lifted"
+msgstr "Rialzate"
+
+msgid "Long blades"
+msgstr "Pale lunghe"
+
+msgid "Long-travel"
+msgstr "Lunga escursione"
+
+msgid "Lookout left"
+msgstr "Vedetta sinistra"
+
+msgid "Lookout right"
+msgstr "Vedetta destra"
+
+msgid "Marine diesel"
+msgstr ""
+
+msgid "Middle"
+msgstr "Centro"
+
+msgid "Middle gunner"
+msgstr "Artigliere centro"
+
+msgid "Mule"
+msgstr ""
+
+msgid "Off-road"
+msgstr "Fuoristrada"
+
+msgid "Paddler"
+msgstr "Pagaiatore"
+
+msgid "Passenger"
+msgstr "Passeggero"
+
+msgid "Passenger box"
+msgstr "Cassa passeggeri"
+
+msgid "Pelican"
+msgstr ""
+
+msgid "Pilot"
+msgstr "Pilota"
+
+msgid "Propeller"
+msgstr "Elica"
+
+msgid "Pull: back left"
+msgstr "Tirare: dietro sinistra"
+
+msgid "Pull: back right"
+msgstr "Tirare: dietro destra"
+
+msgid "Pull: front left"
+msgstr "Tirare: davanti sinistra"
+
+msgid "Pull: front right"
+msgstr "Tirare: davanti destra"
+
+msgid "Puma"
+msgstr ""
+
+msgid "Pump diesel"
+msgstr ""
+
+msgid "Push"
+msgstr "Spingere"
+
+msgid "RWD"
+msgstr "Trazione posteriore"
+
+msgid "Rat"
+msgstr ""
+
+msgid "Rattler single"
+msgstr ""
+
+msgid "Rear gunner"
+msgstr "Artigliere dietro"
+
+msgid "Rear left"
+msgstr "Dietro sinistra"
+
+msgid "Rear right"
+msgstr "Dietro destra"
+
+msgid "Rebored inline-four"
+msgstr ""
+
+msgid "Rickshaw"
+msgstr ""
+
+msgid "Right gunner"
+msgstr "Artigliere destra"
+
+msgid "Right side"
+msgstr "Lato destro"
+
+msgid "Rotor"
+msgstr "Rotore"
+
+msgid "Row 1 left"
+msgstr "Fila 1 sinistra"
+
+msgid "Row 1 right"
+msgstr "Fila 1 destra"
+
+msgid "Row 2 left"
+msgstr "Fila 2 sinistra"
+
+msgid "Row 2 right"
+msgstr "Fila 2 destra"
+
+msgid "Row 3 left"
+msgstr "Fila 3 sinistra"
+
+msgid "Row 3 right"
+msgstr "Fila 3 destra"
+
+msgid "Row 4 left"
+msgstr "Fila 4 sinistra"
+
+msgid "Row 4 right"
+msgstr "Fila 4 destra"
+
+msgid "Row 5 left"
+msgstr "Fila 5 sinistra"
+
+msgid "Row 5 right"
+msgstr "Fila 5 destra"
+
+msgid "Salvaged six"
+msgstr ""
+
+msgid "Sand paddles"
+msgstr "Pale da sabbia"
+
+msgid "Scrap V12"
+msgstr ""
+
+msgid "Scrap V6"
+msgstr ""
+
+msgid "Scrap blades"
+msgstr "Pale di recupero"
+
+msgid "Scrap diesel"
+msgstr ""
+
+msgid "Scrap flat-four"
+msgstr ""
+
+msgid "Scrap inline-four"
+msgstr ""
+
+msgid "Scrap twin"
+msgstr ""
+
+msgid "Seat"
+msgstr "Posto"
+
+msgid "Ship diesel"
+msgstr ""
+
+msgid "Stern gunner"
+msgstr "Artigliere poppa"
+
+msgid "Stock"
+msgstr "Di serie"
+
+msgid "Suspension"
+msgstr "Sospensioni"
+
+msgid "Thumper single"
+msgstr ""
+
+msgid "Thwart left"
+msgstr "Banco di voga sinistra"
+
+msgid "Thwart right"
+msgstr "Banco di voga destra"
+
+msgid "Tidewater V8"
+msgstr ""
+
+msgid "Tires"
+msgstr "Pneumatici"
+
+msgid "Truck diesel"
+msgstr ""
+
+msgid "Trunk"
+msgstr "Bagagliaio"
+
+msgid "Tug screw"
+msgstr "Elica da rimorchiatore"
+
+msgid "Turbo V8"
+msgstr ""
+
+msgid "Turbo four"
+msgstr ""
+
+msgid "Turbo inline-four"
+msgstr ""
+
+msgid "Turret"
+msgstr "Torretta"
+
+msgid "Twin 2-stroke"
+msgstr ""
+
+msgid "Twin diesel"
+msgstr ""
+
+msgid "Twin marine"
+msgstr ""
+
+msgid "Twin ship diesel"
+msgstr ""
+
+msgid "Twin-blown V12"
+msgstr ""

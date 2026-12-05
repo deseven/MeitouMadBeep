@@ -1,0 +1,469 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ru_RU\n"
+
+msgid "10x10"
+msgstr ""
+
+msgid "2 seats"
+msgstr "2 места"
+
+msgid "2 turrets"
+msgstr "2 турели"
+
+msgid "3 turrets"
+msgstr "3 турели"
+
+msgid "4 seats"
+msgstr "4 места"
+
+msgid "4x4"
+msgstr ""
+
+msgid "6 seats"
+msgstr "6 мест"
+
+msgid "AWD"
+msgstr "Полный привод"
+
+msgid "Aft deck"
+msgstr "Кормовая палуба"
+
+msgid "Armour plates"
+msgstr "Бронеплиты"
+
+msgid "Balloon tyres"
+msgstr "Баллонные шины"
+
+msgid "Bandstand gunner"
+msgstr "Стрелок на площадке"
+
+msgid "Bare frame"
+msgstr "Голая рама"
+
+msgid "Bare skin"
+msgstr "Голая обшивка"
+
+msgid "Bed front left"
+msgstr "Кузов спереди слева"
+
+msgid "Bed front right"
+msgstr "Кузов спереди справа"
+
+msgid "Bed rear left"
+msgstr "Кузов сзади слева"
+
+msgid "Bed rear right"
+msgstr "Кузов сзади справа"
+
+msgid "Bench 1 left"
+msgstr "Скамья 1 слева"
+
+msgid "Bench 1 middle"
+msgstr "Скамья 1 в центре"
+
+msgid "Bench 1 right"
+msgstr "Скамья 1 справа"
+
+msgid "Bench 2 left"
+msgstr "Скамья 2 слева"
+
+msgid "Bench 2 middle"
+msgstr "Скамья 2 в центре"
+
+msgid "Bench 2 right"
+msgstr "Скамья 2 справа"
+
+msgid "Bench left"
+msgstr "Скамья слева"
+
+msgid "Bench middle"
+msgstr "Скамья в центре"
+
+msgid "Bench right"
+msgstr "Скамья справа"
+
+msgid "Big-block V8"
+msgstr ""
+
+msgid "Blower twin"
+msgstr ""
+
+msgid "Blown V12"
+msgstr ""
+
+msgid "Blown six"
+msgstr ""
+
+msgid "Bow gunner"
+msgstr "Стрелок на носу"
+
+msgid "Braced frame"
+msgstr "Усиленная рама"
+
+msgid "Bridge left"
+msgstr "Мостик слева"
+
+msgid "Bridge right"
+msgstr "Мостик справа"
+
+msgid "Cabin 1 left"
+msgstr "Каюта 1 слева"
+
+msgid "Cabin 1 right"
+msgstr "Каюта 1 справа"
+
+msgid "Cabin 2 left"
+msgstr "Каюта 2 слева"
+
+msgid "Cabin 2 right"
+msgstr "Каюта 2 справа"
+
+msgid "Cabin 3 left"
+msgstr "Каюта 3 слева"
+
+msgid "Cabin 3 right"
+msgstr "Каюта 3 справа"
+
+msgid "Cabin 4 left"
+msgstr "Каюта 4 слева"
+
+msgid "Cabin 4 right"
+msgstr "Каюта 4 справа"
+
+msgid "Cabin 5 left"
+msgstr "Каюта 5 слева"
+
+msgid "Cabin 5 right"
+msgstr "Каюта 5 справа"
+
+msgid "Cargo"
+msgstr "Груз"
+
+msgid "Cargo bay"
+msgstr "Грузовой отсек"
+
+msgid "Cargo boxes"
+msgstr "Грузовые ящики"
+
+msgid "Cargo racks"
+msgstr "Грузовые стойки"
+
+msgid "Carriage"
+msgstr "Повозка"
+
+msgid "Cart"
+msgstr "Карт"
+
+msgid "Co-pilot"
+msgstr "Второй пилот"
+
+msgid "Cod"
+msgstr "Код"
+
+msgid "Covered bed"
+msgstr "Крытый кузов"
+
+msgid "Coxswain"
+msgstr "Старшина шлюпки"
+
+msgid "Crew cabin"
+msgstr "Кубрик экипажа"
+
+msgid "Dogfish"
+msgstr "Догфиш"
+
+msgid "Drive"
+msgstr "Привод"
+
+msgid "Driver"
+msgstr "Водитель"
+
+msgid "Dromedary"
+msgstr "Дромедари"
+
+msgid "Dugong"
+msgstr "Дугонг"
+
+msgid "Engine"
+msgstr "Двигатель"
+
+msgid "Fast screw"
+msgstr "Быстрый винт"
+
+msgid "Firefly"
+msgstr "Файрфлай"
+
+msgid "Fly"
+msgstr "Флай"
+
+msgid "Forecastle"
+msgstr "Бак"
+
+msgid "Frame"
+msgstr "Рама"
+
+msgid "Front gunner"
+msgstr "Стрелок спереди"
+
+msgid "Front left"
+msgstr "Спереди слева"
+
+msgid "Front right"
+msgstr "Спереди справа"
+
+msgid "Geep"
+msgstr "Джип"
+
+msgid "Goby"
+msgstr "Гоби"
+
+msgid "Gun platform"
+msgstr "Орудийная платформа"
+
+msgid "Gunner"
+msgstr "Стрелок"
+
+msgid "Heavy-duty"
+msgstr "Усиленная"
+
+msgid "Helmsman"
+msgstr "Рулевой"
+
+msgid "Inline-four"
+msgstr ""
+
+msgid "Kayak"
+msgstr "Каяк"
+
+msgid "Left gunner"
+msgstr "Стрелок слева"
+
+msgid "Left side"
+msgstr "Левый борт"
+
+msgid "Lifted"
+msgstr "Поднятая"
+
+msgid "Long blades"
+msgstr "Длинные лопасти"
+
+msgid "Long-travel"
+msgstr "Длинный ход"
+
+msgid "Lookout left"
+msgstr "Наблюдатель слева"
+
+msgid "Lookout right"
+msgstr "Наблюдатель справа"
+
+msgid "Marine diesel"
+msgstr ""
+
+msgid "Middle"
+msgstr "Посередине"
+
+msgid "Middle gunner"
+msgstr "Стрелок в центре"
+
+msgid "Mule"
+msgstr "Мьюл"
+
+msgid "Off-road"
+msgstr "Внедорожные"
+
+msgid "Paddler"
+msgstr "Гребец"
+
+msgid "Passenger"
+msgstr "Пассажир"
+
+msgid "Passenger box"
+msgstr "Пассажирский короб"
+
+msgid "Pelican"
+msgstr "Пеликан"
+
+msgid "Pilot"
+msgstr "Пилот"
+
+msgid "Propeller"
+msgstr "Гребной винт"
+
+msgid "Pull: back left"
+msgstr "Тянуть: сзади слева"
+
+msgid "Pull: back right"
+msgstr "Тянуть: сзади справа"
+
+msgid "Pull: front left"
+msgstr "Тянуть: спереди слева"
+
+msgid "Pull: front right"
+msgstr "Тянуть: спереди справа"
+
+msgid "Puma"
+msgstr "Пума"
+
+msgid "Pump diesel"
+msgstr ""
+
+msgid "Push"
+msgstr "Толкать"
+
+msgid "RWD"
+msgstr "Задний привод"
+
+msgid "Rat"
+msgstr "Рэт"
+
+msgid "Rattler single"
+msgstr ""
+
+msgid "Rear gunner"
+msgstr "Стрелок сзади"
+
+msgid "Rear left"
+msgstr "Сзади слева"
+
+msgid "Rear right"
+msgstr "Сзади справа"
+
+msgid "Rebored inline-four"
+msgstr ""
+
+msgid "Rickshaw"
+msgstr "Рикша"
+
+msgid "Right gunner"
+msgstr "Стрелок справа"
+
+msgid "Right side"
+msgstr "Правый борт"
+
+msgid "Rotor"
+msgstr "Винт"
+
+msgid "Row 1 left"
+msgstr "Ряд 1 слева"
+
+msgid "Row 1 right"
+msgstr "Ряд 1 справа"
+
+msgid "Row 2 left"
+msgstr "Ряд 2 слева"
+
+msgid "Row 2 right"
+msgstr "Ряд 2 справа"
+
+msgid "Row 3 left"
+msgstr "Ряд 3 слева"
+
+msgid "Row 3 right"
+msgstr "Ряд 3 справа"
+
+msgid "Row 4 left"
+msgstr "Ряд 4 слева"
+
+msgid "Row 4 right"
+msgstr "Ряд 4 справа"
+
+msgid "Row 5 left"
+msgstr "Ряд 5 слева"
+
+msgid "Row 5 right"
+msgstr "Ряд 5 справа"
+
+msgid "Salvaged six"
+msgstr ""
+
+msgid "Sand paddles"
+msgstr "Песчаные лопасти"
+
+msgid "Scrap V12"
+msgstr ""
+
+msgid "Scrap V6"
+msgstr ""
+
+msgid "Scrap blades"
+msgstr "Лопасти из хлама"
+
+msgid "Scrap diesel"
+msgstr ""
+
+msgid "Scrap flat-four"
+msgstr ""
+
+msgid "Scrap inline-four"
+msgstr ""
+
+msgid "Scrap twin"
+msgstr ""
+
+msgid "Seat"
+msgstr "Сиденье"
+
+msgid "Ship diesel"
+msgstr ""
+
+msgid "Stern gunner"
+msgstr "Стрелок на корме"
+
+msgid "Stock"
+msgstr "Стандартные"
+
+msgid "Suspension"
+msgstr "Подвеска"
+
+msgid "Thumper single"
+msgstr ""
+
+msgid "Thwart left"
+msgstr "Банка слева"
+
+msgid "Thwart right"
+msgstr "Банка справа"
+
+msgid "Tidewater V8"
+msgstr ""
+
+msgid "Tires"
+msgstr "Шины"
+
+msgid "Truck diesel"
+msgstr ""
+
+msgid "Trunk"
+msgstr "Багажник"
+
+msgid "Tug screw"
+msgstr "Буксирный винт"
+
+msgid "Turbo V8"
+msgstr ""
+
+msgid "Turbo four"
+msgstr ""
+
+msgid "Turbo inline-four"
+msgstr ""
+
+msgid "Turret"
+msgstr "Турель"
+
+msgid "Twin 2-stroke"
+msgstr ""
+
+msgid "Twin diesel"
+msgstr ""
+
+msgid "Twin marine"
+msgstr ""
+
+msgid "Twin ship diesel"
+msgstr ""
+
+msgid "Twin-blown V12"
+msgstr ""

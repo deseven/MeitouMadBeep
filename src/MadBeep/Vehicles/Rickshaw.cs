@@ -21,7 +21,7 @@ public sealed partial class MadBeepMod
         const float ground = -8, radius = 5.5f, wheelX = 7.4f, axleZ = -18, lane = 3.1f, floor = -1.6f;
         const float travel = 1.5f, drop = travel * 0.6f;
         float[] rows = [19, 7];
-        string[] rowNames = ["front", "back"];
+        string[] pullNames = ["Pull: front left", "Pull: front right", "Pull: back left", "Pull: back right"];
         var big = new WheelDefinition(new Vector3(wheelX, ground + radius + drop, axleZ), radius)
         {
             Travel = travel, Frequency = 3, Damping = 0.5f, Driven = true, Mesh = "meitou_rickshaw_wheel.mesh",
@@ -57,8 +57,8 @@ public sealed partial class MadBeepMod
             [
                 .. rows.SelectMany((z, row) => new[]
                 {
-                    new SeatDefinition(new Vector3(-lane, ground, z)) { Name = $"Pull: {rowNames[row]} left", Walks = true, Driver = row == 0 },
-                    new SeatDefinition(new Vector3(lane, ground, z)) { Name = $"Pull: {rowNames[row]} right", Walks = true, Side = 1 },
+                    new SeatDefinition(new Vector3(-lane, ground, z)) { Name = pullNames[2 * row], Walks = true, Driver = row == 0 },
+                    new SeatDefinition(new Vector3(lane, ground, z)) { Name = pullNames[2 * row + 1], Walks = true, Side = 1 },
                 }),
             ],
             Points =

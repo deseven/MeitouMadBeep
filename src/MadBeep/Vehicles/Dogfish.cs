@@ -75,6 +75,11 @@ public sealed partial class MadBeepMod
     static AttachmentDefinition[] DogfishAft()
     {
         float[] rows = [-36, -46, -56, -66, -76];
+        string[] cabinNames =
+        [
+            "Cabin 1 right", "Cabin 1 left", "Cabin 2 right", "Cabin 2 left", "Cabin 3 right", "Cabin 3 left",
+            "Cabin 4 right", "Cabin 4 left", "Cabin 5 right", "Cabin 5 left",
+        ];
         const float deck = 11.5f;
         return
         [
@@ -87,8 +92,8 @@ public sealed partial class MadBeepMod
                 [
                     .. rows.SelectMany((z, i) => new[]
                     {
-                        new SeatDefinition(new Vector3(-7, deck, z - 1.5f)) { Name = $"Cabin {i + 1} right", Side = -1 },
-                        new SeatDefinition(new Vector3(7, deck, z - 1.5f)) { Name = $"Cabin {i + 1} left", Side = 1 },
+                        new SeatDefinition(new Vector3(-7, deck, z - 1.5f)) { Name = cabinNames[2 * i], Side = -1 },
+                        new SeatDefinition(new Vector3(7, deck, z - 1.5f)) { Name = cabinNames[2 * i + 1], Side = 1 },
                     }),
                 ],
             },
@@ -122,7 +127,7 @@ public sealed partial class MadBeepMod
     {
         const float deck = 18.6f, bandstand = deck + 5;
         float[] rows = [56, 66], across = [-6, 0, 6];
-        string[] places = ["right", "middle", "left"];
+        string[] benchNames = ["Bench 1 right", "Bench 1 middle", "Bench 1 left", "Bench 2 right", "Bench 2 middle", "Bench 2 left"];
         return
         [
             new AttachmentDefinition("seats")
@@ -133,7 +138,7 @@ public sealed partial class MadBeepMod
                 Seats =
                 [
                     .. rows.SelectMany((z, r) => across.Select((x, i) =>
-                        new SeatDefinition(new Vector3(x, deck, z - 1.5f)) { Name = $"Bench {r + 1} {places[i]}", Side = x > 0 ? 1 : -1, Secured = false })),
+                        new SeatDefinition(new Vector3(x, deck, z - 1.5f)) { Name = benchNames[r * across.Length + i], Side = x > 0 ? 1 : -1, Secured = false })),
                 ],
             },
             new AttachmentDefinition("turrets")

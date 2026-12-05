@@ -54,23 +54,26 @@ public sealed partial class MadBeepMod : IMod
 
     public void Initialize(ModContext c)
     {
+        c.AddTranslations("MadBeep");
         var vehicles = c.Dependency<VehicleFrameworkMod>(VehicleFrameworkMod.Id)
             ?? throw new InvalidOperationException("The vehicle framework (VehicleFramework) is not loaded.");
-        vehicles.AddVehicle(Rat(RatId, "Rat"));
-        vehicles.AddVehicle(Geep(GeepId, "Geep"));
-        vehicles.AddVehicle(Puma(PumaId, "Puma"));
-        vehicles.AddVehicle(Mule(MuleId, "Mule"));
-        vehicles.AddVehicle(Cart(CartId, "Cart"));
-        vehicles.AddVehicle(Rickshaw(RickshawId, "Rickshaw"));
-        vehicles.AddVehicle(Kayak(KayakId, "Kayak"));
-        vehicles.AddVehicle(Dromedary(DromedaryId, "Dromedary"));
-        vehicles.AddVehicle(Pelican(PelicanId, "Pelican"));
-        vehicles.AddVehicle(Goby(GobyId, "Goby"));
-        vehicles.AddVehicle(Cod(CodId, "Cod"));
-        vehicles.AddVehicle(Dogfish(DogfishId, "Dogfish"));
-        vehicles.AddVehicle(Dugong(DugongId, "Dugong"));
-        vehicles.AddVehicle(Fly(FlyId, "Fly"));
-        vehicles.AddVehicle(Firefly(FireflyId, "Firefly"));
+        Add(Rat(RatId, "Rat"));
+        Add(Geep(GeepId, "Geep"));
+        Add(Puma(PumaId, "Puma"));
+        Add(Mule(MuleId, "Mule"));
+        Add(Cart(CartId, "Cart"));
+        Add(Rickshaw(RickshawId, "Rickshaw"));
+        Add(Kayak(KayakId, "Kayak"));
+        Add(Dromedary(DromedaryId, "Dromedary"));
+        Add(Pelican(PelicanId, "Pelican"));
+        Add(Goby(GobyId, "Goby"));
+        Add(Cod(CodId, "Cod"));
+        Add(Dogfish(DogfishId, "Dogfish"));
+        Add(Dugong(DugongId, "Dugong"));
+        Add(Fly(FlyId, "Fly"));
+        Add(Firefly(FireflyId, "Firefly"));
+
+        void Add(VehicleDefinition definition) => vehicles.AddVehicle(definition with { Translate = c.Tr });
     }
 
     /// <summary>

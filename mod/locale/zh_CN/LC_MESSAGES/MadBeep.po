@@ -1,0 +1,469 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: zh_CN\n"
+
+msgid "10x10"
+msgstr ""
+
+msgid "2 seats"
+msgstr "2 个座位"
+
+msgid "2 turrets"
+msgstr "2 座炮塔"
+
+msgid "3 turrets"
+msgstr "3 座炮塔"
+
+msgid "4 seats"
+msgstr "4 个座位"
+
+msgid "4x4"
+msgstr ""
+
+msgid "6 seats"
+msgstr "6 个座位"
+
+msgid "AWD"
+msgstr "全轮驱动"
+
+msgid "Aft deck"
+msgstr "后甲板"
+
+msgid "Armour plates"
+msgstr "装甲板"
+
+msgid "Balloon tyres"
+msgstr "气球轮胎"
+
+msgid "Bandstand gunner"
+msgstr "炮手 平台"
+
+msgid "Bare frame"
+msgstr "裸机架"
+
+msgid "Bare skin"
+msgstr "裸蒙皮"
+
+msgid "Bed front left"
+msgstr "货斗 左前"
+
+msgid "Bed front right"
+msgstr "货斗 右前"
+
+msgid "Bed rear left"
+msgstr "货斗 左后"
+
+msgid "Bed rear right"
+msgstr "货斗 右后"
+
+msgid "Bench 1 left"
+msgstr "长椅 1 左侧"
+
+msgid "Bench 1 middle"
+msgstr "长椅 1 中间"
+
+msgid "Bench 1 right"
+msgstr "长椅 1 右侧"
+
+msgid "Bench 2 left"
+msgstr "长椅 2 左侧"
+
+msgid "Bench 2 middle"
+msgstr "长椅 2 中间"
+
+msgid "Bench 2 right"
+msgstr "长椅 2 右侧"
+
+msgid "Bench left"
+msgstr "长椅 左侧"
+
+msgid "Bench middle"
+msgstr "长椅 中间"
+
+msgid "Bench right"
+msgstr "长椅 右侧"
+
+msgid "Big-block V8"
+msgstr ""
+
+msgid "Blower twin"
+msgstr ""
+
+msgid "Blown V12"
+msgstr ""
+
+msgid "Blown six"
+msgstr ""
+
+msgid "Bow gunner"
+msgstr "炮手 船头"
+
+msgid "Braced frame"
+msgstr "加固机架"
+
+msgid "Bridge left"
+msgstr "舰桥 左侧"
+
+msgid "Bridge right"
+msgstr "舰桥 右侧"
+
+msgid "Cabin 1 left"
+msgstr "船舱 1 左侧"
+
+msgid "Cabin 1 right"
+msgstr "船舱 1 右侧"
+
+msgid "Cabin 2 left"
+msgstr "船舱 2 左侧"
+
+msgid "Cabin 2 right"
+msgstr "船舱 2 右侧"
+
+msgid "Cabin 3 left"
+msgstr "船舱 3 左侧"
+
+msgid "Cabin 3 right"
+msgstr "船舱 3 右侧"
+
+msgid "Cabin 4 left"
+msgstr "船舱 4 左侧"
+
+msgid "Cabin 4 right"
+msgstr "船舱 4 右侧"
+
+msgid "Cabin 5 left"
+msgstr "船舱 5 左侧"
+
+msgid "Cabin 5 right"
+msgstr "船舱 5 右侧"
+
+msgid "Cargo"
+msgstr "货物"
+
+msgid "Cargo bay"
+msgstr "货舱"
+
+msgid "Cargo boxes"
+msgstr "货箱"
+
+msgid "Cargo racks"
+msgstr "货架"
+
+msgid "Carriage"
+msgstr "车厢"
+
+msgid "Cart"
+msgstr "卡特"
+
+msgid "Co-pilot"
+msgstr "副驾驶"
+
+msgid "Cod"
+msgstr "科德"
+
+msgid "Covered bed"
+msgstr "篷布货斗"
+
+msgid "Coxswain"
+msgstr "掌舵手"
+
+msgid "Crew cabin"
+msgstr "乘员舱"
+
+msgid "Dogfish"
+msgstr "多格菲什"
+
+msgid "Drive"
+msgstr "驱动"
+
+msgid "Driver"
+msgstr "驾驶员"
+
+msgid "Dromedary"
+msgstr "德罗梅达里"
+
+msgid "Dugong"
+msgstr "儒艮"
+
+msgid "Engine"
+msgstr "发动机"
+
+msgid "Fast screw"
+msgstr "高速螺旋桨"
+
+msgid "Firefly"
+msgstr "法尔弗莱"
+
+msgid "Fly"
+msgstr "弗莱"
+
+msgid "Forecastle"
+msgstr "艏楼"
+
+msgid "Frame"
+msgstr "机身"
+
+msgid "Front gunner"
+msgstr "炮手 前"
+
+msgid "Front left"
+msgstr "左前"
+
+msgid "Front right"
+msgstr "右前"
+
+msgid "Geep"
+msgstr "吉普"
+
+msgid "Goby"
+msgstr "戈比"
+
+msgid "Gun platform"
+msgstr "炮台"
+
+msgid "Gunner"
+msgstr "炮手"
+
+msgid "Heavy-duty"
+msgstr "重型"
+
+msgid "Helmsman"
+msgstr "舵手"
+
+msgid "Inline-four"
+msgstr ""
+
+msgid "Kayak"
+msgstr "皮划艇"
+
+msgid "Left gunner"
+msgstr "炮手 左侧"
+
+msgid "Left side"
+msgstr "左侧"
+
+msgid "Lifted"
+msgstr "加高"
+
+msgid "Long blades"
+msgstr "长桨叶"
+
+msgid "Long-travel"
+msgstr "长行程"
+
+msgid "Lookout left"
+msgstr "瞭望位 左侧"
+
+msgid "Lookout right"
+msgstr "瞭望位 右侧"
+
+msgid "Marine diesel"
+msgstr ""
+
+msgid "Middle"
+msgstr "中间"
+
+msgid "Middle gunner"
+msgstr "炮手 中间"
+
+msgid "Mule"
+msgstr "缪尔"
+
+msgid "Off-road"
+msgstr "越野"
+
+msgid "Paddler"
+msgstr "划桨手"
+
+msgid "Passenger"
+msgstr "乘客"
+
+msgid "Passenger box"
+msgstr "乘客车厢"
+
+msgid "Pelican"
+msgstr "佩利坎"
+
+msgid "Pilot"
+msgstr "飞行员"
+
+msgid "Propeller"
+msgstr "螺旋桨"
+
+msgid "Pull: back left"
+msgstr "拉: 左后"
+
+msgid "Pull: back right"
+msgstr "拉: 右后"
+
+msgid "Pull: front left"
+msgstr "拉: 左前"
+
+msgid "Pull: front right"
+msgstr "拉: 右前"
+
+msgid "Puma"
+msgstr "普马"
+
+msgid "Pump diesel"
+msgstr ""
+
+msgid "Push"
+msgstr "推"
+
+msgid "RWD"
+msgstr "后驱"
+
+msgid "Rat"
+msgstr "拉特"
+
+msgid "Rattler single"
+msgstr ""
+
+msgid "Rear gunner"
+msgstr "炮手 后"
+
+msgid "Rear left"
+msgstr "左后"
+
+msgid "Rear right"
+msgstr "右后"
+
+msgid "Rebored inline-four"
+msgstr ""
+
+msgid "Rickshaw"
+msgstr "黄包车"
+
+msgid "Right gunner"
+msgstr "炮手 右侧"
+
+msgid "Right side"
+msgstr "右侧"
+
+msgid "Rotor"
+msgstr "旋翼"
+
+msgid "Row 1 left"
+msgstr "第1排 左侧"
+
+msgid "Row 1 right"
+msgstr "第1排 右侧"
+
+msgid "Row 2 left"
+msgstr "第2排 左侧"
+
+msgid "Row 2 right"
+msgstr "第2排 右侧"
+
+msgid "Row 3 left"
+msgstr "第3排 左侧"
+
+msgid "Row 3 right"
+msgstr "第3排 右侧"
+
+msgid "Row 4 left"
+msgstr "第4排 左侧"
+
+msgid "Row 4 right"
+msgstr "第4排 右侧"
+
+msgid "Row 5 left"
+msgstr "第5排 左侧"
+
+msgid "Row 5 right"
+msgstr "第5排 右侧"
+
+msgid "Salvaged six"
+msgstr ""
+
+msgid "Sand paddles"
+msgstr "沙地桨轮"
+
+msgid "Scrap V12"
+msgstr ""
+
+msgid "Scrap V6"
+msgstr ""
+
+msgid "Scrap blades"
+msgstr "废料桨叶"
+
+msgid "Scrap diesel"
+msgstr ""
+
+msgid "Scrap flat-four"
+msgstr ""
+
+msgid "Scrap inline-four"
+msgstr ""
+
+msgid "Scrap twin"
+msgstr ""
+
+msgid "Seat"
+msgstr "座椅"
+
+msgid "Ship diesel"
+msgstr ""
+
+msgid "Stern gunner"
+msgstr "炮手 船尾"
+
+msgid "Stock"
+msgstr "原装"
+
+msgid "Suspension"
+msgstr "悬挂"
+
+msgid "Thumper single"
+msgstr ""
+
+msgid "Thwart left"
+msgstr "划手座 左侧"
+
+msgid "Thwart right"
+msgstr "划手座 右侧"
+
+msgid "Tidewater V8"
+msgstr ""
+
+msgid "Tires"
+msgstr "轮胎"
+
+msgid "Truck diesel"
+msgstr ""
+
+msgid "Trunk"
+msgstr "后备箱"
+
+msgid "Tug screw"
+msgstr "拖船螺旋桨"
+
+msgid "Turbo V8"
+msgstr ""
+
+msgid "Turbo four"
+msgstr ""
+
+msgid "Turbo inline-four"
+msgstr ""
+
+msgid "Turret"
+msgstr "炮塔"
+
+msgid "Twin 2-stroke"
+msgstr ""
+
+msgid "Twin diesel"
+msgstr ""
+
+msgid "Twin marine"
+msgstr ""
+
+msgid "Twin ship diesel"
+msgstr ""
+
+msgid "Twin-blown V12"
+msgstr ""
