@@ -32,7 +32,7 @@ You'll need the [.NET 11 SDK](https://dotnet.microsoft.com/download), checkouts 
 
 - `./build.sh` - builds the mod and the framework, installs both into `$KENSHI_PATH/mods/` and enables them in `data/mods.cfg`.
 - `./build.sh build` - builds only.
-- `./build.sh release` - builds and writes a distributable zip to `dist/`.
+- `./build.sh release` - builds and writes a distributable zip to `dist/` (after the tests, once the mod has any: `./build.sh test`).
 
 Environment variables with their defaults are listed at the top of `build.sh` (`KENSHI_PATH`, `MEITOU_REPO`, `MEITOU_GAME_DIR`).
 
