@@ -27,6 +27,8 @@ This file is a map plus what is easy to break. The general approach (balance, fi
 - Masses and powers are tuned against each other on purpose. The Firefly's stock engine lifts just over its mass with every attachment and three armoured riders: a change to its masses or power moves it across "too heavy to take off". The Fly barely lifts its pilot. Check the lift after any such change.
 - A hull floats deeper in proportion to its mass over its `DesignLoad`, and the water is drawn inside an open boat whose floor is under it: a light open boat needs its floor well over the water line and a `DesignLoad` near what it really carries.
 - The ground vehicles differ in gauge and tyre width on purpose, so their ruts differ: a wheel's `Width` is its shape and its rut's width.
+- An option may move and resize the wheels but not the physics box: wheels set outside it (the Geep's monster tyres) stand outside what the planners keep clear, so keep that small.
+- The slots are applied in their order: one that works on what another set (the Geep's tracks take a part of the engine's power) comes after it.
 - The Cart and the Rickshaw are ordinary driving vehicles whose driver's seats are walking ones. The Rickshaw's front rides on two undrawn wheels that stand for its team.
 - A vehicle's physics boxes are made when it is spawned or loaded: an option that changes them (the Fly's long blades) shows in the body only after a load.
 

@@ -126,7 +126,7 @@ public sealed partial class MadBeepMod : IMod
 }
 
 /// <summary>
-/// The parts a player picks in a vehicle's info window (the framework's option slots): engines, drives, suspensions, tyres and a boat's screws, the stock one first
+/// The parts a player picks in a vehicle's info window (the framework's option slots): engines, drives, suspensions, tyres, cabins, armour and a boat's screws, the stock one first
 /// (what a new vehicle has). An engine sets the power, the top speed, the engine sound's rpm and adds its mass; a drive picks the powered
 /// wheels (the engine's power shared over them); a suspension scales the wheels' travel
 /// (the definitions' wheels have the off-road travel); tyres replace the ground response, add their mass and cut the steering lock.
@@ -216,6 +216,12 @@ static partial class VehicleParts
     };
 
     static OptionSlot Slot(string id, string name, params VehicleOption[] choices) => new(id) { Name = name, Choices = choices };
+
+    /// <summary>
+    /// <paramref name="option"/> with <paramref name="more"/> done to the definition after what it does itself.
+    /// </summary>
+    static VehicleOption Then(this VehicleOption option, Func<VehicleDefinition, VehicleDefinition> more) =>
+        option with { Apply = d => more(option.Apply is { } apply ? apply(d) : d) };
 
     /// <summary>
     /// An engine of <paramref name="kw"/> kW for a top speed of <paramref name="kmh"/> km/h, weighing <paramref name="kg"/> kg on top of the

@@ -29,6 +29,9 @@ msgstr ""
 msgid "Aft deck"
 msgstr ""
 
+msgid "Armor"
+msgstr ""
+
 msgid "Armour plates"
 msgstr ""
 
@@ -107,6 +110,9 @@ msgstr ""
 msgid "Bridge right"
 msgstr ""
 
+msgid "Cabin"
+msgstr ""
+
 msgid "Cabin 1 left"
 msgstr ""
 
@@ -153,6 +159,9 @@ msgid "Carriage"
 msgstr ""
 
 msgid "Cart"
+msgstr ""
+
+msgid "Closed"
 msgstr ""
 
 msgid "Co-pilot"
@@ -266,10 +275,19 @@ msgstr ""
 msgid "Middle gunner"
 msgstr ""
 
+msgid "Monster"
+msgstr ""
+
 msgid "Mule"
 msgstr ""
 
+msgid "None"
+msgstr ""
+
 msgid "Off-road"
+msgstr ""
+
+msgid "Open"
 msgstr ""
 
 msgid "Paddler"
@@ -398,6 +416,9 @@ msgstr ""
 msgid "Scrap inline-four"
 msgstr ""
 
+msgid "Scrap plates"
+msgstr ""
+
 msgid "Scrap twin"
 msgstr ""
 
@@ -416,6 +437,9 @@ msgstr ""
 msgid "Suspension"
 msgstr ""
 
+msgid "Swapped V6"
+msgstr ""
+
 msgid "Thumper single"
 msgstr ""
 
@@ -429,6 +453,9 @@ msgid "Tidewater V8"
 msgstr ""
 
 msgid "Tires"
+msgstr ""
+
+msgid "Tracks"
 msgstr ""
 
 msgid "Truck diesel"

@@ -1,5 +1,6 @@
 """Builds the Geep in Blender (headless) and writes the game meshes: a small open scout cobbled together from scrap on the lines of the
-classic quarter-ton field car, one seat on its centreline behind the bare cowl (no windshield), a salvaged bonnet over a slotted grille,
+classic quarter-ton field car, one seat on its centreline behind the bare cowl (its windshield frame folded on the bonnet, or stood up
+under a roof: the closed cabin), a salvaged bonnet over a slotted grille,
 mismatched flat-topped fenders, welded patch plates, and its load (a tarp-covered bundle, two boxes, a rolled tarp) in the tub behind the
 seat; a spare wheel and a fuel can on the back, the shovel on its left.
 
@@ -7,7 +8,9 @@ seat; a spare wheel and a fuel can on the back, the shovel on its left.
 
 Drawn as the Rat is (blendkit's tiled export): the game's building textures and their normal maps tiled over the parts (the Rat's
 rusted orange paint and steel, a green-painted bonnet, corroded and red-painted scrap, canvas, chequer plate), ambient occlusion and grime in
-the vertex colours; the tyres and the seat are the Rat's own rubber and leather (art/textures), the lamps' glass the engine texture. Writes madbeep_geep_body.mesh, madbeep_geep_wheel.mesh and madbeep_geep.material.
+the vertex colours; the tyres and the seat are the Rat's own rubber and leather (art/textures), the lamps' glass the engine texture. Writes madbeep_geep_body.mesh, madbeep_geep_wheel.mesh, a mesh for each picked part (the other
+tyres, the track units' frame, link and wheels, the turbo's and the V6's parts, the folded windshield frame, the closed cabin, the armour)
+and madbeep_geep.material.
 
 Geometry is in the game's vehicle space (units of 10 cm; x across, -x the left, y up, z forward, origin at the physics box's middle): the box
 is 15 by 6 by 24 (a short bonnet and load bed round a full-size cockpit), the wheels at (+-6.3, -3, +-7.6), radius 3, width 2, so the ground
@@ -256,20 +259,9 @@ def rear(m, add):
 
 
 def fittings(m, add):
-    """What makes it a scout's car: the windshield's bare frame folded flat on the bonnet, a roll hoop behind the seat with a spotlight and
+    """What makes it a scout's car: a roll hoop behind the seat with a spotlight and
     a whip aerial, a mirror on the cowl, the gear levers and the handbrake, a strap across each entry, a blackout lamp on the left fender,
     a tow rope on the bumper, an axe over the shovel, a water bag on the right side and a step under each entry."""
-    # The windshield frame, folded forward onto two blocks on the bonnet (no glass in it), its hinges on the cowl.
-    y = 4.3
-    add(tube("screen", [(-4.0, y, COWL_Z + 0.5), (-4.0, y, NOSE_Z - 0.9), (4.0, y, NOSE_Z - 0.9), (4.0, y, COWL_Z + 0.5), (-4.0, y, COWL_Z + 0.5)],
-             0.16, m["steel"]))
-    add(tube("screen_mid", [(0, y, COWL_Z + 0.5), (0, y, NOSE_Z - 0.9)], 0.11, m["steel"]))
-    for side in (-1, 1):
-        add(box(f"screen_block{side}", (side * 3.4 - 0.4, 3.9, NOSE_Z - 1.6), (side * 3.4 + 0.4, y - 0.1, NOSE_Z - 0.9), m["rubber"], 0.08))
-        add(box(f"screen_hinge{side}", (side * 4.0 - 0.3, 3.5, COWL_Z - 0.1), (side * 4.0 + 0.3, y + 0.22, COWL_Z + 0.7), m["dark"], 0.06))
-        add(tube(f"screen_strap{side}", [(side * 2.0, 3.9, NOSE_Z - 2.6), (side * 2.0, y + 0.2, NOSE_Z - 2.3), (side * 2.0, y + 0.2, NOSE_Z - 1.2)], 0.07,
-                 m["leather"]))
-
     # The roll hoop behind the seat, from the tub's floor up past its rim, braced back to the wheel wells; a gusset in each corner.
     hz, top, hx = -6.15, 9.6, 5.0
     add(tube("hoop", [(-5.6, FLOOR_Y + 0.08, hz), (-5.6, 5.5, hz), (-hx + 0.9, top, hz), (hx - 0.9, top, hz), (5.6, 5.5, hz),
@@ -333,6 +325,280 @@ def fittings(m, add):
     add(box("waterbag", (SIDE_X + 0.05, -1.2, -9.4), (SIDE_X + 0.9, 1.0, -7.6), m["canvas"], 0.35))
     add(tube("waterbag_cord", [(SIDE_X + 0.45, 0.9, -9.0), (SIDE_X + 0.1, RIM_Y, -8.5), (SIDE_X + 0.45, 0.9, -8.0)], 0.05, m["dark"], sides=4))
     add(cylinder("waterbag_spout", (SIDE_X + 0.5, 1.15, -8.5), 0.18, 0.35, m["dark"], axis="y", segments=8, bevel=0.03))
+
+
+def build_screen(m):
+    """The open cabin's windshield frame, folded forward onto two blocks on the bonnet (no glass in it), its hinges on the cowl."""
+    parts = []
+    add = parts.append
+    y = 4.3
+    add(tube("screen", [(-4.0, y, COWL_Z + 0.5), (-4.0, y, NOSE_Z - 0.9), (4.0, y, NOSE_Z - 0.9), (4.0, y, COWL_Z + 0.5), (-4.0, y, COWL_Z + 0.5)],
+             0.16, m["steel"]))
+    add(tube("screen_mid", [(0, y, COWL_Z + 0.5), (0, y, NOSE_Z - 0.9)], 0.11, m["steel"]))
+    for side in (-1, 1):
+        add(box(f"screen_block{side}", (side * 3.4 - 0.4, 3.9, NOSE_Z - 1.6), (side * 3.4 + 0.4, y - 0.1, NOSE_Z - 0.9), m["rubber"], 0.08))
+        add(box(f"screen_hinge{side}", (side * 4.0 - 0.3, 3.5, COWL_Z - 0.1), (side * 4.0 + 0.3, y + 0.22, COWL_Z + 0.7), m["dark"], 0.06))
+        add(tube(f"screen_strap{side}", [(side * 2.0, 3.9, NOSE_Z - 2.6), (side * 2.0, y + 0.2, NOSE_Z - 2.3), (side * 2.0, y + 0.2, NOSE_Z - 1.2)], 0.07,
+                 m["leather"]))
+    return parts
+
+
+# The closed cabin: its roof's underside and top, its front and back edges, and half its width.
+ROOF_Y, ROOF_TOP, ROOF_FRONT, ROOF_BACK, ROOF_X = 9.9, 10.32, 3.3, -6.9, 5.9
+
+
+def build_cabin(m):
+    """The closed cabin: the windshield frame stood up on the cowl (still no glass), a sheet roof from it back onto the roll hoop with a
+    gutter round it and a patch welded on, a back wall behind the hoop with a barred window, and a quarter panel each side behind the entry,
+    which stays open."""
+    parts = []
+    add = parts.append
+    # The frame leans back a little from its hinges on the cowl up to the roof's front edge.
+    foot, head = (3.5, COWL_Z - 0.3), (ROOF_Y, ROOF_FRONT + 0.2)
+    for side in (-1, 1):
+        x = side * (ROOF_X - 0.3)
+        add(tube(f"post{side}", [(x, foot[0], foot[1]), (x, head[0], head[1])], 0.22, m["steel"]))
+        add(box(f"post_hinge{side}", (x - 0.35, 3.3, foot[1] - 0.4), (x + 0.35, 3.9, foot[1] + 0.4), m["dark"], 0.06))
+    add(tube("sill", [(-ROOF_X + 0.3, foot[0] + 0.2, foot[1]), (ROOF_X - 0.3, foot[0] + 0.2, foot[1])], 0.18, m["steel"]))
+    add(tube("header", [(-ROOF_X + 0.3, head[0] - 0.25, head[1]), (ROOF_X - 0.3, head[0] - 0.25, head[1])], 0.18, m["steel"]))
+    add(tube("mullion", [(0, foot[0] + 0.2, foot[1]), (0, head[0] - 0.25, head[1])], 0.12, m["steel"]))
+
+    # The roof: one sheet with a turned-down lip, a gutter tube along each side, a patch and two ribs on top.
+    add(box("roof", (-ROOF_X, ROOF_Y, ROOF_BACK), (ROOF_X, ROOF_TOP, ROOF_FRONT), m["paint"], 0.12))
+    add(box("roof_lip", (-ROOF_X, ROOF_Y - 0.5, ROOF_FRONT - 0.15), (ROOF_X, ROOF_Y + 0.1, ROOF_FRONT + 0.25), m["paint"], 0.08))
+    for side in (-1, 1):
+        add(tube(f"gutter{side}", [(side * ROOF_X, ROOF_Y + 0.05, ROOF_FRONT), (side * ROOF_X, ROOF_Y + 0.05, ROOF_BACK)], 0.18, m["steel"]))
+    plate(add, "roof_patch", (0.8, ROOF_TOP - 0.05, -3.4), (4.6, ROOF_TOP + 0.1, 0.6), m["rust"], "y")
+    for z in (-4.6, 1.8):
+        add(box(f"roof_rib{z}", (-ROOF_X + 0.4, ROOF_TOP - 0.05, z - 0.2), (ROOF_X - 0.4, ROOF_TOP + 0.15, z + 0.2), m["steel"], 0.06))
+
+    # The back wall behind the hoop, from the tub's rim to the roof: a plate each side of a window with two bars.
+    bz0, bz1 = ROOF_BACK + 0.05, ROOF_BACK + 0.2
+    for side in (-1, 1):
+        x0, x1 = sorted((side * 2.4, side * (ROOF_X - 0.1)))
+        add(box(f"back_wall{side}", (x0, RIM_Y, bz0), (x1, ROOF_Y, bz1), m["paint"] if side < 0 else m["salvage"], 0.08))
+    add(box("back_low", (-2.4, RIM_Y, bz0), (2.4, 5.6, bz1), m["paint"], 0.08))
+    add(box("back_high", (-2.4, 8.6, bz0), (2.4, ROOF_Y, bz1), m["paint"], 0.08))
+    for x in (-0.8, 0.8):
+        add(tube(f"back_bar{x}", [(x, 5.5, bz0 + 0.07), (x, 8.7, bz0 + 0.07)], 0.1, m["dark"], sides=6))
+    plate(add, "back_patch", (-5.2, 4.2, bz0 - 0.1), (-3.0, 7.0, bz0 + 0.02), m["patch"], "z")
+
+    # A quarter panel each side from the hoop forward to the entry's back edge, cut slanting, and the roof's rail over the entry.
+    for side in (-1, 1):
+        x0, x1 = sorted((side * (ROOF_X - 0.15), side * ROOF_X))
+        quarter = [(x, y, z) for x in (x0, x1) for (y, z) in ((RIM_Y, ROOF_BACK + 0.1), (ROOF_Y, ROOF_BACK + 0.1), (RIM_Y, -5.9), (ROOF_Y, -3.6))]
+        add(hull(f"quarter{side}", quarter, m["salvage"] if side < 0 else m["paint"], 0.05))
+        add(tube(f"rail{side}", [(side * (ROOF_X - 0.3), ROOF_Y - 0.25, ROOF_FRONT + 0.2), (side * (ROOF_X - 0.3), ROOF_Y - 0.25, -3.6)], 0.16,
+                 m["steel"]))
+    return parts
+
+
+# The V6's six pipes: three a side straight out of the bonnet's sides over the fenders, at these z; their tips' x and their height.
+PIPE_ZS, PIPE_X, PIPE_Y = (5.7, 7.0, 8.3), 6.5, 3.25
+
+
+def build_v6(m):
+    """What shows of the V6: three stub pipes out of each side of the bonnet over the fender, each on a flange with a flared, burnt tip,
+    and a scoop on the bonnet, since the engine stands taller than the four it replaced."""
+    parts = []
+    add = parts.append
+    for side in (-1, 1):
+        for i, z in enumerate(PIPE_ZS):
+            add(box(f"flange{side}{i}", (min(side * 4.35, side * 4.7), PIPE_Y - 0.6, z - 0.6), (max(side * 4.35, side * 4.7), PIPE_Y + 0.6, z + 0.6),
+                    m["steel"], 0.05))
+            add(tube(f"pipe{side}{i}", [(side * 4.4, PIPE_Y, z), (side * (PIPE_X - 0.5), PIPE_Y, z)], 0.36, m["rust"], sides=12))
+            add(cylinder(f"pipe_tip{side}{i}", (side * (PIPE_X - 0.35), PIPE_Y, z), 0.46, 0.7, m["dark"], axis="x", segments=12, bevel=0.04))
+        add(box(f"heat_shield{side}", (min(side * 4.6, side * 4.72), PIPE_Y - 1.05, PIPE_ZS[0] - 0.9),
+                (max(side * 4.6, side * 4.72), PIPE_Y - 0.75, PIPE_ZS[-1] + 0.9), m["plate"], 0.03))
+    # The scoop, open ahead over a dark mouth, on the bonnet's right half inside where the folded windshield frame lies.
+    scoop = [(x, y, z) for x in (0.5, 2.9) for (y, z) in ((3.85, 5.2), (3.85, 8.5), (5.0, 8.25), (4.6, 5.4))]
+    add(hull("scoop", scoop, m["patch"], 0.12))
+    add(box("scoop_mouth", (0.8, 4.05, 8.1), (2.6, 4.8, 8.44), m["dark"], 0.03))
+    for x in (1.3, 2.1):
+        add(tube(f"scoop_bar{x}", [(x, 4.0, 8.46), (x, 4.85, 8.32)], 0.07, m["steel"], sides=6))
+    return parts
+
+
+def build_armour(m):
+    """The armour: plates of thick scrap hung on the body, each on stand-off brackets with its bolts showing. A slatted guard over the
+    grille between the lamps, a plate over each entry's lower half (over the tools on the left), and a shield behind the seat on the roll
+    hoop with a slit to see back through."""
+    parts = []
+    add = parts.append
+    # The grille guard: four slats leaning forward at the top, on two uprights.
+    gz = NOSE_Z + 0.95
+    for i in range(4):
+        y = -0.9 + 1.15 * i
+        slat = [(x, yy, zz) for x in (-2.75, 2.75) for (yy, zz) in ((y, gz), (y + 1.0, gz + 0.3), (y, gz + 0.14), (y + 1.0, gz + 0.44))]
+        add(hull(f"slat{i}", slat, m["rust"] if i % 2 else m["steel"], 0.03))
+    for side in (-1, 1):
+        add(box(f"guard_post{side}", (side * 2.3 - 0.2, -1.1, gz - 0.35), (side * 2.3 + 0.2, 3.7, gz + 0.05), m["dark"], 0.04))
+
+    # The entry plates, from under the floor up to the entry's sill, the left one further out over the shovel and the axe.
+    for side, out, mat in ((-1, 6.85, m["steel"]), (1, 6.5, m["rust"])):
+        x0, x1 = sorted((side * out, side * (out + 0.18)))
+        plate(add, f"door{side}", (x0, -3.0, -5.4), (x1, 0.5, 2.4), mat, "x")
+        for z in (-4.6, 1.6):
+            b0, b1 = sorted((side * (SIDE_X - 0.05), side * out))
+            add(box(f"door_bracket{side}{z}", (b0, -2.3, z - 0.25), (b1, -1.9, z + 0.25), m["dark"], 0.03))
+    plate(add, "door_patch", (6.66, -2.4, -1.4), (6.78, -0.6, 1.2), m["plate"], "x")
+
+    # The shield behind the seat: across the hoop, from the seat back's height to under the hoop's top, a slit at eye height.
+    sz0, sz1 = -6.62, -6.45
+    add(box("shield_low", (-5.3, 3.1, sz0), (5.3, 7.2, sz1), m["steel"], 0.06))
+    add(box("shield_high", (-4.4, 7.75, sz0), (4.4, 9.3, sz1), m["rust"], 0.06))
+    for side in (-1, 1):
+        add(box(f"shield_side{side}", (min(side * 3.4, side * 5.0), 7.1, sz0), (max(side * 3.4, side * 5.0), 7.85, sz1), m["steel"], 0.04))
+        for y in (3.6, 6.7):
+            add(cylinder(f"shield_bolt{side}{y}", (side * 4.9, y, sz0 - 0.02), 0.16, 0.14, m["dark"], axis="z", segments=8, bevel=0.0))
+    return parts
+
+
+# The monster tyres: twice the stock wheel's radius, too big for the arches, so they stand outside the fenders.
+MONSTER_RADIUS, MONSTER_WIDTH, MONSTER_X = 6.0, 4.0, 10.2
+
+
+def build_monster(m):
+    """One monster wheel centred on the origin, its axle along x: a fat mud tyre with tall paddle lugs in two offset rows running down
+    onto the sidewalls, on a small deep-dished steel wheel."""
+    radius, half = MONSTER_RADIUS, MONSTER_WIDTH / 2
+    parts = [cylinder("tyre", (0, 0, 0), radius - 0.75, MONSTER_WIDTH, m["rubber"], axis="x", segments=40, bevel=1.1)]
+    count = 14
+    for i in range(count):
+        for row, side in enumerate((-1, 1)):
+            a = 2 * math.pi * (i + 0.5 * row) / count
+            lug = box(f"lug{i}_{row}", (min(-0.25 * side, side * (half + 0.1)), -0.7, -0.85), (max(-0.25 * side, side * (half + 0.1)), 0.7, 0.85),
+                      m["rubber"], 0.2)
+            lug.location = B((0, math.cos(a) * (radius - 0.7), math.sin(a) * (radius - 0.7)))
+            lug.rotation_euler = (-a, side * math.radians(24), 0)
+            parts.append(lug)
+            block = box(f"shoulder{i}_{row}", (side * (half - 0.25), -0.55, -0.6), (side * (half + 0.12), 0.55, 0.6), m["rubber"], 0.1)
+            block.location = B((0, math.cos(a) * (radius - 1.75), math.sin(a) * (radius - 1.75)))
+            block.rotation_euler = (-a, 0, 0)
+            parts.append(block)
+    # The steel wheel stands a little proud of the tyre's flat sidewall, which would hide it.
+    rim = 2.7
+    for side in (-1, 1):
+        parts.append(torus(f"rim{side}", (side * (half + 0.12), 0, 0), rim, 0.24, m["steel"], axis="x", segments=28))
+        parts.append(cylinder(f"well{side}", (side * half, 0, 0), rim, 0.4, m["dark"], axis="x", segments=28, bevel=0.05))
+        parts.append(cylinder(f"disc{side}", (side * (half + 0.1), 0, 0), 1.9, 0.3, m["patch"], axis="x", segments=20, bevel=0.1))
+        parts.append(cylinder(f"hub{side}", (side * (half + 0.15), 0, 0), 0.75, 0.56, m["steel"], axis="x", segments=10, bevel=0.1))
+        for i in range(6):
+            a = 2 * math.pi * i / 6
+            parts.append(cylinder(f"nut{side}{i}", (side * (half + 0.22), math.cos(a) * 1.3, math.sin(a) * 1.3), 0.16, 0.24, m["dark"],
+                                  axis="x", segments=6, bevel=0.0))
+            b2 = a + math.pi / 6
+            parts.append(cylinder(f"hole{side}{i}", (side * (half + 0.2), math.cos(b2) * 2.3, math.sin(b2) * 2.3), 0.2, 0.12, m["steel"],
+                                  axis="x", segments=8, bevel=0.0))
+    return parts
+
+
+# The track unit (in its own space: the hub at the origin, x out along the axle, z forward): the drive sprocket on the hub and an idler low
+# at each end, as (z, y, radius); how far outside their rims the links' middles run, how many links, the belt's width; the unit's place
+# across the body (wider than a wheel, so set a little further out). MadBeepMod's track definition has the same numbers.
+TRACK_WHEELS = ((0.0, 0.0, 2.0), (4.6, -3.5, 1.1), (-4.6, -3.5, 1.1))
+TRACK_LIFT, TRACK_LINKS, TRACK_WIDTH, TRACK_X = 0.2, 22, 3.0, 6.7
+# The height of the hub over the belt's sole (the grousers' tips): the radius the game rolls the unit on.
+TRACK_RADIUS = 3.5 + 1.1 + TRACK_LIFT + 0.4
+
+
+def track_disc(m, name, radius, holes, hole_at, hole_size):
+    """A track's wheel centred on the origin, its axle along x: two discs with the belt's guide teeth running between them, a drum on the
+    axle, and dark holes round each disc's outer face, which show it turning."""
+    parts = [cylinder(f"{name}_drum", (0, 0, 0), radius * 0.45, 1.6, m["dark"], axis="x", segments=12, bevel=0.05)]
+    for side in (-1, 1):
+        parts.append(cylinder(f"{name}_disc{side}", (side * 0.9, 0, 0), radius, 0.4, m["steel"], axis="x", segments=24, bevel=0.06))
+        for i in range(holes):
+            a = 2 * math.pi * i / holes
+            parts.append(cylinder(f"{name}_hole{side}{i}", (side * 1.11, math.cos(a) * hole_at, math.sin(a) * hole_at), hole_size, 0.12,
+                                  m["dark"], axis="x", segments=8, bevel=0.0))
+    return parts
+
+
+def build_track_link(m):
+    """One link of the belt, its origin on the belt's line: a rubber pad across the track (its outer face toward y), a steel grouser bar
+    standing on it and a guide tooth under its middle."""
+    half = TRACK_WIDTH / 2
+    return [
+        box("pad", (-half, -0.15, -0.6), (half, 0.15, 0.6), m["rubber"], 0.06),
+        box("grouser", (-half + 0.1, 0.1, -0.22), (half - 0.1, 0.4, 0.22), m["dark"], 0.05),
+        hull("tooth", [(x, y, z) for x in (-0.2, 0.2) for (y, z) in ((-0.1, -0.35), (-0.1, 0.35), (-0.5, -0.12), (-0.5, 0.12))], m["dark"], 0.02),
+    ]
+
+
+def build_track_frame(m):
+    """A track unit's frame, what does not turn: a triangular plate each side of the wheels from the hub down to the two idlers (the outer
+    one painted, with lightening holes), the idlers' axles, three bogie rollers on a beam along the sole, and the hub's cap."""
+    parts = []
+    add = parts.append
+    (_, _, _), (fz, fy, _), (rz, ry, _) = TRACK_WHEELS
+    outline = [(0.0, 1.0), (0.85, 0.55), (-0.85, 0.55), (fz + 0.45, fy + 0.3), (fz + 0.6, fy - 0.3), (fz, fy - 0.6),
+               (rz - 0.45, ry + 0.3), (rz - 0.6, ry - 0.3), (rz, ry - 0.6)]
+    for side, mat in ((1, m["paint"]), (-1, m["dark"])):
+        x0, x1 = sorted((side * 1.22, side * 1.38))
+        add(hull(f"plate{side}", [(x, y, z) for x in (x0, x1) for (z, y) in outline], mat, 0.04))
+    for i, (z, y) in enumerate(((1.9, -1.6), (-1.9, -1.6), (0.0, -2.9))):
+        add(cylinder(f"lightening{i}", (1.39, y, z), 0.55, 0.06, m["dark"], axis="x", segments=12, bevel=0.0))
+    for z, y in ((fz, fy), (rz, ry)):
+        add(cylinder(f"axle{z}", (0, y, z), 0.32, 3.0, m["dark"], axis="x", segments=10, bevel=0.04))
+        add(cylinder(f"axle_cap{z}", (1.45, y, z), 0.5, 0.2, m["steel"], axis="x", segments=10, bevel=0.04))
+    add(box("beam", (-0.2, -4.2, -3.2), (0.2, -3.6, 3.2), m["dark"], 0.05))
+    for z in (-2.3, 0.0, 2.3):
+        add(cylinder(f"bogie_axle{z}", (0, -4.0, z), 0.2, 2.6, m["dark"], axis="x", segments=8, bevel=0.0))
+        for side in (-1, 1):
+            add(cylinder(f"bogie{side}{z}", (side * 0.9, -4.0, z), 0.6, 0.38, m["steel"], axis="x", segments=14, bevel=0.05))
+    add(cylinder("hub", (1.6, 0, 0), 0.75, 0.5, m["steel"], axis="x", segments=12, bevel=0.08))
+    for i in range(5):
+        a = 2 * math.pi * i / 5
+        add(cylinder(f"hub_nut{i}", (1.86, math.cos(a) * 0.48, math.sin(a) * 0.48), 0.1, 0.12, m["dark"], axis="x", segments=6, bevel=0.0))
+    return parts
+
+
+def belt_points(count):
+    """The middles of count links spread along the belt's line round TRACK_WHEELS and the angle each is turned about x from lying on top
+    (the game's TrackBelt): straight along the wheels' outer tangents, round each wheel between them."""
+    wheels = list(TRACK_WHEELS)
+    area = sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(wheels, wheels[1:] + wheels[:1]))
+    if area < 0:
+        wheels.reverse()
+
+    def outside(a, b):
+        dz, dy = b[0] - a[0], b[1] - a[1]
+        apart = math.hypot(dz, dy)
+        dz, dy = dz / apart, dy / apart
+        lean = (a[2] - b[2]) / apart
+        across = math.sqrt(1 - lean * lean)
+        return (dz * lean + dy * across, dy * lean - dz * across)
+
+    outs = [outside(wheels[i], wheels[(i + 1) % len(wheels)]) for i in range(len(wheels))]
+    stretches, length = [], 0.0
+    for i in range(len(wheels)):
+        a, b = wheels[i], wheels[(i + 1) % len(wheels)]
+        ra, rb = a[2] + TRACK_LIFT, b[2] + TRACK_LIFT
+        start = (a[0] + outs[i][0] * ra, a[1] + outs[i][1] * ra)
+        end = (b[0] + outs[i][0] * rb, b[1] + outs[i][1] * rb)
+        run = math.hypot(end[0] - start[0], end[1] - start[1])
+        stretches.append((length, run, "line", start, end, outs[i]))
+        length += run
+        nxt = outs[(i + 1) % len(wheels)]
+        a0 = math.atan2(outs[i][1], outs[i][0])
+        sweep = (math.atan2(nxt[1], nxt[0]) - a0) % (2 * math.pi)
+        stretches.append((length, sweep * rb, "arc", (b[0], b[1]), rb, a0))
+        length += sweep * rb
+    points = []
+    for k in range(count):
+        s = length * k / count
+        st = next(x for x in stretches if s < x[0] + x[1] + 1e-9)
+        into = s - st[0]
+        if st[2] == "line":
+            t = into / st[1]
+            at, out = (st[3][0] + (st[4][0] - st[3][0]) * t, st[3][1] + (st[4][1] - st[3][1]) * t), st[5]
+        else:
+            angle = st[5] + into / st[4]
+            out = (math.cos(angle), math.sin(angle))
+            at = (st[3][0] + out[0] * st[4], st[3][1] + out[1] * st[4])
+        points.append((at, math.atan2(out[0], out[1])))
+    return points
 
 
 def build_turbo(m):
@@ -409,8 +675,9 @@ def show_tints(materials):
         links.new(mix.outputs["Result"], bsdf.inputs["Base Color"])
 
 
-def render_preview(objects, path):
-    """EEVEE renders from the front and the rear three-quarter, the tints shown."""
+def render_preview(path, ground=-3.0 - WHEEL_RADIUS, far=1.0):
+    """EEVEE renders from the front and the rear three-quarter and the side, the tints shown, the ground at height ground, the camera far
+    times as far away."""
     scene = bpy.context.scene
     scene.render.engine = "BLENDER_EEVEE"
     scene.render.resolution_x, scene.render.resolution_y = 1280, 900
@@ -424,17 +691,53 @@ def render_preview(objects, path):
         sun.data.energy = 4
         sun.rotation_euler = (math.radians(40), math.radians(15), math.radians(30))
         bpy.context.collection.objects.link(sun)
-        bpy.ops.mesh.primitive_plane_add(size=400, location=B((0, -3.0 - WHEEL_RADIUS, 0)))
+        bpy.ops.mesh.primitive_plane_add(size=400)
+        bpy.context.active_object.name = "ground"
         cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam"))
         bpy.context.collection.objects.link(cam)
         cam.data.lens = 40
         scene.camera = cam
+    bpy.data.objects["ground"].location = B((0, ground, 0))
     cam = scene.camera
     for eye, out in (((26, 14, 34), path), ((-28, 16, -32), path.replace(".png", "-rear.png")), ((-34, 4, 4), path.replace(".png", "-side.png"))):
-        cam.location = B(eye)
+        cam.location = B(tuple(c * far for c in eye))
         cam.rotation_euler = (B((0, -1, 0)) - cam.location).to_track_quat("-Z", "Y").to_euler()
         scene.render.filepath = out
         bpy.ops.render.render(write_still=True)
+
+
+def instance(source, at, turn=(0, 0, 0)):
+    """A copy of source's mesh for a preview, at a game point, turned (Blender's angles)."""
+    ob = bpy.data.objects.new(source.name + "_shown", source.data)
+    ob.location, ob.rotation_euler = B(at), turn
+    bpy.context.collection.objects.link(ob)
+    return ob
+
+
+def show_wheels(shown, wheel, x, y=-3.0):
+    """The four wheels of a preview: the earlier ones gone, a copy of wheel at each corner, the left ones turned to face out."""
+    for ob in shown:
+        bpy.data.objects.remove(ob)
+    shown.clear()
+    for side in (-1, 1):
+        for z in (-WHEEL_Z, WHEEL_Z):
+            shown.append(instance(wheel, (side * x, y, z), (0, 0, math.pi if side < 0 else 0)))
+
+
+def show_tracks(shown, frame, link, sprocket, idler):
+    """The four track units of a preview: at each corner the frame, the three wheels and the belt's links along its line."""
+    for ob in shown:
+        bpy.data.objects.remove(ob)
+    shown.clear()
+    for side in (-1, 1):
+        for z in (-WHEEL_Z, WHEEL_Z):
+            hub = (side * TRACK_X, -3.0, z)
+            shown.append(instance(frame, hub, (0, 0, math.pi if side < 0 else 0)))
+            for i, (wz, wy, _) in enumerate(TRACK_WHEELS):
+                shown.append(instance(sprocket if i == 0 else idler, (hub[0], hub[1] + wy, hub[2] + wz)))
+            for (lz, ly), angle in belt_points(TRACK_LINKS):
+                # A turn about the game's x by angle (from y toward z) is one about Blender's x the other way (its x is the game's -x).
+                shown.append(instance(link, (hub[0], hub[1] + ly, hub[2] + lz), (-angle, 0, 0)))
 
 
 def main():
@@ -456,42 +759,58 @@ def main():
         "glass": tiled_material("Glass", "engine.png", 30, own=True, rough=0.2, bump=False, tint=(0.55, 0.62, 0.7)),
         "tail": tiled_material("Tail", "engine.png", 30, own=True, rough=0.2, bump=False, tint=(1.0, 0.25, 0.18)),
     }
-    extras = []
-    for name, build in (("madbeep_geep_wheel_offroad", lambda: build_wheel(m, True)), ("madbeep_geep_turbo", lambda: build_turbo(m))):
-        extra = join(name, build())
+    builds = {
+        "wheel_offroad": lambda: build_wheel(m, True),
+        "wheel_monster": lambda: build_monster(m),
+        "turbo": lambda: build_turbo(m),
+        "v6": lambda: build_v6(m),
+        "screen": lambda: build_screen(m),
+        "cabin": lambda: build_cabin(m),
+        "armour": lambda: build_armour(m),
+        "track_frame": lambda: build_track_frame(m),
+        "track_link": lambda: build_track_link(m),
+        "track_sprocket": lambda: track_disc(m, "sprocket", TRACK_WHEELS[0][2], 6, 1.35, 0.3),
+        "track_idler": lambda: track_disc(m, "idler", TRACK_WHEELS[1][2], 4, 0.65, 0.2),
+    }
+    extras = {}
+    for name, build in builds.items():
+        extra = join("madbeep_geep_" + name, build())
         bake_vertex_ao(extra)
-        extras.append(extra)
+        extras[name] = extra
     body = join("body", build_body(m))
     bake_vertex_ao(body)
     used = export_tiled(body, prefix, os.path.join(OUT_DIR, "madbeep_geep_body.mesh"), grime)
     wheel = join("wheel", build_wheel(m))
     bake_vertex_ao(wheel)
     used += export_tiled(wheel, prefix, os.path.join(OUT_DIR, "madbeep_geep_wheel.mesh"))
-    for extra in extras:
+    for extra in extras.values():
         used += export_tiled(extra, prefix, os.path.join(OUT_DIR, extra.name + ".mesh"))
     write_tiled_materials(os.path.join(OUT_DIR, "madbeep_geep.material"), prefix, used, OUT_DIR)
 
     if PREVIEW:
         show_tints(m)
-        for extra in extras:
-            extra.hide_render = True
-        wheels = []
-        for x in (-WHEEL_X, WHEEL_X):
-            for z in (-WHEEL_Z, WHEEL_Z):
-                w = wheel.copy()
-                w.data = wheel.data
-                w.location = B((x, -3.0, z))
-                bpy.context.collection.objects.link(w)
-                wheels.append(w)
-        bpy.data.objects.remove(wheel)
-        render_preview([body] + wheels, PREVIEW)
-        # Again as upgraded: the turbo's parts and the off-road tyres.
-        offroad = extras[0]
-        for w in wheels:
-            w.data = offroad.data
-        extras[1].hide_render = False
-        render_preview([], PREVIEW.replace(".png", "-turbo.png"))
-    
+        for ob in [wheel, *extras.values()]:
+            ob.hide_render = True
+
+        def fitted(*names):
+            for name in ("turbo", "v6", "screen", "cabin", "armour"):
+                extras[name].hide_render = name not in names
+
+        shown = []
+        fitted("screen")
+        show_wheels(shown, wheel, WHEEL_X)
+        render_preview(PREVIEW)
+        # Again as upgraded: the turbo's parts and the off-road tyres; the closed cabin, the V6, the armour and the monster tyres; the
+        # tracks under the open car with the V6.
+        fitted("screen", "turbo")
+        show_wheels(shown, extras["wheel_offroad"], WHEEL_X)
+        render_preview(PREVIEW.replace(".png", "-turbo.png"))
+        fitted("cabin", "v6", "armour")
+        show_wheels(shown, extras["wheel_monster"], MONSTER_X)
+        render_preview(PREVIEW.replace(".png", "-monster.png"), -3.0 - MONSTER_RADIUS, 1.25)
+        fitted("screen", "v6")
+        show_tracks(shown, extras["track_frame"], extras["track_link"], extras["track_sprocket"], extras["track_idler"])
+        render_preview(PREVIEW.replace(".png", "-tracks.png"), -3.0 - TRACK_RADIUS, 1.1)
 
 
 main()

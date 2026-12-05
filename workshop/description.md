@@ -18,7 +18,7 @@
 - **Dugong**: a carrier barge with a 12 by 40 m deck
 - **Fly** and **Firefly**: a one-seat helicopter and a utility one with side turrets
 
-Most of them take parts, picked in the vehicle's info window: engines, drives, suspensions, tyres, propellers, rotors and frames.
+Most of them take parts, picked in the vehicle's info window: engines, drives, suspensions, tyres and tracks, cabins, armour, propellers, rotors and frames.
 
 ## Getting one
 Vehicles are not part of the world yet. Open the console and type `vehicle-spawn` for the list, then `vehicle-spawn rat` (or any other) to put one in front of the camera. The debug menu (F10) has the same under Mods.

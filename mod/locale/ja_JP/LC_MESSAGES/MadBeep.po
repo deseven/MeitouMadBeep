@@ -30,6 +30,9 @@ msgstr "全輪駆動"
 msgid "Aft deck"
 msgstr "後部甲板"
 
+msgid "Armor"
+msgstr "装甲"
+
 msgid "Armour plates"
 msgstr "装甲板"
 
@@ -108,6 +111,9 @@ msgstr "ブリッジ 左"
 msgid "Bridge right"
 msgstr "ブリッジ 右"
 
+msgid "Cabin"
+msgstr "キャビン"
+
 msgid "Cabin 1 left"
 msgstr "キャビン 1 左"
 
@@ -155,6 +161,9 @@ msgstr "客車"
 
 msgid "Cart"
 msgstr "カート"
+
+msgid "Closed"
+msgstr "クローズド"
 
 msgid "Co-pilot"
 msgstr "副操縦士"
@@ -267,11 +276,20 @@ msgstr "中央"
 msgid "Middle gunner"
 msgstr "銃手 中央"
 
+msgid "Monster"
+msgstr "モンスター"
+
 msgid "Mule"
 msgstr "ミュール"
 
+msgid "None"
+msgstr "なし"
+
 msgid "Off-road"
 msgstr "オフロード"
+
+msgid "Open"
+msgstr "オープン"
 
 msgid "Paddler"
 msgstr "漕ぎ手"
@@ -399,6 +417,9 @@ msgstr ""
 msgid "Scrap inline-four"
 msgstr ""
 
+msgid "Scrap plates"
+msgstr "スクラップ装甲板"
+
 msgid "Scrap twin"
 msgstr ""
 
@@ -417,6 +438,9 @@ msgstr "標準"
 msgid "Suspension"
 msgstr "サスペンション"
 
+msgid "Swapped V6"
+msgstr ""
+
 msgid "Thumper single"
 msgstr ""
 
@@ -431,6 +455,9 @@ msgstr ""
 
 msgid "Tires"
 msgstr "タイヤ"
+
+msgid "Tracks"
+msgstr "履帯"
 
 msgid "Truck diesel"
 msgstr ""

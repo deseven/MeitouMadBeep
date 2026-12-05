@@ -30,6 +30,9 @@ msgstr "Полный привод"
 msgid "Aft deck"
 msgstr "Кормовая палуба"
 
+msgid "Armor"
+msgstr "Броня"
+
 msgid "Armour plates"
 msgstr "Бронеплиты"
 
@@ -108,6 +111,9 @@ msgstr "Мостик слева"
 msgid "Bridge right"
 msgstr "Мостик справа"
 
+msgid "Cabin"
+msgstr "Кабина"
+
 msgid "Cabin 1 left"
 msgstr "Каюта 1 слева"
 
@@ -155,6 +161,9 @@ msgstr "Повозка"
 
 msgid "Cart"
 msgstr "Карт"
+
+msgid "Closed"
+msgstr "Закрытая"
 
 msgid "Co-pilot"
 msgstr "Второй пилот"
@@ -267,11 +276,20 @@ msgstr "Посередине"
 msgid "Middle gunner"
 msgstr "Стрелок в центре"
 
+msgid "Monster"
+msgstr "Монстр"
+
 msgid "Mule"
 msgstr "Мьюл"
 
+msgid "None"
+msgstr "Нет"
+
 msgid "Off-road"
 msgstr "Внедорожные"
+
+msgid "Open"
+msgstr "Открытая"
 
 msgid "Paddler"
 msgstr "Гребец"
@@ -399,6 +417,9 @@ msgstr ""
 msgid "Scrap inline-four"
 msgstr ""
 
+msgid "Scrap plates"
+msgstr "Листы из лома"
+
 msgid "Scrap twin"
 msgstr ""
 
@@ -417,6 +438,9 @@ msgstr "Стандартные"
 msgid "Suspension"
 msgstr "Подвеска"
 
+msgid "Swapped V6"
+msgstr ""
+
 msgid "Thumper single"
 msgstr ""
 
@@ -431,6 +455,9 @@ msgstr ""
 
 msgid "Tires"
 msgstr "Шины"
+
+msgid "Tracks"
+msgstr "Гусеницы"
 
 msgid "Truck diesel"
 msgstr ""

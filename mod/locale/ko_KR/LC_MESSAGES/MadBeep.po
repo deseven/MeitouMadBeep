@@ -30,6 +30,9 @@ msgstr "사륜구동"
 msgid "Aft deck"
 msgstr "후갑판"
 
+msgid "Armor"
+msgstr "장갑"
+
 msgid "Armour plates"
 msgstr "장갑판"
 
@@ -108,6 +111,9 @@ msgstr "함교 왼쪽"
 msgid "Bridge right"
 msgstr "함교 오른쪽"
 
+msgid "Cabin"
+msgstr "캐빈"
+
 msgid "Cabin 1 left"
 msgstr "선실 1 왼쪽"
 
@@ -155,6 +161,9 @@ msgstr "마차"
 
 msgid "Cart"
 msgstr "카트"
+
+msgid "Closed"
+msgstr "밀폐형"
 
 msgid "Co-pilot"
 msgstr "부조종사"
@@ -267,11 +276,20 @@ msgstr "가운데"
 msgid "Middle gunner"
 msgstr "사수 가운데"
 
+msgid "Monster"
+msgstr "몬스터"
+
 msgid "Mule"
 msgstr "뮬"
 
+msgid "None"
+msgstr "없음"
+
 msgid "Off-road"
 msgstr "오프로드"
+
+msgid "Open"
+msgstr "개방형"
 
 msgid "Paddler"
 msgstr "노 젓는 사람"
@@ -399,6 +417,9 @@ msgstr ""
 msgid "Scrap inline-four"
 msgstr ""
 
+msgid "Scrap plates"
+msgstr "고철 장갑판"
+
 msgid "Scrap twin"
 msgstr ""
 
@@ -417,6 +438,9 @@ msgstr "기본"
 msgid "Suspension"
 msgstr "서스펜션"
 
+msgid "Swapped V6"
+msgstr ""
+
 msgid "Thumper single"
 msgstr ""
 
@@ -431,6 +455,9 @@ msgstr ""
 
 msgid "Tires"
 msgstr "타이어"
+
+msgid "Tracks"
+msgstr "궤도"
 
 msgid "Truck diesel"
 msgstr ""

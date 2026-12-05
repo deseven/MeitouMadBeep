@@ -7,7 +7,7 @@ A code mod for [MeitouClient](https://github.com/VlcekM/MeitouClient) (an open r
 | Vehicle | What | Crew | Notes |
 |---|---|---|---|
 | **Rat** | Dune buggy | 2 | A bay for two more seats, a trunk or a turret |
-| **Geep** | Scout car | 1 | Light, a big inventory for its size |
+| **Geep** | Scout car | 1 | Light, a big inventory for its size; takes the most parts: a closed cabin, armour, monster tyres or tracks, a V6 |
 | **Puma** | Muscle pickup | 2 | A bed for four seats, cargo racks or a turret |
 | **Mule** | Medium truck | 3 | A frame for a covered bed, a passenger box (10 seats) or a gun platform (3 turrets) |
 | **Dromedary** | Land barge | 1 | A deck that carries people, vehicles and buildings, a ramp at the stern |
@@ -22,7 +22,7 @@ A code mod for [MeitouClient](https://github.com/VlcekM/MeitouClient) (an open r
 | **Fly** | One-seat helicopter | 1 | Light, fragile and barely lifts its pilot |
 | **Firefly** | Utility helicopter | 5 | Side turrets and a cargo bay, if its engine can lift them |
 
-Most of them take parts, picked for free in the vehicle's info window: engines (power, top speed, sound), drives, suspensions, tyres, propellers, rotors and frames. What is picked shows on the model where it can.
+Most of them take parts, picked for free in the vehicle's info window: engines (power, top speed, sound), drives, suspensions, tyres and tracks, cabins, armour, propellers, rotors and frames. What is picked shows on the model where it can.
 
 In the game's console `vehicle-spawn` lists them and `vehicle-spawn <name>` puts one in front of the camera.
 

@@ -30,6 +30,9 @@ msgstr "Trazione integrale"
 msgid "Aft deck"
 msgstr "Ponte di poppa"
 
+msgid "Armor"
+msgstr "Corazza"
+
 msgid "Armour plates"
 msgstr "Piastre corazzate"
 
@@ -108,6 +111,9 @@ msgstr "Ponte sinistra"
 msgid "Bridge right"
 msgstr "Ponte destra"
 
+msgid "Cabin"
+msgstr "Cabina"
+
 msgid "Cabin 1 left"
 msgstr "Cabina 1 sinistra"
 
@@ -155,6 +161,9 @@ msgstr "Carrozza"
 
 msgid "Cart"
 msgstr ""
+
+msgid "Closed"
+msgstr "Chiusa"
 
 msgid "Co-pilot"
 msgstr "Copilota"
@@ -267,11 +276,20 @@ msgstr "Centro"
 msgid "Middle gunner"
 msgstr "Artigliere centro"
 
+msgid "Monster"
+msgstr "Monster"
+
 msgid "Mule"
 msgstr ""
 
+msgid "None"
+msgstr "Nessuna"
+
 msgid "Off-road"
 msgstr "Fuoristrada"
+
+msgid "Open"
+msgstr "Aperta"
 
 msgid "Paddler"
 msgstr "Pagaiatore"
@@ -399,6 +417,9 @@ msgstr ""
 msgid "Scrap inline-four"
 msgstr ""
 
+msgid "Scrap plates"
+msgstr "Piastre di rottami"
+
 msgid "Scrap twin"
 msgstr ""
 
@@ -417,6 +438,9 @@ msgstr "Di serie"
 msgid "Suspension"
 msgstr "Sospensioni"
 
+msgid "Swapped V6"
+msgstr ""
+
 msgid "Thumper single"
 msgstr ""
 
@@ -431,6 +455,9 @@ msgstr ""
 
 msgid "Tires"
 msgstr "Pneumatici"
+
+msgid "Tracks"
+msgstr "Cingoli"
 
 msgid "Truck diesel"
 msgstr ""
