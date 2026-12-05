@@ -76,7 +76,7 @@ def chassis(m, add):
     the exhaust under the right side."""
     for side in (-1, 1):
         add(box(f"rail{side}", (side * RAIL_X - 0.5, 0.0, TAIL_Z), (side * RAIL_X + 0.5, RAIL_TOP, NOSE_Z - 1.5), m["dark"], 0.1))
-    for i, z in enumerate((34.0, 10.0, -6.0, -26.0, TAIL_Z + 0.4)):
+    for i, z in enumerate((34.0, 10.0, -6.0, -26.0, TAIL_Z + 0.5)):
         add(box(f"cross{i}", (-RAIL_X, 0.4, z - 0.4), (RAIL_X, 2.6, z + 0.4), m["dark"], 0.08))
     # The rear mudguards: an arc of plate over each rear wheel, held off the rail by two brackets.
     for side in (-1, 1):
@@ -90,7 +90,7 @@ def chassis(m, add):
         add(torus(f"tank_strap{dz}", (-7.6, -0.2, -4.0 + dz), 2.05, 0.12, m["dark"], axis="z", segments=20))
     add(cylinder("tank_cap", (-7.6, 1.9, -1.5), 0.45, 0.5, m["chrome"], axis="y", segments=10, bevel=0.08))
     add(box("toolbox", (6.0, -2.0, -8.8), (10.6, 2.0, 0.0), m["patch"], 0.12))
-    add(box("toolbox_lid", (6.2, 1.6, -8.6), (10.8, 2.0, -0.2), m["steel"], 0.06))
+    add(box("toolbox_lid", (6.2, 1.6, -8.6), (10.8, 2.08, -0.2), m["steel"], 0.06))
     for z in (-6.5, -2.3):
         add(box(f"latch{z}", (10.6, 0.6, z - 0.3), (10.85, 1.3, z + 0.3), m["chrome"], 0.03))
     # The exhaust from the manifold down the right rail, through a muffler under the cab, out behind the tool box.
@@ -161,11 +161,11 @@ def grille(m, add):
     """The upright grille in a heavy surround: vertical slats over a dark back, a chevron across them pointing down, a badge under it."""
     z0, z1, top, bottom, edge = GRILLE_Z - 0.6, GRILLE_Z + 0.2, BONNET_Y - 1.4, 1.0, BONNET_X
     add(box("grille_back", (-edge + 0.4, bottom, z0 - 0.4), (edge - 0.4, top, z0), m["dark"], 0.05))
-    add(box("surround_top", (-edge, top - 0.6, z0), (edge, top, z1), m["paint"], 0.15))
-    add(box("surround_bottom", (-edge, bottom, z0), (edge, bottom + 0.7, z1), m["paint"], 0.12))
+    add(box("surround_top", (-edge + 0.06, top - 0.6, z0 + 0.06), (edge - 0.06, top, z1), m["paint"], 0.15))
+    add(box("surround_bottom", (-edge + 0.06, bottom, z0 + 0.06), (edge - 0.06, bottom + 0.7, z1), m["paint"], 0.12))
     for side in (-1, 1):
         a, b = sorted((side * (edge - 0.7), side * edge))
-        add(box(f"surround{side}", (a, bottom, z0), (b, top, z1), m["paint"], 0.12))
+        add(box(f"surround{side}", (a + side * 0.05, bottom - 0.05, z0), (b + side * 0.05, top + 0.05, z1 + 0.05), m["paint"], 0.12))
     for i in range(9):
         x = -4.4 + i * 1.1
         add(box(f"slat{i}", (x - 0.18, bottom + 0.6, z0), (x + 0.18, top - 0.5, z1 - 0.15), m["steel"], 0.04))
@@ -177,13 +177,13 @@ def grille(m, add):
 def cab(m, add):
     """The cab: its floor on the frame, the doors and their open windows, a quarter window behind each, the split windshield's empty frame,
     the roof with a visor, the back wall with its window, the mirrors; the dash, the wheel and the bench inside."""
-    add(box("cab_floor", (-CAB_X, CAB_FLOOR - 1.0, CAB_BACK), (CAB_X, CAB_FLOOR, COWL_Z), m["plate"], 0.08))
+    add(box("cab_floor", (-CAB_X + 0.08, CAB_FLOOR - 1.0, CAB_BACK + 0.06), (CAB_X - 0.08, CAB_FLOOR, COWL_Z), m["plate"], 0.08))
     add(box("firewall", (-CAB_X + 0.4, CAB_FLOOR, COWL_Z - 0.4), (CAB_X - 0.4, BELT_Y - 1.0, COWL_Z), m["dark"], 0.05))
     for side in (-1, 1):
         x0, x1 = sorted((side * (CAB_X - 0.4), side * CAB_X))
         door = m["paint"] if side < 0 else m["patch"]
-        add(box(f"door{side}", (x0, CAB_FLOOR - 1.0, 6.4), (x1, BELT_Y, COWL_Z - 0.6), door, 0.08))
-        add(box(f"quarter{side}", (x0, CAB_FLOOR - 1.0, CAB_BACK), (x1, BELT_Y, 6.2), m["paint"], 0.08))
+        add(box(f"door{side}", (x0, CAB_FLOOR - 1.06, 6.4), (x1, BELT_Y, COWL_Z - 0.6), door, 0.08))
+        add(box(f"quarter{side}", (x0, CAB_FLOOR - 1.06, CAB_BACK), (x1, BELT_Y, 6.2), m["paint"], 0.08))
         add(box(f"handle{side}", (side * (CAB_X + 0.05) - 0.1, BELT_Y - 1.2, 7.4), (side * (CAB_X + 0.05) + 0.1, BELT_Y - 0.8, 8.8), m["chrome"],
                 0.03))
         for z in (8.0, 15.0):
@@ -222,7 +222,7 @@ def cab(m, add):
     for side in (-1, 1):
         a, b = sorted((side * 4.0, side * (CAB_X - 0.4)))
         add(box(f"back_side{side}", (a, 13.0, zb[0]), (b, 17.0, zb[1]), m["paint"], 0.06))
-    plate(add, "back_patch", (2.0, 6.0, CAB_BACK - 0.15), (7.0, 10.5, CAB_BACK + 0.05), m["rust"], "z")
+    plate(add, "back_patch", (2.0, 6.0, CAB_BACK - 0.15), (7.0, 10.5, CAB_BACK + 0.05), m["rust"], "z", out=-1)
     plate(add, "door_patch", (-CAB_X - 0.15, 5.0, 11.0), (-CAB_X + 0.05, 9.0, 15.5), m["salvage"], "x")
 
     # Inside: the dash, the gauges, a wheel before the driver nearly flat as a truck's, the gear stick, the bench of three.
@@ -247,11 +247,12 @@ def cab(m, add):
                m["leather"], 0.35))
 
 
-def plate(add, name, lo, hi, mat, axis):
-    """A scrap plate from game corners lo..hi welded on, a rivet near each corner on its face across axis ("x", "y" or "z")."""
+def plate(add, name, lo, hi, mat, axis, out=0):
+    """A scrap plate from game corners lo..hi welded on, a rivet near each corner on its face across axis ("x", "y" or "z"): the face away
+    from the vehicle's middle, or with out the high (1) or the low (-1) one."""
     add(box(name, lo, hi, mat, 0.05))
     k = "xyz".index(axis)
-    face = hi[k] if hi[k] >= 0 else lo[k]
+    face = hi[k] if (out > 0 if out else hi[k] >= 0) else lo[k]
     others = [i for i in range(3) if i != k]
     for n, (a, b) in enumerate(((0, 0), (0, 1), (1, 0), (1, 1))):
         p = [0.0, 0.0, 0.0]
@@ -275,11 +276,13 @@ def rear(m, add):
 # --- the attachments ----------------------------------------------------------------------------------------------------------------------
 
 def bed_floor(m, add, mat):
-    """The bearers across the rails and a floor on them (top at BED_TOP), every attachment's base."""
+    """The bearers across the rails and a floor on them (top at BED_TOP), every attachment's base. The floor stands a little inside the
+    bed's outline, so the walls that come down over its edge do not lie in its faces."""
     for i in range(7):
         z = BED_FRONT - 1.6 - i * (BED_FRONT - BED_BACK - 3.0) / 6
-        add(box(f"bearer{i}", (-BED_X + 0.4, RAIL_TOP, z - 0.5), (BED_X - 0.4, BED_TOP - 1.0, z + 0.5), m["dark"], 0.06))
-    add(box("floor", (-BED_X, BED_TOP - 1.0, BED_BACK), (BED_X, BED_TOP, BED_FRONT), mat, 0.08))
+        add(box(f"bearer{i}", (-BED_X + 0.4, RAIL_TOP, z - 0.5), (BED_X - 0.4, BED_TOP - 0.9, z + 0.5), m["dark"], 0.06))
+    e = 0.08
+    add(box("floor", (-BED_X + e, BED_TOP - 1.0 + e, BED_BACK + e), (BED_X - e, BED_TOP, BED_FRONT - e), mat, 0.08))
 
 
 def build_cargo(m):
@@ -299,7 +302,7 @@ def build_cargo(m):
             z = BED_FRONT - 0.6 - i * (BED_FRONT - BED_BACK - 1.2) / 5
             add(box(f"stake{side}{i}", (side * (BED_X + 0.25) - 0.35, BED_TOP - 1.2, z - 0.4), (side * (BED_X + 0.25) + 0.35, side_top, z + 0.4),
                     m["steel"], 0.05))
-        add(box(f"rave{side}", (side * BED_X - 0.4, side_top, BED_BACK), (side * BED_X + 0.4, side_top + 0.4, BED_FRONT), m["steel"], 0.06))
+        add(box(f"rave{side}", (side * BED_X - 0.4, side_top, BED_BACK), (side * BED_X + 0.4, side_top + 0.4, BED_FRONT - 0.06), m["steel"], 0.06))
     add(box("headboard", (-BED_X, BED_TOP, BED_FRONT - 0.4), (BED_X, side_top + 1.4, BED_FRONT), m["steel"], 0.06))
     add(box("tailgate", (-BED_X + 0.4, BED_TOP - 1.0, BED_BACK), (BED_X - 0.4, side_top, BED_BACK + 0.35), m["paint"], 0.06))
     for y in (BED_TOP + 1.2, BED_TOP + 3.2):
@@ -311,19 +314,20 @@ def build_cargo(m):
     for i, (za, zb) in enumerate(zip(hoops, hoops[1:])):
         sag = 0.25
         pts = []
-        for z, s in ((za + 0.3, 0.0), (zb - 0.3, 0.0), ((za + zb) / 2, sag)):
-            pts += [(x, y - (s if y > side_top + 1 else 0), z) for (x, y) in ((-BED_X - 0.25 + s, side_top - 0.6), (BED_X + 0.25 - s, side_top - 0.6),
+        for z, s in ((za, 0.0), (zb, 0.0), ((za + zb) / 2, sag)):
+            low = side_top - 0.6
+            pts += [(x, y - (s if y > side_top + 1 else 0), z) for (x, y) in ((-BED_X - 0.25 + s, low), (BED_X + 0.25 - s, low),
                                                                                (-BED_X - 0.25 + s, tarp_top - 2.2), (BED_X + 0.25 - s, tarp_top - 2.2),
                                                                                (-BED_X + 2.0, tarp_top - s), (BED_X - 2.0, tarp_top - s))]
         add(hull(f"tarp{i}", pts, m["tarp"], 0.3))
     for i, z in enumerate(hoops):
-        add(tube(f"hoop{i}", [(-BED_X - 0.35, side_top - 0.4, z), (-BED_X - 0.35, tarp_top - 2.2, z), (-BED_X + 2.0, tarp_top + 0.1, z),
-                              (BED_X - 2.0, tarp_top + 0.1, z), (BED_X + 0.35, tarp_top - 2.2, z), (BED_X + 0.35, side_top - 0.4, z)],
+        add(tube(f"hoop{i}", [(-BED_X - 0.35, side_top + 0.05, z), (-BED_X - 0.35, tarp_top - 2.2, z), (-BED_X + 2.0, tarp_top + 0.1, z),
+                              (BED_X - 2.0, tarp_top + 0.1, z), (BED_X + 0.35, tarp_top - 2.2, z), (BED_X + 0.35, side_top + 0.05, z)],
                      0.2, m["tarp_dark"]))
     # The flap over the back, rolled up to halfway, the opening below it dark; the front closed.
     flap_y = side_top + 3.6
     add(box("front_cover", (-BED_X - 0.1, side_top - 0.4, BED_FRONT - 0.6), (BED_X + 0.1, tarp_top - 0.4, BED_FRONT - 0.3), m["tarp"], 0.2))
-    add(box("back_cover", (-BED_X, flap_y, BED_BACK + 0.6), (BED_X, tarp_top - 0.4, BED_BACK + 0.9), m["tarp"], 0.2))
+    add(box("back_cover", (-BED_X, flap_y, BED_BACK + 0.7), (BED_X, tarp_top - 0.4, BED_BACK + 0.9), m["tarp"], 0.2))
     add(cylinder("roll", (0, flap_y, BED_BACK + 0.6), 0.8, 2 * BED_X - 0.4, m["tarp_dark"], axis="x", segments=14, bevel=0.2))
     add(box("hold", (-BED_X + 0.5, side_top, BED_BACK + 1.0), (BED_X - 0.5, flap_y, BED_BACK + 1.2), m["dark"], 0.0))
     # Lashings down the sides to the stakes' feet.
@@ -339,7 +343,7 @@ def bus_seat(add, name, x, z, m):
     behind it."""
     top = BED_TOP + 4.0
     for dx in (-1.9, 1.9):
-        add(tube(f"{name}_leg{dx}", [(x + dx, BED_TOP, z + 1.2), (x + dx, top - 0.8, z + 0.6), (x + dx, top - 0.8, z - 1.8),
+        add(tube(f"{name}_leg{dx}", [(x + dx, BED_TOP, z + 1.2), (x + dx, top - 0.98, z + 0.6), (x + dx, top - 0.98, z - 1.8),
                                      (x + dx, BED_TOP, z - 1.8)], 0.15, m["dark"]))
     add(box(f"{name}_cushion", (x - 2.4, top - 0.9, z - 2.2), (x + 2.4, top, z + 2.2), m["leather"], 0.3))
     back = [(x + dx, y, zz) for dx in (-2.4, 2.4) for (y, zz) in ((top - 0.2, z - 2.5), (top + 5.6, z - 3.2), (top - 0.2, z - 1.8),
@@ -362,9 +366,9 @@ def build_bus(m):
         a, b = sorted((side * (BED_X - 0.35), side * BED_X))
         for i, (za, zb) in enumerate(zip(posts, posts[1:])):
             add(box(f"panel{side}{i}", (a, BED_TOP - 1.0, zb), (b, sill, za), panels[(i + (side > 0) * 2) % len(panels)], 0.05))
-        add(box(f"header{side}", (a, head, BED_BACK), (b, roof, BED_FRONT), m["paint"], 0.05))
+        add(box(f"header{side}", (a, head, BED_BACK + 0.4), (b, roof, BED_FRONT - 0.4), m["paint"], 0.05))
         for i, z in enumerate(posts):
-            add(box(f"post{side}{i}", (side * BED_X - 0.45, BED_TOP - 1.0, z - 0.45), (side * BED_X + 0.45, roof, z + 0.45), m["steel"], 0.06))
+            add(box(f"post{side}{i}", (side * BED_X - 0.45, BED_TOP - 1.06, z - 0.45), (side * BED_X + 0.45, roof - 0.06, z + 0.45), m["steel"], 0.06))
         for y in (sill, head):
             add(tube(f"frame{side}{y}", [(side * (BED_X + 0.1), y, BED_BACK + 0.2), (side * (BED_X + 0.1), y, BED_FRONT - 0.2)], 0.2, m["steel"]))
         # A guard bar across each window.
@@ -380,7 +384,7 @@ def build_bus(m):
     for side in (-1, 1):
         a, b = sorted((side * door, side * BED_X))
         add(box(f"back_wall{side}", (a, BED_TOP - 1.0, BED_BACK), (b, roof, BED_BACK + 0.4), m["paint"] if side < 0 else m["patch"], 0.05))
-        add(box(f"jamb{side}", (side * door - 0.4, BED_TOP, BED_BACK - 0.2), (side * door + 0.4, roof, BED_BACK + 0.5), m["steel"], 0.05))
+        add(box(f"jamb{side}", (side * door - 0.4, BED_TOP, BED_BACK - 0.2), (side * door + 0.4, roof - 0.06, BED_BACK + 0.5), m["steel"], 0.05))
     add(box("lintel", (-door, head + 0.8, BED_BACK), (door, roof, BED_BACK + 0.4), m["paint"], 0.05))
     for i, y in enumerate((BED_TOP - 3.5, BED_TOP - 6.5)):
         add(box(f"rung{i}", (-door + 0.4, y - 0.3, BED_BACK - 1.6), (door - 0.4, y, BED_BACK - 0.4), m["plate"], 0.04))
@@ -409,8 +413,8 @@ def build_turrets(m):
     wall = BED_TOP + 8.0
     for i, (y, z0, z1) in enumerate(TIERS):
         if i:
-            add(box(f"tier{i}", (-BED_X + 0.35, BED_TOP, z1), (BED_X - 0.35, y, z0), m["plate"], 0.08))
-            add(box(f"riser{i}", (-BED_X + 0.35, BED_TOP, z0 - 0.3), (BED_X - 0.35, y + 0.2, z0), m["steel"], 0.05))
+            add(box(f"tier{i}", (-BED_X + 0.35, BED_TOP, max(z1, BED_BACK + 0.2)), (BED_X - 0.35, y, z0), m["plate"], 0.08))
+            add(box(f"riser{i}", (-BED_X + 0.4, BED_TOP - 0.05, z0 - 0.3), (BED_X - 0.4, y + 0.2, z0 + 0.06), m["steel"], 0.05))
     for i, ((y, _, _), gz) in enumerate(zip(TIERS, GUNNER_ZS)):
         feet_z = gz - 1.5
         tz, ty = feet_z - TURRET_BEHIND, y + TURRET_UP
@@ -422,27 +426,29 @@ def build_turrets(m):
         add(cylinder(f"ring{i}", (0, ty - 0.35, tz), 2.0, 0.7, m["steel"], axis="y", segments=20, bevel=0.15))
         stool_top = y + 4.5
         add(box(f"stool{i}", (-1.7, stool_top - 0.8, gz - 1.7), (1.7, stool_top, gz + 1.7), m["leather"], 0.3))
-        add(tube(f"stool_post{i}", [(0, y, gz), (0, stool_top - 0.8, gz)], 0.4, m["dark"]))
+        add(tube(f"stool_post{i}", [(0, y + 0.1, gz), (0, stool_top - 0.8, gz)], 0.4, m["dark"]))
         add(cylinder(f"stool_foot{i}", (0, y + 0.15, gz), 1.3, 0.3, m["dark"], axis="y", segments=12, bevel=0.05))
     # The armour: scrap plates of every kind round the sides and back, a taller shield behind the cab, angle iron along the tops.
     plates = (m["armour"], m["rust"], m["armour"], m["patch"], m["armour"], m["salvage"])
     edges = [BED_FRONT - 0.4 - i * (BED_FRONT - BED_BACK - 0.8) / 6 for i in range(7)]
     for side in (-1, 1):
-        a, b = sorted((side * (BED_X - 0.45), side * BED_X))
         for i, (za, zb) in enumerate(zip(edges, edges[1:])):
             top = wall + (0.6 if i % 2 else 0.0)
-            add(box(f"armour{side}{i}", (a, BED_TOP - 1.0, zb - 0.15), (b, top, za + 0.15), plates[(i + (side > 0) * 3) % len(plates)], 0.06))
-            sx = side * (BED_X + 0.02)
+            # The plates overlap: every other one lies over its neighbours.
+            lap = 0.06 * (i % 2)
+            a, b = sorted((side * (BED_X - 0.45 + lap), side * (BED_X + lap)))
+            add(box(f"armour{side}{i}", (a, BED_TOP - 1.0 - lap, zb - 0.15), (b, top, za + 0.15), plates[(i + (side > 0) * 3) % len(plates)], 0.06))
+            sx = side * (BED_X + 0.02 + lap)
             add(box(f"slit{side}{i}", (min(sx, sx + side * 0.1), wall - 3.0, (za + zb) / 2 - 1.2), (max(sx, sx + side * 0.1), wall - 2.3,
                                                                                                    (za + zb) / 2 + 1.2), m["dark"], 0.0))
-        add(box(f"angle{side}", (side * BED_X - 0.5, wall, BED_BACK), (side * BED_X + 0.5, wall + 0.35, BED_FRONT), m["dark"], 0.05))
-    add(box("shield", (-BED_X, BED_TOP - 1.0, BED_FRONT - 0.5), (BED_X, ROOF_Y - 1.0, BED_FRONT), m["armour"], 0.08))
+        add(box(f"angle{side}", (side * BED_X - 0.5, wall, BED_BACK), (side * BED_X + 0.5, wall + 0.35, BED_FRONT - 0.06), m["dark"], 0.05))
+    add(box("shield", (-BED_X - 0.06, BED_TOP - 1.06, BED_FRONT - 0.5), (BED_X + 0.06, ROOF_Y - 1.0, BED_FRONT), m["armour"], 0.08))
     for side in (-1, 1):
         a, b = sorted((side * 2.0, side * 6.5))
         add(box(f"shield_slit{side}", (a, ROOF_Y - 4.2, BED_FRONT - 0.05), (b, ROOF_Y - 3.4, BED_FRONT + 0.05), m["dark"], 0.0))
-    plate(add, "shield_patch", (-8.0, BED_TOP + 2.0, BED_FRONT - 0.65), (-3.0, BED_TOP + 6.5, BED_FRONT - 0.45), m["rust"], "z")
+    plate(add, "shield_patch", (-8.0, BED_TOP + 2.0, BED_FRONT - 0.65), (-3.0, BED_TOP + 6.5, BED_FRONT - 0.45), m["rust"], "z", out=-1)
     back_top = TIERS[-1][0] + 3.0
-    add(box("back_plate", (-BED_X, BED_TOP - 1.0, BED_BACK), (BED_X, back_top, BED_BACK + 0.45), m["armour"], 0.06))
+    add(box("back_plate", (-BED_X, BED_TOP - 1.06, BED_BACK), (BED_X, back_top, BED_BACK + 0.45), m["armour"], 0.06))
     plate(add, "back_patch", (2.0, BED_TOP, BED_BACK - 0.2), (7.0, back_top - 1.5, BED_BACK + 0.05), m["patch"], "z")
     # A ladder up the back to the top tier.
     for side in (-1, 1):

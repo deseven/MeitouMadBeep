@@ -64,8 +64,9 @@ def build_sides(m):
         for i in range(8):   # not over the raked forefoot
             z = -HALF_Z + 8 + 14.5 * i
             add(box(f"rib{side}{i}", (side * HALF_X - 0.6, BOTTOM + 3, z - 0.7), (side * HALF_X + 0.6, SIDE_TOP, z + 0.7), m["steel"], 0.2))
-        bx0, bx1 = sorted((side * RAMP_W / 2, side * HALF_X))
-        add(box(f"bow{side}", (bx0, DECK - 0.5, HALF_Z - 3), (bx1, SIDE_TOP + 4, HALF_Z), m["plating"], 0.4))
+        # The post stands a little proud of the side it ends.
+        bx0, bx1 = sorted((side * RAMP_W / 2, side * (HALF_X + 0.1)))
+        add(box(f"bow{side}", (bx0, DECK - 0.45, HALF_Z - 3), (bx1, SIDE_TOP + 4, HALF_Z + 0.1), m["plating"], 0.4))
         add(tube(f"lamp_stalk{side}", [(side * lx, SIDE_TOP + 4, HALF_Z - 1.5), (side * lx, ly, HALF_Z - 1.5)], 0.3, m["dark"]))
         headlamp(add, f"lamp{side}", (side * lx, ly, lz), m, radius=1.3)
         for i, z in enumerate((-36.0, 4.0, 40.0)):
@@ -75,7 +76,8 @@ def build_sides(m):
                                             ("patch_e", -1, 38.0, 46.0, 13.0, 21.0, "galv")):
         x0, x1 = sorted((side * (HALF_X - 0.1), side * (HALF_X + 0.25)))
         add(box(name, (x0, y0, z0), (x1, y1, z1), m[mat], 0.05))
-    add(box("transom", (-HALF_X, DECK - 0.5, -HALF_Z), (HALF_X, SIDE_TOP, -HALF_Z + 2), m["plating"], 0.4))
+    # Inside the sides' ends, tops and outsides.
+    add(box("transom", (-HALF_X + 0.1, DECK - 0.45, -HALF_Z + 0.1), (HALF_X - 0.1, SIDE_TOP - 0.1, -HALF_Z + 2), m["plating"], 0.4))
     return parts
 
 
@@ -89,7 +91,9 @@ def build_station(m):
         a, b = sorted((side * 5.0, side * x1))
         add(box(f"front{side}", (a, y0, z1 - 1.2), (b, WALL_TOP, z1), m["grey"], 0.25))
         add(box(f"slit{side}", (side * 12.5 - 3.5, WALL_TOP - 5.0, z1 - 0.15), (side * 12.5 + 3.5, WALL_TOP - 3.6, z1 + 0.12), m["dark"], 0.05))
-        add(box(f"wall{side}", (min(side * (x1 - 1.2), side * x1), y0, z0), (max(side * (x1 - 1.2), side * x1), WALL_TOP, z1), m["grey"], 0.25))
+        # Inside the front and the back wall at the corners.
+        wa, wb = sorted((side * (x1 - 1.2), side * (x1 - 0.08)))
+        add(box(f"wall{side}", (wa, y0 - 0.05, z0 + 0.08), (wb, WALL_TOP - 0.08, z1 - 0.08), m["grey"], 0.25))
         add(tube(f"post_f{side}", [(side * (x1 - 0.6), WALL_TOP, z1 - 0.6), (side * (x1 - 0.6), AWNING, z1 - 0.6)], 0.35, m["steel"]))
         add(tube(f"post_b{side}", [(side * (x1 - 0.6), WALL_TOP, z0 + 0.6), (side * (x1 - 0.6), AWNING - 1.5, z0 + 0.6)], 0.35, m["steel"]))
     add(box("back", (x0, y0, z0), (x1, WALL_TOP, z0 + 1.2), m["grey"], 0.25))
@@ -114,7 +118,7 @@ def build_station(m):
     add(box("engine", (8.0, y0, z0 + 1.2), (x1 - 1.2, y0 + 8.0, z1 - 1.2), m["rust"], 0.3))
     add(box("engine_hatch", (9.0, y0 + 8.0, z0 + 2.4), (x1 - 2.4, y0 + 8.6, z1 - 2.6), m["plate"], 0.1))
     ex, ey, ez = EXHAUST_END
-    add(tube("stack", [(ex, y0 + 8.0, z0 + 3.0), (ex, ey - 2.4, z0 + 3.0), EXHAUST_END], 1.1, m["dark"], sides=12))
+    add(tube("stack", [(ex, y0 + 7.9, z0 + 3.0), (ex, ey - 2.4, z0 + 3.0), EXHAUST_END], 1.1, m["dark"], sides=12))
     add(cylinder("stack_band", (ex, WALL_TOP + 3.0, z0 + 3.0), 1.4, 1.0, m["steel"], axis="y", segments=12, bevel=0.1))
     add(cylinder("drum", (-14.0, y0 + 4.5, z0 + 5.0), 3.0, 9.0, m["red"], axis="y", segments=14, bevel=0.3))
     add(box("locker", (-18.6, y0, z0 + 9.0), (-9.5, y0 + 5.0, z1 - 1.4), m["galv"], 0.2))
@@ -128,14 +132,14 @@ def build_ramp(m):
     add = parts.append
     add(box("tread", (-RAMP_W / 2 + 1.2, -0.25, -RAMP_L + 0.4), (RAMP_W / 2 - 1.2, 0.0, -0.6), m["plate"], 0.05))
     for side in (-1, 1):
-        add(box(f"beam{side}", (side * RAMP_W / 2 - 1.2, -2.5, -RAMP_L), (side * RAMP_W / 2 + 1.2, 1.2, 0), m["steel"], 0.3))
+        add(box(f"beam{side}", (side * RAMP_W / 2 - 1.2, -2.5, -RAMP_L - 0.1), (side * RAMP_W / 2 + 1.2, 1.2, 0.1), m["steel"], 0.3))
     for i in range(5):
         z = -3 - 4 * i
         add(box(f"cleat{i}", (-RAMP_W / 2 + 1.5, 0, z - 0.4), (RAMP_W / 2 - 1.5, 0.5, z + 0.4), m["steel"], 0.1))
     for i in range(3):
         z = -4 - 7 * i
         add(box(f"brace{i}", (-RAMP_W / 2 + 1, -2.6, z - 0.6), (RAMP_W / 2 - 1, -1.5, z + 0.6), m["steel"], 0.2))
-    add(cylinder("hinge", (0, -0.8, 0), 1.2, RAMP_W, m["dark"], axis="x", segments=12))
+    add(cylinder("hinge", (0, -0.8, 0), 1.2, RAMP_W + 0.2, m["dark"], axis="x", segments=12))
     return parts
 
 

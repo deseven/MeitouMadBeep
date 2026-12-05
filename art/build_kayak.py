@@ -98,7 +98,11 @@ def skin(m):
             face.smooth = True
             # The bottom is tarred darker than the sides and the decks.
             face.material_index = 1 if k in (1, 2) else 0
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+            # Outward by hand: recalc_face_normals turns a nearly flat strip either way (Blender z is up, x across).
+            face.normal_update()
+            n, c = face.normal, face.calc_center_median()
+            if (n.z if k >= 4 else -n.z if k in (1, 2) else n.x * c.x) < 0:
+                face.normal_flip()
     ob = mesh_object("skin", bm, m["hide"])
     ob.data.materials.append(m["tar"])
     return ob

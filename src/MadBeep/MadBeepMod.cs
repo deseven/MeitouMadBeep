@@ -122,6 +122,7 @@ public sealed class MadBeepMod : IMod
         Exhausts = [new ExhaustPipe(new Vector3(3.5f, 1, 0), new Vector3(1, 0.3f, -1))],
         // On the engine's air filter (art/build_fly.py).
         WreckFire = new Vector3(0, -1.2f, 5),
+        WreckFireSize = 8,
         Options = VehicleParts.Fly(),
     };
 
@@ -134,7 +135,8 @@ public sealed class MadBeepMod : IMod
     /// <summary>
     /// The Fly's rotor's sweep as a solid box (the square inside its circle, a hand thick): what its blades strike.
     /// </summary>
-    internal static BodyBox FlySweep(float radius) => new(FlyHub, new Vector3(radius * 1.4f, 1.2f, radius * 1.4f));
+    internal static BodyBox FlySweep(float radius) =>
+        new(FlyHub, new Vector3(radius * 1.4f, 1.2f, radius * 1.4f)) { Carries = false };
 
     /// <summary>
     /// The Fly's wheels: the main ones of radius 2 at (+-11, -8, 11), the nose and the tail one of radius 1.2 at (0, -8.8, 35) and
@@ -182,6 +184,11 @@ public sealed class MadBeepMod : IMod
             // The tail boom and the fin.
             new BodyBox(new Vector3(0, 5, -62), new Vector3(5, 6, 62)),
             new BodyBox(new Vector3(0, 15, -94), new Vector3(1.5f, 20, 12)),
+            // The skids, solid from 0.6 over their undersides (their legs carry it till then): a hard landing strikes them, not
+            // the cabin 6 above them with the skids through the ground.
+            new BodyBox(new Vector3(13.5f, -13.4f, -4), new Vector3(1.5f, 2, 42)),
+            new BodyBox(new Vector3(-13.5f, -13.4f, -4), new Vector3(1.5f, 2, 42)),
+            // Last: the long blades' option replaces it (VehicleParts.Blades).
             FireflySweep(FireflyRotor),
         ],
         // The cushions' tops 4.5 over the floor: the sitting clip's hips 4.5 above and 1.5 ahead of the feet.
@@ -204,7 +211,7 @@ public sealed class MadBeepMod : IMod
             TurnRate = 0.9f,
             SpoolSeconds = 5,
             Gusts = 10,
-            Steadiness = 0.7f,
+            Steadiness = 0.5f,
             // On skids, a firm touch: 1.2 m/s (the Fly's wheels and thin frame keep the framework's 0.6).
             TouchRate = 12,
             // On skids 60 cm tall: it stands in 40 cm of water, its floor dry.
@@ -225,6 +232,7 @@ public sealed class MadBeepMod : IMod
         Exhausts = Pair(4.6f, 11.4f, -33, new Vector3(0.25f, 0.35f, -1)),
         // On the engine's air box (art/build_firefly.py).
         WreckFire = new Vector3(0, 13.5f, -18),
+        WreckFireSize = 16,
         Points = FireflyPoints(),
         Options = VehicleParts.Firefly(),
     };
@@ -238,7 +246,8 @@ public sealed class MadBeepMod : IMod
     /// <summary>
     /// The Firefly's rotor's sweep as a solid box (the square inside its circle, a hand thick): what its blades strike.
     /// </summary>
-    internal static BodyBox FireflySweep(float radius) => new(FireflyHub, new Vector3(radius * 1.4f, 1.2f, radius * 1.4f));
+    internal static BodyBox FireflySweep(float radius) =>
+        new(FireflyHub, new Vector3(radius * 1.4f, 1.2f, radius * 1.4f)) { Carries = false };
 
     /// <summary>
     /// The Firefly's skids: four short, stiff legs without wheels at the skids' ends (+-13.5, z 14 and -22), the skids' undersides 15
@@ -332,6 +341,7 @@ public sealed class MadBeepMod : IMod
         Exhausts = Pair(7, 6.6f, -23.4f, new Vector3(0, 1.4f, -1)),
         // The top of the engine's head behind the bay (art/build_rat.py, stretched back).
         WreckFire = new Vector3(0, 5.2f, -17),
+        WreckFireSize = 12,
         Attachments = RatAttachments(),
         Options = VehicleParts.Rat(),
     };
@@ -411,6 +421,7 @@ public sealed class MadBeepMod : IMod
         Exhausts = [new ExhaustPipe(new Vector3(4.8f, -3, -11.2f), new Vector3(0.3f, 0.4f, -1.7f))],
         // On the bonnet over the engine (art/build_geep.py).
         WreckFire = new Vector3(0, 4, 7.2f),
+        WreckFireSize = 11,
         Options = VehicleParts.Geep(),
     };
 
@@ -456,6 +467,7 @@ public sealed class MadBeepMod : IMod
         Exhausts = Pair(5.4f, -3.6f, -23.15f, new Vector3(0, 0.1f, -1)),
         // The bonnet's scoop over the engine (art/build_puma.py, 3.25 ahead in the vehicle's space).
         WreckFire = new Vector3(0, 5.3f, 15.5f),
+        WreckFireSize = 15,
         Attachments = PumaAttachments(),
         Options = VehicleParts.Puma(),
     };
@@ -569,6 +581,7 @@ public sealed class MadBeepMod : IMod
         Exhausts = [new ExhaustPipe(new Vector3(9.6f, -1.6f, -12.2f), new Vector3(0.3f, -0.3f, -1))],
         // The bonnet's top over the engine.
         WreckFire = new Vector3(0, 11.3f, 27),
+        WreckFireSize = 18,
         Attachments = MuleAttachments(),
         Options = VehicleParts.Mule(),
     };
@@ -658,10 +671,10 @@ public sealed class MadBeepMod : IMod
     /// A pair of exhaust outlets at (+-<paramref name="x"/>, <paramref name="y"/>, <paramref name="z"/>), pointing <paramref name="direction"/>
     /// (mirrored across).
     /// </summary>
-    static ExhaustPipe[] Pair(float x, float y, float z, Vector3 direction) =>
+    static ExhaustPipe[] Pair(float x, float y, float z, Vector3 direction, float scale = 1) =>
     [
-        new ExhaustPipe(new Vector3(-x, y, z), direction with { X = -direction.X }),
-        new ExhaustPipe(new Vector3(x, y, z), direction),
+        new ExhaustPipe(new Vector3(-x, y, z), direction with { X = -direction.X }) { Scale = scale },
+        new ExhaustPipe(new Vector3(x, y, z), direction) { Scale = scale },
     ];
 
     /// <summary>
@@ -746,11 +759,12 @@ public sealed class MadBeepMod : IMod
         // A ship's horn: one low, brassy note, heard far.
         Horn = new HornDefinition { Pitch = 110, Interval = 1, Harmonics = 16, VolumeDb = 6, Reach = 4000 },
         // The two stacks at the cabin's back corners, their tops turned back (art/build_dromedary.py).
-        Exhausts = Pair(18.5f, 58.5f, 111.6f, new Vector3(0, 2.5f, -1.4f)),
+        Exhausts = Pair(18.5f, 58.5f, 111.6f, new Vector3(0, 2.5f, -1.4f), 2.5f),
         // The lamps on the ram beam's brackets at the bow, their glass at z 153.6 (art/build_dromedary.py).
         Lights = HeadLights(40, 3.5f, 154),
         // Over the wheelhouse roof's back between the stacks.
         WreckFire = new Vector3(0, 42, 116),
+        WreckFireSize = 40,
         Options = VehicleParts.Dromedary(),
         // The driver's chair in the cabin, its door at the back; the clip puts the hips 4.5 above and 1.5 ahead of the feet.
         Seats = [new SeatDefinition(new Vector3(0, 10, 130)) { Name = "Driver", Driver = true, Side = -1, Exit = new Vector3(0, 10, 100) }],
@@ -780,10 +794,11 @@ public sealed class MadBeepMod : IMod
         Boxes = [new BodyBox(new Vector3(0, 17, -55), new Vector3(40, 20, 16))],
         // The engine's hatch in the station.
         WreckFire = new Vector3(13, 16, -55),
+        WreckFireSize = 20,
         // The lamps on the bow posts either side of the ramp (art/build_pelican.py).
         Lights = HeadLights(20.5f, 29, 65),
         // The stack at the station's right back corner, up and back (art/build_pelican.py).
-        Exhausts = [new ExhaustPipe(new Vector3(16, 38, -62.4f), new Vector3(0, 1, -0.6f))],
+        Exhausts = [new ExhaustPipe(new Vector3(16, 38, -62.4f), new Vector3(0, 1, -0.6f)) { Scale = 2 }],
         Ramp = new RampDefinition(new Vector3(0, 7, 65), 30, 22) { Lowered = 0.35f, AtFront = true, Mesh = "meitou_pelican_ramp.mesh" },
         Deck = new DeckDefinition(new Vector2(-19, -62), new Vector2(19, 62), 7),
         EngineSound = new EngineSoundDefinition(650, 2800) { Kind = EngineKind.Diesel, VolumeDb = 4, Reach = 2500 },
@@ -837,6 +852,7 @@ public sealed class MadBeepMod : IMod
         Exhausts = [new ExhaustPipe(new Vector3(2.4f, 11.6f, -30.6f), new Vector3(0, 1, -1))],
         // The engine on the transom.
         WreckFire = new Vector3(0, 8.8f, -29),
+        WreckFireSize = 8,
         Attachments = GobyAttachments(),
         Options = VehicleParts.Goby(),
     };
@@ -907,6 +923,7 @@ public sealed class MadBeepMod : IMod
         Exhausts = [new ExhaustPipe(new Vector3(3.2f, 18.4f, -41.8f), new Vector3(0, 1, -1))],
         // The engine's head.
         WreckFire = new Vector3(0, 14.8f, -40),
+        WreckFireSize = 12,
         Attachments = CodAttachments(),
         Options = VehicleParts.Cod(),
     };
@@ -1003,10 +1020,10 @@ public sealed class MadBeepMod : IMod
         // A warship's horn: one low note, heard far.
         Horn = new HornDefinition { Pitch = 130, Interval = 1, Harmonics = 16, VolumeDb = 6, Reach = 4000 },
         // The funnel's top, up and a little back (art/build_dogfish.py): a ship's thick smoke.
-        Exhausts = [new ExhaustPipe(new Vector3(0, 45.5f, -11.6f), new Vector3(0, 1, -0.2f))],
-        Smoke = ExhaustSmoke.For(EngineKind.Diesel) with { IdleSize = 1.6f, FullSize = 3 },
+        Exhausts = [new ExhaustPipe(new Vector3(0, 45.5f, -11.6f), new Vector3(0, 1, -0.2f)) { Scale = 6 }],
         // The casing's skylight over the engine.
         WreckFire = new Vector3(0, 22.6f, -18),
+        WreckFireSize = 28,
         Points =
         [
             new AttachmentPoint("aft") { Name = "Aft deck", Attachments = DogfishAft() },
@@ -1147,10 +1164,10 @@ public sealed class MadBeepMod : IMod
         // A big ship's horn: one very low note, heard far.
         Horn = new HornDefinition { Pitch = 85, Interval = 1, Harmonics = 18, VolumeDb = 7, Reach = 5000 },
         // The stacks up the tower's back corners, up and back (art/build_dugong.py): a ship's thick smoke.
-        Exhausts = Pair(12, 72, -198.6f, new Vector3(0, 1, -0.3f)),
-        Smoke = ExhaustSmoke.For(EngineKind.Diesel) with { IdleSize = 1.8f, FullSize = 3.4f },
+        Exhausts = Pair(12, 72, -198.6f, new Vector3(0, 1, -0.3f), 4),
         // The engine's house under the tower, at the deck's stern edge.
         WreckFire = new Vector3(0, 17, -168),
+        WreckFireSize = 45,
         Options = VehicleParts.Dugong(),
         // The helmsman's chair in the wheelhouse (its floor at y 40, the chair's middle at z -183.5); he gets out onto the deck before the
         // tower's door.

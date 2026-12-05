@@ -72,7 +72,7 @@ def build_body(m):
     add(box("back_board", (-3.4, FLOOR + 1.2, BACK - 0.3), (3.4, FLOOR + 4.2, BACK - 0.16), m["post"], 0.04))
     add(cylinder("axle", (0, AXLE_Y, AXLE_Z), 0.32, 2 * WHEEL_X + 1.2, m["dark"], axis="x", segments=10, bevel=0.05))
     # The footboard, a step down ahead of the tub, on the poles' roots.
-    add(hull("footboard", [(x, y, z) for x in (-HALF, HALF) for (y, z) in ((FLOOR - 0.5, FRONT), (FLOOR, FRONT), (FLOOR - 1.5, FRONT + 3.4),
+    add(hull("footboard", [(x, y, z) for x in (-HALF - 0.08, HALF + 0.08) for (y, z) in ((FLOOR - 0.5, FRONT), (FLOOR, FRONT), (FLOOR - 1.5, FRONT + 3.4),
                                                                          (FLOOR - 2.0, FRONT + 3.4))], m["plate"], 0.06))
 
     # The pulling frame: three poles from under the footboard up to hand height and on to the front bar, a crossbar ahead of each row.

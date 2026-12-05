@@ -72,13 +72,15 @@ class Hull:
         return ob
 
     def transom(self, name, z, mat, thick=None, top=None):
-        """A board closing the hull at z (an end), its top at the sheer or at top."""
+        """A board closing the hull at z (an end), its top just under the sheer or at top. It is let into the planking (its edge in the
+        middle of the planks' thickness) and set back from their ends: no face of it lies in one of the shell's."""
         t = thick or self.thick
-        pts = self.outer(z)
-        if top is not None:
-            pts = [(x, min(y, top)) for x, y in pts]
-        inward = t if z <= (self.z0 + self.z1) / 2 else -t
-        return hull(name, [(x, y, zz) for x, y in pts for zz in (z, z + inward)], mat, 0.08)
+        way = 1 if z <= (self.z0 + self.z1) / 2 else -1
+        pts = []
+        for zz in (z + way * 0.08, z + way * t):
+            lid = self.sheer(zz) - 0.08 if top is None else top
+            pts += [((xo + xi) / 2, min((yo + yi) / 2, lid), zz) for (xo, yo), (xi, yi) in zip(self.outer(zz), self.inner(zz)[::-1])]
+        return hull(name, pts, mat, 0.08)
 
     def boards(self, name, za, zb, y, mat, thick=0.4, step=None, gap=0.3):
         """Boards across the inside from za to zb, their tops at y, fitted to the planking (gap short of it)."""
@@ -159,15 +161,16 @@ def bench(add, name, x0, x1, top, z, floor, m, depth=3.6, cushion=None):
 
 
 def propeller(add, name, at, radius, m, blades=3):
-    """A screw at the game point at, its shaft along z."""
+    """A screw at the game point at, its shaft along z, its blades pitched (flat ones would lie in one plane at the boss)."""
     x, y, z = at
     add(cylinder(f"{name}_boss", at, radius * 0.28, radius * 0.6, m["dark"], axis="z", segments=10, bevel=0.05))
     for i in range(blades):
         a = 2 * math.pi * i / blades
         blade = box(f"{name}_blade{i}", (-radius * 0.3, 0.0, -0.08), (radius * 0.3, radius, 0.08), m["steel"], 0.04)
         blade.location = B(at)
-        # About the shaft (game z is Blender y).
-        blade.rotation_euler = (0, a, 0)
+        # Pitched about its own length (Blender z), then turned about the shaft (game z is Blender y).
+        blade.rotation_mode = "ZYX"
+        blade.rotation_euler = (0, a, 0.35)
         add(blade)
 
 
@@ -237,7 +240,7 @@ def headlamp(add, name, at, m, radius=1.2, way=1):
     x, y, z = at
     add(cylinder(f"{name}_bucket", (x, y, z - way * 0.9), radius, 1.8, m["dark"], axis="z", segments=14, bevel=0.2))
     add(torus(f"{name}_ring", (x, y, z - way * 0.05), radius, 0.14, m["steel"], axis="z", segments=16))
-    add(cylinder(f"{name}_glass", (x, y, z - way * 0.1), radius * 0.9, 0.25, m["glass"], axis="z", segments=14, bevel=0.05))
+    add(cylinder(f"{name}_glass", (x, y, z - way * 0.045), radius * 0.9, 0.25, m["glass"], axis="z", segments=14, bevel=0.05))
 
 
 def fender(add, name, at, m, radius=2.2):
@@ -247,10 +250,11 @@ def fender(add, name, at, m, radius=2.2):
     add(tube(f"{name}_rope", [(x, y + radius, z), (x, y + radius * 2.6, z)], 0.12, m["rope"]))
 
 
-def window_wall(add, name, along, at, lo, hi, y0, sill, head, y1, panes, mat, thick=0.8, post=1.0, door=None):
+def window_wall(add, name, along, at, lo, hi, y0, sill, head, y1, panes, mat, thick=0.8, post=1.0, door=None, trim=0.0):
     """A wall with a row of bare window frames (no glass): along game axis along ("x" or "z") from lo to hi at the other axis' at, solid from
-    y0 to sill and from head to y1, panes openings between posts; door (a, b): a doorway from a to b down to y0 instead of the sill there."""
+    y0 to sill and from head to y1, panes openings between posts; door (a, b): a doorway from a to b down to y0 instead of the sill there; trim: how much is cut off both ends (a wall standing between two others)."""
     def piece(n, a, b, ya, yb):
+        a, b = max(a, lo + trim), min(b, hi - trim)
         if b - a < 1e-3 or yb - ya < 1e-3:
             return
         if along == "x":
@@ -259,8 +263,8 @@ def window_wall(add, name, along, at, lo, hi, y0, sill, head, y1, panes, mat, th
             add(box(f"{name}_{n}", (at - thick / 2, ya, a), (at + thick / 2, yb, b), mat, 0.08))
 
     if door:
-        piece("sill_a", lo, door[0], y0, sill)
-        piece("sill_b", door[1], hi, y0, sill)
+        piece("sill_a", lo, door[0] - post / 2, y0, sill)
+        piece("sill_b", door[1] + post / 2, hi, y0, sill)
     else:
         piece("sill", lo, hi, y0, sill)
     piece("head", lo, hi, head, y1)
@@ -280,12 +284,13 @@ def house(add, name, x0, x1, z0, z1, y0, sill, head, y1, panes_x, panes_z, mat, 
     window_wall(add, f"{name}_front", "x", z1 - thick / 2, x0, x1, y0, sill, head, y1, panes_x, mat, thick)
     window_wall(add, f"{name}_back", "x", z0 + thick / 2, x0, x1, y0, sill, head, y1, panes_x, mat, thick, door=door)
     for side, x in ((0, x0 + thick / 2), (1, x1 - thick / 2)):
-        window_wall(add, f"{name}_side{side}", "z", x, z0, z1, y0, sill, head, y1, panes_z, mat, thick)
+        window_wall(add, f"{name}_side{side}", "z", x, z0, z1, y0, sill, head, y1, panes_z, mat, thick, trim=thick)
     add(box(f"{name}_roof", (x0 - overhang, y1, z0 - overhang), (x1 + overhang, y1 + 0.7, z1 + overhang), roof, 0.15))
 
 
-def rails(add, name, points, m, height=9.0, every=12.0):
-    """A guard rail through game points (a deck's edge): stanchions about every units apart and two wires."""
+def rails(add, name, points, m, height=9.0, every=12.0, first=True, last=True):
+    """A guard rail through game points (a deck's edge): stanchions about every units apart and two wires; without first or last, no
+    stanchion at that end (another run's stands there)."""
     posts = []
     for (a, b) in zip(points, points[1:]):
         length = math.dist(a, b)
@@ -293,6 +298,8 @@ def rails(add, name, points, m, height=9.0, every=12.0):
         posts += [tuple(a[k] + (b[k] - a[k]) * i / n for k in range(3)) for i in range(n)]
     posts.append(points[-1])
     for i, (x, y, z) in enumerate(posts):
+        if (i == 0 and not first) or (i == len(posts) - 1 and not last):
+            continue
         add(tube(f"{name}_post{i}", [(x, y, z), (x, y + height, z)], 0.22, m["steel"], sides=6))
     for k, h in enumerate((height, height * 0.5)):
         add(tube(f"{name}_wire{k}", [(x, y + h, z) for x, y, z in posts], 0.12, m["dark"], sides=6))

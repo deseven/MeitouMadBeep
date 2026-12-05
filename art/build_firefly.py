@@ -113,24 +113,30 @@ def cabin(m, add):
     door of another sheet beside each front seat under an open window, a panel with a bare window frame at the back of each open side,
     and the windshield's frames."""
     add(box("belly", (-HALF, BELLY, WALL - 1), (HALF, FLOOR - 0.3, COWL), m["olive"], 0.3))
-    add(box("floor", (-HALF + 0.2, FLOOR - 0.3, WALL), (HALF - 0.2, FLOOR, COWL - 0.4), m["plate"], 0.04))
+    add(box("floor", (-HALF + 0.2, FLOOR - 0.3, WALL - 0.05), (HALF - 0.2, FLOOR, COWL - 0.4), m["plate"], 0.04))
     add(box("roof", (-HALF, CEIL, WALL - 1), (HALF, ROOF, 17.0), m["olive"], 0.35))
     plate(add, "roof_patch0", (-10.5, ROOF - 0.05, 4.0), (-3.0, ROOF + 0.1, 13.5), m["salvage"], "y")
     plate(add, "roof_patch1", (4.5, ROOF - 0.05, -8.0), (11.0, ROOF + 0.1, 1.0), m["patch"], "y")
-    add(box("backwall", (-HALF, BELLY, WALL - 1), (HALF, ROOF, WALL), m["salvage"], 0.1))
+    add(box("backwall", (-HALF + 0.15, BELLY + 0.15, WALL - 0.8), (HALF - 0.15, ROOF - 0.15, WALL), m["salvage"], 0.1))
     for side in (-1, 1):
-        x0, x1 = sorted((side * (HALF - 0.8), side * HALF))
         left = side > 0
-        add(box(f"post{side}", (x0, BELLY, POST - 0.7), (x1, ROOF, POST + 0.7), m["rust"], 0.1))
+
+        def across(inner, proud):
+            """A side member's x from inner to proud outside the belly's and the roof's flanks (flush, they would share their plane)."""
+            return sorted((side * inner, side * (HALF + proud)))
+
+        # The posts stand proud of the sheets, the sheets of the belly.
+        (x0, x1), (p0, p1), (q0, q1) = across(HALF - 0.6, 0.06), across(HALF - 0.8, 0.12), across(HALF - 0.7, 0.12)
+        add(box(f"post{side}", (p0, BELLY + 0.12, POST - 0.7), (p1, ROOF - 0.06, POST + 0.7), m["rust"], 0.1))
         # The front door's lower half, of another machine's sheet on the left.
-        add(box(f"door{side}", (x0 + 0.2, BELLY, POST + 0.7), (x1, -2.4, COWL), m["paint" if left else "olive"], 0.15))
+        add(box(f"door{side}", (x0, BELLY + 0.2, POST + 0.7), (x1, -2.4, COWL - 0.05), m["paint" if left else "olive"], 0.15))
         add(pipe(f"door_rail{side}", [(side * (HALF - 0.4), -2.3, POST + 0.7), (side * (HALF - 0.4), -2.3, COWL)], 0.3, m["steel"]))
         plate(add, f"door_patch{side}", (min(side * HALF, side * (HALF + 0.12)), -8.6, 12.5 + 2 * left),
               (max(side * HALF, side * (HALF + 0.12)), -4.8, 17.5 + 2 * left), m["rust" if left else "patch"], "x")
         # The panel at the back of the open side, a bare window frame in it.
-        add(box(f"quarter_low{side}", (x0 + 0.2, BELLY, WALL), (x1, -1.0, -6.4), m["olive" if left else "salvage"], 0.12))
-        add(box(f"quarter_top{side}", (x0 + 0.2, 5.0, WALL), (x1, CEIL, -6.4), m["olive"], 0.12))
-        add(box(f"quarter_post{side}", (x0 + 0.1, BELLY, -7.0), (x1, ROOF, -6.2), m["rust"], 0.08))
+        add(box(f"quarter_low{side}", (x0, BELLY + 0.2, WALL), (x1, -1.0, -6.4), m["olive" if left else "salvage"], 0.12))
+        add(box(f"quarter_top{side}", (x0, 5.0, WALL), (x1, CEIL, -6.4), m["olive"], 0.12))
+        add(box(f"quarter_post{side}", (q0, BELLY + 0.12, -7.0), (q1, ROOF - 0.06, -6.2), m["rust"], 0.08))
         # The roof's edge over the open side: the rail a door once ran on.
         add(pipe(f"roof_rail{side}", [(side * (HALF + 0.1), CEIL - 0.1, WALL), (side * (HALF + 0.1), CEIL - 0.1, POST + 0.6)], 0.28, m["dark"]))
         # A grab strap's bar under the roof, inside the opening.
@@ -157,7 +163,7 @@ def nose(m, add):
     loft(add, "nose", sections, (m["olive"], m["dark"]), 0.35)
     add(box("nose_band", (-HALF - 0.1, BELLY - 0.1, COWL - 0.9), (HALF + 0.1, -1.2, COWL - 0.3), m["rust"], 0.08))
     add(box("hood", (-9.5, -1.4, 21.0), (9.5, 0.2, COWL + 0.3), m["dark"], 0.3))
-    add(box("panel", (-8.5, -5.2, 21.7), (8.5, -1.2, 22.7), m["dark"], 0.1))
+    add(box("panel", (-8.5, -5.2, 21.7), (8.5, -1.3, 22.65), m["dark"], 0.1))
     for i, (x, y, r) in enumerate(((-6.6, -2.7, 0.75), (-4.8, -2.7, 0.75), (-6.6, -4.2, 0.55), (-4.8, -4.2, 0.55), (-2.6, -3.2, 0.9),
                                    (5.0, -2.8, 0.75), (6.9, -2.8, 0.6), (5.9, -4.3, 0.55))):
         add(cylinder(f"gauge{i}", (x, y, 21.66), r, 0.16, m["steel" if i % 3 else "patch"], axis="z", segments=10, bevel=0.0))
@@ -183,7 +189,7 @@ def rear(m, add):
     plate(add, "flank_patch", (-HALF - 0.1, -5.0, -12.9), (-HALF + 0.2, 3.0, -12.2), m["patch"], "x")
     for side in (-1, 1):
         add(pipe(f"boom_strut{side}", [(side * 7.4, -5.6, -21.0), (side * 2.6, 3.4, -57.0)], 0.3, m["steel" if side < 0 else "rust"]))
-        add(box(f"strut_foot{side}", (side * 7.6 - 0.5, -6.3, -22.0), (side * 7.6 + 0.5, -4.9, -20.0), m["dark"], 0.1))
+        add(box(f"strut_foot{side}", (side * 7.6 - 0.5, -6.3, -22.06), (side * 7.6 + 0.5, -4.9, -20.0), m["dark"], 0.1))
     shaft = [(0.0, 8.0, -31.0), (0.0, 8.2, -62.0), (0.0, 8.55, -91.0)]
     add(pipe("tail_shaft", shaft, 0.2, m["steel"], 1))
     for i, t in enumerate((0.05, 0.5, 0.95)):
@@ -208,13 +214,13 @@ def tail(m, add):
         add(hull(f"stabiliser{side}", pts, m["olive" if side < 0 else "paint"], 0.05))
         add(wire(f"stabiliser_wire{side}", (side * 8.5, 5.9, -68.0), (side * 0.6, 12.0, -88.5), m["dark"]))
 
-    def slab(name, y0, y1, half, mat):
-        pts = [(s * half, y, z) for y in (y0, y1) for z in fin_edges(y) for s in (-1, 1)]
+    def slab(name, y0, y1, half, mat, grow=0.0):
+        pts = [(s * half, y, z + e * grow) for y in (y0, y1) for z, e in zip(fin_edges(y), (1, -1)) for s in (-1, 1)]
         add(hull(name, pts, mat, 0.05))
 
     slab("fin", 5.6, 25.0, 0.55, m["olive"])
-    slab("fin_tip", 20.6, 25.1, 0.68, m["patch"])
-    slab("fin_foot", 5.5, 9.0, 0.72, m["rust"])
+    slab("fin_tip", 20.6, 25.1, 0.68, m["patch"], 0.07)
+    slab("fin_foot", 5.5, 9.0, 0.72, m["rust"], 0.07)
     hx, hy, hz = TAIL_HUB
     add(box("tail_gearbox", (0.3, hy - 1.0, hz - 1.1), (hx - 0.9, hy + 1.0, hz + 1.1), m["dark"], 0.15))
     add(cylinder("tail_stub", (hx - 0.6, hy, hz), 0.3, 0.7, m["steel"], axis="x", segments=8, bevel=0.0))
@@ -241,7 +247,9 @@ def engine(m, add):
         ex, ey, ez = side * EXHAUST_END[0], EXHAUST_END[1], EXHAUST_END[2]
         length = math.sqrt(sum(c * c for c in EXHAUST_DIR))
         before = (ex - 2.6 * side * EXHAUST_DIR[0] / length, ey - 2.6 * EXHAUST_DIR[1] / length, ez - 2.6 * EXHAUST_DIR[2] / length)
-        add(pipe(f"exhaust{side}", [(collector, 10.3, z1 - 1.6), (collector, 10.3, z0 - 0.5), before, (ex, ey, ez)], 0.5, m["rust"]))
+        # Short of the tip's end: their caps would share a plane.
+        add(pipe(f"exhaust{side}", [(collector, 10.3, z1 - 1.6), (collector, 10.3, z0 - 0.5), before, lerp(before, (ex, ey, ez), 0.9)], 0.5,
+                 m["rust"]))
         add(pipe(f"exhaust_tip{side}", [lerp(before, (ex, ey, ez), 0.5), (ex, ey, ez)], 0.62, m["dark"]))
     add(box("air_box", (-0.95, 12.0, z0 + 2.5), (0.95, 13.5, z1 - 1.5), m["steel"], 0.2))
     add(cylinder("air_filter", (0.0, 14.0, z1 - 4.0), 1.2, 1.0, m["paint"], axis="y", segments=12, bevel=0.15))
@@ -267,7 +275,7 @@ def mast(m, add):
     for side in (-1, 1):
         add(box(f"cowl_vent{side}", (min(side * 4.2, side * 4.45), 9.6, -7.5), (max(side * 4.2, side * 4.45), 11.6, -2.0), m["dark"], 0.0))
     add(cylinder("engine_shaft", (0.0, 9.8, -10.0), 0.5, 1.4, m["steel"], axis="z", segments=8, bevel=0.0))
-    add(cylinder("mast", (hx, (12.5 + hy - 0.75) / 2, hz), 0.6, hy - 0.75 - 12.5, m["steel"], axis="y", segments=10, bevel=0.0))
+    add(cylinder("mast", (hx, (12.4 + hy - 0.75) / 2, hz), 0.6, hy - 0.75 - 12.4, m["steel"], axis="y", segments=10, bevel=0.0))
     add(cylinder("mast_foot", (hx, 12.9, hz), 1.5, 0.8, m["dark"], axis="y", segments=12, bevel=0.1))
     add(cylinder("mast_swash", (hx, 15.6, hz), 1.7, 0.4, m["dark"], axis="y", segments=12, bevel=0.0))
     add(cylinder("mast_collar", (hx, 16.0, hz), 0.95, 0.5, m["rust"], axis="y", segments=10, bevel=0.0))
@@ -327,7 +335,7 @@ def cockpit(m, add):
         for side in (-1, 1):
             add(box(f"pedal_{name}{side}", (x + side * 1.3 - 0.6, FLOOR + 0.5, z + 8.6), (x + side * 1.3 + 0.6, FLOOR + 2.2, z + 8.85), m["plate"], 0.0))
             add(pipe(f"pedal_arm_{name}{side}", [(x + side * 1.3, FLOOR, z + 9.0), (x + side * 1.3, FLOOR + 1.4, z + 8.8)], 0.11, m["dark"], 0))
-    add(box("console", (-1.6, FLOOR, 13.5), (1.6, -4.2, 21.7), m["dark"], 0.2))
+    add(box("console", (-1.6, FLOOR, 13.5), (1.6, -4.2, 21.8), m["dark"], 0.2))
     plate(add, "console_top", (-1.3, -4.25, 15.0), (1.3, -4.1, 20.5), m["rust"], "y")
     for i, z in enumerate((16.0, 17.6, 19.2)):
         add(pipe(f"console_switch{i}", [(-0.5 + 0.5 * i, -4.1, z), (-0.5 + 0.5 * i, -3.3, z + 0.3)], 0.09, m["steel"], 0))
@@ -360,7 +368,7 @@ def build_turret(m, side):
     top = FLOOR + 4.5
     add(box("cushion_gunner", (gx - 2.1, top - 0.9, gz - 2.1), (gx + 2.1, top, gz + 2.1), m["canvas"], 0.3))
     add(box("seat_gunner_pan", (gx - 2.2, top - 1.15, gz - 2.2), (gx + 2.2, top - 0.85, gz + 2.2), m["rust"], 0.04))
-    add(cylinder("seat_gunner_post", (gx, (FLOOR + top - 1.1) / 2, gz), 0.5, top - 1.1 - FLOOR, m["steel"], axis="y", segments=8, bevel=0.0))
+    add(cylinder("seat_gunner_post", (gx, (FLOOR + 0.1 + top - 1.1) / 2, gz), 0.5, top - 1.2 - FLOOR, m["steel"], axis="y", segments=8, bevel=0.0))
     add(cylinder("seat_gunner_foot", (gx, FLOOR + 0.12, gz), 1.6, 0.24, m["dark"], axis="y", segments=10, bevel=0.0))
     add(pipe("seat_gunner_back", [(gx - 1.9, top - 1.0, gz - 2.1), (gx - 1.9, top + 5.2, gz - 2.9), (gx + 1.9, top + 5.2, gz - 2.9),
                                   (gx + 1.9, top - 1.0, gz - 2.1)], 0.2, m["steel"]))
@@ -373,7 +381,7 @@ def build_turret(m, side):
     add(pipe("pylon_mid", [(side * (HALF - 0.3), under, fz), (fx + side * 4.4, under, fz)], R_LIGHT, m["dark"]))
     add(cylinder("pylon_deck", (fx, fy - 0.2, fz), 4.6, 0.4, m["plate"], axis="y", segments=12, bevel=0.0))
     x0, x1 = sorted((side * (HALF - 0.2), fx))
-    add(box("pylon_bridge", (x0, fy - 0.4, fz - 3.2), (x1, fy, fz + 3.2), m["plate"], 0.0))
+    add(box("pylon_bridge", (x0, fy - 0.46, fz - 3.2), (x1, fy - 0.06, fz + 3.2), m["plate"], 0.0))
     add(pipe("pylon_stay", [(side * SKID_X, SKID_Y + 0.4, fz), (fx + side * 1.5, under, fz)], R_LIGHT, m["steel"]))
     # The splinter plate, on the deck's outer edge ahead.
     x0, x1 = sorted((fx - side * 1.5, fx + side * 4.4))
@@ -394,7 +402,7 @@ def build_cargo(m):
     def crate(name, lo, hi, mat):
         add(box(name, lo, hi, mat, 0.08))
         for i, z in enumerate((lo[2] + 0.5, hi[2] - 0.5)):
-            add(box(f"{name}_band{i}", (lo[0] - 0.08, lo[1], z - 0.25), (hi[0] + 0.08, hi[1] + 0.08, z + 0.25), m["dark"], 0.0))
+            add(box(f"{name}_band{i}", (lo[0] - 0.08, lo[1] + 0.05, z - 0.25), (hi[0] + 0.08, hi[1] + 0.08, z + 0.25), m["dark"], 0.0))
 
     crate("crate0", (-4.4, FLOOR, 0.2), (0.2, FLOOR + 4.2, 5.4), m["crate"])
     crate("crate1", (0.5, FLOOR, 0.4), (4.4, FLOOR + 3.4, 4.6), m["patch"])
@@ -482,17 +490,17 @@ def build_rotor(m, radius, chord):
         def at(r, c, dy, a=a):
             return turn((c, r * rise + dy, r), a)
 
-        def plank(name, r0, r1, c0, c1, t, mat, lift=0.0):
-            # Thick at the leading edge (-c), thin at the trailing one.
-            pts = [at(r, s * c, lift + e * (t / 2 if s < 0 else t / 5)) for r, c in ((r0, c0 / 2), (r1, c1 / 2)) for s in (-1, 1) for e in (-1, 1)]
+        def plank(name, r0, r1, c0, c1, t, mat, proud=0.0):
+            # Thick at the leading edge (-c), thin at the trailing one; proud: how far a sheet over the blade stands off its faces.
+            pts = [at(r, s * c, e * (proud + (t / 2 if s < 0 else t / 5))) for r, c in ((r0, c0 / 2), (r1, c1 / 2)) for s in (-1, 1) for e in (-1, 1)]
             add(hull(name, pts, m[mat], 0.0))
 
         add(pipe(f"arm{i}", [at(2.0, 0, 0), at(8.5, 0, 0)], 0.45, m["steel"]))
         plank(f"blade{i}", 5.5, radius, chord, chord * 0.92, 0.5, sheets[i])
         plank(f"grip{i}", 4.6, 9.5, chord * 0.75, chord * 0.75, 0.8, "dark")
         t0, t1, mat = patches[i]
-        plank(f"blade_patch{i}", radius * t0, radius * t1, chord + 0.06, chord + 0.06, 0.62, mat)
-        plank(f"tip{i}", radius - 2.6, radius + 0.03, chord * 0.93 + 0.06, chord * 0.92 + 0.06, 0.6, "rust" if i else "steel")
+        plank(f"blade_patch{i}", radius * t0, radius * t1, chord + 0.16, chord + 0.16, 0.5, mat, 0.06)
+        plank(f"tip{i}", radius - 2.6, radius + 0.08, chord * 0.93 + 0.16, chord * 0.92 + 0.16, 0.5, "rust" if i else "steel", 0.06)
         add(pipe(f"drag_stay{i}", [turn((1.2, 0.2, -1.0), a), at(radius * 0.16, chord * 0.42, 0.1)], 0.1, m["dark"], 0))
         add(pipe(f"bar_link{i}", [turn((7.0, 2.3, 0.0), a), at(7.5, chord * 0.3, 0.4)], 0.08, m["steel"], 0))
     return parts
@@ -506,7 +514,7 @@ def build_tail_rotor(m):
         parts.append(pipe(f"arm{i}", [(0, 0, 0), (0, s * 3.0, 0)], 0.26, m["steel"]))
         pts = [(e * (0.14 if c * s < 0 else 0.05), s * r, c * w) for r, w in ((2.2, 1.1), (TAIL_RADIUS, 0.95)) for c in (-1, 1) for e in (-1, 1)]
         parts.append(hull(f"blade{i}", pts, m[mat], 0.0))
-        pts = [(e * 0.18, s * r, c * 1.0) for r in (TAIL_RADIUS - 1.6, TAIL_RADIUS) for c in (-1, 1) for e in (-1, 1)]
+        pts = [(e * 0.18, s * r, c * 1.0) for r in (TAIL_RADIUS - 1.6, TAIL_RADIUS + 0.06) for c in (-1, 1) for e in (-1, 1)]
         parts.append(hull(f"tip{i}", pts, m["rust"], 0.0))
     return parts
 

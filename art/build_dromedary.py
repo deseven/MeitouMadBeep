@@ -168,7 +168,7 @@ def build_bow(m):
     z = HALF_Z
     add(box("rad_back", (-17, -0.5, z - 0.2), (17, 7.6, z + 0.25), m["engine"], 0))
     slats(add, "rad", "z", z + 0.25, 1, -16.2, 16.2, 0.2, 7.0, m["steel"], 1.15)
-    for i, (a, b, ya, yb) in enumerate(((-17.8, -16.4, -1.2, 8.3), (16.4, 17.8, -1.2, 8.3), (-17.8, 17.8, 7.3, 8.3), (-17.8, 17.8, -1.2, -0.2),
+    for i, (a, b, ya, yb) in enumerate(((-17.8, -16.4, -0.2, 7.3), (16.4, 17.8, -0.2, 7.3), (-17.8, 17.8, 7.3, 8.3), (-17.8, 17.8, -1.2, -0.2),
                                         (-0.6, 0.6, -0.2, 7.3))):
         add(box(f"rad_frame{i}", (a, ya, z + 0.1), (b, yb, z + 1.2), m["steel"], 0.15))
     # Sheets on the bow either side of the grille.
@@ -377,10 +377,11 @@ def grime(p):
     return 0.7 + 0.3 * max(0.0, min(1.0, (y + 12) / 18))
 
 
-def run(name, a, b, outward, m, rng, heights=(11, 14.5)):
+def run(name, a, b, outward, m, rng, heights=(11, 14.5), first=True):
     """Sheets of 14 to 24 units along the deck edge from a to b (game x, z), overlapping a little, each its own height, with a capped post
     at every joint; outward is the edge's outward side (+1 or -1, which way its sheets lean). Every other sheet stands a little off the
-    line, so two overlapping ends never share a plane (they flickered against each other); heights is the range of the sheets' heights."""
+    line, so two overlapping ends never share a plane (they flickered against each other); heights is the range of the sheets' heights; without first, no post at a (another run's stands
+    there)."""
     parts = []
     (ax, az), (bx, bz) = a, b
     total = math.hypot(bx - ax, bz - az)
@@ -396,8 +397,9 @@ def run(name, a, b, outward, m, rng, heights=(11, 14.5)):
         parts.append(sheet(f"{name}{i}", ax + (bx - ax) * t0, az + (bz - az) * t0, ax + (bx - ax) * t1, az + (bz - az) * t1, height, lean, mat,
                            kind, m, rng, shift))
         px, pz = ax + (bx - ax) * t0, az + (bz - az) * t0
-        parts.append(box(f"{name}p{i}", (px - 0.8, DECK, pz - 0.8), (px + 0.8, DECK + height + 0.6, pz + 0.8), m["engine"], 0.2))
-        parts.append(box(f"{name}cap{i}", (px - 1.1, DECK + height + 0.6, pz - 1.1), (px + 1.1, DECK + height + 1.0, pz + 1.1), m["steel"], 0))
+        if i or first:
+            parts.append(box(f"{name}p{i}", (px - 0.8, DECK, pz - 0.8), (px + 0.8, DECK + height + 0.6, pz + 0.8), m["engine"], 0.2))
+            parts.append(box(f"{name}cap{i}", (px - 1.1, DECK + height + 0.6, pz - 1.1), (px + 1.1, DECK + height + 1.0, pz + 1.1), m["steel"], 0))
         done += length
         i += 1
     return parts
@@ -418,8 +420,9 @@ def build_fence(m):
         for side in (-1, 1):
             px = side * POCKET_FENCE_X
             parts += run(f"pout{side}{a}", (px, a - POCKET_HALF_Z), (px, a + POCKET_HALF_Z), 1, m, rng)
-            parts += run(f"pfront{side}{a}", (side * x, a + POCKET_HALF_Z), (px, a + POCKET_HALF_Z), 1, m, rng)
-            parts += run(f"pback{side}{a}", (side * x, a - POCKET_HALF_Z), (px, a - POCKET_HALF_Z), 1, m, rng)
+            # The left runs start at the pockets' front corners, the right ones at their back corners: their posts stand there.
+            parts += run(f"pfront{side}{a}", (side * x, a + POCKET_HALF_Z), (px, a + POCKET_HALF_Z), 1, m, rng, first=side > 0)
+            parts += run(f"pback{side}{a}", (side * x, a - POCKET_HALF_Z), (px, a - POCKET_HALF_Z), 1, m, rng, first=side < 0)
     # Across the bow, lower before the wheelhouse: its windows' sills are 11 over the deck.
     ahead = CABIN[1][0] + 3
     parts += run("bowl", (-x, z), (-ahead, z), 1, m, rng)
@@ -430,7 +433,7 @@ def build_fence(m):
         parts += run("sternr", (GAP, -z), (x, -z), 1, m, rng)
     # A heavy post either side of the stern's opening, the gate's guides.
     for side in (-1, 1):
-        a, b = sorted((side * (GAP + 0.4), side * (GAP + 2.6)))
+        a, b = sorted((side * (GAP + 0.3), side * (GAP + 2.7)))
         parts.append(box(f"gatepost{side}", (a, DECK, -HALF_Z + 0.2), (b, DECK + 14.5, -HALF_Z + 3.0), m["steel"], 0.3))
         parts.append(cylinder(f"gatelamp{side}", (side * (GAP + 1.5), DECK + 15.2, -HALF_Z + 1.6), 0.9, 1.2, m["amber"], axis="y", segments=10,
                               bevel=0.15))
@@ -447,7 +450,7 @@ def build_cabin(m):
     parts = []
     add = parts.append
     sill, head, top = y0 + 11.0, y0 + 23.0, y1 - 0.7
-    house(add, "cab", x0, x1, z0, z1, y0, sill, head, top, 3, 3, m["white"], m["steel"], thick=0.8, door=(-4.5, 4.5), overhang=1.5)
+    house(add, "cab", x0, x1, z0, z1, y0, sill, head, top, 3, 3, m["white"], m["steel"], thick=0.8, door=(-4.9, 4.9), overhang=1.5)
     # The dado: painted sheets on the lower walls, a belt under the sills.
     for i, (a, b, mat) in enumerate(((x0, -4.9, "paint2"), (4.9, x1, "paint"))):
         add(box(f"dado_back{i}", (a, y0, z0 - 0.15), (b, y0 + 8.5, z0), m[mat], 0))
@@ -562,7 +565,7 @@ def build_cabin(m):
         slats(add, f"casing_louvre{side}", "x", side * 22.5, side, STACK_Z - 4.3, STACK_Z + 7.8, y0 + 1.6, y0 + 7.8, m["steel"])
         slats(add, f"casing_back{side}", "z", STACK_Z - 5.5, -1, a + 1.0, b - 1.0, y0 + 1.6, y0 + 7.8, m["steel"])
         add(cylinder(f"casing_cap{side}", (side * 19.5, y0 + 9.9, STACK_Z + 6.0), 0.9, 0.8, m["yellow"], axis="y", segments=10, bevel=0.1))
-        add(tube(f"stack{side}", [(x, y0 + 9, STACK_Z), (x, ey - 2.5, STACK_Z), (x, ey, ez)], 1.6, m["engine"], sides=12))
+        add(tube(f"stack{side}", [(x, y0 + 9.3, STACK_Z), (x, ey - 2.5, STACK_Z), (x, ey, ez)], 1.6, m["engine"], sides=12))
         add(cylinder(f"stack_foot{side}", (x, y0 + 10.2, STACK_Z), 2.3, 1.4, m["steel"], axis="y", segments=14, bevel=0.2))
         add(cylinder(f"shield{side}", (x, 33, STACK_Z), 2.1, 12, m["steel"], axis="y", segments=16, bevel=0.2))
         for k, y in enumerate((29.0, 33.0, 37.0)):
@@ -691,7 +694,7 @@ def build_engine_ship(m):
         add(box(f"funnel_base{side}", (fa - 0.4, y0 + 9.5, za - 0.4), (fb + 0.4, y0 + 11.5, zb + 0.4), m["steel"], 0.6))
         add(box(f"funnel_ring{side}", (fa - 0.12, 43.0, za - 0.12), (fb + 0.12, 48.0, zb + 0.12), m["paint2"], 1.3))
         add(box(f"funnel_cowl{side}", (fa - 0.5, 50.8, za - 0.5), (fb + 0.5, 52.2, zb + 0.5), m["engine"], 0.5))
-        for k, y in enumerate((24.0, 33.0)):
+        for k, y in enumerate((24.15, 33.0)):   # clear of the stack's wall bracket at 24
             add(box(f"funnel_band{side}{k}", (fa - 0.15, y, za - 0.15), (fb + 0.15, y + 0.7, zb + 0.15), m["steel"], 0.2))
         slats(add, f"funnel_louvre{side}", "x", fb if side > 0 else fa, side, STACK_Z - 2.6, STACK_Z + 2.6, 13.0 + y0, 19.0 + y0, m["steel"], 1.1)
         for k, y in enumerate((30.0, 38.0)):
@@ -726,10 +729,10 @@ def build_ramp(m):
         parts.append(box(f"tread{i}", (x - 9, 0, -RAMP_L + 6), (x + 9, 0.08, -2), m["plate"], 0))
     parts.append(box("tread_mid", (-18.5, 0, -RAMP_L + 6), (18.5, 0.06, -2), m["white"], 0))
     for side in (-1, 1):
-        parts.append(box(f"beam{side}", (side * half - 1.2, -2.5, -RAMP_L + 4), (side * half + 1.2, 0.6, 0), m["paint"], 0.3))
+        parts.append(box(f"beam{side}", (side * half - 1.2, -2.5, -RAMP_L + 4), (side * half + 1.2, 0.6, -0.1), m["paint"], 0.3))
         for i in range(8):
             z = -8 - 17 * i
-            parts.append(box(f"mark{side}{i}", (side * half - 1.25, 0.6, z - 4), (side * half + 1.25, 0.63, z + 4), m["yellow"], 0))
+            parts.append(box(f"mark{side}{i}", (side * half - 1.25, 0.6, z - 4), (side * half + 1.25, 0.68, z + 4), m["yellow"], 0))
     for i, x in enumerate((-36.0, -18.0, 0.0, 18.0, 36.0)):
         parts.append(box(f"stiff{i}", (x - 1.0, -2.5, -RAMP_L + 8), (x + 1.0, -1.5, -2), m["engine"], 0.1))
     for i in range(int((RAMP_L - 12) // 8) + 1):
@@ -762,9 +765,9 @@ def build_gate(m):
     parts.append(box("gate_bottom", (-half, 0, -GATE_T / 2), (half, 0.9, GATE_T / 2), m["steel"], 0.15))
     for i in range(bays + 1):
         x = -half + 1.0 + i * step
-        parts.append(box(f"gate_post{i}", (x - 0.6, 0, -GATE_T / 2), (x + 0.6, GATE_H, GATE_T / 2), m["steel"], 0.15))
+        parts.append(box(f"gate_post{i}", (x - 0.6, 0.9, -GATE_T / 2), (x + 0.6, GATE_H - 0.9, GATE_T / 2), m["steel"], 0.15))
     for i, x in enumerate((-30.0, 30.0)):
-        parts.append(box(f"gate_hazard{i}", (x - 8, 3.5, -1.02), (x + 8, 8.0, -0.95), m["yellow"], 0))
+        parts.append(box(f"gate_hazard{i}", (x - 8, 3.5, -1.08), (x + 8, 8.0, -0.95), m["yellow"], 0))
     return parts
 
 

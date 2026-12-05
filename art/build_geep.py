@@ -93,7 +93,7 @@ def tub(m, parts):
     the cowl and the rear panel."""
     add = parts.append
     arch = WHEEL_RADIUS + 0.8
-    zs = [COWL_Z, 3.6, 2.8, 2.0, 1.2, -1.0, -4.4, -5.1, -5.8, -6.2, -6.6] + [-WHEEL_Z + arch - arch / 8 * i for i in range(17)] + [BACK_Z]
+    zs = [COWL_Z, 3.6, 2.8, 2.0, 1.2, -1.0, -4.4, -5.1, -5.8, -6.6] + [-WHEEL_Z + arch - arch / 8 * i for i in range(17)] + [BACK_Z]
     zs = [z for z in zs if z >= BACK_Z]
     zs = sorted(set(round(z, 3) for z in zs), reverse=True)
     for side in (-1, 1):
@@ -110,7 +110,8 @@ def tub(m, parts):
                                  (side * (SIDE_X + 0.4), 1.9, BACK_Z + 2.4), (side * SIDE_X, 1.9, BACK_Z + 2.8)], 0.12, m["dark"]))
     add(box("back", (-SIDE_X, -2.6, BACK_Z - 0.3), (SIDE_X, RIM_Y, BACK_Z), m["paint"], 0.1))
     add(tube("back_rim", [(-SIDE_X + 0.15, RIM_Y + 0.1, BACK_Z - 0.15), (SIDE_X - 0.15, RIM_Y + 0.1, BACK_Z - 0.15)], 0.2, m["steel"]))
-    add(hull("cowl", [(x, y, z) for x in (-SIDE_X, SIDE_X) for (y, z) in ((-2.6, COWL_Z), (RIM_Y + 0.5, COWL_Z), (-2.6, 2.8), (RIM_Y + 0.5, 3.2))],
+    add(hull("cowl", [(x, y, z) for x in (-SIDE_X + 0.06, SIDE_X - 0.06)
+                      for (y, z) in ((-2.54, COWL_Z + 0.06), (RIM_Y + 0.5, COWL_Z + 0.06), (-2.54, 2.8), (RIM_Y + 0.5, 3.2))],
              m["paint"], 0.15))
 
 
@@ -168,7 +169,7 @@ def front(m, parts):
 def grille(m, add):
     """The grille: a dark panel behind nine tall slots between steel bars, a headlamp in each upper corner, a parking lamp under each."""
     z0, z1, top, bottom, edge, slots = NOSE_Z, NOSE_Z + 0.5, 3.8, -1.6, 2.9, 9
-    add(box("grille_back", (-edge, bottom, z0 - 0.4), (edge, top, z0), m["dark"], 0.05))
+    add(box("grille_back", (-edge, bottom, z0 - 0.4), (edge, top, z0 + 0.06), m["dark"], 0.05))
     for side in (-1, 1):
         a, b = sorted((side * edge, side * 4.4))
         add(hull(f"grille_side{side}", [(x, y, z) for z in (z0, z1) for (x, y) in ((a, bottom), (b, bottom), (a, top), (b, top))], m["steel"], 0.08))
@@ -177,7 +178,7 @@ def grille(m, add):
     pitch = 2 * edge / slots
     for i in range(slots + 1):
         x = -edge + i * pitch
-        add(tube(f"bar{i}", [(x, bottom, z1 - 0.15), (x, top, z1 - 0.15)], 0.15, m["steel"]))
+        add(tube(f"bar{i}", [(x, bottom + 0.05, z1 - 0.22), (x, top - 0.05, z1 - 0.22)], 0.15, m["steel"]))
     for side in (-1, 1):
         x = side * 3.65
         add(torus(f"lamp_ring{side}", (x, 2.5, z1 + 0.05), 0.75, 0.13, m["steel"], axis="z", segments=20))
@@ -188,7 +189,7 @@ def grille(m, add):
 
 def cockpit(m, add):
     """The dash with its gauges, the steering wheel on the centreline and the one seat in the middle of the tub."""
-    add(box("dash", (-SIDE_X + 0.3, 1.4, 2.6), (SIDE_X - 0.3, 3.4, 3.4), m["steel"], 0.15))
+    add(box("dash", (-SIDE_X + 0.3, 1.4, 2.6), (SIDE_X - 0.3, 3.46, 3.4), m["steel"], 0.15))
     for i, x in enumerate((-1.6, 1.6, 3.2)):
         add(cylinder(f"gauge{i}", (x, 2.5, 2.55), 0.5, 0.15, m["dark"], axis="z", segments=14, bevel=0.03))
     # The wheel's rim leans its top back toward the driver (its plane's normal is (0, 0.57, 0.82): up and forward); the column comes up to its
@@ -240,7 +241,7 @@ def rear(m, add):
     add(cylinder("spare_disc", (2.6, 0.8, sz - WHEEL_WIDTH / 2 + 0.22), 1.35, 0.3, m["patch"], axis="z", segments=20, bevel=0.1))
     add(cylinder("spare_hub", (2.6, 0.8, sz - WHEEL_WIDTH / 2), 0.65, 0.6, m["dark"], axis="z", segments=10, bevel=0.1))
     add(box("can", (-5.6, -1.8, BACK_Z - 1.8), (-3.2, 3.4, BACK_Z - 0.3), m["patch"], 0.2))
-    add(box("can_bracket", (-5.8, -2.0, BACK_Z - 1.0), (-3.0, -1.6, BACK_Z - 0.3), m["dark"], 0.05))
+    add(box("can_bracket", (-5.8, -2.0, BACK_Z - 1.0), (-3.0, -1.6, BACK_Z - 0.2), m["dark"], 0.05))
     for i, x in enumerate((-5.0, -4.4, -3.8)):
         add(tube(f"can_handle{i}", [(x, 3.4, BACK_Z - 1.4), (x, 3.9, BACK_Z - 1.05), (x, 3.4, BACK_Z - 0.7)], 0.08, m["patch"]))
     for side in (-1, 1):
@@ -265,19 +266,20 @@ def fittings(m, add):
     add(tube("screen_mid", [(0, y, COWL_Z + 0.5), (0, y, NOSE_Z - 0.9)], 0.11, m["steel"]))
     for side in (-1, 1):
         add(box(f"screen_block{side}", (side * 3.4 - 0.4, 3.9, NOSE_Z - 1.6), (side * 3.4 + 0.4, y - 0.1, NOSE_Z - 0.9), m["rubber"], 0.08))
-        add(box(f"screen_hinge{side}", (side * 4.0 - 0.3, 3.5, COWL_Z - 0.1), (side * 4.0 + 0.3, y + 0.15, COWL_Z + 0.7), m["dark"], 0.06))
+        add(box(f"screen_hinge{side}", (side * 4.0 - 0.3, 3.5, COWL_Z - 0.1), (side * 4.0 + 0.3, y + 0.22, COWL_Z + 0.7), m["dark"], 0.06))
         add(tube(f"screen_strap{side}", [(side * 2.0, 3.9, NOSE_Z - 2.6), (side * 2.0, y + 0.2, NOSE_Z - 2.3), (side * 2.0, y + 0.2, NOSE_Z - 1.2)], 0.07,
                  m["leather"]))
 
     # The roll hoop behind the seat, from the tub's floor up past its rim, braced back to the wheel wells; a gusset in each corner.
     hz, top, hx = -6.15, 9.6, 5.0
-    add(tube("hoop", [(-5.6, FLOOR_Y, hz), (-5.6, 5.5, hz), (-hx + 0.9, top, hz), (hx - 0.9, top, hz), (5.6, 5.5, hz), (5.6, FLOOR_Y, hz)], 0.28,
+    add(tube("hoop", [(-5.6, FLOOR_Y + 0.08, hz), (-5.6, 5.5, hz), (-hx + 0.9, top, hz), (hx - 0.9, top, hz), (5.6, 5.5, hz),
+                      (5.6, FLOOR_Y + 0.08, hz)], 0.28,
              m["steel"], sides=12))
     for side in (-1, 1):
         add(tube(f"hoop_stay{side}", [(side * 5.55, 6.4, hz - 0.1), (side * 5.4, 2.9, BACK_Z + 0.7)], 0.2, m["steel"]))
         add(hull(f"hoop_gusset{side}", [(side * 5.6, 5.7, hz), (side * 5.6, 7.6, hz), (side * 4.3, top - 0.1, hz), (side * 5.6, 5.7, hz - 0.12),
                                         (side * 5.6, 7.6, hz - 0.12), (side * 4.3, top - 0.1, hz - 0.12)], m["rust"], 0.02))
-        add(box(f"hoop_foot{side}", (side * 5.6 - 0.6, FLOOR_Y, hz - 0.6), (side * 5.6 + 0.6, FLOOR_Y + 0.15, hz + 0.6), m["steel"], 0.04))
+        add(box(f"hoop_foot{side}", (side * 5.6 - 0.6, FLOOR_Y - 0.04, hz - 0.6), (side * 5.6 + 0.6, FLOOR_Y + 0.15, hz + 0.6), m["steel"], 0.04))
     # The spotlight on the hoop's left corner, turned ahead, and the aerial on its right with a rag for a pennant.
     sx = -3.2
     add(tube("spot_arm", [(sx, top, hz), (sx, top + 0.9, hz + 0.2)], 0.12, m["dark"]))
@@ -325,7 +327,7 @@ def fittings(m, add):
     add(hull("axe_head", [(xx, yy, zz) for xx in (ax - 0.12, ax + 0.12) for (yy, zz) in ((0.75, 1.0), (0.75, 1.8), (-0.65, 0.8), (-0.75, 1.9))],
              m["dark"], 0.03))
     for z in (-3.0, -0.6):
-        add(box(f"tool_clip{z}", (ax - 0.2, -0.85, z - 0.2), (-SIDE_X + 0.05, 0.55, z + 0.2), m["steel"], 0.03))
+        add(box(f"tool_clip{z}", (ax - 0.2, -0.85, z - 0.2), (-SIDE_X + 0.1, 0.55, z + 0.2), m["steel"], 0.03))
 
     # A canvas water bag hung on the right side's rear quarter.
     add(box("waterbag", (SIDE_X + 0.05, -1.2, -9.4), (SIDE_X + 0.9, 1.0, -7.6), m["canvas"], 0.35))

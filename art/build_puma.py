@@ -133,7 +133,7 @@ def front(m, parts):
     for side in (-1, 1):
         add(cylinder(f"pin{side}", (side * 6.6, BELT_Y + 0.05, NOSE_Z - 1.6), 0.3, 0.2, m["chrome"], axis="y", segments=10, bevel=0.03))
     add(box("cowl_vent", (-7.6, BELT_Y - 0.1, COWL_Z - 0.6), (7.6, BELT_Y + 0.25, COWL_Z + 0.4), m["dark"], 0.05))
-    add(box("bay", (-6.0, -2.6, COWL_Z), (6.0, BELT_Y - 0.4, NOSE_Z - 0.4), m["dark"], 0.2))
+    add(box("bay", (-6.0, -2.6, COWL_Z), (6.0, BELT_Y - 0.4, NOSE_Z - 0.5), m["dark"], 0.2))
 
     grille(m, add)
     bz = NOSE_Z + 1.3
@@ -149,12 +149,13 @@ def grille(m, add):
     """The full-width grille: a heavy steel surround, a dark mesh of horizontal bars, a centre post, and a round headlamp in each end."""
     z0, z1, top, bottom, edge = NOSE_Z - 0.4, NOSE_Z + 0.4, BELT_Y - 0.6, -1.3, SIDE_X - 0.3
     add(box("grille_back", (-edge, bottom, z0 - 0.3), (edge, top, z0), m["dark"], 0.05))
-    add(box("surround_top", (-edge, top - 0.45, z0), (edge, top, z1), m["chrome"], 0.12))
-    add(box("surround_bottom", (-edge, bottom, z0), (edge, bottom + 0.45, z1), m["chrome"], 0.12))
+    add(box("surround_top", (-edge + 0.06, top - 0.45, z0 + 0.06), (edge - 0.06, top, z1), m["chrome"], 0.12))
+    add(box("surround_bottom", (-edge + 0.06, bottom, z0 + 0.06), (edge - 0.06, bottom + 0.45, z1), m["chrome"], 0.12))
     for side in (-1, 1):
-        a, b = sorted((side * (edge - 0.5), side * edge))
-        add(box(f"surround{side}", (a, bottom, z0), (b, top, z1), m["chrome"], 0.12))
-    add(box("post", (-0.35, bottom, z0), (0.35, top, z1 - 0.1), m["chrome"], 0.08))
+        # The side bars lap over the ends of the top and bottom ones.
+        a, b = sorted((side * (edge - 0.5), side * (edge + 0.05)))
+        add(box(f"surround{side}", (a, bottom - 0.05, z0), (b, top + 0.05, z1 + 0.05), m["chrome"], 0.12))
+    add(box("post", (-0.35, bottom + 0.06, z0), (0.35, top - 0.06, z1 - 0.1), m["chrome"], 0.08))
     for i in range(6):
         y = bottom + 0.6 + i * (top - bottom - 1.1) / 5
         add(tube(f"bar{i}", [(-edge + 0.5, y, z1 - 0.3), (edge - 0.5, y, z1 - 0.3)], 0.09, m["steel"]))
@@ -197,7 +198,7 @@ def cab(m, parts):
     for side in (-1, 1):
         add(tube(f"window_bar{side}", [(side * 2.5, BELT_Y + 1.6, CAB_BACK - 0.15), (side * 2.5, ROOF_Y - 1.6, CAB_BACK - 0.15)], 0.12, m["dark"]))
     add(box("floor", (-SIDE_X + 0.4, -2.9, CAB_BACK), (SIDE_X - 0.4, FLOOR_Y, COWL_Z), m["plate"], 0.1))
-    add(box("firewall", (-SIDE_X + 0.4, FLOOR_Y, COWL_Z - 0.4), (SIDE_X - 0.4, BELT_Y, COWL_Z), m["dark"], 0.05))
+    add(box("firewall", (-SIDE_X + 0.4, FLOOR_Y, COWL_Z - 0.34), (SIDE_X - 0.4, BELT_Y - 0.06, COWL_Z), m["dark"], 0.05))
 
     add(box("dash", (-SIDE_X + 0.4, 1.6, COWL_Z - 2.2), (SIDE_X - 0.4, BELT_Y + 0.2, COWL_Z - 0.4), m["dark"], 0.2))
     dx = SEATS[0]
@@ -345,15 +346,15 @@ def build_turret(m):
     add(cylinder("ring", (0, y - 0.35, z), 1.9, 0.7, m["steel"], axis="y", segments=20, bevel=0.15))
     gz = GUNNER_Z
     add(box("stool", (-1.6, BED_FLOOR + 1.2, gz - 1.6), (1.6, 1.0, gz + 1.6), m["leather"], 0.3))
-    add(tube("stool_post", [(0, BED_FLOOR, gz), (0, BED_FLOOR + 1.2, gz)], 0.35, m["dark"]))
+    add(tube("stool_post", [(0, BED_FLOOR + 0.1, gz), (0, BED_FLOOR + 1.2, gz)], 0.35, m["dark"]))
     add(cylinder("stool_foot", (0, BED_FLOOR + 0.1, gz), 1.2, 0.2, m["steel"], axis="y", segments=12, bevel=0.05))
     # Bolt crates against the tailgate and the headboard's corner, a bundle of bolts on the left wheel well.
     add(box("crate0", (-7.8, BED_FLOOR, BED_BACK + 0.3), (-3.6, BED_FLOOR + 2.6, BED_BACK + 3.4), m["wood"], 0.12))
     add(box("crate1", (-7.4, BED_FLOOR + 2.6, BED_BACK + 0.5), (-4.2, BED_FLOOR + 4.4, BED_BACK + 3.0), m["salvage"], 0.12))
     add(box("crate2", (3.8, BED_FLOOR, BED_BACK + 0.3), (7.8, BED_FLOOR + 2.2, BED_BACK + 3.2), m["wood"], 0.12))
     add(box("crate3", (4.6, BED_FLOOR, BED_FRONT - 3.2), (7.8, BED_FLOOR + 2.4, BED_FRONT - 0.3), m["patch"], 0.12))
-    for i, (dy, dz) in enumerate(((0.0, -0.35), (0.0, 0.35), (0.55, 0.0))):
-        add(cylinder(f"bolts{i}", (-7.2, 2.2 + dy, REAR_Z + dz), 0.3, 7.0, m["wood"], axis="z", segments=8, bevel=0.05))
+    for i, (dy, dx) in enumerate(((0.0, -0.35), (0.0, 0.35), (0.55, 0.0))):
+        add(cylinder(f"bolts{i}", (-7.2 + dx, 2.2 + dy, REAR_Z), 0.3, 7.0, m["wood"], axis="z", segments=8, bevel=0.05))
     for dz in (-2.4, 2.4):
         add(torus(f"bolt_tie{dz}", (-7.2, 2.4, REAR_Z + dz), 0.75, 0.08, m["dark"], axis="z", segments=12))
     return parts
@@ -377,7 +378,7 @@ def build_engine(m, turbo):
     for i in range(5):
         add(box(f"blower_rib{i}", (-1.7, y - 0.1, z - 1.9 + i * 0.8), (1.7, y + 1.4, z - 1.7 + i * 0.8), m["chrome"], 0.03))
     add(cylinder("blower_pulley", (0, y + 0.6, z + 1.9), 0.9, 0.4, m["dark"], axis="z", segments=16, bevel=0.05))
-    add(cylinder("crank_pulley", (0, BELT_Y + 0.9, z + 1.9), 0.6, 0.4, m["dark"], axis="z", segments=14, bevel=0.05))
+    add(cylinder("crank_pulley", (0, BELT_Y + 0.9, z + 1.9), 0.6, 0.5, m["dark"], axis="z", segments=14, bevel=0.05))
     for sx in (-1, 1):
         add(tube(f"belt{sx}", [(sx * 0.75, y + 0.6, z + 1.9), (sx * 0.5, BELT_Y + 0.9, z + 1.9)], 0.1, m["rubber"], sides=4))
     add(box("hat", (-1.5, y + 1.5, z - 1.8), (1.5, y + 2.0, z + 1.0), m["patch"], 0.1))

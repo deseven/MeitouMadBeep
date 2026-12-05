@@ -55,9 +55,11 @@ def build_body(m):
     parts.extend(HULL.boards("floor", STERN_DECK_Z, BOW_DECK_Z, FLOOR, m["deck"]))
     parts.extend(HULL.boards("stern_deck", STERN + 0.8, STERN_DECK_Z, SEAT_TOP, m["deck"]))
     parts.extend(HULL.boards("bow_deck", BOW_DECK_Z, BOW - 0.8, BOW_DECK, m["deck"]))
-    for name, z, top in (("stern_bulkhead", STERN_DECK_Z, SEAT_TOP), ("bow_bulkhead", BOW_DECK_Z - 0.4, BOW_DECK)):
-        w = HULL.half(z, FLOOR) - 0.3
-        add(box(name, (-w, FLOOR - 0.3, z), (w, top - 0.3, z + 0.4), m["post"], 0.05))
+    # Each a little under its deck, past the floor boards' end.
+    for name, za, zb, top in (("stern_bulkhead", STERN_DECK_Z - 0.05, STERN_DECK_Z + 0.4, SEAT_TOP),
+                              ("bow_bulkhead", BOW_DECK_Z - 0.4, BOW_DECK_Z + 0.05, BOW_DECK)):
+        w = HULL.half(za, FLOOR) - 0.3
+        add(box(name, (-w, FLOOR - 0.3, za), (w, top - 0.3, zb), m["post"], 0.05))
     for side in (-1, 1):
         add(HULL.rail(f"strake{side}", m["post"], 0.4, side=side, lift=-0.2, inset=-0.2))
         # The eye painted either side of the bow.
@@ -126,7 +128,7 @@ def stern(m, add):
     helmsman's hand, the exhaust turned up and back to EXHAUST_END, a fuel drum; the helmsman's mat on the deck's edge."""
     add(box("helm_mat", (-2.6, SEAT_TOP - 0.05, HELM_Z - 2.0), (2.6, SEAT_TOP + 0.2, HELM_Z + 1.4), m["mat"], 0.08))
     px, py, pz = PIVOT
-    add(tube("pivot", [(0, SEAT_TOP, pz), PIVOT], 0.55, m["dark"]))
+    add(tube("pivot", [(0, SEAT_TOP + 0.1, pz), PIVOT], 0.55, m["dark"]))
     add(box("pivot_foot", (-1.6, SEAT_TOP, pz - 1.6), (1.6, SEAT_TOP + 0.4, pz + 1.6), m["steel"], 0.08))
     add(box("cradle", (-1.4, py, pz - 3.6), (1.4, py + 0.5, pz + 3.6), m["steel"], 0.08))
     add(box("block", (-2.0, py + 0.5, pz - 3.4), (2.0, py + 4.3, pz + 3.2), m["rust"], 0.3))
@@ -215,7 +217,7 @@ def build_turret(m):
     for i, x in enumerate((-5.2, 5.2)):
         add(box(f"ammo{i}", (x - 1.4, FLOOR, tz + 1.0), (x + 1.4, FLOOR + 2.2, tz + 5.0), m["red"] if i else m["paint"], 0.1))
     w = HULL.half(BOW_DECK_Z, BOW_DECK + 2) - 0.2
-    add(box("shield", (-w, BOW_DECK - 0.4, BOW_DECK_Z - 0.2), (w, BOW_DECK + 3.4, BOW_DECK_Z + 0.2), m["rust"], 0.08))
+    add(box("shield", (-w, BOW_DECK - 0.5, BOW_DECK_Z - 0.2), (w, BOW_DECK + 3.4, BOW_DECK_Z + 0.2), m["rust"], 0.08))
     return parts
 
 

@@ -93,7 +93,7 @@ def hull_fittings(m, add):
             add(cylinder(f"port{side}{i}", (side * (HULL.side(z, 15.0) + 0.05), 15.0, z), 0.9, 0.3, m["dark"], axis="x", segments=12, bevel=0.05))
         x = side * (HULL.side(92.0, 14.0) + 0.3)
         add(box(f"anchor{side}", (x - 0.4, 10.0, 90.0), (x + 0.4, 16.5, 91.2), m["dark"], 0.1))
-        add(box(f"anchor_fluke{side}", (x - 0.4, 9.4, 88.2), (x + 0.4, 10.6, 93.0), m["dark"], 0.2))
+        add(box(f"anchor_fluke{side}", (x - 0.5, 9.4, 88.2), (x + 0.5, 10.6, 93.0), m["dark"], 0.2))
         for i, z in enumerate((-80.0, -30.0, 20.0)):
             fender(add, f"fender{side}{i}", (side * (HULL.side(z, 6.5) + 1.7), 6.5, z), m, radius=2.8)
         rail = [(side * (HULL.beam(z) - 1.2), 12.0, z) for z in HULL.zs() if z <= BREAK - 2]
@@ -116,7 +116,7 @@ def bridge(m, add):
     frames, its door at the back) with the helm, the helmsman's chair and a bench; a wing either side with a lookout's chair; on the roof the
     searchlight, the horns and the mast."""
     x0, x1, z0, z1 = BRIDGE
-    add(box("bridge_base", (x0, DECK - 0.3, z0), (x1, FC, z1), m["grey"], 0.2))
+    add(box("bridge_base", (x0, DECK - 0.3, z0), (x1, FC, z1 - 0.06), m["grey"], 0.2))
     add(box("bridge_door", (-2.6, DECK, z0 - 0.15), (2.6, FC - 0.8, z0 + 0.1), m["galv"], 0.06))
     for side in (-1, 1):
         add(cylinder(f"base_port{side}", (side * (x1 + 0.05), DECK + 4.2, 26.0), 0.9, 0.3, m["dark"], axis="x", segments=12, bevel=0.05))
@@ -125,7 +125,7 @@ def bridge(m, add):
     hub = (0.0, FC + 8.6, 35.4)
     add(box("helm_stand", (-1.2, FC, 35.6), (1.2, FC + 7.6, 37.4), m["rust"], 0.2))
     add(torus("wheel", hub, 2.6, 0.22, m["post"], axis="z"))
-    for i in range(4):
+    for i in range(2):
         a = math.pi / 4 + math.pi / 2 * i
         add(tube(f"spoke{i}", [(-math.cos(a) * 3.1, hub[1] - math.sin(a) * 3.1, hub[2]), (math.cos(a) * 3.1, hub[1] + math.sin(a) * 3.1, hub[2])],
                  0.1, m["post"]))
@@ -141,7 +141,8 @@ def bridge(m, add):
             add(tube(f"wing_brace{side}{i}", [(side * 24.0, FC - 0.5, z), (side * (x1 + 0.2), DECK + 2.0, z)], 0.3, m["steel"]))
         edge = [(side * x1, FC, 20.4), (side * 24.2, FC, 20.4), (side * 24.2, FC, 37.6)]
         rails(add, f"wing_rail{side}", edge, m, height=8.0, every=9.0)
-        add(box(f"wing_dodger{side}", (side * 24.2 - 0.15, FC, 30.0), (side * 24.2 + 0.15, FC + 8.0, 37.6), m["canvas"], 0.05))
+        # Inside the rail, clear of its stanchions' and wires' faces.
+        add(box(f"wing_dodger{side}", (side * 23.78 - 0.15, FC - 0.05, 30.0), (side * 23.78 + 0.15, FC + 8.0, 37.6), m["canvas"], 0.05))
         chair(add, f"wing_chair{side}", side * WING[0], WING[1], FC, m)
         add(torus(f"lifering{side}", (side * (x1 + 0.5), FC + 5.0, 14.0), 2.0, 0.5, m["red"], axis="x", segments=16))
     roof(m, add)
@@ -214,7 +215,7 @@ def foredeck(m, add):
 
 def bed(add, name, x0, x1, z0, z1, floor, mat):
     """A thin plate an attachment stands on."""
-    add(box(name, (x0, floor, z0), (x1, floor + 0.25, z1), mat, 0.05))
+    add(box(name, (x0, floor - 0.1, z0), (x1, floor + 0.25, z1), mat, 0.05))
 
 
 def build_aft_cabin(m):
@@ -225,7 +226,7 @@ def build_aft_cabin(m):
     x0, x1, z0, z1 = CABIN
     top = DECK + 18.5
     house(add, "cabin", x0, x1, z0, z1, DECK, DECK + 8.4, DECK + 15.4, top, 2, 5, m["galv"], m["grey"], door=(-3.0, 3.0))
-    bed(add, "cabin_floor", x0, x1, z0, z1, DECK, m["plate"])
+    bed(add, "cabin_floor", x0 + 0.4, x1 - 0.4, z0 + 0.4, z1 - 0.4, DECK, m["plate"])
     for r, z in enumerate(CABIN_ROWS):
         for side in (-1, 1):
             a, b = sorted((side * 2.6, side * 11.8))
@@ -307,10 +308,10 @@ def build_fore_turrets(m):
     parts = []
     add = parts.append
     (bx, _, bz), _, _ = FORE_TURRETS[0]
-    add(cylinder("bandstand", (bx, (FC + BANDSTAND) / 2, bz + 2.0), 10.5, BANDSTAND - FC, m["grey"], axis="y", segments=20, bevel=0.2))
+    add(cylinder("bandstand", (bx, (FC + BANDSTAND) / 2 - 0.05, bz + 2.0), 10.5, BANDSTAND - FC - 0.1, m["grey"], axis="y", segments=20, bevel=0.2))
     add(cylinder("bandstand_top", (bx, BANDSTAND - 0.1, bz + 2.0), 10.2, 0.25, m["plate"], axis="y", segments=20, bevel=0.05))
     for i in range(3):
-        add(box(f"bandstand_step{i}", (-3.0, FC, bz - 9.2 - 1.6 * (2 - i)), (3.0, FC + 1.6 * (i + 1), bz - 8.2), m["plate"], 0.05))
+        add(box(f"bandstand_step{i}", (-3.0, FC + 1.6 * i, bz - 9.2 - 1.6 * (2 - i)), (3.0, FC + 1.6 * (i + 1), bz - 8.2), m["plate"], 0.05))
     (x, y, z), floor, yaw = FORE_TURRETS[0]
     turret_tub(add, "fore_tub0", (x, y, z + 2.0 - 2.0), floor, m, radius=7.6, gap=yaw + math.pi)
     gx, _, gz = gunner(FORE_TURRETS[0])

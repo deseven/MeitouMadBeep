@@ -213,19 +213,19 @@ def coilover(add, name, top, bottom, m):
     lerp = lambda t: tuple(a + (b - a) * t for a, b in zip(top, bottom))
     add(tube(f"{name}_rod", [top, bottom], 0.16, m["steel"], sides=6))
     add(tube(f"{name}_spring", [lerp(0.12), lerp(0.8)], 0.42, m["patch"], sides=8))
-    add(tube(f"{name}_body", [lerp(0.0), lerp(0.22)], 0.3, m["dark"], sides=8))
+    add(tube(f"{name}_body", [lerp(-0.02), lerp(0.22)], 0.3, m["dark"], sides=8))
 
 
 def floor(m, add):
     """The chequer-plate floor from the dash to the engine, a foot well sunk into it before each front seat (the riders' feet rest under the
     floor's level) with the driveshaft's tunnel between them, and the firewall."""
     add(box("floor", (-7.2, -2.4, BAY_BACK - 0.3), (7.2, FLOOR_Y, 7.6), m["plate"], 0.05))
-    add(box("floor_back", (-5.8, -2.4, -19.0), (5.8, FLOOR_Y, BAY_BACK - 0.3), m["plate"], 0.05))
+    add(box("floor_back", (-5.8, -2.4, -18.94), (5.8, FLOOR_Y, BAY_BACK - 0.3), m["plate"], 0.05))
     add(box("tunnel", (-0.8, -2.4, 7.6), (0.8, FLOOR_Y, DASH_Z), m["plate"], 0.05))
     for side in (-1, 1):
         x0, x1 = sorted((side * 0.8, side * 6.3))
         add(box(f"sill{side}", (min(side * 6.3, side * 7.2), -2.4, 7.6), (max(side * 6.3, side * 7.2), FLOOR_Y, DASH_Z), m["plate"], 0.05))
-        add(box(f"well_floor{side}", (x0, -4.9, 7.6), (x1, -4.65, DASH_Z), m["dark"], 0.05))
+        add(box(f"well_floor{side}", (x0 + 0.05, -4.84, 7.6), (x1 - 0.05, -4.65, DASH_Z), m["dark"], 0.05))
         add(box(f"well_back{side}", (x0, -4.9, 7.5), (x1, -2.2, 7.7), m["dark"], 0.04))
         add(box(f"well_front{side}", (x0, -4.9, DASH_Z - 0.1), (x1, -2.2, DASH_Z + 0.1), m["dark"], 0.04))
         for k, x in enumerate((x0, x1)):
@@ -426,7 +426,7 @@ def bay(m, add):
         plate(add, f"bay_side{side}", (x0, -2.2, BAY_BACK), (x1, 2.3, HOOP_Z - 0.6), m["salvage"] if side < 0 else m["patch"], "x")
         add(tube(f"bay_post{side}", [(side * 7.3, -2, -8.0), (side * 7.3, 2.5, -8.0)], 0.25, m["steel"], sides=6))
     add(box("bulkhead", (-7.2, FLOOR_Y, BAY_BACK - 0.3), (7.2, 3.0, BAY_BACK), m["steel"], 0.08))
-    add(tube("bulkhead_top", [(-7.2, 3.0, BAY_BACK - 0.15), (7.2, 3.0, BAY_BACK - 0.15)], 0.3, m["steel"], sides=6))
+    add(tube("bulkhead_top", [(-7.26, 3.0, BAY_BACK - 0.15), (7.26, 3.0, BAY_BACK - 0.15)], 0.3, m["steel"], sides=6))
     plate(add, "bulkhead_patch", (-5.6, -1.2, BAY_BACK - 0.02), (-1.2, 2.0, BAY_BACK + 0.1), m["rust"], "z")
 
 
@@ -436,7 +436,7 @@ def engine(m, add):
     are the picked engine's own mesh (build_single, build_twin, build_blower)."""
     z = ENGINE_Z
     add(box("gearbox", (-1.5, -3.5, z - 1.6), (1.5, -1.2, z + 2.6), m["engine"], 0.3))
-    add(box("sump", (-2.4, -2.0, z - 1.7), (2.4, 0.2, z + 1.7), m["engine"], 0.3))
+    add(box("sump", (-2.34, -2.0, z - 1.7), (2.34, 0.2, z + 1.7), m["engine"], 0.3))
     add(cylinder("crankcase", (0, 0.3, z), 1.7, 4.8, m["engine"], axis="x", segments=16, bevel=0.25))
     add(box("deck", (-2.3, 1.3, z - 1.25), (2.3, 1.9, z + 1.25), m["engine"], 0.1))
     add(cylinder("fan_cowl", (-2.8, 0.3, z), 2.0, 0.7, m["steel"], axis="x", segments=18, bevel=0.15))
@@ -455,7 +455,7 @@ def barrel(add, m, name, x, half, top, lead=True):
     """An air-cooled cylinder at x across on the crankcase's deck: the barrel in its fins (half wide and deep), its finned head up to
     top, and with lead the plug in the head with its lead to the coil."""
     z = ENGINE_Z
-    add(cylinder(f"{name}_barrel", (x, (1.6 + top) / 2, z), half - 0.3, top - 1.6, m["engine"], axis="y", segments=12, bevel=0.0))
+    add(cylinder(f"{name}_barrel", (x, (1.5 + top) / 2, z), half - 0.3, top - 1.7, m["engine"], axis="y", segments=12, bevel=0.0))
     count = int((top - 2.5) / 0.4)
     for i in range(count):
         y = 1.9 + 0.4 * i
@@ -514,7 +514,7 @@ def build_blower(m):
     twin(add, m, carbs=False)
     z, y = ENGINE_Z + 0.2, 6.25
     for i, dz in enumerate((-0.6, 0.6)):
-        add(cylinder(f"lobe{i}", (0, y, z + dz), 0.8, 3.4, m["blower"], axis="x", segments=12, bevel=0.1))
+        add(cylinder(f"lobe{i}", (0, y, z + dz), 0.8, 3.3 + 0.2 * i, m["blower"], axis="x", segments=12, bevel=0.1))
     add(box("case", (-1.7, y - 0.5, z - 0.6), (1.7, y + 0.5, z + 0.6), m["blower"], 0.05))
     for i in range(6):
         x = -1.5 + 0.6 * i
@@ -534,12 +534,12 @@ def build_blower(m):
                                                                              (1.25, y + 1.65, z + 1.3))], m["patch"], 0.06))
     add(box("scoop_mouth", (-1.05, y + 1.12, z + 1.28), (1.05, y + 1.55, z + 1.36), m["dark"], 0.0))
     for i, x in enumerate((-0.55, 0.0, 0.55)):
-        add(box(f"scoop_blade{i}", (x - 0.05, y + 1.12, z + 1.3), (x + 0.05, y + 1.55, z + 1.42), m["steel"], 0.0))
+        add(box(f"scoop_blade{i}", (x - 0.05, y + 1.06, z + 1.2), (x + 0.05, y + 1.61, z + 1.42), m["steel"], 0.0))
     add(tube("blower_fuel", [(0.9, y + 1.2, z - 0.9), (2.4, 5.6, z + 1.6), (3.0, 2.8, BAY_BACK - 0.6)], 0.06, m["rubber_flat"], sides=4))
     # The drive: a pulley on the blower's shaft and one on the crank outside the fan's cowl, a belt round both.
     px, crank = -3.7, (0.3, ENGINE_Z)
-    add(tube("blower_shaft", [(-1.7, y, z), (px - 0.25, y, z)], 0.18, m["steel"], sides=6))
-    add(tube("crank_shaft", [(-3.2, crank[0], crank[1]), (px - 0.25, crank[0], crank[1])], 0.2, m["steel"], sides=6))
+    add(tube("blower_shaft", [(-1.7, y, z), (px - 0.32, y, z)], 0.18, m["steel"], sides=6))
+    add(tube("crank_shaft", [(-3.2, crank[0], crank[1]), (px - 0.32, crank[0], crank[1])], 0.2, m["steel"], sides=6))
     add(cylinder("blower_pulley", (px, y, z), 0.75, 0.45, m["steel"], axis="x", segments=12, bevel=0.06))
     add(cylinder("crank_pulley", (px, crank[0], crank[1]), 1.0, 0.45, m["steel"], axis="x", segments=12, bevel=0.06))
     for i, (r0, r1) in enumerate(((1.0, 0.75), (-1.0, -0.75))):
@@ -642,13 +642,13 @@ def build_gunmount(m):
     add = parts.append
     seat("gunner", 0.0, BAY_SEAT_Z, m, add)
     x, y0, y1, z0, z1 = 5.2, 3.5, HOUSING_TOP, -20.3, BAY_BACK
-    add(box("housing", (-x + 0.1, y0, z0 + 0.1), (x - 0.1, y1 - 0.1, z1 - 0.1), m["dark"], 0.1))
+    add(box("housing", (-x + 0.1, y0 + 0.05, z0 + 0.1), (x - 0.1, y1 - 0.1, z1 - 0.1), m["dark"], 0.1))
     add(box("housing_top", (-x - 0.2, y1 - 0.25, z0 - 0.2), (x + 0.2, y1, z1), m["plate"], 0.06))
     for side in (-1, 1):
         a, b = sorted((side * (x - 0.05), side * (x + 0.12)))
         plate(add, f"armour_a{side}", (a, y0 - 0.5, z0), (b, y1 - 0.4, -17.6), m["dark_plate"] if side < 0 else m["steel"], "x")
         plate(add, f"armour_b{side}", (a, y0, -17.4), (b, y1 - 0.4, z1 - 0.1), m["salvage"] if side < 0 else m["patch"], "x")
-        add(box(f"slit{side}", (side * (x + 0.1) - 0.04, 6.0, -16.6), (side * (x + 0.1) + 0.04, 6.4, -15.0), m["dark"], 0.0))
+        add(box(f"slit{side}", (side * (x + 0.14) - 0.04, 6.0, -16.6), (side * (x + 0.14) + 0.04, 6.4, -15.0), m["dark"], 0.0))
         for k, z in enumerate((z0 + 0.3, z1 - 0.6)):
             add(box(f"leg{side}{k}", (side * 4.9 - 0.25, FLOOR_Y, z - 0.25), (side * 4.9 + 0.25, y0 + 0.2, z + 0.25), m["steel"], 0.05))
     plate(add, "armour_back", (-x, y0 + 0.4, z0 - 0.15), (x, y1 - 0.4, z0 + 0.02), m["rust"], "z")

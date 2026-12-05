@@ -261,7 +261,8 @@ def engine(m, add):
     # The exhaust: a stub from each right cylinder into a pipe back along the bank, up and out to EXHAUST_END along EXHAUST_DIR.
     length = math.sqrt(sum(c * c for c in EXHAUST_DIR))
     before = tuple(EXHAUST_END[k] - 2.4 * EXHAUST_DIR[k] / length for k in range(3))
-    add(pipe("exhaust", [(3.3, -5.6, 9.6), (3.3, -5.7, 4.2), (2.7, -3.6, 2.2), before, EXHAUST_END], 0.34, m["rust"], 2))
+    # Short of the tip's end: their caps would share a plane.
+    add(pipe("exhaust", [(3.3, -5.6, 9.6), (3.3, -5.7, 4.2), (2.7, -3.6, 2.2), before, lerp(before, EXHAUST_END, 0.9)], 0.34, m["rust"], 2))
     add(sleeve("exhaust_tip", before, EXHAUST_END, 0.55, 1.0, 0.42, m["dark"]))
     for z in (4.6, 8.4):
         add(pipe(f"exhaust_stub{z}", [(3.3, -5.1, z), (3.3, -5.7, z - 0.2)], 0.25, m["rust"]))
@@ -374,18 +375,18 @@ def build_rotor(m, radius, chord):
         def at(r, c, dy, a=a):
             return turn((c, r * rise + dy, r), a)
 
-        def plank(name, r0, r1, c0, c1, t, mat, lift=0.0):
-            # Thick at the leading edge (-c), thin at the trailing one.
-            pts = [at(r, s * c, lift + e * (t / 2 if s < 0 else t / 5)) for r, c in ((r0, c0 / 2), (r1, c1 / 2)) for s in (-1, 1) for e in (-1, 1)]
+        def plank(name, r0, r1, c0, c1, t, mat, proud=0.0):
+            # Thick at the leading edge (-c), thin at the trailing one; proud: how far a sheet over the blade stands off its faces.
+            pts = [at(r, s * c, e * (proud + (t / 2 if s < 0 else t / 5))) for r, c in ((r0, c0 / 2), (r1, c1 / 2)) for s in (-1, 1) for e in (-1, 1)]
             add(hull(name, pts, m[mat], 0.0))
 
         add(pipe(f"arm{i}", [at(0.6, 0, 0), at(6.0, 0, 0)], 0.32, m["steel"]))
         plank(f"blade{i}", 3.6, radius, chord, chord * 0.78, 0.26, sheets[i])
         plank(f"grip{i}", 3.2, 6.2, chord * 0.7, chord * 0.7, 0.42, "dark")
         t0, t1, mat = patches[i]
-        ca = chord * (1 - 0.22 * t0) + 0.04
-        plank(f"blade_patch{i}", radius * t0, radius * t1, ca, ca, 0.34, mat)
-        plank(f"tip{i}", radius - 1.6, radius + 0.02, chord * 0.8 + 0.04, chord * 0.78 + 0.04, 0.32, "rust" if i != 2 else "steel")
+        ca = chord * (1 - 0.22 * t0) + 0.16
+        plank(f"blade_patch{i}", radius * t0, radius * t1, ca, ca, 0.26, mat, 0.05)
+        plank(f"tip{i}", radius - 1.6, radius + 0.08, chord * 0.8 + 0.16, chord * 0.78 + 0.16, 0.26, "rust" if i != 2 else "steel", 0.05)
         add(pipe(f"stay{i}", [(0, 2.3, 0), at(radius * 0.3, 0, 0.1)], 0.07, m["dark"], 0))
         add(pipe(f"drag_stay{i}", [turn((0.9, 0.3, -0.6), a), at(radius * 0.2, chord * 0.3, 0.1)], 0.06, m["dark"], 0))
     return parts
@@ -399,7 +400,7 @@ def build_tail_rotor(m):
         parts.append(pipe(f"arm{i}", [(0, 0, 0), (0, s * 1.6, 0)], 0.16, m["steel"]))
         pts = [(e * (0.07 if c * s < 0 else 0.03), s * r, c * w) for r, w in ((1.2, 0.6), (TAIL_RADIUS, 0.45)) for c in (-1, 1) for e in (-1, 1)]
         parts.append(hull(f"blade{i}", pts, m[mat], 0.0))
-        pts = [(e * 0.1, s * r, c * 0.5) for r in (TAIL_RADIUS - 0.9, TAIL_RADIUS) for c in (-1, 1) for e in (-1, 1)]
+        pts = [(e * 0.1, s * r, c * 0.5) for r in (TAIL_RADIUS - 0.9, TAIL_RADIUS + 0.06) for c in (-1, 1) for e in (-1, 1)]
         parts.append(hull(f"tip{i}", pts, m["rust"], 0.0))
     return parts
 
@@ -412,9 +413,9 @@ def build_wheel(m, wheel):
     k = radius / 2.0
     parts = [cylinder("tyre", (0, 0, 0), radius, width, m["rubber"], axis="x", segments=18, bevel=0.32 * k)]
     for side in (-1, 1):
-        parts.append(cylinder(f"disc{side}", (side * (width / 2 - 0.12 * k), 0, 0), radius * 0.62, 0.3 * k, m["steel" if side > 0 else "rust"],
+        parts.append(cylinder(f"disc{side}", (side * (width / 2 + 0.08 - 0.15 * k), 0, 0), radius * 0.62, 0.3 * k, m["steel" if side > 0 else "rust"],
                               axis="x", segments=12, bevel=0.06 * k))
-        parts.append(cylinder(f"hub{side}", (side * width / 2, 0, 0), radius * 0.2, 0.2, m["dark"], axis="x", segments=8, bevel=0.0))
+        parts.append(cylinder(f"hub{side}", (side * (width / 2 + 0.07), 0, 0), radius * 0.2, 0.2, m["dark"], axis="x", segments=8, bevel=0.0))
     return parts
 
 
@@ -435,7 +436,7 @@ def build_bracing(m):
         for name, p in (("a", (BACK, top(BACK))), ("b", (MID, KEEL)), ("c", (WALL, top(WALL))), ("d", (WALL, KEEL))):
             z, y = p
             s = 1 if y < 0 else -1
-            add(hull(f"gusset_{name}{side}", [(xx, yy, zz) for xx in (x - 0.5, x - 0.38) for (yy, zz) in ((y, z - 1.5), (y, z + 1.5), (y + s * 1.6, z))], b, 0.0))
+            add(hull(f"gusset_{name}{side}", [(xx, yy, zz) for xx in (x - 0.5, x - 0.38) for (yy, zz) in ((y - s * 0.06, z - 1.5), (y - s * 0.06, z + 1.5), (y + s * 1.6, z))], b, 0.0))
         # Along the boom: the diagonals the other way in the first three bays.
         for i in range(1, 4):
             z0, w0, _, yb0 = BOOM[i - 1]
@@ -460,7 +461,7 @@ def build_bracing(m):
                for (ox, y, oz) in ((dx * 0.4, y0, hz + dz * 0.4), (dx * 2.6, y0, hz + dz * 2.6), (dx * 0.4, y0 + 2.4, hz + dz * 0.4))]
         add(hull(f"mast_gusset{i}", pts, b, 0.0))
     add(cylinder("mast_sleeve", (0.0, y0 + 1.0, hz), 0.62, 1.2, b, axis="y", segments=10, bevel=0.0))
-    add(box("mast_plate", (-2.7, y0 - 0.12, hz - 2.7), (2.7, y0 + 0.02, hz + 2.7), b, 0.0))
+    add(box("mast_plate", (-2.7, y0 - 0.12, hz - 2.7), (2.7, y0 + 0.08, hz + 2.7), b, 0.0))
     return parts
 
 

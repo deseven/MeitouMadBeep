@@ -47,7 +47,7 @@ def build_body(m):
     parts.extend(HULL.boards("floor", STERN + 0.8, FOREDECK_Z, FLOOR, m["deck"]))
     parts.extend(HULL.boards("foredeck", FOREDECK_Z, BOW - 0.6, FOREDECK, m["deck"]))
     w = HULL.half(FOREDECK_Z, FLOOR) - 0.3
-    add(box("bulkhead", (-w, FLOOR - 0.3, FOREDECK_Z - 0.4), (w, FOREDECK - 0.3, FOREDECK_Z), m["post"], 0.05))
+    add(box("bulkhead", (-w, FLOOR - 0.3, FOREDECK_Z - 0.4), (w, FOREDECK - 0.3, FOREDECK_Z + 0.05), m["post"], 0.05))
     for side in (-1, 1):
         add(HULL.rail(f"strake{side}", m["steel"], 0.32, side=side, lift=-0.1, inset=-0.15))
     # Scrap plates over the planking's holes.
@@ -127,7 +127,7 @@ def bow(m, add):
     add(box("cleat", (-0.25, FOREDECK, 19.0), (0.25, FOREDECK + 0.5, 21.0), m["dark"], 0.08))
     add(tube("cleat_bar", [(0, FOREDECK + 0.55, 18.4), (0, FOREDECK + 0.55, 21.6)], 0.14, m["steel"]))
     add(torus("tow", (0, 2.4, BOW + 0.25), 0.5, 0.12, m["dark"], axis="x", segments=12))
-    add(cylinder("tarp_roll", (0, FOREDECK + 0.6, 16.0), 0.6, 6.0, m["canvas"], axis="x", segments=12, bevel=0.2))
+    add(cylinder("tarp_roll", (0, FOREDECK + 0.6, 16.0), 0.6, 5.8, m["canvas"], axis="x", segments=12, bevel=0.2))
 
 
 def build_seats(m):

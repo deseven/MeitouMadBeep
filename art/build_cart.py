@@ -56,8 +56,10 @@ def build_body(m):
         x = side * HALF
         for i, (y0, y1) in enumerate(((FLOOR, FLOOR + 1.0), (FLOOR + 1.25, FLOOR + 2.1), (FLOOR + 2.35, RIM))):
             add(box(f"side{side}_{i}", (x - 0.2, y0, BACK), (x + 0.2, y1, FRONT), m["wood"] if i != 1 else m["crate"], 0.06))
-        for i, z in enumerate((BACK + 0.4, AXLE_Z, FRONT - 0.4)):
-            add(box(f"post{side}_{i}", (x - 0.45 + side * 0.25, FLOOR - 1.0, z - 0.4), (x + 0.45 + side * 0.25, RIM + 0.3, z + 0.4), m["post"], 0.08))
+        # The posts stand in the boards' thickness and a little past their ends: no face of theirs in a board's.
+        a, b = sorted((x - side * 0.12, x + side * 0.7))
+        for i, z in enumerate((BACK + 0.32, AXLE_Z, FRONT - 0.32)):
+            add(box(f"post{side}_{i}", (a, FLOOR - 1.0, z - 0.4), (b, RIM + 0.3, z + 0.4), m["post"], 0.08))
     for i, (y0, y1) in enumerate(((FLOOR, FLOOR + 1.0), (FLOOR + 1.25, FLOOR + 2.1), (FLOOR + 2.35, RIM))):
         add(box(f"front{i}", (-HALF, y0, FRONT - 0.2), (HALF, y1, FRONT + 0.2), m["wood"], 0.06))
     add(box("tail", (-HALF, FLOOR, BACK - 0.2), (HALF, FLOOR + 1.6, BACK + 0.2), m["wood"], 0.06))
@@ -65,8 +67,8 @@ def build_body(m):
     add(box("patch", (HALF + 0.18, FLOOR + 0.3, 3.2), (HALF + 0.32, RIM - 0.3, 6.6), m["rust"], 0.03))
     add(box("patch2", (-2.2, FLOOR + 0.4, FRONT + 0.18), (1.4, RIM - 0.5, FRONT + 0.3), m["red"], 0.03))
     for side in (-1, 1):
-        for z in (BACK + 0.4, FRONT - 0.4):
-            add(box(f"strap{side}{z}", (side * HALF - 0.55 + side * 0.25, RIM - 0.5, z - 0.5), (side * HALF + 0.55 + side * 0.25, RIM - 0.1, z + 0.5),
+        for z in (BACK + 0.32, FRONT - 0.32):
+            add(box(f"strap{side}{z}", (side * HALF - 0.55 + side * 0.25, RIM - 0.5, z - 0.58), (side * HALF + 0.55 + side * 0.25, RIM - 0.1, z + 0.58),
                     m["dark"], 0.03))
 
     # The axle under the frame on two blocks.
@@ -76,11 +78,11 @@ def build_body(m):
         add(cylinder(f"pin{side}", (side * (WHEEL_X + 0.75), AXLE_Y, AXLE_Z), 0.45, 0.3, m["steel"], axis="x", segments=10, bevel=0.05))
         # A caster's pin and fork under the nose.
         cx = side * CASTER_X
-        add(cylinder(f"pin_c{side}", (cx, FLOOR - 1.9, CASTER_Z), 0.3, 1.2, m["dark"], axis="y", segments=8, bevel=0.04))
+        add(cylinder(f"pin_c{side}", (cx, FLOOR - 1.85, CASTER_Z), 0.3, 1.1, m["dark"], axis="y", segments=8, bevel=0.04))
         for k in (-1, 1):
             add(box(f"fork{side}{k}", (cx + k * 0.75 - 0.12, GROUND + CASTER - 0.3, CASTER_Z - 0.35), (cx + k * 0.75 + 0.12, FLOOR - 2.3, CASTER_Z + 0.35),
                     m["steel"], 0.03))
-        add(box(f"fork_top{side}", (cx - 0.87, FLOOR - 2.5, CASTER_Z - 0.4), (cx + 0.87, FLOOR - 2.25, CASTER_Z + 0.4), m["steel"], 0.03))
+        add(box(f"fork_top{side}", (cx - 0.95, FLOOR - 2.5, CASTER_Z - 0.4), (cx + 0.95, FLOOR - 2.25, CASTER_Z + 0.4), m["steel"], 0.03))
 
     load(m, add)
     return parts

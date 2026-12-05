@@ -20,7 +20,7 @@ The Rat (two bucket lamps on stalks on its bonnet), the Geep and the Puma (two i
 while the driver sits in, switched off or back to auto from the vehicle's menu.
 The Rat (a two-stroke's expansion chambers along its sides, their stingers up and back), the Geep (a tailpipe under its back, through a
 muffler), the Puma (a pipe a bank, out under the rear bumper), the Mule (a pipe out under its right side behind the cab), the Dromedary (two stacks at its cabin's back corners) and the boats (a pipe over the Goby's and the Cod's engines, a stack at the Pelican's station, the Dogfish's funnel, two stacks up the Dugong's tower) smoke from their exhausts while their engine runs (the framework's
-`Exhausts`), as their engine's kind smokes: bluish, light, or dark and puffing.
+`Exhausts`), as their engine's kind smokes: bluish, light, or dark and puffing. The big stacks' smoke is scaled to their width (`ExhaustPipe.Scale`: the Dogfish's funnel 6, the Dugong's stacks 4, the Dromedary's 2.5, the Pelican's 2).
 - **Cart** (`meitou-cart`): a hand cart, 0.9 m wide and 1.6 m long, pushed by its bar: a plank tray on a timber frame, two spoked
   wheels with iron tyres under its back, two iron casters under its nose, a lashed load. It drives as the cars do, on its pusher's
   strength (twice a pedaller's power for it: how fast it gets going and what it hauls) and at most as fast as its pusher runs now
@@ -68,7 +68,7 @@ muffler), the Puma (a pipe a bank, out under the rear bumper), the Mule (a pipe 
   (the framework's [Flight](../MeitouVehicleFramework/README.md#flight)), 13 m from its nose to its fin: a blunt dark nose under bare
   windshield frames (no glass, no doors), two seats in front (the pilot's on the right) and a sling bench of three across the cabin's
   back, all held in; a V12 in the open on its back behind the gearbox of a two-bladed rotor of 6.7 m radius with a stabiliser bar, a
-  tapering tail boom with a swept fin and a small rotor at its top, two skids (four legs without wheels at their ends); a lamp under the
+  tapering tail boom with a swept fin and a small rotor at its top, two skids (four legs without wheels at their ends, and a solid box along each skid that takes a hard landing); a lamp under the
   nose, a 5 by 5 inventory without stacking, 1100 health, a knock of 8 m/s past the harmless breaks it. Its physics box is the cabin's;
   the boom, the fin and the rotor's sweep are boxes of their own (one walks under the boom). Three attachment points (the framework's
   `Points`): **Left side** and **Right side** (Turret: the Mounted Crossbow mkII on a deck level with the cabin's floor outside the open side, facing out, its

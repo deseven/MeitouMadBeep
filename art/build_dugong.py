@@ -72,7 +72,7 @@ def hull_fittings(m, add):
                                             ("patch_c", -1, -60.0, -36.0, -5.0, 4.5, "red"), ("patch_d", -1, 96.0, 124.0, -2.0, 5.0, "rust"),
                                             ("patch_e", -1, -170.0, -150.0, -1.0, 5.0, "galv"), ("patch_f", 1, 120.0, 140.0, -1.0, 5.0, "galv")):
         add(HULL.plate(name, side, z0, z1, y0, y1, m[mat], proud=0.35))
-    add(box("engine_house", (-22.0, HULL_TOP - 0.5, -196.0), (22.0, DECK - 1.0, -150.0), m["grey"], 0.3))
+    add(box("engine_house", (-22.0, HULL_TOP - 0.55, -196.1), (22.0, DECK - 1.0, -150.0), m["grey"], 0.3))
     for i, (x, z) in enumerate(((-36.0, -120.0), (-30.0, -114.0), (34.0, -60.0), (-34.0, 60.0), (30.0, 100.0), (36.0, 104.0))):
         add(cylinder(f"drum{i}", (x, HULL_TOP + 4.0, z), 3.0, 9.0, m["red"] if i % 2 else m["rust"], axis="y", segments=12, bevel=0.3))
     crate(add, "crate_a", (26.0, HULL_TOP - 0.5, -8.0), (40.0, HULL_TOP + 7.0, 8.0), m["crate"], m["dark"])
@@ -105,13 +105,13 @@ def deck(m, add):
     add(box("planks", (-58.0, RAMP_Y, -HALF_Z), (58.0, DECK, HALF_Z), m["deck"], 0.1))
     for side in (-1, 1):
         a, b = sorted((side * 57.2, side * 58.6))
-        add(box(f"edge{side}", (a, RAMP_Y - 1.2, -HALF_Z), (b, DECK + 0.3, HALF_Z), m["steel"], 0.15))
+        add(box(f"edge{side}", (a, RAMP_Y - 1.2, -HALF_Z - 0.1), (b, DECK + 0.3, HALF_Z + 0.1), m["steel"], 0.15))
         ends = [-HALF_Z + 1.0] + [z + s * POCKET_HALF for z in POCKET_Z for s in (-1, 1)] + [HALF_Z - 1.0]
         for i in range(0, len(ends), 2):
             rails(add, f"rail{side}{i}", [(side * 57.4, DECK, ends[i]), (side * 57.4, DECK, ends[i + 1])], m, height=10.0, every=12.0)
         rails(add, f"bow_rail{side}", [(side * (RAMP_W / 2 + 0.6), DECK, HALF_Z - 1.0), (side * 57.4, DECK, HALF_Z - 1.0)], m, height=10.0,
-              every=6.0)
-        rails(add, f"stern_rail{side}", [(side * 16.0, DECK, -HALF_Z + 1.0), (side * 57.4, DECK, -HALF_Z + 1.0)], m, height=10.0, every=10.0)
+              every=6.0, last=False)
+        rails(add, f"stern_rail{side}", [(side * 16.0, DECK, -HALF_Z + 1.0), (side * 57.4, DECK, -HALF_Z + 1.0)], m, height=10.0, every=10.0, last=False)
         for i, z in enumerate(range(-140, 181, 40)):
             add(box(f"stripe{side}{i}", (side * 20.0 - 0.6, DECK - 0.05, z - 9.0), (side * 20.0 + 0.6, DECK + 0.08, z + 9.0), m["paint"], 0.02))
     # The slot the ramp slides out of, under the planks at the bow.
@@ -132,7 +132,8 @@ def pockets(m, add):
             add(box(f"armour_out{side}{i}", (o0, DECK, z - POCKET_HALF), (o1, DECK + 7.0, z + POCKET_HALF), m["rust"] if i % 2 else m["grey"], 0.15))
             for k, s in enumerate((-1, 1)):
                 z0, z1 = sorted((z + s * POCKET_HALF, z + s * (POCKET_HALF - 1.5)))
-                add(box(f"armour_end{side}{i}{k}", (a, DECK, z0), (b, DECK + 7.0, z1), m["grey"], 0.15))
+                e0, e1 = sorted((side * 58.0, outer - side * 1.5))   # up to the outer plate's inside
+                add(box(f"armour_end{side}{i}{k}", (e0, DECK, z0), (e1, DECK + 7.0, z1), m["grey"], 0.15))
                 add(tube(f"bracket{side}{i}{k}", [(side * (POCKET_OUT - 2.0), DECK - 3.8, z + s * 10.0), (side * (HULL.beam(z) - 0.3), 3.0, z + s * 10.0)],
                          0.6, m["steel"], sides=6))
 
@@ -142,7 +143,7 @@ def tower(m, add):
     the wheel and the helmsman's chair), a tiered roof with upturned corners and a finial, a mast, and a stack up each back corner to
     EXHAUST_END."""
     x0, x1, z0, z1 = TOWER
-    add(box("tower_base", (x0, DECK, z0), (x1, CABIN, z1), m["grey"], 0.3))
+    add(box("tower_base", (x0, DECK, z0), (x1, CABIN - 0.4, z1), m["grey"], 0.3))
     add(box("tower_door", (-3.0, DECK, z1 - 0.1), (3.0, DECK + 16.0, z1 + 0.2), m["galv"], 0.08))
     for side in (-1, 1):
         add(tube(f"ladder{side}", [(8.0 + side * 1.6, DECK, z1 + 0.8), (8.0 + side * 1.6, CABIN + 1.0, z1 + 0.8)], 0.2, m["steel"], sides=6))
@@ -159,7 +160,7 @@ def tower(m, add):
     hub = (0.0, CABIN + 8.6, z1 - 4.6)
     add(box("helm_stand", (-1.2, CABIN, z1 - 4.4), (1.2, CABIN + 7.6, z1 - 2.6), m["rust"], 0.2))
     add(torus("wheel", hub, 2.8, 0.24, m["post"], axis="z"))
-    for i in range(4):
+    for i in range(2):
         a = math.pi / 4 + math.pi / 2 * i
         add(tube(f"spoke{i}", [(-math.cos(a) * 3.3, hub[1] - math.sin(a) * 3.3, hub[2]), (math.cos(a) * 3.3, hub[1] + math.sin(a) * 3.3, hub[2])],
                  0.11, m["post"]))
@@ -201,7 +202,7 @@ def build_ramp(m):
     add = parts.append
     add(box("tread", (-RAMP_W / 2 + 1.4, -0.25, -RAMP_L + 0.5), (RAMP_W / 2 - 1.4, 0.0, -0.8), m["plate"], 0.05))
     for side in (-1, 1):
-        add(box(f"beam{side}", (side * RAMP_W / 2 - 1.2, -2.5, -RAMP_L), (side * RAMP_W / 2 + 1.2, 0.6, 0), m["steel"], 0.3))
+        add(box(f"beam{side}", (side * RAMP_W / 2 - 1.2, -2.5, -RAMP_L - 0.1), (side * RAMP_W / 2 + 1.2, 0.6, 0.1), m["steel"], 0.3))
     for i in range(int((RAMP_L - 6) // 8) + 1):
         z = -4 - 8 * i
         add(box(f"cleat{i}", (-RAMP_W / 2 + 1.5, 0, z - 0.5), (RAMP_W / 2 - 1.5, 0.5, z + 0.5), m["steel"], 0.1))
@@ -218,7 +219,7 @@ def build_gate(m):
     add(box("gate_bottom", (-half, 0, -GATE_T / 2), (half, 0.9, GATE_T / 2), m["steel"], 0.15))
     for i in range(9):
         x = -half + 1.0 + i * (RAMP_W - 2.0) / 8
-        add(box(f"gate_post{i}", (x - 0.6, 0, -GATE_T / 2), (x + 0.6, GATE_H, GATE_T / 2), m["steel"], 0.15))
+        add(box(f"gate_post{i}", (x - 0.6, 0.9, -GATE_T / 2), (x + 0.6, GATE_H - 0.9, GATE_T / 2), m["steel"], 0.15))
     return parts
 
 
