@@ -56,7 +56,7 @@ public sealed partial class MadBeepMod : IMod
     {
         c.AddTranslations("MadBeep");
         var vehicles = c.Dependency<VehicleFrameworkMod>(VehicleFrameworkMod.Id)
-            ?? throw new InvalidOperationException("The vehicle framework (VehicleFramework) is not loaded.");
+            ?? throw new InvalidOperationException("Meitou Vehicle Framework (VehicleFramework) is not loaded.");
         Add(Rat(RatId, "Rat"));
         Add(Geep(GeepId, "Geep"));
         Add(Puma(PumaId, "Puma"));
