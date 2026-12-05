@@ -1,7 +1,7 @@
 # MadBeep
 A code mod for [MeitouClient](https://github.com/VlcekM/MeitouClient) (an open reimplementation of Kenshi's engine) that adds vehicles to the game: cars, trucks, boats, helicopters and a couple of things you push or pull yourself, all cobbled together from scrap as everything else in that world. Built on [VehicleFramework](https://github.com/deseven/MeitouVehicleFramework), which it needs to run.
 
-![Mad Beep: Bugman Road](workshop/preview.png)
+<p align="center"><img src="workshop/preview.png" alt="Mad Beep: Bugman Road" width="320"></p>
 
 ## Vehicles
 | Vehicle | What | Crew | Notes |
