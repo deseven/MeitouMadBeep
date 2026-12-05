@@ -136,11 +136,11 @@ material MadBeepRickshawLeather
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture MadBeepRickshawLeather.png
+                texture madbeep_leather_g16.png
             }
             texture_unit normal
             {
-                texture MadBeepRickshawLeather_n.png
+                texture madbeep_leather_g16_n.png
             }
         }
     }
@@ -155,11 +155,11 @@ material MadBeepRickshawRope
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture MadBeepRickshawRope.png
+                texture madbeep_rope_g08.png
             }
             texture_unit normal
             {
-                texture MadBeepRickshawRope_n.png
+                texture madbeep_rope_g08_n.png
             }
         }
     }
@@ -174,7 +174,7 @@ material MadBeepRickshawAmber
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture MadBeepRickshawAmber.png
+                texture madbeep_engine_g64.png
             }
         }
     }

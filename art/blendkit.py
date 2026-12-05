@@ -431,14 +431,23 @@ def export_tiled(ob, prefix, path, grime=None):
     return used
 
 
-def own_texture_files(mat, prefix, out_dir):
+OWN_PREFIX = "madbeep_"
+
+
+def own_texture_name(source, gloss):
+    """The file name (without extension) of a mod texture as the game gets it: shared by every vehicle and material that uses the same
+    source with the same shininess, since only those two make the file (a tint goes through the vertex colours)."""
+    return f"{OWN_PREFIX}{os.path.splitext(source)[0]}_g{round(gloss * 100):02d}"
+
+
+def own_texture_files(mat, out_dir):
     """A mod texture of mat copied into out_dir with mat's shininess as its alpha, and a tangent-space normal map made from its brightness
     (a bump: brighter is higher) when mat has bump; returns the two file names (the second None without a bump)."""
     src = bpy.data.images.load(os.path.join(TEX_DIR, mat["ogre_diffuse"]))
     w, h = src.size
     rgba = np.array(src.pixels[:], dtype=np.float32).reshape(h, w, 4)
     rgba[..., 3] = mat["gloss"]
-    base = prefix + mat.name
+    base = own_texture_name(mat["ogre_diffuse"], mat["gloss"])
     write_png(os.path.join(out_dir, base + ".png"), rgba)
     if not mat["bump"]:
         return base + ".png", None
@@ -460,7 +469,7 @@ def write_tiled_materials(path, prefix, materials, out_dir):
         if m.name in seen:
             continue
         seen.add(m.name)
-        diffuse, normal = own_texture_files(m, prefix, out_dir) if m["own"] else (m["ogre_diffuse"], m["ogre_normal"])
+        diffuse, normal = own_texture_files(m, out_dir) if m["own"] else (m["ogre_diffuse"], m["ogre_normal"])
         units = f"            texture_unit diffuse\n            {{\n                texture {diffuse}\n            }}\n"
         if normal:
             units += f"            texture_unit normal\n            {{\n                texture {normal}\n            }}\n"

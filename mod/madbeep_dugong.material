@@ -98,11 +98,11 @@ material MadBeepDugongRope
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture MadBeepDugongRope.png
+                texture madbeep_rope_g08.png
             }
             texture_unit normal
             {
-                texture MadBeepDugongRope_n.png
+                texture madbeep_rope_g08_n.png
             }
         }
     }
@@ -242,11 +242,11 @@ material MadBeepDugongLeather
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture MadBeepDugongLeather.png
+                texture madbeep_leather_g16.png
             }
             texture_unit normal
             {
-                texture MadBeepDugongLeather_n.png
+                texture madbeep_leather_g16_n.png
             }
         }
     }

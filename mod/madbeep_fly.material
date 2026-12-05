@@ -117,11 +117,11 @@ material MadBeepFlyRubber
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture MadBeepFlyRubber.png
+                texture madbeep_rubber_g04.png
             }
             texture_unit normal
             {
-                texture MadBeepFlyRubber_n.png
+                texture madbeep_rubber_g04_n.png
             }
         }
     }
@@ -151,11 +151,11 @@ material MadBeepFlyLeather
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture MadBeepFlyLeather.png
+                texture madbeep_leather_g16.png
             }
             texture_unit normal
             {
-                texture MadBeepFlyLeather_n.png
+                texture madbeep_leather_g16_n.png
             }
         }
     }

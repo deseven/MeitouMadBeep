@@ -132,7 +132,7 @@ material MadBeepGeepGlass
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture MadBeepGeepGlass.png
+                texture madbeep_engine_g64.png
             }
         }
     }
@@ -147,11 +147,11 @@ material MadBeepGeepLeather
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture MadBeepGeepLeather.png
+                texture madbeep_leather_g16.png
             }
             texture_unit normal
             {
-                texture MadBeepGeepLeather_n.png
+                texture madbeep_leather_g16_n.png
             }
         }
     }
@@ -204,11 +204,11 @@ material MadBeepGeepRubber
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture MadBeepGeepRubber.png
+                texture madbeep_rubber_g04.png
             }
             texture_unit normal
             {
-                texture MadBeepGeepRubber_n.png
+                texture madbeep_rubber_g04_n.png
             }
         }
     }
@@ -223,7 +223,7 @@ material MadBeepGeepTail
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture MadBeepGeepTail.png
+                texture madbeep_engine_g64.png
             }
         }
     }

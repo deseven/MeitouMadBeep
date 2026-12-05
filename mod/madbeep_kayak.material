@@ -64,11 +64,11 @@ material MadBeepKayakRope
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture MadBeepKayakRope.png
+                texture madbeep_rope_g08.png
             }
             texture_unit normal
             {
-                texture MadBeepKayakRope_n.png
+                texture madbeep_rope_g08_n.png
             }
         }
     }
@@ -102,11 +102,11 @@ material MadBeepKayakStrap
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture MadBeepKayakStrap.png
+                texture madbeep_leather_g16.png
             }
             texture_unit normal
             {
-                texture MadBeepKayakStrap_n.png
+                texture madbeep_leather_g16_n.png
             }
         }
     }

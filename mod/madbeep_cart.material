@@ -26,11 +26,11 @@ material MadBeepCartLeather
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture MadBeepCartLeather.png
+                texture madbeep_leather_g16.png
             }
             texture_unit normal
             {
-                texture MadBeepCartLeather_n.png
+                texture madbeep_leather_g16_n.png
             }
         }
     }
@@ -216,11 +216,11 @@ material MadBeepCartRope
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture MadBeepCartRope.png
+                texture madbeep_rope_g08.png
             }
             texture_unit normal
             {
-                texture MadBeepCartRope_n.png
+                texture madbeep_rope_g08_n.png
             }
         }
     }

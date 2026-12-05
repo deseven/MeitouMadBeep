@@ -113,7 +113,7 @@ material MadBeepPumaGlass
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture MadBeepPumaGlass.png
+                texture madbeep_engine_g64.png
             }
         }
     }
@@ -128,7 +128,7 @@ material MadBeepPumaAmber
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture MadBeepPumaAmber.png
+                texture madbeep_engine_g64.png
             }
         }
     }
@@ -177,11 +177,11 @@ material MadBeepPumaLeather
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture MadBeepPumaLeather.png
+                texture madbeep_leather_g16.png
             }
             texture_unit normal
             {
-                texture MadBeepPumaLeather_n.png
+                texture madbeep_leather_g16_n.png
             }
         }
     }
@@ -196,7 +196,7 @@ material MadBeepPumaTail
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture MadBeepPumaTail.png
+                texture madbeep_engine_g64.png
             }
         }
     }
@@ -211,11 +211,11 @@ material MadBeepPumaRubber
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture MadBeepPumaRubber.png
+                texture madbeep_rubber_g04.png
             }
             texture_unit normal
             {
-                texture MadBeepPumaRubber_n.png
+                texture madbeep_rubber_g04_n.png
             }
         }
     }
@@ -230,11 +230,11 @@ material MadBeepPumaWood
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture MadBeepPumaWood.png
+                texture madbeep_wood_g16.png
             }
             texture_unit normal
             {
-                texture MadBeepPumaWood_n.png
+                texture madbeep_wood_g16_n.png
             }
         }
     }

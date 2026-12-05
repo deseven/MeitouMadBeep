@@ -16,6 +16,7 @@ This file is a map plus what is easy to break. The general approach (balance, fi
 | `art/make_assets.py` | The Ogre `.mesh` writer the scripts use, and the drivetrain's rod. |
 | `art/zcheck.py` | Lists coplanar overlapping faces (z-fighting) of a build script; usage in its docstring. |
 | `art/textures/` | The mod's own textures with the prompts they were generated from. |
+| `workshop.py`, `workshop/` | Publishing to the Steam Workshop: the script (shared with the other published mods as an identical copy) and this mod's page (`description.md`), settings (`workshop.json`: item id, title, tags, visibility) and `preview.png`. `./workshop.py stage` lays the item out in `dist/workshop/` without uploading; `create` and `upload` publish and are the owner's to run. |
 | `build.sh`, `Directory.Build.props`, `global.json`, `.gitignore` | Shared with the other Meitou mods as identical copies: a change goes to all of them. |
 
 ## Worth knowing before you change things
@@ -42,6 +43,7 @@ This file is a map plus what is easy to break. The general approach (balance, fi
 - Parts of a model must not share a plane where both show: let one into the other or set it 5 to 10 mm off, and run `art/zcheck.py`.
 - Picked parts show on the models where they can (an option's `part`/`mesh`): a new option should come with its mesh.
 - The scripts read the game's textures from `KENSHI_PATH` and tile them; only the textures in `art/textures/` are the mod's own.
+- A mod texture is written to `mod/` once and shared by every vehicle: its file is named by its source and shininess (`madbeep_leather_g16.png`, `blendkit.own_texture_name`), since a material's tint goes through the vertex colours. Don't give a vehicle a copy of its own.
 
 ## Building and testing
 - `./build.sh build` compiles against the engine's built Release assemblies and builds the framework first (it is looked up among the sibling folders). Plain `./build.sh` also installs both into the game.
