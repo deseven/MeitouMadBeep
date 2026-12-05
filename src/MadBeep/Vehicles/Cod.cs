@@ -26,7 +26,7 @@ public sealed partial class MadBeepMod
         TopSpeed = 16 / 0.36f,
         Hull = new WaterHull { Draft = 3.5f, Drag = 18, SideDrag = 30, TurnRate = 0.55f },
         Braking = 14,
-        Parts = [new VehiclePart("meitou_cod_body.mesh")],
+        Parts = [new VehiclePart("madbeep_cod_body.mesh")],
         // Everyone's feet on the floor (y 0.6), the seats' tops 4.5 over it: the stern deck's edge (its middle at z -29.5) and the thwart
         // under the canopy (z -12); the sitting clip's hips are 1.5 ahead of the feet.
         Seats =
@@ -60,7 +60,7 @@ public sealed partial class MadBeepMod
         {
             Name = "4 seats",
             Mass = 4 * SeatMass,
-            Parts = [new VehiclePart("meitou_cod_seats.mesh")],
+            Parts = [new VehiclePart("madbeep_cod_seats.mesh")],
             Seats =
             [
                 new SeatDefinition(new Vector3(-4, 0.6f, 13.5f)) { Name = "Row 1 right", Side = -1, Secured = false },
@@ -73,14 +73,14 @@ public sealed partial class MadBeepMod
         {
             Name = "Cargo",
             Mass = 150,
-            Parts = [new VehiclePart("meitou_cod_cargo.mesh")],
+            Parts = [new VehiclePart("madbeep_cod_cargo.mesh")],
             Inventory = new InventoryDefinition(30, 30),
         },
         new AttachmentDefinition("turret")
         {
             Name = "Turret",
             Mass = TurretMass + 40,
-            Parts = [new VehiclePart("meitou_cod_turret.mesh")],
+            Parts = [new VehiclePart("madbeep_cod_turret.mesh")],
             // The turret's foot on the pedestal's ring, 3.5 behind and 8.3 over the gunner's feet (as the Puma's); the stool's middle at z 21.5.
             Seats =
             [

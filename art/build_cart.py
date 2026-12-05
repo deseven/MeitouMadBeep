@@ -6,8 +6,8 @@ under a rope.
     KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python build_cart.py -- <textures dir> <out dir> [--preview <png>]
 
 Drawn with boatkit's materials (the game's building textures tiled, ambient occlusion and grime in the vertex colours). Writes
-meitou_cart_body.mesh, meitou_cart_wheel.mesh and meitou_cart_caster.mesh (each centred on its axle, which runs along x) and
-meitou_cart.material.
+madbeep_cart_body.mesh, madbeep_cart_wheel.mesh and madbeep_cart_caster.mesh (each centred on its axle, which runs along x) and
+madbeep_cart.material.
 
 Geometry is in the game's vehicle space (units of 10 cm; x across, y up, z forward, origin at the physics box's middle): the box is 9 by 8
 by 16, the ground at GROUND. MadBeepMod has the wheels at (+-WHEEL_X, AXLE_Y, AXLE_Z) with RADIUS, the casters at (+-CASTER_X, GROUND +
@@ -153,7 +153,7 @@ def dummy():
 def main():
     reset()
     os.makedirs(OUT_DIR, exist_ok=True)
-    prefix = "MeitouCart"
+    prefix = "MadBeepCart"
     m = materials()
     used, objects = [], {}
     for name, parts, dirt in (("body", build_body(m), grime), ("wheel", build_wheel(m), None), ("caster", build_caster(m), None)):
@@ -164,8 +164,8 @@ def main():
         bpy.ops.object.shade_auto_smooth(angle=math.radians(50))
         bpy.ops.object.modifier_apply(modifier=ob.modifiers[-1].name)
         bake_vertex_ao(ob)
-        used += export_tiled(ob, prefix, os.path.join(OUT_DIR, f"meitou_cart_{name}.mesh"), dirt)
-    write_tiled_materials(os.path.join(OUT_DIR, "meitou_cart.material"), prefix, used, OUT_DIR)
+        used += export_tiled(ob, prefix, os.path.join(OUT_DIR, f"madbeep_cart_{name}.mesh"), dirt)
+    write_tiled_materials(os.path.join(OUT_DIR, "madbeep_cart.material"), prefix, used, OUT_DIR)
 
     if PREVIEW:
         show_tints(m)

@@ -4,9 +4,9 @@ shaft over the transom (a long-tail), a lantern on a bamboo pole at the bow, a s
 
     KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python build_cod.py -- <textures dir> <out dir> [--preview <png>]
 
-Drawn with boatkit (the game's building textures tiled, ambient occlusion and grime in the vertex colours). Writes meitou_cod_body.mesh,
-the attachments' meitou_cod_seats.mesh (two thwarts ahead of the canopy), meitou_cod_cargo.mesh (crates, sacks and baskets under a net) and
-meitou_cod_turret.mesh (a pedestal and its gunner's stool), and meitou_cod.material.
+Drawn with boatkit (the game's building textures tiled, ambient occlusion and grime in the vertex colours). Writes madbeep_cod_body.mesh,
+the attachments' madbeep_cod_seats.mesh (two thwarts ahead of the canopy), madbeep_cod_cargo.mesh (crates, sacks and baskets under a net) and
+madbeep_cod_turret.mesh (a pedestal and its gunner's stool), and madbeep_cod.material.
 
 Geometry is in the game's vehicle space (units of 10 cm; x across, y up, z forward, origin at the physics box's middle): the box is 24 by 8
 by 90, floating 3.5 deep, so the water is at y -0.5 (the floor is over it with a full load too, or the water would show inside). The floor's
@@ -229,15 +229,15 @@ def grime(p):
 def main():
     reset()
     os.makedirs(OUT_DIR, exist_ok=True)
-    prefix = "MeitouCod"
+    prefix = "MadBeepCod"
     m = materials()
     used, objects = [], {}
     extras = ("seats", "cargo", "turret")
     for name, parts in (("body", build_body(m)), ("seats", build_seats(m)), ("cargo", build_cargo(m)), ("turret", build_turret(m))):
         ob = objects[name] = join(name, parts)
         bake_vertex_ao(ob)
-        used += export_tiled(ob, prefix, os.path.join(OUT_DIR, f"meitou_cod_{name}.mesh"), grime)
-    write_tiled_materials(os.path.join(OUT_DIR, "meitou_cod.material"), prefix, used, OUT_DIR)
+        used += export_tiled(ob, prefix, os.path.join(OUT_DIR, f"madbeep_cod_{name}.mesh"), grime)
+    write_tiled_materials(os.path.join(OUT_DIR, "madbeep_cod.material"), prefix, used, OUT_DIR)
 
     if PREVIEW:
         show_tints(m)

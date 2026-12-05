@@ -26,7 +26,7 @@ public sealed partial class MadBeepMod
         // A closed pickup's drag, more than the Geep's open body: the turbo V8 reaches its 100 km/h cap with little to spare.
         Drag = 0.12f,
         Impacts = Impacts,
-        Parts = [new VehiclePart("meitou_puma_body.mesh")],
+        Parts = [new VehiclePart("madbeep_puma_body.mesh")],
         Wheels = PumaWheels(),
         // The stock suspension's differentials (VehicleParts.Puma: the lifted one's are lower).
         Drivetrain = Drivetrain with { Height = -3 },
@@ -63,7 +63,7 @@ public sealed partial class MadBeepMod
         {
             Name = "4 seats",
             Mass = 4 * SeatMass,
-            Parts = [new VehiclePart("meitou_puma_seats.mesh")],
+            Parts = [new VehiclePart("madbeep_puma_seats.mesh")],
             Seats =
             [
                 new SeatDefinition(new Vector3(-3.2f, -2.5f, -7.85f)) { Name = "Bed front right", Side = -1, Secured = false },
@@ -76,14 +76,14 @@ public sealed partial class MadBeepMod
         {
             Name = "Cargo racks",
             Mass = 100,
-            Parts = [new VehiclePart("meitou_puma_cargo.mesh")],
+            Parts = [new VehiclePart("madbeep_puma_cargo.mesh")],
             Inventory = new InventoryDefinition(20, 20),
         },
         new AttachmentDefinition("turret")
         {
             Name = "Turret",
             Mass = TurretMass,
-            Parts = [new VehiclePart("meitou_puma_turret.mesh")],
+            Parts = [new VehiclePart("madbeep_puma_turret.mesh")],
             // The turret's foot on the pedestal's ring; the gunner's stool's top at y 1.
             Seats =
             [
@@ -102,7 +102,7 @@ public sealed partial class MadBeepMod
     static WheelDefinition[] PumaWheels()
     {
         const float frontX = 7.8f, rearX = 8.7f, front = 15.25f, rear = -12.75f, radius = 3.6f, travel = 2;
-        var wheel = new WheelDefinition(Vector3.Zero, radius) { Travel = travel, Width = 2.6f, Mesh = "meitou_puma_wheel.mesh" };
+        var wheel = new WheelDefinition(Vector3.Zero, radius) { Travel = travel, Width = 2.6f, Mesh = "madbeep_puma_wheel.mesh" };
         float y = -3 + (1 - wheel.Rest) * travel;
         return
         [
@@ -124,14 +124,14 @@ static partial class VehicleParts
     [
         Slot("engine", "Engine",
             Engine("v6", "Scrap V6", 70, 70, 170, 700, 5000, EngineKind.V6),
-            Engine("v8", "Big-block V8", 90, 85, 250, 650, 5200, EngineKind.V8, louder: 2, part: "meitou_puma_v8.mesh"),
-            Engine("v8turbo", "Turbo V8", 110, 100, 285, 700, 5500, EngineKind.V8, turbo: true, louder: 3, part: "meitou_puma_v8turbo.mesh")),
+            Engine("v8", "Big-block V8", 90, 85, 250, 650, 5200, EngineKind.V8, louder: 2, part: "madbeep_puma_v8.mesh"),
+            Engine("v8turbo", "Turbo V8", 110, 100, 285, 700, 5500, EngineKind.V8, turbo: true, louder: 3, part: "madbeep_puma_v8turbo.mesh")),
         Slot("drive", "Drive", Drive("rwd", "RWD", Rear), Drive("4x4", "4x4", _ => true)),
         Slot("suspension", "Suspension",
-            Ride("stock", "Stock", 1, 0, "meitou_puma_axles.mesh"),
-            Ride("lifted", "Lifted", 1.5f, 1, "meitou_puma_axles_lifted.mesh", frequency: 1.2f)),
+            Ride("stock", "Stock", 1, 0, "madbeep_puma_axles.mesh"),
+            Ride("lifted", "Lifted", 1.5f, 1, "madbeep_puma_axles_lifted.mesh", frequency: 1.2f)),
         Slot("tyres", "Tires",
             Tyres("stock", "Stock"),
-            Tyres("offroad", "Off-road", OffRoad, kg: 60, steer: 0.85f, mesh: "meitou_puma_wheel_offroad.mesh")),
+            Tyres("offroad", "Off-road", OffRoad, kg: 60, steer: 0.85f, mesh: "madbeep_puma_wheel_offroad.mesh")),
     ];
 }

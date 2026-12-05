@@ -24,7 +24,7 @@ public sealed partial class MadBeepMod
         string[] pullNames = ["Pull: front left", "Pull: front right", "Pull: back left", "Pull: back right"];
         var big = new WheelDefinition(new Vector3(wheelX, ground + radius + drop, axleZ), radius)
         {
-            Travel = travel, Frequency = 3, Damping = 0.5f, Driven = true, Mesh = "meitou_rickshaw_wheel.mesh",
+            Travel = travel, Frequency = 3, Damping = 0.5f, Driven = true, Mesh = "madbeep_rickshaw_wheel.mesh",
         };
         // The team at the front, as two wheels under its first row: they carry the frame and turn it.
         var team = new WheelDefinition(new Vector3(lane, ground + 3 + drop, rows[0]), 3) { Travel = travel, Frequency = 3, Damping = 0.5f, Steers = true };
@@ -47,7 +47,7 @@ public sealed partial class MadBeepMod
                 .. Enum.GetValues<Meitou.Data.World.GroundType>().Take(GroundResponse.Count)
                     .Select(type => rolling[type] with { Rolling = MathF.Min(rolling[type].Rolling, MaxRolling) }),
             ]),
-            Parts = [new VehiclePart("meitou_rickshaw_body.mesh")],
+            Parts = [new VehiclePart("madbeep_rickshaw_body.mesh")],
             Wheels =
             [
                 team, team with { Mount = team.Mount with { X = -lane } },
@@ -73,14 +73,14 @@ public sealed partial class MadBeepMod
                         {
                             Name = "Seat",
                             Mass = 25,
-                            Parts = [new VehiclePart("meitou_rickshaw_seat.mesh")],
+                            Parts = [new VehiclePart("madbeep_rickshaw_seat.mesh")],
                             Seats = [new SeatDefinition(new Vector3(0, floor, -21)) { Name = "Passenger", Secured = false }],
                         },
                         new AttachmentDefinition("cargo")
                         {
                             Name = "Cargo",
                             Mass = 40,
-                            Parts = [new VehiclePart("meitou_rickshaw_cargo.mesh")],
+                            Parts = [new VehiclePart("madbeep_rickshaw_cargo.mesh")],
                             Inventory = new InventoryDefinition(35, 35),
                         },
                     ],

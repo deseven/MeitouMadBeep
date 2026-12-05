@@ -15,10 +15,10 @@ namespace MadBeep;
 /// </summary>
 public sealed partial class MadBeepMod : IMod
 {
-    public const string RatId = "meitou-rat", CartId = "meitou-cart", KayakId = "meitou-kayak", DromedaryId = "meitou-dromedary",
-        PelicanId = "meitou-pelican", GeepId = "meitou-geep", PumaId = "meitou-puma", MuleId = "meitou-mule", GobyId = "meitou-goby",
-        CodId = "meitou-cod", DogfishId = "meitou-dogfish", DugongId = "meitou-dugong", FlyId = "meitou-fly",
-        FireflyId = "meitou-firefly", RickshawId = "meitou-rickshaw";
+    public const string RatId = "madbeep-rat", CartId = "madbeep-cart", KayakId = "madbeep-kayak", DromedaryId = "madbeep-dromedary",
+        PelicanId = "madbeep-pelican", GeepId = "madbeep-geep", PumaId = "madbeep-puma", MuleId = "madbeep-mule", GobyId = "madbeep-goby",
+        CodId = "madbeep-cod", DogfishId = "madbeep-dogfish", DugongId = "madbeep-dugong", FlyId = "madbeep-fly",
+        FireflyId = "madbeep-firefly", RickshawId = "madbeep-rickshaw";
 
     /// <summary>
     /// The Mounted Crossbow mkII (the game's BUILDING; it needs no power).
@@ -50,7 +50,7 @@ public sealed partial class MadBeepMod : IMod
     /// The ground vehicles' drive axles: black rods 5 cm thick from the differentials' middles to the wheels (art/make_assets.py); each
     /// vehicle sets their height to its differentials' (the driveshaft and differentials are in its body or suspension mesh).
     /// </summary>
-    static readonly DrivetrainDefinition Drivetrain = new("meitou_drivetrain_rod.mesh");
+    static readonly DrivetrainDefinition Drivetrain = new("madbeep_drivetrain_rod.mesh");
 
     public void Initialize(ModContext c)
     {

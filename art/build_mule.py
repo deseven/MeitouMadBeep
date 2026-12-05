@@ -5,10 +5,10 @@ bumper; a three-seat cab with a split windshield (empty frames, no glass); behin
     KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python build_mule.py -- <textures dir> <out dir> [--preview <png>]
 
 Drawn as the Puma is (blendkit's tiled export: the game's building textures tiled over the parts, ambient occlusion and grime in the vertex
-colours; the tyres and the seats are the mod's own rubber and leather). Writes meitou_mule_body.mesh, meitou_mule_wheel.mesh,
-meitou_mule_wheel_offroad.mesh, the rear twins meitou_mule_wheel_twin.mesh and meitou_mule_wheel_twin_offroad.mesh, the suspensions' meitou_mule_axles.mesh and meitou_mule_axles_lifted.mesh, the attachments'
-meitou_mule_cargo.mesh (a covered bed), meitou_mule_bus.mesh (a windowed box of seats) and meitou_mule_turrets.mesh (a fortified,
-stepped platform of three turret pedestals), and meitou_mule.material.
+colours; the tyres and the seats are the mod's own rubber and leather). Writes madbeep_mule_body.mesh, madbeep_mule_wheel.mesh,
+madbeep_mule_wheel_offroad.mesh, the rear twins madbeep_mule_wheel_twin.mesh and madbeep_mule_wheel_twin_offroad.mesh, the suspensions' madbeep_mule_axles.mesh and madbeep_mule_axles_lifted.mesh, the attachments'
+madbeep_mule_cargo.mesh (a covered bed), madbeep_mule_bus.mesh (a windowed box of seats) and madbeep_mule_turrets.mesh (a fortified,
+stepped platform of three turret pedestals), and madbeep_mule.material.
 
 Geometry is drawn in the game's vehicle space (units of 10 cm; x across, -x the driver's side, y up, z forward), its length centred on the
 origin (the physics box's middle): the box is 24 by 10 by 78, the wheels at rest at (+-WHEEL_X, -3, FRONT_Z) and, twins, (+-REAR_X, -3, REAR_Z)
@@ -643,7 +643,7 @@ def place(ob, at):
 def main():
     reset()
     os.makedirs(OUT_DIR, exist_ok=True)
-    prefix = "MeitouMule"
+    prefix = "MadBeepMule"
     m = {
         # A faded sky blue over the scrap, as the old trucks of the north wear it.
         "paint": tiled_material("Paint", "Severe_C_01.dds", 12, rough=0.55, tint=(0.62, 0.86, 1.0)),
@@ -667,37 +667,37 @@ def main():
     }
     body = join("body", build_body(m))
     bake_vertex_ao(body)
-    used = export_tiled(body, prefix, os.path.join(OUT_DIR, "meitou_mule_body.mesh"), grime)
+    used = export_tiled(body, prefix, os.path.join(OUT_DIR, "madbeep_mule_body.mesh"), grime)
     wheels = {}
-    for name, build in (("meitou_mule_wheel", lambda: build_wheel(m, False)), ("meitou_mule_wheel_offroad", lambda: build_wheel(m, True)),
-                        ("meitou_mule_wheel_twin", lambda: build_twin(m, False)),
-                        ("meitou_mule_wheel_twin_offroad", lambda: build_twin(m, True))):
+    for name, build in (("madbeep_mule_wheel", lambda: build_wheel(m, False)), ("madbeep_mule_wheel_offroad", lambda: build_wheel(m, True)),
+                        ("madbeep_mule_wheel_twin", lambda: build_twin(m, False)),
+                        ("madbeep_mule_wheel_twin_offroad", lambda: build_twin(m, True))):
         wheel = join(name, build())
         bake_vertex_ao(wheel)
         used += export_tiled(wheel, prefix, os.path.join(OUT_DIR, name + ".mesh"))
         wheels[name] = wheel
     extras = {}
-    for name, build in (("meitou_mule_axles", lambda m: build_axles(m, False)), ("meitou_mule_axles_lifted", lambda m: build_axles(m, True)),
-                        ("meitou_mule_cargo", build_cargo), ("meitou_mule_bus", build_bus), ("meitou_mule_turrets", build_turrets),
-                        ("meitou_mule_v8", lambda m: build_engine(m, False)), ("meitou_mule_v8turbo", lambda m: build_engine(m, True))):
+    for name, build in (("madbeep_mule_axles", lambda m: build_axles(m, False)), ("madbeep_mule_axles_lifted", lambda m: build_axles(m, True)),
+                        ("madbeep_mule_cargo", build_cargo), ("madbeep_mule_bus", build_bus), ("madbeep_mule_turrets", build_turrets),
+                        ("madbeep_mule_v8", lambda m: build_engine(m, False)), ("madbeep_mule_v8turbo", lambda m: build_engine(m, True))):
         extra = join(name, build(m))
         bake_vertex_ao(extra)
         used += export_tiled(extra, prefix, os.path.join(OUT_DIR, name + ".mesh"), grime)
         extras[name] = extra
-    write_tiled_materials(os.path.join(OUT_DIR, "meitou_mule.material"), prefix, used, OUT_DIR)
+    write_tiled_materials(os.path.join(OUT_DIR, "madbeep_mule.material"), prefix, used, OUT_DIR)
 
     if PREVIEW:
         # One preview per attachment (none, cargo, passengers, turrets) on the stock wheels, and the bare one lifted on the off-road wheels.
         show_tints(m)
         render_setup()
-        stock, offroad = wheels["meitou_mule_wheel"], wheels["meitou_mule_wheel_offroad"]
-        twins = {stock: wheels["meitou_mule_wheel_twin"], offroad: wheels["meitou_mule_wheel_twin_offroad"]}
-        for label, shown, wheel, lifted in (("", None, stock, False), ("-cargo", "meitou_mule_cargo", stock, False),
-                                            ("-bus", "meitou_mule_bus", stock, False), ("-turrets", "meitou_mule_turrets", stock, False),
-                                            ("-offroad", "meitou_mule_v8turbo", offroad, True)):
+        stock, offroad = wheels["madbeep_mule_wheel"], wheels["madbeep_mule_wheel_offroad"]
+        twins = {stock: wheels["madbeep_mule_wheel_twin"], offroad: wheels["madbeep_mule_wheel_twin_offroad"]}
+        for label, shown, wheel, lifted in (("", None, stock, False), ("-cargo", "madbeep_mule_cargo", stock, False),
+                                            ("-bus", "madbeep_mule_bus", stock, False), ("-turrets", "madbeep_mule_turrets", stock, False),
+                                            ("-offroad", "madbeep_mule_v8turbo", offroad, True)):
             for ob in [*wheels.values(), *extras.values()]:
                 ob.hide_render = True
-            axles = extras["meitou_mule_axles_lifted" if lifted else "meitou_mule_axles"]
+            axles = extras["madbeep_mule_axles_lifted" if lifted else "madbeep_mule_axles"]
             axles.hide_render = False
             if shown:
                 extras[shown].hide_render = False

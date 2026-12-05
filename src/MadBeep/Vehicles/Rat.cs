@@ -18,7 +18,7 @@ public sealed partial class MadBeepMod
         DesignLoad = OneRider,
         // A car's air drag for its frame: flat out about 90 km/h on dirt with the twin 2-stroke.
         Drag = 0.051f,
-        Parts = [new VehiclePart("meitou_rat_body.mesh")],
+        Parts = [new VehiclePart("madbeep_rat_body.mesh")],
         Wheels = RatWheels(),
         Drivetrain = Drivetrain with { Height = -3.9f },
         Impacts = Impacts,
@@ -62,7 +62,7 @@ public sealed partial class MadBeepMod
         {
             Name = "2 seats",
             Mass = 2 * SeatMass,
-            Parts = [new VehiclePart("meitou_rat_seats.mesh")],
+            Parts = [new VehiclePart("madbeep_rat_seats.mesh")],
             Seats =
             [
                 new SeatDefinition(new Vector3(-3.4f, -4.5f, -9.5f)) { Name = "Rear right", Side = -1, Secured = false },
@@ -73,7 +73,7 @@ public sealed partial class MadBeepMod
         {
             Name = "Turret",
             Mass = TurretMass,
-            Parts = [new VehiclePart("meitou_rat_gunmount.mesh")],
+            Parts = [new VehiclePart("madbeep_rat_gunmount.mesh")],
             // The turret's foot on the housing's top (y 8.2), its stem below the foot buried in it as in a wall, facing ahead.
             Seats =
             [
@@ -94,8 +94,8 @@ public sealed partial class MadBeepMod
     {
         // The mounts a radius over the same line, so the frame sits level on wheels of two sizes.
         const float frontX = 7.6f, rearX = 9.4f, z = 16, ground = -7;
-        var front = new WheelDefinition(Vector3.Zero, 3.3f) { Width = 2.4f, Steers = true, Mesh = "meitou_rat_wheel.mesh" };
-        var rear = new WheelDefinition(Vector3.Zero, 4.2f) { Width = 3.4f, Driven = true, Mesh = "meitou_rat_wheel_rear.mesh" };
+        var front = new WheelDefinition(Vector3.Zero, 3.3f) { Width = 2.4f, Steers = true, Mesh = "madbeep_rat_wheel.mesh" };
+        var rear = new WheelDefinition(Vector3.Zero, 4.2f) { Width = 3.4f, Driven = true, Mesh = "madbeep_rat_wheel_rear.mesh" };
         return
         [
             front with { Mount = new Vector3(frontX, ground + front.Radius, z) },
@@ -114,9 +114,9 @@ static partial class VehicleParts
     public static OptionSlot[] Rat() =>
     [
         Slot("engine", "Engine",
-            Engine("single", "Rattler single", 11, 75, 35, 2400, 10000, EngineKind.TwoStrokeTwin, part: "meitou_rat_engine_single.mesh"),
-            Engine("twin", "Twin 2-stroke", 16.1f, 90, 55, 2200, 9500, EngineKind.TwoStrokeTwin, part: "meitou_rat_engine_twin.mesh"),
-            Engine("blower", "Blower twin", 24, 105, 75, 2500, 10500, EngineKind.TwoStrokeTwin, turbo: true, part: "meitou_rat_engine_blower.mesh")),
+            Engine("single", "Rattler single", 11, 75, 35, 2400, 10000, EngineKind.TwoStrokeTwin, part: "madbeep_rat_engine_single.mesh"),
+            Engine("twin", "Twin 2-stroke", 16.1f, 90, 55, 2200, 9500, EngineKind.TwoStrokeTwin, part: "madbeep_rat_engine_twin.mesh"),
+            Engine("blower", "Blower twin", 24, 105, 75, 2500, 10500, EngineKind.TwoStrokeTwin, turbo: true, part: "madbeep_rat_engine_blower.mesh")),
         Slot("drive", "Drive", Drive("rwd", "RWD", Rear), Drive("4x4", "4x4", _ => true)),
         Slot("suspension", "Suspension",
             Suspension("stock", "Stock", 0.6f),
@@ -124,6 +124,6 @@ static partial class VehicleParts
             Suspension("long", "Long-travel", 1.4f, frequency: 1.2f)),
         Slot("tyres", "Tires",
             Tyres("stock", "Stock"),
-            Tyres("offroad", "Sand paddles", OffRoad, kg: 40, steer: 0.85f, mesh: "meitou_rat_wheel_paddle.mesh", rear: "meitou_rat_wheel_rear_paddle.mesh")),
+            Tyres("offroad", "Sand paddles", OffRoad, kg: 40, steer: 0.85f, mesh: "madbeep_rat_wheel_paddle.mesh", rear: "madbeep_rat_wheel_rear_paddle.mesh")),
     ];
 }

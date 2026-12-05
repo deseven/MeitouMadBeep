@@ -102,11 +102,11 @@ def write(name, data):
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    write("meitou_drivetrain_rod.mesh", mesh_file("MeitouDrivetrain", *rod()))
-    png(os.path.join(OUT, "meitou_drivetrain.png"), 8, 8, lambda x, y: (18, 18, 18), gloss=60)
-    write("meitou_drivetrain.material", (
-        "material MeitouDrivetrain\n{\n    technique\n    {\n        pass\n        {\n            texture_unit diffuse\n            {\n"
-        "                texture meitou_drivetrain.png\n            }\n        }\n    }\n}\n").encode())
+    write("madbeep_drivetrain_rod.mesh", mesh_file("MadBeepDrivetrain", *rod()))
+    png(os.path.join(OUT, "madbeep_drivetrain.png"), 8, 8, lambda x, y: (18, 18, 18), gloss=60)
+    write("madbeep_drivetrain.material", (
+        "material MadBeepDrivetrain\n{\n    technique\n    {\n        pass\n        {\n            texture_unit diffuse\n            {\n"
+        "                texture madbeep_drivetrain.png\n            }\n        }\n    }\n}\n").encode())
 
 
 if __name__ == "__main__":

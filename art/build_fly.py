@@ -7,9 +7,9 @@ feet, a patch plate on the frame, wire braces.
     KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python build_fly.py -- <textures dir> <out dir> [--preview <png>]
 
 Drawn as the Geep is (blendkit's tiled export): the game's building textures and their normal maps tiled over the parts, ambient occlusion
-and grime in the vertex colours; the tyres and the seat are the Rat's own rubber and leather (art/textures). Writes meitou_fly_body.mesh,
-meitou_fly_rotor.mesh, meitou_fly_rotor_long.mesh, meitou_fly_tailrotor.mesh, meitou_fly_wheel.mesh, meitou_fly_wheel_small.mesh,
-meitou_fly_bracing.mesh (an upgrade drawn over the body) and meitou_fly.material.
+and grime in the vertex colours; the tyres and the seat are the Rat's own rubber and leather (art/textures). Writes madbeep_fly_body.mesh,
+madbeep_fly_rotor.mesh, madbeep_fly_rotor_long.mesh, madbeep_fly_tailrotor.mesh, madbeep_fly_wheel.mesh, madbeep_fly_wheel_small.mesh,
+madbeep_fly_bracing.mesh (an upgrade drawn over the body) and madbeep_fly.material.
 
 Geometry is in the game's vehicle space (units of 10 cm; x across, -x the left, y up, z forward, origin at the physics box's middle): the box
 is 16 by 16 by 78, the ground at rest at y -11.2. The game puts the main rotor's hub at ROTOR_HUB, the tail rotor's at TAIL_HUB (its disc
@@ -608,7 +608,7 @@ def render_preview(path, groups):
 def main():
     reset()
     os.makedirs(OUT_DIR, exist_ok=True)
-    prefix = "MeitouFly"
+    prefix = "MadBeepFly"
     m = {
         "paint": tiled_material("Paint", "horange1-cropped.dds", 12, "horange1-cropped_n.dds", rough=0.7, tint=(0.85, 0.75, 0.7)),
         "salvage": tiled_material("Salvage", "Severe_C_01.dds", 12, rough=0.7, tint=(0.8, 0.8, 0.75)),
@@ -637,14 +637,14 @@ def main():
         print(f"{file}: {triangles(ob)} triangles")
         return ob
 
-    body = write("body", build_body(m), "meitou_fly_body.mesh", grime, "body")
-    bracing = write("bracing", build_bracing(m), "meitou_fly_bracing.mesh", grime, "bracing")
-    rotor = write("rotor", build_rotor(m, ROTOR_RADIUS, 2.6), "meitou_fly_rotor.mesh")
-    rotor_long = write("rotor_long", build_rotor(m, ROTOR_RADIUS_LONG, 3.0), "meitou_fly_rotor_long.mesh")
-    tail_rotor = write("tail_rotor", build_tail_rotor(m), "meitou_fly_tailrotor.mesh")
-    wheel = write("wheel", build_wheel(m, WHEEL), "meitou_fly_wheel.mesh")
-    wheel_small = write("wheel_small", build_wheel(m, WHEEL_SMALL), "meitou_fly_wheel_small.mesh")
-    write_tiled_materials(os.path.join(OUT_DIR, "meitou_fly.material"), prefix, used, OUT_DIR)
+    body = write("body", build_body(m), "madbeep_fly_body.mesh", grime, "body")
+    bracing = write("bracing", build_bracing(m), "madbeep_fly_bracing.mesh", grime, "bracing")
+    rotor = write("rotor", build_rotor(m, ROTOR_RADIUS, 2.6), "madbeep_fly_rotor.mesh")
+    rotor_long = write("rotor_long", build_rotor(m, ROTOR_RADIUS_LONG, 3.0), "madbeep_fly_rotor_long.mesh")
+    tail_rotor = write("tail_rotor", build_tail_rotor(m), "madbeep_fly_tailrotor.mesh")
+    wheel = write("wheel", build_wheel(m, WHEEL), "madbeep_fly_wheel.mesh")
+    wheel_small = write("wheel_small", build_wheel(m, WHEEL_SMALL), "madbeep_fly_wheel_small.mesh")
+    write_tiled_materials(os.path.join(OUT_DIR, "madbeep_fly.material"), prefix, used, OUT_DIR)
 
     if PREVIEW:
         show_tints(m)

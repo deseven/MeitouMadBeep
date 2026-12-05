@@ -1,0 +1,310 @@
+material MadBeepCodHull
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture ConcretePlates0097_23_M.dds
+            }
+            texture_unit normal
+            {
+                texture ConcretePlates0097_23_M_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepCodWood
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture ConcretePlates0097_23_M.dds
+            }
+            texture_unit normal
+            {
+                texture ConcretePlates0097_23_M_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepCodDeck
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture ConcretePlates0097_23_M.dds
+            }
+            texture_unit normal
+            {
+                texture ConcretePlates0097_23_M_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepCodPost
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture OldTimber_DIF.dds
+            }
+            texture_unit normal
+            {
+                texture OldTimber_NML.dds
+            }
+        }
+    }
+}
+
+material MadBeepCodMat
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Tiling_Cloth_diffuse.dds
+            }
+            texture_unit normal
+            {
+                texture Tiling_Cloth_normal.dds
+            }
+        }
+    }
+}
+
+material MadBeepCodDark
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture basicGate.dds
+            }
+            texture_unit normal
+            {
+                texture basicGate_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepCodRust
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Corrosion_C_12.dds
+            }
+            texture_unit normal
+            {
+                texture Corrosion_C_12_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepCodRed
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture redpaintrust.dds
+            }
+            texture_unit normal
+            {
+                texture redpaintrust_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepCodBamboo
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture ConcretePlates0097_23_M.dds
+            }
+            texture_unit normal
+            {
+                texture ConcretePlates0097_23_M_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepCodCrate
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture ConcretePlates0097_23_M.dds
+            }
+            texture_unit normal
+            {
+                texture ConcretePlates0097_23_M_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepCodCanvas
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Tiling_Cloth_diffuse.dds
+            }
+            texture_unit normal
+            {
+                texture Tiling_Cloth_normal.dds
+            }
+        }
+    }
+}
+
+material MadBeepCodRope
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture MadBeepCodRope.png
+            }
+            texture_unit normal
+            {
+                texture MadBeepCodRope_n.png
+            }
+        }
+    }
+}
+
+material MadBeepCodSteel
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture basicGate.dds
+            }
+            texture_unit normal
+            {
+                texture basicGate_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepCodAmber
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture MadBeepCodAmber.png
+            }
+        }
+    }
+}
+
+material MadBeepCodPlate
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Diamondplate2.dds
+            }
+        }
+    }
+}
+
+material MadBeepCodLeather
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture MadBeepCodLeather.png
+            }
+            texture_unit normal
+            {
+                texture MadBeepCodLeather_n.png
+            }
+        }
+    }
+}
+
+material MadBeepCodPaint
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Severe_C_01.dds
+            }
+        }
+    }
+}

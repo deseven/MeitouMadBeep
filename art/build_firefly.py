@@ -7,9 +7,9 @@ stabiliser bar. The skin is mismatched sheet, patched and riveted.
     KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python build_firefly.py -- <textures dir> <out dir> [--preview <png>]
 
 Drawn as the Fly is (blendkit's tiled export): only the game's building textures and their normal maps, tiled, ambient occlusion and
-grime in the vertex colours. Writes meitou_firefly_body.mesh, meitou_firefly_rotor.mesh, meitou_firefly_rotor_long.mesh,
-meitou_firefly_tailrotor.mesh, the attachments' meshes (meitou_firefly_turret_left.mesh, meitou_firefly_turret_right.mesh,
-meitou_firefly_cargo.mesh), the armour upgrade's (meitou_firefly_armour.mesh) and meitou_firefly.material.
+grime in the vertex colours. Writes madbeep_firefly_body.mesh, madbeep_firefly_rotor.mesh, madbeep_firefly_rotor_long.mesh,
+madbeep_firefly_tailrotor.mesh, the attachments' meshes (madbeep_firefly_turret_left.mesh, madbeep_firefly_turret_right.mesh,
+madbeep_firefly_cargo.mesh), the armour upgrade's (madbeep_firefly_armour.mesh) and madbeep_firefly.material.
 
 Geometry is in the game's vehicle space (units of 10 cm; x across, +x the left, y up, z forward, origin at the middle of the physics
 box of the cabin, 24 by 18 by 60): the ground at rest at GROUND_Y, the main rotor's hub at ROTOR_HUB, the tail rotor's at TAIL_HUB (its
@@ -673,7 +673,7 @@ def render_preview(path, groups):
 def main():
     reset()
     os.makedirs(OUT_DIR, exist_ok=True)
-    prefix = "MeitouFirefly"
+    prefix = "MadBeepFirefly"
     m = {
         "olive": tiled_material("Olive", "Severe_C_01.dds", 14, rough=0.7, tint=(0.52, 0.56, 0.38)),
         "paint": tiled_material("Paint", "horange1-cropped.dds", 14, "horange1-cropped_n.dds", rough=0.7, tint=(0.85, 0.75, 0.7)),
@@ -702,15 +702,15 @@ def main():
         print(f"{file}: {triangles(ob)} triangles")
         return ob
 
-    body = write("body", build_body(m), "meitou_firefly_body.mesh", grime, "body")
-    left = write("turret_left", build_turret(m, 1), "meitou_firefly_turret_left.mesh", grime, "left turret")
-    right = write("turret_right", build_turret(m, -1), "meitou_firefly_turret_right.mesh", grime, "right turret")
-    cargo = write("cargo", build_cargo(m), "meitou_firefly_cargo.mesh", grime, "cargo")
-    armour = write("armour", build_armour(m), "meitou_firefly_armour.mesh", grime, "armour")
-    rotor = write("rotor", build_rotor(m, ROTOR_RADIUS, 5.0), "meitou_firefly_rotor.mesh")
-    rotor_long = write("rotor_long", build_rotor(m, ROTOR_RADIUS_LONG, 5.4), "meitou_firefly_rotor_long.mesh")
-    tail_rotor = write("tail_rotor", build_tail_rotor(m), "meitou_firefly_tailrotor.mesh")
-    write_tiled_materials(os.path.join(OUT_DIR, "meitou_firefly.material"), prefix, used, OUT_DIR)
+    body = write("body", build_body(m), "madbeep_firefly_body.mesh", grime, "body")
+    left = write("turret_left", build_turret(m, 1), "madbeep_firefly_turret_left.mesh", grime, "left turret")
+    right = write("turret_right", build_turret(m, -1), "madbeep_firefly_turret_right.mesh", grime, "right turret")
+    cargo = write("cargo", build_cargo(m), "madbeep_firefly_cargo.mesh", grime, "cargo")
+    armour = write("armour", build_armour(m), "madbeep_firefly_armour.mesh", grime, "armour")
+    rotor = write("rotor", build_rotor(m, ROTOR_RADIUS, 5.0), "madbeep_firefly_rotor.mesh")
+    rotor_long = write("rotor_long", build_rotor(m, ROTOR_RADIUS_LONG, 5.4), "madbeep_firefly_rotor_long.mesh")
+    tail_rotor = write("tail_rotor", build_tail_rotor(m), "madbeep_firefly_tailrotor.mesh")
+    write_tiled_materials(os.path.join(OUT_DIR, "madbeep_firefly.material"), prefix, used, OUT_DIR)
 
     if PREVIEW:
         show_tints(m)

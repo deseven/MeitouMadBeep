@@ -21,7 +21,7 @@ Modelling, texturing and animation work is very welcome. Many of the vehicles st
 The mod's texts are translated in `mod/locale/` (gettext `.po` files, one per language). Corrections from native speakers are very welcome: most of the current translations were not read by one. A new text needs an entry in `MadBeep.pot` and in every language's file; leave the translation empty if you don't know it.
 
 ## General rules
-- Content ids and resource names (vehicles, meshes, materials, textures) keep the `meitou` prefix: they share one namespace with every other mod.
+- Content ids and resource names (vehicles, meshes, materials, textures) carry the `madbeep` prefix: they share one namespace with the game and every other mod.
 - One vehicle per file in `src/MadBeep/Vehicles/`, with its parts; what several vehicles share lives in `MadBeepMod.cs`.
 - Code should be readable, with comments where a number or a choice needs its reason. A vehicle's data doesn't need to be turned into named constants.
 - Docs have no forced line breaks, and no notes about your own machine, saves or files.

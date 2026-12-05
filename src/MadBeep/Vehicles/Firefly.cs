@@ -31,7 +31,7 @@ public sealed partial class MadBeepMod
         TopSpeed = 140 / 0.36f,
         // A blunt open cabin's drag: it leans about 9 degrees at its stock top speed.
         Drag = 0.3f,
-        Parts = [new VehiclePart("meitou_firefly_body.mesh")],
+        Parts = [new VehiclePart("madbeep_firefly_body.mesh")],
         Wheels = FireflySkids(),
         Boxes =
         [
@@ -72,8 +72,8 @@ public sealed partial class MadBeepMod
             Wade = 4,
             Rotors =
             [
-                new RotorDefinition("meitou_firefly_rotor.mesh", FireflyHub, Vector3.UnitY) { Rpm = 324, Blades = 2 },
-                new RotorDefinition("meitou_firefly_tailrotor.mesh", new Vector3(2.8f, 22, -99.5f), Vector3.UnitX) { Rpm = 1650, Blades = 2 },
+                new RotorDefinition("madbeep_firefly_rotor.mesh", FireflyHub, Vector3.UnitY) { Rpm = 324, Blades = 2 },
+                new RotorDefinition("madbeep_firefly_tailrotor.mesh", new Vector3(2.8f, 22, -99.5f), Vector3.UnitX) { Rpm = 1650, Blades = 2 },
             ],
             // Two broad blades: a slow, heavy beat heard far.
             Sound = new RotorSoundDefinition { Blades = 2, Rpm = 324, VolumeDb = 3, Reach = 3500 },
@@ -140,8 +140,8 @@ public sealed partial class MadBeepMod
 
         return
         [
-            new AttachmentPoint("left") { Name = "Left side", Attachments = Gun(1, "meitou_firefly_turret_left.mesh") },
-            new AttachmentPoint("right") { Name = "Right side", Attachments = Gun(-1, "meitou_firefly_turret_right.mesh") },
+            new AttachmentPoint("left") { Name = "Left side", Attachments = Gun(1, "madbeep_firefly_turret_left.mesh") },
+            new AttachmentPoint("right") { Name = "Right side", Attachments = Gun(-1, "madbeep_firefly_turret_right.mesh") },
             new AttachmentPoint("bay")
             {
                 Name = "Cargo bay",
@@ -151,7 +151,7 @@ public sealed partial class MadBeepMod
                     {
                         Name = "Cargo",
                         Mass = 450,
-                        Parts = [new VehiclePart("meitou_firefly_cargo.mesh")],
+                        Parts = [new VehiclePart("madbeep_firefly_cargo.mesh")],
                         Inventory = new InventoryDefinition(15, 15),
                     },
                 ],
@@ -176,7 +176,7 @@ static partial class VehicleParts
             Engine("twin", "Twin-blown V12", 1000, 180, 760, 650, 3200, EngineKind.V12, turbo: true, louder: 3)),
         Slot("rotor", "Rotor",
             new VehicleOption("stock") { Name = "Scrap blades" },
-            Blades("long", "Long blades", 73, "meitou_firefly_rotor_long.mesh", kg: 60, speed: 0.96f, MadBeepMod.FireflySweep)),
+            Blades("long", "Long blades", 73, "madbeep_firefly_rotor_long.mesh", kg: 60, speed: 0.96f, MadBeepMod.FireflySweep)),
         Slot("frame", "Frame",
             new VehicleOption("stock") { Name = "Bare skin" },
             new VehicleOption("armour")
@@ -187,7 +187,7 @@ static partial class VehicleParts
                     Mass = d.Mass + 320,
                     Health = d.Health * 1.5f,
                     Crashes = d.Crashes with { BreakSpeed = d.Crashes.BreakSpeed + 2 },
-                    Parts = [.. d.Parts, new VehiclePart("meitou_firefly_armour.mesh")],
+                    Parts = [.. d.Parts, new VehiclePart("madbeep_firefly_armour.mesh")],
                 },
             }),
     ];

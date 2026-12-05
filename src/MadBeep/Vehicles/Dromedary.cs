@@ -29,7 +29,7 @@ public sealed partial class MadBeepMod
         Braking = 40,
         Impacts = Impacts,
         MaxSteer = 0.35f,
-        Parts = [new VehiclePart("meitou_dromedary_body.mesh")],
+        Parts = [new VehiclePart("madbeep_dromedary_body.mesh")],
         Wheels = DromedaryWheels(),
         // As thick for its 2.6 m wheels as the cars' for theirs.
         Drivetrain = Drivetrain with { Height = -12.5f, Radius = 1 },
@@ -39,8 +39,8 @@ public sealed partial class MadBeepMod
         // closes the stern while it is stowed, as high as the bulwark.
         Ramp = new RampDefinition(new Vector3(0, 9.2f, -150), 92, 138)
         {
-            Slides = true, Lowered = 0.45f, Kneel = 3.5f, Seconds = 9, Mesh = "meitou_dromedary_ramp.mesh",
-            Gate = new RampGate(11.8f) { Sink = 16, Mesh = "meitou_dromedary_gate.mesh" },
+            Slides = true, Lowered = 0.45f, Kneel = 3.5f, Seconds = 9, Mesh = "madbeep_dromedary_ramp.mesh",
+            Gate = new RampGate(11.8f) { Sink = 16, Mesh = "madbeep_dromedary_gate.mesh" },
         },
         Deck = new DeckDefinition(new Vector2(-46, -146), new Vector2(46, 146), 10) { Pockets = DromedaryPockets() },
         Mounts = DromedaryMounts(),
@@ -100,7 +100,7 @@ public sealed partial class MadBeepMod
         {
             var wheel = new WheelDefinition(new Vector3(x, y, z), radius)
             {
-                Travel = 14, Rest = 0.5f, Width = 10, Steers = z > 30, Driven = true, Mesh = "meitou_dromedary_wheel.mesh",
+                Travel = 14, Rest = 0.5f, Width = 10, Steers = z > 30, Driven = true, Mesh = "madbeep_dromedary_wheel.mesh",
             };
             wheels.Add(wheel);
             wheels.Add(wheel with { Mount = new Vector3(-x, y, z), Mirrored = true });
@@ -121,8 +121,8 @@ static partial class VehicleParts
     [
         Slot("engine", "Engine",
             Engine("pump", "Pump diesel", 250, 25, 2000, 650, 2200, EngineKind.Diesel),
-            Engine("twin", "Twin diesel", 400, 32, 3000, 600, 2100, EngineKind.Diesel, part: "meitou_dromedary_engine_twin.mesh"),
-            Engine("ship", "Ship diesel", 600, 40, 4500, 400, 1400, EngineKind.Diesel, louder: 3, part: "meitou_dromedary_engine_ship.mesh")),
+            Engine("twin", "Twin diesel", 400, 32, 3000, 600, 2100, EngineKind.Diesel, part: "madbeep_dromedary_engine_twin.mesh"),
+            Engine("ship", "Ship diesel", 600, 40, 4500, 400, 1400, EngineKind.Diesel, louder: 3, part: "madbeep_dromedary_engine_ship.mesh")),
         // Truck wheel formulas (wheels x driven wheels): all five axles (fewer could not move its mass).
         Slot("drive", "Drive", Drive("10x10", "10x10", _ => true)),
         Slot("suspension", "Suspension",
@@ -130,6 +130,6 @@ static partial class VehicleParts
             Suspension("heavy", "Heavy-duty", 1)),
         Slot("tyres", "Tires",
             Tyres("stock", "Stock"),
-            Tyres("balloon", "Balloon tyres", Balloon, kg: 600, steer: 0.85f, mesh: "meitou_dromedary_wheel_balloon.mesh")),
+            Tyres("balloon", "Balloon tyres", Balloon, kg: 600, steer: 0.85f, mesh: "madbeep_dromedary_wheel_balloon.mesh")),
     ];
 }

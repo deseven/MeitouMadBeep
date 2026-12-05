@@ -27,7 +27,7 @@ public sealed partial class MadBeepMod
         TopSpeed = 23 / 0.36f,
         Hull = new WaterHull { Draft = 14, Drag = 100, SideDrag = 30, TurnRate = 0.3f, Class = HullClass.Medium },
         Braking = 8,
-        Parts = [new VehiclePart("meitou_dogfish_body.mesh")],
+        Parts = [new VehiclePart("madbeep_dogfish_body.mesh")],
         // The bridge on the forecastle's level, and the casing with the funnel behind it.
         Boxes =
         [
@@ -87,7 +87,7 @@ public sealed partial class MadBeepMod
             {
                 Name = "Crew cabin",
                 Mass = 2500,
-                Parts = [new VehiclePart("meitou_dogfish_aft_cabin.mesh")],
+                Parts = [new VehiclePart("madbeep_dogfish_aft_cabin.mesh")],
                 Seats =
                 [
                     .. rows.SelectMany((z, i) => new[]
@@ -101,14 +101,14 @@ public sealed partial class MadBeepMod
             {
                 Name = "Cargo",
                 Mass = 1500,
-                Parts = [new VehiclePart("meitou_dogfish_aft_cargo.mesh")],
+                Parts = [new VehiclePart("madbeep_dogfish_aft_cargo.mesh")],
                 Inventory = new InventoryDefinition(30, 30),
             },
             new AttachmentDefinition("turrets")
             {
                 Name = "3 turrets",
                 Mass = 1200,
-                Parts = [new VehiclePart("meitou_dogfish_aft_turrets.mesh")],
+                Parts = [new VehiclePart("madbeep_dogfish_aft_turrets.mesh")],
                 Seats =
                 [
                     Gunner("Right gunner", new Vector3(-14, deck + 8.3f, -52), deck, -MathF.PI / 2),
@@ -134,7 +134,7 @@ public sealed partial class MadBeepMod
             {
                 Name = "6 seats",
                 Mass = 150,
-                Parts = [new VehiclePart("meitou_dogfish_fore_seats.mesh")],
+                Parts = [new VehiclePart("madbeep_dogfish_fore_seats.mesh")],
                 Seats =
                 [
                     .. rows.SelectMany((z, r) => across.Select((x, i) =>
@@ -145,7 +145,7 @@ public sealed partial class MadBeepMod
             {
                 Name = "2 turrets",
                 Mass = 900,
-                Parts = [new VehiclePart("meitou_dogfish_fore_turrets.mesh")],
+                Parts = [new VehiclePart("madbeep_dogfish_fore_turrets.mesh")],
                 Seats =
                 [
                     Gunner("Bandstand gunner", new Vector3(0, bandstand + 8.3f, 62), bandstand, 0),

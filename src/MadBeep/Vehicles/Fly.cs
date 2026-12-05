@@ -28,7 +28,7 @@ public sealed partial class MadBeepMod
         TopSpeed = 80 / 0.36f,
         // An open lattice's drag: it leans about 10 degrees at its stock top speed.
         Drag = 0.18f,
-        Parts = [new VehiclePart("meitou_fly_body.mesh")],
+        Parts = [new VehiclePart("madbeep_fly_body.mesh")],
         Wheels = FlyWheels(),
         Boxes = [FlySweep(FlyRotor)],
         // The cushion's top at y -3, its middle at z 23: the sitting clip's hips 4.5 above and 1.5 ahead of the feet.
@@ -39,8 +39,8 @@ public sealed partial class MadBeepMod
             Hub = FlyHub,
             Rotors =
             [
-                new RotorDefinition("meitou_fly_rotor.mesh", FlyHub, Vector3.UnitY) { Rpm = 260, Blades = 3 },
-                new RotorDefinition("meitou_fly_tailrotor.mesh", new Vector3(2, 9, -36), Vector3.UnitX) { Rpm = 1300, Blades = 2 },
+                new RotorDefinition("madbeep_fly_rotor.mesh", FlyHub, Vector3.UnitY) { Rpm = 260, Blades = 3 },
+                new RotorDefinition("madbeep_fly_tailrotor.mesh", new Vector3(2, 9, -36), Vector3.UnitX) { Rpm = 1300, Blades = 2 },
             ],
             Sound = new RotorSoundDefinition { Blades = 3, Rpm = 260 },
         },
@@ -72,7 +72,7 @@ public sealed partial class MadBeepMod
     /// </summary>
     static WheelDefinition[] FlyWheels()
     {
-        const string main = "meitou_fly_wheel.mesh", small = "meitou_fly_wheel_small.mesh";
+        const string main = "madbeep_fly_wheel.mesh", small = "madbeep_fly_wheel_small.mesh";
         static WheelDefinition Leg(float x, float y, float z, float radius, string mesh) =>
             new(new Vector3(x, y, z), radius) { Travel = 2, Frequency = 2.5f, Damping = 0.6f, Mesh = mesh, Mirrored = x < 0 };
 
@@ -95,7 +95,7 @@ static partial class VehicleParts
             Engine("blown", "Blown six", 125, 110, 150, 950, 3100, EngineKind.Inline6, turbo: true)),
         Slot("rotor", "Rotor",
             new VehicleOption("stock") { Name = "Scrap blades" },
-            Blades("long", "Long blades", 48, "meitou_fly_rotor_long.mesh", kg: 25, speed: 0.95f, MadBeepMod.FlySweep)),
+            Blades("long", "Long blades", 48, "madbeep_fly_rotor_long.mesh", kg: 25, speed: 0.95f, MadBeepMod.FlySweep)),
         Slot("frame", "Frame",
             new VehicleOption("stock") { Name = "Bare frame" },
             new VehicleOption("braced")
@@ -106,7 +106,7 @@ static partial class VehicleParts
                     Mass = d.Mass + 45,
                     Health = d.Health * 1.6f,
                     Crashes = d.Crashes with { BreakSpeed = d.Crashes.BreakSpeed + 2 },
-                    Parts = [.. d.Parts, new VehiclePart("meitou_fly_bracing.mesh")],
+                    Parts = [.. d.Parts, new VehiclePart("madbeep_fly_bracing.mesh")],
                 },
             }),
     ];

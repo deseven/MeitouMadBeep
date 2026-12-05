@@ -23,7 +23,7 @@ public sealed partial class MadBeepMod
         Hull = new WaterHull { Draft = 1.5f, Drag = 2, SideDrag = 40, TurnRate = 0.7f },
         // Back-paddling.
         Braking = 10,
-        Parts = [new VehiclePart("meitou_kayak.mesh")],
+        Parts = [new VehiclePart("madbeep_kayak.mesh")],
         Seats = [new SeatDefinition(new Vector3(0, -0.9f, 1)) { Name = "Paddler", Driver = true, Clip = "sitting idle" }],
     };
 }

@@ -5,8 +5,8 @@ a stack at each of its back corners; at the bow a long ramp stowed under the dec
 
     KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python build_dugong.py -- <textures dir> <out dir> [--preview <png>]
 
-Drawn with boatkit (the game's building textures tiled, ambient occlusion and grime in the vertex colours). Writes meitou_dugong_body.mesh,
-meitou_dugong_ramp.mesh, meitou_dugong_gate.mesh and meitou_dugong.material.
+Drawn with boatkit (the game's building textures tiled, ambient occlusion and grime in the vertex colours). Writes madbeep_dugong_body.mesh,
+madbeep_dugong_ramp.mesh, madbeep_dugong_gate.mesh and madbeep_dugong.material.
 
 Geometry is in the game's vehicle space (units of 10 cm; x across, y up, z forward, origin at the physics box's middle): the box is 120 by
 32 by 400, floating 16 deep, so the water is at y 0 and the deck's top at y 16 (DECK). The deck people walk on is x +-DECK_X, z +-196; a
@@ -231,7 +231,7 @@ def grime(p):
 def main():
     reset()
     os.makedirs(OUT_DIR, exist_ok=True)
-    prefix = "MeitouDugong"
+    prefix = "MadBeepDugong"
     m = materials()
     body = join("body", build_body(m))
     ramp = join("ramp", build_ramp(m))
@@ -239,8 +239,8 @@ def main():
     used = []
     for ob, name, dirt in ((body, "body", grime), (ramp, "ramp", None), (gate, "gate", None)):
         bake_vertex_ao(ob)
-        used += export_tiled(ob, prefix, os.path.join(OUT_DIR, f"meitou_dugong_{name}.mesh"), dirt)
-    write_tiled_materials(os.path.join(OUT_DIR, "meitou_dugong.material"), prefix, used, OUT_DIR)
+        used += export_tiled(ob, prefix, os.path.join(OUT_DIR, f"madbeep_dugong_{name}.mesh"), dirt)
+    write_tiled_materials(os.path.join(OUT_DIR, "madbeep_dugong.material"), prefix, used, OUT_DIR)
 
     if PREVIEW:
         show_tints(m)

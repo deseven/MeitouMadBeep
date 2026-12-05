@@ -9,9 +9,9 @@ sheets of uneven height (open at the stern for the ramp); a wheelhouse of bare w
 wheel and console inside, a visor, searchlights, horns, a mast with a flag, a roof rack, a ladder, an awning over its door at the back) with
 the diesel's casings and stacks at its back corners; a ramp stowed in the hull under the deck that slides out of a slot in the stern (its own
 mesh) and a gate closing the stern while it is stowed (its own mesh, sinking into the stern). The picked parts have meshes of their own: the balloon tyres' wheel, and what the twin and the ship
-diesel add round the stacks (drawn over the body, in the vehicle's space; the stock engine adds nothing). Output: meitou_dromedary_body,
-meitou_dromedary_wheel, meitou_dromedary_wheel_balloon, meitou_dromedary_engine_twin, meitou_dromedary_engine_ship,
-meitou_dromedary_ramp and meitou_dromedary_gate (.mesh) and meitou_dromedary.material. --fast bakes a rough
+diesel add round the stacks (drawn over the body, in the vehicle's space; the stock engine adds nothing). Output: madbeep_dromedary_body,
+madbeep_dromedary_wheel, madbeep_dromedary_wheel_balloon, madbeep_dromedary_engine_twin, madbeep_dromedary_engine_ship,
+madbeep_dromedary_ramp and madbeep_dromedary_gate (.mesh) and madbeep_dromedary.material. --fast bakes a rough
 ambient occlusion (for looking at previews only).
 
 Geometry is in the game's vehicle space (units of 10 cm; x across, y up, z forward, origin at the physics box's middle): the hull box is 100 by
@@ -841,12 +841,12 @@ def main():
     ramp = join("ramp", build_ramp(m))
     gate = join("gate", build_gate(m))
     used = []
-    for ob, name in ((body, "meitou_dromedary_body"), (wheel, "meitou_dromedary_wheel"), (balloon, "meitou_dromedary_wheel_balloon"),
-                     (twin, "meitou_dromedary_engine_twin"), (ship, "meitou_dromedary_engine_ship"), (ramp, "meitou_dromedary_ramp"),
-                     (gate, "meitou_dromedary_gate")):
+    for ob, name in ((body, "madbeep_dromedary_body"), (wheel, "madbeep_dromedary_wheel"), (balloon, "madbeep_dromedary_wheel_balloon"),
+                     (twin, "madbeep_dromedary_engine_twin"), (ship, "madbeep_dromedary_engine_ship"), (ramp, "madbeep_dromedary_ramp"),
+                     (gate, "madbeep_dromedary_gate")):
         bake_vertex_ao(ob, 4 if FAST else 48)
-        used += export_tiled(ob, "MeitouDromedary", os.path.join(OUT_DIR, name + ".mesh"), None if ob in (wheel, balloon) else grime)
-    write_tiled_materials(os.path.join(OUT_DIR, "meitou_dromedary.material"), "MeitouDromedary", used, OUT_DIR)
+        used += export_tiled(ob, "MadBeepDromedary", os.path.join(OUT_DIR, name + ".mesh"), None if ob in (wheel, balloon) else grime)
+    write_tiled_materials(os.path.join(OUT_DIR, "madbeep_dromedary.material"), "MadBeepDromedary", used, OUT_DIR)
 
     if PREVIEW:
         show_tints({mat.name: mat for mat in m.values()})

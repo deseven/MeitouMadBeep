@@ -25,7 +25,7 @@ public sealed partial class MadBeepMod
         Hull = new WaterHull { Draft = 9, Drag = 150, SideDrag = 30, TurnRate = 0.35f, Beaches = true, Class = HullClass.Carrier },
         // Its screw astern.
         Braking = 12,
-        Parts = [new VehiclePart("meitou_pelican_body.mesh")],
+        Parts = [new VehiclePart("madbeep_pelican_body.mesh")],
         Boxes = [new BodyBox(new Vector3(0, 17, -55), new Vector3(40, 20, 16))],
         // The engine's hatch in the station.
         WreckFire = new Vector3(13, 16, -55),
@@ -34,7 +34,7 @@ public sealed partial class MadBeepMod
         Lights = HeadLights(20.5f, 29, 65),
         // The stack at the station's right back corner, up and back (art/build_pelican.py).
         Exhausts = [new ExhaustPipe(new Vector3(16, 38, -62.4f), new Vector3(0, 1, -0.6f)) { Scale = 2 }],
-        Ramp = new RampDefinition(new Vector3(0, 7, 65), 30, 22) { Lowered = 0.35f, AtFront = true, Mesh = "meitou_pelican_ramp.mesh" },
+        Ramp = new RampDefinition(new Vector3(0, 7, 65), 30, 22) { Lowered = 0.35f, AtFront = true, Mesh = "madbeep_pelican_ramp.mesh" },
         Deck = new DeckDefinition(new Vector2(-19, -62), new Vector2(19, 62), 7),
         EngineSound = new EngineSoundDefinition(650, 2800) { Kind = EngineKind.Diesel, VolumeDb = 4, Reach = 2500 },
         // A boat's horn: two low notes a fifth apart.

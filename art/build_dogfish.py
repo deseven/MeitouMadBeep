@@ -5,10 +5,10 @@ Two attachment points: the main deck aft and the forecastle.
 
     KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python build_dogfish.py -- <textures dir> <out dir> [--preview <png>]
 
-Drawn with boatkit (the game's building textures tiled, ambient occlusion and grime in the vertex colours). Writes meitou_dogfish_body.mesh,
-the aft point's meitou_dogfish_aft_cabin.mesh (a crew cabin of ten seats), meitou_dogfish_aft_cargo.mesh (crates and drums under a derrick)
-and meitou_dogfish_aft_turrets.mesh (three gun tubs: one each side, one at the stern), the fore point's meitou_dogfish_fore_seats.mesh (two
-benches of three) and meitou_dogfish_fore_turrets.mesh (two gun tubs, the rear one on a bandstand), and meitou_dogfish.material.
+Drawn with boatkit (the game's building textures tiled, ambient occlusion and grime in the vertex colours). Writes madbeep_dogfish_body.mesh,
+the aft point's madbeep_dogfish_aft_cabin.mesh (a crew cabin of ten seats), madbeep_dogfish_aft_cargo.mesh (crates and drums under a derrick)
+and madbeep_dogfish_aft_turrets.mesh (three gun tubs: one each side, one at the stern), the fore point's madbeep_dogfish_fore_seats.mesh (two
+benches of three) and madbeep_dogfish_fore_turrets.mesh (two gun tubs, the rear one on a bandstand), and madbeep_dogfish.material.
 
 Geometry is in the game's vehicle space (units of 10 cm; x across, y up, z forward, origin at the physics box's middle): the box is 50 by
 24 by 220, floating 14 deep, so the water is at y 2. The main deck's top is at DECK, the forecastle's and the bridge's floor at FC, from
@@ -331,7 +331,7 @@ def grime(p):
 def main():
     reset()
     os.makedirs(OUT_DIR, exist_ok=True)
-    prefix = "MeitouDogfish"
+    prefix = "MadBeepDogfish"
     m = materials()
     builds = (("body", build_body), ("aft_cabin", build_aft_cabin), ("aft_cargo", build_aft_cargo), ("aft_turrets", build_aft_turrets),
               ("fore_seats", build_fore_seats), ("fore_turrets", build_fore_turrets))
@@ -339,8 +339,8 @@ def main():
     for name, build in builds:
         ob = objects[name] = join(name, build(m))
         bake_vertex_ao(ob)
-        used += export_tiled(ob, prefix, os.path.join(OUT_DIR, f"meitou_dogfish_{name}.mesh"), grime)
-    write_tiled_materials(os.path.join(OUT_DIR, "meitou_dogfish.material"), prefix, used, OUT_DIR)
+        used += export_tiled(ob, prefix, os.path.join(OUT_DIR, f"madbeep_dogfish_{name}.mesh"), grime)
+    write_tiled_materials(os.path.join(OUT_DIR, "madbeep_dogfish.material"), prefix, used, OUT_DIR)
 
     if PREVIEW:
         show_tints(m)

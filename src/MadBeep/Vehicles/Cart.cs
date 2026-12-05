@@ -16,7 +16,7 @@ public sealed partial class MadBeepMod
         const float ground = -5, radius = 3.5f, wheelX = 5.3f, axleZ = -2, caster = 1.4f, casterX = 2.6f, casterZ = 6.5f;
         // The wheels' centres stand this far under their mounts at rest (the travel past its rest share).
         const float travel = 1.5f, drop = travel * 0.6f;
-        const string wheel = "meitou_cart_wheel.mesh", small = "meitou_cart_caster.mesh";
+        const string wheel = "madbeep_cart_wheel.mesh", small = "madbeep_cart_caster.mesh";
         var big = new WheelDefinition(new Vector3(wheelX, ground + radius + drop, axleZ), radius)
         {
             Travel = travel, Frequency = 3, Damping = 0.5f, Driven = true, Mesh = wheel,
@@ -44,7 +44,7 @@ public sealed partial class MadBeepMod
                 .. Enum.GetValues<Meitou.Data.World.GroundType>().Take(GroundResponse.Count)
                     .Select(type => rolling[type] with { Rolling = MathF.Min(rolling[type].Rolling, MaxRolling) }),
             ]),
-            Parts = [new VehiclePart("meitou_cart_body.mesh")],
+            Parts = [new VehiclePart("madbeep_cart_body.mesh")],
             Wheels =
             [
                 front, front with { Mount = front.Mount with { X = -casterX }, Mirrored = true },

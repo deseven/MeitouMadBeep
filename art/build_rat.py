@@ -8,10 +8,10 @@ a blower) with an expansion chamber along each side, the spare wheel, a fuel can
 
 Drawn as the Geep is (blendkit's tiled export): the game's building textures and their normal maps tiled over the parts, ambient occlusion
 and grime in the vertex colours; the seats' leather and the tyres are the mod's own textures (art/textures), with normal maps made from them.
-Writes meitou_rat_body.mesh, the engines' meitou_rat_engine_single, _twin and _blower.mesh (exactly one is shown on the body), the wheels'
-meitou_rat_wheel.mesh (front) and meitou_rat_wheel_rear.mesh and the sand tyres' meitou_rat_wheel_paddle.mesh and
-meitou_rat_wheel_rear_paddle.mesh, the attachments' meitou_rat_seats.mesh (the second row) and meitou_rat_gunmount.mesh
-(the gunner's seat in the bay and the armoured housing over the engine, the turret's foot), and meitou_rat.material. --preview renders it
+Writes madbeep_rat_body.mesh, the engines' madbeep_rat_engine_single, _twin and _blower.mesh (exactly one is shown on the body), the wheels'
+madbeep_rat_wheel.mesh (front) and madbeep_rat_wheel_rear.mesh and the sand tyres' madbeep_rat_wheel_paddle.mesh and
+madbeep_rat_wheel_rear_paddle.mesh, the attachments' madbeep_rat_seats.mesh (the second row) and madbeep_rat_gunmount.mesh
+(the gunner's seat in the bay and the armoured housing over the engine, the turret's foot), and madbeep_rat.material. --preview renders it
 (EEVEE, the tints shown) from four sides, the cockpit with seated dummies, the engine and each attachment.
 
 Geometry is in the game's vehicle space (units of 10 cm; x across, y up, z forward, origin at the physics box's middle): the box is 18 by 6
@@ -839,7 +839,7 @@ def render_preview(path, groups):
 def main():
     reset()
     os.makedirs(OUT_DIR, exist_ok=True)
-    prefix = "MeitouRat"
+    prefix = "MadBeepRat"
     gate = ("basicGate.dds", "basicGate_n.dds")
     m = {
         "paint": tiled_material("Paint", "horange1-cropped.dds", 12, "horange1-cropped_n.dds", rough=0.7, tint=(0.85, 0.75, 0.7)),
@@ -877,15 +877,15 @@ def main():
         used.extend(export_tiled(ob, prefix, os.path.join(OUT_DIR, file), dirt))
         return ob
 
-    body = write("body", build_body(m), "meitou_rat_body.mesh", grime)
-    engines = {name: write(name, build(m), f"meitou_rat_engine_{name}.mesh", grime)
+    body = write("body", build_body(m), "madbeep_rat_body.mesh", grime)
+    engines = {name: write(name, build(m), f"madbeep_rat_engine_{name}.mesh", grime)
                for name, build in (("single", build_single), ("twin", build_twin), ("blower", build_blower))}
     wheels = {(rear, paddle): write(f"wheel{rear}{paddle}", build_wheel(m, rear, paddle),
-                                    f"meitou_rat_wheel{'_rear' if rear else ''}{'_paddle' if paddle else ''}.mesh")
+                                    f"madbeep_rat_wheel{'_rear' if rear else ''}{'_paddle' if paddle else ''}.mesh")
               for rear in (False, True) for paddle in (False, True)}
-    seats = write("seats", build_seats(m), "meitou_rat_seats.mesh", grime)
-    gunmount = write("gunmount", build_gunmount(m), "meitou_rat_gunmount.mesh", grime)
-    write_tiled_materials(os.path.join(OUT_DIR, "meitou_rat.material"), prefix, used, OUT_DIR)
+    seats = write("seats", build_seats(m), "madbeep_rat_seats.mesh", grime)
+    gunmount = write("gunmount", build_gunmount(m), "madbeep_rat_gunmount.mesh", grime)
+    write_tiled_materials(os.path.join(OUT_DIR, "madbeep_rat.material"), prefix, used, OUT_DIR)
 
     if PREVIEW:
         show_tints(m)

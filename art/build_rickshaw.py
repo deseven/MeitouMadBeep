@@ -6,9 +6,9 @@ legs under the front bar for when it stands.
     KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python build_rickshaw.py -- <textures dir> <out dir> [--preview <png>]
 
 Drawn with boatkit's materials (the game's building textures tiled, ambient occlusion and grime in the vertex colours). Writes
-meitou_rickshaw_body.mesh, meitou_rickshaw_wheel.mesh (centred on its axle, along x), the attachments' meitou_rickshaw_seat.mesh (a
-cushioned bench under a folding hood of straw mat on bamboo hoops) and meitou_rickshaw_cargo.mesh (lacquered chests, sacks and jars under
-ropes) and meitou_rickshaw.material.
+madbeep_rickshaw_body.mesh, madbeep_rickshaw_wheel.mesh (centred on its axle, along x), the attachments' madbeep_rickshaw_seat.mesh (a
+cushioned bench under a folding hood of straw mat on bamboo hoops) and madbeep_rickshaw_cargo.mesh (lacquered chests, sacks and jars under
+ropes) and madbeep_rickshaw.material.
 
 Geometry is in the game's vehicle space (units of 10 cm; x across, y up, z forward, origin at the physics box's middle): the box is 15 by
 12 by 50, the ground at GROUND. MadBeepMod has the wheels at (+-WHEEL_X, AXLE_Y, AXLE_Z) with RADIUS, the pullers at (+-LANE_X, GROUND,
@@ -210,7 +210,7 @@ def dummies():
 def main():
     reset()
     os.makedirs(OUT_DIR, exist_ok=True)
-    prefix = "MeitouRickshaw"
+    prefix = "MadBeepRickshaw"
     m = materials()
     used, objects = [], {}
     for name, parts, dirt in (("body", build_body(m), grime), ("wheel", build_wheel(m), None), ("seat", build_seat(m), None),
@@ -222,8 +222,8 @@ def main():
         bpy.ops.object.shade_auto_smooth(angle=math.radians(50))
         bpy.ops.object.modifier_apply(modifier=ob.modifiers[-1].name)
         bake_vertex_ao(ob)
-        used += export_tiled(ob, prefix, os.path.join(OUT_DIR, f"meitou_rickshaw_{name}.mesh"), dirt)
-    write_tiled_materials(os.path.join(OUT_DIR, "meitou_rickshaw.material"), prefix, used, OUT_DIR)
+        used += export_tiled(ob, prefix, os.path.join(OUT_DIR, f"madbeep_rickshaw_{name}.mesh"), dirt)
+    write_tiled_materials(os.path.join(OUT_DIR, "madbeep_rickshaw.material"), prefix, used, OUT_DIR)
 
     if PREVIEW:
         show_tints(m)

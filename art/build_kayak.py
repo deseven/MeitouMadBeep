@@ -5,8 +5,8 @@ few sewn patches. No paddle (the game has no paddling animation).
 
     KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python build_kayak.py -- <textures dir> <out dir> [--preview <png>]
 
-Drawn as the other boats are (the game's textures tiled, ambient occlusion and grime in the vertex colours). Writes meitou_kayak.mesh and
-meitou_kayak.material.
+Drawn as the other boats are (the game's textures tiled, ambient occlusion and grime in the vertex colours). Writes madbeep_kayak.mesh and
+madbeep_kayak.material.
 
 Game vehicle space (units of 10 cm, x across, y up, z forward): the physics box is 7 by 4 by 40, its bottom 1.5 under the water at rest, so
 the water line is at y -0.5. The rider sits on the floor at SEAT (MadBeepMod's seat), under the cover.
@@ -241,7 +241,7 @@ def dummy():
 def main():
     reset()
     os.makedirs(OUT_DIR, exist_ok=True)
-    prefix = "MeitouKayak"
+    prefix = "MadBeepKayak"
     leather = ("Leatheresque_DIF.dds", "Leatheresque_NML.dds")
     m = {
         "hide": tiled_material("Hide", leather[0], 14, leather[1], rough=0.75, tint=(1.0, 0.86, 0.66)),
@@ -261,8 +261,8 @@ def main():
     bpy.ops.object.shade_auto_smooth(angle=math.radians(50))
     bpy.ops.object.modifier_apply(modifier=kayak.modifiers[-1].name)
     bake_vertex_ao(kayak)
-    used = export_tiled(kayak, prefix, os.path.join(OUT_DIR, "meitou_kayak.mesh"), grime)
-    write_tiled_materials(os.path.join(OUT_DIR, "meitou_kayak.material"), prefix, used, OUT_DIR)
+    used = export_tiled(kayak, prefix, os.path.join(OUT_DIR, "madbeep_kayak.mesh"), grime)
+    write_tiled_materials(os.path.join(OUT_DIR, "madbeep_kayak.material"), prefix, used, OUT_DIR)
 
     if PREVIEW:
         show_tints(m)

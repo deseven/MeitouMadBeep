@@ -24,7 +24,7 @@ public sealed partial class MadBeepMod
         // An open body's drag (about 1 m² at 0.8): the rebored inline-four reaches 100 km/h on dirt with power to spare.
         Drag = 0.1f,
         Impacts = Impacts,
-        Parts = [new VehiclePart("meitou_geep_body.mesh")],
+        Parts = [new VehiclePart("madbeep_geep_body.mesh")],
         Wheels = GeepWheels(),
         Drivetrain = Drivetrain with { Height = -3 },
         // The cushion's top at y 0, its middle at z -3: the sitting clip's hips 4.5 above and 1.5 ahead of the feet.
@@ -49,7 +49,7 @@ public sealed partial class MadBeepMod
     static WheelDefinition[] GeepWheels()
     {
         const float x = 6.3f, y = -3, z = 7.6f, radius = 3;
-        const string mesh = "meitou_geep_wheel.mesh";
+        const string mesh = "madbeep_geep_wheel.mesh";
         return
         [
             new WheelDefinition(new Vector3(x, y, z), radius) { Steers = true, Mesh = mesh },
@@ -70,13 +70,13 @@ static partial class VehicleParts
         Slot("engine", "Engine",
             Engine("scrap", "Scrap inline-four", 28, 85, 95, 750, 6000, EngineKind.Inline4),
             Engine("rebored", "Rebored inline-four", 37.3f, 100, 110, 800, 6800, EngineKind.Inline4),
-            Engine("turbo", "Turbo inline-four", 50, 115, 125, 850, 7000, EngineKind.Inline4, turbo: true, part: "meitou_geep_turbo.mesh")),
+            Engine("turbo", "Turbo inline-four", 50, 115, 125, 850, 7000, EngineKind.Inline4, turbo: true, part: "madbeep_geep_turbo.mesh")),
         Slot("drive", "Drive", Drive("rwd", "RWD", Rear), Drive("4x4", "4x4", _ => true)),
         Slot("suspension", "Suspension",
             Suspension("stock", "Stock", 0.6f),
             Suspension("offroad", "Off-road", 1)),
         Slot("tyres", "Tires",
             Tyres("stock", "Stock"),
-            Tyres("offroad", "Off-road", OffRoad, kg: 40, steer: 0.85f, mesh: "meitou_geep_wheel_offroad.mesh")),
+            Tyres("offroad", "Off-road", OffRoad, kg: 40, steer: 0.85f, mesh: "madbeep_geep_wheel_offroad.mesh")),
     ];
 }

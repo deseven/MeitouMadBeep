@@ -1,0 +1,13 @@
+material MadBeepDrivetrain
+{
+    technique
+    {
+        pass
+        {
+            texture_unit diffuse
+            {
+                texture madbeep_drivetrain.png
+            }
+        }
+    }
+}

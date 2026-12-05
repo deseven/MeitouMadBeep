@@ -7,7 +7,7 @@ seat; a spare wheel and a fuel can on the back, the shovel on its left.
 
 Drawn as the Rat is (blendkit's tiled export): the game's building textures and their normal maps tiled over the parts (the Rat's
 rusted orange paint and steel, a green-painted bonnet, corroded and red-painted scrap, canvas, chequer plate), ambient occlusion and grime in
-the vertex colours; the tyres and the seat are the Rat's own rubber and leather (art/textures), the lamps' glass the engine texture. Writes meitou_geep_body.mesh, meitou_geep_wheel.mesh and meitou_geep.material.
+the vertex colours; the tyres and the seat are the Rat's own rubber and leather (art/textures), the lamps' glass the engine texture. Writes madbeep_geep_body.mesh, madbeep_geep_wheel.mesh and madbeep_geep.material.
 
 Geometry is in the game's vehicle space (units of 10 cm; x across, -x the left, y up, z forward, origin at the physics box's middle): the box
 is 15 by 6 by 24 (a short bonnet and load bed round a full-size cockpit), the wheels at (+-6.3, -3, +-7.6), radius 3, width 2, so the ground
@@ -440,7 +440,7 @@ def render_preview(objects, path):
 def main():
     reset()
     os.makedirs(OUT_DIR, exist_ok=True)
-    prefix = "MeitouGeep"
+    prefix = "MadBeepGeep"
     m = {
         "paint": tiled_material("Paint", "horange1-cropped.dds", 12, "horange1-cropped_n.dds", rough=0.7, tint=(0.85, 0.75, 0.7)),
         "salvage": tiled_material("Salvage", "Severe_C_01.dds", 12, rough=0.7, tint=(0.8, 0.8, 0.75)),
@@ -457,19 +457,19 @@ def main():
         "tail": tiled_material("Tail", "engine.png", 30, own=True, rough=0.2, bump=False, tint=(1.0, 0.25, 0.18)),
     }
     extras = []
-    for name, build in (("meitou_geep_wheel_offroad", lambda: build_wheel(m, True)), ("meitou_geep_turbo", lambda: build_turbo(m))):
+    for name, build in (("madbeep_geep_wheel_offroad", lambda: build_wheel(m, True)), ("madbeep_geep_turbo", lambda: build_turbo(m))):
         extra = join(name, build())
         bake_vertex_ao(extra)
         extras.append(extra)
     body = join("body", build_body(m))
     bake_vertex_ao(body)
-    used = export_tiled(body, prefix, os.path.join(OUT_DIR, "meitou_geep_body.mesh"), grime)
+    used = export_tiled(body, prefix, os.path.join(OUT_DIR, "madbeep_geep_body.mesh"), grime)
     wheel = join("wheel", build_wheel(m))
     bake_vertex_ao(wheel)
-    used += export_tiled(wheel, prefix, os.path.join(OUT_DIR, "meitou_geep_wheel.mesh"))
+    used += export_tiled(wheel, prefix, os.path.join(OUT_DIR, "madbeep_geep_wheel.mesh"))
     for extra in extras:
         used += export_tiled(extra, prefix, os.path.join(OUT_DIR, extra.name + ".mesh"))
-    write_tiled_materials(os.path.join(OUT_DIR, "meitou_geep.material"), prefix, used, OUT_DIR)
+    write_tiled_materials(os.path.join(OUT_DIR, "madbeep_geep.material"), prefix, used, OUT_DIR)
 
     if PREVIEW:
         show_tints(m)

@@ -5,8 +5,8 @@ for fenders, and a bow ramp (its own mesh, drawn turned about the hinge).
 
     KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python build_pelican.py -- <textures dir> <out dir> [--preview <png>]
 
-Drawn with boatkit (the game's building textures tiled, ambient occlusion and grime in the vertex colours). Writes meitou_pelican_body.mesh,
-meitou_pelican_ramp.mesh and meitou_pelican.material.
+Drawn with boatkit (the game's building textures tiled, ambient occlusion and grime in the vertex colours). Writes madbeep_pelican_body.mesh,
+madbeep_pelican_ramp.mesh and madbeep_pelican.material.
 
 Geometry is in the game's vehicle space (units of 10 cm; x across, y up, z forward, origin at the physics box's middle): the hull box is 44 by
 14 by 130, floating 9 deep, so the water is at y 2; the deck at y 7 inside the sides, x +-19, z +-62; the station's box spans x -20..20,
@@ -151,15 +151,15 @@ def grime(p):
 def main():
     reset()
     os.makedirs(OUT_DIR, exist_ok=True)
-    prefix = "MeitouPelican"
+    prefix = "MadBeepPelican"
     m = materials()
     body = join("body", build_hull(m) + build_sides(m) + build_station(m))
     ramp = join("ramp", build_ramp(m))
     used = []
     for ob, name, dirt in ((body, "body", grime), (ramp, "ramp", None)):
         bake_vertex_ao(ob)
-        used += export_tiled(ob, prefix, os.path.join(OUT_DIR, f"meitou_pelican_{name}.mesh"), dirt)
-    write_tiled_materials(os.path.join(OUT_DIR, "meitou_pelican.material"), prefix, used, OUT_DIR)
+        used += export_tiled(ob, prefix, os.path.join(OUT_DIR, f"madbeep_pelican_{name}.mesh"), dirt)
+    write_tiled_materials(os.path.join(OUT_DIR, "madbeep_pelican.material"), prefix, used, OUT_DIR)
 
     if PREVIEW:
         show_tints(m)

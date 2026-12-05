@@ -6,10 +6,10 @@ tailgate) that takes one of the attachments, and two exhaust tips under the back
     KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python build_puma.py -- <textures dir> <out dir> [--preview <png>]
 
 Drawn as the Geep is (blendkit's tiled export: the game's building textures tiled over the parts, ambient occlusion and grime in the vertex
-colours; the tyres and the seats are the mod's own rubber and leather). Writes meitou_puma_body.mesh, meitou_puma_wheel.mesh,
-meitou_puma_wheel_offroad.mesh, the suspensions' meitou_puma_axles.mesh and meitou_puma_axles_lifted.mesh (axles, springs and shocks
-at the wheels' rest height), the attachments' meitou_puma_seats.mesh (four seats in the bed), meitou_puma_cargo.mesh (racks and the load)
-and meitou_puma_turret.mesh (the gunner's stool, one turret pedestal and its bolt crates), and meitou_puma.material.
+colours; the tyres and the seats are the mod's own rubber and leather). Writes madbeep_puma_body.mesh, madbeep_puma_wheel.mesh,
+madbeep_puma_wheel_offroad.mesh, the suspensions' madbeep_puma_axles.mesh and madbeep_puma_axles_lifted.mesh (axles, springs and shocks
+at the wheels' rest height), the attachments' madbeep_puma_seats.mesh (four seats in the bed), madbeep_puma_cargo.mesh (racks and the load)
+and madbeep_puma_turret.mesh (the gunner's stool, one turret pedestal and its bolt crates), and madbeep_puma.material.
 
 Geometry is drawn in the game's vehicle space (units of 10 cm; x across, -x the left, y up, z forward) with the cab's back near z -4, then
 moved SHIFT forward so the length is centred on the origin (the physics box's middle): the box is 19 by 8 by 48, the wheels at rest at
@@ -518,7 +518,7 @@ def centred(ob):
 def main():
     reset()
     os.makedirs(OUT_DIR, exist_ok=True)
-    prefix = "MeitouPuma"
+    prefix = "MadBeepPuma"
     m = {
         "paint": tiled_material("Paint", "Severe_C_01.dds", 12, rough=0.5, tint=(0.32, 0.32, 0.34)),
         "salvage": tiled_material("Salvage", "Severe_C_01.dds", 12, rough=0.7, tint=(0.62, 0.6, 0.56)),
@@ -539,33 +539,33 @@ def main():
     }
     body = centred(join("body", build_body(m)))
     bake_vertex_ao(body)
-    used = export_tiled(body, prefix, os.path.join(OUT_DIR, "meitou_puma_body.mesh"), grime)
+    used = export_tiled(body, prefix, os.path.join(OUT_DIR, "madbeep_puma_body.mesh"), grime)
     wheels = {}
-    for name, offroad in (("meitou_puma_wheel", False), ("meitou_puma_wheel_offroad", True)):
+    for name, offroad in (("madbeep_puma_wheel", False), ("madbeep_puma_wheel_offroad", True)):
         wheel = join(name, build_wheel(m, offroad))
         bake_vertex_ao(wheel)
         used += export_tiled(wheel, prefix, os.path.join(OUT_DIR, name + ".mesh"))
         wheels[name] = wheel
     extras = {}
-    for name, build in (("meitou_puma_axles", lambda m: build_axles(m, False)), ("meitou_puma_axles_lifted", lambda m: build_axles(m, True)),
-                        ("meitou_puma_seats", build_seats), ("meitou_puma_cargo", build_cargo), ("meitou_puma_turret", build_turret),
-                        ("meitou_puma_v8", lambda m: build_engine(m, False)), ("meitou_puma_v8turbo", lambda m: build_engine(m, True))):
+    for name, build in (("madbeep_puma_axles", lambda m: build_axles(m, False)), ("madbeep_puma_axles_lifted", lambda m: build_axles(m, True)),
+                        ("madbeep_puma_seats", build_seats), ("madbeep_puma_cargo", build_cargo), ("madbeep_puma_turret", build_turret),
+                        ("madbeep_puma_v8", lambda m: build_engine(m, False)), ("madbeep_puma_v8turbo", lambda m: build_engine(m, True))):
         extra = centred(join(name, build(m)))
         bake_vertex_ao(extra)
         used += export_tiled(extra, prefix, os.path.join(OUT_DIR, name + ".mesh"), grime)
         extras[name] = extra
-    write_tiled_materials(os.path.join(OUT_DIR, "meitou_puma.material"), prefix, used, OUT_DIR)
+    write_tiled_materials(os.path.join(OUT_DIR, "madbeep_puma.material"), prefix, used, OUT_DIR)
 
     if PREVIEW:
         # One preview per attachment (none, seats, cargo, turret) on the stock wheels, and the bare one on the off-road wheels.
         show_tints(m)
-        stock, offroad = wheels["meitou_puma_wheel"], wheels["meitou_puma_wheel_offroad"]
+        stock, offroad = wheels["madbeep_puma_wheel"], wheels["madbeep_puma_wheel_offroad"]
         render_setup = False
-        for label, shown, wheel in (("", None, stock), ("-seats", "meitou_puma_seats", stock), ("-cargo", "meitou_puma_cargo", stock),
-                                    ("-turret", "meitou_puma_v8", stock), ("-offroad", "meitou_puma_v8turbo", offroad)):
+        for label, shown, wheel in (("", None, stock), ("-seats", "madbeep_puma_seats", stock), ("-cargo", "madbeep_puma_cargo", stock),
+                                    ("-turret", "madbeep_puma_v8", stock), ("-offroad", "madbeep_puma_v8turbo", offroad)):
             for ob in [stock, offroad, *extras.values()]:
                 ob.hide_render = True
-            extras["meitou_puma_axles"].hide_render = False
+            extras["madbeep_puma_axles"].hide_render = False
             if shown:
                 extras[shown].hide_render = False
             copies = [place(wheel, (side * x, -3.0, z + SHIFT)) for side in (-1, 1) for x, z in ((FRONT_X, FRONT_Z), (REAR_X, REAR_Z))]

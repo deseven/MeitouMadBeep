@@ -29,7 +29,7 @@ public sealed partial class MadBeepMod
         // A truck's frontal area, about three times the Puma's: the turbo V8 reaches its 85 km/h cap on dirt with the gun platform on.
         Drag = 0.35f,
         Impacts = Impacts,
-        Parts = [new VehiclePart("meitou_mule_body.mesh")],
+        Parts = [new VehiclePart("madbeep_mule_body.mesh")],
         Wheels = MuleWheels(),
         // The stock suspension's differentials (VehicleParts.Mule: the off-road one's are lower), the rods as thick for the wheels as the Puma's.
         Drivetrain = Drivetrain with { Height = -3, Radius = 0.45f },
@@ -77,14 +77,14 @@ public sealed partial class MadBeepMod
             {
                 Name = "Covered bed",
                 Mass = 1200,
-                Parts = [new VehiclePart("meitou_mule_cargo.mesh")],
+                Parts = [new VehiclePart("madbeep_mule_cargo.mesh")],
                 Inventory = new InventoryDefinition(45, 45),
             },
             new AttachmentDefinition("bus")
             {
                 Name = "Passenger box",
                 Mass = 1400,
-                Parts = [new VehiclePart("meitou_mule_bus.mesh")],
+                Parts = [new VehiclePart("madbeep_mule_bus.mesh")],
                 // The cushions' tops at y 9.5, 4 over the floor.
                 Seats =
                 [
@@ -99,7 +99,7 @@ public sealed partial class MadBeepMod
             {
                 Name = "Gun platform",
                 Mass = 2200,
-                Parts = [new VehiclePart("meitou_mule_turrets.mesh")],
+                Parts = [new VehiclePart("madbeep_mule_turrets.mesh")],
                 Seats =
                 [
                     .. gunners.Select((g, i) => new SeatDefinition(new Vector3(0, g.Floor, g.Z - 1.5f))
@@ -119,14 +119,14 @@ public sealed partial class MadBeepMod
     static WheelDefinition[] MuleWheels()
     {
         const float x = 10, rearX = 8.9f, front = 25, rear = -18, radius = 5, travel = 2.5f;
-        var wheel = new WheelDefinition(Vector3.Zero, radius) { Travel = travel, Width = 3.2f, Mesh = "meitou_mule_wheel.mesh" };
+        var wheel = new WheelDefinition(Vector3.Zero, radius) { Travel = travel, Width = 3.2f, Mesh = "madbeep_mule_wheel.mesh" };
         float y = -3 + (1 - wheel.Rest) * travel;
         return
         [
             wheel with { Mount = new Vector3(x, y, front), Steers = true },
             wheel with { Mount = new Vector3(-x, y, front), Steers = true, Mirrored = true },
-            wheel with { Mount = new Vector3(rearX, y, rear), Driven = true, Width = 6.1f, Mesh = "meitou_mule_wheel_twin.mesh" },
-            wheel with { Mount = new Vector3(-rearX, y, rear), Driven = true, Mirrored = true, Width = 6.1f, Mesh = "meitou_mule_wheel_twin.mesh" },
+            wheel with { Mount = new Vector3(rearX, y, rear), Driven = true, Width = 6.1f, Mesh = "madbeep_mule_wheel_twin.mesh" },
+            wheel with { Mount = new Vector3(-rearX, y, rear), Driven = true, Mirrored = true, Width = 6.1f, Mesh = "madbeep_mule_wheel_twin.mesh" },
         ];
     }
 }
@@ -147,14 +147,14 @@ static partial class VehicleParts
     [
         Slot("engine", "Engine",
             Engine("v6", "Scrap V6", 110, 65, 400, 600, 3400, EngineKind.V6),
-            Engine("v8", "Big-block V8", 150, 75, 550, 550, 3200, EngineKind.V8, louder: 2, part: "meitou_mule_v8.mesh", exhausts: MuleStack),
-            Engine("v8turbo", "Turbo V8", 190, 85, 620, 600, 3400, EngineKind.V8, turbo: true, louder: 3, part: "meitou_mule_v8turbo.mesh", exhausts: MuleStack)),
+            Engine("v8", "Big-block V8", 150, 75, 550, 550, 3200, EngineKind.V8, louder: 2, part: "madbeep_mule_v8.mesh", exhausts: MuleStack),
+            Engine("v8turbo", "Turbo V8", 190, 85, 620, 600, 3400, EngineKind.V8, turbo: true, louder: 3, part: "madbeep_mule_v8turbo.mesh", exhausts: MuleStack)),
         Slot("drive", "Drive", Drive("rwd", "RWD", Rear), Drive("awd", "AWD", _ => true)),
         Slot("suspension", "Suspension",
-            Ride("stock", "Stock", 1, 0, "meitou_mule_axles.mesh"),
-            Ride("offroad", "Off-road", 1.5f, 1.5f, "meitou_mule_axles_lifted.mesh", frequency: 1.2f)),
+            Ride("stock", "Stock", 1, 0, "madbeep_mule_axles.mesh"),
+            Ride("offroad", "Off-road", 1.5f, 1.5f, "madbeep_mule_axles_lifted.mesh", frequency: 1.2f)),
         Slot("tyres", "Tires",
             Tyres("stock", "Stock"),
-            Tyres("offroad", "Off-road", OffRoad, kg: 200, steer: 0.85f, mesh: "meitou_mule_wheel_offroad.mesh", rear: "meitou_mule_wheel_twin_offroad.mesh")),
+            Tyres("offroad", "Off-road", OffRoad, kg: 200, steer: 0.85f, mesh: "madbeep_mule_wheel_offroad.mesh", rear: "madbeep_mule_wheel_twin_offroad.mesh")),
     ];
 }

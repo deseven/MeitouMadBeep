@@ -4,9 +4,9 @@ scrap engine clamped on the transom with its pipe turned up and back.
 
     KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python build_goby.py -- <textures dir> <out dir> [--preview <png>]
 
-Drawn with boatkit (the game's building textures tiled, ambient occlusion and grime in the vertex colours). Writes meitou_goby_body.mesh,
-the attachments' meitou_goby_seats.mesh (a second bench ahead of the console) and meitou_goby_cargo.mesh (crates on the floor and the
-foredeck), and meitou_goby.material.
+Drawn with boatkit (the game's building textures tiled, ambient occlusion and grime in the vertex colours). Writes madbeep_goby_body.mesh,
+the attachments' madbeep_goby_seats.mesh (a second bench ahead of the console) and madbeep_goby_cargo.mesh (crates on the floor and the
+foredeck), and madbeep_goby.material.
 
 Geometry is in the game's vehicle space (units of 10 cm; x across, -x the driver's side, y up, z forward, origin at the physics box's middle):
 the box is 18 by 6 by 55, floating 1.5 deep, so the water is at y -1.5 (the floor is over it with a full load too, or the water would show
@@ -163,14 +163,14 @@ def grime(p):
 def main():
     reset()
     os.makedirs(OUT_DIR, exist_ok=True)
-    prefix = "MeitouGoby"
+    prefix = "MadBeepGoby"
     m = materials()
     used, objects = [], {}
     for name, parts in (("body", build_body(m)), ("seats", build_seats(m)), ("cargo", build_cargo(m))):
         ob = objects[name] = join(name, parts)
         bake_vertex_ao(ob)
-        used += export_tiled(ob, prefix, os.path.join(OUT_DIR, f"meitou_goby_{name}.mesh"), grime)
-    write_tiled_materials(os.path.join(OUT_DIR, "meitou_goby.material"), prefix, used, OUT_DIR)
+        used += export_tiled(ob, prefix, os.path.join(OUT_DIR, f"madbeep_goby_{name}.mesh"), grime)
+    write_tiled_materials(os.path.join(OUT_DIR, "madbeep_goby.material"), prefix, used, OUT_DIR)
 
     if PREVIEW:
         show_tints(m)

@@ -27,7 +27,7 @@ public sealed partial class MadBeepMod
         Hull = new WaterHull { Draft = 1.5f, Drag = 2.2f, SideDrag = 25, TurnRate = 0.9f },
         // Its screw astern.
         Braking = 30,
-        Parts = [new VehiclePart("meitou_goby_body.mesh")],
+        Parts = [new VehiclePart("madbeep_goby_body.mesh")],
         // The bench's cushion's top at y 4.5, its middle at z -12: the sitting clip's hips 4.5 above and 1.5 ahead of the feet.
         Seats =
         [
@@ -59,7 +59,7 @@ public sealed partial class MadBeepMod
         {
             Name = "2 seats",
             Mass = 2 * SeatMass,
-            Parts = [new VehiclePart("meitou_goby_seats.mesh")],
+            Parts = [new VehiclePart("madbeep_goby_seats.mesh")],
             Seats =
             [
                 new SeatDefinition(new Vector3(-3.6f, 0, 6.5f)) { Name = "Front right", Side = -1, Secured = false },
@@ -70,7 +70,7 @@ public sealed partial class MadBeepMod
         {
             Name = "Cargo boxes",
             Mass = 60,
-            Parts = [new VehiclePart("meitou_goby_cargo.mesh")],
+            Parts = [new VehiclePart("madbeep_goby_cargo.mesh")],
             Inventory = new InventoryDefinition(20, 20),
         },
     ];

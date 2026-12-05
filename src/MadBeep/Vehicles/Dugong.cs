@@ -29,14 +29,14 @@ public sealed partial class MadBeepMod
         Hull = new WaterHull { Draft = 16, Drag = 1600, SideDrag = 30, TurnRate = 0.15f, Beaches = true, Class = HullClass.Carrier },
         // Its screws astern: slow to stop.
         Braking = 5,
-        Parts = [new VehiclePart("meitou_dugong_body.mesh")],
+        Parts = [new VehiclePart("madbeep_dugong_body.mesh")],
         Boxes = [new BodyBox(new Vector3(0, 38, -185), new Vector3(30, 44, 26))],
         // A 14 m plate stowed under the planks (its hinge 0.8 under them), sliding out of the bow and tilting down: about 13 degrees to a bed
         // level with its bottom. The gate closes the bow while it is stowed, as high as the rails.
         Ramp = new RampDefinition(new Vector3(0, 15.2f, 200), 90, 140)
         {
-            Slides = true, AtFront = true, Lowered = 0.45f, Seconds = 10, Mesh = "meitou_dugong_ramp.mesh",
-            Gate = new RampGate(11.8f) { Sink = 16, Mesh = "meitou_dugong_gate.mesh" },
+            Slides = true, AtFront = true, Lowered = 0.45f, Seconds = 10, Mesh = "madbeep_dugong_ramp.mesh",
+            Gate = new RampGate(11.8f) { Sink = 16, Mesh = "madbeep_dugong_gate.mesh" },
         },
         Deck = new DeckDefinition(new Vector2(-54, -196), new Vector2(54, 196), 16) { Pockets = DugongPockets() },
         Mounts = DugongMounts(),
