@@ -171,6 +171,62 @@ static partial class VehicleParts
     ]);
 
     /// <summary>
+    /// Tracks: a long sole with grousers holds on every ground as nothing on wheels does, and costs the most to turn.
+    /// </summary>
+    static readonly GroundResponse Tracked = new(
+    [
+        new(0.09f, 1.05f),   // Sand
+        new(0.08f, 1.1f),    // Grass
+        new(0.06f, 1.0f),    // Concrete
+        new(0.06f, 0.9f),    // Wood
+        new(0.05f, 0.8f),    // Metal
+        new(0.14f, 0.6f),    // Water
+        new(0.09f, 1.1f),    // Mud
+        new(0.09f, 0.95f),   // Snow (ash)
+        new(0.07f, 1.15f),   // Dirt
+    ]);
+
+    /// <summary>
+    /// What four track units' running gear takes of the engine's power before any reaches the ground (kW): an engine that makes no more
+    /// can't turn them at all.
+    /// </summary>
+    const float TrackLoss = 30;
+
+    /// <summary>
+    /// Tracks in the tyres' slot (after the engine's, whose power they take from): a triangular track unit on each hub in the wheel's place
+    /// (art/build_geep.py makes its meshes for every car that takes it: the sprocket on the hub, an idler low at each end, a belt of 22 links
+    /// 0.3 m wide), its sole 0.52 m under the hub; the units of steering wheels steer. Each stands <paramref name="outset"/> further out
+    /// than the wheel did. 60 kg more a corner, a top speed less than half the engine's, <see cref="TrackLoss"/> of its power lost in them.
+    /// On the ground each is a wheel of that radius: only drawn as a track.
+    /// </summary>
+    static VehicleOption Tracks(float outset)
+    {
+        var track = new TrackDefinition("madbeep_track_link.mesh")
+        {
+            Wheels =
+            [
+                new TrackWheel(new Vector2(0, 0), 2) { Mesh = "madbeep_track_sprocket.mesh" },
+                new TrackWheel(new Vector2(4.6f, -3.5f), 1.1f) { Mesh = "madbeep_track_idler.mesh" },
+                new TrackWheel(new Vector2(-4.6f, -3.5f), 1.1f) { Mesh = "madbeep_track_idler.mesh" },
+            ],
+            Links = 22,
+            Lift = 0.2f,
+        };
+        return Tyres("tracks", "Tracks", Tracked, kg: 240, steer: 0.8f, mesh: "madbeep_track_frame.mesh").Then(d => d with
+        {
+            TopSpeed = d.TopSpeed * 0.45f,
+            Power = d.Power with { Watts = MathF.Max(1, d.Power.Watts - TrackLoss * 1000) },
+            Wheels =
+            [
+                .. d.Wheels.Select(w => w with
+                {
+                    Radius = 5.2f, Width = 3, Mount = w.Mount with { X = w.Mount.X + MathF.Sign(w.Mount.X) * outset }, Track = track,
+                }),
+            ],
+        });
+    }
+
+    /// <summary>
     /// A boat's screws, after its engine (they scale what the engine set): the stock one; a fast one of coarse pitch (a tenth more top
     /// speed, a fifth less drag at it, turning slower); a tug's big slow one (turning a third faster, a tenth less top speed, heavier by
     /// <paramref name="kg"/>).

@@ -495,7 +495,8 @@ def build_monster(m):
 
 # The track unit (in its own space: the hub at the origin, x out along the axle, z forward): the drive sprocket on the hub and an idler low
 # at each end, as (z, y, radius); how far outside their rims the links' middles run, how many links, the belt's width; the unit's place
-# across the body (wider than a wheel, so set a little further out). MadBeepMod's track definition has the same numbers.
+# across the Geep's body (wider than a wheel, so set a little further out). MadBeepMod's track definition has the same numbers; other
+# cars take the same units (madbeep_track_*.mesh).
 TRACK_WHEELS = ((0.0, 0.0, 2.0), (4.6, -3.5, 1.1), (-4.6, -3.5, 1.1))
 TRACK_LIFT, TRACK_LINKS, TRACK_WIDTH, TRACK_X = 0.2, 22, 3.0, 6.7
 # The height of the hub over the belt's sole (the grousers' tips): the radius the game rolls the unit on.
@@ -774,7 +775,8 @@ def main():
     }
     extras = {}
     for name, build in builds.items():
-        extra = join("madbeep_geep_" + name, build())
+        # The track units are every car's that takes tracks, not the Geep's alone.
+        extra = join(("madbeep_" if name.startswith("track_") else "madbeep_geep_") + name, build())
         bake_vertex_ao(extra)
         extras[name] = extra
     body = join("body", build_body(m))

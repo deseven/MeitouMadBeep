@@ -8,7 +8,7 @@ A code mod for [MeitouClient](https://github.com/VlcekM/MeitouClient) (an open r
 |---|---|---|---|
 | **Rat** | Dune buggy | 2 | A bay for two more seats, a trunk or a turret |
 | **Geep** | Scout car | 1 | Light, a big inventory for its size; takes the most parts: a closed cabin, armour, monster tyres or tracks, a V6 |
-| **Puma** | Muscle pickup | 2 | A bed for four seats, cargo racks or a turret |
+| **Puma** | Muscle pickup | 2 | A bed for four seats, cargo racks or a turret; can run on tracks |
 | **Mule** | Medium truck | 3 | A frame for a covered bed, a passenger box (10 seats) or a gun platform (3 turrets) |
 | **Dromedary** | Land barge | 1 | A deck that carries people, vehicles and buildings, a ramp at the stern |
 | **Cart** | Hand cart | 1 | Pushed by whoever takes its bar, as fast as they run |

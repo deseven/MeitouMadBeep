@@ -118,7 +118,7 @@ static partial class VehicleParts
 {
     /// <summary>
     /// The Puma's: a scrap V6, the big-block V8 or the V8 with a turbo (poor scrap engines: 70 to 110 kW); rear-wheel drive or 4x4; stock or lifted suspension (the
-    /// body 10 cm higher on longer, softer travel, with its own axles' mesh); stock street tyres or off-road ones (their own knobby mesh).
+    /// body 10 cm higher on longer, softer travel, with its own axles' mesh); stock street tyres, off-road ones (their own knobby mesh) or tracks.
     /// </summary>
     public static OptionSlot[] Puma() =>
     [
@@ -132,6 +132,8 @@ static partial class VehicleParts
             Ride("lifted", "Lifted", 1.5f, 1, "madbeep_puma_axles_lifted.mesh", frequency: 1.2f)),
         Slot("tyres", "Tires",
             Tyres("stock", "Stock"),
-            Tyres("offroad", "Off-road", OffRoad, kg: 60, steer: 0.85f, mesh: "madbeep_puma_wheel_offroad.mesh")),
+            Tyres("offroad", "Off-road", OffRoad, kg: 60, steer: 0.85f, mesh: "madbeep_puma_wheel_offroad.mesh"),
+            // The same units as the Geep's, a little wider than its tyres; the body stands 0.16 m higher on them.
+            Tracks(0.2f)),
     ];
 }

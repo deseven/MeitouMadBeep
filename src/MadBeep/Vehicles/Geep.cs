@@ -84,7 +84,9 @@ static partial class VehicleParts
             Tyres("stock", "Stock"),
             Tyres("offroad", "Off-road", OffRoad, kg: 40, steer: 0.85f, mesh: "madbeep_geep_wheel_offroad.mesh"),
             GeepMonster(),
-            GeepTracks()),
+            // Wider than the wheels they replace, so set 4 cm further out; the car stands 0.22 m higher on them. The scrap inline-four
+            // makes less than they take: it can't move them.
+            Tracks(0.4f)),
         Slot("cabin", "Cabin",
             new VehicleOption("open") { Name = "Open", Apply = d => d with { Parts = [.. d.Parts, new VehiclePart("madbeep_geep_screen.mesh")] } },
             // A roof on the windshield's frame and the roll hoop, a back wall: its seat holds its driver in (and out of an attacker's reach).
@@ -135,22 +137,6 @@ static partial class VehicleParts
     ]);
 
     /// <summary>
-    /// Tracks: a long sole with grousers holds on every ground as nothing on wheels does, and costs the most to turn.
-    /// </summary>
-    static readonly GroundResponse Tracked = new(
-    [
-        new(0.09f, 1.05f),   // Sand
-        new(0.08f, 1.1f),    // Grass
-        new(0.06f, 1.0f),    // Concrete
-        new(0.06f, 0.9f),    // Wood
-        new(0.05f, 0.8f),    // Metal
-        new(0.14f, 0.6f),    // Water
-        new(0.09f, 1.1f),    // Mud
-        new(0.09f, 0.95f),   // Snow (ash)
-        new(0.07f, 1.15f),   // Dirt
-    ]);
-
-    /// <summary>
     /// The monster tyres: mud tyres of twice the stock radius (0.6 m) and 0.4 m wide, too big for the arches, so on longer axles outside the
     /// fenders (2.04 m apart instead of 1.26 m); the car stands 0.3 m higher on them. 45 kg more a corner with their wheels and the axles'
     /// extensions, a top speed a quarter lower (the gearing is the stock tyres'), and less steering lock.
@@ -162,37 +148,4 @@ static partial class VehicleParts
             Wheels = [.. d.Wheels.Select(w => w with { Radius = 6, Width = 4, Mount = w.Mount with { X = MathF.Sign(w.Mount.X) * 10.2f } })],
             Drivetrain = d.Drivetrain is { } axles ? axles with { Radius = 0.5f } : null,
         });
-
-    /// <summary>
-    /// What the four track units' running gear takes of the engine's power before any reaches the ground (kW): more than the scrap
-    /// inline-four makes, which can't turn them at all.
-    /// </summary>
-    const float TrackLoss = 30;
-
-    /// <summary>
-    /// The tracks: a triangular track unit on each hub in the wheel's place (art/build_geep.py: the sprocket on the hub, an idler low at
-    /// each end, a belt of 22 links 0.3 m wide), its sole 0.52 m under the hub, so the car stands 0.22 m higher; the front units steer as
-    /// the wheels did. 60 kg more a corner, a top speed less than half the engine's, <see cref="TrackLoss"/> of its power lost in them.
-    /// On the ground each is a wheel of that radius: only drawn as a track.
-    /// </summary>
-    static VehicleOption GeepTracks()
-    {
-        var track = new TrackDefinition("madbeep_geep_track_link.mesh")
-        {
-            Wheels =
-            [
-                new TrackWheel(new Vector2(0, 0), 2) { Mesh = "madbeep_geep_track_sprocket.mesh" },
-                new TrackWheel(new Vector2(4.6f, -3.5f), 1.1f) { Mesh = "madbeep_geep_track_idler.mesh" },
-                new TrackWheel(new Vector2(-4.6f, -3.5f), 1.1f) { Mesh = "madbeep_geep_track_idler.mesh" },
-            ],
-            Links = 22,
-            Lift = 0.2f,
-        };
-        return Tyres("tracks", "Tracks", Tracked, kg: 240, steer: 0.8f, mesh: "madbeep_geep_track_frame.mesh").Then(d => d with
-        {
-            TopSpeed = d.TopSpeed * 0.45f,
-            Power = d.Power with { Watts = MathF.Max(1, d.Power.Watts - TrackLoss * 1000) },
-            Wheels = [.. d.Wheels.Select(w => w with { Radius = 5.2f, Width = 3, Mount = w.Mount with { X = MathF.Sign(w.Mount.X) * 6.7f }, Track = track })],
-        });
-    }
 }
