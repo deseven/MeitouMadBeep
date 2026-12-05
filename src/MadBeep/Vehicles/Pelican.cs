@@ -1,0 +1,65 @@
+using System.Numerics;
+using VehicleFramework.Vehicles;
+
+namespace MadBeep;
+
+public sealed partial class MadBeepMod
+{
+    /// <summary>
+    /// The Pelican, a landing craft after the D-day LCVP: a 4.4 by 13 m flat-bottomed hull (its physics box 44 by 14 by 130), 12 t, floating
+    /// 0.9 m deep; its engine and screw are picked (<see cref="VehicleParts.Pelican"/>: the Tidewater V8, 150 kW, makes it 12 t and about
+    /// 4.5 m/s); a well deck at y 7 between high sides, the coxswain's open armoured station across the stern under an awning (a body box),
+    /// a lamp on each bow post and a 3 by 2.2 m bow ramp, lowered at the shore or in the water (to 1 m under it, for swimmers); it runs onto
+    /// the beach and stops there (art/build_pelican.py makes the meshes).
+    /// </summary>
+    static VehicleDefinition Pelican(string id, string name) => new(id)
+    {
+        Name = name,
+        Medium = VehicleMedium.Water,
+        Size = new Vector3(44, 14, 130),
+        Mass = 10900,
+        // The coxswain and a few aboard; a full well deck sits it deeper.
+        DesignLoad = 600,
+        Health = 2000,
+        CentreOfMass = new Vector3(0, -4, 0),
+        Hull = new WaterHull { Draft = 9, Drag = 150, SideDrag = 30, TurnRate = 0.35f, Beaches = true, Class = HullClass.Carrier },
+        // Its screw astern.
+        Braking = 12,
+        Parts = [new VehiclePart("meitou_pelican_body.mesh")],
+        Boxes = [new BodyBox(new Vector3(0, 17, -55), new Vector3(40, 20, 16))],
+        // The engine's hatch in the station.
+        WreckFire = new Vector3(13, 16, -55),
+        WreckFireSize = 20,
+        // The lamps on the bow posts either side of the ramp (art/build_pelican.py).
+        Lights = HeadLights(20.5f, 29, 65),
+        // The stack at the station's right back corner, up and back (art/build_pelican.py).
+        Exhausts = [new ExhaustPipe(new Vector3(16, 38, -62.4f), new Vector3(0, 1, -0.6f)) { Scale = 2 }],
+        Ramp = new RampDefinition(new Vector3(0, 7, 65), 30, 22) { Lowered = 0.35f, AtFront = true, Mesh = "meitou_pelican_ramp.mesh" },
+        Deck = new DeckDefinition(new Vector2(-19, -62), new Vector2(19, 62), 7),
+        EngineSound = new EngineSoundDefinition(650, 2800) { Kind = EngineKind.Diesel, VolumeDb = 4, Reach = 2500 },
+        // A boat's horn: two low notes a fifth apart.
+        Horn = new HornDefinition { Pitch = 150, Interval = 1.5f, Harmonics = 14, VolumeDb = 4, Reach = 3500 },
+        Options = VehicleParts.Pelican(),
+        // The coxswain's seat in the station behind its wheel (its cushion's top at y 11.5, its middle at z -54.5); he steps out onto the
+        // well deck in front of it.
+        Seats =
+        [
+            new SeatDefinition(new Vector3(0, 7, -56)) { Name = "Coxswain", Driver = true, Side = -1, Exit = new Vector3(0, 7, -38) },
+        ],
+    };
+}
+
+static partial class VehicleParts
+{
+    /// <summary>
+    /// The Pelican's: a marine diesel, the Tidewater V8 it was built with, or two marine diesels; a stock, fast or tug screw.
+    /// </summary>
+    public static OptionSlot[] Pelican() =>
+    [
+        Slot("engine", "Engine",
+            Engine("marine", "Marine diesel", 110, 14, 900, 600, 2300, EngineKind.Diesel),
+            Engine("tidewater", "Tidewater V8", 150, 16.5f, 1100, 650, 2800, EngineKind.Diesel),
+            Engine("twin", "Twin marine", 225, 20, 1600, 600, 2300, EngineKind.Diesel, louder: 2)),
+        Screws(kg: 120),
+    ];
+}

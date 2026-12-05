@@ -1,0 +1,29 @@
+using System.Numerics;
+using VehicleFramework.Vehicles;
+
+namespace MadBeep;
+
+public sealed partial class MadBeepMod
+{
+    /// <summary>
+    /// The kayak: 0.7 by 0.4 by 4 m, floating 15 cm deep, paddled by its rider's strength, who sits on its floor in the cockpit: the seat's
+    /// point is ahead of the cockpit's middle, as the clip's body sits behind it (art/build_kayak.py).
+    /// </summary>
+    static VehicleDefinition Kayak(string id, string name) => new(id)
+    {
+        Name = name,
+        Medium = VehicleMedium.Water,
+        Size = new Vector3(7, 4, 40),
+        Mass = 60,
+        DesignLoad = OneRider,
+        Health = 150,
+        CentreOfMass = new Vector3(0, -1, 0),
+        Power = VehiclePower.Manual(0.85f),
+        TopSpeed = 50,
+        Hull = new WaterHull { Draft = 1.5f, Drag = 2, SideDrag = 40, TurnRate = 0.7f },
+        // Back-paddling.
+        Braking = 10,
+        Parts = [new VehiclePart("meitou_kayak.mesh")],
+        Seats = [new SeatDefinition(new Vector3(0, -0.9f, 1)) { Name = "Paddler", Driver = true, Clip = "sitting idle" }],
+    };
+}

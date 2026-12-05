@@ -11,7 +11,7 @@ MadBeep is a set of vehicles, so most of what matters here is whether a vehicle 
 Modelling, texturing and animation work is very welcome. Many of the vehicles still use stand-ins: the game's stock sitting poses for every seat, nobody's hands on a wheel, a tiller or a push bar, the game's own textures tiled over most surfaces.
 - **Models** are made by the Blender scripts in `art/` (`build_<vehicle>.py`, with shared helpers in `blendkit.py` and `boatkit.py`), and what they write to `mod/` is committed. Changing a script is the easy way in. A model made by hand is just as welcome: add its source (the `.blend`) to `art/`.
 - **Look at it before you send it.** The scripts render previews (`--preview`); check them and check the model in the game, with riders in its seats.
-- **Keep the model and the code in step.** What the code places (seats, wheels, lamps, exhausts, attachment points) is at the same spot in the model's script and in `MadBeepMod.cs`.
+- **Keep the model and the code in step.** What the code places (seats, wheels, lamps, exhausts, attachment points) is at the same spot in the model's script and in the vehicle's file in `src/MadBeep/Vehicles/`.
 - **No z-fighting.** Parts must not share a plane where both show: let one into the other or set it 5 to 10 mm off. `art/zcheck.py` lists such faces.
 - **Picked parts show on the model** where they can: a new engine, tyre or other option should come with its mesh.
 - **Textures** of your own go to `art/textures/` with their source or the prompt they were generated from. Don't add anything you have no right to share.
@@ -19,5 +19,6 @@ Modelling, texturing and animation work is very welcome. Many of the vehicles st
 
 ## General rules
 - Content ids and resource names (vehicles, meshes, materials, textures) keep the `meitou` prefix: they share one namespace with every other mod.
+- One vehicle per file in `src/MadBeep/Vehicles/`, with its parts; what several vehicles share lives in `MadBeepMod.cs`.
 - Code should be readable, with comments where a number or a choice needs its reason. A vehicle's data doesn't need to be turned into named constants.
 - Docs have no forced line breaks, and no notes about your own machine, saves or files.

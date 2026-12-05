@@ -6,8 +6,8 @@ This file is a map plus what is easy to break. The general approach (balance, fi
 ## Layout
 | Path | What |
 |---|---|
-| `src/MadBeep/MadBeepMod.cs` | The entry point and every vehicle's definition (one method each), registered with the framework's `AddVehicle`. |
-| `src/MadBeep/VehicleParts.cs` | The parts picked in the info window (engines, drives, suspensions, tyres, propellers, rotors, frames) as the framework's option slots. |
+| `src/MadBeep/MadBeepMod.cs` | The general code, all of it: the entry point that registers the vehicles with the framework's `AddVehicle`, and what the vehicles share (ids, common constants, helpers for lights, exhausts and gunners' seats, and the part builders for engines, drives, suspensions, tyres, propellers and rotors). |
+| `src/MadBeep/Vehicles/<Vehicle>.cs` | One file per vehicle: its definition with its wheels, attachments and the like, and its parts (the options picked in the info window). Each is a piece of the partial types `MadBeepMod` and `VehicleParts`. A new vehicle gets a file of its own here; what two vehicles share goes to the general file. |
 | `mod/` | Installed as is: manifest (`meitou.json`), `MadBeep.mod`, meshes, materials, textures. The meshes and materials are generated: don't edit them by hand. |
 | `art/build_<vehicle>.py` | One Blender script per vehicle (headless): builds the model and writes its meshes and material to `mod/`. `--preview <png>` renders it. |
 | `art/blendkit.py`, `art/boatkit.py` | Shared helpers: primitives in vehicle space, tiled materials, bake, Ogre export, previews; hulls and the boats' common parts. |
@@ -19,7 +19,7 @@ This file is a map plus what is easy to break. The general approach (balance, fi
 ## Worth knowing before you change things
 **Definitions**
 - Units are the world's, 10 to a metre. Vehicle space: x across, y up, z forward, origin at the middle of the physics box. The build scripts use the same space.
-- **What the code places goes in both places**: seats, wheels, lamps, exhausts and attachment points are in the vehicle's build script and in `MadBeepMod.cs`. Change one, change the other, and rebuild the mesh.
+- **What the code places goes in both places**: seats, wheels, lamps, exhausts and attachment points are in the vehicle's build script and in its `Vehicles/<Vehicle>.cs`. Change one, change the other, and rebuild the mesh.
 - Content ids and resource names keep the `meitou` prefix (`meitou-rat`, `meitou_rat_body.mesh`): a global namespace shared with other mods.
 - Masses and powers are tuned against each other on purpose. The Firefly's stock engine lifts just over its mass with every attachment and three armoured riders: a change to its masses or power moves it across "too heavy to take off". The Fly barely lifts its pilot. Check the lift after any such change.
 - A hull floats deeper in proportion to its mass over its `DesignLoad`, and the water is drawn inside an open boat whose floor is under it: a light open boat needs its floor well over the water line and a `DesignLoad` near what it really carries.
