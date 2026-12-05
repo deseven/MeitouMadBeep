@@ -313,9 +313,6 @@ static class VehicleParts
         },
     };
 
-    /// <summary>
-    /// An option slot of <paramref name="choices"/>, the first the stock one.
-    /// </summary>
     static OptionSlot Slot(string id, string name, params VehicleOption[] choices) => new(id) { Name = name, Choices = choices };
 
     /// <summary>
@@ -342,14 +339,8 @@ static class VehicleParts
         },
     };
 
-    /// <summary>
-    /// The wheels behind the middle.
-    /// </summary>
     static bool Rear(WheelDefinition wheel) => wheel.Mount.Z < 0;
 
-    /// <summary>
-    /// A drive: the wheels <paramref name="driven"/> picks powered, the others not.
-    /// </summary>
     static VehicleOption Drive(string id, string name, Func<WheelDefinition, bool> driven) => new(id)
     {
         Name = name,

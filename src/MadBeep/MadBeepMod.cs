@@ -15,17 +15,13 @@ namespace MadBeep;
 /// </summary>
 public sealed class MadBeepMod : IMod
 {
-    /// <summary>
-    /// The vehicles' ids: the Rat, the Cart, the Kayak, the Dromedary, the Pelican, the Geep, the Puma, the Mule, the Goby, the Cod and the
-    /// Dogfish and the Dugong.
-    /// </summary>
     public const string RatId = "meitou-rat", CartId = "meitou-cart", KayakId = "meitou-kayak", DromedaryId = "meitou-dromedary",
         PelicanId = "meitou-pelican", GeepId = "meitou-geep", PumaId = "meitou-puma", MuleId = "meitou-mule", GobyId = "meitou-goby",
         CodId = "meitou-cod", DogfishId = "meitou-dogfish", DugongId = "meitou-dugong", FlyId = "meitou-fly",
         FireflyId = "meitou-firefly", RickshawId = "meitou-rickshaw";
 
     /// <summary>
-    /// The Mounted Crossbow mkII (the game's BUILDING; it needs no power), the Rat's turret.
+    /// The Mounted Crossbow mkII (the game's BUILDING; it needs no power).
     /// </summary>
     const string CrossbowTurret = "2887-gamedata.base";
 
@@ -41,6 +37,11 @@ public sealed class MadBeepMod : IMod
     const float SeatMass = 20, TurretMass = 50;
 
     /// <summary>
+    /// The rolling resistance a hand-pulled vehicle's wheels are capped at on any ground (big narrow wheels roll easier than a car's).
+    /// </summary>
+    const float MaxRolling = 0.07f;
+
+    /// <summary>
     /// The load the cars' springs and brakes are set for (kg): a driver with their gear.
     /// </summary>
     const float OneRider = 100;
@@ -51,9 +52,6 @@ public sealed class MadBeepMod : IMod
     /// </summary>
     static readonly DrivetrainDefinition Drivetrain = new("meitou_drivetrain_rod.mesh");
 
-    /// <summary>
-    /// Registers the vehicles.
-    /// </summary>
     public void Initialize(ModContext c)
     {
         var vehicles = c.Dependency<VehicleFrameworkMod>(VehicleFrameworkMod.Id)
@@ -126,9 +124,6 @@ public sealed class MadBeepMod : IMod
         Options = VehicleParts.Fly(),
     };
 
-    /// <summary>
-    /// The Fly's rotor hub and its stock blades' radius.
-    /// </summary>
     internal static readonly Vector3 FlyHub = new(0, 14, 13);
     internal const float FlyRotor = 42;
 
@@ -237,9 +232,6 @@ public sealed class MadBeepMod : IMod
         Options = VehicleParts.Firefly(),
     };
 
-    /// <summary>
-    /// The Firefly's rotor hub and its stock blades' radius.
-    /// </summary>
     internal static readonly Vector3 FireflyHub = new(0, 20, -4);
     internal const float FireflyRotor = 67;
 
@@ -1174,9 +1166,6 @@ public sealed class MadBeepMod : IMod
         Seats = [new SeatDefinition(new Vector3(0, 40, -185)) { Name = "Helmsman", Driver = true, Side = -1, Exit = new Vector3(0, 16, -160) }],
     };
 
-    /// <summary>
-    /// The Dugong's gun pockets along z (units).
-    /// </summary>
     static readonly float[] DugongPocketZ = [-150, -90, -30, 30, 90];
 
     /// <summary>
@@ -1213,9 +1202,6 @@ public sealed class MadBeepMod : IMod
         Brightness = 0.7f, Radius = 300, Inner = 40 * MathF.PI / 180, Outer = 110 * MathF.PI / 180,
     };
 
-    /// <summary>
-    /// The Dromedary's axles along z (units).
-    /// </summary>
     static readonly float[] DromedaryAxles = [120, 60, 0, -60, -120];
 
     /// <summary>
@@ -1302,7 +1288,7 @@ public sealed class MadBeepMod : IMod
             Ground = new GroundResponse(
             [
                 .. Enum.GetValues<Meitou.Data.World.GroundType>().Take(GroundResponse.Count)
-                    .Select(type => rolling[type] with { Rolling = MathF.Min(rolling[type].Rolling, 0.07f) }),
+                    .Select(type => rolling[type] with { Rolling = MathF.Min(rolling[type].Rolling, MaxRolling) }),
             ]),
             Parts = [new VehiclePart("meitou_cart_body.mesh")],
             Wheels =
@@ -1356,7 +1342,7 @@ public sealed class MadBeepMod : IMod
             Ground = new GroundResponse(
             [
                 .. Enum.GetValues<Meitou.Data.World.GroundType>().Take(GroundResponse.Count)
-                    .Select(type => rolling[type] with { Rolling = MathF.Min(rolling[type].Rolling, 0.07f) }),
+                    .Select(type => rolling[type] with { Rolling = MathF.Min(rolling[type].Rolling, MaxRolling) }),
             ]),
             Parts = [new VehiclePart("meitou_rickshaw_body.mesh")],
             Wheels =
@@ -1402,9 +1388,6 @@ public sealed class MadBeepMod : IMod
         };
     }
 
-    /// <summary>
-    /// The Rat's frame: its box, mass and centre of mass.
-    /// </summary>
     static VehicleDefinition Frame(string id, string name, VehiclePower power) => new(id)
     {
         Name = name,
