@@ -1,0 +1,302 @@
+material MadBeepHogArmour
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Corrosion_C_12.dds
+            }
+            texture_unit normal
+            {
+                texture Corrosion_C_12_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepHogDark
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture basicGate.dds
+            }
+            texture_unit normal
+            {
+                texture basicGate_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepHogSteel
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture basicGate.dds
+            }
+            texture_unit normal
+            {
+                texture basicGate_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepHogRust
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Corrosion_C_12.dds
+            }
+            texture_unit normal
+            {
+                texture Corrosion_C_12_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepHogSalvage
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Severe_C_01.dds
+            }
+        }
+    }
+}
+
+material MadBeepHogTail
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_engine_g64.png
+            }
+        }
+    }
+}
+
+material MadBeepHogPaint
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Severe_C_01.dds
+            }
+        }
+    }
+}
+
+material MadBeepHogLeather
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_leather_g16.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_leather_g16_n.png
+            }
+        }
+    }
+}
+
+material MadBeepHogChrome
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture basicGate.dds
+            }
+            texture_unit normal
+            {
+                texture basicGate_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepHogGlass
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_engine_g64.png
+            }
+        }
+    }
+}
+
+material MadBeepHogPatch
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture redpaintrust.dds
+            }
+            texture_unit normal
+            {
+                texture redpaintrust_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepHogPlate
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Diamondplate2.dds
+            }
+        }
+    }
+}
+
+material MadBeepHogTarp
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_hide_g08.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_hide_g08_n.png
+            }
+        }
+    }
+}
+
+material MadBeepHogTarpDark
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_hide_g08.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_hide_g08_n.png
+            }
+        }
+    }
+}
+
+material MadBeepHogWood
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_wood_g16.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_wood_g16_n.png
+            }
+        }
+    }
+}
+
+material MadBeepHogRubber
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_rubber_g04.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_rubber_g04_n.png
+            }
+        }
+    }
+}
+
+material MadBeepHogRope
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_rope_g08.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_rope_g08_n.png
+            }
+        }
+    }
+}

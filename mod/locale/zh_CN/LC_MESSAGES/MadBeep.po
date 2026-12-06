@@ -231,6 +231,9 @@ msgstr "左前"
 msgid "Front right"
 msgstr "右前"
 
+msgid "Full track"
+msgstr "全履带"
+
 msgid "Gas bag"
 msgstr "气囊"
 
@@ -240,17 +243,29 @@ msgstr "吉普"
 msgid "Goby"
 msgstr "戈比"
 
+msgid "Gun deck"
+msgstr "炮位甲板"
+
 msgid "Gun platform"
 msgstr "炮台"
 
 msgid "Gunner"
 msgstr "炮手"
 
+msgid "Half-track"
+msgstr "半履带"
+
+msgid "Heavy plating"
+msgstr "重型装甲板"
+
 msgid "Heavy-duty"
 msgstr "重型"
 
 msgid "Helmsman"
 msgstr "舵手"
+
+msgid "Hog"
+msgstr "霍格"
 
 msgid "Inline-four"
 msgstr ""
@@ -411,6 +426,9 @@ msgstr "第5排 左侧"
 msgid "Row 5 right"
 msgstr "第5排 右侧"
 
+msgid "Running gear"
+msgstr "行走装置"
+
 msgid "Salvaged six"
 msgstr ""
 
@@ -486,6 +504,9 @@ msgstr "轮胎"
 msgid "Tracks"
 msgstr "履带"
 
+msgid "Troop cabin"
+msgstr "运兵舱"
+
 msgid "Truck diesel"
 msgstr ""
 
@@ -520,4 +541,13 @@ msgid "Twin ship diesel"
 msgstr ""
 
 msgid "Twin-blown V12"
+msgstr ""
+
+msgid "V10 diesel"
+msgstr ""
+
+msgid "V6 diesel"
+msgstr ""
+
+msgid "V8 diesel"
 msgstr ""

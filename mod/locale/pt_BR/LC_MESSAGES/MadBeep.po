@@ -231,6 +231,9 @@ msgstr "Frente esquerda"
 msgid "Front right"
 msgstr "Frente direita"
 
+msgid "Full track"
+msgstr "Esteiras completas"
+
 msgid "Gas bag"
 msgstr "Envelope de gás"
 
@@ -240,17 +243,29 @@ msgstr ""
 msgid "Goby"
 msgstr ""
 
+msgid "Gun deck"
+msgstr "Convés de armas"
+
 msgid "Gun platform"
 msgstr "Plataforma de armas"
 
 msgid "Gunner"
 msgstr "Atirador"
 
+msgid "Half-track"
+msgstr "Meia-lagarta"
+
+msgid "Heavy plating"
+msgstr "Blindagem pesada"
+
 msgid "Heavy-duty"
 msgstr "Reforçada"
 
 msgid "Helmsman"
 msgstr "Timoneiro"
+
+msgid "Hog"
+msgstr ""
 
 msgid "Inline-four"
 msgstr ""
@@ -411,6 +426,9 @@ msgstr "Fileira 5 esquerda"
 msgid "Row 5 right"
 msgstr "Fileira 5 direita"
 
+msgid "Running gear"
+msgstr "Trem de rolamento"
+
 msgid "Salvaged six"
 msgstr ""
 
@@ -486,6 +504,9 @@ msgstr "Pneus"
 msgid "Tracks"
 msgstr "Esteiras"
 
+msgid "Troop cabin"
+msgstr "Cabine de tropas"
+
 msgid "Truck diesel"
 msgstr ""
 
@@ -520,4 +541,13 @@ msgid "Twin ship diesel"
 msgstr ""
 
 msgid "Twin-blown V12"
+msgstr ""
+
+msgid "V10 diesel"
+msgstr ""
+
+msgid "V6 diesel"
+msgstr ""
+
+msgid "V8 diesel"
 msgstr ""

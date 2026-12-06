@@ -231,6 +231,9 @@ msgstr "Спереди слева"
 msgid "Front right"
 msgstr "Спереди справа"
 
+msgid "Full track"
+msgstr "Полный гусеничный ход"
+
 msgid "Gas bag"
 msgstr "Оболочка"
 
@@ -240,17 +243,29 @@ msgstr "Джип"
 msgid "Goby"
 msgstr "Гоби"
 
+msgid "Gun deck"
+msgstr "Орудийная палуба"
+
 msgid "Gun platform"
 msgstr "Орудийная платформа"
 
 msgid "Gunner"
 msgstr "Стрелок"
 
+msgid "Half-track"
+msgstr "Полугусеничный ход"
+
+msgid "Heavy plating"
+msgstr "Тяжёлая броня"
+
 msgid "Heavy-duty"
 msgstr "Усиленная"
 
 msgid "Helmsman"
 msgstr "Рулевой"
+
+msgid "Hog"
+msgstr "Хог"
 
 msgid "Inline-four"
 msgstr ""
@@ -411,6 +426,9 @@ msgstr "Ряд 5 слева"
 msgid "Row 5 right"
 msgstr "Ряд 5 справа"
 
+msgid "Running gear"
+msgstr "Ходовая часть"
+
 msgid "Salvaged six"
 msgstr ""
 
@@ -486,6 +504,9 @@ msgstr "Шины"
 msgid "Tracks"
 msgstr "Гусеницы"
 
+msgid "Troop cabin"
+msgstr "Десантная кабина"
+
 msgid "Truck diesel"
 msgstr ""
 
@@ -520,4 +541,13 @@ msgid "Twin ship diesel"
 msgstr ""
 
 msgid "Twin-blown V12"
+msgstr ""
+
+msgid "V10 diesel"
+msgstr ""
+
+msgid "V6 diesel"
+msgstr ""
+
+msgid "V8 diesel"
 msgstr ""

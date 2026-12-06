@@ -7,7 +7,8 @@ namespace MadBeep;
 
 /// <summary>
 /// The test vehicles: the Rat (a two-seat buggy with an engine and an attachment bay), the Geep (a one-seat scout), the Puma (a muscle
-/// pickup with an attachment bed), the Mule (a medium truck whose frame takes an attachment), the Cart (a hand cart, pushed
+/// pickup with an attachment bed), the Mule (a medium truck whose frame takes an attachment), the Hog (an assault half-track that can
+/// be put on full tracks), the Cart (a hand cart, pushed
 /// by whoever walks behind its bar), the Rickshaw (a carriage pulled by up to four), the Kayak, the Dromedary (the land barge), the Pelican (the landing craft), the Goby (a fast skiff), the Cod (a
 /// sampan with an attachment bay), the Dogfish (a corvette with two attachment points), the Dugong (a carrier barge), the Fly (a
 /// one-seat helicopter), the Firefly (a utility helicopter with three attachment points) and the Cicada (an airship with an open deck). The framework's <c>vehicle-spawn</c> and
@@ -18,7 +19,7 @@ public sealed partial class MadBeepMod : IMod
     public const string RatId = "madbeep-rat", CartId = "madbeep-cart", KayakId = "madbeep-kayak", DromedaryId = "madbeep-dromedary",
         PelicanId = "madbeep-pelican", GeepId = "madbeep-geep", PumaId = "madbeep-puma", MuleId = "madbeep-mule", GobyId = "madbeep-goby",
         CodId = "madbeep-cod", DogfishId = "madbeep-dogfish", DugongId = "madbeep-dugong", FlyId = "madbeep-fly",
-        FireflyId = "madbeep-firefly", RickshawId = "madbeep-rickshaw", CicadaId = "madbeep-cicada";
+        FireflyId = "madbeep-firefly", RickshawId = "madbeep-rickshaw", CicadaId = "madbeep-cicada", HogId = "madbeep-hog";
 
     /// <summary>
     /// The Mounted Crossbow mkII (the game's BUILDING; it needs no power).
@@ -61,6 +62,7 @@ public sealed partial class MadBeepMod : IMod
         Add(Geep(GeepId, "Geep"));
         Add(Puma(PumaId, "Puma"));
         Add(Mule(MuleId, "Mule"));
+        Add(Hog(HogId, "Hog"));
         Add(Cart(CartId, "Cart"));
         Add(Rickshaw(RickshawId, "Rickshaw"));
         Add(Kayak(KayakId, "Kayak"));
@@ -174,7 +176,7 @@ static partial class VehicleParts
     /// <summary>
     /// Tracks: a long sole with grousers holds on every ground as nothing on wheels does, and costs the most to turn.
     /// </summary>
-    static readonly GroundResponse Tracked = new(
+    internal static readonly GroundResponse Tracked = new(
     [
         new(0.09f, 1.05f),   // Sand
         new(0.08f, 1.1f),    // Grass

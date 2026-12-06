@@ -231,6 +231,9 @@ msgstr "왼쪽 앞"
 msgid "Front right"
 msgstr "오른쪽 앞"
 
+msgid "Full track"
+msgstr "전궤도"
+
 msgid "Gas bag"
 msgstr "기낭"
 
@@ -240,17 +243,29 @@ msgstr "지프"
 msgid "Goby"
 msgstr "고비"
 
+msgid "Gun deck"
+msgstr "포좌 갑판"
+
 msgid "Gun platform"
 msgstr "포대"
 
 msgid "Gunner"
 msgstr "사수"
 
+msgid "Half-track"
+msgstr "반궤도"
+
+msgid "Heavy plating"
+msgstr "중장갑판"
+
 msgid "Heavy-duty"
 msgstr "대형"
 
 msgid "Helmsman"
 msgstr "조타수"
+
+msgid "Hog"
+msgstr "호그"
 
 msgid "Inline-four"
 msgstr ""
@@ -411,6 +426,9 @@ msgstr "5열 왼쪽"
 msgid "Row 5 right"
 msgstr "5열 오른쪽"
 
+msgid "Running gear"
+msgstr "주행 장치"
+
 msgid "Salvaged six"
 msgstr ""
 
@@ -486,6 +504,9 @@ msgstr "타이어"
 msgid "Tracks"
 msgstr "궤도"
 
+msgid "Troop cabin"
+msgstr "병력 칸"
+
 msgid "Truck diesel"
 msgstr ""
 
@@ -520,4 +541,13 @@ msgid "Twin ship diesel"
 msgstr ""
 
 msgid "Twin-blown V12"
+msgstr ""
+
+msgid "V10 diesel"
+msgstr ""
+
+msgid "V6 diesel"
+msgstr ""
+
+msgid "V8 diesel"
 msgstr ""

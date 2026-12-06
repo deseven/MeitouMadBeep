@@ -1,5 +1,5 @@
 # MadBeep – notes for coding agents
-A code mod (C#/.NET 11, id `MadBeep`) for Meitou, a reimplementation of Kenshi's engine: a set of vehicles (cars, a truck, a land barge, a cart, a rickshaw, boats, helicopters, an airship) built on the `VehicleFramework` mod, which does all the simulation. This mod is data and art: each vehicle's definition and its meshes.
+A code mod (C#/.NET 11, id `MadBeep`) for Meitou, a reimplementation of Kenshi's engine: a set of vehicles (cars, a truck, a half-track, a land barge, a cart, a rickshaw, boats, helicopters, an airship) built on the `VehicleFramework` mod, which does all the simulation. This mod is data and art: each vehicle's definition and its meshes.
 
 This file is a map plus what is easy to break. The general approach (balance, fitting the others, art) is in [CONTRIBUTING.md](CONTRIBUTING.md): read it before changing anything. What a definition's fields mean is in the framework's `VehicleDefinition.cs`.
 
@@ -28,6 +28,8 @@ This file is a map plus what is easy to break. The general approach (balance, fi
 - A hull floats deeper in proportion to its mass over its `DesignLoad`, and the water is drawn inside an open boat whose floor is under it: a light open boat needs its floor well over the water line and a `DesignLoad` near what it really carries.
 - The ground vehicles differ in gauge and tyre width on purpose, so their ruts differ: a wheel's `Width` is its shape and its rut's width.
 - An option may move and resize the wheels but not the physics box: wheels set outside it (the Geep's monster tyres) stand outside what the planners keep clear, so keep that small.
+- A wheel under a long belt (the Hog's) is found by its index in the wheels' list (`TrackWheel.Rides`): an option that replaces the wheels builds its belts for its own list.
+- The Hog's full track is a side-grade on purpose (heavier and slower for turning on the spot and holding with its whole length), and its road wheels stand no longer apart than about twice its gauge so that it can turn.
 - The slots are applied in their order: one that works on what another set (the Geep's tracks take a part of the engine's power) comes after it.
 - The Cart and the Rickshaw are ordinary driving vehicles whose driver's seats are walking ones. The Rickshaw's front rides on two undrawn wheels that stand for its team.
 - A vehicle's physics boxes are made when it is spawned or loaded: an option that changes them (the Fly's long blades) shows in the body only after a load.

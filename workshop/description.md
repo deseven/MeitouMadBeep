@@ -11,6 +11,7 @@
 - **Geep**: a scout car that takes the most parts, up to a closed cabin, armour, monster tyres or tracks
 - **Puma**: a muscle pickup with a bed for four seats, cargo or a turret
 - **Mule**: a medium truck that takes a covered bed, a passenger box or a gun platform with three turrets
+- **Hog**: an armoured assault half-track for a troop cabin or a gun deck with two turrets; on full tracks it steers like a tank and turns on the spot
 - **Dromedary**: a land barge with a deck for people, vehicles and buildings and a stern ramp
 - **Cart** and **Rickshaw**: pushed and pulled by hand, as fast as their crew runs
 
