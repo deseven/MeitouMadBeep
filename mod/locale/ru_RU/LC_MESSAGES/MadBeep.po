@@ -93,6 +93,9 @@ msgstr ""
 msgid "Blower twin"
 msgstr ""
 
+msgid "Blown 750"
+msgstr ""
+
 msgid "Blown V12"
 msgstr ""
 
@@ -210,6 +213,12 @@ msgstr "Быстрый винт"
 msgid "Firefly"
 msgstr "Файрфлай"
 
+msgid "Flat twin 500"
+msgstr ""
+
+msgid "Flat twin 750"
+msgstr ""
+
 msgid "Flat-four"
 msgstr ""
 
@@ -218,6 +227,9 @@ msgstr "Флай"
 
 msgid "Forecastle"
 msgstr "Бак"
+
+msgid "Foxhound"
+msgstr "Фоксхаунд"
 
 msgid "Frame"
 msgstr "Рама"
@@ -272,6 +284,9 @@ msgstr ""
 
 msgid "Kayak"
 msgstr "Каяк"
+
+msgid "Knobby tires"
+msgstr "Шипованные шины"
 
 msgid "Left gunner"
 msgstr "Стрелок слева"
@@ -362,6 +377,9 @@ msgstr ""
 
 msgid "Push"
 msgstr "Толкать"
+
+msgid "Rider"
+msgstr "Ездок"
 
 msgid "RWD"
 msgstr "Задний привод"
@@ -467,6 +485,9 @@ msgstr ""
 
 msgid "Side cells"
 msgstr "Боковые баллоны"
+
+msgid "Sidecar"
+msgstr "Коляска"
 
 msgid "Steering"
 msgstr "Управление"

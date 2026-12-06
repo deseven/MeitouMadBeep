@@ -93,6 +93,9 @@ msgstr ""
 msgid "Blower twin"
 msgstr ""
 
+msgid "Blown 750"
+msgstr ""
+
 msgid "Blown V12"
 msgstr ""
 
@@ -210,6 +213,12 @@ msgstr "Hélice rápida"
 msgid "Firefly"
 msgstr ""
 
+msgid "Flat twin 500"
+msgstr ""
+
+msgid "Flat twin 750"
+msgstr ""
+
 msgid "Flat-four"
 msgstr ""
 
@@ -218,6 +227,9 @@ msgstr ""
 
 msgid "Forecastle"
 msgstr "Castelo de proa"
+
+msgid "Foxhound"
+msgstr ""
 
 msgid "Frame"
 msgstr "Chassi"
@@ -272,6 +284,9 @@ msgstr ""
 
 msgid "Kayak"
 msgstr ""
+
+msgid "Knobby tires"
+msgstr "Pneus de cravo"
 
 msgid "Left gunner"
 msgstr "Atirador esquerda"
@@ -362,6 +377,9 @@ msgstr ""
 
 msgid "Push"
 msgstr "Empurrar"
+
+msgid "Rider"
+msgstr "Piloto"
 
 msgid "RWD"
 msgstr "Tração traseira"
@@ -467,6 +485,9 @@ msgstr ""
 
 msgid "Side cells"
 msgstr "Células laterais"
+
+msgid "Sidecar"
+msgstr "Sidecar"
 
 msgid "Steering"
 msgstr "Direção"

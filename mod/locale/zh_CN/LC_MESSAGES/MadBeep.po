@@ -93,6 +93,9 @@ msgstr ""
 msgid "Blower twin"
 msgstr ""
 
+msgid "Blown 750"
+msgstr ""
+
 msgid "Blown V12"
 msgstr ""
 
@@ -210,6 +213,12 @@ msgstr "高速螺旋桨"
 msgid "Firefly"
 msgstr "法尔弗莱"
 
+msgid "Flat twin 500"
+msgstr ""
+
+msgid "Flat twin 750"
+msgstr ""
+
 msgid "Flat-four"
 msgstr ""
 
@@ -218,6 +227,9 @@ msgstr "弗莱"
 
 msgid "Forecastle"
 msgstr "艏楼"
+
+msgid "Foxhound"
+msgstr "猎狐犬"
 
 msgid "Frame"
 msgstr "机身"
@@ -272,6 +284,9 @@ msgstr ""
 
 msgid "Kayak"
 msgstr "皮划艇"
+
+msgid "Knobby tires"
+msgstr "越野齿胎"
 
 msgid "Left gunner"
 msgstr "炮手 左侧"
@@ -362,6 +377,9 @@ msgstr ""
 
 msgid "Push"
 msgstr "推"
+
+msgid "Rider"
+msgstr "骑手"
 
 msgid "RWD"
 msgstr "后驱"
@@ -467,6 +485,9 @@ msgstr ""
 
 msgid "Side cells"
 msgstr "侧气室"
+
+msgid "Sidecar"
+msgstr "边车"
 
 msgid "Steering"
 msgstr "转向"

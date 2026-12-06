@@ -1,5 +1,5 @@
 # Mad Beep: Bugman Road
-**Tech preview.** Sixteen vehicles for Kenshi, cobbled together from scrap as everything else in that world: cars, a truck, a land barge, a hand cart and a rickshaw, boats from a kayak to a carrier barge, two helicopters and an airship.
+**Tech preview.** Seventeen vehicles for Kenshi, cobbled together from scrap as everything else in that world: cars, a truck, a land barge, a hand cart and a rickshaw, boats from a kayak to a carrier barge, two helicopters and an airship.
 
 **This is a code mod for Meitou, the open reimplementation of Kenshi's engine. It does nothing in the original game.**
 
@@ -8,6 +8,7 @@
 ## Vehicles
 ### Ground
 - **Rat**: a dune buggy with a bay for two more seats, a trunk or a turret
+- **Foxhound**: a motorcycle that leans, falls and gets up again, with a sidecar for a passenger, a turret or cargo
 - **Geep**: a scout car that takes the most parts, up to a closed cabin, armour, monster tyres or tracks
 - **Puma**: a muscle pickup with a bed for four seats, cargo or a turret
 - **Mule**: a medium truck that takes a covered bed, a passenger box or a gun platform with three turrets
