@@ -10,7 +10,7 @@ namespace MadBeep;
 /// pickup with an attachment bed), the Mule (a medium truck whose frame takes an attachment), the Cart (a hand cart, pushed
 /// by whoever walks behind its bar), the Rickshaw (a carriage pulled by up to four), the Kayak, the Dromedary (the land barge), the Pelican (the landing craft), the Goby (a fast skiff), the Cod (a
 /// sampan with an attachment bay), the Dogfish (a corvette with two attachment points), the Dugong (a carrier barge), the Fly (a
-/// one-seat helicopter) and the Firefly (a utility helicopter with three attachment points). The framework's <c>vehicle-spawn</c> and
+/// one-seat helicopter), the Firefly (a utility helicopter with three attachment points) and the Cicada (an airship with an open deck). The framework's <c>vehicle-spawn</c> and
 /// <c>vehicle-recover</c> spawn and move them.
 /// </summary>
 public sealed partial class MadBeepMod : IMod
@@ -18,7 +18,7 @@ public sealed partial class MadBeepMod : IMod
     public const string RatId = "madbeep-rat", CartId = "madbeep-cart", KayakId = "madbeep-kayak", DromedaryId = "madbeep-dromedary",
         PelicanId = "madbeep-pelican", GeepId = "madbeep-geep", PumaId = "madbeep-puma", MuleId = "madbeep-mule", GobyId = "madbeep-goby",
         CodId = "madbeep-cod", DogfishId = "madbeep-dogfish", DugongId = "madbeep-dugong", FlyId = "madbeep-fly",
-        FireflyId = "madbeep-firefly", RickshawId = "madbeep-rickshaw";
+        FireflyId = "madbeep-firefly", RickshawId = "madbeep-rickshaw", CicadaId = "madbeep-cicada";
 
     /// <summary>
     /// The Mounted Crossbow mkII (the game's BUILDING; it needs no power).
@@ -72,6 +72,7 @@ public sealed partial class MadBeepMod : IMod
         Add(Dugong(DugongId, "Dugong"));
         Add(Fly(FlyId, "Fly"));
         Add(Firefly(FireflyId, "Firefly"));
+        Add(Cicada(CicadaId, "Cicada"));
 
         void Add(VehicleDefinition definition) => vehicles.AddVehicle(definition with { Translate = c.Tr });
     }

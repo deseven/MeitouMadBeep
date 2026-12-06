@@ -101,6 +101,9 @@ msgstr ""
 msgid "Bow gunner"
 msgstr ""
 
+msgid "Bow propeller"
+msgstr ""
+
 msgid "Braced frame"
 msgstr ""
 
@@ -161,6 +164,9 @@ msgstr ""
 msgid "Cart"
 msgstr ""
 
+msgid "Cicada"
+msgstr ""
+
 msgid "Closed"
 msgstr ""
 
@@ -203,6 +209,9 @@ msgstr ""
 msgid "Firefly"
 msgstr ""
 
+msgid "Flat-four"
+msgstr ""
+
 msgid "Fly"
 msgstr ""
 
@@ -219,6 +228,9 @@ msgid "Front left"
 msgstr ""
 
 msgid "Front right"
+msgstr ""
+
+msgid "Gas bag"
 msgstr ""
 
 msgid "Geep"
@@ -281,6 +293,9 @@ msgstr ""
 msgid "Mule"
 msgstr ""
 
+msgid "Navigator"
+msgstr ""
+
 msgid "None"
 msgstr ""
 
@@ -297,6 +312,9 @@ msgid "Passenger"
 msgstr ""
 
 msgid "Passenger box"
+msgstr ""
+
+msgid "Patched bag"
 msgstr ""
 
 msgid "Pelican"
@@ -428,6 +446,12 @@ msgstr ""
 msgid "Ship diesel"
 msgstr ""
 
+msgid "Side cells"
+msgstr ""
+
+msgid "Steering"
+msgstr ""
+
 msgid "Stern gunner"
 msgstr ""
 
@@ -438,6 +462,9 @@ msgid "Suspension"
 msgstr ""
 
 msgid "Swapped V6"
+msgstr ""
+
+msgid "Tail fins"
 msgstr ""
 
 msgid "Thumper single"

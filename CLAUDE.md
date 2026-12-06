@@ -1,5 +1,5 @@
 # MadBeep – notes for coding agents
-A code mod (C#/.NET 11, id `MadBeep`) for Meitou, a reimplementation of Kenshi's engine: a set of vehicles (cars, a truck, a land barge, a cart, a rickshaw, boats, helicopters) built on the `VehicleFramework` mod, which does all the simulation. This mod is data and art: each vehicle's definition and its meshes.
+A code mod (C#/.NET 11, id `MadBeep`) for Meitou, a reimplementation of Kenshi's engine: a set of vehicles (cars, a truck, a land barge, a cart, a rickshaw, boats, helicopters, an airship) built on the `VehicleFramework` mod, which does all the simulation. This mod is data and art: each vehicle's definition and its meshes.
 
 This file is a map plus what is easy to break. The general approach (balance, fitting the others, art) is in [CONTRIBUTING.md](CONTRIBUTING.md): read it before changing anything. What a definition's fields mean is in the framework's `VehicleDefinition.cs`.
 
@@ -24,7 +24,7 @@ This file is a map plus what is easy to break. The general approach (balance, fi
 - Units are the world's, 10 to a metre. Vehicle space: x across, y up, z forward, origin at the middle of the physics box. The build scripts use the same space.
 - **What the code places goes in both places**: seats, wheels, lamps, exhausts and attachment points are in the vehicle's build script and in its `Vehicles/<Vehicle>.cs`. Change one, change the other, and rebuild the mesh.
 - Content ids and resource names carry the mod's own prefix (`madbeep-rat`, `madbeep_rat_body.mesh`, `MadBeepRatGlass`): they share one namespace with the game and every other mod. A vehicle's id is what a save keeps it by: renaming one loses the vehicles that had it.
-- Masses and powers are tuned against each other on purpose. The Firefly's stock engine lifts just over its mass with every attachment and three armoured riders: a change to its masses or power moves it across "too heavy to take off". The Fly barely lifts its pilot. Check the lift after any such change.
+- Masses and powers are tuned against each other on purpose. The Firefly's stock engine lifts just over its mass with every attachment and three armoured riders: a change to its masses or power moves it across "too heavy to take off". The Fly barely lifts its pilot. Check the lift after any such change. The Cicada's gas lifts a fixed mass: every heavier part (engine, armour) comes out of what its deck carries.
 - A hull floats deeper in proportion to its mass over its `DesignLoad`, and the water is drawn inside an open boat whose floor is under it: a light open boat needs its floor well over the water line and a `DesignLoad` near what it really carries.
 - The ground vehicles differ in gauge and tyre width on purpose, so their ruts differ: a wheel's `Width` is its shape and its rut's width.
 - An option may move and resize the wheels but not the physics box: wheels set outside it (the Geep's monster tyres) stand outside what the planners keep clear, so keep that small.

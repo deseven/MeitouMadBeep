@@ -1,5 +1,5 @@
 # MadBeep
-A code mod for [MeitouClient](https://github.com/VlcekM/MeitouClient) (an open reimplementation of Kenshi's engine) that adds vehicles to the game: cars, trucks, boats, helicopters and a couple of things you push or pull yourself, all cobbled together from scrap as everything else in that world. Built on [VehicleFramework](https://github.com/deseven/MeitouVehicleFramework), which it needs to run.
+A code mod for [MeitouClient](https://github.com/VlcekM/MeitouClient) (an open reimplementation of Kenshi's engine) that adds vehicles to the game: cars, trucks, boats, helicopters, an airship and a couple of things you push or pull yourself, all cobbled together from scrap as everything else in that world. Built on [VehicleFramework](https://github.com/deseven/MeitouVehicleFramework), which it needs to run.
 
 <p align="center"><img src="workshop/preview.png" alt="Mad Beep: Bugman Road" width="320"></p>
 
@@ -21,6 +21,7 @@ A code mod for [MeitouClient](https://github.com/VlcekM/MeitouClient) (an open r
 | **Dugong** | Carrier barge | 1 | A 12 by 40 m deck, turret pockets along its sides, a ramp |
 | **Fly** | One-seat helicopter | 1 | Light, fragile and barely lifts its pilot |
 | **Firefly** | Utility helicopter | 5 | Side turrets and a cargo bay, if its engine can lift them |
+| **Cicada** | Airship | 1 + deck | An open deck with four turret pockets under a 50 m gas bag: slow, steady and hard to miss |
 
 Most of them take parts, picked for free in the vehicle's info window: engines (power, top speed, sound), drives, suspensions, tyres and tracks, cabins, armour, propellers, rotors and frames. What is picked shows on the model where it can.
 

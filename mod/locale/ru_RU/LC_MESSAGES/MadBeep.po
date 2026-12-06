@@ -102,6 +102,9 @@ msgstr ""
 msgid "Bow gunner"
 msgstr "Стрелок на носу"
 
+msgid "Bow propeller"
+msgstr "Носовой винт"
+
 msgid "Braced frame"
 msgstr "Усиленная рама"
 
@@ -162,6 +165,9 @@ msgstr "Повозка"
 msgid "Cart"
 msgstr "Карт"
 
+msgid "Cicada"
+msgstr "Цикада"
+
 msgid "Closed"
 msgstr "Закрытая"
 
@@ -204,6 +210,9 @@ msgstr "Быстрый винт"
 msgid "Firefly"
 msgstr "Файрфлай"
 
+msgid "Flat-four"
+msgstr ""
+
 msgid "Fly"
 msgstr "Флай"
 
@@ -221,6 +230,9 @@ msgstr "Спереди слева"
 
 msgid "Front right"
 msgstr "Спереди справа"
+
+msgid "Gas bag"
+msgstr "Оболочка"
 
 msgid "Geep"
 msgstr "Джип"
@@ -282,6 +294,9 @@ msgstr "Монстр"
 msgid "Mule"
 msgstr "Мьюл"
 
+msgid "Navigator"
+msgstr "Штурман"
+
 msgid "None"
 msgstr "Нет"
 
@@ -299,6 +314,9 @@ msgstr "Пассажир"
 
 msgid "Passenger box"
 msgstr "Пассажирский короб"
+
+msgid "Patched bag"
+msgstr "Латаная оболочка"
 
 msgid "Pelican"
 msgstr "Пеликан"
@@ -429,6 +447,12 @@ msgstr "Сиденье"
 msgid "Ship diesel"
 msgstr ""
 
+msgid "Side cells"
+msgstr "Боковые баллоны"
+
+msgid "Steering"
+msgstr "Управление"
+
 msgid "Stern gunner"
 msgstr "Стрелок на корме"
 
@@ -440,6 +464,9 @@ msgstr "Подвеска"
 
 msgid "Swapped V6"
 msgstr ""
+
+msgid "Tail fins"
+msgstr "Хвостовое оперение"
 
 msgid "Thumper single"
 msgstr ""

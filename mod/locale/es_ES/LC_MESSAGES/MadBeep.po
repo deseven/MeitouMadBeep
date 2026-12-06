@@ -102,6 +102,9 @@ msgstr ""
 msgid "Bow gunner"
 msgstr "Artillero proa"
 
+msgid "Bow propeller"
+msgstr "Hélice de proa"
+
 msgid "Braced frame"
 msgstr "Bastidor reforzado"
 
@@ -162,6 +165,9 @@ msgstr "Carruaje"
 msgid "Cart"
 msgstr ""
 
+msgid "Cicada"
+msgstr ""
+
 msgid "Closed"
 msgstr "Cerrada"
 
@@ -204,6 +210,9 @@ msgstr "Hélice rápida"
 msgid "Firefly"
 msgstr ""
 
+msgid "Flat-four"
+msgstr ""
+
 msgid "Fly"
 msgstr ""
 
@@ -221,6 +230,9 @@ msgstr "Delante izquierda"
 
 msgid "Front right"
 msgstr "Delante derecha"
+
+msgid "Gas bag"
+msgstr "Envoltura de gas"
 
 msgid "Geep"
 msgstr ""
@@ -282,6 +294,9 @@ msgstr "Monstruo"
 msgid "Mule"
 msgstr ""
 
+msgid "Navigator"
+msgstr "Navegante"
+
 msgid "None"
 msgstr "Ninguno"
 
@@ -299,6 +314,9 @@ msgstr "Pasajero"
 
 msgid "Passenger box"
 msgstr "Cabina de pasajeros"
+
+msgid "Patched bag"
+msgstr "Envoltura remendada"
 
 msgid "Pelican"
 msgstr ""
@@ -429,6 +447,12 @@ msgstr "Asiento"
 msgid "Ship diesel"
 msgstr ""
 
+msgid "Side cells"
+msgstr "Celdas laterales"
+
+msgid "Steering"
+msgstr "Dirección"
+
 msgid "Stern gunner"
 msgstr "Artillero popa"
 
@@ -440,6 +464,9 @@ msgstr "Suspensión"
 
 msgid "Swapped V6"
 msgstr ""
+
+msgid "Tail fins"
+msgstr "Aletas de cola"
 
 msgid "Thumper single"
 msgstr ""

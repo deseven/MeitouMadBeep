@@ -102,6 +102,9 @@ msgstr ""
 msgid "Bow gunner"
 msgstr "銃手 船首"
 
+msgid "Bow propeller"
+msgstr "船首プロペラ"
+
 msgid "Braced frame"
 msgstr "補強フレーム"
 
@@ -162,6 +165,9 @@ msgstr "客車"
 msgid "Cart"
 msgstr "カート"
 
+msgid "Cicada"
+msgstr "シケイダ"
+
 msgid "Closed"
 msgstr "クローズド"
 
@@ -204,6 +210,9 @@ msgstr "高速スクリュー"
 msgid "Firefly"
 msgstr "ファイアフライ"
 
+msgid "Flat-four"
+msgstr ""
+
 msgid "Fly"
 msgstr "フライ"
 
@@ -221,6 +230,9 @@ msgstr "左前"
 
 msgid "Front right"
 msgstr "右前"
+
+msgid "Gas bag"
+msgstr "気嚢"
 
 msgid "Geep"
 msgstr "ジープ"
@@ -282,6 +294,9 @@ msgstr "モンスター"
 msgid "Mule"
 msgstr "ミュール"
 
+msgid "Navigator"
+msgstr "航法士"
+
 msgid "None"
 msgstr "なし"
 
@@ -299,6 +314,9 @@ msgstr "乗客"
 
 msgid "Passenger box"
 msgstr "客室"
+
+msgid "Patched bag"
+msgstr "継ぎはぎの気嚢"
 
 msgid "Pelican"
 msgstr "ペリカン"
@@ -429,6 +447,12 @@ msgstr "座席"
 msgid "Ship diesel"
 msgstr ""
 
+msgid "Side cells"
+msgstr "側面ガスセル"
+
+msgid "Steering"
+msgstr "操舵"
+
 msgid "Stern gunner"
 msgstr "銃手 船尾"
 
@@ -440,6 +464,9 @@ msgstr "サスペンション"
 
 msgid "Swapped V6"
 msgstr ""
+
+msgid "Tail fins"
+msgstr "尾翼"
 
 msgid "Thumper single"
 msgstr ""

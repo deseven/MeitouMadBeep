@@ -102,6 +102,9 @@ msgstr ""
 msgid "Bow gunner"
 msgstr "炮手 船头"
 
+msgid "Bow propeller"
+msgstr "船首螺旋桨"
+
 msgid "Braced frame"
 msgstr "加固机架"
 
@@ -162,6 +165,9 @@ msgstr "车厢"
 msgid "Cart"
 msgstr "卡特"
 
+msgid "Cicada"
+msgstr "蝉"
+
 msgid "Closed"
 msgstr "封闭"
 
@@ -204,6 +210,9 @@ msgstr "高速螺旋桨"
 msgid "Firefly"
 msgstr "法尔弗莱"
 
+msgid "Flat-four"
+msgstr ""
+
 msgid "Fly"
 msgstr "弗莱"
 
@@ -221,6 +230,9 @@ msgstr "左前"
 
 msgid "Front right"
 msgstr "右前"
+
+msgid "Gas bag"
+msgstr "气囊"
 
 msgid "Geep"
 msgstr "吉普"
@@ -282,6 +294,9 @@ msgstr "怪兽"
 msgid "Mule"
 msgstr "缪尔"
 
+msgid "Navigator"
+msgstr "领航员"
+
 msgid "None"
 msgstr "无"
 
@@ -299,6 +314,9 @@ msgstr "乘客"
 
 msgid "Passenger box"
 msgstr "乘客车厢"
+
+msgid "Patched bag"
+msgstr "打补丁的气囊"
 
 msgid "Pelican"
 msgstr "佩利坎"
@@ -429,6 +447,12 @@ msgstr "座椅"
 msgid "Ship diesel"
 msgstr ""
 
+msgid "Side cells"
+msgstr "侧气室"
+
+msgid "Steering"
+msgstr "转向"
+
 msgid "Stern gunner"
 msgstr "炮手 船尾"
 
@@ -440,6 +464,9 @@ msgstr "悬挂"
 
 msgid "Swapped V6"
 msgstr ""
+
+msgid "Tail fins"
+msgstr "尾翼"
 
 msgid "Thumper single"
 msgstr ""

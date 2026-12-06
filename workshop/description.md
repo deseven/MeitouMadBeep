@@ -1,5 +1,5 @@
 # Mad Beep: Bugman Road
-**Tech preview.** Fifteen vehicles for Kenshi, cobbled together from scrap as everything else in that world: cars, a truck, a land barge, a hand cart and a rickshaw, boats from a kayak to a carrier barge, and two helicopters.
+**Tech preview.** Sixteen vehicles for Kenshi, cobbled together from scrap as everything else in that world: cars, a truck, a land barge, a hand cart and a rickshaw, boats from a kayak to a carrier barge, two helicopters and an airship.
 
 **This is a code mod for Meitou, the open reimplementation of Kenshi's engine. It does nothing in the original game.**
 
@@ -17,6 +17,7 @@
 - **Dogfish**: a corvette with up to five turrets
 - **Dugong**: a carrier barge with a 12 by 40 m deck
 - **Fly** and **Firefly**: a one-seat helicopter and a utility one with side turrets
+- **Cicada**: an airship with an open deck and four turret pockets
 
 Most of them take parts, picked in the vehicle's info window: engines, drives, suspensions, tyres and tracks, cabins, armour, propellers, rotors and frames.
 

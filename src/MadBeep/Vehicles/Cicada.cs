@@ -1,0 +1,200 @@
+using System.Numerics;
+using VehicleFramework.Vehicles;
+
+namespace MadBeep;
+
+public sealed partial class MadBeepMod
+{
+    /// <summary>
+    /// The Cicada, an airship on the lines of the first rigid ones: a 5 by 16 m open platform (its physics box 50 by 6 by 160, its deck
+    /// at y 3) hung 4 m under a 50 m gas bag of patched canvas over a scrap frame (a body box of its own, and the 25 m its pilot keeps
+    /// clear all round), standing on two skids. Its belly is faired and its bow round under the pilot's cabin (three body
+    /// boxes; three chairs: the pilot's, the co-pilot's and the navigator's, the last two for show); a 3 by 2.2 m ramp closes the stern; a fenced
+    /// pocket with a turret node at each of the deck's four corners. Its gas lifts 6.5 t whatever its engine does: 4 t of it is the
+    /// ship with its stock engine, so it takes a deck of people and four turrets, and climbs slower the more it carries (1 m/s with a
+    /// ton and a half to spare). A propeller in a ring under the bag's stern pushes it, forward and back, and a smaller one across
+    /// under its bow turns it: each runs only while it is needed, and it makes no way sideways. Slow (30 km/h with the stock engine),
+    /// level and steady; broken it sinks to the ground, and only destroyed it falls (art/build_cicada.py makes the meshes). Its
+    /// engine, bag, frame and steering are picked (<see cref="VehicleParts.Cicada"/>).
+    /// </summary>
+    static VehicleDefinition Cicada(string id, string name) => new(id)
+    {
+        Name = name,
+        Medium = VehicleMedium.Air,
+        Size = new Vector3(50, 6, 160),
+        Mass = 3400,
+        // A deck of people with their gear and a turret or two.
+        DesignLoad = 1500,
+        Health = 1500,
+        CentreOfMass = new Vector3(0, -1, 0),
+        Power = VehiclePower.Engine(75000),
+        TopSpeed = 30 / 0.36f,
+        // The bag's drag: its stock propeller could push it to about 40 km/h, so its engine's top speed is what holds it.
+        Drag = 2.5f,
+        Parts = [new VehiclePart("madbeep_cicada_body.mesh")],
+        Wheels = CicadaSkids(),
+        Boxes =
+        [
+            // The cabin: full width behind, round at the bow (three boxes inside its curve).
+            new BodyBox(new Vector3(0, 14, 57), new Vector3(46, 22, 10)),
+            new BodyBox(new Vector3(0, 14, 67), new Vector3(38, 22, 10)),
+            new BodyBox(new Vector3(0, 14, 76), new Vector3(24, 22, 8)),
+            // The bag (the box inside its round), nothing to lie on.
+            new BodyBox(CicadaBag, new Vector3(64, 64, 440)) { Carries = false },
+        ],
+        Ramp = new RampDefinition(new Vector3(0, 3, -80), 30, 22) { Lowered = 0.35f, Mesh = "madbeep_cicada_ramp.mesh" },
+        Deck = new DeckDefinition(new Vector2(-23, -78), new Vector2(23, 78), 3) { Pockets = CicadaPockets() },
+        Mounts = CicadaMounts(),
+        // The pilot's chair in the cabin behind its wheel, the co-pilot's and the navigator's behind it either side of the door in
+        // the cabin's back (art/build_cicada.py).
+        Seats =
+        [
+            new SeatDefinition(new Vector3(0, 3, 66)) { Name = "Pilot", Driver = true, Side = -1, Exit = new Vector3(0, 3, 44) },
+            new SeatDefinition(new Vector3(-13, 3, 55)) { Name = "Co-pilot", Side = -1, Exit = new Vector3(-8, 3, 44) },
+            new SeatDefinition(new Vector3(13, 3, 55)) { Name = "Navigator", Side = 1, Exit = new Vector3(8, 3, 44) },
+        ],
+        // The cabin's lockers.
+        Inventory = new InventoryDefinition(10, 8),
+        // The lamp on the cabin's front under its windows, looking ahead and down (art/build_cicada.py).
+        Lights = [new VehicleLight(new Vector3(0, 6, 81.6f), new Vector3(0, -0.35f, 1)) { Radius = 600 }],
+        Flight = new FlightDefinition
+        {
+            Gas = new GasLift(6500) { Spare = 1500, Radius = 250, PropellerRadius = 14, LeakSink = 35 },
+            // The middle of the bag's underside.
+            Hub = new Vector3(0, 43, 0),
+            CruiseHeight = 250,
+            MaxClimb = 10,
+            SinkRate = 30,
+            DescentRate = 30,
+            TouchRate = 5,
+            // A 50 m bag turned by one small propeller.
+            TurnRate = 0.25f,
+            SpoolSeconds = 4,
+            Wade = 4,
+            // A 16 m deck stands level: ground that differs by more than 0.7 m under it is no spot.
+            SpotSlope = 0.04f,
+            // The air moves it little and does not tip it.
+            Gusts = 4,
+            Wander = 3,
+            Steadiness = 0.85f,
+            Rotors =
+            [
+                new RotorDefinition("madbeep_cicada_propeller.mesh", CicadaPropeller, Vector3.UnitZ) { Rpm = 420, Blades = 3, Drive = RotorDrive.Thrust },
+                new RotorDefinition("madbeep_cicada_thruster.mesh", CicadaThruster, Vector3.UnitX) { Rpm = 640, Blades = 3, Drive = RotorDrive.Turn },
+            ],
+        },
+        // A light frame on skids, set down gently or at the pace its leaking gas lets it (3.5 m/s): that it stands.
+        Crashes = new CrashDefinition { VerticalShare = 0.6f, BreakSpeed = 8, RiderFullG = 18 },
+        EngineSound = new EngineSoundDefinition(650, 2200) { Kind = EngineKind.Diesel, VolumeDb = 3, Reach = 2500 },
+        // An air horn: one long low note.
+        Horn = new HornDefinition { Pitch = 180, Interval = 1, Harmonics = 12, VolumeDb = 4, Reach = 3500 },
+        // The engine pod's pipe ahead of the stern propeller, down and back (art/build_cicada.py).
+        Exhausts = [new ExhaustPipe(new Vector3(5.5f, 26, -172), new Vector3(0.4f, -0.5f, -1)) { Scale = 1.5f }],
+        // The bag's middle: the gas burns.
+        WreckFire = CicadaBag,
+        WreckFireSize = 60,
+        Options = VehicleParts.Cicada(),
+    };
+
+    /// <summary>
+    /// The middle of the Cicada's bag, and the hubs of its propellers: the stern one that pushes it and the bow one that turns it.
+    /// </summary>
+    internal static readonly Vector3 CicadaBag = new(0, 88, 0), CicadaPropeller = new(0, 21, -190), CicadaThruster = new(0, 27, 195);
+
+    /// <summary>
+    /// The Cicada's skids: four short, stiff legs without wheels toward the skids' ends (+-20, z 58 and -66), the skids' undersides 4.5 under its
+    /// origin (the skids themselves are in the body's mesh).
+    /// </summary>
+    static WheelDefinition[] CicadaSkids()
+    {
+        static WheelDefinition Leg(float x, float z) => new(new Vector3(x, -3, z), 0.6f) { Travel = 1.5f, Frequency = 3, Damping = 0.7f };
+
+        return [Leg(20, 58), Leg(-20, 58), Leg(20, -66), Leg(-20, -66)];
+    }
+
+    /// <summary>
+    /// Where the Cicada's pockets lie along its deck: behind the cabin and at the stern (their middles' z; each 20 long, out to x 39).
+    /// </summary>
+    static readonly float[] CicadaPocketsAt = [38, -66];
+
+    static DeckArea[] CicadaPockets() =>
+    [
+        .. CicadaPocketsAt.SelectMany(z => new[]
+        {
+            new DeckArea(new Vector2(23, z - 10), new Vector2(39, z + 10)),
+            new DeckArea(new Vector2(-39, z - 10), new Vector2(-23, z + 10)),
+        }),
+    ];
+
+    /// <summary>
+    /// The Cicada's turret nodes: one in each pocket near its outer edge, facing out.
+    /// </summary>
+    static VehicleMount[] CicadaMounts() =>
+    [
+        .. CicadaPocketsAt.SelectMany(z => new[]
+        {
+            new VehicleMount(new Vector3(34, 3, z), MathF.PI / 2),
+            new VehicleMount(new Vector3(-34, 3, z), -MathF.PI / 2),
+        }),
+    ];
+}
+
+static partial class VehicleParts
+{
+    /// <summary>
+    /// The Cicada's: a flat-four, a truck diesel or two of them (each faster and heavier, so it carries less); its patched bag alone or
+    /// with a gas cell lashed along each flank (a ton and a half more lift; more for the air to hold, so slower and slower to turn);
+    /// its bare frame or armour plates on the platform and the cabin (heavier, takes more before it breaks); its stock bow propeller or
+    /// a five-bladed one with tail fins (it turns much faster).
+    /// </summary>
+    public static OptionSlot[] Cicada() =>
+    [
+        Slot("engine", "Engine",
+            Engine("flat", "Flat-four", 75, 30, 600, 650, 2200, EngineKind.Diesel),
+            Engine("truck", "Truck diesel", 130, 38, 850, 600, 2300, EngineKind.Diesel, louder: 1, part: "madbeep_cicada_engine_truck.mesh"),
+            Engine("twin", "Twin diesel", 220, 45, 1250, 600, 2300, EngineKind.Diesel, louder: 3, part: "madbeep_cicada_engine_twin.mesh")),
+        Slot("bag", "Gas bag",
+            new VehicleOption("stock") { Name = "Patched bag" },
+            new VehicleOption("cells")
+            {
+                Name = "Side cells",
+                Apply = d => d.Flight is not { Gas: { } gas } flight ? d : d with
+                {
+                    Mass = d.Mass + 250,
+                    TopSpeed = d.TopSpeed * 0.9f,
+                    Drag = d.Drag * 1.2f,
+                    Parts = [.. d.Parts, new VehiclePart("madbeep_cicada_cells.mesh")],
+                    Flight = flight with { TurnRate = flight.TurnRate * 0.85f, Gas = gas with { Lift = gas.Lift + 1500 } },
+                },
+            }),
+        Slot("frame", "Frame",
+            new VehicleOption("stock") { Name = "Bare frame" },
+            new VehicleOption("armour")
+            {
+                Name = "Armour plates",
+                Apply = d => d with
+                {
+                    Mass = d.Mass + 450,
+                    Health = d.Health * 1.5f,
+                    Crashes = d.Crashes with { BreakSpeed = d.Crashes.BreakSpeed + 2 },
+                    Parts = [.. d.Parts, new VehiclePart("madbeep_cicada_armour.mesh")],
+                },
+            }),
+        Slot("steering", "Steering",
+            new VehicleOption("stock") { Name = "Bow propeller" },
+            new VehicleOption("fins")
+            {
+                Name = "Tail fins",
+                Apply = d => d.Flight is not { } flight ? d : d with
+                {
+                    Mass = d.Mass + 150,
+                    Parts = [.. d.Parts, new VehiclePart("madbeep_cicada_fins.mesh")],
+                    Flight = flight with
+                    {
+                        TurnRate = flight.TurnRate * 1.6f,
+                        Rotors = [.. flight.Rotors.Select(r => r.Drive == RotorDrive.Turn ? r with { Mesh = "madbeep_cicada_thruster_big.mesh", Blades = 5 } : r)],
+                    },
+                },
+            }),
+    ];
+}

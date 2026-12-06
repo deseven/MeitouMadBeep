@@ -102,6 +102,9 @@ msgstr ""
 msgid "Bow gunner"
 msgstr "사수 선수"
 
+msgid "Bow propeller"
+msgstr "선수 프로펠러"
+
 msgid "Braced frame"
 msgstr "보강 프레임"
 
@@ -162,6 +165,9 @@ msgstr "마차"
 msgid "Cart"
 msgstr "카트"
 
+msgid "Cicada"
+msgstr "시케이다"
+
 msgid "Closed"
 msgstr "밀폐형"
 
@@ -204,6 +210,9 @@ msgstr "고속 스크루"
 msgid "Firefly"
 msgstr "파이어플라이"
 
+msgid "Flat-four"
+msgstr ""
+
 msgid "Fly"
 msgstr "플라이"
 
@@ -221,6 +230,9 @@ msgstr "왼쪽 앞"
 
 msgid "Front right"
 msgstr "오른쪽 앞"
+
+msgid "Gas bag"
+msgstr "기낭"
 
 msgid "Geep"
 msgstr "지프"
@@ -282,6 +294,9 @@ msgstr "몬스터"
 msgid "Mule"
 msgstr "뮬"
 
+msgid "Navigator"
+msgstr "항법사"
+
 msgid "None"
 msgstr "없음"
 
@@ -299,6 +314,9 @@ msgstr "승객"
 
 msgid "Passenger box"
 msgstr "승객 칸"
+
+msgid "Patched bag"
+msgstr "기운 기낭"
 
 msgid "Pelican"
 msgstr "펠리컨"
@@ -429,6 +447,12 @@ msgstr "좌석"
 msgid "Ship diesel"
 msgstr ""
 
+msgid "Side cells"
+msgstr "측면 가스 셀"
+
+msgid "Steering"
+msgstr "조향"
+
 msgid "Stern gunner"
 msgstr "사수 선미"
 
@@ -440,6 +464,9 @@ msgstr "서스펜션"
 
 msgid "Swapped V6"
 msgstr ""
+
+msgid "Tail fins"
+msgstr "꼬리 날개"
 
 msgid "Thumper single"
 msgstr ""
