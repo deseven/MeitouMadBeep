@@ -6,20 +6,28 @@
 **Requires the [Meitou Vehicle Framework](https://steamcommunity.com/sharedfiles/filedetails/?id=3851326722)**, which does all the driving, floating and flying.
 
 ## Vehicles
-- **Rat**: a dune buggy for two, with a bay for more seats, a trunk or a turret
-- **Geep**: a one-seat scout car
-- **Puma**: a muscle pickup with a bed for seats, cargo or a turret
-- **Mule**: a medium truck that takes a covered bed, a passenger box or a gun platform
-- **Dromedary**: a land barge with a deck for people, vehicles and buildings
-- **Cart** and **Rickshaw**: pushed and pulled by hand
-- **Kayak**, **Goby**, **Cod**: a kayak, a fast skiff and a sampan
+### Ground
+- **Rat**: a dune buggy with a bay for two more seats, a trunk or a turret
+- **Geep**: a scout car that takes the most parts, up to a closed cabin, armour, monster tyres or tracks
+- **Puma**: a muscle pickup with a bed for four seats, cargo or a turret
+- **Mule**: a medium truck that takes a covered bed, a passenger box or a gun platform with three turrets
+- **Dromedary**: a land barge with a deck for people, vehicles and buildings and a stern ramp
+- **Cart** and **Rickshaw**: pushed and pulled by hand, as fast as their crew runs
+
+### Water
+- **Kayak**: paddled by its rider
+- **Goby**: a fast skiff
+- **Cod**: a sampan for passengers, cargo or a turret
 - **Pelican**: a landing craft that runs onto the beach
-- **Dogfish**: a corvette with up to five turrets
-- **Dugong**: a carrier barge with a 12 by 40 m deck
-- **Fly** and **Firefly**: a one-seat helicopter and a utility one with side turrets
+- **Dogfish**: a corvette, a warship or a trader with up to five turrets
+- **Dugong**: a carrier barge with a 12 by 40 m deck and a bow ramp
+
+### Air
+- **Fly**: a light one-seat helicopter that barely lifts its pilot
+- **Firefly**: a utility helicopter with side turrets and a cargo bay, if its engine can lift them
 - **Cicada**: an airship with an open deck and four turret pockets
 
-Most of them take parts, picked in the vehicle's info window: engines, drives, suspensions, tyres and tracks, cabins, armour, propellers, rotors and frames.
+Most of them take parts, picked for free in the vehicle's info window and shown on the model: engines, drives, suspensions, tyres and tracks, cabins, armour, propellers, rotors, gas bags and frames, and attachments (seats, cargo, turrets).
 
 ## Getting one
 Vehicles are not part of the world yet. Open the console and type `vehicle-spawn` for the list, then `vehicle-spawn rat` (or any other) to put one in front of the camera. The debug menu (F10) has the same under Mods.

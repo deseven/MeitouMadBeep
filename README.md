@@ -4,26 +4,35 @@ A code mod for [MeitouClient](https://github.com/VlcekM/MeitouClient) (an open r
 <p align="center"><img src="workshop/preview.png" alt="Mad Beep: Bugman Road" width="320"></p>
 
 ## Vehicles
-| Vehicle | What | Crew | Notes |
-|---|---|---|---|
-| **Rat** | Dune buggy | 2 | A bay for two more seats, a trunk or a turret |
-| **Geep** | Scout car | 1 | Light, a big inventory for its size; takes the most parts: a closed cabin, armour, monster tyres or tracks, a V6 |
-| **Puma** | Muscle pickup | 2 | A bed for four seats, cargo racks or a turret; can run on tracks |
-| **Mule** | Medium truck | 3 | A frame for a covered bed, a passenger box (10 seats) or a gun platform (3 turrets) |
-| **Dromedary** | Land barge | 1 | A deck that carries people, vehicles and buildings, a ramp at the stern |
-| **Cart** | Hand cart | 1 | Pushed by whoever takes its bar, as fast as they run |
-| **Rickshaw** | Carriage | up to 4 pullers | A seat for a passenger or cargo, pulled by a team |
-| **Kayak** | Kayak | 1 | Paddled by its rider's strength |
-| **Goby** | Fast skiff | 2 | Two more seats or cargo boxes |
-| **Cod** | Sampan | 3 | Four more seats, cargo or a turret |
-| **Pelican** | Landing craft | 1 | A deck and a bow ramp, runs onto the beach |
-| **Dogfish** | Corvette | 5 | Two attachment points: crew cabin, cargo, seats, up to five turrets |
-| **Dugong** | Carrier barge | 1 | A 12 by 40 m deck, turret pockets along its sides, a ramp |
-| **Fly** | One-seat helicopter | 1 | Light, fragile and barely lifts its pilot |
-| **Firefly** | Utility helicopter | 5 | Side turrets and a cargo bay, if its engine can lift them |
-| **Cicada** | Airship | 1 + deck | An open deck with four turret pockets under a 50 m gas bag: slow, steady and hard to miss |
+Crew counts every seat a rider can take, gunners' included: a range runs from the bare vehicle to the attachment with the most seats, "+ deck" means riders can also stand on an open deck. Upgrades are picked for free in the vehicle's info window: attachments (seats, cargo, turrets) and parts, each with a few choices (engines differ in power, top speed and sound); what is picked shows on the model where it can.
 
-Most of them take parts, picked for free in the vehicle's info window: engines (power, top speed, sound), drives, suspensions, tyres and tracks, cabins, armour, propellers, rotors and frames. What is picked shows on the model where it can.
+### Ground
+| Vehicle | Crew | Upgrades | Description |
+|---|---|---|---|
+| **Rat** | 2–4 | Bay (2 seats, trunk or turret), engine, drive, suspension, tires | A dune buggy under a roll cage: light, fast and open, with a bay behind its two seats for more riders, a trunk or a crossbow turret. |
+| **Geep** | 1 | Engine, suspension, tires or tracks, cabin, armor | A one-seat scout car, always 4x4: light, with a big inventory for its size, and the one that takes the most parts. A closed cabin keeps its driver in and out of reach; the V6 is far too big for it and made for the monster tyres and the tracks. |
+| **Puma** | 2–6 | Bed (4 seats, cargo or turret), engine, drive, suspension, tires or tracks | A muscle car's front on a pickup's back: a closed two-seat cab and a bed for passengers, cargo or a crossbow turret that fires over the cab. |
+| **Mule** | 3–13 | Frame (10 seats, cargo or 3 turrets), engine, drive, suspension, tires | A medium truck with a three-seat cab: a hauler, a troop carrier or a gun truck by what goes on its frame. |
+| **Dromedary** | 1 + deck | Engine, suspension, tires | A 40 t land barge, all ten wheels driven: a 10 by 30 m fenced deck that carries people, vehicles and buildings, a ramp that slides out of the stern, twelve places for turrets along its sides. Slow to get going and to stop, and nothing stops it. |
+| **Cart** | 1 | – | A hand cart pushed by whoever takes its bar, as fast as they run, with a big inventory: a porter's tool. |
+| **Rickshaw** | 1–4 pullers + 1 | Carriage (seat or cargo) | A carriage on two tall wheels pulled by a team of up to four: each puller adds their strength, and it goes as fast as the slowest of them runs. Carries a passenger under a hood or a load of cargo. |
+
+### Marine
+| Vehicle | Crew | Upgrades | Description |
+|---|---|---|---|
+| **Kayak** | 1 | – | A one-seat kayak paddled by its rider's strength: the cheapest way across water. |
+| **Goby** | 2–4 | Foredeck (2 seats or cargo), engine, propeller | A fast, light plank skiff patched with steel, a scout with room ahead of its console for two more or some cargo. |
+| **Cod** | 3–7 | Bow (4 seats, cargo or turret), engine, propeller | A 9 m sampan under a straw-mat canopy, a common workhorse: a ferry, a cargo boat or a gunboat by what its bow takes. |
+| **Pelican** | 1 + deck | Engine, propeller | A landing craft: a well deck between high sides and a bow ramp, lowered at the shore or in the water. It runs onto the beach and stops there. |
+| **Dogfish** | 5–21 | Aft deck (10 seats, cargo or 3 turrets), forecastle (6 seats or 2 turrets), engine, propeller | A 22 m steel corvette with a bridge for five: a warship, a trader or a boarding vessel by what its two attachment points take. |
+| **Dugong** | 1 + deck | Engine, propeller | A 120 t carrier barge: a 12 by 40 m deck for people and vehicles, twelve places for turrets along its sides and at the bow, a ramp that slides out of the bow onto the shore. Very slow. |
+
+### Air
+| Vehicle | Crew | Upgrades | Description |
+|---|---|---|---|
+| **Fly** | 1 | Engine, rotor, frame | A one-seat helicopter, an open lattice of tubes: light, fragile, and barely lifts its pilot. A hard knock breaks it. |
+| **Firefly** | 5–7 | 2 side turrets, cargo bay, engine, rotor, armor | A utility helicopter, a troop carrier for five with a turret at each open side and a cargo bay, if its engine can lift them: with all of it and a full cabin it barely leaves the ground. |
+| **Cicada** | 3 + deck | Engine, extra gas cells, armor, steering | An airship: an open deck under a 50 m gas bag, a stern ramp and four places for turrets at its corners. Slow, steady and hard to miss. Its gas lifts a fixed weight, so every heavier part comes out of what its deck carries; broken, it sinks to the ground. |
 
 In the game's console `vehicle-spawn` lists them and `vehicle-spawn <name>` puts one in front of the camera.
 

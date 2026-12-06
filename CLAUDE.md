@@ -55,3 +55,4 @@ This file is a map plus what is easy to break. The general approach (balance, fi
 ## Rules
 - Follow [CONTRIBUTING.md](CONTRIBUTING.md).
 - `CLAUDE.md` and `AGENTS.md` are identical: update both together. Add only what is high level, can't be quickly understood from the structure and the code's comments, and is useful to an agent in general (a quirk, a balance decision made on purpose). No details of single vehicles that their definitions already show, no environment-specific notes.
+- A new or changed vehicle, attachment or part comes with its docs: the vehicles in `README.md` (crew, upgrades, description) and `workshop/description.md`, and what an agent should know here.
