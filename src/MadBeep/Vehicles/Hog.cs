@@ -44,7 +44,7 @@ public sealed partial class MadBeepMod
         Parts = [new VehiclePart("madbeep_hog_body.mesh")],
         Wheels = HogHalfTrack(),
         // The cab and the bonnet over the main box.
-        Boxes = [new BodyBox(new Vector3(0, 11, 6), new Vector3(22, 12, 16)), new BodyBox(new Vector3(0, 8, 22.5f), new Vector3(13, 6, 17))],
+        Boxes = [new BodyBox(new Vector3(0, 12.75f, 6), new Vector3(22, 15.5f, 16)), new BodyBox(new Vector3(0, 8, 22.5f), new Vector3(13, 6, 17))],
         // The bench's cushions' tops at y 6.5, their middles at z 5: the sitting clip's hips 4.5 above and 1.5 ahead of the feet.
         Seats =
         [
@@ -59,7 +59,7 @@ public sealed partial class MadBeepMod
         // Lower and rougher than the Mule's: one flat blast.
         Horn = new HornDefinition { Pitch = 150, Interval = 1.19f, Harmonics = 16, VolumeDb = 4, Reach = 2500 },
         // Over the cab's roof, so the smoke clears it.
-        Exhausts = [HogStack(-1, 19)],
+        Exhausts = [HogStack(-1, 22.5f)],
         // The bonnet's top over the engine.
         WreckFire = new Vector3(0, 11.3f, 22),
         WreckFireSize = 18,
@@ -207,9 +207,9 @@ static partial class VehicleParts
         Slot("engine", "Engine",
             Engine("v6", "V6 diesel", 120, 40, 500, 600, 2600, EngineKind.DieselV6),
             Engine("v8", "V8 diesel", 170, 46, 680, 600, 2500, EngineKind.DieselV8, louder: 2, part: "madbeep_hog_v8.mesh",
-                exhausts: [MadBeepMod.HogStack(-1, 20), MadBeepMod.HogStack(1, 20)]),
+                exhausts: [MadBeepMod.HogStack(-1, 23.5f), MadBeepMod.HogStack(1, 23.5f)]),
             Engine("v10", "V10 diesel", 230, 52, 900, 550, 2400, EngineKind.DieselV10, louder: 3, part: "madbeep_hog_v10.mesh",
-                exhausts: [MadBeepMod.HogStack(-1, 21), MadBeepMod.HogStack(1, 21)])),
+                exhausts: [MadBeepMod.HogStack(-1, 24.5f), MadBeepMod.HogStack(1, 24.5f)])),
         // After the engine: the full track scales its top speed.
         Slot("gear", "Running gear",
             new VehicleOption("half") { Name = "Half-track", Apply = d => d with { Parts = [.. d.Parts, new VehiclePart("madbeep_hog_halftrack.mesh")] } },

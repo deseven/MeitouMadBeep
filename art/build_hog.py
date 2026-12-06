@@ -48,7 +48,7 @@ HULL_X, HULL_BOTTOM, HULL_TOP, NOSE_X = 7.5, -4.6, -0.8, 4.5
 # The bonnet: its half width, its top at the cowl and at the grille, the grille's face, the cowl (the cab's front).
 BONNET_X, BONNET_Y, GRILLE_Z, COWL_Z = 6.5, 11.0, 31.0, 14.0
 # The cab: its half width, its back, its floor's top, the beltline (the windows' sills), the roof's top.
-CAB_X, CAB_BACK, CAB_FLOOR, BELT_Y, ROOF_Y = 11.5, -2.0, 2.0, 9.5, 17.0
+CAB_X, CAB_BACK, CAB_FLOOR, BELT_Y, ROOF_Y = 11.5, -2.0, 2.0, 9.5, 20.5
 # The bench: the three riders across (the driver at -x), their hips along z, the cushions' top.
 SEATS, SEAT_Z, SEAT_TOP = (-7.0, 0.0, 7.0), 5.0, 6.5
 # The bed: its top, front and back, its half width.
@@ -57,10 +57,10 @@ BED_TOP, BED_FRONT, BED_BACK, BED_X = 2.0, -2.5, -30.5, 11.6
 LAMP = (8.0, 6.0, 30.5)
 # The exhaust stacks beside the bonnet just ahead of the cowl (+-x, z): the stock one's (-x) tip's height, the V8's and the V10's (both
 # sides), all over the cab's roof; each tip is cut back, its mouth STACK_BACK behind the stack.
-STACK_X, STACK_Z, STACK_TOP, V8_TOP, V10_TOP = 7.5, 15.6, 19.0, 20.0, 21.0
+STACK_X, STACK_Z, STACK_TOP, V8_TOP, V10_TOP = 7.5, 15.6, 22.5, 23.5, 24.5
 STACK_BACK = 0.4
 # The troop cabin: the riders' hips across and along, its roof.
-CABIN_X, CABIN_ROWS, CABIN_ROOF = 7.5, (-8.0, -16.0, -24.0), 16.0
+CABIN_X, CABIN_ROWS, CABIN_ROOF = 7.5, (-8.0, -16.0, -24.0), 20.0
 # The gun deck: its bench's riders' hips (the cab's seats across, facing back), the turrets' feet (+-x, y, z), the gunners' hips across and how far
 # out their tubs reach.
 DECK_SEAT_Z, TURRET, GUNNER_X, TUB_X = -6.0, (4.5, 10.3, -25.5), 9.5, 13.5
@@ -569,11 +569,11 @@ def build_heavy(m):
 # --- the attachments ----------------------------------------------------------------------------------------------------------------------
 
 def build_cabin(m):
-    """The troop cabin over the bed: steel walls with firing slits to the riders' shoulders, a canvas roof on hoops over them, a closed
+    """The troop cabin over the bed: steel walls with firing slits to over the riders' shoulders, a canvas roof on hoops over them, a closed
     front, a doorway in the back with a step; a bench along each side for three facing inward."""
     parts = []
     add = parts.append
-    wall, roof = 12.4, CABIN_ROOF
+    wall, roof = 14.0, CABIN_ROOF
     posts = [BED_FRONT - 0.5, -12.0, -20.0, BED_BACK + 0.5]
     panels = (m["paint"], m["salvage"], m["paint"], m["patch"], m["rust"], m["paint"])
     for side in (-1, 1):
