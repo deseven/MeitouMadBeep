@@ -10,7 +10,7 @@ public sealed partial class MadBeepMod
     /// deck's edge by the tiller of a scrap engine on a pivot (a long shaft over the transom), two more on a thwart under an arched straw-mat
     /// canopy; a 10 by 10 inventory without stacking, a lantern on a bamboo pole at the bow; the floor between the canopy and the bow deck
     /// takes a bay's kit (art/build_cod.py makes its meshes). A 1492 kg hull that needs an engine and a screw
-    /// (<see cref="CodSlots"/>: its stock thumper single and screw make it 1650 kg, 20 kW, 16 km/h).
+    /// (<see cref="CodSlots"/>: its stock thumper single and screw make it 1650 kg, 15 kW, 16 km/h).
     /// </summary>
     static VehicleDefinition Cod(string id, string name) => new(id)
     {
@@ -24,7 +24,7 @@ public sealed partial class MadBeepMod
         CentreOfMass = new Vector3(0, -2, -3),
         Power = VehiclePower.Engine(0),
         // A full, heavy hull: the thumper single pushes it to 16 km/h.
-        Hull = new WaterHull { Draft = 3.5f, Drag = 22.7f, SideDrag = 30, TurnRate = 0.55f },
+        Hull = new WaterHull { Draft = 3.5f, Drag = 17.02f, SideDrag = 30, TurnRate = 0.55f },
         Braking = 14,
         Parts = [new VehiclePart("madbeep_cod_body.mesh")],
         // Everyone's feet on the floor (y 0.6), the seats' tops 4.5 over it: the stern deck's edge (its middle at z -29.5) and the thwart
@@ -49,15 +49,15 @@ public sealed partial class MadBeepMod
     };
 
     /// <summary>
-    /// The Cod's slots: its engine (the fours' bay; the engine on its pivot is part of the hull's mesh) and its screw, both needed,
+    /// The Cod's slots: its engine (the light bay; the engine on its pivot is part of the hull's mesh) and its screw, both needed,
     /// and the floor between its canopy and its bow deck (art/build_cod.py): two thwarts for four (their middles at z 15 and 23),
     /// cargo under a net, or a crossbow turret on a pedestal with its gunner on a stool ahead of it; and armour up to plates.
     /// </summary>
     static SlotDefinition[] CodSlots() =>
     [
-        new SlotDefinition("engine")
+        Components.EngineBay("engine", "Engine", EngineTier.Light) with
         {
-            Name = "Engine", Kind = Components.Engine, Width = 6, Height = 4, Required = true, Stock = Components.ThumperSingle,
+            Required = true, Stock = Components.ThumperSingle,
             Mount = new Vector3(0, 12, -40), Point = OnTop("cod", 0, -38), Box = OnTop("cod", 34.1f, -23.2f), Draws = false,
             Fit = (d, _) => Voiced(d, 0, 1500),
         },

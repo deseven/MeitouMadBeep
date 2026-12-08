@@ -1,14 +1,14 @@
 """Builds the Rat in Blender (headless) and writes the game meshes: a dune buggy welded from tube and scrap sheet. Two bucket seats side by
 side (the wheel on the driver's side, -x) in a roll cage under a scrap roof, a short bonnet over the fuel tank with two bucket headlamps on
 stalks, cycle fenders on stays, and behind the seats an empty bay for an attachment (the vehicle's Attachments: a trunk, two more seats, a
-turret), closed at the back by a bulkhead; behind that, in the open, an air-cooled two-stroke (the picked engine: a single, a twin, the twin under
-a blower) with an expansion chamber along each side, the spare wheel, a fuel can and the battery.
+turret), closed at the back by a bulkhead; behind that, in the open, the picked engine (any light one: the two-strokes upright on their crankcase, the
+flat ones laid fore and aft, the four and the thumper set across) with an expansion chamber along each side, the spare wheel, a fuel can and the battery.
 
     KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python build_rat.py -- <textures dir> <out dir> [--preview <png>] [--picture <png>]
 
 Drawn as the Geep is (blendkit's tiled export): the game's building textures and their normal maps tiled over the parts, ambient occlusion
 and grime in the vertex colours; the seats' leather and the tyres are the mod's own textures (art/textures), with normal maps made from them.
-Writes madbeep_rat_body.mesh, the engines' madbeep_rat_engine_single, _twin and _blower.mesh (exactly one is shown on the body), the wheels'
+Writes madbeep_rat_body.mesh, the engines' madbeep_rat_engine_<id>.mesh (ENGINES; exactly one is shown on the body), the wheels'
 madbeep_rat_wheel.mesh (front) and madbeep_rat_wheel_rear.mesh and the sand tyres' madbeep_rat_wheel_paddle.mesh and
 madbeep_rat_wheel_rear_paddle.mesh, the attachments' madbeep_rat_seats.mesh (the second row) and madbeep_rat_gunmount.mesh
 (the gunner's seat in the bay and the armoured housing over the engine, the turret's foot), the scrap plates' madbeep_rat_armour_scrap.mesh
@@ -31,6 +31,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from blendkit import (OUT_DIR, PICTURE, PREVIEW, B, bake_vertex_ao, box, cylinder, export_tiled, hull, join, mesh_object, picture, reset,
                       tiled_material, torus, tube, write_tiled_materials)
 import armourkit as ak  # noqa: E402
+import enginekit as ek  # noqa: E402
 
 # Small narrow wheels on a narrow front track, big fat ones on a wider rear track (MadBeepMod's wheels: +-x, their hubs' height at rest, +-z;
 # radius, width, the rim's radius). The ground at rest is at GROUND_Y under both.
@@ -59,6 +60,11 @@ DRIVE_Y = -3.9
 # The engine's crank and cylinders along z.
 ENGINE_Z = -17.4
 NOSE_Z = 20.5
+# Where enginekit's four and thumper stand across the bay (the middle of their undersides, on the gearbox; the thumper to the right of the
+# middle, its flywheels clear of the turret housing's legs).
+FOUR_AT, THUMPER_AT = (0.0, -1.2, -17.6), (1.0, -1.2, -17.6)
+# The meshes of the engines the Rat shows (madbeep_rat_engine_<id>.mesh): every light engine.
+ENGINES = ("rattler", "twin2", "flattwin", "thumper", "four", "flat4", "six")
 
 
 # --- helpers ------------------------------------------------------------------------------------------------------------------------------
@@ -433,11 +439,18 @@ def bay(m, add):
 
 
 def engine(m, add):
-    """What every engine shares, behind the bulkhead: the crankcase across on the gearbox over the rear differential, the fan's cowl on
-    its left and the clutch's cover with the kick lever on its right, the coil on the bulkhead and the fuel line along it. The cylinders
-    are the picked engine's own mesh (build_single, build_twin, build_blower)."""
+    """What every engine shares, behind the bulkhead: the gearbox over the rear differential, the coil on the bulkhead and the fuel line
+    along it. The engine itself is the picked engine's own mesh (ENGINES)."""
     z = ENGINE_Z
     add(box("gearbox", (-1.5, -3.5, z - 1.6), (1.5, -1.2, z + 2.6), m["engine"], 0.3))
+    add(box("coil", (-1.0, 3.1, BAY_BACK - 0.9), (1.0, 4.0, BAY_BACK - 0.3), m["dark"], 0.1))
+    add(tube("fuel_run", [(-6.5, 2.8, BAY_BACK - 0.6), (6.5, 2.8, BAY_BACK - 0.6)], 0.06, m["rubber_flat"], sides=4))
+
+
+def crankcase(add, m):
+    """The two-strokes' crankcase across on the gearbox: the sump, the drum, the deck the cylinders stand on, the fan's cowl on its left
+    and the clutch's cover with the kick lever on its right."""
+    z = ENGINE_Z
     add(box("sump", (-2.34, -2.0, z - 1.7), (2.34, 0.2, z + 1.7), m["engine"], 0.3))
     add(cylinder("crankcase", (0, 0.3, z), 1.7, 4.8, m["engine"], axis="x", segments=16, bevel=0.25))
     add(box("deck", (-2.3, 1.3, z - 1.25), (2.3, 1.9, z + 1.25), m["engine"], 0.1))
@@ -449,8 +462,22 @@ def engine(m, add):
                 (-3.12, 0.3 + 1.2 * math.cos(a) + 0.25, z + 1.2 * math.sin(a) + 0.25), m["dark"], 0.0))
     add(cylinder("clutch", (2.75, 0.3, z), 1.4, 0.7, m["steel"], axis="x", segments=14, bevel=0.2))
     add(tube("kick", [(3.1, 0.3, z), (3.5, 0.6, z - 0.4), (3.6, 2.6, z - 1.0), (4.3, 2.6, z - 1.0)], 0.12, m["steel"], sides=6))
-    add(box("coil", (-1.0, 3.1, BAY_BACK - 0.9), (1.0, 4.0, BAY_BACK - 0.3), m["dark"], 0.1))
-    add(tube("fuel_run", [(-6.5, 2.8, BAY_BACK - 0.6), (6.5, 2.8, BAY_BACK - 0.6)], 0.06, m["rubber_flat"], sides=4))
+
+
+def headers(add, m):
+    """The two-strokes' headers: out of each cylinder's back (x +-1.25), under the turret's housing and out to the chamber on its side."""
+    ex, ey, ez = EXHAUST_END
+    for side in (-1, 1):
+        add(tube(f"header{side}", [(side * 1.25, 2.8, ENGINE_Z - 1.0), (side * 1.6, 2.6, ENGINE_Z - 1.6), (side * 4.6, 2.5, ENGINE_Z - 1.2),
+                                   (side * 6.4, 3.6, ENGINE_Z - 0.4), (side * ex, 4.8, ENGINE_Z)], 0.42, m["pipe"]))
+
+
+def risers(add, m, ends):
+    """Pipes from the engine's outlets (one each side: (x, y, z), the left first) up to the chamber on that side."""
+    ex = EXHAUST_END[0]
+    for side, (x, y, z) in zip((-1, 1), ends):
+        add(tube(f"riser{side}", [(x, y, z), (side * max(abs(x) + 0.6, 4.8), 2.2, ENGINE_Z - 1.3), (side * 6.4, 3.6, ENGINE_Z - 0.4),
+                                  (side * ex, 4.8, ENGINE_Z)], 0.38, m["pipe"]))
 
 
 def barrel(add, m, name, x, half, top, lead=True):
@@ -486,78 +513,114 @@ def build_single(m):
     the two headers."""
     parts = []
     add = parts.append
+    crankcase(add, m)
     barrel(add, m, "single", 0.0, 1.6, 5.4)
     carb(add, m, "single", 0.0, ENGINE_Z + 1.75, 1.3)
     for side in (-1, 1):
         add(tube(f"fork{side}", [(0, 3.2, ENGINE_Z - 1.5), (side * 0.9, 3.0, ENGINE_Z - 2.0), (side * 1.6, 2.6, ENGINE_Z - 1.6)], 0.36, m["pipe"], sides=6))
+    headers(add, m)
     return parts
-
-
-def twin(add, m, carbs=True):
-    for side in (-1, 1):
-        barrel(add, m, f"twin{side}", side * 1.25, 1.15, 5.35, lead=carbs)
-        if carbs:
-            carb(add, m, f"twin{side}", side * 1.25, ENGINE_Z + 1.3)
 
 
 def build_twin(m):
     """The Twin 2-stroke: two finned cylinders side by side, a carburettor with a pod filter before each."""
     parts = []
-    twin(parts.append, m)
+    add = parts.append
+    crankcase(add, m)
+    for side in (-1, 1):
+        barrel(add, m, f"twin{side}", side * 1.25, 1.15, 5.35)
+        carb(add, m, f"twin{side}", side * 1.25, ENGINE_Z + 1.3)
+    headers(add, m)
     return parts
 
 
-def build_blower(m):
-    """The Blower twin: the twin's cylinders under a blower across their heads (two lobes in a ribbed case), fed through a scoop on its
-    top, blowing down a runner before each cylinder, driven by a belt from a pulley on the crank's left end; its top is at y 7.9, under
-    the turret's housing."""
+# The flat engines' cylinders lie fore and aft of a crank across (as the old flat twins of motorcycles): their axis's height, the pairs'
+# places across, and how far a head reaches from the crank.
+FLAT_Y, FLAT_PAIRS, FLAT_REACH = 0.9, {"flattwin": (0.0,), "flat4": (-1.15, 1.15), "six": (-2.3, 0.0, 2.3)}, 2.55
+
+
+def build_flat(m, engine):
+    """A flat engine (engine "flattwin", "flat4" or "six") laid fore and aft: a crankcase drum across on a sump on the gearbox, for each pair
+    a cylinder ahead and one behind in fins (square on the twin, round on the aero ones), their heads with valve covers; the twin has a
+    carburettor with its pod filter on top of the case, the aero ones an intake log along the case's top with one carburettor and a
+    magneto at each end. A downpipe from each head into a ring of pipe round the engine, which rises to the chamber on each side."""
     parts = []
     add = parts.append
-    twin(add, m, carbs=False)
-    z, y = ENGINE_Z + 0.2, 6.25
-    for i, dz in enumerate((-0.6, 0.6)):
-        add(cylinder(f"lobe{i}", (0, y, z + dz), 0.8, 3.3 + 0.2 * i, m["blower"], axis="x", segments=12, bevel=0.1))
-    add(box("case", (-1.7, y - 0.5, z - 0.6), (1.7, y + 0.5, z + 0.6), m["blower"], 0.05))
-    for i in range(6):
-        x = -1.5 + 0.6 * i
-        add(box(f"case_rib{i}", (x - 0.07, y - 0.86, z - 1.46), (x + 0.07, y + 0.86, z + 1.46), m["fins"], 0.0))
+    xs = FLAT_PAIRS[engine]
+    aero = engine != "flattwin"
+    z, y = ENGINE_Z, FLAT_Y
+    span = max(abs(x) for x in xs) + 1.25
+    add(box("flat_sump", (-1.4, -1.25, z - 1.3), (1.4, y - 0.2, z + 1.3), m["engine"], 0.2))
+    add(cylinder("flat_case", (0, y, z), 1.25, 2 * span, m["engine"], axis="x", segments=16, bevel=0.2))
     for side in (-1, 1):
-        add(box(f"case_end{side}", (side * 1.7 - 0.15, y - 0.9, z - 1.5), (side * 1.7 + 0.15, y + 0.9, z + 1.5), m["steel"], 0.1))
-        # The runner from the blower's front down to the cylinder's port, where the carburettor was.
-        x = side * 1.25
-        add(hull(f"runner{side}", [(x + dx, yy, zz) for dx in (-0.5, 0.5) for (yy, zz) in ((y - 0.3, z + 1.2), (y + 0.3, z + 1.3), (2.5, ENGINE_Z + 1.2),
-                                                                                         (3.5, ENGINE_Z + 1.2), (2.5, ENGINE_Z + 2.0), (4.2, ENGINE_Z + 2.0))],
-                 m["blower"], 0.08))
-        add(tube(f"blower_lead{side}", [(side * 2.3, 4.7, ENGINE_Z), (side * 2.9, 4.4, ENGINE_Z + 1.4), (side * 0.5, 3.6, BAY_BACK - 0.6)], 0.07,
-                 m["rubber_flat"], sides=4))
-    # The scoop: a throat on the case, a mouth open toward the nose with three blades across it.
-    add(box("throat", (-1.0, y + 0.8, z - 0.8), (1.0, y + 1.1, z + 0.8), m["steel"], 0.05))
-    add(hull("scoop", [(sx * hx, yy, zz) for sx in (-1, 1) for (hx, yy, zz) in ((1.1, y + 1.05, z - 1.1), (0.9, y + 1.62, z - 0.6), (1.25, y + 1.05, z + 1.3),
-                                                                             (1.25, y + 1.65, z + 1.3))], m["patch"], 0.06))
-    add(box("scoop_mouth", (-1.05, y + 1.12, z + 1.28), (1.05, y + 1.55, z + 1.36), m["dark"], 0.0))
-    for i, x in enumerate((-0.55, 0.0, 0.55)):
-        add(box(f"scoop_blade{i}", (x - 0.05, y + 1.06, z + 1.2), (x + 0.05, y + 1.61, z + 1.42), m["steel"], 0.0))
-    add(tube("blower_fuel", [(0.9, y + 1.2, z - 0.9), (2.4, 5.6, z + 1.6), (3.0, 2.8, BAY_BACK - 0.6)], 0.06, m["rubber_flat"], sides=4))
-    # The drive: a pulley on the blower's shaft and one on the crank outside the fan's cowl, a belt round both.
-    px, crank = -3.7, (0.3, ENGINE_Z)
-    add(tube("blower_shaft", [(-1.7, y, z), (px - 0.32, y, z)], 0.18, m["steel"], sides=6))
-    add(tube("crank_shaft", [(-3.2, crank[0], crank[1]), (px - 0.32, crank[0], crank[1])], 0.2, m["steel"], sides=6))
-    add(cylinder("blower_pulley", (px, y, z), 0.75, 0.45, m["steel"], axis="x", segments=12, bevel=0.06))
-    add(cylinder("crank_pulley", (px, crank[0], crank[1]), 1.0, 0.45, m["steel"], axis="x", segments=12, bevel=0.06))
-    for i, (r0, r1) in enumerate(((1.0, 0.75), (-1.0, -0.75))):
-        add(hull(f"belt{i}", [(px + dx, yy, zz + dz) for dx in (-0.17, 0.17) for (yy, zz) in ((crank[0], crank[1] + r0), (y, z + r1)) for dz in (0.0, 0.1)],
-                 m["rubber_flat"], 0.0))
+        add(cylinder(f"flat_cover{side}", (side * (span + 0.15), y, z), 0.85, 0.4, m["steel"] if side < 0 else m["dark"], axis="x", segments=12, bevel=0.08))
+    fin = 0.95 if aero else 1.0
+    for i, x in enumerate(xs):
+        for dirn in (-1, 1):
+            name = f"flat{i}{dirn}"
+            c0 = z + dirn * 1.0
+            add(cylinder(f"{name}_barrel", (x, y, z + dirn * 1.6), 0.6, 1.4, m["engine"], axis="z", segments=12, bevel=0.0))
+            for k in range(5):
+                fz = z + dirn * (1.05 + 0.26 * k)
+                if aero:
+                    add(cylinder(f"{name}_fin{k}", (x, y, fz), fin, 0.09, m["fins"], axis="z", segments=14, bevel=0.0))
+                else:
+                    add(box(f"{name}_fin{k}", (x - fin, y - fin, fz - 0.05), (x + fin, y + fin, fz + 0.05), m["fins"], 0.0))
+            h0, h1 = sorted((z + dirn * 2.35, z + dirn * FLAT_REACH))
+            add(box(f"{name}_head", (x - 0.85, y - 0.85, h0), (x + 0.85, y + 0.95, h1), m["fins"] if aero else m["engine"], 0.1))
+            add(box(f"{name}_cover", (x - 0.55, y + 0.85, h0 + 0.05), (x + 0.55, y + 1.25, h1 - 0.05), m["patch"] if (i + dirn) % 2 else m["steel"], 0.1))
+            add(cylinder(f"{name}_plug", (x + 0.6, y + 1.05, (h0 + h1) / 2), 0.13, 0.5, m["glass"], axis="y", segments=6, bevel=0.0))
+            add(tube(f"{name}_down", [(x, y - 0.7, (h0 + h1) / 2), (x, -0.5 if dirn > 0 else -0.2, (h0 + h1) / 2)], 0.26, m["pipe"], sides=8))
+    # The ring: a collector under the front heads and one under the back heads, joined round the ends.
+    zf, zb = z + 2.45, z - 2.45
+    add(tube("ring_front", [(-span - 0.2, -0.4, zf - 0.2), (-span + 0.4, -0.5, zf), (span - 0.4, -0.5, zf), (span + 0.2, -0.4, zf - 0.2)], 0.28, m["pipe"]))
+    add(tube("ring_back", [(-span - 0.2, -0.2, zb + 0.2), (-span + 0.4, -0.2, zb), (span - 0.4, -0.2, zb), (span + 0.2, -0.2, zb + 0.2)], 0.28, m["pipe"]))
+    for side in (-1, 1):
+        add(tube(f"ring_side{side}", [(side * (span + 0.2), -0.4, zf - 0.2), (side * (span + 0.2), -0.2, zb + 0.2)], 0.28, m["pipe"]))
+    risers(add, m, [(-span - 0.2, -0.3, zb + 0.6), (span + 0.2, -0.3, zb + 0.6)])
+    if aero:
+        add(cylinder("intake_log", (0, y + 1.55, z), 0.35, 2 * span - 1.2, m["steel"], axis="x", segments=10, bevel=0.03))
+        for i, x in enumerate(xs):
+            for dirn in (-1, 1):
+                add(tube(f"intake{i}{dirn}", [(x - 0.4, y + 1.55, z), (x - 0.4, y + 1.4, z + dirn * 1.9)], 0.15, m["steel"], sides=6))
+        carb(add, m, "flat", 0.4, z + 0.4, 0.9)
+        for side in (-1, 1):
+            add(tube(f"magneto{side}", [(side * (span - 0.6), y + 1.0, z - 0.6), (side * (span - 0.3), y + 2.0, z - 0.9)], 0.38, m["dark"] if side < 0 else m["patch"], sides=10))
+    else:
+        carb(add, m, "flat", 0.0, z + 0.2, 1.0)
     return parts
+
+
+def build_kit(m, engine, at, turn):
+    """An engine of enginekit's (the four and the thumper), set across the bay on the gearbox, its outlets piped up to the chambers."""
+    parts = []
+    ek.build(ek.Place(parts.append, m, at, turn, engine), engine)
+    return parts
+
+
+def build_four(m):
+    """The inline four set across, its fan to the right, its manifolds toward the bulkhead: a pipe from each end of its log up to the
+    chamber on that side."""
+    parts = build_kit(m, "four", FOUR_AT, 90)
+    x0, y, z = FOUR_AT
+    # The log runs across at the bulkhead's side (the four's left, turned); its back end turns down at the left.
+    risers(parts.append, m, [(x0 - 3.1, y + 0.7, z + 1.5), (x0 + 2.4, y + 3.0, z + 1.65)])
+    parts.append(tube("four_join", [(x0 + 1.6, y + 3.0, z + 1.65), (x0 + 2.5, y + 3.0, z + 1.65)], 0.38, m["pipe"]))
+    return parts
+
+
+def build_thumper(m):
+    """The hot-bulb single set across, its bulb to the right, its flywheels fore and aft of the crank on the left; its own silencer stands
+    up behind it (the chambers stay dry)."""
+    return build_kit(m, "thumper", THUMPER_AT, 90)
 
 
 def exhaust(m, add):
-    """The twin's exhaust: a header out of each cylinder's back, under the turret's housing and out to an expansion chamber along the side
-    (a cone, a belly, a cone), a stinger out of its back turned up and back; its end is EXHAUST_END, MadBeepMod's exhaust outlets."""
+    """The exhaust: an expansion chamber along each side (a cone, a belly, a cone; each engine's mesh brings its pipes to their fronts), a
+    stinger out of its back turned up and back; its end is EXHAUST_END, MadBeepMod's exhaust outlets."""
     ex, ey, ez = EXHAUST_END
     for side in (-1, 1):
         x = side * ex
-        add(tube(f"header{side}", [(side * 1.25, 2.8, ENGINE_Z - 1.0), (side * 1.6, 2.6, ENGINE_Z - 1.6), (side * 4.6, 2.5, ENGINE_Z - 1.2),
-                                   (side * 6.4, 3.6, ENGINE_Z - 0.4), (x, 4.8, ENGINE_Z)], 0.42, m["pipe"]))
         add(frustum(f"diffuser{side}", (x, 4.8, -18.1), 1.1, 0.42, 1.6, m["pipe"], axis="z"))
         add(cylinder(f"belly{side}", (x, 4.8, -19.8), 1.1, 1.8, m["pipe"], axis="z", segments=14, bevel=0.0))
         add(frustum(f"baffle{side}", (x, 4.8, -21.2), 0.3, 1.1, 1.0, m["pipe"], axis="z"))
@@ -808,7 +871,8 @@ def dummy(n, at, mat):
 
 def render_preview(path, groups):
     """EEVEE renders, the tints shown: the stock buggy (the single, stock tyres) from the front and rear three-quarter, the side, the top,
-    the front and the back, the cockpit with seated dummies, each engine, the blower with the sand tyres, each attachment, and the scrap plates."""
+    the front and the back, the cockpit with seated dummies, each engine (and from above), the six with the sand tyres, each attachment,
+    and the scrap plates."""
     scene = bpy.context.scene
     scene.render.engine = "BLENDER_EEVEE"
     scene.render.resolution_x, scene.render.resolution_y = 1400, 950
@@ -827,7 +891,7 @@ def render_preview(path, groups):
     scene.camera = cam
     g = groups
     base = [g["body"]] + g["wheels"]
-    stock, riders = base + g["single"], g["riders"]
+    stock, riders = base + g["rattler"], g["riders"]
     engine_view = ((20, 15, -40), (0, 2, -17), 40)
     views = (
         ("", (38, 22, 50), (0, 0, 0), 40, stock),
@@ -838,20 +902,18 @@ def render_preview(path, groups):
         ("-back", (6, 10, -60), (0, 1, 0), 40, stock),
         ("-cockpit", (-22, 16, 16), (0, 2, 5), 40, stock + riders),
         ("-dash", (2, 9, -6), (-2, 2, 12), 28, stock),
-        ("-engine", *engine_view, stock),
-        ("-engine-twin", *engine_view, base + g["twin"]),
-        ("-engine-blower", *engine_view, base + g["blower"]),
-        ("-engine-top", (-14, 26, -30), (0, 3, -17), 60, [g["body"]] + g["blower"]),
-        ("-blower", (-40, 24, -48), (0, 1, -2), 40, [g["body"]] + g["paddles"] + g["blower"]),
-        ("-blower-front", (38, 14, 50), (0, 0, 0), 40, [g["body"]] + g["paddles"] + g["blower"]),
+        *((f"-engine-{name}", *engine_view, base + g[name]) for name in ENGINES),
+        *((f"-engine-{name}-top", (-14, 26, -30), (0, 3, -17), 60, [g["body"]] + g[name]) for name in ENGINES),
+        ("-paddles", (-40, 24, -48), (0, 1, -2), 40, [g["body"]] + g["paddles"] + g["six"]),
         ("-under", (-36, -4.5, 36), (0, -3, 4), 40, stock),
         ("-seats", (-30, 22, -34), (0, 2, -6), 40, stock + g["seats"] + riders + g["rear_riders"]),
-        ("-gunmount", (-30, 22, -40), (0, 3, -10), 40, base + g["blower"] + g["gunmount"] + g["gunner"]),
+        ("-gunmount", (-30, 22, -40), (0, 3, -10), 40, base + g["thumper"] + g["gunmount"] + g["gunner"]),
+        ("-gunmount-four", (-30, 22, -40), (0, 3, -10), 40, base + g["four"] + g["gunmount"] + g["gunner"]),
         ("-scrap", (38, 22, 50), (0, 0, 0), 40, stock + g["armour_scrap"]),
         ("-scrap-rear", (-40, 24, -48), (0, 1, -2), 40, stock + g["armour_scrap"]),
         ("-scrap-front", (-30, 8, 50), (0, 0, 4), 40, stock + g["armour_scrap"]),
         ("-scrap-riders", (-22, 16, 16), (0, 2, 5), 40, stock + riders + g["armour_scrap"]),
-        ("-scrap-gunmount", (-30, 22, -40), (0, 3, -10), 40, base + g["twin"] + g["gunmount"] + g["gunner"] + g["armour_scrap"]),
+        ("-scrap-gunmount", (-30, 22, -40), (0, 3, -10), 40, base + g["twin2"] + g["gunmount"] + g["gunner"] + g["armour_scrap"]),
     )
     everything = {ob for group in groups.values() for ob in (group if isinstance(group, list) else [group])}
     for suffix, eye, target, lens, shown in views:
@@ -890,7 +952,6 @@ def main():
         "wood": tiled_material("Wood", "Tiling_Cloth_diffuse.dds", 6, "Tiling_Cloth_normal.dds", rough=0.85, tint=(0.62, 0.45, 0.3)),
         "rubber": tiled_material("Rubber", "rubber.png", 5, own=True, rough=0.95, tint=(0.7, 0.7, 0.7)),
         "rubber_smooth": tiled_material("Sand", "basicGate.dds", 6, "basicGate_n.dds", rough=0.95, tint=(0.2, 0.2, 0.2)),
-        "blower": tiled_material("Blower", gate[0], 4, gate[1], rough=0.4, metal=0.7, tint=(0.8, 0.8, 0.78)),
         "rubber_flat": tiled_material("Hose", gate[0], 6, gate[1], rough=0.9, tint=(0.16, 0.16, 0.16)),
         "leather": tiled_material("Leather", "leather.png", 6, own=True, rough=0.8),
         "leather_dark": tiled_material("Strap", "Tiling_Cloth_diffuse.dds", 4, "Tiling_Cloth_normal.dds", rough=0.85, tint=(0.3, 0.24, 0.2)),
@@ -898,6 +959,7 @@ def main():
         "tail": tiled_material("Tail", "engine.png", 30, own=True, rough=0.2, bump=False, tint=(1.0, 0.25, 0.18)),
     }
     m.update(ak.materials())
+    m.update(ek.materials())
     used = []
 
     def write(name, parts, file, dirt=None):
@@ -907,8 +969,9 @@ def main():
         return ob
 
     body = write("body", build_body(m), "madbeep_rat_body.mesh", grime)
-    engines = {name: write(name, build(m), f"madbeep_rat_engine_{name}.mesh", grime)
-               for name, build in (("single", build_single), ("twin", build_twin), ("blower", build_blower))}
+    builds = {"rattler": build_single, "twin2": build_twin, "flattwin": lambda m: build_flat(m, "flattwin"), "thumper": build_thumper,
+              "four": build_four, "flat4": lambda m: build_flat(m, "flat4"), "six": lambda m: build_flat(m, "six")}
+    engines = {name: write(name, builds[name](m), f"madbeep_rat_engine_{name}.mesh", grime) for name in ENGINES}
     wheels = {(rear, paddle): write(f"wheel{rear}{paddle}", build_wheel(m, rear, paddle),
                                     f"madbeep_rat_wheel{'_rear' if rear else ''}{'_paddle' if paddle else ''}.mesh")
               for rear in (False, True) for paddle in (False, True)}
@@ -927,7 +990,7 @@ def main():
         return out
 
     if PICTURE:
-        picture([body, engines["twin"]], PICTURE, four(False))
+        picture([body, engines["twin2"]], PICTURE, four(False))
 
     if PREVIEW:
         show_tints(m)
@@ -939,7 +1002,7 @@ def main():
         seat_point = lambda x, z: (x, -4.5, z - 1.5)
         groups = {
             "body": body, "wheels": stock_wheels, "paddles": paddle_wheels,
-            "single": [engines["single"]], "twin": [engines["twin"]], "blower": [engines["blower"]],
+            **{name: [ob] for name, ob in engines.items()},
             "riders": [dummy(i, seat_point(x, SEAT_Z), grey) for i, x in enumerate(SEATS)],
             "seats": [seats],
             "rear_riders": [dummy(2 + i, seat_point(x, BAY_SEAT_Z), grey) for i, x in enumerate(SEATS)],

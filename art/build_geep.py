@@ -9,7 +9,7 @@ seat; a spare wheel and a fuel can on the back, the shovel on its left.
 Drawn as the Rat is (blendkit's tiled export): the game's building textures and their normal maps tiled over the parts (the Rat's
 rusted orange paint and steel, a green-painted bonnet, corroded and red-painted scrap, canvas, chequer plate), ambient occlusion and grime in
 the vertex colours; the tyres and the seat are the Rat's own rubber and leather (art/textures), the lamps' glass the engine texture. Writes madbeep_geep_body.mesh, madbeep_geep_wheel.mesh, a mesh for each picked part (the other
-tyres (the off-road, monster and balloon ones), the track units' frame, link and wheels, the turbo's and the V6's parts, the folded windshield frame, the closed cabin,
+tyres (the off-road, monster and balloon ones), the track units' frame, link and wheels, what the six and the flat-four show (madbeep_geep_engine_six, _engine_flat4), the folded windshield frame, the closed cabin,
 the scrap plates' madbeep_geep_armour_scrap.mesh, made with armourkit) and madbeep_geep.material.
 
 Geometry is in the game's vehicle space (units of 10 cm; x across, -x the left, y up, z forward, origin at the physics box's middle): the box
@@ -395,23 +395,26 @@ def build_cabin(m):
     return parts
 
 
-# The V6's six pipes: three a side straight out of the bonnet's sides over the fenders, at these z; their tips' x and their height.
-PIPE_ZS, PIPE_X, PIPE_Y = (5.7, 7.0, 8.3), 6.5, 3.25
+# The flat aero engines' pipes, straight out of the bonnet's sides over the fenders: the six's three a side and the flat-four's two, at
+# these z; their tips' x and their height.
+PIPE_ZS = {"six": (5.7, 7.0, 8.3), "flat4": (6.35, 7.65)}
+PIPE_X, PIPE_Y = 6.5, 3.25
 
 
-def build_v6(m):
-    """What shows of the V6: three stub pipes out of each side of the bonnet over the fender, each on a flange with a flared, burnt tip,
-    and a scoop on the bonnet, since the engine stands taller than the four it replaced."""
+def build_flat(m, engine):
+    """What shows of a flat aero engine (engine "six" or "flat4"): a stub pipe out of each side of the bonnet over the fender for
+    each of its cylinders on that side, each on a flange with a flared, burnt tip, and a scoop on the bonnet for its cooling air."""
+    zs = PIPE_ZS[engine]
     parts = []
     add = parts.append
     for side in (-1, 1):
-        for i, z in enumerate(PIPE_ZS):
+        for i, z in enumerate(zs):
             add(box(f"flange{side}{i}", (min(side * 4.35, side * 4.7), PIPE_Y - 0.6, z - 0.6), (max(side * 4.35, side * 4.7), PIPE_Y + 0.6, z + 0.6),
                     m["steel"], 0.05))
             add(tube(f"pipe{side}{i}", [(side * 4.4, PIPE_Y, z), (side * (PIPE_X - 0.5), PIPE_Y, z)], 0.36, m["rust"], sides=12))
             add(cylinder(f"pipe_tip{side}{i}", (side * (PIPE_X - 0.35), PIPE_Y, z), 0.46, 0.7, m["dark"], axis="x", segments=12, bevel=0.04))
-        add(box(f"heat_shield{side}", (min(side * 4.6, side * 4.72), PIPE_Y - 1.05, PIPE_ZS[0] - 0.9),
-                (max(side * 4.6, side * 4.72), PIPE_Y - 0.75, PIPE_ZS[-1] + 0.9), m["plate"], 0.03))
+        add(box(f"heat_shield{side}", (min(side * 4.6, side * 4.72), PIPE_Y - 1.05, zs[0] - 0.9),
+                (max(side * 4.6, side * 4.72), PIPE_Y - 0.75, zs[-1] + 0.9), m["plate"], 0.03))
     # The scoop, open ahead over a dark mouth, on the bonnet's right half inside where the folded windshield frame lies.
     scoop = [(x, y, z) for x in (0.5, 2.9) for (y, z) in ((3.85, 5.2), (3.85, 8.5), (5.0, 8.25), (4.6, 5.4))]
     add(hull("scoop", scoop, m["patch"], 0.12))
@@ -634,24 +637,6 @@ def belt_points(count):
     return points
 
 
-def build_turbo(m):
-    """What shows of the turbo engine: a snorkel up the cowl's right corner with a mushroom cap, its pipe along the bonnet's side, and the
-    blower's snail on the bonnet under a heat plate."""
-    parts = []
-    add = parts.append
-    x = SIDE_X - 0.6
-    add(tube("snorkel", [(4.5, 3.2, 7.4), (x, 3.4, COWL_Z + 0.3), (x, 4.2, COWL_Z - 0.2), (x, 8.8, COWL_Z - 0.2)], 0.38, m["dark"], sides=12))
-    add(cylinder("snorkel_cap", (x, 9.2, COWL_Z - 0.2), 0.75, 0.6, m["steel"], axis="y", segments=14, bevel=0.15))
-    add(cylinder("snorkel_neck", (x, 8.75, COWL_Z - 0.2), 0.5, 0.3, m["dark"], axis="y", segments=12, bevel=0.03))
-    add(box("snorkel_clamp", (x - 0.5, 5.0, COWL_Z - 0.75), (x + 0.5, 5.3, COWL_Z + 0.35), m["steel"], 0.03))
-    add(tube("snorkel_stay", [(x, 5.15, COWL_Z - 0.6), (x - 1.2, RIM_Y + 0.5, COWL_Z - 0.6)], 0.1, m["steel"]))
-    add(cylinder("snail", (3.0, 4.35, 8.2), 0.85, 0.7, m["steel"], axis="y", segments=16, bevel=0.2))
-    add(cylinder("snail_hub", (3.0, 4.8, 8.2), 0.4, 0.4, m["dark"], axis="y", segments=10, bevel=0.08))
-    add(tube("snail_pipe", [(3.7, 4.3, 8.2), (4.3, 3.8, 7.8), (4.5, 3.2, 7.4)], 0.3, m["rust"]))
-    add(box("heat_plate", (2.0, 3.9, 7.0), (4.2, 4.0, 9.4), m["rust"], 0.02))
-    return parts
-
-
 def build_wheel(m, offroad=False):
     """One wheel centred on the origin, its axle along x: a narrow tyre with chevron lugs (two rows offset) and ribbed shoulders, a dished
     steel wheel on each face: the rim's edge, a disc set back in it with five holes, the hub's cap and the five nuts round it."""
@@ -797,8 +782,8 @@ def main():
         "wheel_offroad": lambda: build_wheel(m, True),
         "wheel_monster": lambda: build_monster(m),
         "wheel_balloon": lambda: build_balloon(m),
-        "turbo": lambda: build_turbo(m),
-        "v6": lambda: build_v6(m),
+        "engine_six": lambda: build_flat(m, "six"),
+        "engine_flat4": lambda: build_flat(m, "flat4"),
         "screen": lambda: build_screen(m),
         "cabin": lambda: build_cabin(m),
         "armour_scrap": lambda: build_armour_scrap(m),
@@ -833,28 +818,28 @@ def main():
             ob.hide_render = True
 
         def fitted(*names):
-            for name in ("turbo", "v6", "screen", "cabin", "armour_scrap"):
+            for name in ("engine_six", "engine_flat4", "screen", "cabin", "armour_scrap"):
                 extras[name].hide_render = name not in names
 
         shown = []
         fitted("screen")
         show_wheels(shown, wheel, WHEEL_X)
         render_preview(PREVIEW)
-        # Again as upgraded: the turbo's parts and the off-road tyres; the scrap plates on the open car; the closed cabin, the V6, the
-        # armour and the monster tyres; the balloon tyres on the open car; the tracks under the open car with the V6.
-        fitted("screen", "turbo")
+        # Again as upgraded: the flat-four's parts and the off-road tyres; the scrap plates on the open car; the closed cabin, the six,
+        # the armour and the monster tyres; the balloon tyres on the open car; the tracks under the open car with the six.
+        fitted("screen", "engine_flat4")
         show_wheels(shown, extras["wheel_offroad"], WHEEL_X)
-        render_preview(PREVIEW.replace(".png", "-turbo.png"))
+        render_preview(PREVIEW.replace(".png", "-flat4.png"))
         fitted("screen", "armour_scrap")
         show_wheels(shown, wheel, WHEEL_X)
         render_preview(PREVIEW.replace(".png", "-armour.png"))
-        fitted("cabin", "v6", "armour_scrap")
+        fitted("cabin", "engine_six", "armour_scrap")
         show_wheels(shown, extras["wheel_monster"], MONSTER_X)
         render_preview(PREVIEW.replace(".png", "-monster.png"), -3.0 - MONSTER_RADIUS, 1.25)
         fitted("screen")
         show_wheels(shown, extras["wheel_balloon"], BALLOON_X)
         render_preview(PREVIEW.replace(".png", "-balloon.png"), -3.0 - BALLOON_RADIUS, 1.15)
-        fitted("screen", "v6")
+        fitted("screen", "engine_six")
         show_tracks(shown, extras["track_frame"], extras["track_link"], extras["track_sprocket"], extras["track_idler"])
         render_preview(PREVIEW.replace(".png", "-tracks.png"), -3.0 - TRACK_RADIUS, 1.1)
 

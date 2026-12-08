@@ -53,15 +53,15 @@ public sealed partial class MadBeepMod
     };
 
     /// <summary>
-    /// The Fly's slots: its engine (the fours' bay: only the aero engines lift it; the engine under the mast is part of the
+    /// The Fly's slots: its engine (the light bay: only the aero engines lift it; the engine under the mast is part of the
     /// frame's mesh) and its rotor, both needed, the rotor drawn turning on its hub with its sweep as a solid box (the last of the
     /// boxes), and scrap armour.
     /// </summary>
     static SlotDefinition[] FlySlots() =>
     [
-        new SlotDefinition("engine")
+        Components.EngineBay("engine", "Engine", EngineTier.Light) with
         {
-            Name = "Engine", Kind = Components.Engine, Width = 6, Height = 4, Required = true, Stock = Components.FlatFour,
+            Required = true, Stock = Components.FlatFour,
             Mount = new Vector3(0, -1.2f, 5), Point = OnTop("fly", 0, 2), Box = OnTop("fly", 55.4f, -4.6f), Draws = false,
             Fit = (d, _) => Voiced(d, 0, 1500),
         },

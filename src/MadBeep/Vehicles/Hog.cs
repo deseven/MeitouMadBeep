@@ -21,15 +21,15 @@ public sealed partial class MadBeepMod
     /// unit a side under the bed, each on two sprung bogies (two wheels on the ground a side, its belt drawn over them), which drive it.
     /// A covered three-seat cab (held in) with a 5 by 5 inventory without stacking, and behind it a flat bed that takes a body
     /// (art/build_hog.py makes its meshes). Heavier, tougher and slower than the trucks, and it runs over the characters it
-    /// hits. A 3400 kg chassis that needs an engine, running gear and springs (<see cref="HogSlots"/>: its stock V6 diesel,
-    /// Hog half-track and stock suspension make it 5.3 t, 120 kW, 40 km/h; the full track takes the front wheels off and steers by
+    /// hits. A 3480 kg chassis that needs an engine, running gear and springs (<see cref="HogSlots"/>: its stock V6 diesel,
+    /// Hog half-track and stock suspension make it 5.3 t, 110 kW, 40 km/h; the full track takes the front wheels off and steers by
     /// its sides' drive), and takes armour.
     /// </summary>
     static VehicleDefinition Hog(string id, string name) => new(id)
     {
         Name = name,
         Size = new Vector3(24, 10, 62),
-        Mass = 3400,
+        Mass = 3480,
         // Its crew and an attachment's riders.
         DesignLoad = 700,
         Health = 3500,
@@ -39,7 +39,7 @@ public sealed partial class MadBeepMod
         MaxSteer = 0.5f,
         // The Mule's frontal area; its tracks and its low gearing hold it to 40 km/h on the V6 diesel.
         Drag = 0.35f,
-        Resistance = 5.4f,
+        Resistance = 4.672f,
         Impacts = Impacts,
         Ground = Components.Tracked,
         Parts = [new VehiclePart("madbeep_hog_body.mesh")],
@@ -72,7 +72,7 @@ public sealed partial class MadBeepMod
     internal static ExhaustPipe HogStack(float side, float top) => new(new Vector3(side * 7.5f, top, 15.2f), new Vector3(0, 1, -0.3f));
 
     /// <summary>
-    /// The Hog's slots: its engine (the heavy diesels' bay; the V8 and the V10 show through its bonnet with a second stack), its
+    /// The Hog's slots: its engine (the medium bay; the V8s and the V10s show through its bonnet with a second stack), its
     /// running gear (the bogies under the wheels the chassis has, or the full track's own), its suspension (after the running
     /// gear: it scales that one's wheels), all three needed; armour of every tier; and its bed (its floor's top at y 2 from z -2.5 to -30.5;
     /// art/build_hog.py): a troop cabin (six seats on two benches along its sides facing inward, held in under its roof) or a gun
@@ -88,15 +88,16 @@ public sealed partial class MadBeepMod
         string[] benchNames = ["Bench right", "Bench middle", "Bench left"];
         return
         [
-            new SlotDefinition("engine")
+            Components.EngineBay("engine", "Engine", EngineTier.Medium) with
             {
-                Name = "Engine", Kind = Components.Engine, Width = 10, Height = 8, Required = true, Stock = Components.V6Diesel,
+                Required = true, Stock = Components.V6Diesel,
                 Mount = engine, Point = OnTop("hog", 0, 23), Box = OnTop("hog", -28, 25.7f),
-                Adapt = Shown(engine, (Components.TidewaterV8, "madbeep_hog_v8.mesh"), (Components.V10Diesel, "madbeep_hog_v10.mesh")),
+                Adapt = Shown(engine, (Components.V8, "madbeep_hog_engine_v8.mesh"), (Components.V8Diesel, "madbeep_hog_engine_v8.mesh"),
+                    (Components.V10, "madbeep_hog_engine_v10.mesh"), (Components.V10Diesel, "madbeep_hog_engine_v10.mesh")),
                 Fit = (d, fitted) => Voiced(d, 3, 2200) with
                 {
-                    Exhausts = fitted.Id == Components.TidewaterV8.Id ? [HogStack(-1, 23.5f), HogStack(1, 23.5f)]
-                        : fitted.Id == Components.V10Diesel.Id ? [HogStack(-1, 24.5f), HogStack(1, 24.5f)]
+                    Exhausts = fitted.Id == Components.V8.Id || fitted.Id == Components.V8Diesel.Id ? [HogStack(-1, 23.5f), HogStack(1, 23.5f)]
+                        : fitted.Id == Components.V10.Id || fitted.Id == Components.V10Diesel.Id ? [HogStack(-1, 24.5f), HogStack(1, 24.5f)]
                         : d.Exhausts,
                 },
             },

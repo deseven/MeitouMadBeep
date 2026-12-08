@@ -89,7 +89,7 @@ public sealed partial class MadBeepMod : IMod, IModDataPhase
             Dogfish(DogfishId, "Dogfish"), Dugong(DugongId, "Dugong"), Fly(FlyId, "Fly"), Firefly(FireflyId, "Firefly"),
             Cicada(CicadaId, "Cicada"),
         ];
-        return ([.. vehicles.Select(Pictured)], Components.All);
+        return ([.. vehicles.Select(Pictured).Select(Powered)], Components.All);
     });
 
     /// <summary>
@@ -108,6 +108,16 @@ public sealed partial class MadBeepMod : IMod, IModDataPhase
     /// The prefix of every vehicle's id; what follows it names the vehicle's files.
     /// </summary>
     const string IdPrefix = "madbeep-";
+
+    /// <summary>
+    /// The least engine power a ground vehicle moves on (watts per kilogram with its crew, the framework's
+    /// <see cref="VehicleDefinition.LeastPower"/>): about 7 hp a tonne. Under it a light engine in a heavy chassis does not move at all,
+    /// where it would crawl and stall on the first hill.
+    /// </summary>
+    const float LeastGroundPower = 5;
+
+    static VehicleDefinition Powered(VehicleDefinition vehicle) =>
+        vehicle.Medium == VehicleMedium.Ground && vehicle.Power.Source == PowerSource.Engine ? vehicle with { LeastPower = LeastGroundPower } : vehicle;
 
     /// <summary>
     /// <paramref name="vehicle"/> with its picture from above (the file's name: <see cref="Initialize"/> knows the mod's folder).

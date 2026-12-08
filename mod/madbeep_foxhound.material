@@ -343,25 +343,6 @@ material MadBeepFoxhoundGlass
     }
 }
 
-material MadBeepFoxhoundBlower
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture basicGate.dds
-            }
-            texture_unit normal
-            {
-                texture basicGate_n.dds
-            }
-        }
-    }
-}
-
 material MadBeepFoxhoundPlate
 {
     technique

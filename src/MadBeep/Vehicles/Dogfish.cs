@@ -10,22 +10,22 @@ public sealed partial class MadBeepMod
     /// 1.4 m deep: a fighter, or a trader and a boarding vessel, by what its two decks take (the main deck aft, the forecastle).
     /// The bridge at the forecastle's break seats the helmsman and two more on a bench, a lookout sits on each wing; a 10 by 10 inventory
     /// without stacking; a searchlight on the bridge's roof and a lamp either side of the bow; a raked funnel (art/build_dogfish.py makes its
-    /// meshes). A 36.2 t hull that needs an engine and a screw (<see cref="DogfishSlots"/>: its stock tank V12 diesel and screw make it
-    /// 37.5 t, 300 kW, 23 km/h).
+    /// meshes). A 35.7 t hull that needs an engine and a screw (<see cref="DogfishSlots"/>: its stock V12 diesel and screw make it
+    /// 37.5 t, 700 kW, 23 km/h).
     /// </summary>
     static VehicleDefinition Dogfish(string id, string name) => new(id)
     {
         Name = name,
         Medium = VehicleMedium.Water,
         Size = new Vector3(50, 24, 220),
-        Mass = 36200,
+        Mass = 35700,
         // Its crew, their gear and some stores.
         DesignLoad = 2000,
         Health = 3500,
         CentreOfMass = new Vector3(0, -6, 0),
         Power = VehiclePower.Engine(0),
-        // A fine hull for its size: the tank V12 diesel drives it at 23 km/h.
-        Hull = new WaterHull { Draft = 14, Drag = 114.7f, SideDrag = 30, TurnRate = 0.3f, Class = HullClass.Medium },
+        // A fine hull for its size: the V12 diesel drives it at 23 km/h.
+        Hull = new WaterHull { Draft = 14, Drag = 267.7f, SideDrag = 30, TurnRate = 0.3f, Class = HullClass.Medium },
         Braking = 8,
         Parts = [new VehiclePart("madbeep_dogfish_body.mesh")],
         // The bridge on the forecastle's level, and the casing with the funnel behind it.
@@ -62,7 +62,7 @@ public sealed partial class MadBeepMod
     };
 
     /// <summary>
-    /// The Dogfish's slots: its engine (the V12s' bay, under the casing) and its screw, both needed; its main deck aft (its top at
+    /// The Dogfish's slots: its engine (the heavy bay, under the casing) and its screw, both needed; its main deck aft (its top at
     /// y 11.5; art/build_dogfish.py): a crew cabin (ten seats in five rows either side of an aisle, held in), cargo under a derrick,
     /// or three crossbow turrets in gun tubs (one each side facing out, one at the stern facing astern); and its forecastle (its top
     /// at y 18.6): two benches of three facing ahead (their middles at z 56 and 66), or two crossbow turrets in gun tubs facing
@@ -80,9 +80,9 @@ public sealed partial class MadBeepMod
         string[] benchNames = ["Bench 1 right", "Bench 1 middle", "Bench 1 left", "Bench 2 right", "Bench 2 middle", "Bench 2 left"];
         return
         [
-            new SlotDefinition("engine")
+            Components.EngineBay("engine", "Engine", EngineTier.Heavy) with
             {
-                Name = "Engine", Kind = Components.Engine, Width = 12, Height = 8, Required = true, Stock = Components.TankV12,
+                Required = true, Stock = Components.V12Diesel,
                 Mount = new Vector3(0, 16, -18), Point = OnTop("dogfish", 0, -14), Box = OnTop("dogfish", 77.9f, -20.5f), Draws = false,
                 Fit = (d, _) => Voiced(d, 5, 3000),
             },

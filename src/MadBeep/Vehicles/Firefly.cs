@@ -12,9 +12,10 @@ public sealed partial class MadBeepMod
     /// the fin and the rotor's sweep are boxes of their own, so one walks under the boom. Two seats in front (the pilot's on the right,
     /// -x) and a bench of three across the cabin's back, all held in; no glass and no doors. It stands on two skids: four legs without
     /// wheels at the skids' ends. A 5 by 5 inventory without stacking and a lamp under its nose. A 1670 kg airframe of 1100 health
-    /// that needs an engine and a rotor (<see cref="FireflySlots"/>: its stock scrap V12 and Firefly rotor blades make it 2450 kg,
+    /// that needs an engine and a rotor (<see cref="FireflySlots"/>: its stock V12 and Firefly rotor blades make it 2450 kg,
     /// 660 kW, 140 km/h, taking off with 3760 kg at most: its five seats filled as it comes; both door guns with its cargo, or heavy
-    /// plating, are more than it lifts with its crew, and need a blown engine).
+    /// plating, are more than it lifts with its crew: the first needs a twin turbo on the engine, the second the intercooler and the
+    /// supercharger as well).
     /// </summary>
     static VehicleDefinition Firefly(string id, string name) => new(id)
     {
@@ -28,7 +29,7 @@ public sealed partial class MadBeepMod
         // Under the mast, between the skids' ends, so it stands level.
         CentreOfMass = new Vector3(0, -2, -4),
         Power = VehiclePower.Engine(0),
-        // What hovering leaves of the scrap V12's power gives it 140 km/h with its crew.
+        // What hovering leaves of the V12's power gives it 140 km/h with its crew.
         Resistance = 0.2407f,
         // A blunt open cabin's drag: it leans about 9 degrees at its stock top speed.
         Drag = 0.3f,
@@ -107,8 +108,8 @@ public sealed partial class MadBeepMod
     }
 
     /// <summary>
-    /// The Firefly's slots (art/build_firefly.py): its engine (the V12s' bay: as much power as the troop carriers it copies had,
-    /// 660 to 1000 kW; more lifts more and climbs faster) and its rotor, both needed, the rotor drawn turning on its hub with its
+    /// The Firefly's slots (art/build_firefly.py): its engine (the heavy bay: as much power as the troop carriers it copies had,
+    /// 660 kW, and some 1150 kW with every boost; more lifts more and climbs faster) and its rotor, both needed, the rotor drawn turning on its hub with its
     /// sweep as a solid box (the last of the boxes); armour of every tier; at each of the cabin's open sides a pylon for a door gun outside it (on
     /// a deck level with the cabin's floor), facing out, its gunner on a stool at the cabin's edge (not held in); and the cargo bay,
     /// the cabin's middle. All heavy for what lifts them.
@@ -130,9 +131,9 @@ public sealed partial class MadBeepMod
 
         return
         [
-            new SlotDefinition("engine")
+            Components.EngineBay("engine", "Engine", EngineTier.Heavy) with
             {
-                Name = "Engine", Kind = Components.Engine, Width = 12, Height = 8, Required = true, Stock = Components.ScrapV12,
+                Required = true, Stock = Components.V12,
                 Mount = new Vector3(0, 10, -18), Point = OnTop("firefly", 0, -26), Box = OnTop("firefly", 57.5f, -78.8f), Draws = false,
                 Fit = (d, _) => Voiced(d, 3, 2500),
             },

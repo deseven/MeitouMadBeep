@@ -362,39 +362,26 @@ def build_turret(m):
     return parts
 
 
-def build_engine(m, turbo):
+def build_engine(m, diesel):
     """What shows of a bigger engine through the bonnet: the V8's air cleaner standing out of the scoop under a chromed lid, a breather
-    either side of it. The turbo one stands a blower's case on the scoop instead, a belt down its front, three stacks on top, and an
-    intercooler low before the grille with a pipe up each side of the bonnet."""
+    either side of it. A diesel's instead puts a pre-cleaner up out of the scoop on a pipe (a can under a mushroom cap, clamped), its
+    breathers the same."""
     parts = []
     add = parts.append
     y, z = BELT_Y + 1.6, 11.2
-    if not turbo:
+    for side in (-1, 1):
+        add(cylinder(f"breather{side}", (side * 2.9, BELT_Y + 1.1, z - 1.5), 0.4, 0.9, m["chrome"], axis="y", segments=10, bevel=0.1))
+    if not diesel:
         add(cylinder("cleaner", (0, y + 0.5, z), 1.7, 1.0, m["dark"], axis="y", segments=20, bevel=0.15))
         add(cylinder("cleaner_lid", (0, y + 1.1, z), 1.85, 0.3, m["chrome"], axis="y", segments=20, bevel=0.1))
         add(cylinder("cleaner_nut", (0, y + 1.35, z), 0.25, 0.3, m["chrome"], axis="y", segments=6, bevel=0.0))
-        for side in (-1, 1):
-            add(cylinder(f"breather{side}", (side * 2.9, BELT_Y + 1.1, z - 1.5), 0.4, 0.9, m["chrome"], axis="y", segments=10, bevel=0.1))
         return parts
-    add(box("blower", (-1.6, y - 0.2, z - 2.2), (1.6, y + 1.5, z + 1.6), m["steel"], 0.3))
-    for i in range(5):
-        add(box(f"blower_rib{i}", (-1.7, y - 0.1, z - 1.9 + i * 0.8), (1.7, y + 1.4, z - 1.7 + i * 0.8), m["chrome"], 0.03))
-    add(cylinder("blower_pulley", (0, y + 0.6, z + 1.9), 0.9, 0.4, m["dark"], axis="z", segments=16, bevel=0.05))
-    add(cylinder("crank_pulley", (0, BELT_Y + 0.9, z + 1.9), 0.6, 0.5, m["dark"], axis="z", segments=14, bevel=0.05))
-    for sx in (-1, 1):
-        add(tube(f"belt{sx}", [(sx * 0.75, y + 0.6, z + 1.9), (sx * 0.5, BELT_Y + 0.9, z + 1.9)], 0.1, m["rubber"], sides=4))
-    add(box("hat", (-1.5, y + 1.5, z - 1.8), (1.5, y + 2.0, z + 1.0), m["patch"], 0.1))
-    for i in range(3):
-        sz = z - 1.3 + i * 0.9
-        add(cylinder(f"stack{i}", (0, y + 2.5, sz), 0.42, 1.0, m["chrome"], axis="y", segments=12, bevel=0.05))
-        add(torus(f"stack_lip{i}", (0, y + 3.0, sz), 0.45, 0.09, m["chrome"], axis="y", segments=12))
-    add(box("cooler", (-4.2, -1.0, NOSE_Z + 0.45), (4.2, 1.4, NOSE_Z + 1.1), m["steel"], 0.1))
-    for i in range(8):
-        fx = -3.5 + i
-        add(box(f"cooler_fin{i}", (fx - 0.1, -0.8, NOSE_Z + 1.1), (fx + 0.1, 1.2, NOSE_Z + 1.22), m["dark"], 0.0))
-    for side in (-1, 1):
-        add(tube(f"cooler_pipe{side}", [(side * 4.0, 1.0, NOSE_Z + 0.8), (side * 5.0, BELT_Y + 0.5, NOSE_Z - 0.6), (side * 4.6, BELT_Y + 0.6, z + 3.0),
-                                        (side * 1.6, y + 0.4, z + 0.6)], 0.32, m["chrome"]))
+    add(cylinder("intake_foot", (0, y + 0.2, z), 1.0, 0.6, m["dark"], axis="y", segments=16, bevel=0.1))
+    add(tube("intake", [(0, y + 0.3, z), (0, y + 2.6, z)], 0.5, m["steel"], sides=12))
+    add(torus("intake_clamp", (0, y + 1.0, z), 0.52, 0.08, m["dark"], axis="y", segments=12))
+    add(cylinder("precleaner", (0, y + 3.1, z), 0.85, 1.1, m["patch"], axis="y", segments=16, bevel=0.12))
+    add(cylinder("precleaner_cap", (0, y + 3.85, z), 1.1, 0.4, m["steel"], axis="y", segments=16, bevel=0.15))
+    add(cylinder("precleaner_nut", (0, y + 4.12, z), 0.2, 0.25, m["chrome"], axis="y", segments=6, bevel=0.0))
     return parts
 
 
@@ -439,7 +426,7 @@ def build_armour(m, tier):
     (a slit in each half) and both fenders' tops."""
     parts = []
     add = parts.append
-    # The grille's guard stands on the bumper, ahead of the blower's intercooler, between the headlamps; two stays to the surround's top.
+    # The grille's guard stands on the bumper, between the headlamps; two stays to the surround's top.
     gz = NOSE_Z + 1.25
     outline = ak.rect("z", gz, (-5.5, -1.45), (5.5, BELT_Y - 0.6))
     ak.grille(add, m, tier, "grille", outline, "+z", 5)
@@ -604,7 +591,7 @@ def main():
     extras = {}
     for name, build in (("madbeep_puma_axles", lambda m: build_axles(m, False)), ("madbeep_puma_axles_lifted", lambda m: build_axles(m, True)),
                         ("madbeep_puma_seats", build_seats), ("madbeep_puma_cargo", build_cargo), ("madbeep_puma_turret", build_turret),
-                        ("madbeep_puma_v8", lambda m: build_engine(m, False)), ("madbeep_puma_v8turbo", lambda m: build_engine(m, True)),
+                        ("madbeep_puma_engine_v8", lambda m: build_engine(m, False)), ("madbeep_puma_engine_diesel", lambda m: build_engine(m, True)),
                         ("madbeep_puma_armour_scrap", lambda m: build_armour(m, "scrap")),
                         ("madbeep_puma_armour_plates", lambda m: build_armour(m, "plates"))):
         extra = centred(join(name, build(m)))
@@ -619,13 +606,13 @@ def main():
 
     if PREVIEW:
         # One preview per attachment (none, seats, cargo, turret) on the stock wheels, the bare one on the off-road wheels, and one per
-        # armour tier (the plates with the blower, its intercooler behind the grille's guard).
+        # armour tier (the plates with a diesel's pre-cleaner).
         show_tints(m)
         stock, offroad = wheels["madbeep_puma_wheel"], wheels["madbeep_puma_wheel_offroad"]
         render_setup = False
         for label, shown, wheel in (("", None, stock), ("-seats", "madbeep_puma_seats", stock), ("-cargo", "madbeep_puma_cargo", stock),
-                                    ("-turret", "madbeep_puma_v8", stock), ("-offroad", "madbeep_puma_v8turbo", offroad),
-                                    ("-scrap", "madbeep_puma_armour_scrap", stock), ("-plates", ("madbeep_puma_armour_plates", "madbeep_puma_v8turbo"), stock)):
+                                    ("-turret", "madbeep_puma_engine_v8", stock), ("-offroad", "madbeep_puma_engine_diesel", offroad),
+                                    ("-scrap", "madbeep_puma_armour_scrap", stock), ("-plates", ("madbeep_puma_armour_plates", "madbeep_puma_engine_diesel"), stock)):
             for ob in [stock, offroad, *extras.values()]:
                 ob.hide_render = True
             extras["madbeep_puma_axles"].hide_render = False

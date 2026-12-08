@@ -10,14 +10,14 @@ public sealed partial class MadBeepMod
     /// and the bonnet boxes of their own over it); four wheels of 0.5 m radius 4.3 m apart, the rear ones driven (or all four), the front ones
     /// steering. A tall bonnet between round fenders, a headlamp on a bracket either side of the grille, a three-seat cab (the bench's riders
     /// held in) with a 5 by 5 inventory, and behind it a bare frame that takes a body (art/build_mule.py makes its meshes). It
-    /// runs over the characters it hits (past the impacts' heavy mass). A 3440 kg chassis that needs an engine, springs and tyres
-    /// (<see cref="MuleSlots"/>: its stock truck V6, stock suspension and medium road tires make it 4.2 t, 110 kW, 65 km/h).
+    /// runs over the characters it hits (past the impacts' heavy mass). A 3280 kg chassis that needs an engine, springs and tyres
+    /// (<see cref="MuleSlots"/>: its stock V6 diesel, stock suspension and medium road tires make it 4.2 t, 110 kW, 65 km/h).
     /// </summary>
     static VehicleDefinition Mule(string id, string name) => new(id)
     {
         Name = name,
         Size = new Vector3(24, 10, 78),
-        Mass = 3440,
+        Mass = 3280,
         // Its crew and some gear; a full bed sits it lower.
         DesignLoad = 600,
         Health = 2500,
@@ -25,9 +25,9 @@ public sealed partial class MadBeepMod
         CentreOfMass = new Vector3(0, -1, 6),
         Power = VehiclePower.Engine(0),
         MaxSteer = 0.5f,
-        // A truck's frontal area, about three times the Puma's; geared for its load, 65 km/h on the truck V6.
+        // A truck's frontal area, about three times the Puma's; geared for its load, 65 km/h on the V6 diesel.
         Drag = 0.35f,
-        Resistance = 1.29f,
+        Resistance = 1.289f,
         Impacts = Impacts,
         Parts = [new VehiclePart("madbeep_mule_body.mesh")],
         Wheels = MuleWheels(),
@@ -57,7 +57,7 @@ public sealed partial class MadBeepMod
     };
 
     /// <summary>
-    /// The Mule's slots: its engine (the V-blocks' bay; the V8s show through its bonnet and breathe out of a stack up the cab's back
+    /// The Mule's slots: its engine (the medium bay; the V8s and the V10s show through its bonnet and breathe out of a stack up the cab's back
     /// right corner), its suspension (the off-road one on its lifted axles, the body 15 cm higher) and its tyres (twins behind),
     /// all three needed, a place for an AWD kit (without one only the rear wheels are driven), and the frame behind the cab
     /// (each body with its own floor, its top at y 5.5 from z 0.6 to -38.8; art/build_mule.py): a covered bed, a passenger box (ten
@@ -77,11 +77,12 @@ public sealed partial class MadBeepMod
         ExhaustPipe[] stack = [new(new Vector3(9.4f, 24, 0.8f), new Vector3(0, 1, -0.4f))];
         return
         [
-            new SlotDefinition("engine")
+            Components.EngineBay("engine", "Engine", EngineTier.Medium) with
             {
-                Name = "Engine", Kind = Components.Engine, Width = 8, Height = 6, Required = true, Stock = Components.TruckV6,
+                Required = true, Stock = Components.V6Diesel,
                 Mount = engine, Point = OnTop("mule", 0, 27), Box = OnTop("mule", 27.3f, 27),
-                Adapt = Shown(engine, (Components.BigBlockV8, "madbeep_mule_v8.mesh"), (Components.TurboV8, "madbeep_mule_v8turbo.mesh")),
+                Adapt = Shown(engine, (Components.V8, "madbeep_mule_engine_v8.mesh"), (Components.V10, "madbeep_mule_engine_v8.mesh"),
+                    (Components.V8Diesel, "madbeep_mule_engine_v8.mesh"), (Components.V10Diesel, "madbeep_mule_engine_v8.mesh")),
                 Fit = (d, fitted) => Voiced(d, 2, 2000) with { Exhausts = fitted.Parts is { Count: > 0 } ? stack : d.Exhausts },
             },
             Sprung(new SlotDefinition("suspension") { Point = OnTop("mule", -13, 25), Box = OnTop("mule", -27.3f, 25) },

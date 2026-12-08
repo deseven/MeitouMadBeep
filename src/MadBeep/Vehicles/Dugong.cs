@@ -12,21 +12,21 @@ public sealed partial class MadBeepMod
     /// tower at the stern (a body box), a stack up each of its back corners. A 9 by 14 m ramp across the bow is stowed under the deck behind
     /// a gate: it slides out and tilts down to the shore the barge has run onto, or to 1 m under the water afloat
     /// (art/build_dugong.py makes the meshes). No lamps yet. A 121.7 t hull that needs an engine and a screw
-    /// (<see cref="DugongSlots"/>: its two stock pump diesels and its screw make it 126 t, 500 kW, 10 km/h).
+    /// (<see cref="DugongSlots"/>: its two stock V12 diesels and its screw make it 126 t, 1400 kW, 10 km/h).
     /// </summary>
     static VehicleDefinition Dugong(string id, string name) => new(id)
     {
         Name = name,
         Medium = VehicleMedium.Water,
         Size = new Vector3(120, 32, 400),
-        Mass = 121700,
+        Mass = 122700,
         // A crew and a few vehicles; a full deck sits it deeper.
         DesignLoad = 8000,
         Health = 6000,
         CentreOfMass = new Vector3(0, -10, 0),
         Power = VehiclePower.Engine(0),
-        // A pontoon pushed through the water: two pump diesels make 10 km/h.
-        Hull = new WaterHull { Draft = 16, Drag = 2320, SideDrag = 30, TurnRate = 0.15f, Beaches = true, Class = HullClass.Carrier },
+        // A pontoon pushed through the water: two V12 diesels make 10 km/h.
+        Hull = new WaterHull { Draft = 16, Drag = 6492, SideDrag = 30, TurnRate = 0.15f, Beaches = true, Class = HullClass.Carrier },
         // Its screws astern: slow to stop.
         Braking = 5,
         Parts = [new VehiclePart("madbeep_dugong_body.mesh")],
@@ -54,20 +54,20 @@ public sealed partial class MadBeepMod
     };
 
     /// <summary>
-    /// The Dugong's slots: two engines' places in the house under the tower (the ships' bay; it needs the first, and a new one
+    /// The Dugong's slots: two engines' places in the house under the tower (the heavy bay; it needs the first, and a new one
     /// has both), its screw, and armour up to plates.
     /// </summary>
     static SlotDefinition[] DugongSlots() =>
     [
-        new SlotDefinition("engine")
+        Components.EngineBay("engine", "Engine", EngineTier.Heavy) with
         {
-            Name = "Engine", Kind = Components.Engine, Width = 12, Height = 20, Required = true, Stock = Components.PumpDiesel,
+            Required = true, Stock = Components.V12Diesel,
             Mount = new Vector3(-20, 17, -168), Point = OnTop("dugong", -25, -150), Box = OnTop("dugong", -177.3f, 87), Draws = false,
             Fit = (d, _) => Voiced(d, 7, 3500),
         },
-        new SlotDefinition("engine2")
+        Components.EngineBay("engine2", "Second engine", EngineTier.Heavy) with
         {
-            Name = "Second engine", Kind = Components.Engine, Width = 12, Height = 20, Stock = Components.PumpDiesel,
+            Stock = Components.V12Diesel,
             Mount = new Vector3(20, 17, -168), Point = OnTop("dugong", 25, -150), Box = OnTop("dugong", 177.3f, -65.5f), Draws = false,
         },
         new SlotDefinition("screw")

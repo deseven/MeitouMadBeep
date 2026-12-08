@@ -9,22 +9,22 @@ public sealed partial class MadBeepMod
     /// The Puma: a muscle car's front on a pickup's back, cobbled from scrap, 4.7 m long (its physics box 19 by 8 by 48); its rear wheels of
     /// 0.36 m radius driven (or all four), the front ones steering, 2.8 m apart. A bonnet with a scoop, two round headlamps in the grille's ends, a two-seat
     /// cab and a pickup bed behind it that takes a bay's kit; a 5 by 5 inventory of its own (art/build_puma.py makes its meshes). It
-    /// hits the characters it runs into. A 1050 kg chassis that needs an engine, springs and tyres (<see cref="PumaSlots"/>: its stock
-    /// scrap V6, springs and road tyres make it 1320 kg, 70 kW, 70 km/h).
+    /// hits the characters it runs into. A 1020 kg chassis that needs an engine, springs and tyres (<see cref="PumaSlots"/>: its stock
+    /// V6, springs and road tyres make it 1320 kg, 80 kW, 70 km/h).
     /// </summary>
     static VehicleDefinition Puma(string id, string name) => new(id)
     {
         Name = name,
         Size = new Vector3(19, 8, 48),
-        Mass = 1050,
+        Mass = 1020,
         DesignLoad = OneRider,
         Health = 900,
         // The engine's weight up front.
         CentreOfMass = new Vector3(0, -2.5f, 2),
         Power = VehiclePower.Engine(0),
-        // A closed pickup's drag, more than the Geep's open body; geared low for its bed's load, 70 km/h on the scrap V6.
+        // A closed pickup's drag, more than the Geep's open body; geared low for its bed's load, 70 km/h on the V6.
         Drag = 0.12f,
-        Resistance = 0.804f,
+        Resistance = 0.9399f,
         Impacts = Impacts,
         Parts = [new VehiclePart("madbeep_puma_body.mesh")],
         Wheels = PumaWheels(),
@@ -51,7 +51,7 @@ public sealed partial class MadBeepMod
     };
 
     /// <summary>
-    /// The Puma's slots: its engine (the V-blocks' bay; the V8s show through its bonnet), its suspension (the off-road and the
+    /// The Puma's slots: its engine (the medium bay; the V8 and the V10 show an air cleaner through its scoop, the diesels a pre-cleaner), its suspension (the off-road and the
     /// lifted ones on its lifted axles, the body 10 and 18 cm higher) and its tyres, all three needed, a place for an AWD kit
     /// (without one only the rear wheels are driven), and its bed (its floor at y -0.4, z -1.55 to -21.35; art/build_puma.py): four
     /// seats in two rows (their cushions' tops at y 2, their middles at z -6.35 and -14.95), cargo racks, or a crossbow turret on a
@@ -62,11 +62,13 @@ public sealed partial class MadBeepMod
         var engine = new Vector3(0, 2, 15.5f);
         return
         [
-            new SlotDefinition("engine")
+            Components.EngineBay("engine", "Engine", EngineTier.Medium) with
             {
-                Name = "Engine", Kind = Components.Engine, Width = 8, Height = 6, Required = true, Stock = Components.ScrapV6,
+                Required = true, Stock = Components.V6,
                 Mount = engine, Point = OnTop("puma", 0, 16), Box = OnTop("puma", 18.8f, 16),
-                Adapt = Shown(engine, (Components.BigBlockV8, "madbeep_puma_v8.mesh"), (Components.TurboV8, "madbeep_puma_v8turbo.mesh")),
+                Adapt = Shown(engine, (Components.V8, "madbeep_puma_engine_v8.mesh"), (Components.V10, "madbeep_puma_engine_v8.mesh"),
+                    (Components.V6Diesel, "madbeep_puma_engine_diesel.mesh"), (Components.V8Diesel, "madbeep_puma_engine_diesel.mesh"),
+                    (Components.V10Diesel, "madbeep_puma_engine_diesel.mesh")),
                 Fit = (d, _) => Voiced(d, 0, 1500),
             },
             // The lifted suspension on the off-road one's axles, set 8 cm lower under longer springs.

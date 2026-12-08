@@ -11,7 +11,7 @@ public sealed partial class MadBeepMod
     /// clear all round), standing on two skids. Its belly is faired and its bow round under the pilot's cabin (three body
     /// boxes; three chairs: the pilot's, the co-pilot's and the navigator's, the last two for show); a 3 by 2.2 m ramp closes the stern; a fenced
     /// pocket with a turret node at each of the deck's four corners. Its gas lifts 6.5 t whatever its engine does: 4 t of it is the
-    /// ship with its stock engine (a 3.5 t chassis and the V6 diesel), so it takes a deck of people and four turrets, and climbs slower
+    /// ship with its stock engine (a 3.6 t chassis and the V6 diesel), so it takes a deck of people and four turrets, and climbs slower
     /// the more it carries (1 m/s with a ton and a half to spare). A propeller in a ring under the bag's stern pushes it, forward and back, and a smaller one across
     /// under its bow turns it: each runs only while it is needed, and it makes no way sideways. Slow (30 km/h with the stock engine),
     /// level and steady; broken it sinks to the ground, and only destroyed it falls (art/build_cicada.py makes the meshes). Its
@@ -23,14 +23,14 @@ public sealed partial class MadBeepMod
         Name = name,
         Medium = VehicleMedium.Air,
         Size = new Vector3(50, 6, 160),
-        Mass = 3500,
+        Mass = 3580,
         // A deck of people with their gear and a turret or two.
         DesignLoad = 1500,
         Health = 1500,
         CentreOfMass = new Vector3(0, -1, 0),
         Power = VehiclePower.Engine(0),
         // The bag's drag: its propeller's push on the V6 diesel meets it at 30 km/h.
-        Drag = 6.24f,
+        Drag = 5.89f,
         Parts = [new VehiclePart("madbeep_cicada_body.mesh")],
         Wheels = CicadaSkids(),
         Boxes =
@@ -96,7 +96,7 @@ public sealed partial class MadBeepMod
     };
 
     /// <summary>
-    /// The Cicada's slots: two engines' places in the pod under the bag's stern (the heavy diesels' bay; it needs the first; a
+    /// The Cicada's slots: two engines' places in the pod under the bag's stern (the medium bay; it needs the first; a
     /// bigger engine shows its radiator and air box on the pod, two a second block either side as well); a gas cell lashed along
     /// each flank of the bag; armour on the platform and the cabin; and its steering (without a component, the bow propeller it
     /// has; tail fins come with a five-bladed one).
@@ -104,19 +104,18 @@ public sealed partial class MadBeepMod
     static SlotDefinition[] CicadaSlots()
     {
         var pod = new Vector3(0, 21, -164);
-        const string truck = "madbeep_cicada_engine_truck.mesh", twin = "madbeep_cicada_engine_twin.mesh";
+        const string truck = "madbeep_cicada_engine_big.mesh", twin = "madbeep_cicada_engine_second.mesh";
         return
         [
-            new SlotDefinition("engine")
+            Components.EngineBay("engine", "Engine", EngineTier.Medium) with
             {
-                Name = "Engine", Kind = Components.Engine, Width = 10, Height = 8, Required = true, Stock = Components.V6Diesel,
+                Required = true, Stock = Components.V6Diesel,
                 Mount = pod, Point = OnTop("cicada", -9, -160), Box = OnTop("cicada", -143.8f, -186),
-                Adapt = Shown(pod, (Components.TidewaterV8, truck), (Components.V10Diesel, truck)),
+                Adapt = Shown(pod, (Components.V8, truck), (Components.V10, truck), (Components.V8Diesel, truck), (Components.V10Diesel, truck)),
                 Fit = (d, _) => Voiced(d, 3, 2500),
             },
-            new SlotDefinition("engine2")
+            Components.EngineBay("engine2", "Second engine", EngineTier.Medium) with
             {
-                Name = "Second engine", Kind = Components.Engine, Width = 10, Height = 8,
                 Mount = pod, Point = OnTop("cicada", 9, -160), Box = OnTop("cicada", 143.8f, -165.1f), Draws = false,
                 // The twin's mesh has the single one's parts in it.
                 Fit = (d, _) => d with { Parts = [.. d.Parts.Where(p => p.Mesh != truck), new VehiclePart(twin)] },

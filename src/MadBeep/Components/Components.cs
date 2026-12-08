@@ -14,13 +14,14 @@ static partial class Components
     /// </summary>
     public const string Engine = "engine", Tyres = "tyres", Suspension = "suspension", Drive = "drive", Gear = "gear",
         Propeller = "propeller", Rotor = "rotor", Armour = "armour", Cover = "cover", Gas = "gas", Steering = "steering",
-        Bay = "bay", Sidecar = "sidecar", Carriage = "carriage", Body = "body", Deck = "deck", Pylon = "pylon", Hold = "hold";
+        Bay = "bay", Sidecar = "sidecar", Carriage = "carriage", Body = "body", Deck = "deck", Pylon = "pylon", Hold = "hold",
+        EngineUpgrade = "engine-upgrade";
 
     /// <summary>
-    /// Where the debug menu's item picker lists the components: one category (the mod's name, not translated), and in it groups.
-    /// The parts many vehicles share are in groups by what they are (<see cref="KindGroups"/>, the engines by their bay's size,
-    /// <see cref="EngineGroups"/>), named after the slots they go into; a part only one vehicle takes is in that vehicle's own group
-    /// (<see cref="VehicleGroups"/>).
+    /// Where the debug menu's item picker lists the components: one category (the mod's name, not translated), and in it groups
+    /// named "{what}: {type}", or "{what}" alone where it has no types. The parts many vehicles share are in groups by what they are
+    /// (<see cref="KindGroups"/>, named after the slots they go into; the engines and their upgrades by tier, <see cref="TierGroups"/>);
+    /// a part only one vehicle takes is in that vehicle's own group (<see cref="VehicleGroups"/>).
     /// </summary>
     public const string PickerCategory = "MadBeep";
 
@@ -29,10 +30,11 @@ static partial class Components
         [Tyres] = "Wheels", [Suspension] = "Suspension", [Drive] = "Optional upgrades", [Propeller] = "Propellers", [Armour] = "Armor",
     };
 
-    static readonly Dictionary<(int Width, int Height), string> EngineGroups = new()
+    static readonly Dictionary<(string Kind, EngineTier Tier), string> TierGroups = new()
     {
-        [(4, 4)] = "Light engines", [(6, 4)] = "Light engines", [(8, 6)] = "Medium engines", [(10, 8)] = "Medium engines",
-        [(12, 8)] = "Heavy engines", [(12, 20)] = "Heavy engines",
+        [(Engine, EngineTier.Light)] = "Engines: light", [(Engine, EngineTier.Medium)] = "Engines: medium", [(Engine, EngineTier.Heavy)] = "Engines: heavy",
+        [(EngineUpgrade, EngineTier.Light)] = "Engine components: light", [(EngineUpgrade, EngineTier.Medium)] = "Engine components: medium",
+        [(EngineUpgrade, EngineTier.Heavy)] = "Engine components: heavy",
     };
 
     /// <summary>
@@ -40,10 +42,10 @@ static partial class Components
     /// </summary>
     static readonly Dictionary<string, string> VehicleGroups = new()
     {
-        ["Rat"] = "Rat components", ["Geep"] = "Geep components", ["Puma"] = "Puma components", ["Mule"] = "Mule components",
-        ["Hog"] = "Hog components", ["Foxhound"] = "Foxhound components", ["Rickshaw"] = "Rickshaw components", ["Goby"] = "Goby components",
-        ["Cod"] = "Cod components", ["Dogfish"] = "Dogfish components", ["Fly"] = "Fly components", ["Firefly"] = "Firefly components",
-        ["Cicada"] = "Cicada components",
+        ["Rat"] = "Rat: components", ["Geep"] = "Geep: components", ["Puma"] = "Puma: components", ["Mule"] = "Mule: components",
+        ["Hog"] = "Hog: components", ["Foxhound"] = "Foxhound: components", ["Rickshaw"] = "Rickshaw: components", ["Goby"] = "Goby: components",
+        ["Cod"] = "Cod: components", ["Dogfish"] = "Dogfish: components", ["Fly"] = "Fly: components", ["Firefly"] = "Firefly: components",
+        ["Cicada"] = "Cicada: components",
     };
 
     static Dictionary<string, string> Owners => field ??= new(
@@ -77,20 +79,26 @@ static partial class Components
     /// </summary>
     public static string Group(ComponentDefinition component) =>
         Owners.TryGetValue(component.Id, out var own) ? own
-        : component.Kind == Engine ? EngineGroups[(component.Width, component.Height)]
+        : component.Kind == Engine ? TierGroups[(Engine, TierOf(component))]
+        : component.Kind == EngineUpgrade ? TierGroups[(EngineUpgrade, UpgradeTier(component))]
         : KindGroups[component.Kind];
+
+    /// <summary>
+    /// The engine tier an upgrade is for (by the side of its footprint).
+    /// </summary>
+    public static EngineTier UpgradeTier(ComponentDefinition upgrade) => Enum.GetValues<EngineTier>().First(t => UpgradeSide(t) == upgrade.Width);
 
     /// <summary>
     /// The game's meshes the components lie on the ground as (and are drawn in their icons from) until they have meshes of their own.
     /// </summary>
-    const string Motor = "Item_Motor.mesh", Cogs = "Item_Cogs.mesh", Hydraulics = "Item_Hydralic.mesh", Plating = "Item_Armor_Plating.mesh",
+    const string Cogs = "Item_Cogs.mesh", Hydraulics = "Item_Hydralic.mesh", Plating = "Item_Armor_Plating.mesh",
         Bars = "Item_Steel_Bars.mesh", Cloth = "Item_Fabric.mesh", Materials = "Item_Building_Materials.mesh", Chest = "chest.mesh";
 
     /// <summary>
     /// Every shared component.
     /// </summary>
     public static ComponentDefinition[] All =>
-        [.. new[] { Engines, Running, Fittings, Attachments }.SelectMany(c => c).Select(c => c with { Description = Description(c) })];
+        [.. new[] { Engines, EngineUpgrades.All, Running, Fittings, Attachments }.SelectMany(c => c).Select(c => c with { Description = Description(c) })];
 
     /// <summary>
     /// What the shared parts do, as their items' descriptions say (the vehicles that take one are in its tooltip: the framework's).

@@ -7,8 +7,8 @@ public sealed partial class MadBeepMod
 {
     /// <summary>
     /// The Pelican, a landing craft after the D-day LCVP: a 4.4 by 13 m flat-bottomed hull (its physics box 44 by 14 by 130), 12 t, floating
-    /// 0.9 m deep; an 11 t hull that needs an engine and a screw (<see cref="PelicanSlots"/>: its stock V6 diesel and screw make it
-    /// 11.8 t, 120 kW, 14 km/h; a second engine fits beside the first); a well deck at y 7 between high sides, the coxswain's open armoured station across the stern under an awning (a body box),
+    /// 0.9 m deep; an 11.1 t hull that needs an engine and a screw (<see cref="PelicanSlots"/>: its stock V6 diesel and screw make it
+    /// 11.8 t, 110 kW, 14 km/h; a second engine fits beside the first); a well deck at y 7 between high sides, the coxswain's open armoured station across the stern under an awning (a body box),
     /// a lamp on each bow post and a 3 by 2.2 m bow ramp, lowered at the shore or in the water (to 1 m under it, for swimmers); it runs onto
     /// the beach and stops there (art/build_pelican.py makes the meshes).
     /// </summary>
@@ -17,14 +17,14 @@ public sealed partial class MadBeepMod
         Name = name,
         Medium = VehicleMedium.Water,
         Size = new Vector3(44, 14, 130),
-        Mass = 11000,
+        Mass = 11080,
         // The coxswain and a few aboard; a full well deck sits it deeper.
         DesignLoad = 600,
         Health = 2000,
         CentreOfMass = new Vector3(0, -4, 0),
         Power = VehiclePower.Engine(0),
         // A blunt box of a hull: the V6 diesel pushes it to 14 km/h.
-        Hull = new WaterHull { Draft = 9, Drag = 203, SideDrag = 30, TurnRate = 0.35f, Beaches = true, Class = HullClass.Carrier },
+        Hull = new WaterHull { Draft = 9, Drag = 186.2f, SideDrag = 30, TurnRate = 0.35f, Beaches = true, Class = HullClass.Carrier },
         // Its screw astern.
         Braking = 12,
         Parts = [new VehiclePart("madbeep_pelican_body.mesh")],
@@ -50,20 +50,19 @@ public sealed partial class MadBeepMod
     };
 
     /// <summary>
-    /// The Pelican's slots: two engines' places under the station's hatches (the heavy diesels' bay; it needs the first), its
+    /// The Pelican's slots: two engines' places under the station's hatches (the medium bay; it needs the first), its
     /// screw, and armour up to plates.
     /// </summary>
     static SlotDefinition[] PelicanSlots() =>
     [
-        new SlotDefinition("engine")
+        Components.EngineBay("engine", "Engine", EngineTier.Medium) with
         {
-            Name = "Engine", Kind = Components.Engine, Width = 10, Height = 8, Required = true, Stock = Components.V6Diesel,
+            Required = true, Stock = Components.V6Diesel,
             Mount = new Vector3(13, 10, -55), Point = OnTop("pelican", 13, -50), Box = OnTop("pelican", 55.5f, -47.5f), Draws = false,
             Fit = (d, _) => Voiced(d, 4, 2500),
         },
-        new SlotDefinition("engine2")
+        Components.EngineBay("engine2", "Second engine", EngineTier.Medium) with
         {
-            Name = "Second engine", Kind = Components.Engine, Width = 10, Height = 8,
             Mount = new Vector3(-13, 10, -55), Point = OnTop("pelican", -13, -50), Box = OnTop("pelican", -55.5f, 2.1f), Draws = false,
         },
         new SlotDefinition("screw")

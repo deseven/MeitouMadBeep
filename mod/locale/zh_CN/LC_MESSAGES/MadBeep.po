@@ -6,14 +6,26 @@ msgstr ""
 msgid "A big, slow propeller: the boat turns faster but is slower."
 msgstr "大而慢的螺旋桨：船转向更快，但航速更慢。"
 
+msgid "A blower driven off the crank that forces more air in: more power, but it is heavy. An engine takes one."
+msgstr "由曲轴驱动、压入更多空气的增压器：功率更高，但很重。每台发动机限装一个。"
+
 msgid "A coarse pitch: faster, but the boat turns slower."
 msgstr "大螺距：更快，但船转向更慢。"
+
+msgid "A dynamo run off the engine. It costs power and weight and does nothing yet."
+msgstr "由发动机带动的发电机。消耗功率、增加重量，目前还没有任何用处。"
 
 msgid "A plain propeller."
 msgstr "普通的螺旋桨。"
 
 msgid "A transfer case and shafts that drive every wheel: a better hold on loose ground and slopes."
 msgstr "驱动所有车轮的分动箱和传动轴：在松软地面和坡道上抓地更好。"
+
+msgid "A turbine for each bank: more power for little weight. An engine takes one."
+msgstr "每列气缸各一个涡轮：以很小的重量换来更多功率。每台发动机限装一套。"
+
+msgid "A turbine in the exhaust that forces more air in: more power for little weight. An engine takes one."
+msgstr "排气中的涡轮，压入更多空气：以很小的重量换来更多功率。每台发动机限装一个。"
 
 msgid "AWD kit"
 msgstr "全轮驱动套件"
@@ -78,26 +90,11 @@ msgstr "长椅 中间"
 msgid "Bench right"
 msgstr "长椅 右侧"
 
-msgid "Big-block V8"
-msgstr ""
-
-msgid "Blower twin"
-msgstr ""
-
-msgid "Blown 750"
-msgstr ""
-
-msgid "Blown V12"
-msgstr ""
-
-msgid "Blown ship diesel"
-msgstr ""
-
-msgid "Blown six"
-msgstr ""
-
 msgid "Bolted steel panels over the vital parts: 50% more health, and it takes a harder crash."
 msgstr "螺栓固定在要害部位的钢板：生命值提高50%，能承受更猛烈的撞击。"
+
+msgid "Boosts"
+msgstr "增压"
 
 msgid "Bow gunner"
 msgstr "炮手 船头"
@@ -147,14 +144,14 @@ msgstr "卡特"
 msgid "Cicada"
 msgstr "蝉"
 
-msgid "Cicada components"
-msgstr "蝉部件"
-
 msgid "Cicada gas cells"
 msgstr "蝉气囊"
 
 msgid "Cicada tail fins"
 msgstr "蝉尾翼"
+
+msgid "Cicada: components"
+msgstr "蝉：部件"
 
 msgid "Co-pilot"
 msgstr "副驾驶"
@@ -165,14 +162,17 @@ msgstr "科德"
 msgid "Cod cargo net"
 msgstr "科德货网"
 
-msgid "Cod components"
-msgstr "科德部件"
-
 msgid "Cod gun pedestal"
 msgstr "科德弩炮底座"
 
 msgid "Cod thwarts"
 msgstr "科德划手座"
+
+msgid "Cod: components"
+msgstr "科德：部件"
+
+msgid "Cools what a turbo or a supercharger forces in: each of them gives half again as much. An engine takes one."
+msgstr "冷却涡轮或机械增压器压入的空气：它们各自的效果提升一半。每台发动机限装一个。"
 
 msgid "Coxswain"
 msgstr "掌舵手"
@@ -180,14 +180,14 @@ msgstr "掌舵手"
 msgid "Crash tolerance"
 msgstr "碰撞耐受"
 
+msgid "Cylinders bored out with bigger pistons: more power and a lighter block, but the vehicle has less health. An engine takes one."
+msgstr "扩大缸径并换上更大的活塞：功率更高、缸体更轻，但载具耐久度降低。每台发动机限装一个。"
+
 msgid "Deep tread: far better on sand, ash and mud, a little less grip on hard floors, wider turns."
 msgstr "深花纹：在沙地、灰烬和泥地上好得多，在硬地上抓地力略差，转弯半径更大。"
 
 msgid "Dogfish"
 msgstr "多格菲什"
-
-msgid "Dogfish components"
-msgstr "多格菲什部件"
 
 msgid "Dogfish crew cabin"
 msgstr "多格菲什乘员舱"
@@ -203,6 +203,9 @@ msgstr "多格菲什三联弩炮甲板"
 
 msgid "Dogfish twin gun deck"
 msgstr "多格菲什双联弩炮甲板"
+
+msgid "Dogfish: components"
+msgstr "多格菲什：部件"
 
 msgid "Drive"
 msgstr "驱动"
@@ -222,17 +225,38 @@ msgstr "儒艮"
 msgid "Engine"
 msgstr "发动机"
 
+msgid "Engine components: heavy"
+msgstr "发动机部件：重型"
+
+msgid "Engine components: light"
+msgstr "发动机部件：轻型"
+
+msgid "Engine components: medium"
+msgstr "发动机部件：中型"
+
+msgid "Engine power"
+msgstr "发动机功率"
+
 msgid "Engine power cost"
 msgstr "发动机功率消耗"
+
+msgid "Engine weight"
+msgstr "发动机重量"
+
+msgid "Engines: heavy"
+msgstr "发动机：重型"
+
+msgid "Engines: light"
+msgstr "发动机：轻型"
+
+msgid "Engines: medium"
+msgstr "发动机：中型"
 
 msgid "Firefly"
 msgstr "法尔弗莱"
 
 msgid "Firefly cargo net"
 msgstr "法尔弗莱货网"
-
-msgid "Firefly components"
-msgstr "法尔弗莱部件"
 
 msgid "Firefly door gun"
 msgstr "法尔弗莱舱门弩炮"
@@ -243,23 +267,26 @@ msgstr "法尔弗莱长桨叶"
 msgid "Firefly rotor blades"
 msgstr "法尔弗莱旋翼桨叶"
 
-msgid "Flat twin 500"
+msgid "Firefly: components"
+msgstr "法尔弗莱：部件"
+
+msgid "Flat twin"
 msgstr ""
 
-msgid "Flat twin 750"
+msgid "Flat-four"
 msgstr ""
 
 msgid "Fly"
 msgstr "弗莱"
-
-msgid "Fly components"
-msgstr "弗莱部件"
 
 msgid "Fly long blades"
 msgstr "弗莱长桨叶"
 
 msgid "Fly rotor blades"
 msgstr "弗莱旋翼桨叶"
+
+msgid "Fly: components"
+msgstr "弗莱：部件"
 
 msgid "Fore bay"
 msgstr "前货舱"
@@ -269,9 +296,6 @@ msgstr "猎狐犬"
 
 msgid "Foxhound cargo sidecar"
 msgstr "猎狐犬载货边车"
-
-msgid "Foxhound components"
-msgstr "猎狐犬部件"
 
 msgid "Foxhound gun sidecar"
 msgstr "猎狐犬武装边车"
@@ -294,6 +318,9 @@ msgstr "猎狐犬边车"
 msgid "Foxhound stock forks"
 msgstr "猎狐犬标准前叉"
 
+msgid "Foxhound: components"
+msgstr "猎狐犬：部件"
+
 msgid "Front gunner"
 msgstr "炮手 前"
 
@@ -309,11 +336,11 @@ msgstr "气囊"
 msgid "Geep"
 msgstr "吉普"
 
-msgid "Geep components"
-msgstr "吉普部件"
-
 msgid "Geep hardtop"
 msgstr "吉普硬顶"
+
+msgid "Geep: components"
+msgstr "吉普：部件"
 
 msgid "Goby"
 msgstr "戈比"
@@ -324,11 +351,11 @@ msgstr "戈比长椅座位"
 msgid "Goby cargo crates"
 msgstr "戈比货箱"
 
-msgid "Goby components"
-msgstr "戈比部件"
-
 msgid "Goby turret mount"
 msgstr "戈比炮塔支座"
+
+msgid "Goby: components"
+msgstr "戈比：部件"
 
 msgid "Gunner"
 msgstr "炮手"
@@ -336,20 +363,32 @@ msgstr "炮手"
 msgid "Health"
 msgstr "耐久"
 
-msgid "Heavy engines"
-msgstr "重型发动机"
+msgid "Heavy auxiliary generator"
+msgstr "重型辅助发电机"
+
+msgid "Heavy intercooler"
+msgstr "重型中冷器"
+
+msgid "Heavy overbore kit"
+msgstr "重型扩缸套件"
+
+msgid "Heavy performance injection"
+msgstr "重型高性能喷射"
 
 msgid "Heavy plating kit"
 msgstr "重型装甲板套件"
+
+msgid "Heavy supercharger"
+msgstr "重型机械增压器"
+
+msgid "Heavy twin turbo"
+msgstr "重型双涡轮增压"
 
 msgid "Helmsman"
 msgstr "舵手"
 
 msgid "Hog"
 msgstr "霍格"
-
-msgid "Hog components"
-msgstr "霍格部件"
 
 msgid "Hog full track"
 msgstr "霍格全履带"
@@ -363,8 +402,14 @@ msgstr "霍格半履带"
 msgid "Hog troop cabin"
 msgstr "霍格运兵舱"
 
+msgid "Hog: components"
+msgstr "霍格：部件"
+
 msgid "Huge paddle tires that dig into anything loose and climb over a lot, but roll hard and turn wide."
 msgstr "巨大的桨叶轮胎，能咬入任何松软地面并翻越许多障碍，但滚动阻力大，转弯半径大。"
+
+msgid "Inline-four"
+msgstr ""
 
 msgid "Kayak"
 msgstr "皮划艇"
@@ -399,8 +444,23 @@ msgstr "升力"
 msgid "Lifted suspension"
 msgstr "升高悬挂"
 
-msgid "Light engines"
-msgstr "轻型发动机"
+msgid "Light auxiliary generator"
+msgstr "轻型辅助发电机"
+
+msgid "Light intercooler"
+msgstr "轻型中冷器"
+
+msgid "Light overbore kit"
+msgstr "轻型扩缸套件"
+
+msgid "Light performance injection"
+msgstr "轻型高性能喷射"
+
+msgid "Light supercharger"
+msgstr "轻型机械增压器"
+
+msgid "Light turbo"
+msgstr "轻型涡轮增压器"
 
 msgid "Longer travel for rough ground: the vehicle rides higher and keeps its wheels down."
 msgstr "为崎岖地面加长行程：车身更高，车轮更能贴地。"
@@ -414,17 +474,29 @@ msgstr "瞭望位 右侧"
 msgid "Low-pressure tires that ride over sand and ash rather than through them, rolling a little harder."
 msgstr "低压轮胎，从沙地和灰烬上驶过而不是陷进去，滚动阻力略大。"
 
-msgid "Marine diesel"
-msgstr ""
+msgid "Medium auxiliary generator"
+msgstr "中型辅助发电机"
 
-msgid "Medium engines"
-msgstr "中型发动机"
+msgid "Medium intercooler"
+msgstr "中型中冷器"
 
 msgid "Medium off-road tires"
 msgstr "中型越野轮胎"
 
+msgid "Medium overbore kit"
+msgstr "中型扩缸套件"
+
+msgid "Medium performance injection"
+msgstr "中型高性能喷射"
+
 msgid "Medium road tires"
 msgstr "中型公路轮胎"
+
+msgid "Medium supercharger"
+msgstr "中型机械增压器"
+
+msgid "Medium twin turbo"
+msgstr "中型双涡轮增压"
 
 msgid "Middle"
 msgstr "中间"
@@ -435,9 +507,6 @@ msgstr "炮手 中间"
 msgid "Mule"
 msgstr "缪尔"
 
-msgid "Mule components"
-msgstr "缪尔部件"
-
 msgid "Mule covered bed"
 msgstr "缪尔篷布货斗"
 
@@ -446,6 +515,9 @@ msgstr "缪尔炮台"
 
 msgid "Mule passenger box"
 msgstr "缪尔乘客车厢"
+
+msgid "Mule: components"
+msgstr "缪尔：部件"
 
 msgid "Navigator"
 msgstr "领航员"
@@ -498,14 +570,11 @@ msgstr "普马双排长椅"
 msgid "Puma cargo racks"
 msgstr "普马货架"
 
-msgid "Puma components"
-msgstr "普马部件"
-
 msgid "Puma gun pedestal"
 msgstr "普马弩炮底座"
 
-msgid "Pump diesel"
-msgstr ""
+msgid "Puma: components"
+msgstr "普马：部件"
 
 msgid "Push"
 msgstr "推"
@@ -516,14 +585,14 @@ msgstr "拉特"
 msgid "Rat bench seat"
 msgstr "拉特长椅座位"
 
-msgid "Rat components"
-msgstr "拉特部件"
-
 msgid "Rat trunk"
 msgstr "拉特后备箱"
 
 msgid "Rat turret mount"
 msgstr "拉特炮塔支座"
+
+msgid "Rat: components"
+msgstr "拉特：部件"
 
 msgid "Rattler single"
 msgstr ""
@@ -537,8 +606,8 @@ msgstr "左后"
 msgid "Rear right"
 msgstr "右后"
 
-msgid "Rebored inline-four"
-msgstr ""
+msgid "Reworked injection or carburettors that meter the fuel better: more power for nothing. An engine takes one."
+msgstr "经过改装、能更精确计量燃油的喷射或化油器：白得更多功率。每台发动机限装一个。"
 
 msgid "Rickshaw"
 msgstr "黄包车"
@@ -546,11 +615,11 @@ msgstr "黄包车"
 msgid "Rickshaw cargo box"
 msgstr "黄包车货箱"
 
-msgid "Rickshaw components"
-msgstr "黄包车部件"
-
 msgid "Rickshaw passenger seat"
 msgstr "黄包车乘客座椅"
+
+msgid "Rickshaw: components"
+msgstr "黄包车：部件"
 
 msgid "Rider"
 msgstr "骑手"
@@ -609,32 +678,17 @@ msgstr "第5排 右侧"
 msgid "Salvaged plates welded over the worst gaps: 20% more health."
 msgstr "焊在最大破洞上的回收钢板：生命值提高20%。"
 
-msgid "Salvaged six"
-msgstr ""
-
-msgid "Scrap V12"
-msgstr ""
-
-msgid "Scrap V6"
-msgstr ""
-
-msgid "Scrap flat-four"
-msgstr ""
-
-msgid "Scrap inline-four"
-msgstr ""
-
 msgid "Scrap plates kit"
 msgstr "废铁装甲板套件"
 
 msgid "Second engine"
 msgstr "第二引擎"
 
-msgid "Ship diesel"
-msgstr ""
-
 msgid "Side"
 msgstr "侧面"
+
+msgid "Six"
+msgstr ""
 
 msgid "Small balloon tires"
 msgstr "小型低压宽胎"
@@ -672,8 +726,8 @@ msgstr "悬挂"
 msgid "Tail"
 msgstr "尾部"
 
-msgid "Tank V12 diesel"
-msgstr ""
+msgid "The engine already has one of these."
+msgstr "发动机上已经装了一个。"
 
 msgid "The longest travel and the highest ride, for the roughest ground. Only the bigger vehicles take it."
 msgstr "最长的行程和最高的车身，适合最崎岖的地面。只有较大的载具可以安装。"
@@ -696,23 +750,11 @@ msgstr "划手座 左侧"
 msgid "Thwart right"
 msgstr "划手座 右侧"
 
-msgid "Tidewater V8"
-msgstr ""
-
 msgid "Track units in place of the wheels: they hold on any ground, but they are slow, hard to turn and take 30 kW of the engine's power."
 msgstr "用履带单元代替车轮：在任何地面都能抓牢，但速度慢、难以转向，并占用发动机30 kW功率。"
 
 msgid "Tracks kit"
 msgstr "履带套件"
-
-msgid "Truck V6"
-msgstr ""
-
-msgid "Turbo V8"
-msgstr ""
-
-msgid "Turbo inline-four"
-msgstr ""
 
 msgid "Turning"
 msgstr "转向"
@@ -723,14 +765,59 @@ msgstr "原地转向"
 msgid "Twin 2-stroke"
 msgstr ""
 
-msgid "Twin-blown V12"
+msgid "Upgrade 1"
+msgstr "改装 1"
+
+msgid "Upgrade 2"
+msgstr "改装 2"
+
+msgid "Upgrade 3"
+msgstr "改装 3"
+
+msgid "Upgrade 4"
+msgstr "改装 4"
+
+msgid "Upgrade slots"
+msgstr "改装槽"
+
+msgid "V10"
 msgstr ""
 
 msgid "V10 diesel"
 msgstr ""
 
+msgid "V12"
+msgstr ""
+
+msgid "V12 diesel"
+msgstr ""
+
+msgid "V16"
+msgstr ""
+
+msgid "V16 diesel"
+msgstr ""
+
+msgid "V20"
+msgstr ""
+
+msgid "V20 diesel"
+msgstr ""
+
+msgid "V6"
+msgstr ""
+
 msgid "V6 diesel"
 msgstr ""
+
+msgid "V8"
+msgstr ""
+
+msgid "V8 diesel"
+msgstr ""
+
+msgid "Vehicle health"
+msgstr "载具耐久度"
 
 msgid "Water drag"
 msgstr "水阻力"

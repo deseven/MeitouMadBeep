@@ -7,8 +7,8 @@ canvas roof (empty frames, no glass), a flat bed behind it that takes one of the
 Drawn as the Mule is (blendkit's tiled export). Writes madbeep_hog_body.mesh, the front wheel madbeep_hog_wheel.mesh, the running gears'
 body-fixed parts madbeep_hog_halftrack.mesh (front axle and mudguards, the rear track units' frames and guards) and
 madbeep_hog_fulltrack.mesh (the long tracks' frames and guards, a nose plate), the tracks' madbeep_hog_link.mesh,
-madbeep_hog_roadwheel.mesh, madbeep_hog_bogiewheel.mesh, madbeep_hog_sprocket.mesh and madbeep_hog_idler.mesh (the game runs the belt round them), the bigger engines'
-madbeep_hog_v8.mesh and madbeep_hog_v10.mesh, the armour's madbeep_hog_armour_scrap.mesh, madbeep_hog_armour_plates.mesh and
+madbeep_hog_roadwheel.mesh, madbeep_hog_bogiewheel.mesh, madbeep_hog_sprocket.mesh and madbeep_hog_idler.mesh (the game runs the belt round them), the V8s' and the V10s' (petrol or diesel)
+madbeep_hog_engine_v8.mesh and madbeep_hog_engine_v10.mesh, the armour's madbeep_hog_armour_scrap.mesh, madbeep_hog_armour_plates.mesh and
 madbeep_hog_armour_heavy.mesh (armourkit's three tiers), the attachments'
 madbeep_hog_cabin.mesh (a covered troop cabin) and madbeep_hog_guns.mesh (an open gun deck), and madbeep_hog.material.
 
@@ -840,7 +840,7 @@ def main():
         gear[name] = ob
     extras = {}
     for name, build in (("madbeep_hog_halftrack", build_halftrack), ("madbeep_hog_fulltrack", build_fulltrack),
-                        ("madbeep_hog_v8", lambda m: build_engine(m, False)), ("madbeep_hog_v10", lambda m: build_engine(m, True)),
+                        ("madbeep_hog_engine_v8", lambda m: build_engine(m, False)), ("madbeep_hog_engine_v10", lambda m: build_engine(m, True)),
                         ("madbeep_hog_armour_scrap", lambda m: build_armour(m, "scrap")),
                         ("madbeep_hog_armour_plates", lambda m: build_armour(m, "plates")),
                         ("madbeep_hog_armour_heavy", lambda m: build_armour(m, "heavy")), ("madbeep_hog_cabin", build_cabin),
@@ -863,8 +863,8 @@ def main():
         show_tints(m)
         render_setup()
         for label, full, shown, views in (("", False, (), VIEWS), ("-scrap", False, ("armour_scrap",), VIEWS),
-                                          ("-guns", False, ("armour_plates", "v8", "guns"), VIEWS),
-                                          ("-full", True, ("armour_heavy", "v10", "cabin"), VIEWS), ("-full-bare", True, (), VIEWS[:1])):
+                                          ("-guns", False, ("armour_plates", "engine_v8", "guns"), VIEWS),
+                                          ("-full", True, ("armour_heavy", "engine_v10", "cabin"), VIEWS), ("-full-bare", True, (), VIEWS[:1])):
             for ob in [*gear.values(), *extras.values()]:
                 ob.hide_render = True
             for name in (("fulltrack" if full else "halftrack"), *shown):

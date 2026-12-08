@@ -45,8 +45,8 @@ public sealed partial class MadBeepMod
     };
 
     /// <summary>
-    /// The Rat's slots: its engine (the light bay; the two-strokes show as their own meshes behind the bay, the flat twins as the
-    /// nearest of them), its springs and its tyres (the off-road ones as its paddle wheels), all three needed, a place for an
+    /// The Rat's slots: its engine (the light bay; each light engine shows as its own mesh behind the bay, all breathing out of
+    /// the two-strokes' expansion chambers), its springs and its tyres (the off-road ones as its paddle wheels), all three needed, a place for an
     /// AWD kit (without one only the rear wheels are driven), the bay behind the seats (its floor at y -2, z -1.5 to
     /// -14.4): a second row of two seats (their cushions' middles at z -8; -x is the vehicle's right), a trunk (the game's chest
     /// across it) or the crossbow turret on an armoured housing over the engine with its gunner's seat in the bay; and scrap armour.
@@ -54,15 +54,16 @@ public sealed partial class MadBeepMod
     static SlotDefinition[] RatSlots()
     {
         var engine = new Vector3(0, 2, -17);
-        const string single = "madbeep_rat_engine_single.mesh", twin = "madbeep_rat_engine_twin.mesh", blower = "madbeep_rat_engine_blower.mesh";
         return
         [
-            new SlotDefinition("engine")
+            Components.EngineBay("engine", "Engine", EngineTier.Light) with
             {
-                Name = "Engine", Kind = Components.Engine, Width = 4, Height = 4, Required = true, Stock = Components.RattlerSingle,
+                Required = true, Stock = Components.RattlerSingle,
                 Mount = engine, Point = OnTop("rat", 0, -19), Box = OnTop("rat", -17.1f, -19.3f),
-                Adapt = Shown(engine, (Components.RattlerSingle, single), (Components.TwoStrokeTwin, twin), (Components.BlowerTwin, blower),
-                    (Components.FlatTwin500, twin), (Components.FlatTwin750, twin), (Components.Blown750, blower)),
+                Adapt = Shown(engine, (Components.RattlerSingle, "madbeep_rat_engine_rattler.mesh"), (Components.TwoStrokeTwin, "madbeep_rat_engine_twin2.mesh"),
+                    (Components.FlatTwin, "madbeep_rat_engine_flattwin.mesh"), (Components.ThumperSingle, "madbeep_rat_engine_thumper.mesh"),
+                    (Components.InlineFour, "madbeep_rat_engine_four.mesh"), (Components.FlatFour, "madbeep_rat_engine_flat4.mesh"),
+                    (Components.Six, "madbeep_rat_engine_six.mesh")),
                 Fit = (d, _) => Voiced(d, 0, 1200),
             },
             Sprung(new SlotDefinition("suspension") { Mount = new Vector3(0, -3.9f, 16), Point = OnTop("rat", 0, 17), Box = OnTop("rat", 18.8f, 17), Draws = false },

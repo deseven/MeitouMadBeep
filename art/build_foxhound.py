@@ -10,7 +10,7 @@ pedestal for a turret, or a cargo box.
 Drawn with boatkit's materials and a few of its own (the game's building textures tiled, ambient occlusion and grime in the vertex
 colours). Writes madbeep_foxhound_body.mesh, madbeep_foxhound_fork.mesh (what turns with the steering, modelled in place),
 madbeep_foxhound_wheel.mesh and madbeep_foxhound_wheel_knobby.mesh (each centred on its axle, which runs along x), the engines'
-madbeep_foxhound_engine_500, _750 and _blown.mesh (the cylinders on the body's crankcase: exactly one is shown), the sidecar's
+madbeep_foxhound_engine_small, _flattwin and _four.mesh (the cylinders on the body's crankcase: exactly one is shown), the sidecar's
 madbeep_foxhound_sidecar.mesh (its chassis) and what rides on it, madbeep_foxhound_tub.mesh, madbeep_foxhound_gun.mesh and
 madbeep_foxhound_cargo.mesh, the scrap plates' madbeep_foxhound_armour_scrap.mesh (on the body) and
 madbeep_foxhound_armour_scrap_fork.mesh (the headlamp's guard, modelled in place: it turns with the fork), made with armourkit, and
@@ -459,93 +459,71 @@ def build_fork(m):
 
 # --- the engines --------------------------------------------------------------------------------------------------------------------------
 
-def cylinders(add, m, big, carbs=True):
+def cylinders(add, m, big, carbs=True, cz=None, tag=""):
     """The two opposed cylinders along x through CYLINDER: a barrel in square fins, a head, the valve cover (the big engine's has two
     domes), a plug with its lead, the header from the head's front down into the body's pipe, and with carbs a carburettor behind each
-    head with its hose to the filter can on the gearbox."""
-    cy, cz = CYLINDER
+    head with its hose to the filter can on the gearbox; cz moves them along z (a pair of the four), tag names them apart."""
+    cy = CYLINDER[0]
+    cz = CYLINDER[1] if cz is None else cz
     fin, half, head0, head1 = (1.2, 1.05, 2.7, 3.15) if big else (0.9, 0.8, 2.2, 2.6)
     fins = [1.6 + 0.24 * i for i in range(5 if big else 3)]
     xc = (head0 + head1) / 2
     for side in (-1, 1):
         s = lambda x0, x1: tuple(sorted((side * x0, side * x1)))
-        add(cylinder(f"barrel{side}", (side * (1.4 + head0) / 2, cy, cz), 0.62 if big else 0.54, head0 - 1.35, m["engine"], axis="x", segments=10, bevel=0.0))
+        add(cylinder(f"{tag}barrel{side}", (side * (1.4 + head0) / 2, cy, cz), 0.62 if big else 0.54, head0 - 1.35, m["engine"], axis="x", segments=10, bevel=0.0))
         for i, x in enumerate(fins):
             x0, x1 = s(x, x + 0.08)
-            add(box(f"fin{side}{i}", (x0, cy - fin, cz - fin), (x1, cy + fin, cz + fin), m["fins"], 0.0))
+            add(box(f"{tag}fin{side}{i}", (x0, cy - fin, cz - fin), (x1, cy + fin, cz + fin), m["fins"], 0.0))
         x0, x1 = s(head0, head1)
-        add(box(f"head{side}", (x0, cy - half, cz - half), (x1, cy + half, cz + half), m["engine"], 0.12))
+        add(box(f"{tag}head{side}", (x0, cy - half, cz - half), (x1, cy + half, cz + half), m["engine"], 0.12))
         if big:
             for i, x in enumerate((2.82, 3.0)):
                 x0, x1 = s(x, x + 0.08)
-                add(box(f"head_fin{side}{i}", (x0, cy - fin, cz - fin), (x1, cy + fin, cz + fin), m["fins"], 0.0))
+                add(box(f"{tag}head_fin{side}{i}", (x0, cy - fin, cz - fin), (x1, cy + fin, cz + fin), m["fins"], 0.0))
             for i, dz in enumerate((-0.52, 0.52)):
-                add(cylinder(f"cover{side}{i}", (side * 3.34, cy, cz + dz), 0.5, 0.5, m["steel"] if side > 0 else m["rust"], axis="x", segments=10, bevel=0.14))
+                add(cylinder(f"{tag}cover{side}{i}", (side * 3.34, cy, cz + dz), 0.5, 0.5, m["steel"] if side > 0 else m["rust"], axis="x", segments=10, bevel=0.14))
             x0, x1 = s(2.95, 3.42)
-            add(box(f"cover_band{side}", (x0, cy - 0.22, cz - 0.7), (x1, cy + 0.22, cz + 0.7), m["dark"], 0.05))
+            add(box(f"{tag}cover_band{side}", (x0, cy - 0.22, cz - 0.7), (x1, cy + 0.22, cz + 0.7), m["dark"], 0.05))
         else:
             x0, x1 = s(head1 - 0.05, REACH_500)
-            add(box(f"cover{side}", (x0, cy - 0.6, cz - 0.6), (x1, cy + 0.6, cz + 0.6), m["steel"] if side > 0 else m["rust"], 0.14))
-        add(cylinder(f"plug{side}", (side * xc, cy + half + 0.15, cz), 0.1, 0.4, m["glass"], axis="y", segments=6, bevel=0.0))
-        add(tube(f"lead{side}", [(side * xc, cy + half + 0.33, cz), (side * 1.8, cy + half + 0.75, cz - 0.3), (side * 0.7, -0.15, CRANKCASE[2])], 0.05,
+            add(box(f"{tag}cover{side}", (x0, cy - 0.6, cz - 0.6), (x1, cy + 0.6, cz + 0.6), m["steel"] if side > 0 else m["rust"], 0.14))
+        add(cylinder(f"{tag}plug{side}", (side * xc, cy + half + 0.15, cz), 0.1, 0.4, m["glass"], axis="y", segments=6, bevel=0.0))
+        add(tube(f"{tag}lead{side}", [(side * xc, cy + half + 0.33, cz), (side * 1.8, cy + half + 0.75, cz - 0.3), (side * 0.7, -0.15, CRANKCASE[2])], 0.05,
                  m["hose"], sides=4))
         front = cz + half
-        add(tube(f"header{side}", [(side * xc, cy - 0.3, front - 0.15), (side * xc, cy - 0.4, front + 0.5), (side * (xc - 0.15), -3.25, front + 0.9),
-                                   (side * EXHAUST_END[0], -3.9, 3.35), (side * EXHAUST_END[0], -3.9, 2.6)], 0.28 if big else 0.22, m["pipe"]))
+        add(tube(f"{tag}header{side}", [(side * xc, cy - 0.3, front - 0.15), (side * xc, cy - 0.4, min(front + 0.5, 3.45)), (side * (xc - 0.15), -3.25, min(front + 0.9, 3.6)),
+                                   (side * EXHAUST_END[0], -3.9, 3.35), (side * EXHAUST_END[0], -3.9, 2.6 if tag != "front" else 2.45)],
+                 (0.28 if big else 0.22) + (0.03 if tag == "front" else 0.0),
+                 m["pipe"]))
         if carbs:
             zb = cz - fin
-            add(tube(f"inlet{side}", [(side * xc, cy + 0.35, cz - half + 0.1), (side * xc, cy + 0.6, zb - 0.25)], 0.2, m["steel"], sides=6))
-            add(box(f"carb{side}", (side * xc - 0.3, cy + 0.2, zb - 0.8), (side * xc + 0.3, cy + 1.05, zb - 0.2), m["steel"], 0.06))
-            add(cylinder(f"carb_bowl{side}", (side * xc, cy + 0.02, zb - 0.5), 0.26, 0.45, m["rust"], axis="y", segments=8, bevel=0.04))
-            add(cylinder(f"carb_slide{side}", (side * xc, cy + 1.25, zb - 0.5), 0.18, 0.45, m["steel"], axis="y", segments=6, bevel=0.0))
-            add(tube(f"carb_hose{side}", [(side * xc, cy + 0.65, zb - 0.75), (side * 1.55, -0.75, -0.9), (side * 0.55, -0.3, -1.75)], 0.14, m["hose"], sides=6))
+            add(tube(f"{tag}inlet{side}", [(side * xc, cy + 0.35, cz - half + 0.1), (side * xc, cy + 0.6, zb - 0.25)], 0.2, m["steel"], sides=6))
+            add(box(f"{tag}carb{side}", (side * xc - 0.3, cy + 0.2, zb - 0.8), (side * xc + 0.3, cy + 1.05, zb - 0.2), m["steel"], 0.06))
+            add(cylinder(f"{tag}carb_bowl{side}", (side * xc, cy + 0.02, zb - 0.5), 0.26, 0.45, m["rust"], axis="y", segments=8, bevel=0.04))
+            add(cylinder(f"{tag}carb_slide{side}", (side * xc, cy + 1.25, zb - 0.5), 0.18, 0.45, m["steel"], axis="y", segments=6, bevel=0.0))
+            add(tube(f"{tag}carb_hose{side}", [(side * xc, cy + 0.65, zb - 0.75), (side * 1.55, -0.75, -0.9), (side * 0.55, -0.3, -1.75)], 0.14, m["hose"], sides=6))
 
 
-def build_500(m):
-    """The 500: small short cylinders, ending at +-REACH_500."""
+def build_small(m):
+    """The small boxer (what the singles and two-strokes show too): small short cylinders, ending at +-REACH_500."""
     parts = []
     cylinders(parts.append, m, False)
     return parts
 
 
-def build_750(m):
-    """The 750: big finned cylinders with domed valve covers, ending at +-REACH_750."""
+def build_flattwin(m):
+    """The flat twin: big finned cylinders with domed valve covers, ending at +-REACH_750."""
     parts = []
     cylinders(parts.append, m, True)
     return parts
 
 
-def build_blown(m):
-    """The blown 750: its cylinders without their carburettors, fed by a scrap blower on the crankcase under the tank (a ribbed case
-    along z on a foot, belted from a pulley on the crankcase's front) through a pipe to each head; the blower breathes through one
-    carburettor and a pod filter at its back."""
+def build_four(m):
+    """A flat four (what the inline four and the flat aero engines show too): two pairs of the small cylinders, one behind the other
+    on the crankcase, the front pair's carburettors left out (they would sit in the back pair's heads): the back pair's feed them."""
     parts = []
-    add = parts.append
-    cylinders(add, m, True, carbs=False)
-    cy, cz = CYLINDER
-    y, z0, z1 = 0.5, 0.45, 2.7
-    add(cylinder("blower", (0, y, (z0 + z1) / 2), 0.6, z1 - z0, m["blower"], axis="z", segments=12, bevel=0.06))
-    for i in range(5):
-        z = z0 + 0.3 + 0.42 * i
-        add(box(f"blower_rib{i}", (-0.68, y - 0.68, z - 0.05), (0.68, y + 0.68, z + 0.05), m["fins"], 0.0))
-    add(box("blower_foot", (-0.5, CRANKCASE[1] + 1.5, z0 + 0.3), (0.5, y - 0.3, z1 - 0.3), m["rust"], 0.04))
-    for side in (-1, 1):
-        add(tube(f"runner{side}", [(side * 0.45, y, 1.3), (side * 1.9, y - 0.1, 1.3), (side * 2.92, cy + 1.6, cz), (side * 2.92, cy + 0.95, cz)], 0.22,
-                 m["steel"] if side > 0 else m["pipe"]))
-        add(torus(f"runner_clamp{side}", (side * 1.6, y - 0.08, 1.3), 0.24, 0.06, m["rope"], axis="x", segments=8))
-    # The drive: a pulley on the blower's shaft and one on the crank ahead of the front cover, a belt round both.
-    pz, crank = 3.2, CRANKCASE[1]
-    add(tube("blower_shaft", [(0, y, z1 - 0.1), (0, y, pz + 0.14)], 0.12, m["steel"], sides=6))
-    add(tube("crank_shaft", [(0, crank, 2.9), (0, crank, pz + 0.14)], 0.14, m["steel"], sides=6))
-    add(cylinder("blower_pulley", (0, y, pz), 0.38, 0.2, m["steel"], axis="z", segments=10, bevel=0.03))
-    add(cylinder("crank_pulley", (0, crank, pz), 0.6, 0.2, m["steel"], axis="z", segments=10, bevel=0.03))
-    for i, side in enumerate((-1, 1)):
-        add(hull(f"belt{i}", [(side * (r + d), yy, pz + dz) for (yy, r) in ((crank, 0.6), (y, 0.38)) for d in (0.0, 0.07) for dz in (-0.07, 0.07)],
-                 m["hose"], 0.0))
-    # The carburettor and its filter behind the blower.
-    add(box("blown_carb", (-0.3, y - 0.3, z0 - 0.65), (0.3, y + 0.45, z0 + 0.1), m["steel"], 0.06))
-    add(cylinder("blown_bowl", (0.0, y - 0.45, z0 - 0.3), 0.24, 0.4, m["rust"], axis="y", segments=8, bevel=0.04))
-    add(frustum("blown_filter", (0.0, y + 0.1, z0 - 1.05), 0.5, 0.34, 0.8, m["red"], axis="z", segments=10))
+    cylinders(parts.append, m, False, carbs=True, cz=CYLINDER[1] - 0.95, tag="back")
+    cylinders(parts.append, m, False, carbs=False, cz=CYLINDER[1] + 0.95, tag="front")
     return parts
 
 
@@ -914,8 +892,9 @@ def render_preview(path, groups):
         ("-rider-side", (48, 2, 0.2), (0, 2, 0), 50, bike + [g["rider"]]),
         ("-engine-500", *engine, bare + g["wheels"] + [g["500"]]),
         ("-engine-750", *engine, bike),
-        ("-engine-blown", *engine, bare + g["wheels"] + [g["blown"]]),
-        ("-blown-right", (-14, 4, 12), (0, -1.0, 0.8), 50, bare + g["wheels"] + [g["blown"]]),
+        ("-engine-four", *engine, bare + g["wheels"] + [g["four"]]),
+        ("-four-right", (-14, 4, 12), (0, -1.0, 0.8), 50, bare + g["wheels"] + [g["four"]]),
+        ("-four-rider", (30, 7, 20), (0, 2, -0.5), 50, bare + g["wheels"] + [g["four"], g["rider"]]),
         ("-knobby", (17, 7, 27), (0, -1, 0.5), 50, bare + g["knobby"] + [g["500"]]),
         ("-chassis", front, target, 50, bike + side),
         ("-tub", front, target, 50, bike + side + [g["tub"]]),
@@ -955,7 +934,6 @@ def main():
         "olive": tiled_material("Olive", "Severe_C_01.dds", 12, rough=0.7, tint=(0.6, 0.6, 0.42)),
         "engine": tiled_material("Engine", gate[0], 6, gate[1], rough=0.5, metal=0.5, tint=(0.5, 0.5, 0.5)),
         "fins": tiled_material("Fins", gate[0], 4, gate[1], rough=0.45, metal=0.7, tint=(0.66, 0.66, 0.64)),
-        "blower": tiled_material("Blower", gate[0], 4, gate[1], rough=0.4, metal=0.7, tint=(0.8, 0.8, 0.78)),
         "rim": tiled_material("Rim", gate[0], 5, gate[1], rough=0.5, metal=0.6, tint=(0.62, 0.6, 0.55)),
         # Burnt pipe: the red paint's rust, browned (as the Rat's).
         "pipe": tiled_material("Pipe", "redpaintrust.dds", 6, "redpaintrust_n.dds", rough=0.7, metal=0.4, tint=(0.62, 0.44, 0.32)),
@@ -975,7 +953,7 @@ def main():
         return ob
 
     obs = {name: write(name, build(m)) for name, build in (
-        ("body", build_body), ("fork", build_fork), ("engine_500", build_500), ("engine_750", build_750), ("engine_blown", build_blown),
+        ("body", build_body), ("fork", build_fork), ("engine_small", build_small), ("engine_flattwin", build_flattwin), ("engine_four", build_four),
         ("sidecar", build_sidecar), ("tub", build_tub), ("gun", build_gun), ("cargo", build_cargo),
         ("armour_scrap", build_armour_scrap), ("armour_scrap_fork", build_armour_scrap_fork))}
     wheel = write("wheel", build_wheel(m, False), None)
@@ -983,7 +961,7 @@ def main():
     write_tiled_materials(os.path.join(OUT_DIR, "madbeep_foxhound.material"), prefix, used, OUT_DIR)
 
     if PICTURE:
-        picture([obs["body"], obs["fork"], obs["engine_500"]], PICTURE, [placed(wheel, FRONT_AXLE), placed(wheel, REAR_AXLE)])
+        picture([obs["body"], obs["fork"], obs["engine_small"]], PICTURE, [placed(wheel, FRONT_AXLE), placed(wheel, REAR_AXLE)])
 
     if PREVIEW:
         show_tints(m)
@@ -992,7 +970,7 @@ def main():
         grey.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.8, 0.55, 0.15, 1)
         rider, passenger, gunner = riders(grey)
         groups = {
-            "body": obs["body"], "fork": obs["fork"], "500": obs["engine_500"], "750": obs["engine_750"], "blown": obs["engine_blown"],
+            "body": obs["body"], "fork": obs["fork"], "500": obs["engine_small"], "750": obs["engine_flattwin"], "four": obs["engine_four"],
             "wheels": [placed(wheel, FRONT_AXLE), placed(wheel, REAR_AXLE)], "knobby": [placed(knobby, FRONT_AXLE), placed(knobby, REAR_AXLE)],
             "sidecar": obs["sidecar"], "side_wheel": placed(wheel, SIDE_AXLE), "tub": obs["tub"], "gun": obs["gun"], "cargo": obs["cargo"],
             "rider": rider, "passenger": passenger, "gunner": gunner,

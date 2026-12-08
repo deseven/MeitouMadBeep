@@ -9,7 +9,7 @@ public sealed partial class MadBeepMod
     /// The Goby: a 5.5 m flat-bottomed plank skiff patched with steel, a fast scout (its physics box 18 by 6 by 55), floating 15 cm deep. A
     /// bench for two behind a console on the driver's side, a 5 by 5 inventory without stacking, a lantern on a post on its foredeck, a scrap
     /// engine clamped on its transom; the space ahead of the console takes a bay's kit (art/build_goby.py makes its meshes). A
-    /// 337 kg hull that needs an engine and a screw (<see cref="GobySlots"/>: its stock twin 2-stroke and screw make it 395 kg, 16 kW,
+    /// 339 kg hull that needs an engine and a screw (<see cref="GobySlots"/>: its stock twin 2-stroke and screw make it 395 kg, 16 kW,
     /// 30 km/h; a second engine fits beside the first); without either it only floats.
     /// </summary>
     static VehicleDefinition Goby(string id, string name) => new(id)
@@ -17,14 +17,14 @@ public sealed partial class MadBeepMod
         Name = name,
         Medium = VehicleMedium.Water,
         Size = new Vector3(18, 6, 55),
-        Mass = 337,
+        Mass = 339,
         // Two aboard with their gear: a light hull sinks fast under more, and its floor (y 0) has to stay over the water.
         DesignLoad = 300,
         Health = 350,
         CentreOfMass = new Vector3(0, -1.5f, -3),
         Power = VehiclePower.Engine(0),
         // A planing skiff: the twin 2-stroke just reaches its 30 km/h.
-        Hull = new WaterHull { Draft = 1.5f, Drag = 2.76f, SideDrag = 25, TurnRate = 0.9f },
+        Hull = new WaterHull { Draft = 1.5f, Drag = 2.759f, SideDrag = 25, TurnRate = 0.9f },
         // Its screw astern.
         Braking = 30,
         Parts = [new VehiclePart("madbeep_goby_body.mesh")],
@@ -54,15 +54,14 @@ public sealed partial class MadBeepMod
     /// </summary>
     static SlotDefinition[] GobySlots() =>
     [
-        new SlotDefinition("engine")
+        Components.EngineBay("engine", "Engine", EngineTier.Light) with
         {
-            Name = "Engine", Kind = Components.Engine, Width = 4, Height = 4, Required = true, Stock = Components.TwoStrokeTwin,
+            Required = true, Stock = Components.TwoStrokeTwin,
             Mount = new Vector3(0, 6, -29), Point = OnTop("goby", -4, -27), Box = OnTop("goby", -17.2f, -27), Draws = false,
             Fit = (d, _) => Voiced(d, 0, 1200),
         },
-        new SlotDefinition("engine2")
+        Components.EngineBay("engine2", "Second engine", EngineTier.Light) with
         {
-            Name = "Second engine", Kind = Components.Engine, Width = 4, Height = 4,
             Mount = new Vector3(4, 6, -29), Point = OnTop("goby", 4, -27), Box = OnTop("goby", 21.7f, -13), Draws = false,
         },
         new SlotDefinition("screw")

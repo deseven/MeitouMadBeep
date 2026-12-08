@@ -9,8 +9,8 @@ own mesh, drawn turning).
 
 Drawn with boatkit's materials (the game's building textures tiled, ambient occlusion and grime in the vertex colours). Writes
 madbeep_cicada_body.mesh, _ramp, _propeller, _thruster, _thruster_big, _cells, _armour_scrap and
-_armour_plates (armourkit's scrap and plates tiers), _fins, _engine_truck, _engine_twin and
-madbeep_cicada.material.
+_armour_plates (armourkit's scrap and plates tiers), _fins, _engine_big (what a V8 or a V10 shows on the pod), _engine_second
+(a second engine's blocks either side, with the first one's parts) and madbeep_cicada.material.
 
 Geometry is in the game's vehicle space (units of 10 cm; x across, y up, z forward, origin at the physics box's middle): the platform's box is
 50 by 6 by 160, its deck at y 3 inside x +-23, the skids' undersides at y -4.5; the cabin stands from z 52, full width to z 62 and round
@@ -466,7 +466,7 @@ def build_fins(m):
 
 
 def build_engine(m, twin):
-    """What a bigger engine shows on the pod: the truck diesel's radiator and air box; the twin's second block either side as well."""
+    """What a bigger engine shows on the pod: its radiator and air box; with twin, a second engine's block either side as well."""
     py = PROPELLER[1]
     parts = [box("radiator", (-4.4, py - 4.4, -145.2), (4.4, py + 5.4, -143.6), m["galv"], 0.2),
              cylinder("air_box", (0, py - 6.4, -160.0), 2.2, 10.0, m["dark"], axis="z", segments=12, bevel=0.3)]
@@ -583,8 +583,8 @@ def main():
     scrap = write("armour_scrap", build_armour(m, "scrap"))
     plates = write("armour_plates", build_armour(m, "plates"))
     fins = write("fins", build_fins(m))
-    truck = write("engine_truck", build_engine(m, False))
-    twin = write("engine_twin", build_engine(m, True))
+    truck = write("engine_big", build_engine(m, False))
+    twin = write("engine_second", build_engine(m, True))
     write_tiled_materials(os.path.join(OUT_DIR, "madbeep_cicada.material"), prefix, list(dict.fromkeys(used)), OUT_DIR)
 
     if PICTURE:

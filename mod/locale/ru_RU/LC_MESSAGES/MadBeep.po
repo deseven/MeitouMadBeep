@@ -6,14 +6,26 @@ msgstr ""
 msgid "A big, slow propeller: the boat turns faster but is slower."
 msgstr "Большой медленный винт: лодка поворачивает быстрее, но идёт медленнее."
 
+msgid "A blower driven off the crank that forces more air in: more power, but it is heavy. An engine takes one."
+msgstr "Нагнетатель с приводом от коленвала, вгоняющий больше воздуха: больше мощности, но он тяжёлый. На двигатель — один."
+
 msgid "A coarse pitch: faster, but the boat turns slower."
 msgstr "Крупный шаг: быстрее, но лодка поворачивает медленнее."
+
+msgid "A dynamo run off the engine. It costs power and weight and does nothing yet."
+msgstr "Динамо-машина с приводом от двигателя. Отнимает мощность и вес, а пользы пока никакой."
 
 msgid "A plain propeller."
 msgstr "Обычный винт."
 
 msgid "A transfer case and shafts that drive every wheel: a better hold on loose ground and slopes."
 msgstr "Раздаточная коробка и валы на все колёса: лучше держит на рыхлом грунте и склонах."
+
+msgid "A turbine for each bank: more power for little weight. An engine takes one."
+msgstr "По турбине на каждый ряд цилиндров: больше мощности при малом весе. На двигатель — один комплект."
+
+msgid "A turbine in the exhaust that forces more air in: more power for little weight. An engine takes one."
+msgstr "Турбина в выпуске, вгоняющая больше воздуха: больше мощности при малом весе. На двигатель — одна."
 
 msgid "AWD kit"
 msgstr "Комплект полного привода"
@@ -78,26 +90,11 @@ msgstr "Скамья в центре"
 msgid "Bench right"
 msgstr "Скамья справа"
 
-msgid "Big-block V8"
-msgstr ""
-
-msgid "Blower twin"
-msgstr ""
-
-msgid "Blown 750"
-msgstr ""
-
-msgid "Blown V12"
-msgstr ""
-
-msgid "Blown ship diesel"
-msgstr ""
-
-msgid "Blown six"
-msgstr ""
-
 msgid "Bolted steel panels over the vital parts: 50% more health, and it takes a harder crash."
 msgstr "Стальные листы на болтах поверх важных узлов: на 50% больше здоровья, и выдерживает более сильные удары."
+
+msgid "Boosts"
+msgstr "Наддув"
 
 msgid "Bow gunner"
 msgstr "Стрелок на носу"
@@ -147,14 +144,14 @@ msgstr "Карт"
 msgid "Cicada"
 msgstr "Цикада"
 
-msgid "Cicada components"
-msgstr "Детали Цикады"
-
 msgid "Cicada gas cells"
 msgstr "Газовые баллоны Цикады"
 
 msgid "Cicada tail fins"
 msgstr "Хвостовое оперение Цикады"
+
+msgid "Cicada: components"
+msgstr "Цикада: детали"
 
 msgid "Co-pilot"
 msgstr "Второй пилот"
@@ -165,14 +162,17 @@ msgstr "Код"
 msgid "Cod cargo net"
 msgstr "Грузовая сетка Кода"
 
-msgid "Cod components"
-msgstr "Детали Кода"
-
 msgid "Cod gun pedestal"
 msgstr "Орудийная тумба Кода"
 
 msgid "Cod thwarts"
 msgstr "Банки Кода"
+
+msgid "Cod: components"
+msgstr "Код: детали"
+
+msgid "Cools what a turbo or a supercharger forces in: each of them gives half again as much. An engine takes one."
+msgstr "Охлаждает то, что нагоняют турбина или нагнетатель: каждый даёт в полтора раза больше. На двигатель — один."
 
 msgid "Coxswain"
 msgstr "Старшина шлюпки"
@@ -180,14 +180,14 @@ msgstr "Старшина шлюпки"
 msgid "Crash tolerance"
 msgstr "Стойкость к столкновениям"
 
+msgid "Cylinders bored out with bigger pistons: more power and a lighter block, but the vehicle has less health. An engine takes one."
+msgstr "Расточенные цилиндры с поршнями побольше: больше мощности и легче блок, но у машины меньше прочности. На двигатель — один."
+
 msgid "Deep tread: far better on sand, ash and mud, a little less grip on hard floors, wider turns."
 msgstr "Глубокий протектор: намного лучше на песке, пепле и грязи, чуть хуже сцепление на твёрдом, шире повороты."
 
 msgid "Dogfish"
 msgstr "Догфиш"
-
-msgid "Dogfish components"
-msgstr "Детали Догфиша"
 
 msgid "Dogfish crew cabin"
 msgstr "Кубрик экипажа Догфиша"
@@ -203,6 +203,9 @@ msgstr "Палуба Догфиша с тремя арбалетами"
 
 msgid "Dogfish twin gun deck"
 msgstr "Палуба Догфиша с двумя арбалетами"
+
+msgid "Dogfish: components"
+msgstr "Догфиш: детали"
 
 msgid "Drive"
 msgstr "Привод"
@@ -222,17 +225,38 @@ msgstr "Дугонг"
 msgid "Engine"
 msgstr "Двигатель"
 
+msgid "Engine components: heavy"
+msgstr "Детали двигателя: тяжёлые"
+
+msgid "Engine components: light"
+msgstr "Детали двигателя: лёгкие"
+
+msgid "Engine components: medium"
+msgstr "Детали двигателя: средние"
+
+msgid "Engine power"
+msgstr "Мощность двигателя"
+
 msgid "Engine power cost"
 msgstr "Расход мощности двигателя"
+
+msgid "Engine weight"
+msgstr "Вес двигателя"
+
+msgid "Engines: heavy"
+msgstr "Двигатели: тяжёлые"
+
+msgid "Engines: light"
+msgstr "Двигатели: лёгкие"
+
+msgid "Engines: medium"
+msgstr "Двигатели: средние"
 
 msgid "Firefly"
 msgstr "Файрфлай"
 
 msgid "Firefly cargo net"
 msgstr "Грузовая сетка Файрфлая"
-
-msgid "Firefly components"
-msgstr "Детали Файрфлая"
 
 msgid "Firefly door gun"
 msgstr "Бортовой арбалет Файрфлая"
@@ -243,23 +267,26 @@ msgstr "Длинные лопасти Файрфлая"
 msgid "Firefly rotor blades"
 msgstr "Лопасти винта Файрфлая"
 
-msgid "Flat twin 500"
+msgid "Firefly: components"
+msgstr "Файрфлай: детали"
+
+msgid "Flat twin"
 msgstr ""
 
-msgid "Flat twin 750"
+msgid "Flat-four"
 msgstr ""
 
 msgid "Fly"
 msgstr "Флай"
-
-msgid "Fly components"
-msgstr "Детали Флая"
 
 msgid "Fly long blades"
 msgstr "Длинные лопасти Флая"
 
 msgid "Fly rotor blades"
 msgstr "Лопасти винта Флая"
+
+msgid "Fly: components"
+msgstr "Флай: детали"
 
 msgid "Fore bay"
 msgstr "Носовой отсек"
@@ -269,9 +296,6 @@ msgstr "Фоксхаунд"
 
 msgid "Foxhound cargo sidecar"
 msgstr "Грузовая коляска Фоксхаунда"
-
-msgid "Foxhound components"
-msgstr "Детали Фоксхаунда"
 
 msgid "Foxhound gun sidecar"
 msgstr "Коляска Фоксхаунда с арбалетом"
@@ -294,6 +318,9 @@ msgstr "Коляска Фоксхаунда"
 msgid "Foxhound stock forks"
 msgstr "Штатная вилка Фоксхаунда"
 
+msgid "Foxhound: components"
+msgstr "Фоксхаунд: детали"
+
 msgid "Front gunner"
 msgstr "Стрелок спереди"
 
@@ -309,11 +336,11 @@ msgstr "Газовые баллоны"
 msgid "Geep"
 msgstr "Джип"
 
-msgid "Geep components"
-msgstr "Детали Джипа"
-
 msgid "Geep hardtop"
 msgstr "Жёсткий верх Джипа"
+
+msgid "Geep: components"
+msgstr "Джип: детали"
 
 msgid "Goby"
 msgstr "Гоби"
@@ -324,11 +351,11 @@ msgstr "Скамья Гоби"
 msgid "Goby cargo crates"
 msgstr "Грузовые ящики Гоби"
 
-msgid "Goby components"
-msgstr "Детали Гоби"
-
 msgid "Goby turret mount"
 msgstr "Турельная установка Гоби"
+
+msgid "Goby: components"
+msgstr "Гоби: детали"
 
 msgid "Gunner"
 msgstr "Стрелок"
@@ -336,20 +363,32 @@ msgstr "Стрелок"
 msgid "Health"
 msgstr "Прочность"
 
-msgid "Heavy engines"
-msgstr "Тяжёлые двигатели"
+msgid "Heavy auxiliary generator"
+msgstr "Тяжёлый вспомогательный генератор"
+
+msgid "Heavy intercooler"
+msgstr "Тяжёлый интеркулер"
+
+msgid "Heavy overbore kit"
+msgstr "Комплект расточки (тяжёлый)"
+
+msgid "Heavy performance injection"
+msgstr "Форсированный впрыск (тяжёлый)"
 
 msgid "Heavy plating kit"
 msgstr "Комплект тяжёлой брони"
+
+msgid "Heavy supercharger"
+msgstr "Тяжёлый нагнетатель"
+
+msgid "Heavy twin turbo"
+msgstr "Битурбо (тяжёлый)"
 
 msgid "Helmsman"
 msgstr "Рулевой"
 
 msgid "Hog"
 msgstr "Хог"
-
-msgid "Hog components"
-msgstr "Детали Хога"
 
 msgid "Hog full track"
 msgstr "Полный гусеничный ход Хога"
@@ -363,8 +402,14 @@ msgstr "Полугусеничный ход Хога"
 msgid "Hog troop cabin"
 msgstr "Десантная кабина Хога"
 
+msgid "Hog: components"
+msgstr "Хог: детали"
+
 msgid "Huge paddle tires that dig into anything loose and climb over a lot, but roll hard and turn wide."
 msgstr "Огромные лопастные шины: вгрызаются во всё рыхлое и много где пролезут, но катятся тяжело и поворачивают широко."
+
+msgid "Inline-four"
+msgstr ""
 
 msgid "Kayak"
 msgstr "Каяк"
@@ -399,8 +444,23 @@ msgstr "Подъёмная сила"
 msgid "Lifted suspension"
 msgstr "Лифтованная подвеска"
 
-msgid "Light engines"
-msgstr "Лёгкие двигатели"
+msgid "Light auxiliary generator"
+msgstr "Лёгкий вспомогательный генератор"
+
+msgid "Light intercooler"
+msgstr "Лёгкий интеркулер"
+
+msgid "Light overbore kit"
+msgstr "Комплект расточки (лёгкий)"
+
+msgid "Light performance injection"
+msgstr "Форсированный впрыск (лёгкий)"
+
+msgid "Light supercharger"
+msgstr "Лёгкий нагнетатель"
+
+msgid "Light turbo"
+msgstr "Турбонаддув (лёгкий)"
 
 msgid "Longer travel for rough ground: the vehicle rides higher and keeps its wheels down."
 msgstr "Больший ход для бездорожья: машина сидит выше и не отрывает колёс от земли."
@@ -414,17 +474,29 @@ msgstr "Наблюдатель справа"
 msgid "Low-pressure tires that ride over sand and ash rather than through them, rolling a little harder."
 msgstr "Шины низкого давления идут по песку и пеплу, а не вязнут в них, но катятся чуть тяжелее."
 
-msgid "Marine diesel"
-msgstr ""
+msgid "Medium auxiliary generator"
+msgstr "Средний вспомогательный генератор"
 
-msgid "Medium engines"
-msgstr "Средние двигатели"
+msgid "Medium intercooler"
+msgstr "Средний интеркулер"
 
 msgid "Medium off-road tires"
 msgstr "Средние внедорожные шины"
 
+msgid "Medium overbore kit"
+msgstr "Комплект расточки (средний)"
+
+msgid "Medium performance injection"
+msgstr "Форсированный впрыск (средний)"
+
 msgid "Medium road tires"
 msgstr "Средние дорожные шины"
+
+msgid "Medium supercharger"
+msgstr "Средний нагнетатель"
+
+msgid "Medium twin turbo"
+msgstr "Битурбо (средний)"
 
 msgid "Middle"
 msgstr "Посередине"
@@ -435,9 +507,6 @@ msgstr "Стрелок в центре"
 msgid "Mule"
 msgstr "Мьюл"
 
-msgid "Mule components"
-msgstr "Детали Мьюла"
-
 msgid "Mule covered bed"
 msgstr "Крытый кузов Мьюла"
 
@@ -446,6 +515,9 @@ msgstr "Орудийная платформа Мьюла"
 
 msgid "Mule passenger box"
 msgstr "Пассажирский короб Мьюла"
+
+msgid "Mule: components"
+msgstr "Мьюл: детали"
 
 msgid "Navigator"
 msgstr "Штурман"
@@ -498,14 +570,11 @@ msgstr "Скамьи Пумы"
 msgid "Puma cargo racks"
 msgstr "Грузовые стойки Пумы"
 
-msgid "Puma components"
-msgstr "Детали Пумы"
-
 msgid "Puma gun pedestal"
 msgstr "Орудийная тумба Пумы"
 
-msgid "Pump diesel"
-msgstr ""
+msgid "Puma: components"
+msgstr "Пума: детали"
 
 msgid "Push"
 msgstr "Толкать"
@@ -516,14 +585,14 @@ msgstr "Рэт"
 msgid "Rat bench seat"
 msgstr "Скамья Рэта"
 
-msgid "Rat components"
-msgstr "Детали Рэта"
-
 msgid "Rat trunk"
 msgstr "Багажник Рэта"
 
 msgid "Rat turret mount"
 msgstr "Турельная установка Рэта"
+
+msgid "Rat: components"
+msgstr "Рэт: детали"
 
 msgid "Rattler single"
 msgstr ""
@@ -537,8 +606,8 @@ msgstr "Сзади слева"
 msgid "Rear right"
 msgstr "Сзади справа"
 
-msgid "Rebored inline-four"
-msgstr ""
+msgid "Reworked injection or carburettors that meter the fuel better: more power for nothing. An engine takes one."
+msgstr "Доработанный впрыск или карбюраторы, точнее дозирующие топливо: больше мощности даром. На двигатель — один."
 
 msgid "Rickshaw"
 msgstr "Рикша"
@@ -546,11 +615,11 @@ msgstr "Рикша"
 msgid "Rickshaw cargo box"
 msgstr "Грузовой ящик рикши"
 
-msgid "Rickshaw components"
-msgstr "Детали рикши"
-
 msgid "Rickshaw passenger seat"
 msgstr "Пассажирское сиденье рикши"
+
+msgid "Rickshaw: components"
+msgstr "Рикша: детали"
 
 msgid "Rider"
 msgstr "Ездок"
@@ -609,32 +678,17 @@ msgstr "Ряд 5 справа"
 msgid "Salvaged plates welded over the worst gaps: 20% more health."
 msgstr "Листы из лома, наваренные на самые большие дыры: на 20% больше здоровья."
 
-msgid "Salvaged six"
-msgstr ""
-
-msgid "Scrap V12"
-msgstr ""
-
-msgid "Scrap V6"
-msgstr ""
-
-msgid "Scrap flat-four"
-msgstr ""
-
-msgid "Scrap inline-four"
-msgstr ""
-
 msgid "Scrap plates kit"
 msgstr "Комплект листов из лома"
 
 msgid "Second engine"
 msgstr "Второй двигатель"
 
-msgid "Ship diesel"
-msgstr ""
-
 msgid "Side"
 msgstr "Борт"
+
+msgid "Six"
+msgstr ""
 
 msgid "Small balloon tires"
 msgstr "Малые шины низкого давления"
@@ -672,8 +726,8 @@ msgstr "Подвеска"
 msgid "Tail"
 msgstr "Хвост"
 
-msgid "Tank V12 diesel"
-msgstr ""
+msgid "The engine already has one of these."
+msgstr "На двигателе уже есть такой."
 
 msgid "The longest travel and the highest ride, for the roughest ground. Only the bigger vehicles take it."
 msgstr "Самый большой ход и самая высокая посадка, для самого тяжёлого бездорожья. Ставится только на крупные машины."
@@ -696,23 +750,11 @@ msgstr "Банка слева"
 msgid "Thwart right"
 msgstr "Банка справа"
 
-msgid "Tidewater V8"
-msgstr ""
-
 msgid "Track units in place of the wheels: they hold on any ground, but they are slow, hard to turn and take 30 kW of the engine's power."
 msgstr "Гусеничные модули вместо колёс: держат на любом грунте, но медленные, плохо поворачивают и отнимают 30 кВт мощности двигателя."
 
 msgid "Tracks kit"
 msgstr "Гусеничный комплект"
-
-msgid "Truck V6"
-msgstr ""
-
-msgid "Turbo V8"
-msgstr ""
-
-msgid "Turbo inline-four"
-msgstr ""
 
 msgid "Turning"
 msgstr "Поворот"
@@ -723,14 +765,59 @@ msgstr "Разворот на месте"
 msgid "Twin 2-stroke"
 msgstr ""
 
-msgid "Twin-blown V12"
+msgid "Upgrade 1"
+msgstr "Улучшение 1"
+
+msgid "Upgrade 2"
+msgstr "Улучшение 2"
+
+msgid "Upgrade 3"
+msgstr "Улучшение 3"
+
+msgid "Upgrade 4"
+msgstr "Улучшение 4"
+
+msgid "Upgrade slots"
+msgstr "Слоты улучшений"
+
+msgid "V10"
 msgstr ""
 
 msgid "V10 diesel"
 msgstr ""
 
+msgid "V12"
+msgstr ""
+
+msgid "V12 diesel"
+msgstr ""
+
+msgid "V16"
+msgstr ""
+
+msgid "V16 diesel"
+msgstr ""
+
+msgid "V20"
+msgstr ""
+
+msgid "V20 diesel"
+msgstr ""
+
+msgid "V6"
+msgstr ""
+
 msgid "V6 diesel"
 msgstr ""
+
+msgid "V8"
+msgstr ""
+
+msgid "V8 diesel"
+msgstr ""
+
+msgid "Vehicle health"
+msgstr "Прочность машины"
 
 msgid "Water drag"
 msgstr "Сопротивление воды"

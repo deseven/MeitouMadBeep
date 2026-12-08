@@ -9,22 +9,22 @@ public sealed partial class MadBeepMod
     /// The Geep: a one-seat scout cobbled from scrap on the lines of the quarter-ton field car, a stubby 2.4 m body round a full-size cockpit
     /// (its physics box 15 by 6 by 24), four wheels of 0.3 m radius 1.52 m apart, all driven, the front ones steering. Its seat is on the
     /// centreline behind the cowl, open unless it has a hardtop; two headlamps in its grille; behind it the load bed, a 10 by 10
-    /// inventory without stacking (art/build_geep.py makes its meshes). It hits the characters it runs into. A 390 kg chassis that
-    /// needs an engine, springs and tyres (<see cref="GeepSlots"/>: its stock scrap inline-four, springs and road tyres make it
-    /// 585 kg, 28 kW, 85 km/h), and takes a hardtop and armour.
+    /// inventory without stacking (art/build_geep.py makes its meshes). It hits the characters it runs into. A 375 kg chassis that
+    /// needs an engine, springs and tyres (<see cref="GeepSlots"/>: its stock inline-four, springs and road tyres make it
+    /// 585 kg, 30 kW, 85 km/h), and takes a hardtop and armour.
     /// </summary>
     static VehicleDefinition Geep(string id, string name) => new(id)
     {
         Name = name,
         Size = new Vector3(15, 6, 24),
-        Mass = 390,
+        Mass = 375,
         DesignLoad = OneRider,
         Health = 400,
         CentreOfMass = new Vector3(0, -2, 0),
         Power = VehiclePower.Engine(0),
-        // An open body's drag (about 1 m² at 0.8); its gearing holds it to 85 km/h on the scrap inline-four.
+        // An open body's drag (about 1 m² at 0.8); its gearing holds it to 85 km/h on the inline-four.
         Drag = 0.1f,
-        Resistance = 0.1643f,
+        Resistance = 0.1795f,
         Impacts = Impacts,
         Parts = [new VehiclePart("madbeep_geep_body.mesh")],
         Wheels = GeepWheels(),
@@ -45,23 +45,26 @@ public sealed partial class MadBeepMod
     };
 
     /// <summary>
-    /// The Geep's slots: its engine (the fours' bay: the turbo shows on its bonnet, and the sixes, far too long for it, as six
-    /// pipes straight out of the bonnet's sides), its springs and its tyres (all four driven whatever it has), all three needed;
+    /// The Geep's slots: its engine (the light bay: the aero engines, far too big for it, show through the bonnet with pipes
+    /// straight out of its sides, six for the six and four for the flat-four), its springs and its tyres (all four driven whatever it has), all three needed;
     /// a cover (without one it is open behind its windscreen; with the hardtop, a roof on the windscreen's frame and the roll hoop
     /// and a back wall, its seat holds its driver in) and scrap armour.
     /// </summary>
     static SlotDefinition[] GeepSlots()
     {
         var engine = new Vector3(0, 2, 7.2f);
-        const string sixes = "madbeep_geep_v6.mesh";
+        const string six = "madbeep_geep_engine_six.mesh", flat = "madbeep_geep_engine_flat4.mesh";
         return
         [
-            new SlotDefinition("engine")
+            Components.EngineBay("engine", "Engine", EngineTier.Light) with
             {
-                Name = "Engine", Kind = Components.Engine, Width = 6, Height = 4, Required = true, Stock = Components.ScrapFour,
+                Required = true, Stock = Components.InlineFour,
                 Mount = engine, Point = OnTop("geep", 0, 9),
-                Adapt = Shown(engine, (Components.TurboFour, "madbeep_geep_turbo.mesh"), (Components.SalvagedSix, sixes), (Components.BlownSix, sixes)),
-                Fit = (d, fitted) => Voiced(d, 0, 1000) with { Exhausts = fitted.Parts is [{ Mesh: sixes }] ? GeepPipes : d.Exhausts },
+                Adapt = Shown(engine, (Components.Six, six), (Components.FlatFour, flat)),
+                Fit = (d, fitted) => Voiced(d, 0, 1000) with
+                {
+                    Exhausts = fitted.Parts is [{ Mesh: six }] ? GeepPipes : fitted.Parts is [{ Mesh: flat }] ? GeepFlatPipes : d.Exhausts,
+                },
             },
             Sprung(new SlotDefinition("suspension") { Mount = new Vector3(0, -3, -7.6f), Point = OnTop("geep", 0, -11), Draws = false },
                 [new(Components.StockSprings, 40), new(Components.OffRoadSprings, 55)]),
@@ -90,6 +93,15 @@ public sealed partial class MadBeepMod
     static readonly ExhaustPipe[] GeepPipes =
     [
         .. new[] { 5.7f, 7, 8.3f }.SelectMany(z => new[] { -1, 1 }.Select(side =>
+            new ExhaustPipe(new Vector3(side * 6.5f, 3.25f, z), new Vector3(side * 1.6f, 0.5f, -0.3f)) { Scale = 0.6f })),
+    ];
+
+    /// <summary>
+    /// The flat-four's pipes, two a side where the sixes' middle ones are.
+    /// </summary>
+    static readonly ExhaustPipe[] GeepFlatPipes =
+    [
+        .. new[] { 6.35f, 7.65f }.SelectMany(z => new[] { -1, 1 }.Select(side =>
             new ExhaustPipe(new Vector3(side * 6.5f, 3.25f, z), new Vector3(side * 1.6f, 0.5f, -0.3f)) { Scale = 0.6f })),
     ];
 

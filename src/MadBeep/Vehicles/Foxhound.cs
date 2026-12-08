@@ -11,22 +11,22 @@ public sealed partial class MadBeepMod
     /// saddle for its rider and nothing else: no inventory. It stands on two wheels only while it is ridden or left on its stand
     /// (the framework's balance): it leans into its turns, and struck or thrown off its line it goes down with its rider and lies
     /// there until somebody takes the saddle. Its right side (-x) takes a sidecar, which makes it a three-wheeler that stands by
-    /// itself (art/build_foxhound.py makes its meshes). A 123 kg chassis that needs an engine, forks and tyres
-    /// (<see cref="FoxhoundSlots"/>: its stock flat twin 500, forks and road tyres make it 195 kg, 13 kW, 90 km/h: the quickest
+    /// itself (art/build_foxhound.py makes its meshes). A 113 kg chassis that needs an engine, forks and tyres
+    /// (<see cref="FoxhoundSlots"/>: its stock flat twin, forks and road tyres make it 195 kg, 14 kW, 90 km/h: the quickest
     /// thing on wheels for its power).
     /// </summary>
     static VehicleDefinition Foxhound(string id, string name) => new(id)
     {
         Name = name,
         Size = new Vector3(6, 7, 20),
-        Mass = 123,
+        Mass = 113,
         DesignLoad = OneRider,
         Health = 220,
         CentreOfMass = new Vector3(0, -1.5f, -0.5f),
         Power = VehiclePower.Engine(0),
-        // A rider's drag on a bare frame (about 0.6 m²); geared for 90 km/h on the flat twin 500.
+        // A rider's drag on a bare frame (about 0.6 m²); geared for 90 km/h on the flat twin.
         Drag = 0.03f,
-        Resistance = 0.0646f,
+        Resistance = 0.07102f,
         Balance = new BalanceDefinition(),
         Impacts = Impacts,
         Parts =
@@ -85,25 +85,26 @@ public sealed partial class MadBeepMod
     };
 
     /// <summary>
-    /// The Foxhound's slots: its engine (the light bay: the flat twins as their own meshes, the two-strokes as the nearest of
-    /// them), its forks and its tyres, all three needed, and its right side, which takes a sidecar, each on the same chassis with a
+    /// The Foxhound's slots: its engine (the light bay: the flat twin as its own mesh, the singles and the two-stroke as a small
+    /// one, the fours and the six as two pairs of opposed cylinders), its forks and its tyres, all three needed, and its right side, which takes a sidecar, each on the same chassis with a
     /// third wheel (<see cref="Sidecar"/>): a tub for a passenger; an armoured tub with a crossbow turret on a pedestal behind its
     /// gunner's bench; or a box. Their riders get out to the right of the sidecar's wheel.
     /// </summary>
     static SlotDefinition[] FoxhoundSlots()
     {
         var engine = new Vector3(0, 0, 1);
-        const string small = "madbeep_foxhound_engine_500.mesh", big = "madbeep_foxhound_engine_750.mesh", blown = "madbeep_foxhound_engine_blown.mesh";
+        const string small = "madbeep_foxhound_engine_small.mesh", four = "madbeep_foxhound_engine_four.mesh";
         var chassis = new VehiclePart("madbeep_foxhound_sidecar.mesh");
         var exit = new Vector3(SidecarX - 7, -6, -2);
         return
         [
-            new SlotDefinition("engine")
+            Components.EngineBay("engine", "Engine", EngineTier.Light) with
             {
-                Name = "Engine", Kind = Components.Engine, Width = 4, Height = 4, Required = true, Stock = Components.FlatTwin500,
+                Required = true, Stock = Components.FlatTwin,
                 Mount = engine, Point = OnTop("foxhound", 0, 1),
-                Adapt = Shown(engine, (Components.FlatTwin500, small), (Components.FlatTwin750, big), (Components.Blown750, blown),
-                    (Components.RattlerSingle, small), (Components.TwoStrokeTwin, small), (Components.BlowerTwin, blown)),
+                Adapt = Shown(engine, (Components.FlatTwin, "madbeep_foxhound_engine_flattwin.mesh"), (Components.RattlerSingle, small),
+                    (Components.TwoStrokeTwin, small), (Components.ThumperSingle, small), (Components.InlineFour, four), (Components.FlatFour, four),
+                    (Components.Six, four)),
                 Fit = (d, _) => Voiced(d, 0, 1100),
             },
             new SlotDefinition("suspension")

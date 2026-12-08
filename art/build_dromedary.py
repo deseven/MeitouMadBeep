@@ -8,9 +8,9 @@ sides between the wheels, a gusseted tray with a mud flap over each wheel (the t
 sheets of uneven height (open at the stern for the ramp); a wheelhouse of bare window frames at the front in the middle (the driver's chair,
 wheel and console inside, a visor, searchlights, horns, a mast with a flag, a roof rack, a ladder, an awning over its door at the back) with
 the diesel's casings and stacks at its back corners; a ramp stowed in the hull under the deck that slides out of a slot in the stern (its own
-mesh) and a gate closing the stern while it is stowed (its own mesh, sinking into the stern). The picked parts have meshes of their own: the off-road and the balloon tyres' wheels, what the twin and the ship
-diesel add round the stacks, and the scrap plates and the armour plates (armourkit's tiers; drawn over the body, in the vehicle's space; the stock engine adds nothing). Output: madbeep_dromedary_body,
-madbeep_dromedary_wheel, madbeep_dromedary_wheel_offroad, madbeep_dromedary_wheel_balloon, madbeep_dromedary_engine_twin, madbeep_dromedary_engine_ship,
+mesh) and a gate closing the stern while it is stowed (its own mesh, sinking into the stern). The picked parts have meshes of their own: the off-road and the balloon tyres' wheels, what the V16s and the V20s
+add round the stacks, and the scrap plates and the armour plates (armourkit's tiers; drawn over the body, in the vehicle's space; a V12 or a smaller engine adds nothing). Output: madbeep_dromedary_body,
+madbeep_dromedary_wheel, madbeep_dromedary_wheel_offroad, madbeep_dromedary_wheel_balloon, madbeep_dromedary_engine_v16, madbeep_dromedary_engine_v20,
 madbeep_dromedary_ramp, madbeep_dromedary_gate, madbeep_dromedary_armour_scrap and madbeep_dromedary_armour_plates (.mesh) and madbeep_dromedary.material. --fast bakes a rough
 ambient occlusion (for looking at previews only).
 
@@ -679,8 +679,8 @@ def build_wheel_balloon(m):
     return parts
 
 
-def build_engine_twin(m):
-    """What the twin diesel adds (in the vehicle's space, over the body): a second, shorter stack ahead of each of the two on its casing,
+def build_engine_v16(m):
+    """What a V16 adds (in the vehicle's space, over the body): a second, shorter stack ahead of each of the two on its casing,
     tied to it by a clamp, a balance pipe across behind the wheelhouse, and a charge cooler on the deck against each wall with its pipes."""
     parts = []
     add = parts.append
@@ -711,8 +711,8 @@ def build_engine_twin(m):
     return parts
 
 
-def build_engine_ship(m):
-    """What the ship diesel adds (in the vehicle's space, over the body): a funnel casing round each stack from its engine casing up to
+def build_engine_v20(m):
+    """What a V20 adds (in the vehicle's space, over the body): a funnel casing round each stack from its engine casing up to
     under the stack's turned tip (the tips stay open: the smoke's outlets), banded, with a painted ring and a cowl, an air filter drum on
     each casing and a cowl ventilator on the deck against each wall."""
     parts = []
@@ -880,7 +880,7 @@ def build_armour(m, tier):
 def render_preview(path, body, wheel, offroad, balloon, twin, ship, ramp, gate, armour):
     """EEVEE renders, the tints shown, the wheels placed, the ramp lowered at 15 degrees with the gate sunk: the stock machine's front
     and rear three-quarters and side, its wheelhouse from ahead and from behind, a wheel under its pocket and the bow; then the balloon
-    tyres with the ship diesel, and the twin diesel; the off-road tyres under their pocket; the scrap plates on the stock machine, the armour
+    tyres with a V20's parts, and a V16's; the off-road tyres under their pocket; the scrap plates on the stock machine, the armour
     plates on the off-road tyres (each from the front and rear three-quarters, the side, the wheelhouse and the bow from ahead)."""
     ground = WHEEL_Y - 2 - WHEEL_RADIUS
     cam = render_setup(None)
@@ -963,14 +963,14 @@ def main():
     wheel = join("wheel", build_wheel(m))
     offroad = join("wheel_offroad", build_wheel_offroad(m))
     balloon = join("wheel_balloon", build_wheel_balloon(m))
-    twin = join("engine_twin", build_engine_twin(m))
-    ship = join("engine_ship", build_engine_ship(m))
+    twin = join("engine_v16", build_engine_v16(m))
+    ship = join("engine_v20", build_engine_v20(m))
     ramp = join("ramp", build_ramp(m))
     gate = join("gate", build_gate(m))
     armour = {tier: join(f"armour_{tier}", build_armour(m, tier)) for tier in ("scrap", "plates")}
     used = []
     for ob, name in ((body, "madbeep_dromedary_body"), (wheel, "madbeep_dromedary_wheel"), (offroad, "madbeep_dromedary_wheel_offroad"),
-                     (balloon, "madbeep_dromedary_wheel_balloon"), (twin, "madbeep_dromedary_engine_twin"), (ship, "madbeep_dromedary_engine_ship"),
+                     (balloon, "madbeep_dromedary_wheel_balloon"), (twin, "madbeep_dromedary_engine_v16"), (ship, "madbeep_dromedary_engine_v20"),
                      (ramp, "madbeep_dromedary_ramp"), (gate, "madbeep_dromedary_gate"),
                      *((ob, f"madbeep_dromedary_armour_{tier}") for tier, ob in armour.items())):
         bake_vertex_ao(ob, 4 if FAST else 48)

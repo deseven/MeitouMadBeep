@@ -6,7 +6,7 @@ bumper; a three-seat cab with a split windshield (empty frames, no glass); behin
 
 Drawn as the Puma is (blendkit's tiled export: the game's building textures tiled over the parts, ambient occlusion and grime in the vertex
 colours; the tyres and the seats are the mod's own rubber and leather). Writes madbeep_mule_body.mesh, madbeep_mule_wheel.mesh,
-madbeep_mule_wheel_offroad.mesh, the rear twins madbeep_mule_wheel_twin.mesh and madbeep_mule_wheel_twin_offroad.mesh, the suspensions' madbeep_mule_axles.mesh and madbeep_mule_axles_lifted.mesh, the attachments'
+madbeep_mule_wheel_offroad.mesh, the rear twins madbeep_mule_wheel_twin.mesh and madbeep_mule_wheel_twin_offroad.mesh, the suspensions' madbeep_mule_axles.mesh and madbeep_mule_axles_lifted.mesh, the bigger engines' madbeep_mule_engine_v8.mesh, the attachments'
 madbeep_mule_cargo.mesh (a covered bed), madbeep_mule_bus.mesh (a windowed box of seats) and madbeep_mule_turrets.mesh (a fortified,
 stepped platform of three turret pedestals), the armour's madbeep_mule_armour_scrap.mesh and madbeep_mule_armour_plates.mesh (armourkit's
 tiers), and madbeep_mule.material.
@@ -462,10 +462,9 @@ def build_turrets(m):
     return parts
 
 
-def build_engine(m, turbo):
-    """What shows of a bigger engine (the V8s): an exhaust stack up the cab's back corner in a perforated heat shield, its tip cut on a
-    slant, and an oil-bath air cleaner on the bonnet's right side piped into it. The turbo one adds the blower on the bonnet's left side with
-    its pipe forward to an intercooler before the grille."""
+def build_engine(m):
+    """What shows of a bigger engine (a V8 or a V10, petrol or diesel): an exhaust stack up the cab's back corner in a perforated heat
+    shield, its tip cut on a slant, and an oil-bath air cleaner on the bonnet's right side piped into it."""
     parts = []
     add = parts.append
     x, z = STACK_X, STACK_Z
@@ -481,21 +480,6 @@ def build_engine(m, turbo):
     add(cylinder("cleaner_cap", (ax, ay + 1.9, az), 0.4, 0.5, m["chrome"], axis="y", segments=10, bevel=0.08))
     add(tube("cleaner_pipe", [(ax, ay - 0.6, az), (BONNET_X + 0.6, ay - 1.0, az), (BONNET_X - 0.2, ay - 1.0, az)], 0.4, m["dark"]))
     add(box("cleaner_bracket", (BONNET_X, ay - 1.6, az - 0.4), (ax, ay - 1.3, az + 0.4), m["dark"], 0.04))
-    if turbo:
-        tx, ty, tz = -BONNET_X - 0.9, 8.6, 24.0
-        add(cylinder("turbo", (tx, ty, tz), 1.1, 0.9, m["steel"], axis="z", segments=18, bevel=0.2))
-        add(cylinder("turbo_hot", (tx, ty, tz - 0.9), 0.95, 0.9, m["rust"], axis="z", segments=18, bevel=0.2))
-        add(cylinder("turbo_mouth", (tx, ty, tz + 0.7), 0.6, 0.6, m["dark"], axis="z", segments=12, bevel=0.05))
-        add(tube("turbo_in", [(-BONNET_X + 0.2, ty - 0.6, tz - 0.9), (tx, ty - 0.2, tz - 0.9)], 0.35, m["rust"]))
-        add(tube("turbo_out", [(tx, ty + 1.0, tz), (tx, ty + 1.3, tz + 4.0), (-5.6, 6.5, GRILLE_Z + 0.2), (-4.4, 5.0, GRILLE_Z + 1.2)], 0.4, m["steel"]))
-        add(box("cooler", (-4.6, 2.2, GRILLE_Z + 0.9), (4.6, 5.6, GRILLE_Z + 1.7), m["steel"], 0.1))
-        for i in range(9):
-            fx = -4.0 + i
-            add(box(f"cooler_fin{i}", (fx - 0.12, 2.5, GRILLE_Z + 1.7), (fx + 0.12, 5.3, GRILLE_Z + 1.85), m["dark"], 0.0))
-        add(tube("cooler_back", [(4.4, 5.0, GRILLE_Z + 1.2), (5.6, 6.5, GRILLE_Z + 0.2), (BONNET_X + 0.3, 7.4, 30.0), (BONNET_X - 0.3, 7.4, 28.0)], 0.4,
-                 m["steel"]))
-        for sx in (-1, 1):
-            add(tube(f"cooler_stay{sx}", [(sx * 3.8, 2.3, GRILLE_Z + 1.3), (sx * 3.8, 1.0, NOSE_Z - 0.6)], 0.15, m["dark"]))
     return parts
 
 
@@ -545,11 +529,11 @@ def build_armour(m, tier):
     """The armour of tier (armourkit), on the cab and the front only (the frame behind takes bodies with walls of their own): the scrap
     plates are a guard of odd bars standing on the bumper before the grille, sheets on stand-offs over the doors and the windshield's lower
     half, one along the bonnet's left side; the armour plates guard the grille with louvres and cover the doors and the quarters, the whole
-    windshield (a slit in each pane), both of the bonnet's sides under the engines' cleaner and blower, and its top either side of the
+    windshield (a slit in each pane), both of the bonnet's sides under the engines' cleaner, and its top either side of the
     hinge."""
     parts = []
     add = parts.append
-    # The grille's guard on the bumper, ahead of the blower's intercooler, as wide as the surround; two stays back to the surround's top.
+    # The grille's guard on the bumper, as wide as the surround; two stays back to the surround's top.
     gz = NOSE_Z - 0.8
     ak.grille(add, m, tier, "grille", ak.rect("z", gz, (-BONNET_X, 1.1), (BONNET_X, BONNET_Y - 1.5)), "+z", 6)
     for side in (-1, 1):
@@ -572,7 +556,7 @@ def build_armour(m, tier):
         brackets = [(side * xx, y, windshield_at(y)) for xx, y in spots]
         slit = None if tier == "scrap" else ((side * 4.8, 15.2, windshield_at(15.2)), 4.0)
         ak.panel(add, m, tier, f"windshield{side}", outline, normal, gap=0.45, brackets=brackets, slit=slit)
-    # The bonnet's sides, over the louvres, under the cleaner's and the blower's pipes, behind the lamps' arms.
+    # The bonnet's sides, over the louvres, under the cleaner's pipe, behind the lamps' arms.
     for side in (-1, 1) if tier != "scrap" else (-1,):
         x = side * (BONNET_X + 0.15)
         ak.panel(add, m, tier, f"bonnet_side{side}", ak.rect("x", x, (2.6, COWL_Z + 1.0), (6.0, GRILLE_Z - 2.8)), "+x" if side > 0 else "-x")
@@ -737,7 +721,7 @@ def main():
     extras = {}
     for name, build in (("madbeep_mule_axles", lambda m: build_axles(m, False)), ("madbeep_mule_axles_lifted", lambda m: build_axles(m, True)),
                         ("madbeep_mule_cargo", build_cargo), ("madbeep_mule_bus", build_bus), ("madbeep_mule_turrets", build_turrets),
-                        ("madbeep_mule_v8", lambda m: build_engine(m, False)), ("madbeep_mule_v8turbo", lambda m: build_engine(m, True)),
+                        ("madbeep_mule_engine_v8", build_engine),
                         ("madbeep_mule_armour_scrap", lambda m: build_armour(m, "scrap")),
                         ("madbeep_mule_armour_plates", lambda m: build_armour(m, "plates"))):
         extra = join(name, build(m))
@@ -753,16 +737,16 @@ def main():
 
     if PREVIEW:
         # One preview per attachment (none, cargo, passengers, turrets) on the stock wheels, the bare one lifted on the off-road wheels, and one
-        # per armour tier (the scrap plates with the covered bed, the armour plates with the turrets and the blown V8).
+        # per armour tier (the scrap plates with the covered bed, the armour plates with the turrets and a V8).
         show_tints(m)
         render_setup()
         stock, offroad = wheels["madbeep_mule_wheel"], wheels["madbeep_mule_wheel_offroad"]
         twins = {stock: wheels["madbeep_mule_wheel_twin"], offroad: wheels["madbeep_mule_wheel_twin_offroad"]}
         for label, shown, wheel, lifted in (("", None, stock, False), ("-cargo", "madbeep_mule_cargo", stock, False),
                                             ("-bus", "madbeep_mule_bus", stock, False), ("-turrets", "madbeep_mule_turrets", stock, False),
-                                            ("-offroad", "madbeep_mule_v8turbo", offroad, True),
+                                            ("-offroad", "madbeep_mule_engine_v8", offroad, True),
                                             ("-scrap", ("madbeep_mule_armour_scrap", "madbeep_mule_cargo"), stock, False),
-                                            ("-plates", ("madbeep_mule_armour_plates", "madbeep_mule_turrets", "madbeep_mule_v8turbo"), stock, False)):
+                                            ("-plates", ("madbeep_mule_armour_plates", "madbeep_mule_turrets", "madbeep_mule_engine_v8"), stock, False)):
             for ob in [*wheels.values(), *extras.values()]:
                 ob.hide_render = True
             axles = extras["madbeep_mule_axles_lifted" if lifted else "madbeep_mule_axles"]

@@ -6,14 +6,26 @@ msgstr ""
 msgid "A big, slow propeller: the boat turns faster but is slower."
 msgstr "크고 느린 스크루: 배가 더 빨리 선회하지만 속도는 느려진다."
 
+msgid "A blower driven off the crank that forces more air in: more power, but it is heavy. An engine takes one."
+msgstr "크랭크로 구동되어 공기를 더 밀어 넣는 블로어: 출력이 오르지만 무겁다. 엔진당 하나."
+
 msgid "A coarse pitch: faster, but the boat turns slower."
 msgstr "피치가 큰 스크루: 더 빠르지만 배의 선회가 느려진다."
+
+msgid "A dynamo run off the engine. It costs power and weight and does nothing yet."
+msgstr "엔진으로 돌리는 발전기. 출력과 무게를 잡아먹지만 아직은 쓸모가 없다."
 
 msgid "A plain propeller."
 msgstr "평범한 스크루."
 
 msgid "A transfer case and shafts that drive every wheel: a better hold on loose ground and slopes."
 msgstr "모든 바퀴를 구동하는 트랜스퍼 케이스와 축: 무른 땅과 비탈에서 접지력이 좋아진다."
+
+msgid "A turbine for each bank: more power for little weight. An engine takes one."
+msgstr "뱅크마다 터빈 하나씩: 적은 무게로 출력이 오른다. 엔진당 하나."
+
+msgid "A turbine in the exhaust that forces more air in: more power for little weight. An engine takes one."
+msgstr "배기로 돌아 공기를 더 밀어 넣는 터빈: 적은 무게로 출력이 오른다. 엔진당 하나."
 
 msgid "AWD kit"
 msgstr "AWD 키트"
@@ -78,26 +90,11 @@ msgstr "벤치 가운데"
 msgid "Bench right"
 msgstr "벤치 오른쪽"
 
-msgid "Big-block V8"
-msgstr ""
-
-msgid "Blower twin"
-msgstr ""
-
-msgid "Blown 750"
-msgstr ""
-
-msgid "Blown V12"
-msgstr ""
-
-msgid "Blown ship diesel"
-msgstr ""
-
-msgid "Blown six"
-msgstr ""
-
 msgid "Bolted steel panels over the vital parts: 50% more health, and it takes a harder crash."
 msgstr "주요 부위에 볼트로 고정한 강철판: 체력 50% 증가, 더 강한 충돌을 견딘다."
+
+msgid "Boosts"
+msgstr "과급"
 
 msgid "Bow gunner"
 msgstr "사수 선수"
@@ -147,14 +144,14 @@ msgstr "카트"
 msgid "Cicada"
 msgstr "시케이다"
 
-msgid "Cicada components"
-msgstr "시케이다 부품"
-
 msgid "Cicada gas cells"
 msgstr "시케이다 가스 셀"
 
 msgid "Cicada tail fins"
 msgstr "시케이다 꼬리 날개"
+
+msgid "Cicada: components"
+msgstr "시케이다: 부품"
 
 msgid "Co-pilot"
 msgstr "부조종사"
@@ -165,14 +162,17 @@ msgstr "코드"
 msgid "Cod cargo net"
 msgstr "코드 화물망"
 
-msgid "Cod components"
-msgstr "코드 부품"
-
 msgid "Cod gun pedestal"
 msgstr "코드 포좌 받침대"
 
 msgid "Cod thwarts"
 msgstr "코드 노 젓는 자리"
+
+msgid "Cod: components"
+msgstr "코드: 부품"
+
+msgid "Cools what a turbo or a supercharger forces in: each of them gives half again as much. An engine takes one."
+msgstr "터보나 슈퍼차저가 밀어 넣는 공기를 식힌다: 각각의 효과가 1.5배가 된다. 엔진당 하나."
 
 msgid "Coxswain"
 msgstr "정장"
@@ -180,14 +180,14 @@ msgstr "정장"
 msgid "Crash tolerance"
 msgstr "충돌 내성"
 
+msgid "Cylinders bored out with bigger pistons: more power and a lighter block, but the vehicle has less health. An engine takes one."
+msgstr "실린더를 넓히고 더 큰 피스톤을 넣는다: 출력이 오르고 블록이 가벼워지지만 차량의 체력이 줄어든다. 엔진당 하나."
+
 msgid "Deep tread: far better on sand, ash and mud, a little less grip on hard floors, wider turns."
 msgstr "깊은 트레드: 모래, 재, 진흙에서 훨씬 낫지만 단단한 바닥에서는 접지력이 조금 떨어지고 회전 반경이 커진다."
 
 msgid "Dogfish"
 msgstr "도그피시"
-
-msgid "Dogfish components"
-msgstr "도그피시 부품"
 
 msgid "Dogfish crew cabin"
 msgstr "도그피시 승무원 선실"
@@ -203,6 +203,9 @@ msgstr "도그피시 3연장 포갑판"
 
 msgid "Dogfish twin gun deck"
 msgstr "도그피시 2연장 포갑판"
+
+msgid "Dogfish: components"
+msgstr "도그피시: 부품"
 
 msgid "Drive"
 msgstr "구동"
@@ -222,17 +225,38 @@ msgstr "듀공"
 msgid "Engine"
 msgstr "엔진"
 
+msgid "Engine components: heavy"
+msgstr "엔진 부품: 대형"
+
+msgid "Engine components: light"
+msgstr "엔진 부품: 경량"
+
+msgid "Engine components: medium"
+msgstr "엔진 부품: 중형"
+
+msgid "Engine power"
+msgstr "엔진 출력"
+
 msgid "Engine power cost"
 msgstr "엔진 출력 소모"
+
+msgid "Engine weight"
+msgstr "엔진 무게"
+
+msgid "Engines: heavy"
+msgstr "엔진: 대형"
+
+msgid "Engines: light"
+msgstr "엔진: 경량"
+
+msgid "Engines: medium"
+msgstr "엔진: 중형"
 
 msgid "Firefly"
 msgstr "파이어플라이"
 
 msgid "Firefly cargo net"
 msgstr "파이어플라이 화물망"
-
-msgid "Firefly components"
-msgstr "파이어플라이 부품"
 
 msgid "Firefly door gun"
 msgstr "파이어플라이 도어 건"
@@ -243,23 +267,26 @@ msgstr "파이어플라이 긴 블레이드"
 msgid "Firefly rotor blades"
 msgstr "파이어플라이 로터 블레이드"
 
-msgid "Flat twin 500"
+msgid "Firefly: components"
+msgstr "파이어플라이: 부품"
+
+msgid "Flat twin"
 msgstr ""
 
-msgid "Flat twin 750"
+msgid "Flat-four"
 msgstr ""
 
 msgid "Fly"
 msgstr "플라이"
-
-msgid "Fly components"
-msgstr "플라이 부품"
 
 msgid "Fly long blades"
 msgstr "플라이 긴 블레이드"
 
 msgid "Fly rotor blades"
 msgstr "플라이 로터 블레이드"
+
+msgid "Fly: components"
+msgstr "플라이: 부품"
 
 msgid "Fore bay"
 msgstr "전방 적재칸"
@@ -269,9 +296,6 @@ msgstr "폭스하운드"
 
 msgid "Foxhound cargo sidecar"
 msgstr "폭스하운드 화물 사이드카"
-
-msgid "Foxhound components"
-msgstr "폭스하운드 부품"
 
 msgid "Foxhound gun sidecar"
 msgstr "폭스하운드 포탑 사이드카"
@@ -294,6 +318,9 @@ msgstr "폭스하운드 사이드카"
 msgid "Foxhound stock forks"
 msgstr "폭스하운드 기본 포크"
 
+msgid "Foxhound: components"
+msgstr "폭스하운드: 부품"
+
 msgid "Front gunner"
 msgstr "사수 앞"
 
@@ -309,11 +336,11 @@ msgstr "가스 셀"
 msgid "Geep"
 msgstr "지프"
 
-msgid "Geep components"
-msgstr "지프 부품"
-
 msgid "Geep hardtop"
 msgstr "지프 하드톱"
+
+msgid "Geep: components"
+msgstr "지프: 부품"
 
 msgid "Goby"
 msgstr "고비"
@@ -324,11 +351,11 @@ msgstr "고비 벤치 좌석"
 msgid "Goby cargo crates"
 msgstr "고비 화물 상자"
 
-msgid "Goby components"
-msgstr "고비 부품"
-
 msgid "Goby turret mount"
 msgstr "고비 포탑 거치대"
+
+msgid "Goby: components"
+msgstr "고비: 부품"
 
 msgid "Gunner"
 msgstr "사수"
@@ -336,20 +363,32 @@ msgstr "사수"
 msgid "Health"
 msgstr "내구도"
 
-msgid "Heavy engines"
-msgstr "대형 엔진"
+msgid "Heavy auxiliary generator"
+msgstr "대형 보조 발전기"
+
+msgid "Heavy intercooler"
+msgstr "대형 인터쿨러"
+
+msgid "Heavy overbore kit"
+msgstr "대형 보어업 키트"
+
+msgid "Heavy performance injection"
+msgstr "대형 고성능 인젝션"
 
 msgid "Heavy plating kit"
 msgstr "중장갑판 키트"
+
+msgid "Heavy supercharger"
+msgstr "대형 슈퍼차저"
+
+msgid "Heavy twin turbo"
+msgstr "대형 트윈 터보"
 
 msgid "Helmsman"
 msgstr "조타수"
 
 msgid "Hog"
 msgstr "호그"
-
-msgid "Hog components"
-msgstr "호그 부품"
 
 msgid "Hog full track"
 msgstr "호그 전궤도"
@@ -363,8 +402,14 @@ msgstr "호그 반궤도"
 msgid "Hog troop cabin"
 msgstr "호그 병력 칸"
 
+msgid "Hog: components"
+msgstr "호그: 부품"
+
 msgid "Huge paddle tires that dig into anything loose and climb over a lot, but roll hard and turn wide."
 msgstr "무른 곳은 어디든 파고들고 많은 것을 넘어가는 거대한 패들 타이어. 하지만 구름 저항이 크고 크게 돈다."
+
+msgid "Inline-four"
+msgstr ""
 
 msgid "Kayak"
 msgstr "카약"
@@ -399,8 +444,23 @@ msgstr "양력"
 msgid "Lifted suspension"
 msgstr "리프트업 서스펜션"
 
-msgid "Light engines"
-msgstr "경량 엔진"
+msgid "Light auxiliary generator"
+msgstr "경량 보조 발전기"
+
+msgid "Light intercooler"
+msgstr "경량 인터쿨러"
+
+msgid "Light overbore kit"
+msgstr "경량 보어업 키트"
+
+msgid "Light performance injection"
+msgstr "경량 고성능 인젝션"
+
+msgid "Light supercharger"
+msgstr "경량 슈퍼차저"
+
+msgid "Light turbo"
+msgstr "경량 터보"
 
 msgid "Longer travel for rough ground: the vehicle rides higher and keeps its wheels down."
 msgstr "험지를 위한 더 긴 스트로크: 차체가 높아지고 바퀴가 땅에서 잘 떨어지지 않는다."
@@ -414,17 +474,29 @@ msgstr "감시병 오른쪽"
 msgid "Low-pressure tires that ride over sand and ash rather than through them, rolling a little harder."
 msgstr "모래와 재에 빠지지 않고 그 위를 달리는 저압 타이어. 구름 저항이 조금 크다."
 
-msgid "Marine diesel"
-msgstr ""
+msgid "Medium auxiliary generator"
+msgstr "중형 보조 발전기"
 
-msgid "Medium engines"
-msgstr "중형 엔진"
+msgid "Medium intercooler"
+msgstr "중형 인터쿨러"
 
 msgid "Medium off-road tires"
 msgstr "중형 오프로드 타이어"
 
+msgid "Medium overbore kit"
+msgstr "중형 보어업 키트"
+
+msgid "Medium performance injection"
+msgstr "중형 고성능 인젝션"
+
 msgid "Medium road tires"
 msgstr "중형 도로용 타이어"
+
+msgid "Medium supercharger"
+msgstr "중형 슈퍼차저"
+
+msgid "Medium twin turbo"
+msgstr "중형 트윈 터보"
 
 msgid "Middle"
 msgstr "가운데"
@@ -435,9 +507,6 @@ msgstr "사수 가운데"
 msgid "Mule"
 msgstr "뮬"
 
-msgid "Mule components"
-msgstr "뮬 부품"
-
 msgid "Mule covered bed"
 msgstr "뮬 덮개 적재함"
 
@@ -446,6 +515,9 @@ msgstr "뮬 포대"
 
 msgid "Mule passenger box"
 msgstr "뮬 승객 칸"
+
+msgid "Mule: components"
+msgstr "뮬: 부품"
 
 msgid "Navigator"
 msgstr "항법사"
@@ -498,14 +570,11 @@ msgstr "퓨마 벤치 좌석 2열"
 msgid "Puma cargo racks"
 msgstr "퓨마 화물 선반"
 
-msgid "Puma components"
-msgstr "퓨마 부품"
-
 msgid "Puma gun pedestal"
 msgstr "퓨마 포좌 받침대"
 
-msgid "Pump diesel"
-msgstr ""
+msgid "Puma: components"
+msgstr "퓨마: 부품"
 
 msgid "Push"
 msgstr "밀기"
@@ -516,14 +585,14 @@ msgstr "랫"
 msgid "Rat bench seat"
 msgstr "랫 벤치 좌석"
 
-msgid "Rat components"
-msgstr "랫 부품"
-
 msgid "Rat trunk"
 msgstr "랫 트렁크"
 
 msgid "Rat turret mount"
 msgstr "랫 포탑 거치대"
+
+msgid "Rat: components"
+msgstr "랫: 부품"
 
 msgid "Rattler single"
 msgstr ""
@@ -537,8 +606,8 @@ msgstr "왼쪽 뒤"
 msgid "Rear right"
 msgstr "오른쪽 뒤"
 
-msgid "Rebored inline-four"
-msgstr ""
+msgid "Reworked injection or carburettors that meter the fuel better: more power for nothing. An engine takes one."
+msgstr "연료를 더 잘 계량하도록 손본 인젝션이나 카뷰레터: 대가 없이 출력이 오른다. 엔진당 하나."
 
 msgid "Rickshaw"
 msgstr "릭샤"
@@ -546,11 +615,11 @@ msgstr "릭샤"
 msgid "Rickshaw cargo box"
 msgstr "릭샤 화물 상자"
 
-msgid "Rickshaw components"
-msgstr "릭샤 부품"
-
 msgid "Rickshaw passenger seat"
 msgstr "릭샤 승객석"
+
+msgid "Rickshaw: components"
+msgstr "릭샤: 부품"
 
 msgid "Rider"
 msgstr "라이더"
@@ -609,32 +678,17 @@ msgstr "5열 오른쪽"
 msgid "Salvaged plates welded over the worst gaps: 20% more health."
 msgstr "가장 큰 틈에 용접한 고철판: 체력 20% 증가."
 
-msgid "Salvaged six"
-msgstr ""
-
-msgid "Scrap V12"
-msgstr ""
-
-msgid "Scrap V6"
-msgstr ""
-
-msgid "Scrap flat-four"
-msgstr ""
-
-msgid "Scrap inline-four"
-msgstr ""
-
 msgid "Scrap plates kit"
 msgstr "고철 장갑판 키트"
 
 msgid "Second engine"
 msgstr "두 번째 엔진"
 
-msgid "Ship diesel"
-msgstr ""
-
 msgid "Side"
 msgstr "측면"
+
+msgid "Six"
+msgstr ""
 
 msgid "Small balloon tires"
 msgstr "소형 벌룬 타이어"
@@ -672,8 +726,8 @@ msgstr "서스펜션"
 msgid "Tail"
 msgstr "꼬리"
 
-msgid "Tank V12 diesel"
-msgstr ""
+msgid "The engine already has one of these."
+msgstr "엔진에 이미 하나 달려 있다."
 
 msgid "The longest travel and the highest ride, for the roughest ground. Only the bigger vehicles take it."
 msgstr "가장 긴 스트로크와 가장 높은 차체, 가장 험한 지형용. 큰 탈것에만 장착할 수 있다."
@@ -696,23 +750,11 @@ msgstr "노 젓는 자리 왼쪽"
 msgid "Thwart right"
 msgstr "노 젓는 자리 오른쪽"
 
-msgid "Tidewater V8"
-msgstr ""
-
 msgid "Track units in place of the wheels: they hold on any ground, but they are slow, hard to turn and take 30 kW of the engine's power."
 msgstr "바퀴 대신 궤도 유닛: 어떤 땅에서도 버티지만 느리고 잘 돌지 않으며 엔진 출력 30 kW를 잡아먹는다."
 
 msgid "Tracks kit"
 msgstr "궤도 키트"
-
-msgid "Truck V6"
-msgstr ""
-
-msgid "Turbo V8"
-msgstr ""
-
-msgid "Turbo inline-four"
-msgstr ""
 
 msgid "Turning"
 msgstr "선회"
@@ -723,14 +765,59 @@ msgstr "제자리 선회"
 msgid "Twin 2-stroke"
 msgstr ""
 
-msgid "Twin-blown V12"
+msgid "Upgrade 1"
+msgstr "강화 1"
+
+msgid "Upgrade 2"
+msgstr "강화 2"
+
+msgid "Upgrade 3"
+msgstr "강화 3"
+
+msgid "Upgrade 4"
+msgstr "강화 4"
+
+msgid "Upgrade slots"
+msgstr "강화 슬롯"
+
+msgid "V10"
 msgstr ""
 
 msgid "V10 diesel"
 msgstr ""
 
+msgid "V12"
+msgstr ""
+
+msgid "V12 diesel"
+msgstr ""
+
+msgid "V16"
+msgstr ""
+
+msgid "V16 diesel"
+msgstr ""
+
+msgid "V20"
+msgstr ""
+
+msgid "V20 diesel"
+msgstr ""
+
+msgid "V6"
+msgstr ""
+
 msgid "V6 diesel"
 msgstr ""
+
+msgid "V8"
+msgstr ""
+
+msgid "V8 diesel"
+msgstr ""
+
+msgid "Vehicle health"
+msgstr "차량 체력"
 
 msgid "Water drag"
 msgstr "수중 저항"

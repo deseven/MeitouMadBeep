@@ -41,19 +41,27 @@ public class CatalogueTests
         foreach (var c in s_components)
         {
             Assert.Null(c.Problem());
-            Assert.True(s_vehicles.Any(v => v.Slots.Any(s => s.Takes(c))), $"no slot takes {c.Id}");
+            Assert.True(Slots.Any(s => s.Takes(c)), $"no slot takes {c.Id}");
         }
     }
 
     /// <summary>
-    /// The picker's shared groups, each named after the slots its parts go into (the engines' after the bays' sizes); every other
-    /// part is in its vehicle's own group.
+    /// Every slot there is: the vehicles' own and the components' own (an engine's upgrade slots).
+    /// </summary>
+    static IEnumerable<SlotDefinition> Slots => s_vehicles.SelectMany(v => v.Slots).Concat(s_components.SelectMany(c => c.Slots));
+
+    static readonly string[] s_upgradeSlots = ["Upgrade 1", "Upgrade 2", "Upgrade 3", "Upgrade 4"];
+
+    /// <summary>
+    /// The picker's shared groups, each named after the slots its parts go into (the engines and their upgrades by tier); every
+    /// other part is in its vehicle's own group.
     /// </summary>
     static readonly Dictionary<string, string[]> s_sharedGroups = new()
     {
-        ["Light engines"] = ["Engine", "Second engine"], ["Medium engines"] = ["Engine", "Second engine"],
-        ["Heavy engines"] = ["Engine", "Second engine"], ["Wheels"] = ["Wheels"], ["Suspension"] = ["Suspension"],
-        ["Optional upgrades"] = ["Drive"], ["Propellers"] = ["Propeller"], ["Armor"] = ["Armor"],
+        ["Engines: light"] = ["Engine", "Second engine"], ["Engines: medium"] = ["Engine", "Second engine"],
+        ["Engines: heavy"] = ["Engine", "Second engine"], ["Engine components: light"] = s_upgradeSlots,
+        ["Engine components: medium"] = s_upgradeSlots, ["Engine components: heavy"] = s_upgradeSlots, ["Wheels"] = ["Wheels"],
+        ["Suspension"] = ["Suspension"], ["Optional upgrades"] = ["Drive"], ["Propellers"] = ["Propeller"], ["Armor"] = ["Armor"],
     };
 
     /// <summary>
@@ -73,13 +81,13 @@ public class CatalogueTests
             {
                 Assert.Equal([owner], takers);
                 Assert.Equal([owner], named);
-                Assert.Equal(owner + " components", group);
+                Assert.Equal(owner + ": components", group);
             }
             else
             {
                 Assert.True(named.Length == 0, $"the shared {c.Name} names a vehicle");
                 Assert.True(s_sharedGroups.ContainsKey(group), $"{c.Name} is in {group}");
-                foreach (var slot in s_vehicles.SelectMany(v => v.Slots).Where(s => s.Takes(c)))
+                foreach (var slot in Slots.Where(s => s.Takes(c)))
                     Assert.True(s_sharedGroups[group].Contains(slot.Name), $"{c.Name} ({group}) goes into the slot {slot.Name}");
             }
         }
@@ -155,6 +163,60 @@ public class CatalogueTests
     }
 
     /// <summary>
+    /// An engine's upgrade slots take its own tier's upgrades and no other tier's; an engine bay takes its tier's engines and the
+    /// smaller tiers'.
+    /// </summary>
+    [Fact]
+    public void EnginesAndTheirUpgradesGoByTier()
+    {
+        var engines = s_components.Where(c => c.Kind == Components.Engine).ToArray();
+        var upgrades = s_components.Where(c => c.Kind == Components.EngineUpgrade).ToArray();
+        foreach (var engine in engines)
+        {
+            var tier = Components.TierOf(engine);
+            Assert.Equal(tier switch { EngineTier.Light => 2, EngineTier.Medium => 3, _ => 4 }, engine.Slots.Count);
+            foreach (var upgrade in upgrades)
+                Assert.True(engine.Slots.All(s => s.Takes(upgrade) == (Components.UpgradeTier(upgrade) == tier)), $"{engine.Id} and {upgrade.Id}");
+        }
+
+        foreach (var bay in s_vehicles.SelectMany(v => v.Slots).Where(s => s.Kind == Components.Engine))
+        {
+            var tier = Components.TierOf(new ComponentDefinition("bay") { Kind = Components.Engine, Width = bay.Width, Height = bay.Height });
+            Assert.All(engines, e => Assert.Equal(Components.TierOf(e) <= tier, bay.Takes(e)));
+        }
+    }
+
+    /// <summary>
+    /// Every engine with its slots full (each upgrade it takes, the boosts with the intercooler, every one beside the others it
+    /// allows) still makes a sound vehicle of each vehicle that takes it, and an engine takes only one of most kinds.
+    /// </summary>
+    [Theory]
+    [MemberData(nameof(Vehicles))]
+    public void AVehicleIsSoundWithItsEnginesUpgraded(string id)
+    {
+        var vehicle = s_vehicles.Single(v => v.Id == id);
+        var stock = vehicle.Stocked;
+        foreach (var bay in vehicle.Slots.Where(s => s.Kind == Components.Engine))
+            foreach (var engine in s_components.Where(bay.Takes))
+            {
+                var made = stock.With(bay.Id, engine);
+                var takes = s_components.Where(u => engine.Slots[0].Takes(u)).ToArray();
+                foreach (var set in new[] { takes, takes.Reverse().ToArray() })
+                {
+                    var tuned = made;
+                    foreach (var (upgrade, i) in set.Take(engine.Slots.Count).Select((u, i) => (u, i)))
+                        tuned = tuned.With(SlotDefinition.FittedId(bay.Id, engine.Slots[i].Id), upgrade);
+                    string what = $"{id} with {engine.Id} upgraded";
+                    Assert.True(tuned.Problem() is null, $"{what}: {tuned.Problem()}");
+                    Assert.True(float.IsFinite(tuned.TopSpeed) && tuned.TopSpeed >= 0, $"{what}: a top speed of {tuned.TopSpeed}");
+                }
+
+                var once = made.With(SlotDefinition.FittedId(bay.Id, engine.Slots[0].Id), takes[0]);
+                Assert.NotNull(once.Refusal(SlotDefinition.FittedId(bay.Id, engine.Slots[1].Id), takes[0]));
+            }
+    }
+
+    /// <summary>
     /// Track units take more power than the Geep's stock four makes: it does not move on them, as the Puma on its V6 does.
     /// </summary>
     [Fact]
@@ -164,6 +226,22 @@ public class CatalogueTests
 
         Assert.True(Tracked(MadBeepMod.GeepId).Powerless);
         Assert.False(Tracked(MadBeepMod.PumaId).Powerless);
+    }
+
+    /// <summary>
+    /// A ground vehicle does not move on less than about 5 kW a tonne: the Hog not on a light twin but on the inline four, the
+    /// Dromedary not on a V8 diesel but on a V10 diesel; the stock vehicles all move (the speed table), and so does a buggy on any light engine.
+    /// </summary>
+    [Fact]
+    public void AGroundVehicleNeedsAnEngineForItsWeight()
+    {
+        VehicleDefinition On(string id, ComponentDefinition engine) => s_vehicles.Single(v => v.Id == id).Stocked.With("engine", engine);
+
+        Assert.True(On(MadBeepMod.HogId, Components.FlatTwin).Powerless);
+        Assert.False(On(MadBeepMod.HogId, Components.InlineFour).Powerless);
+        Assert.True(On(MadBeepMod.DromedaryId, Components.V8Diesel).Powerless);
+        Assert.False(On(MadBeepMod.DromedaryId, Components.V10Diesel).Powerless);
+        Assert.False(On(MadBeepMod.RatId, Components.RattlerSingle).Powerless);
     }
 
     /// <summary>
@@ -197,10 +275,11 @@ public class CatalogueTests
 
     /// <summary>
     /// The stock Firefly is a transport: it lifts its five seats filled. Its full kit (both door guns, the cargo and armour
-    /// plates) is more than the stock engine moves, and flies on a blown one.
+    /// plates) is more than the stock engine moves, and flies on a V12 with a twin turbo (a supercharger alone weighs too much); with
+    /// heavy plating instead of the plates it needs the twin turbo, the intercooler and the supercharger.
     /// </summary>
     [Fact]
-    public void TheStockFireflyLiftsItsCrewAndItsFullKitNeedsABlownEngine()
+    public void TheStockFireflyLiftsItsCrewAndItsFullKitNeedsATunedEngine()
     {
         var stock = s_vehicles.Single(v => v.Id == MadBeepMod.FireflyId).Stocked;
         Assert.Equal(5, stock.Seats.Count);
@@ -208,11 +287,13 @@ public class CatalogueTests
 
         var kitted = stock.With("left", Components.DoorGun).With("right", Components.DoorGun).With("bay", Components.LashedCargo).With("armour", Components.ArmourPlates);
         Assert.True(kitted.Powerless);
-        foreach (var engine in (ComponentDefinition[])[Components.BlownV12, Components.TwinBlownV12])
-        {
-            var blown = kitted.With("engine", engine);
-            Assert.False(blown.Powerless, engine.Id);
-            Assert.True(blown.Flight!.TakesOff(blown.Power.Watts, blown.Mass + Rider), engine.Id);
-        }
+        Assert.True(kitted.With("engine/upgrade-1", EngineUpgrades.HeavySupercharger).Powerless);
+        var tuned = kitted.With("engine/upgrade-1", EngineUpgrades.HeavyTwinTurbo);
+        Assert.False(tuned.Powerless);
+        Assert.True(tuned.Flight!.TakesOff(tuned.Power.Watts, tuned.Mass + Rider));
+
+        var heavy = tuned.With("armour", Components.HeavyPlating).With("engine/upgrade-2", EngineUpgrades.HeavyIntercooler);
+        Assert.True(heavy.Powerless);
+        Assert.False(heavy.With("engine/upgrade-3", EngineUpgrades.HeavySupercharger).Powerless);
     }
 }
