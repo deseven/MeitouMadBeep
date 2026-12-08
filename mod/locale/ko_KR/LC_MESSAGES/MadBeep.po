@@ -3,50 +3,23 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: ko_KR\n"
 
-msgid "10x10"
-msgstr ""
-
-msgid "2 seats"
-msgstr "좌석 2개"
-
-msgid "2 turrets"
-msgstr "포탑 2기"
-
-msgid "3 turrets"
-msgstr "포탑 3기"
-
-msgid "4 seats"
-msgstr "좌석 4개"
-
-msgid "4x4"
-msgstr ""
-
-msgid "6 seats"
-msgstr "좌석 6개"
-
-msgid "AWD"
-msgstr "사륜구동"
-
-msgid "Aft deck"
-msgstr "후갑판"
+msgid "Aft bay"
+msgstr "후방 적재칸"
 
 msgid "Armor"
 msgstr "장갑"
 
-msgid "Armour plates"
+msgid "Armor plates"
 msgstr "장갑판"
-
-msgid "Balloon tyres"
-msgstr "벌룬 타이어"
 
 msgid "Bandstand gunner"
 msgstr "사수 단상"
 
-msgid "Bare frame"
-msgstr "맨 프레임"
+msgid "Bay"
+msgstr "적재칸"
 
-msgid "Bare skin"
-msgstr "맨 외피"
+msgid "Bays"
+msgstr "적재칸"
 
 msgid "Bed front left"
 msgstr "적재함 왼쪽 앞"
@@ -87,6 +60,9 @@ msgstr "벤치 가운데"
 msgid "Bench right"
 msgstr "벤치 오른쪽"
 
+msgid "Bench seats"
+msgstr "벤치 좌석 2열"
+
 msgid "Big-block V8"
 msgstr ""
 
@@ -99,26 +75,20 @@ msgstr ""
 msgid "Blown V12"
 msgstr ""
 
+msgid "Blown ship diesel"
+msgstr ""
+
 msgid "Blown six"
 msgstr ""
 
 msgid "Bow gunner"
 msgstr "사수 선수"
 
-msgid "Bow propeller"
-msgstr "선수 프로펠러"
-
-msgid "Braced frame"
-msgstr "보강 프레임"
-
 msgid "Bridge left"
 msgstr "함교 왼쪽"
 
 msgid "Bridge right"
 msgstr "함교 오른쪽"
-
-msgid "Cabin"
-msgstr "캐빈"
 
 msgid "Cabin 1 left"
 msgstr "선실 1 왼쪽"
@@ -150,20 +120,11 @@ msgstr "선실 5 왼쪽"
 msgid "Cabin 5 right"
 msgstr "선실 5 오른쪽"
 
-msgid "Cargo"
-msgstr "화물"
-
 msgid "Cargo bay"
 msgstr "화물칸"
 
-msgid "Cargo boxes"
-msgstr "화물 상자"
-
 msgid "Cargo racks"
 msgstr "화물 선반"
-
-msgid "Carriage"
-msgstr "마차"
 
 msgid "Cart"
 msgstr "카트"
@@ -171,8 +132,11 @@ msgstr "카트"
 msgid "Cicada"
 msgstr "시케이다"
 
-msgid "Closed"
-msgstr "밀폐형"
+msgid "Cicada gas cells"
+msgstr "시케이다 가스 셀"
+
+msgid "Cicada tail fins"
+msgstr "시케이다 꼬리 날개"
 
 msgid "Co-pilot"
 msgstr "부조종사"
@@ -180,17 +144,26 @@ msgstr "부조종사"
 msgid "Cod"
 msgstr "코드"
 
-msgid "Covered bed"
-msgstr "덮개 적재함"
-
 msgid "Coxswain"
 msgstr "정장"
 
-msgid "Crew cabin"
-msgstr "승무원 선실"
-
 msgid "Dogfish"
 msgstr "도그피시"
+
+msgid "Dogfish crew cabin"
+msgstr "도그피시 승무원 선실"
+
+msgid "Dogfish deck benches"
+msgstr "도그피시 갑판 벤치"
+
+msgid "Dogfish deck cargo"
+msgstr "도그피시 갑판 화물"
+
+msgid "Dogfish triple gun deck"
+msgstr "도그피시 3연장 포갑판"
+
+msgid "Dogfish twin gun deck"
+msgstr "도그피시 2연장 포갑판"
 
 msgid "Drive"
 msgstr "구동"
@@ -200,6 +173,18 @@ msgstr "운전사"
 
 msgid "Dromedary"
 msgstr "드로메더리"
+
+msgid "Dromedary balloon tires"
+msgstr "드로메더리 벌룬 타이어"
+
+msgid "Dromedary heavy-duty springs"
+msgstr "드로메더리 강화 스프링"
+
+msgid "Dromedary springs"
+msgstr "드로메더리 스프링"
+
+msgid "Dromedary tires"
+msgstr "드로메더리 타이어"
 
 msgid "Dugong"
 msgstr "듀공"
@@ -213,26 +198,65 @@ msgstr "고속 스크루"
 msgid "Firefly"
 msgstr "파이어플라이"
 
+msgid "Firefly cargo net"
+msgstr "파이어플라이 화물망"
+
+msgid "Firefly door gun"
+msgstr "파이어플라이 도어 건"
+
+msgid "Firefly long blades"
+msgstr "파이어플라이 긴 블레이드"
+
+msgid "Firefly rotor blades"
+msgstr "파이어플라이 로터 블레이드"
+
 msgid "Flat twin 500"
 msgstr ""
 
 msgid "Flat twin 750"
 msgstr ""
 
-msgid "Flat-four"
-msgstr ""
-
 msgid "Fly"
 msgstr "플라이"
 
-msgid "Forecastle"
-msgstr "선수루"
+msgid "Fly frame bracing"
+msgstr "플라이 프레임 보강재"
+
+msgid "Fly long blades"
+msgstr "플라이 긴 블레이드"
+
+msgid "Fly rotor blades"
+msgstr "플라이 로터 블레이드"
+
+msgid "Fore bay"
+msgstr "전방 적재칸"
 
 msgid "Foxhound"
 msgstr "폭스하운드"
 
-msgid "Frame"
-msgstr "프레임"
+msgid "Foxhound cargo sidecar"
+msgstr "폭스하운드 화물 사이드카"
+
+msgid "Foxhound gun sidecar"
+msgstr "폭스하운드 포탑 사이드카"
+
+msgid "Foxhound knobby tires"
+msgstr "폭스하운드 블록 타이어"
+
+msgid "Foxhound long-travel forks"
+msgstr "폭스하운드 롱 트래블 포크"
+
+msgid "Foxhound off-road forks"
+msgstr "폭스하운드 오프로드 포크"
+
+msgid "Foxhound road tires"
+msgstr "폭스하운드 도로용 타이어"
+
+msgid "Foxhound sidecar"
+msgstr "폭스하운드 사이드카"
+
+msgid "Foxhound stock forks"
+msgstr "폭스하운드 기본 포크"
 
 msgid "Front gunner"
 msgstr "사수 앞"
@@ -243,35 +267,32 @@ msgstr "왼쪽 앞"
 msgid "Front right"
 msgstr "오른쪽 앞"
 
-msgid "Full track"
-msgstr "전궤도"
-
-msgid "Gas bag"
-msgstr "기낭"
+msgid "Gas cells"
+msgstr "가스 셀"
 
 msgid "Geep"
 msgstr "지프"
 
+msgid "Geep hardtop"
+msgstr "지프 하드톱"
+
+msgid "Geep scrap plates"
+msgstr "지프 고철 장갑판"
+
 msgid "Goby"
 msgstr "고비"
 
-msgid "Gun deck"
-msgstr "포좌 갑판"
-
-msgid "Gun platform"
-msgstr "포대"
+msgid "Gun tub"
+msgstr "포좌"
 
 msgid "Gunner"
 msgstr "사수"
 
-msgid "Half-track"
-msgstr "반궤도"
+msgid "Heavy engines"
+msgstr "대형 엔진"
 
 msgid "Heavy plating"
 msgstr "중장갑판"
-
-msgid "Heavy-duty"
-msgstr "대형"
 
 msgid "Helmsman"
 msgstr "조타수"
@@ -279,14 +300,32 @@ msgstr "조타수"
 msgid "Hog"
 msgstr "호그"
 
-msgid "Inline-four"
-msgstr ""
+msgid "Hog full track"
+msgstr "호그 전궤도"
+
+msgid "Hog gun deck"
+msgstr "호그 포좌 갑판"
+
+msgid "Hog half-track"
+msgstr "호그 반궤도"
+
+msgid "Hog troop cabin"
+msgstr "호그 병력 칸"
 
 msgid "Kayak"
 msgstr "카약"
 
-msgid "Knobby tires"
-msgstr "블록 타이어"
+msgid "Large fast screw"
+msgstr "대형 고속 스크루"
+
+msgid "Large stock screw"
+msgstr "대형 기본 스크루"
+
+msgid "Large tug screw"
+msgstr "대형 예인선 스크루"
+
+msgid "Leaf springs"
+msgstr "판스프링"
 
 msgid "Left gunner"
 msgstr "사수 왼쪽"
@@ -294,14 +333,11 @@ msgstr "사수 왼쪽"
 msgid "Left side"
 msgstr "왼쪽 측면"
 
-msgid "Lifted"
-msgstr "리프트"
+msgid "Light engines"
+msgstr "경량 엔진"
 
-msgid "Long blades"
-msgstr "긴 날개"
-
-msgid "Long-travel"
-msgstr "롱 스트로크"
+msgid "Long-travel springs"
+msgstr "롱 트래블 스프링"
 
 msgid "Lookout left"
 msgstr "감시병 왼쪽"
@@ -312,41 +348,56 @@ msgstr "감시병 오른쪽"
 msgid "Marine diesel"
 msgstr ""
 
+msgid "Medium engines"
+msgstr "중형 엔진"
+
 msgid "Middle"
 msgstr "가운데"
 
 msgid "Middle gunner"
 msgstr "사수 가운데"
 
-msgid "Monster"
-msgstr "몬스터"
+msgid "Monster tires"
+msgstr "몬스터 타이어"
 
 msgid "Mule"
 msgstr "뮬"
 
+msgid "Mule covered bed"
+msgstr "뮬 덮개 적재함"
+
+msgid "Mule gun platform"
+msgstr "뮬 포대"
+
+msgid "Mule off-road tires"
+msgstr "뮬 오프로드 타이어"
+
+msgid "Mule passenger box"
+msgstr "뮬 승객 칸"
+
+msgid "Mule tires"
+msgstr "뮬 타이어"
+
 msgid "Navigator"
 msgstr "항법사"
 
-msgid "None"
-msgstr "없음"
+msgid "Off-road leaf springs"
+msgstr "오프로드 판스프링"
 
-msgid "Off-road"
-msgstr "오프로드"
+msgid "Off-road springs"
+msgstr "오프로드 스프링"
 
-msgid "Open"
-msgstr "개방형"
+msgid "Off-road tires"
+msgstr "오프로드 타이어"
+
+msgid "Other parts"
+msgstr "기타 부품"
 
 msgid "Paddler"
 msgstr "노 젓는 사람"
 
 msgid "Passenger"
 msgstr "승객"
-
-msgid "Passenger box"
-msgstr "승객 칸"
-
-msgid "Patched bag"
-msgstr "기운 기낭"
 
 msgid "Pelican"
 msgstr "펠리컨"
@@ -355,6 +406,9 @@ msgid "Pilot"
 msgstr "조종사"
 
 msgid "Propeller"
+msgstr "프로펠러"
+
+msgid "Propellers"
 msgstr "프로펠러"
 
 msgid "Pull: back left"
@@ -378,12 +432,6 @@ msgstr ""
 msgid "Push"
 msgstr "밀기"
 
-msgid "Rider"
-msgstr "라이더"
-
-msgid "RWD"
-msgstr "후륜구동"
-
 msgid "Rat"
 msgstr "랫"
 
@@ -405,13 +453,31 @@ msgstr ""
 msgid "Rickshaw"
 msgstr "릭샤"
 
+msgid "Rickshaw cargo box"
+msgstr "릭샤 화물 상자"
+
+msgid "Rickshaw passenger seat"
+msgstr "릭샤 승객석"
+
+msgid "Rider"
+msgstr "라이더"
+
 msgid "Right gunner"
 msgstr "사수 오른쪽"
 
 msgid "Right side"
 msgstr "오른쪽 측면"
 
+msgid "Road tires"
+msgstr "도로용 타이어"
+
+msgid "Roof"
+msgstr "지붕"
+
 msgid "Rotor"
+msgstr "로터"
+
+msgid "Rotors"
 msgstr "로터"
 
 msgid "Row 1 left"
@@ -444,25 +510,13 @@ msgstr "5열 왼쪽"
 msgid "Row 5 right"
 msgstr "5열 오른쪽"
 
-msgid "Running gear"
-msgstr "주행 장치"
-
 msgid "Salvaged six"
 msgstr ""
-
-msgid "Sand paddles"
-msgstr "모래 패들"
 
 msgid "Scrap V12"
 msgstr ""
 
 msgid "Scrap V6"
-msgstr ""
-
-msgid "Scrap blades"
-msgstr "고철 날개"
-
-msgid "Scrap diesel"
 msgstr ""
 
 msgid "Scrap flat-four"
@@ -471,41 +525,44 @@ msgstr ""
 msgid "Scrap inline-four"
 msgstr ""
 
-msgid "Scrap plates"
-msgstr "고철 장갑판"
-
-msgid "Scrap twin"
-msgstr ""
-
-msgid "Seat"
-msgstr "좌석"
+msgid "Second engine"
+msgstr "두 번째 엔진"
 
 msgid "Ship diesel"
 msgstr ""
 
-msgid "Side cells"
-msgstr "측면 가스 셀"
+msgid "Side"
+msgstr "측면"
 
-msgid "Sidecar"
-msgstr "사이드카"
+msgid "Sides"
+msgstr "측면"
 
-msgid "Steering"
-msgstr "조향"
+msgid "Small bench seat"
+msgstr "소형 벤치 좌석"
+
+msgid "Small trunk"
+msgstr "소형 트렁크"
+
+msgid "Small turret mount"
+msgstr "소형 포탑 거치대"
 
 msgid "Stern gunner"
 msgstr "사수 선미"
 
-msgid "Stock"
-msgstr "기본"
+msgid "Stock screw"
+msgstr "기본 스크루"
+
+msgid "Stock springs"
+msgstr "기본 스프링"
 
 msgid "Suspension"
 msgstr "서스펜션"
 
-msgid "Swapped V6"
-msgstr ""
+msgid "Tail"
+msgstr "꼬리"
 
-msgid "Tail fins"
-msgstr "꼬리 날개"
+msgid "Tank V12 diesel"
+msgstr ""
 
 msgid "Thumper single"
 msgstr ""
@@ -519,20 +576,14 @@ msgstr "노 젓는 자리 오른쪽"
 msgid "Tidewater V8"
 msgstr ""
 
-msgid "Tires"
-msgstr "타이어"
+msgid "Track units"
+msgstr "궤도 유닛"
 
-msgid "Tracks"
-msgstr "궤도"
+msgid "Transfer case"
+msgstr "트랜스퍼 케이스"
 
-msgid "Troop cabin"
-msgstr "병력 칸"
-
-msgid "Truck diesel"
+msgid "Truck V6"
 msgstr ""
-
-msgid "Trunk"
-msgstr "트렁크"
 
 msgid "Tug screw"
 msgstr "예인용 스크루"
@@ -540,25 +591,10 @@ msgstr "예인용 스크루"
 msgid "Turbo V8"
 msgstr ""
 
-msgid "Turbo four"
-msgstr ""
-
 msgid "Turbo inline-four"
 msgstr ""
 
-msgid "Turret"
-msgstr "포탑"
-
 msgid "Twin 2-stroke"
-msgstr ""
-
-msgid "Twin diesel"
-msgstr ""
-
-msgid "Twin marine"
-msgstr ""
-
-msgid "Twin ship diesel"
 msgstr ""
 
 msgid "Twin-blown V12"
@@ -570,5 +606,5 @@ msgstr ""
 msgid "V6 diesel"
 msgstr ""
 
-msgid "V8 diesel"
-msgstr ""
+msgid "Wheels"
+msgstr "바퀴"

@@ -2,7 +2,7 @@
 raised foredeck with a lantern on a post, a steel console with a bare windshield frame on the driver's side, a bench for two behind it, a
 scrap engine clamped on the transom with its pipe turned up and back.
 
-    KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python build_goby.py -- <textures dir> <out dir> [--preview <png>]
+    KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python build_goby.py -- <textures dir> <out dir> [--preview <png>] [--picture <png>]
 
 Drawn with boatkit (the game's building textures tiled, ambient occlusion and grime in the vertex colours). Writes madbeep_goby_body.mesh,
 the attachments' madbeep_goby_seats.mesh (a second bench ahead of the console) and madbeep_goby_cargo.mesh (crates on the floor and the
@@ -17,7 +17,8 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from blendkit import OUT_DIR, PREVIEW, bake_vertex_ao, box, cylinder, export_tiled, hull, join, reset, torus, tube, write_tiled_materials
+from blendkit import (OUT_DIR, PICTURE, PREVIEW, bake_vertex_ao, box, cylinder, export_tiled, hull, join, picture, reset, torus, tube,
+                      write_tiled_materials)
 from boatkit import Hull, bench, crate, ease, lantern, materials, propeller, render, render_setup, show_tints, views
 
 STERN, BOW, HALF, BOTTOM, WATER = -27.5, 27.5, 9.0, -3.0, -1.5
@@ -171,6 +172,9 @@ def main():
         bake_vertex_ao(ob)
         used += export_tiled(ob, prefix, os.path.join(OUT_DIR, f"madbeep_goby_{name}.mesh"), grime)
     write_tiled_materials(os.path.join(OUT_DIR, "madbeep_goby.material"), prefix, used, OUT_DIR)
+
+    if PICTURE:
+        picture([objects["body"]], PICTURE)
 
     if PREVIEW:
         show_tints(m)

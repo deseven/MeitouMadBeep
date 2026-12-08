@@ -11,22 +11,22 @@ public sealed partial class MadBeepMod
     /// deck, a turret node in each facing out and one at each bow corner facing ahead; the helmsman sits alone in the wheelhouse on a tall
     /// tower at the stern (a body box), a stack up each of its back corners. A 9 by 14 m ramp across the bow is stowed under the deck behind
     /// a gate: it slides out and tilts down to the shore the barge has run onto, or to 1 m under the water afloat
-    /// (art/build_dugong.py makes the meshes). No lamps yet. A 120 t hull; its engine and screw are picked
-    /// (<see cref="VehicleParts.Dugong"/>: the twin diesels make it 126 t, 400 kW, 10 km/h).
+    /// (art/build_dugong.py makes the meshes). No lamps yet. A 121.7 t hull that needs an engine and a screw
+    /// (<see cref="DugongSlots"/>: its two stock pump diesels and its screw make it 126 t, 500 kW, 10 km/h).
     /// </summary>
     static VehicleDefinition Dugong(string id, string name) => new(id)
     {
         Name = name,
         Medium = VehicleMedium.Water,
         Size = new Vector3(120, 32, 400),
-        Mass = 120000,
+        Mass = 121700,
         // A crew and a few vehicles; a full deck sits it deeper.
         DesignLoad = 8000,
         Health = 6000,
         CentreOfMass = new Vector3(0, -10, 0),
-        Power = VehiclePower.Engine(400000),
-        TopSpeed = 10 / 0.36f,
-        Hull = new WaterHull { Draft = 16, Drag = 1600, SideDrag = 30, TurnRate = 0.15f, Beaches = true, Class = HullClass.Carrier },
+        Power = VehiclePower.Engine(0),
+        // A pontoon pushed through the water: two pump diesels make 10 km/h.
+        Hull = new WaterHull { Draft = 16, Drag = 2320, SideDrag = 30, TurnRate = 0.15f, Beaches = true, Class = HullClass.Carrier },
         // Its screws astern: slow to stop.
         Braking = 5,
         Parts = [new VehiclePart("madbeep_dugong_body.mesh")],
@@ -40,7 +40,6 @@ public sealed partial class MadBeepMod
         },
         Deck = new DeckDefinition(new Vector2(-54, -196), new Vector2(54, 196), 16) { Pockets = DugongPockets() },
         Mounts = DugongMounts(),
-        EngineSound = new EngineSoundDefinition(380, 1300) { Kind = EngineKind.Diesel, VolumeDb = 7, Reach = 3500 },
         // A big ship's horn: one very low note, heard far.
         Horn = new HornDefinition { Pitch = 85, Interval = 1, Harmonics = 18, VolumeDb = 7, Reach = 5000 },
         // The stacks up the tower's back corners, up and back (art/build_dugong.py): a ship's thick smoke.
@@ -48,11 +47,35 @@ public sealed partial class MadBeepMod
         // The engine's house under the tower, at the deck's stern edge.
         WreckFire = new Vector3(0, 17, -168),
         WreckFireSize = 45,
-        Options = VehicleParts.Dugong(),
         // The helmsman's chair in the wheelhouse (its floor at y 40, the chair's middle at z -183.5); he gets out onto the deck before the
         // tower's door.
         Seats = [new SeatDefinition(new Vector3(0, 40, -185)) { Name = "Helmsman", Driver = true, Side = -1, Exit = new Vector3(0, 16, -160) }],
+        Slots = DugongSlots(),
     };
+
+    /// <summary>
+    /// The Dugong's slots: two engines' places in the house under the tower (the ships' bay; it needs the first, and a new one
+    /// has both) and its screw.
+    /// </summary>
+    static SlotDefinition[] DugongSlots() =>
+    [
+        new SlotDefinition("engine")
+        {
+            Name = "Engine", Kind = Components.Engine, Width = 12, Height = 20, Required = true, Stock = Components.PumpDiesel,
+            Mount = new Vector3(-20, 17, -168), Point = OnTop("dugong", -25, -150), Box = OnTop("dugong", -177.3f, 87), Draws = false,
+            Fit = (d, _) => Voiced(d, 7, 3500),
+        },
+        new SlotDefinition("engine2")
+        {
+            Name = "Second engine", Kind = Components.Engine, Width = 12, Height = 20, Stock = Components.PumpDiesel,
+            Mount = new Vector3(20, 17, -168), Point = OnTop("dugong", 25, -150), Box = OnTop("dugong", 177.3f, -65.5f), Draws = false,
+        },
+        new SlotDefinition("screw")
+        {
+            Name = "Propeller", Kind = Components.Propeller, Width = 8, Height = 8, Required = true, Stock = Components.LargeStockScrew,
+            Mount = new Vector3(0, -12, -200), Point = OnTop("dugong", 0, -205), Box = OnTop("dugong", -150.5f, -146.1f), Draws = false,
+        },
+    ];
 
     static readonly float[] DugongPocketZ = [-150, -90, -30, 30, 90];
 
@@ -80,20 +103,5 @@ public sealed partial class MadBeepMod
         }),
         new VehicleMount(new Vector3(50, 16, 188), 0),
         new VehicleMount(new Vector3(-50, 16, 188), 0),
-    ];
-}
-
-static partial class VehicleParts
-{
-    /// <summary>
-    /// The Dugong's: twin diesels, a ship's diesel or two of them; a stock, fast or tug screw.
-    /// </summary>
-    public static OptionSlot[] Dugong() =>
-    [
-        Slot("engine", "Engine",
-            Engine("twin", "Twin diesel", 400, 10, 6000, 380, 1300, EngineKind.Diesel),
-            Engine("ship", "Ship diesel", 650, 12, 9000, 320, 1100, EngineKind.Diesel, louder: 2),
-            Engine("twinship", "Twin ship diesel", 900, 13.5f, 14000, 320, 1100, EngineKind.Diesel, louder: 3)),
-        Screws(kg: 800),
     ];
 }

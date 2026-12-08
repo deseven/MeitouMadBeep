@@ -2,7 +2,7 @@
 straw-mat canopy on posts amidships over a thwart for two, a helmsman's deck at the stern with a scrap engine on a pivot driving a long
 shaft over the transom (a long-tail), a lantern on a bamboo pole at the bow, a sculling oar lashed along the side.
 
-    KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python build_cod.py -- <textures dir> <out dir> [--preview <png>]
+    KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python build_cod.py -- <textures dir> <out dir> [--preview <png>] [--picture <png>]
 
 Drawn with boatkit (the game's building textures tiled, ambient occlusion and grime in the vertex colours). Writes madbeep_cod_body.mesh,
 the attachments' madbeep_cod_seats.mesh (two thwarts ahead of the canopy), madbeep_cod_cargo.mesh (crates, sacks and baskets under a net) and
@@ -19,7 +19,8 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from blendkit import OUT_DIR, PREVIEW, bake_vertex_ao, box, cylinder, export_tiled, hull, join, reset, torus, tube, write_tiled_materials
+from blendkit import (OUT_DIR, PICTURE, PREVIEW, bake_vertex_ao, box, cylinder, export_tiled, hull, join, picture, reset, torus, tube,
+                      write_tiled_materials)
 from boatkit import Hull, bench, crate, ease, lantern, materials, propeller, render, render_setup, show_tints, views
 
 STERN, BOW, BOTTOM, WATER = -45.0, 45.0, -4.0, -0.5
@@ -238,6 +239,9 @@ def main():
         bake_vertex_ao(ob)
         used += export_tiled(ob, prefix, os.path.join(OUT_DIR, f"madbeep_cod_{name}.mesh"), grime)
     write_tiled_materials(os.path.join(OUT_DIR, "madbeep_cod.material"), prefix, used, OUT_DIR)
+
+    if PICTURE:
+        picture([objects["body"]], PICTURE)
 
     if PREVIEW:
         show_tints(m)

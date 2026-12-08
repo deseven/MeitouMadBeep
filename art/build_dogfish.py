@@ -3,7 +3,7 @@ smaller and simpler, patched from scrap. A raised forecastle, the bridge at its 
 either side, a searchlight and a mast with lanterns on its roof), the engine casing and a raked funnel behind it, a low main deck aft.
 Two attachment points: the main deck aft and the forecastle.
 
-    KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python build_dogfish.py -- <textures dir> <out dir> [--preview <png>]
+    KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python build_dogfish.py -- <textures dir> <out dir> [--preview <png>] [--picture <png>]
 
 Drawn with boatkit (the game's building textures tiled, ambient occlusion and grime in the vertex colours). Writes madbeep_dogfish_body.mesh,
 the aft point's madbeep_dogfish_aft_cabin.mesh (a crew cabin of ten seats), madbeep_dogfish_aft_cargo.mesh (crates and drums under a derrick)
@@ -21,7 +21,8 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from blendkit import OUT_DIR, PREVIEW, bake_vertex_ao, box, cylinder, export_tiled, hull, join, reset, torus, tube, write_tiled_materials
+from blendkit import (OUT_DIR, PICTURE, PREVIEW, bake_vertex_ao, box, cylinder, export_tiled, hull, join, picture, reset, torus, tube,
+                      write_tiled_materials)
 from boatkit import (Hull, bench, crate, ease, fender, headlamp, house, lantern, materials, propeller, rails, render, render_setup, show_tints,
                      stool, turret_tub, views)
 
@@ -341,6 +342,9 @@ def main():
         bake_vertex_ao(ob)
         used += export_tiled(ob, prefix, os.path.join(OUT_DIR, f"madbeep_dogfish_{name}.mesh"), grime)
     write_tiled_materials(os.path.join(OUT_DIR, "madbeep_dogfish.material"), prefix, used, OUT_DIR)
+
+    if PICTURE:
+        picture([objects["body"]], PICTURE)
 
     if PREVIEW:
         show_tints(m)

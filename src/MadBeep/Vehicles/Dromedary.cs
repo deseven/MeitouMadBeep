@@ -6,10 +6,9 @@ namespace MadBeep;
 public sealed partial class MadBeepMod
 {
     /// <summary>
-    /// The Dromedary, a land barge: a 10 by 30 m flat-bed hull (its physics box 100 by 20 by 300), a 37 t chassis on five pairs of 1.3 m wheels,
-    /// all driven, the front two pairs steering; slow to get going and to stop; its engine, drive, suspension and
-    /// tyres are picked
-    /// (<see cref="VehicleParts.Dromedary"/>). A fenced deck at y 10 with a fenced pocket over each wheel, the driver's cabin at the
+    /// The Dromedary, a land barge: a 10 by 30 m flat-bed hull (its physics box 100 by 20 by 300), a 33 t chassis on five pairs of 1.3 m wheels,
+    /// all driven, the front two pairs steering; slow to get going and to stop. It needs an engine, springs and tyres
+    /// (<see cref="DromedarySlots"/>: its stock pump diesel, Dromedary springs and Dromedary tires make it 39 t, 250 kW, 25 km/h). A fenced deck at y 10 with a fenced pocket over each wheel, the driver's cabin at the
     /// front in the middle (a body box of its own) and a 9.2 by 13.8 m ramp across the whole stern, stowed under the deck: it slides out and tilts to the ground (about 15
     /// degrees on flat ground, the hull kneeling) behind a gate that closes the stern while it is stowed
     /// (art/build_dromedary.py makes the meshes). Twelve turret nodes: one in each wheel's pocket near its outer edge facing out, and one either side
@@ -20,7 +19,7 @@ public sealed partial class MadBeepMod
     {
         Name = name,
         Size = new Vector3(100, 20, 300),
-        Mass = 37000,
+        Mass = 33000,
         // A crew and some cargo; a full deck sits it lower.
         DesignLoad = 2000,
         Health = 4000,
@@ -28,6 +27,9 @@ public sealed partial class MadBeepMod
         // Slow to stop for its 40 t, yet enough to hold it on the slopes it climbs (the brakes hold against gravity only up to their force).
         Braking = 40,
         Impacts = Impacts,
+        Power = VehiclePower.Engine(0),
+        // A 40 t hull on ten wheels: 25 km/h on the pump diesel.
+        Resistance = 41.2f,
         MaxSteer = 0.35f,
         Parts = [new VehiclePart("madbeep_dromedary_body.mesh")],
         Wheels = DromedaryWheels(),
@@ -44,8 +46,6 @@ public sealed partial class MadBeepMod
         },
         Deck = new DeckDefinition(new Vector2(-46, -146), new Vector2(46, 146), 10) { Pockets = DromedaryPockets() },
         Mounts = DromedaryMounts(),
-        // A 40 t hull's big diesel: louder, heard 300 m off.
-        EngineSound = new EngineSoundDefinition(650, 2200) { Kind = EngineKind.Diesel, VolumeDb = 6, Reach = 3000 },
         // A ship's horn: one low, brassy note, heard far.
         Horn = new HornDefinition { Pitch = 110, Interval = 1, Harmonics = 16, VolumeDb = 6, Reach = 4000 },
         // The two stacks at the cabin's back corners, their tops turned back (art/build_dromedary.py).
@@ -55,10 +55,42 @@ public sealed partial class MadBeepMod
         // Over the wheelhouse roof's back between the stacks.
         WreckFire = new Vector3(0, 42, 116),
         WreckFireSize = 40,
-        Options = VehicleParts.Dromedary(),
         // The driver's chair in the cabin, its door at the back; the clip puts the hips 4.5 above and 1.5 ahead of the feet.
         Seats = [new SeatDefinition(new Vector3(0, 10, 130)) { Name = "Driver", Driver = true, Side = -1, Exit = new Vector3(0, 10, 100) }],
+        Slots = DromedarySlots(),
     };
+
+    /// <summary>
+    /// The Dromedary's slots, all three needed: its engine (the ships' bay, under the wheelhouse: a 40 t hull's big diesel, louder
+    /// and heard 300 m off; the bigger ones show behind the cabin), its springs and its ten tyres (all five axles driven: fewer
+    /// could not move its mass).
+    /// </summary>
+    static SlotDefinition[] DromedarySlots()
+    {
+        var engine = new Vector3(0, 20, 110);
+        const string ship = "madbeep_dromedary_engine_ship.mesh";
+        return
+        [
+            new SlotDefinition("engine")
+            {
+                Name = "Engine", Kind = Components.Engine, Width = 12, Height = 20, Required = true, Stock = Components.PumpDiesel,
+                Mount = engine, Point = OnTop("dromedary", 0, 95), Box = OnTop("dromedary", -149.3f, 95),
+                Adapt = Shown(engine, (Components.MarineDiesel, "madbeep_dromedary_engine_twin.mesh"), (Components.ShipDiesel, ship), (Components.BlownShipDiesel, ship)),
+                Fit = (d, _) => Voiced(d, 6, 3000),
+            },
+            new SlotDefinition("suspension")
+            {
+                Name = "Suspension", Kind = Components.Suspension, Width = 12, Height = 6, Required = true, Stock = Components.BargeSprings,
+                Mount = new Vector3(0, -12.5f, 0), Point = OnTop("dromedary", -56, 0), Box = OnTop("dromedary", -149.3f, -73.1f), Draws = false, Empty = SlotDefinition.NoWheels,
+            },
+            new SlotDefinition("tyres")
+            {
+                Name = "Wheels", Kind = Components.Tyres, Width = 12, Height = 12, Required = true, Stock = Components.BargeTyres,
+                Mount = new Vector3(56, -10, -60), Point = OnTop("dromedary", 56, -60), Box = OnTop("dromedary", 149.3f, -60), Draws = false, Empty = SlotDefinition.NoWheels,
+                Fit = (d, tyres) => tyres.Mesh is not { } mesh ? d : d with { Wheels = [.. d.Wheels.Select(w => w with { Mesh = mesh })] },
+            },
+        ];
+    }
 
     static readonly float[] DromedaryAxles = [120, 60, 0, -60, -120];
 
@@ -108,28 +140,4 @@ public sealed partial class MadBeepMod
 
         return [.. wheels];
     }
-}
-
-static partial class VehicleParts
-{
-    /// <summary>
-    /// The Dromedary's: a pump diesel, a twin diesel or a ship's diesel (a 40 t hull's: a heavy truck's power, not the old test value); all five
-    /// axles driven (10x10 only); stock or
-    /// heavy-duty suspension; stock or balloon tyres.
-    /// </summary>
-    public static OptionSlot[] Dromedary() =>
-    [
-        Slot("engine", "Engine",
-            Engine("pump", "Pump diesel", 250, 25, 2000, 650, 2200, EngineKind.Diesel),
-            Engine("twin", "Twin diesel", 400, 32, 3000, 600, 2100, EngineKind.Diesel, part: "madbeep_dromedary_engine_twin.mesh"),
-            Engine("ship", "Ship diesel", 600, 40, 4500, 400, 1400, EngineKind.Diesel, louder: 3, part: "madbeep_dromedary_engine_ship.mesh")),
-        // Truck wheel formulas (wheels x driven wheels): all five axles (fewer could not move its mass).
-        Slot("drive", "Drive", Drive("10x10", "10x10", _ => true)),
-        Slot("suspension", "Suspension",
-            Suspension("stock", "Stock", 0.6f),
-            Suspension("heavy", "Heavy-duty", 1)),
-        Slot("tyres", "Tires",
-            Tyres("stock", "Stock"),
-            Tyres("balloon", "Balloon tyres", Balloon, kg: 600, steer: 0.85f, mesh: "madbeep_dromedary_wheel_balloon.mesh")),
-    ];
 }

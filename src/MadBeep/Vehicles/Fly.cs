@@ -10,51 +10,77 @@ public sealed partial class MadBeepMod
     /// physics box 16 by 16 by 78, and its rotor's sweep as a thin box) under a three-bladed rotor of 4.2 m radius whose hub stands at
     /// (0, 14, 13), a small rotor at the end of its tail boom; the pilot sits in the open at the front, the engine behind under the mast.
     /// It stands on four small wheels: two main ones beside the engine, one at the nose and one under the boom (art/build_fly.py makes its
-    /// meshes). Light and fragile: a 330 kg frame of 250 health that a hard knock breaks, and its pilot is not held in. Its engine, rotor
-    /// and frame are picked (<see cref="VehicleParts.Fly"/>: the scrap flat-four makes it 420 kg, 70 kW, 80 km/h, climbing about 2 m/s
-    /// with its pilot). No inventory, no attachments.
+    /// meshes). Light and fragile: a 295 kg frame of 250 health that a hard knock breaks, and its pilot is not held in. It needs an
+    /// engine and a rotor (<see cref="FlySlots"/>: its stock flat-four and Fly rotor blades make it 420 kg, 70 kW, 80 km/h, climbing about
+    /// 2 m/s with its pilot), and takes a frame's bracing. No inventory.
     /// </summary>
     static VehicleDefinition Fly(string id, string name) => new(id)
     {
         Name = name,
         Medium = VehicleMedium.Air,
         Size = new Vector3(16, 16, 78),
-        Mass = 330,
+        Mass = 295,
         DesignLoad = OneRider,
         Health = 250,
         // Where its four wheels carry alike, so it stands level.
         CentreOfMass = new Vector3(0, -2, 8.75f),
-        Power = VehiclePower.Engine(70000),
-        TopSpeed = 80 / 0.36f,
+        Power = VehiclePower.Engine(0),
+        // What hovering leaves of the flat-four's power gives it 80 km/h with its pilot.
+        Resistance = 0.1075f,
         // An open lattice's drag: it leans about 10 degrees at its stock top speed.
         Drag = 0.18f,
         Parts = [new VehiclePart("madbeep_fly_body.mesh")],
         Wheels = FlyWheels(),
-        Boxes = [FlySweep(FlyRotor)],
         // The cushion's top at y -3, its middle at z 23: the sitting clip's hips 4.5 above and 1.5 ahead of the feet.
         Seats = [new SeatDefinition(new Vector3(0, -7.5f, 21.5f)) { Name = "Pilot", Driver = true, Side = -1, Secured = false }],
         Flight = new FlightDefinition
         {
             RotorRadius = FlyRotor,
             Hub = FlyHub,
-            Rotors =
-            [
-                new RotorDefinition("madbeep_fly_rotor.mesh", FlyHub, Vector3.UnitY) { Rpm = 260, Blades = 3 },
-                new RotorDefinition("madbeep_fly_tailrotor.mesh", new Vector3(2, 9, -36), Vector3.UnitX) { Rpm = 1300, Blades = 2 },
-            ],
+            // The lifting rotor is a component (FlySlots): without one only the tail rotor is there.
+            Rotors = [new RotorDefinition("madbeep_fly_tailrotor.mesh", new Vector3(2, 9, -36), Vector3.UnitX) { Rpm = 1300, Blades = 2 }],
             Sound = new RotorSoundDefinition { Blades = 3, Rpm = 260 },
         },
         // No frame to take a knock: a hard landing counts in full, a 6 m/s blow past the harmless breaks it, and its pilot feels it all.
         Crashes = new CrashDefinition { VerticalShare = 1, BreakSpeed = 6, RiderFullG = 15, RiderBlunt = 120 },
-        EngineSound = new EngineSoundDefinition(900, 2700) { Kind = EngineKind.Inline4, Reach = 1500 },
         Horn = null,
         // The pipe's end beside the engine, back, out and up a little (art/build_fly.py).
         Exhausts = [new ExhaustPipe(new Vector3(3.5f, 1, 0), new Vector3(1, 0.3f, -1))],
         // On the engine's air filter (art/build_fly.py).
         WreckFire = new Vector3(0, -1.2f, 5),
         WreckFireSize = 8,
-        Options = VehicleParts.Fly(),
+        Slots = FlySlots(),
     };
+
+    /// <summary>
+    /// The Fly's slots: its engine (the fours' bay: only the aero engines lift it; the engine under the mast is part of the
+    /// frame's mesh) and its rotor, both needed, the rotor drawn turning on its hub with its sweep as a solid box (the last of the
+    /// boxes), and a place for a frame's bracing.
+    /// </summary>
+    static SlotDefinition[] FlySlots() =>
+    [
+        new SlotDefinition("engine")
+        {
+            Name = "Engine", Kind = Components.Engine, Width = 6, Height = 4, Required = true, Stock = Components.FlatFour,
+            Mount = new Vector3(0, -1.2f, 5), Point = OnTop("fly", 0, 2), Box = OnTop("fly", 55.4f, -4.6f), Draws = false,
+            Fit = (d, _) => Voiced(d, 0, 1500),
+        },
+        new SlotDefinition("rotor")
+        {
+            Name = "Rotor", Kind = Components.Rotor, Width = 8, Height = 2, Required = true, Stock = Components.ScrapBlades,
+            Mount = FlyHub, Point = OnTop("fly", FlyHub.X, FlyHub.Z + 5), Box = OnTop("fly", 59, 18), Draws = false,
+            Fit = (d, blades) => d.Flight is not { } flight || blades.Mesh is not { } mesh ? d : d with
+            {
+                Boxes = [.. d.Boxes, FlySweep(flight.RotorRadius)],
+                Flight = flight with { Rotors = [new RotorDefinition(mesh, FlyHub, Vector3.UnitY) { Rpm = 260, Blades = 3 }, .. flight.Rotors] },
+            },
+        },
+        new SlotDefinition("frame")
+        {
+            Name = "Armor", Kind = Components.Frame, Width = 4, Height = 6, Point = OnTop("fly", 0, -16), Box = OnTop("fly", -51.9f, -16),
+            Adapt = Fitted((Components.Bracing, [new("madbeep_fly_bracing.mesh")], null)),
+        },
+    ];
 
     internal static readonly Vector3 FlyHub = new(0, 14, 13);
 
@@ -78,36 +104,4 @@ public sealed partial class MadBeepMod
 
         return [Leg(11, -8, 11, 2, main), Leg(-11, -8, 11, 2, main), Leg(0, -8.8f, 35, 1.2f, small), Leg(0, -8.8f, -22, 1.2f, small)];
     }
-}
-
-static partial class VehicleParts
-{
-    /// <summary>
-    /// The Fly's: a scrap flat-four, a salvaged six or the six with a blower (more power lifts more and climbs faster, and each has its
-    /// top speed); its scrap blades or long ones (a larger disc lifts more with the same power, so it climbs faster and carries more;
-    /// heavier, a little slower, and a wider sweep to keep clear); its bare frame or a braced one (heavier, takes more before it breaks).
-    /// </summary>
-    public static OptionSlot[] Fly() =>
-    [
-        Slot("engine", "Engine",
-            Engine("flat4", "Scrap flat-four", 70, 80, 90, 900, 2700, EngineKind.Inline4),
-            Engine("six", "Salvaged six", 95, 95, 120, 900, 2900, EngineKind.Inline6),
-            Engine("blown", "Blown six", 125, 110, 150, 950, 3100, EngineKind.Inline6, turbo: true)),
-        Slot("rotor", "Rotor",
-            new VehicleOption("stock") { Name = "Scrap blades" },
-            Blades("long", "Long blades", 48, "madbeep_fly_rotor_long.mesh", kg: 25, speed: 0.95f, MadBeepMod.FlySweep)),
-        Slot("frame", "Frame",
-            new VehicleOption("stock") { Name = "Bare frame" },
-            new VehicleOption("braced")
-            {
-                Name = "Braced frame",
-                Apply = d => d with
-                {
-                    Mass = d.Mass + 45,
-                    Health = d.Health * 1.6f,
-                    Crashes = d.Crashes with { BreakSpeed = d.Crashes.BreakSpeed + 2 },
-                    Parts = [.. d.Parts, new VehiclePart("madbeep_fly_bracing.mesh")],
-                },
-            }),
-    ];
 }

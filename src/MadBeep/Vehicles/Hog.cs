@@ -19,28 +19,29 @@ public sealed partial class MadBeepMod
     /// The Hog: an assault half-track cobbled from scrap on the lines of the 1930s ones, 6.2 m long and as wide as the Mule (its physics
     /// box 24 by 10 by 62, the cab and the bonnet boxes of their own over it): two steering wheels of 0.45 m radius ahead and a track
     /// unit a side under the bed, each on two sprung bogies (two wheels on the ground a side, its belt drawn over them), which drive it.
-    /// A covered three-seat cab (held in) with a 5 by 5 inventory without stacking, and behind it a flat bed that takes one of its
-    /// attachments (art/build_hog.py makes its meshes). Heavier, tougher and slower than the trucks, and it runs over the characters it
-    /// hits. A 4800 kg chassis; its engine, running gear, suspension and armour are picked (<see cref="VehicleParts.Hog"/>: the V6
-    /// diesel makes it 5.3 t, 120 kW, 40 km/h; the full track takes the front wheels off and steers by its sides' drive).
+    /// A covered three-seat cab (held in) with a 5 by 5 inventory without stacking, and behind it a flat bed that takes a body
+    /// (art/build_hog.py makes its meshes). Heavier, tougher and slower than the trucks, and it runs over the characters it
+    /// hits. A 3400 kg chassis that needs an engine, running gear and springs (<see cref="HogSlots"/>: its stock V6 diesel,
+    /// Hog half-track and leaf springs make it 5.3 t, 120 kW, 40 km/h; the full track takes the front wheels off and steers by
+    /// its sides' drive), and takes armour.
     /// </summary>
     static VehicleDefinition Hog(string id, string name) => new(id)
     {
         Name = name,
         Size = new Vector3(24, 10, 62),
-        Mass = 4800,
+        Mass = 3400,
         // Its crew and an attachment's riders.
         DesignLoad = 700,
         Health = 3500,
         // Where the wheels carry it level: a third on the front axle, the rest on the tracks (the engine ahead, the tracks and the bed behind).
         CentreOfMass = new Vector3(0, -1.5f, -2.7f),
-        Power = VehiclePower.Engine(120000),
-        TopSpeed = 40 / 0.36f,
+        Power = VehiclePower.Engine(0),
         MaxSteer = 0.5f,
-        // The Mule's frontal area.
+        // The Mule's frontal area; its tracks and its low gearing hold it to 40 km/h on the V6 diesel.
         Drag = 0.35f,
+        Resistance = 5.4f,
         Impacts = Impacts,
-        Ground = VehicleParts.Tracked,
+        Ground = Components.Tracked,
         Parts = [new VehiclePart("madbeep_hog_body.mesh")],
         Wheels = HogHalfTrack(),
         // The cab and the bonnet over the main box.
@@ -55,7 +56,6 @@ public sealed partial class MadBeepMod
         Inventory = new InventoryDefinition(5, 5) { Stacks = false },
         // The headlamps on their brackets by the grille, their glass at z 30.5 (art/build_hog.py).
         Lights = HeadLights(8, 6, 31),
-        EngineSound = new EngineSoundDefinition(600, 2600) { Kind = EngineKind.DieselV6, VolumeDb = 3, Reach = 2200 },
         // Lower and rougher than the Mule's: one flat blast.
         Horn = new HornDefinition { Pitch = 150, Interval = 1.19f, Harmonics = 16, VolumeDb = 4, Reach = 2500 },
         // Over the cab's roof, so the smoke clears it.
@@ -63,8 +63,7 @@ public sealed partial class MadBeepMod
         // The bonnet's top over the engine.
         WreckFire = new Vector3(0, 11.3f, 22),
         WreckFireSize = 18,
-        Attachments = HogAttachments(),
-        Options = VehicleParts.Hog(),
+        Slots = HogSlots(),
     };
 
     /// <summary>
@@ -73,49 +72,73 @@ public sealed partial class MadBeepMod
     internal static ExhaustPipe HogStack(float side, float top) => new(new Vector3(side * 7.5f, top, 15.2f), new Vector3(0, 1, -0.3f));
 
     /// <summary>
-    /// What the Hog's bed takes (its floor's top at y 2 from z -2.5 to -30.5; art/build_hog.py): a troop cabin (six seats on two
-    /// benches along its sides facing inward, held in under its roof) or a gun deck (an open bench for three with its back to the cab,
-    /// facing the turrets, and two crossbow turrets at its back corners facing out, each gunner on a stool outboard of theirs in a
-    /// shielded tub).
+    /// The Hog's slots: its engine (the heavy diesels' bay; the V8 and the V10 show through its bonnet with a second stack), its
+    /// running gear (the bogies under the wheels the chassis has, or the full track's own), its leaf springs (after the running
+    /// gear: they scale that one's wheels), all three needed; armour; and its bed (its floor's top at y 2 from z -2.5 to -30.5;
+    /// art/build_hog.py): a troop cabin (six seats on two benches along its sides facing inward, held in under its roof) or a gun
+    /// deck (an open bench for three with its back to the cab, facing the turrets, and two crossbow turrets at its back corners
+    /// facing out, each gunner on a stool outboard of theirs in a shielded tub).
     /// </summary>
-    static AttachmentDefinition[] HogAttachments()
+    static SlotDefinition[] HogSlots()
     {
+        var engine = new Vector3(0, 6, 22);
         const float floor = 2;
         float[] rows = [-8, -16, -24];
         string[] cabinNames = ["Cabin 1 right", "Cabin 1 left", "Cabin 2 right", "Cabin 2 left", "Cabin 3 right", "Cabin 3 left"];
         string[] benchNames = ["Bench right", "Bench middle", "Bench left"];
         return
         [
-            new AttachmentDefinition("cabin")
+            new SlotDefinition("engine")
             {
-                Name = "Troop cabin",
-                Mass = 900,
-                Parts = [new VehiclePart("madbeep_hog_cabin.mesh")],
-                // The riders' hips 7.5 off the middle, their backs to the walls.
-                Seats =
-                [
-                    .. rows.SelectMany((z, i) => new[]
-                    {
-                        new SeatDefinition(new Vector3(-9, floor, z)) { Name = cabinNames[2 * i], Side = -1, Yaw = MathF.PI / 2 },
-                        new SeatDefinition(new Vector3(9, floor, z)) { Name = cabinNames[2 * i + 1], Side = 1, Yaw = -MathF.PI / 2 },
-                    }),
-                ],
+                Name = "Engine", Kind = Components.Engine, Width = 10, Height = 8, Required = true, Stock = Components.V6Diesel,
+                Mount = engine, Point = OnTop("hog", 0, 23), Box = OnTop("hog", -28, 25.7f),
+                Adapt = Shown(engine, (Components.TidewaterV8, "madbeep_hog_v8.mesh"), (Components.V10Diesel, "madbeep_hog_v10.mesh")),
+                Fit = (d, fitted) => Voiced(d, 3, 2200) with
+                {
+                    Exhausts = fitted.Id == Components.TidewaterV8.Id ? [HogStack(-1, 23.5f), HogStack(1, 23.5f)]
+                        : fitted.Id == Components.V10Diesel.Id ? [HogStack(-1, 24.5f), HogStack(1, 24.5f)]
+                        : d.Exhausts,
+                },
             },
-            new AttachmentDefinition("guns")
+            new SlotDefinition("gear")
             {
-                Name = "Gun deck",
-                Mass = 500 + 3 * SeatMass + 2 * TurretMass,
-                Parts = [new VehiclePart("madbeep_hog_guns.mesh")],
-                Seats =
-                [
-                    // Facing back: the hips at z -6, 1.5 behind the feet's point.
-                    .. new[] { -7f, 0, 7 }.Select((x, i) => new SeatDefinition(new Vector3(x, floor, -4.5f))
-                    {
-                        Name = benchNames[i], Side = x < 0 ? -1 : 1, Secured = false, Yaw = MathF.PI,
-                    }),
-                    Gunner("Right gunner", new Vector3(-4.5f, floor + 8.3f, -25.5f), floor, -MathF.PI / 2) with { Yaw = -MathF.PI / 2, Side = -1 },
-                    Gunner("Left gunner", new Vector3(4.5f, floor + 8.3f, -25.5f), floor, MathF.PI / 2) with { Yaw = MathF.PI / 2, Side = 1 },
-                ],
+                Name = "Wheels", Kind = Components.Gear, Width = 12, Height = 20, Required = true, Stock = Components.HalfTrackBogies,
+                Point = OnTop("hog", 15, -15), Box = OnTop("hog", 29.9f, -13.9f), Empty = SlotDefinition.NoWheels,
+                Fit = (d, gear) => gear.Id == Components.FullTrack.Id ? d with { Wheels = HogFullTrack() } : d,
+            },
+            new SlotDefinition("suspension")
+            {
+                Name = "Suspension", Kind = Components.Suspension, Width = 8, Height = 4, Required = true, Stock = Components.LeafSprings,
+                Mount = new Vector3(0, HogFrontY, 23), Point = OnTop("hog", -13, 23), Box = OnTop("hog", -26, 7.8f), Draws = false, Empty = SlotDefinition.NoWheels,
+            },
+            new SlotDefinition("armour")
+            {
+                Name = "Armor", Kind = Components.Armour, Width = 10, Height = 10, Point = OnTop("hog", 0, 6), Box = OnTop("hog", 28, 21.2f),
+                Adapt = Fitted((Components.ArmourPlates, [new("madbeep_hog_plates.mesh")], null), (Components.HeavyPlating, [new("madbeep_hog_heavy.mesh")], null)),
+            },
+            new SlotDefinition("bed")
+            {
+                Name = "Bay", Kind = Components.Body, Width = 12, Height = 16, Point = OnTop("hog", -2, -17), Box = OnTop("hog", -29.9f, -17.8f),
+                Adapt = Fitted(
+                    // The riders' hips 7.5 off the middle, their backs to the walls.
+                    (Components.TroopCabin, [new("madbeep_hog_cabin.mesh")],
+                    [
+                        .. rows.SelectMany((z, i) => new[]
+                        {
+                            new SeatDefinition(new Vector3(-9, floor, z)) { Name = cabinNames[2 * i], Side = -1, Yaw = MathF.PI / 2 },
+                            new SeatDefinition(new Vector3(9, floor, z)) { Name = cabinNames[2 * i + 1], Side = 1, Yaw = -MathF.PI / 2 },
+                        }),
+                    ]),
+                    (Components.GunDeck, [new("madbeep_hog_guns.mesh")],
+                    [
+                        // Facing back: the hips at z -6, 1.5 behind the feet's point.
+                        .. new[] { -7f, 0, 7 }.Select((x, i) => new SeatDefinition(new Vector3(x, floor, -4.5f))
+                        {
+                            Name = benchNames[i], Side = x < 0 ? -1 : 1, Secured = false, Yaw = MathF.PI,
+                        }),
+                        Gunner("Right gunner", new Vector3(-4.5f, floor + 8.3f, -25.5f), floor, -MathF.PI / 2) with { Yaw = -MathF.PI / 2, Side = -1 },
+                        Gunner("Left gunner", new Vector3(4.5f, floor + 8.3f, -25.5f), floor, MathF.PI / 2) with { Yaw = MathF.PI / 2, Side = 1 },
+                    ])),
             },
         ];
     }
@@ -194,59 +217,4 @@ public sealed partial class MadBeepMod
             }),
         ];
     }
-}
-
-static partial class VehicleParts
-{
-    /// <summary>
-    /// The Hog's: a V6, V8 or V10 diesel (a heavy half-track's power for its 5 to 8 t, geared low); its stock running gear or the full
-    /// track; stock or off-road suspension; no armour, scrap plates or heavy plating.
-    /// </summary>
-    public static OptionSlot[] Hog() =>
-    [
-        Slot("engine", "Engine",
-            Engine("v6", "V6 diesel", 120, 40, 500, 600, 2600, EngineKind.DieselV6),
-            Engine("v8", "V8 diesel", 170, 46, 680, 600, 2500, EngineKind.DieselV8, louder: 2, part: "madbeep_hog_v8.mesh",
-                exhausts: [MadBeepMod.HogStack(-1, 23.5f), MadBeepMod.HogStack(1, 23.5f)]),
-            Engine("v10", "V10 diesel", 230, 52, 900, 550, 2400, EngineKind.DieselV10, louder: 3, part: "madbeep_hog_v10.mesh",
-                exhausts: [MadBeepMod.HogStack(-1, 24.5f), MadBeepMod.HogStack(1, 24.5f)])),
-        // After the engine: the full track scales its top speed.
-        Slot("gear", "Running gear",
-            new VehicleOption("half") { Name = "Half-track", Apply = d => d with { Parts = [.. d.Parts, new VehiclePart("madbeep_hog_halftrack.mesh")] } },
-            HogFullTrack()),
-        // After the running gear: it scales that one's wheels.
-        Slot("suspension", "Suspension",
-            Suspension("stock", "Stock", 0.6f),
-            Suspension("offroad", "Off-road", 1, frequency: 1.3f)),
-        Slot("armour", "Armor",
-            new VehicleOption("none") { Name = "None" },
-            // About a third of the upper body under 5 mm plate.
-            HogArmour("plates", "Scrap plates", 350, 700, "madbeep_hog_plates.mesh"),
-            // All of it under 8 mm.
-            HogArmour("heavy", "Heavy plating", 850, 1600, "madbeep_hog_heavy.mesh")),
-    ];
-
-    static VehicleOption HogArmour(string id, string name, float kg, float health, string part) => new(id)
-    {
-        Name = name,
-        Apply = d => d with { Mass = d.Mass + kg, Health = d.Health + health, Parts = [.. d.Parts, new VehiclePart(part)] },
-    };
-
-    /// <summary>
-    /// The Hog's full track: the front wheels and their axle off, a long belt a side on five road wheels in their place and the bogies'.
-    /// It steers by its sides' drive and turns on the spot, and holds and climbs with its whole length; 400 kg more, and a fifth slower
-    /// (the long belts' drag, and a gearing that leaves the engine enough to turn it).
-    /// </summary>
-    static VehicleOption HogFullTrack() => new("full")
-    {
-        Name = "Full track",
-        Apply = d => d with
-        {
-            Mass = d.Mass + 400,
-            TopSpeed = d.TopSpeed * 0.8f,
-            Skid = new SkidSteering { TurnRate = 0.7f },
-            Parts = [.. d.Parts, new VehiclePart("madbeep_hog_fulltrack.mesh")],
-            Wheels = MadBeepMod.HogFullTrack(),
-        },
-    };
 }

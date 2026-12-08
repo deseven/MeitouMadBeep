@@ -4,7 +4,7 @@ engine behind him under the rotor mast (a belt up to the mast's gearbox), a scra
 rising to a small tail rotor, small barrow wheels on struts. No cabin and no skin: a canvas screen behind the seat, a chequer plate under the
 feet, a patch plate on the frame, wire braces.
 
-    KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python build_fly.py -- <textures dir> <out dir> [--preview <png>]
+    KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python build_fly.py -- <textures dir> <out dir> [--preview <png>] [--picture <png>]
 
 Drawn as the Geep is (blendkit's tiled export): the game's building textures and their normal maps tiled over the parts, ambient occlusion
 and grime in the vertex colours; the tyres and the seat are the Rat's own rubber and leather (art/textures). Writes madbeep_fly_body.mesh,
@@ -24,8 +24,8 @@ import sys
 import bpy
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from blendkit import (OUT_DIR, PREVIEW, B, bake_vertex_ao, box, cylinder, export_tiled, hull, join, reset, tiled_material, torus, tube,
-                      write_tiled_materials)
+from blendkit import (OUT_DIR, PICTURE, PREVIEW, B, bake_vertex_ao, box, cylinder, export_tiled, hull, join, picture, reset, tiled_material,
+                      torus, tube, write_tiled_materials)
 
 GROUND_Y = -11.2
 ROTOR_HUB, ROTOR_RADIUS, ROTOR_RADIUS_LONG = (0.0, 14.0, 13.0), 42.0, 48.0
@@ -646,12 +646,18 @@ def main():
     wheel_small = write("wheel_small", build_wheel(m, WHEEL_SMALL), "madbeep_fly_wheel_small.mesh")
     write_tiled_materials(os.path.join(OUT_DIR, "madbeep_fly.material"), prefix, used, OUT_DIR)
 
-    if PREVIEW:
-        show_tints(m)
+    def fitted():
         rest = lambda p: (p[0], p[1] - WHEEL_REST, p[2])
         mx, my, mz = MAIN_MOUNT
-        common = [body, placed(tail_rotor, TAIL_HUB), placed(wheel, rest(MAIN_MOUNT)), placed(wheel, rest((-mx, my, mz))),
-                  placed(wheel_small, rest(NOSE_MOUNT)), placed(wheel_small, rest(TAIL_MOUNT))]
+        return [placed(tail_rotor, TAIL_HUB), placed(wheel, rest(MAIN_MOUNT)), placed(wheel, rest((-mx, my, mz))),
+                placed(wheel_small, rest(NOSE_MOUNT)), placed(wheel_small, rest(TAIL_MOUNT))]
+
+    if PICTURE:
+        picture([body], PICTURE, fitted() + [placed(rotor, ROTOR_HUB)])
+
+    if PREVIEW:
+        show_tints(m)
+        common = [body] + fitted()
         groups = {"stock": common + [placed(rotor, ROTOR_HUB)], "upgrade": common + [placed(rotor_long, ROTOR_HUB), bracing],
                   "pilot": [pilot_dummy()]}
         for ob in (rotor, rotor_long, tail_rotor, wheel, wheel_small):

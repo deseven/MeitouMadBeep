@@ -3,7 +3,7 @@ frame. Raked ends with wooden stem posts, a foredeck rising to the cockpit (room
 with a dark spray cover, a stitched seam down each deck's ridge, deck lines with toggles, a rolled bundle lashed behind the cockpit and a
 few sewn patches. No paddle (the game has no paddling animation).
 
-    KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python build_kayak.py -- <textures dir> <out dir> [--preview <png>]
+    KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python build_kayak.py -- <textures dir> <out dir> [--preview <png>] [--picture <png>]
 
 Drawn as the other boats are (the game's textures tiled, ambient occlusion and grime in the vertex colours). Writes madbeep_kayak.mesh and
 madbeep_kayak.material.
@@ -19,8 +19,8 @@ import bmesh
 import bpy
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from blendkit import (OUT_DIR, PREVIEW, B, bake_vertex_ao, box, cylinder, export_tiled, hull, join, mesh_object, reset, tiled_material,
-                      tube, write_tiled_materials)
+from blendkit import (OUT_DIR, PICTURE, PREVIEW, B, bake_vertex_ao, box, cylinder, export_tiled, hull, join, mesh_object, picture, reset,
+                      tiled_material, tube, write_tiled_materials)
 from boatkit import render, render_setup, show_tints
 
 WATER = -0.5
@@ -263,6 +263,9 @@ def main():
     bake_vertex_ao(kayak)
     used = export_tiled(kayak, prefix, os.path.join(OUT_DIR, "madbeep_kayak.mesh"), grime)
     write_tiled_materials(os.path.join(OUT_DIR, "madbeep_kayak.material"), prefix, used, OUT_DIR)
+
+    if PICTURE:
+        picture([kayak], PICTURE)
 
     if PREVIEW:
         show_tints(m)

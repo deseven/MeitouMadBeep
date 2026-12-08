@@ -3,50 +3,23 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: es_ES\n"
 
-msgid "10x10"
-msgstr ""
-
-msgid "2 seats"
-msgstr "2 asientos"
-
-msgid "2 turrets"
-msgstr "2 torretas"
-
-msgid "3 turrets"
-msgstr "3 torretas"
-
-msgid "4 seats"
-msgstr "4 asientos"
-
-msgid "4x4"
-msgstr ""
-
-msgid "6 seats"
-msgstr "6 asientos"
-
-msgid "AWD"
-msgstr "Tracción total"
-
-msgid "Aft deck"
-msgstr "Cubierta de popa"
+msgid "Aft bay"
+msgstr "Compartimento de popa"
 
 msgid "Armor"
 msgstr "Blindaje"
 
-msgid "Armour plates"
+msgid "Armor plates"
 msgstr "Placas de blindaje"
-
-msgid "Balloon tyres"
-msgstr "Neumáticos balón"
 
 msgid "Bandstand gunner"
 msgstr "Artillero plataforma"
 
-msgid "Bare frame"
-msgstr "Bastidor desnudo"
+msgid "Bay"
+msgstr "Compartimento"
 
-msgid "Bare skin"
-msgstr "Casco desnudo"
+msgid "Bays"
+msgstr "Compartimentos"
 
 msgid "Bed front left"
 msgstr "Caja delante izquierda"
@@ -87,6 +60,9 @@ msgstr "Banco centro"
 msgid "Bench right"
 msgstr "Banco derecha"
 
+msgid "Bench seats"
+msgstr "Asientos corridos"
+
 msgid "Big-block V8"
 msgstr ""
 
@@ -99,26 +75,20 @@ msgstr ""
 msgid "Blown V12"
 msgstr ""
 
+msgid "Blown ship diesel"
+msgstr ""
+
 msgid "Blown six"
 msgstr ""
 
 msgid "Bow gunner"
 msgstr "Artillero proa"
 
-msgid "Bow propeller"
-msgstr "Hélice de proa"
-
-msgid "Braced frame"
-msgstr "Bastidor reforzado"
-
 msgid "Bridge left"
 msgstr "Puente izquierda"
 
 msgid "Bridge right"
 msgstr "Puente derecha"
-
-msgid "Cabin"
-msgstr "Cabina"
 
 msgid "Cabin 1 left"
 msgstr "Cabina 1 izquierda"
@@ -150,20 +120,11 @@ msgstr "Cabina 5 izquierda"
 msgid "Cabin 5 right"
 msgstr "Cabina 5 derecha"
 
-msgid "Cargo"
-msgstr "Carga"
-
 msgid "Cargo bay"
 msgstr "Bodega de carga"
 
-msgid "Cargo boxes"
-msgstr "Cajas de carga"
-
 msgid "Cargo racks"
 msgstr "Baca de carga"
-
-msgid "Carriage"
-msgstr "Carruaje"
 
 msgid "Cart"
 msgstr ""
@@ -171,8 +132,11 @@ msgstr ""
 msgid "Cicada"
 msgstr ""
 
-msgid "Closed"
-msgstr "Cerrada"
+msgid "Cicada gas cells"
+msgstr "Celdas de gas del Cicada"
+
+msgid "Cicada tail fins"
+msgstr "Aletas de cola del Cicada"
 
 msgid "Co-pilot"
 msgstr "Copiloto"
@@ -180,17 +144,26 @@ msgstr "Copiloto"
 msgid "Cod"
 msgstr ""
 
-msgid "Covered bed"
-msgstr "Caja cubierta"
-
 msgid "Coxswain"
 msgstr "Timonel de bote"
 
-msgid "Crew cabin"
-msgstr "Cabina de tripulación"
-
 msgid "Dogfish"
 msgstr ""
+
+msgid "Dogfish crew cabin"
+msgstr "Cabina de tripulación del Dogfish"
+
+msgid "Dogfish deck benches"
+msgstr "Bancos de cubierta del Dogfish"
+
+msgid "Dogfish deck cargo"
+msgstr "Carga de cubierta del Dogfish"
+
+msgid "Dogfish triple gun deck"
+msgstr "Cubierta de tres ballestas del Dogfish"
+
+msgid "Dogfish twin gun deck"
+msgstr "Cubierta de dos ballestas del Dogfish"
 
 msgid "Drive"
 msgstr "Tracción"
@@ -200,6 +173,18 @@ msgstr "Conductor"
 
 msgid "Dromedary"
 msgstr ""
+
+msgid "Dromedary balloon tires"
+msgstr "Neumáticos balón del Dromedary"
+
+msgid "Dromedary heavy-duty springs"
+msgstr "Muelles reforzados del Dromedary"
+
+msgid "Dromedary springs"
+msgstr "Muelles del Dromedary"
+
+msgid "Dromedary tires"
+msgstr "Neumáticos del Dromedary"
 
 msgid "Dugong"
 msgstr ""
@@ -213,26 +198,65 @@ msgstr "Hélice rápida"
 msgid "Firefly"
 msgstr ""
 
+msgid "Firefly cargo net"
+msgstr "Red de carga del Firefly"
+
+msgid "Firefly door gun"
+msgstr "Ballesta de puerta del Firefly"
+
+msgid "Firefly long blades"
+msgstr "Palas largas del Firefly"
+
+msgid "Firefly rotor blades"
+msgstr "Palas de rotor del Firefly"
+
 msgid "Flat twin 500"
 msgstr ""
 
 msgid "Flat twin 750"
 msgstr ""
 
-msgid "Flat-four"
-msgstr ""
-
 msgid "Fly"
 msgstr ""
 
-msgid "Forecastle"
-msgstr "Castillo de proa"
+msgid "Fly frame bracing"
+msgstr "Refuerzo del armazón del Fly"
+
+msgid "Fly long blades"
+msgstr "Palas largas del Fly"
+
+msgid "Fly rotor blades"
+msgstr "Palas de rotor del Fly"
+
+msgid "Fore bay"
+msgstr "Compartimento de proa"
 
 msgid "Foxhound"
 msgstr ""
 
-msgid "Frame"
-msgstr "Bastidor"
+msgid "Foxhound cargo sidecar"
+msgstr "Sidecar de carga del Foxhound"
+
+msgid "Foxhound gun sidecar"
+msgstr "Sidecar con ballesta del Foxhound"
+
+msgid "Foxhound knobby tires"
+msgstr "Neumáticos de tacos del Foxhound"
+
+msgid "Foxhound long-travel forks"
+msgstr "Horquilla de largo recorrido del Foxhound"
+
+msgid "Foxhound off-road forks"
+msgstr "Horquilla todoterreno del Foxhound"
+
+msgid "Foxhound road tires"
+msgstr "Neumáticos de carretera del Foxhound"
+
+msgid "Foxhound sidecar"
+msgstr "Sidecar del Foxhound"
+
+msgid "Foxhound stock forks"
+msgstr "Horquilla de serie del Foxhound"
 
 msgid "Front gunner"
 msgstr "Artillero delante"
@@ -243,35 +267,32 @@ msgstr "Delante izquierda"
 msgid "Front right"
 msgstr "Delante derecha"
 
-msgid "Full track"
-msgstr "Orugas completas"
-
-msgid "Gas bag"
-msgstr "Envoltura de gas"
+msgid "Gas cells"
+msgstr "Celdas de gas"
 
 msgid "Geep"
 msgstr ""
 
+msgid "Geep hardtop"
+msgstr "Techo rígido del Geep"
+
+msgid "Geep scrap plates"
+msgstr "Placas de chatarra del Geep"
+
 msgid "Goby"
 msgstr ""
 
-msgid "Gun deck"
-msgstr "Cubierta de armas"
-
-msgid "Gun platform"
-msgstr "Plataforma de armas"
+msgid "Gun tub"
+msgstr "Puesto de ballesta"
 
 msgid "Gunner"
 msgstr "Artillero"
 
-msgid "Half-track"
-msgstr "Semioruga"
+msgid "Heavy engines"
+msgstr "Motores pesados"
 
 msgid "Heavy plating"
 msgstr "Blindaje pesado"
-
-msgid "Heavy-duty"
-msgstr "Reforzada"
 
 msgid "Helmsman"
 msgstr "Timonel"
@@ -279,14 +300,32 @@ msgstr "Timonel"
 msgid "Hog"
 msgstr ""
 
-msgid "Inline-four"
-msgstr ""
+msgid "Hog full track"
+msgstr "Orugas completas del Hog"
+
+msgid "Hog gun deck"
+msgstr "Cubierta de armas del Hog"
+
+msgid "Hog half-track"
+msgstr "Semioruga del Hog"
+
+msgid "Hog troop cabin"
+msgstr "Cabina de tropas del Hog"
 
 msgid "Kayak"
 msgstr ""
 
-msgid "Knobby tires"
-msgstr "Neumáticos de tacos"
+msgid "Large fast screw"
+msgstr "Hélice rápida grande"
+
+msgid "Large stock screw"
+msgstr "Hélice de serie grande"
+
+msgid "Large tug screw"
+msgstr "Hélice de remolcador grande"
+
+msgid "Leaf springs"
+msgstr "Ballestas"
 
 msgid "Left gunner"
 msgstr "Artillero izquierda"
@@ -294,14 +333,11 @@ msgstr "Artillero izquierda"
 msgid "Left side"
 msgstr "Lado izquierdo"
 
-msgid "Lifted"
-msgstr "Elevada"
+msgid "Light engines"
+msgstr "Motores ligeros"
 
-msgid "Long blades"
-msgstr "Palas largas"
-
-msgid "Long-travel"
-msgstr "Largo recorrido"
+msgid "Long-travel springs"
+msgstr "Muelles de largo recorrido"
 
 msgid "Lookout left"
 msgstr "Vigía izquierda"
@@ -312,41 +348,56 @@ msgstr "Vigía derecha"
 msgid "Marine diesel"
 msgstr ""
 
+msgid "Medium engines"
+msgstr "Motores medianos"
+
 msgid "Middle"
 msgstr "Centro"
 
 msgid "Middle gunner"
 msgstr "Artillero centro"
 
-msgid "Monster"
-msgstr "Monstruo"
+msgid "Monster tires"
+msgstr "Neumáticos monstruo"
 
 msgid "Mule"
 msgstr ""
 
+msgid "Mule covered bed"
+msgstr "Caja cubierta del Mule"
+
+msgid "Mule gun platform"
+msgstr "Plataforma de armas del Mule"
+
+msgid "Mule off-road tires"
+msgstr "Neumáticos todoterreno del Mule"
+
+msgid "Mule passenger box"
+msgstr "Cabina de pasajeros del Mule"
+
+msgid "Mule tires"
+msgstr "Neumáticos del Mule"
+
 msgid "Navigator"
 msgstr "Navegante"
 
-msgid "None"
-msgstr "Ninguno"
+msgid "Off-road leaf springs"
+msgstr "Ballestas todoterreno"
 
-msgid "Off-road"
-msgstr "Todoterreno"
+msgid "Off-road springs"
+msgstr "Muelles todoterreno"
 
-msgid "Open"
-msgstr "Abierta"
+msgid "Off-road tires"
+msgstr "Neumáticos todoterreno"
+
+msgid "Other parts"
+msgstr "Otras piezas"
 
 msgid "Paddler"
 msgstr "Palista"
 
 msgid "Passenger"
 msgstr "Pasajero"
-
-msgid "Passenger box"
-msgstr "Cabina de pasajeros"
-
-msgid "Patched bag"
-msgstr "Envoltura remendada"
 
 msgid "Pelican"
 msgstr ""
@@ -356,6 +407,9 @@ msgstr "Piloto"
 
 msgid "Propeller"
 msgstr "Hélice"
+
+msgid "Propellers"
+msgstr "Hélices"
 
 msgid "Pull: back left"
 msgstr "Tirar: detrás izquierda"
@@ -378,12 +432,6 @@ msgstr ""
 msgid "Push"
 msgstr "Empujar"
 
-msgid "Rider"
-msgstr "Piloto"
-
-msgid "RWD"
-msgstr "Tracción trasera"
-
 msgid "Rat"
 msgstr ""
 
@@ -405,14 +453,32 @@ msgstr ""
 msgid "Rickshaw"
 msgstr ""
 
+msgid "Rickshaw cargo box"
+msgstr "Caja de carga del Rickshaw"
+
+msgid "Rickshaw passenger seat"
+msgstr "Asiento de pasajero del Rickshaw"
+
+msgid "Rider"
+msgstr "Piloto"
+
 msgid "Right gunner"
 msgstr "Artillero derecha"
 
 msgid "Right side"
 msgstr "Lado derecho"
 
+msgid "Road tires"
+msgstr "Neumáticos de carretera"
+
+msgid "Roof"
+msgstr "Techo"
+
 msgid "Rotor"
 msgstr ""
+
+msgid "Rotors"
+msgstr "Rotores"
 
 msgid "Row 1 left"
 msgstr "Fila 1 izquierda"
@@ -444,25 +510,13 @@ msgstr "Fila 5 izquierda"
 msgid "Row 5 right"
 msgstr "Fila 5 derecha"
 
-msgid "Running gear"
-msgstr "Tren de rodaje"
-
 msgid "Salvaged six"
 msgstr ""
-
-msgid "Sand paddles"
-msgstr "Paletas de arena"
 
 msgid "Scrap V12"
 msgstr ""
 
 msgid "Scrap V6"
-msgstr ""
-
-msgid "Scrap blades"
-msgstr "Palas de chatarra"
-
-msgid "Scrap diesel"
 msgstr ""
 
 msgid "Scrap flat-four"
@@ -471,41 +525,44 @@ msgstr ""
 msgid "Scrap inline-four"
 msgstr ""
 
-msgid "Scrap plates"
-msgstr "Placas de chatarra"
-
-msgid "Scrap twin"
-msgstr ""
-
-msgid "Seat"
-msgstr "Asiento"
+msgid "Second engine"
+msgstr "Segundo motor"
 
 msgid "Ship diesel"
 msgstr ""
 
-msgid "Side cells"
-msgstr "Celdas laterales"
+msgid "Side"
+msgstr "Lado"
 
-msgid "Sidecar"
-msgstr "Sidecar"
+msgid "Sides"
+msgstr "Lados"
 
-msgid "Steering"
-msgstr "Dirección"
+msgid "Small bench seat"
+msgstr "Asiento corrido pequeño"
+
+msgid "Small trunk"
+msgstr "Maletero pequeño"
+
+msgid "Small turret mount"
+msgstr "Montaje de torreta pequeño"
 
 msgid "Stern gunner"
 msgstr "Artillero popa"
 
-msgid "Stock"
-msgstr "De serie"
+msgid "Stock screw"
+msgstr "Hélice de serie"
+
+msgid "Stock springs"
+msgstr "Muelles de serie"
 
 msgid "Suspension"
 msgstr "Suspensión"
 
-msgid "Swapped V6"
-msgstr ""
+msgid "Tail"
+msgstr "Cola"
 
-msgid "Tail fins"
-msgstr "Aletas de cola"
+msgid "Tank V12 diesel"
+msgstr ""
 
 msgid "Thumper single"
 msgstr ""
@@ -519,20 +576,14 @@ msgstr "Bancada derecha"
 msgid "Tidewater V8"
 msgstr ""
 
-msgid "Tires"
-msgstr "Neumáticos"
+msgid "Track units"
+msgstr "Unidades de oruga"
 
-msgid "Tracks"
-msgstr "Orugas"
+msgid "Transfer case"
+msgstr "Caja de transferencia"
 
-msgid "Troop cabin"
-msgstr "Cabina de tropas"
-
-msgid "Truck diesel"
+msgid "Truck V6"
 msgstr ""
-
-msgid "Trunk"
-msgstr "Maletero"
 
 msgid "Tug screw"
 msgstr "Hélice de remolcador"
@@ -540,25 +591,10 @@ msgstr "Hélice de remolcador"
 msgid "Turbo V8"
 msgstr ""
 
-msgid "Turbo four"
-msgstr ""
-
 msgid "Turbo inline-four"
 msgstr ""
 
-msgid "Turret"
-msgstr "Torreta"
-
 msgid "Twin 2-stroke"
-msgstr ""
-
-msgid "Twin diesel"
-msgstr ""
-
-msgid "Twin marine"
-msgstr ""
-
-msgid "Twin ship diesel"
 msgstr ""
 
 msgid "Twin-blown V12"
@@ -570,5 +606,5 @@ msgstr ""
 msgid "V6 diesel"
 msgstr ""
 
-msgid "V8 diesel"
-msgstr ""
+msgid "Wheels"
+msgstr "Ruedas"

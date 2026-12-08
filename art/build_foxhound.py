@@ -5,7 +5,7 @@ the left, a cut can on the right), and a telescopic fork with a big headlamp and
 chassis with its wheel under a fender, carrying a passenger's tub with the spare wheel on its tail, a gunner's armoured tub with a
 pedestal for a turret, or a cargo box.
 
-    KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python build_foxhound.py -- <textures dir> <out dir> [--preview <png>]
+    KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python build_foxhound.py -- <textures dir> <out dir> [--preview <png>] [--picture <png>]
 
 Drawn with boatkit's materials and a few of its own (the game's building textures tiled, ambient occlusion and grime in the vertex
 colours). Writes madbeep_foxhound_body.mesh, madbeep_foxhound_fork.mesh (what turns with the steering, modelled in place),
@@ -29,8 +29,8 @@ import bmesh
 import bpy
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from blendkit import (OUT_DIR, PREVIEW, B, bake_vertex_ao, box, cylinder, export_tiled, hull, join, mesh_object, reset, tiled_material,
-                      torus, tube, write_tiled_materials)
+from blendkit import (OUT_DIR, PICTURE, PREVIEW, B, bake_vertex_ao, box, cylinder, export_tiled, hull, join, mesh_object, picture, reset,
+                      tiled_material, torus, tube, write_tiled_materials)
 from boatkit import crate, materials, show_tints
 
 GROUND = -6.5
@@ -947,6 +947,9 @@ def main():
     wheel = write("wheel", build_wheel(m, False), None)
     knobby = write("wheel_knobby", build_wheel(m, True), None)
     write_tiled_materials(os.path.join(OUT_DIR, "madbeep_foxhound.material"), prefix, used, OUT_DIR)
+
+    if PICTURE:
+        picture([obs["body"], obs["fork"], obs["engine_500"]], PICTURE, [placed(wheel, FRONT_AXLE), placed(wheel, REAR_AXLE)])
 
     if PREVIEW:
         show_tints(m)

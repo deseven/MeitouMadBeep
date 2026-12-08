@@ -4,7 +4,7 @@ stalks, cycle fenders on stays, and behind the seats an empty bay for an attachm
 turret), closed at the back by a bulkhead; behind that, in the open, an air-cooled two-stroke (the picked engine: a single, a twin, the twin under
 a blower) with an expansion chamber along each side, the spare wheel, a fuel can and the battery.
 
-    KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python build_rat.py -- <textures dir> <out dir> [--preview <png>]
+    KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python build_rat.py -- <textures dir> <out dir> [--preview <png>] [--picture <png>]
 
 Drawn as the Geep is (blendkit's tiled export): the game's building textures and their normal maps tiled over the parts, ambient occlusion
 and grime in the vertex colours; the seats' leather and the tyres are the mod's own textures (art/textures), with normal maps made from them.
@@ -27,8 +27,8 @@ import bmesh
 import bpy
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from blendkit import (OUT_DIR, PREVIEW, B, bake_vertex_ao, box, cylinder, export_tiled, hull, join, mesh_object, reset, tiled_material, torus,
-                      tube, write_tiled_materials)
+from blendkit import (OUT_DIR, PICTURE, PREVIEW, B, bake_vertex_ao, box, cylinder, export_tiled, hull, join, mesh_object, picture, reset,
+                      tiled_material, torus, tube, write_tiled_materials)
 
 # Small narrow wheels on a narrow front track, big fat ones on a wider rear track (MadBeepMod's wheels: +-x, their hubs' height at rest, +-z;
 # radius, width, the rim's radius). The ground at rest is at GROUND_Y under both.
@@ -887,18 +887,20 @@ def main():
     gunmount = write("gunmount", build_gunmount(m), "madbeep_rat_gunmount.mesh", grime)
     write_tiled_materials(os.path.join(OUT_DIR, "madbeep_rat.material"), prefix, used, OUT_DIR)
 
+    def four(paddle):
+        out = []
+        for rear, x, y, z in ((False, FRONT_X, FRONT_Y, WHEEL_Z), (True, REAR_X, REAR_Y, -WHEEL_Z)):
+            out.append(placed(wheels[(rear, paddle)], (x, y, z)))
+            left = placed(wheels[(rear, paddle)], (-x, y, z))
+            left.rotation_euler = (0, 0, math.pi)
+            out.append(left)
+        return out
+
+    if PICTURE:
+        picture([body, engines["twin"]], PICTURE, four(False))
+
     if PREVIEW:
         show_tints(m)
-
-        def four(paddle):
-            out = []
-            for rear, x, y, z in ((False, FRONT_X, FRONT_Y, WHEEL_Z), (True, REAR_X, REAR_Y, -WHEEL_Z)):
-                out.append(placed(wheels[(rear, paddle)], (x, y, z)))
-                left = placed(wheels[(rear, paddle)], (-x, y, z))
-                left.rotation_euler = (0, 0, math.pi)
-                out.append(left)
-            return out
-
         stock_wheels, paddle_wheels = four(False), four(True)
         for ob in wheels.values():
             bpy.data.objects.remove(ob)

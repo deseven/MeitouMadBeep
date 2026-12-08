@@ -1,6 +1,6 @@
 """Builds the land barge in Blender (headless) and writes the game meshes.
 
-    KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python build_dromedary.py -- <textures dir> <out dir> [--preview <png>] [--fast]
+    KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python build_dromedary.py -- <textures dir> <out dir> [--preview <png>] [--picture <png>] [--fast]
 
 A 10 by 30 m scrap-built desert crawler on five pairs of earthmover wheels: a steel hull with a raked bow and chamfered bilges, plated in
 courses of mismatched sheets, a ram beam with two lamps and a radiator grille at the bow, tanks, lockers, drums and a ladder hung along its
@@ -30,8 +30,8 @@ import bmesh
 import bpy
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from blendkit import (ARGS, OUT_DIR, PREVIEW, B, bake_vertex_ao, box, vary, cylinder, export_tiled, hull, join, mesh_object, reset,
-                      tiled_material, torus, tube, write_tiled_materials)
+from blendkit import (ARGS, OUT_DIR, PICTURE, PREVIEW, B, bake_vertex_ao, box, vary, cylinder, export_tiled, hull, join, mesh_object, picture,
+                      placed, reset, tiled_material, torus, tube, write_tiled_materials)
 from boatkit import headlamp, house, rails, render, render_setup, show_tints
 
 HALF_X, HALF_Z, DECK = 50.0, 150.0, 10.0
@@ -847,6 +847,10 @@ def main():
         bake_vertex_ao(ob, 4 if FAST else 48)
         used += export_tiled(ob, "MadBeepDromedary", os.path.join(OUT_DIR, name + ".mesh"), None if ob in (wheel, balloon) else grime)
     write_tiled_materials(os.path.join(OUT_DIR, "madbeep_dromedary.material"), "MadBeepDromedary", used, OUT_DIR)
+
+    if PICTURE:
+        picture([body], PICTURE, [placed(gate, (0, RAMP_Y, -HALF_Z - GATE_T / 2))]
+                + [placed(wheel, (x, WHEEL_Y - 2, z)) for z in AXLES for x in (-WHEEL_X, WHEEL_X)])
 
     if PREVIEW:
         show_tints({mat.name: mat for mat in m.values()})

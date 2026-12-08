@@ -13,8 +13,8 @@ public sealed partial class MadBeepMod
     /// pedaller's work each, as the Cart's pusher: four of strength 100 make 3.2 kW (4.3 hp), under a third of the weakest car
     /// engine's 11 kW, on a fifth of its mass; four of strength 40 make 1.6 kW, one alone 0.4. It rides on its
     /// two wheels (driven: where the pull goes) and, at the front, on its team: two wheels that are not drawn stand for them and steer
-    /// it (a turning circle of about 6.8 m). One attachment, never none: the Seat (a cushioned bench under a hood for one, not held in)
-    /// or the Cargo (a 35 by 35 inventory, stacking). A paper lantern by its footboard.
+    /// it (a turning circle of about 6.8 m). Its carriage takes a passenger seat (a cushioned bench under a hood for one, not held in;
+    /// what a new one has) or a cargo box. A paper lantern by its footboard.
     /// </summary>
     static VehicleDefinition Rickshaw(string id, string name)
     {
@@ -29,7 +29,7 @@ public sealed partial class MadBeepMod
         // The team at the front, as two wheels under its first row: they carry the frame and turn it.
         var team = new WheelDefinition(new Vector3(lane, ground + 3 + drop, rows[0]), 3) { Travel = travel, Frequency = 3, Damping = 0.5f, Steers = true };
         var rolling = GroundResponse.Default;
-        return new(id)
+        return new VehicleDefinition(id)
         {
             Name = name,
             Size = new Vector3(15, 12, 50),
@@ -61,33 +61,20 @@ public sealed partial class MadBeepMod
                     new SeatDefinition(new Vector3(lane, ground, z)) { Name = pullNames[2 * row + 1], Walks = true, Side = 1 },
                 }),
             ],
-            Points =
-            [
-                new AttachmentPoint("carriage")
-                {
-                    Name = "Carriage",
-                    Required = true,
-                    Attachments =
-                    [
-                        new AttachmentDefinition("seat")
-                        {
-                            Name = "Seat",
-                            Mass = 25,
-                            Parts = [new VehiclePart("madbeep_rickshaw_seat.mesh")],
-                            Seats = [new SeatDefinition(new Vector3(0, floor, -21)) { Name = "Passenger", Secured = false }],
-                        },
-                        new AttachmentDefinition("cargo")
-                        {
-                            Name = "Cargo",
-                            Mass = 40,
-                            Parts = [new VehiclePart("madbeep_rickshaw_cargo.mesh")],
-                            Inventory = new InventoryDefinition(35, 35),
-                        },
-                    ],
-                },
-            ],
             Lights = [Lantern(new Vector3(-5.6f, 6.8f, -11.1f))],
             Horn = null,
+            Slots =
+            [
+                new SlotDefinition("carriage")
+                {
+                    Name = "Bay", Kind = Components.Carriage, Width = 8, Height = 8, Stock = Components.PassengerSeat,
+                    Point = OnTop("rickshaw", 0, -18),
+                    Adapt = Fitted(
+                        (Components.PassengerSeat, [new("madbeep_rickshaw_seat.mesh")],
+                            [new SeatDefinition(new Vector3(0, floor, -21)) { Name = "Passenger", Secured = false }]),
+                        (Components.CargoBox, [new("madbeep_rickshaw_cargo.mesh")], null)),
+                },
+            ],
         };
     }
 }

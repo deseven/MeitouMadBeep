@@ -3,50 +3,23 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: ja_JP\n"
 
-msgid "10x10"
-msgstr ""
-
-msgid "2 seats"
-msgstr "2 席"
-
-msgid "2 turrets"
-msgstr "砲塔 2 基"
-
-msgid "3 turrets"
-msgstr "砲塔 3 基"
-
-msgid "4 seats"
-msgstr "4 席"
-
-msgid "4x4"
-msgstr ""
-
-msgid "6 seats"
-msgstr "6 席"
-
-msgid "AWD"
-msgstr "全輪駆動"
-
-msgid "Aft deck"
-msgstr "後部甲板"
+msgid "Aft bay"
+msgstr "後部荷室"
 
 msgid "Armor"
 msgstr "装甲"
 
-msgid "Armour plates"
+msgid "Armor plates"
 msgstr "装甲板"
-
-msgid "Balloon tyres"
-msgstr "バルーンタイヤ"
 
 msgid "Bandstand gunner"
 msgstr "銃手 高台"
 
-msgid "Bare frame"
-msgstr "むき出しのフレーム"
+msgid "Bay"
+msgstr "荷室"
 
-msgid "Bare skin"
-msgstr "むき出しの外板"
+msgid "Bays"
+msgstr "荷室"
 
 msgid "Bed front left"
 msgstr "荷台 左前"
@@ -87,6 +60,9 @@ msgstr "ベンチ 中央"
 msgid "Bench right"
 msgstr "ベンチ 右"
 
+msgid "Bench seats"
+msgstr "ベンチシート2列"
+
 msgid "Big-block V8"
 msgstr ""
 
@@ -99,26 +75,20 @@ msgstr ""
 msgid "Blown V12"
 msgstr ""
 
+msgid "Blown ship diesel"
+msgstr ""
+
 msgid "Blown six"
 msgstr ""
 
 msgid "Bow gunner"
 msgstr "銃手 船首"
 
-msgid "Bow propeller"
-msgstr "船首プロペラ"
-
-msgid "Braced frame"
-msgstr "補強フレーム"
-
 msgid "Bridge left"
 msgstr "ブリッジ 左"
 
 msgid "Bridge right"
 msgstr "ブリッジ 右"
-
-msgid "Cabin"
-msgstr "キャビン"
 
 msgid "Cabin 1 left"
 msgstr "キャビン 1 左"
@@ -150,20 +120,11 @@ msgstr "キャビン 5 左"
 msgid "Cabin 5 right"
 msgstr "キャビン 5 右"
 
-msgid "Cargo"
-msgstr "貨物"
-
 msgid "Cargo bay"
 msgstr "貨物室"
 
-msgid "Cargo boxes"
-msgstr "貨物箱"
-
 msgid "Cargo racks"
 msgstr "貨物ラック"
-
-msgid "Carriage"
-msgstr "客車"
 
 msgid "Cart"
 msgstr "カート"
@@ -171,8 +132,11 @@ msgstr "カート"
 msgid "Cicada"
 msgstr "シケイダ"
 
-msgid "Closed"
-msgstr "クローズド"
+msgid "Cicada gas cells"
+msgstr "シケイダ用ガス嚢"
+
+msgid "Cicada tail fins"
+msgstr "シケイダ用尾翼"
 
 msgid "Co-pilot"
 msgstr "副操縦士"
@@ -180,17 +144,26 @@ msgstr "副操縦士"
 msgid "Cod"
 msgstr "コッド"
 
-msgid "Covered bed"
-msgstr "幌付き荷台"
-
 msgid "Coxswain"
 msgstr "艇長"
 
-msgid "Crew cabin"
-msgstr "乗員室"
-
 msgid "Dogfish"
 msgstr "ドッグフィッシュ"
+
+msgid "Dogfish crew cabin"
+msgstr "ドッグフィッシュ用乗員室"
+
+msgid "Dogfish deck benches"
+msgstr "ドッグフィッシュ用甲板ベンチ"
+
+msgid "Dogfish deck cargo"
+msgstr "ドッグフィッシュ用甲板貨物"
+
+msgid "Dogfish triple gun deck"
+msgstr "ドッグフィッシュ用三連銃座甲板"
+
+msgid "Dogfish twin gun deck"
+msgstr "ドッグフィッシュ用連装銃座甲板"
 
 msgid "Drive"
 msgstr "駆動"
@@ -200,6 +173,18 @@ msgstr "運転手"
 
 msgid "Dromedary"
 msgstr "ドロメダリー"
+
+msgid "Dromedary balloon tires"
+msgstr "ドロメダリー用バルーンタイヤ"
+
+msgid "Dromedary heavy-duty springs"
+msgstr "ドロメダリー用強化スプリング"
+
+msgid "Dromedary springs"
+msgstr "ドロメダリー用スプリング"
+
+msgid "Dromedary tires"
+msgstr "ドロメダリー用タイヤ"
 
 msgid "Dugong"
 msgstr "ジュゴン"
@@ -213,26 +198,65 @@ msgstr "高速スクリュー"
 msgid "Firefly"
 msgstr "ファイアフライ"
 
+msgid "Firefly cargo net"
+msgstr "ファイアフライ用貨物ネット"
+
+msgid "Firefly door gun"
+msgstr "ファイアフライ用ドアガン"
+
+msgid "Firefly long blades"
+msgstr "ファイアフライ用長翼"
+
+msgid "Firefly rotor blades"
+msgstr "ファイアフライ用ローター翼"
+
 msgid "Flat twin 500"
 msgstr ""
 
 msgid "Flat twin 750"
 msgstr ""
 
-msgid "Flat-four"
-msgstr ""
-
 msgid "Fly"
 msgstr "フライ"
 
-msgid "Forecastle"
-msgstr "船首楼"
+msgid "Fly frame bracing"
+msgstr "フライ用フレーム補強"
+
+msgid "Fly long blades"
+msgstr "フライ用長翼"
+
+msgid "Fly rotor blades"
+msgstr "フライ用ローター翼"
+
+msgid "Fore bay"
+msgstr "前部荷室"
 
 msgid "Foxhound"
 msgstr "フォックスハウンド"
 
-msgid "Frame"
-msgstr "フレーム"
+msgid "Foxhound cargo sidecar"
+msgstr "フォックスハウンド用貨物サイドカー"
+
+msgid "Foxhound gun sidecar"
+msgstr "フォックスハウンド用銃座サイドカー"
+
+msgid "Foxhound knobby tires"
+msgstr "フォックスハウンド用ブロックタイヤ"
+
+msgid "Foxhound long-travel forks"
+msgstr "フォックスハウンド用ロングトラベルフォーク"
+
+msgid "Foxhound off-road forks"
+msgstr "フォックスハウンド用オフロードフォーク"
+
+msgid "Foxhound road tires"
+msgstr "フォックスハウンド用ロードタイヤ"
+
+msgid "Foxhound sidecar"
+msgstr "フォックスハウンド用サイドカー"
+
+msgid "Foxhound stock forks"
+msgstr "フォックスハウンド用標準フォーク"
 
 msgid "Front gunner"
 msgstr "銃手 前"
@@ -243,35 +267,32 @@ msgstr "左前"
 msgid "Front right"
 msgstr "右前"
 
-msgid "Full track"
-msgstr "全装軌"
-
-msgid "Gas bag"
-msgstr "気嚢"
+msgid "Gas cells"
+msgstr "ガス嚢"
 
 msgid "Geep"
 msgstr "ジープ"
 
+msgid "Geep hardtop"
+msgstr "ジープ用ハードトップ"
+
+msgid "Geep scrap plates"
+msgstr "ジープ用スクラップ装甲板"
+
 msgid "Goby"
 msgstr "ゴビー"
 
-msgid "Gun deck"
-msgstr "銃座甲板"
-
-msgid "Gun platform"
-msgstr "銃座台"
+msgid "Gun tub"
+msgstr "銃座"
 
 msgid "Gunner"
 msgstr "銃手"
 
-msgid "Half-track"
-msgstr "半装軌"
+msgid "Heavy engines"
+msgstr "大型エンジン"
 
 msgid "Heavy plating"
 msgstr "重装甲板"
-
-msgid "Heavy-duty"
-msgstr "大型"
 
 msgid "Helmsman"
 msgstr "操舵手"
@@ -279,14 +300,32 @@ msgstr "操舵手"
 msgid "Hog"
 msgstr "ホッグ"
 
-msgid "Inline-four"
-msgstr ""
+msgid "Hog full track"
+msgstr "ホッグ用全装軌"
+
+msgid "Hog gun deck"
+msgstr "ホッグ用銃座甲板"
+
+msgid "Hog half-track"
+msgstr "ホッグ用半装軌"
+
+msgid "Hog troop cabin"
+msgstr "ホッグ用兵員室"
 
 msgid "Kayak"
 msgstr "カヤック"
 
-msgid "Knobby tires"
-msgstr "ブロックタイヤ"
+msgid "Large fast screw"
+msgstr "大型高速スクリュー"
+
+msgid "Large stock screw"
+msgstr "大型標準スクリュー"
+
+msgid "Large tug screw"
+msgstr "大型タグ用スクリュー"
+
+msgid "Leaf springs"
+msgstr "板ばね"
 
 msgid "Left gunner"
 msgstr "銃手 左"
@@ -294,14 +333,11 @@ msgstr "銃手 左"
 msgid "Left side"
 msgstr "左舷"
 
-msgid "Lifted"
-msgstr "リフトアップ"
+msgid "Light engines"
+msgstr "軽量エンジン"
 
-msgid "Long blades"
-msgstr "長い翼"
-
-msgid "Long-travel"
-msgstr "ロングストローク"
+msgid "Long-travel springs"
+msgstr "ロングトラベルスプリング"
 
 msgid "Lookout left"
 msgstr "見張り 左"
@@ -312,41 +348,56 @@ msgstr "見張り 右"
 msgid "Marine diesel"
 msgstr ""
 
+msgid "Medium engines"
+msgstr "中型エンジン"
+
 msgid "Middle"
 msgstr "中央"
 
 msgid "Middle gunner"
 msgstr "銃手 中央"
 
-msgid "Monster"
-msgstr "モンスター"
+msgid "Monster tires"
+msgstr "モンスタータイヤ"
 
 msgid "Mule"
 msgstr "ミュール"
 
+msgid "Mule covered bed"
+msgstr "ミュール用幌付き荷台"
+
+msgid "Mule gun platform"
+msgstr "ミュール用銃座台"
+
+msgid "Mule off-road tires"
+msgstr "ミュール用オフロードタイヤ"
+
+msgid "Mule passenger box"
+msgstr "ミュール用客室"
+
+msgid "Mule tires"
+msgstr "ミュール用タイヤ"
+
 msgid "Navigator"
 msgstr "航法士"
 
-msgid "None"
-msgstr "なし"
+msgid "Off-road leaf springs"
+msgstr "オフロード板ばね"
 
-msgid "Off-road"
-msgstr "オフロード"
+msgid "Off-road springs"
+msgstr "オフロードスプリング"
 
-msgid "Open"
-msgstr "オープン"
+msgid "Off-road tires"
+msgstr "オフロードタイヤ"
+
+msgid "Other parts"
+msgstr "その他の部品"
 
 msgid "Paddler"
 msgstr "漕ぎ手"
 
 msgid "Passenger"
 msgstr "乗客"
-
-msgid "Passenger box"
-msgstr "客室"
-
-msgid "Patched bag"
-msgstr "継ぎはぎの気嚢"
 
 msgid "Pelican"
 msgstr "ペリカン"
@@ -355,6 +406,9 @@ msgid "Pilot"
 msgstr "パイロット"
 
 msgid "Propeller"
+msgstr "プロペラ"
+
+msgid "Propellers"
 msgstr "プロペラ"
 
 msgid "Pull: back left"
@@ -378,12 +432,6 @@ msgstr ""
 msgid "Push"
 msgstr "押す"
 
-msgid "Rider"
-msgstr "ライダー"
-
-msgid "RWD"
-msgstr "後輪駆動"
-
 msgid "Rat"
 msgstr "ラット"
 
@@ -405,13 +453,31 @@ msgstr ""
 msgid "Rickshaw"
 msgstr "リキシャ"
 
+msgid "Rickshaw cargo box"
+msgstr "リキシャ用貨物箱"
+
+msgid "Rickshaw passenger seat"
+msgstr "リキシャ用客席"
+
+msgid "Rider"
+msgstr "ライダー"
+
 msgid "Right gunner"
 msgstr "銃手 右"
 
 msgid "Right side"
 msgstr "右舷"
 
+msgid "Road tires"
+msgstr "ロードタイヤ"
+
+msgid "Roof"
+msgstr "屋根"
+
 msgid "Rotor"
+msgstr "ローター"
+
+msgid "Rotors"
 msgstr "ローター"
 
 msgid "Row 1 left"
@@ -444,25 +510,13 @@ msgstr "5列目 左"
 msgid "Row 5 right"
 msgstr "5列目 右"
 
-msgid "Running gear"
-msgstr "走行装置"
-
 msgid "Salvaged six"
 msgstr ""
-
-msgid "Sand paddles"
-msgstr "サンドパドル"
 
 msgid "Scrap V12"
 msgstr ""
 
 msgid "Scrap V6"
-msgstr ""
-
-msgid "Scrap blades"
-msgstr "スクラップ翼"
-
-msgid "Scrap diesel"
 msgstr ""
 
 msgid "Scrap flat-four"
@@ -471,41 +525,44 @@ msgstr ""
 msgid "Scrap inline-four"
 msgstr ""
 
-msgid "Scrap plates"
-msgstr "スクラップ装甲板"
-
-msgid "Scrap twin"
-msgstr ""
-
-msgid "Seat"
-msgstr "座席"
+msgid "Second engine"
+msgstr "第2エンジン"
 
 msgid "Ship diesel"
 msgstr ""
 
-msgid "Side cells"
-msgstr "側面ガスセル"
+msgid "Side"
+msgstr "側面"
 
-msgid "Sidecar"
-msgstr "サイドカー"
+msgid "Sides"
+msgstr "側面"
 
-msgid "Steering"
-msgstr "操舵"
+msgid "Small bench seat"
+msgstr "小型ベンチシート"
+
+msgid "Small trunk"
+msgstr "小型トランク"
+
+msgid "Small turret mount"
+msgstr "小型銃座マウント"
 
 msgid "Stern gunner"
 msgstr "銃手 船尾"
 
-msgid "Stock"
-msgstr "標準"
+msgid "Stock screw"
+msgstr "標準スクリュー"
+
+msgid "Stock springs"
+msgstr "標準スプリング"
 
 msgid "Suspension"
 msgstr "サスペンション"
 
-msgid "Swapped V6"
-msgstr ""
+msgid "Tail"
+msgstr "尾部"
 
-msgid "Tail fins"
-msgstr "尾翼"
+msgid "Tank V12 diesel"
+msgstr ""
 
 msgid "Thumper single"
 msgstr ""
@@ -519,20 +576,14 @@ msgstr "漕ぎ座 右"
 msgid "Tidewater V8"
 msgstr ""
 
-msgid "Tires"
-msgstr "タイヤ"
+msgid "Track units"
+msgstr "履帯ユニット"
 
-msgid "Tracks"
-msgstr "履帯"
+msgid "Transfer case"
+msgstr "トランスファーケース"
 
-msgid "Troop cabin"
-msgstr "兵員室"
-
-msgid "Truck diesel"
+msgid "Truck V6"
 msgstr ""
-
-msgid "Trunk"
-msgstr "トランク"
 
 msgid "Tug screw"
 msgstr "タグ用スクリュー"
@@ -540,25 +591,10 @@ msgstr "タグ用スクリュー"
 msgid "Turbo V8"
 msgstr ""
 
-msgid "Turbo four"
-msgstr ""
-
 msgid "Turbo inline-four"
 msgstr ""
 
-msgid "Turret"
-msgstr "砲塔"
-
 msgid "Twin 2-stroke"
-msgstr ""
-
-msgid "Twin diesel"
-msgstr ""
-
-msgid "Twin marine"
-msgstr ""
-
-msgid "Twin ship diesel"
 msgstr ""
 
 msgid "Twin-blown V12"
@@ -570,5 +606,5 @@ msgstr ""
 msgid "V6 diesel"
 msgstr ""
 
-msgid "V8 diesel"
-msgstr ""
+msgid "Wheels"
+msgstr "車輪"

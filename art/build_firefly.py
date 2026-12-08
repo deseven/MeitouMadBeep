@@ -4,7 +4,7 @@ open cabin behind them with a sling bench across its back wall and no doors, a V
 long tapering tail boom with a swept fin and a small rotor at its top, two skids on arched cross tubes. A two-bladed rotor with a
 stabiliser bar. The skin is mismatched sheet, patched and riveted.
 
-    KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python build_firefly.py -- <textures dir> <out dir> [--preview <png>]
+    KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python build_firefly.py -- <textures dir> <out dir> [--preview <png>] [--picture <png>]
 
 Drawn as the Fly is (blendkit's tiled export): only the game's building textures and their normal maps, tiled, ambient occlusion and
 grime in the vertex colours. Writes madbeep_firefly_body.mesh, madbeep_firefly_rotor.mesh, madbeep_firefly_rotor_long.mesh,
@@ -23,8 +23,8 @@ import sys
 import bpy
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from blendkit import (OUT_DIR, PREVIEW, B, bake_vertex_ao, box, cylinder, export_tiled, hull, join, reset, tiled_material, torus, tube,
-                      write_tiled_materials)
+from blendkit import (OUT_DIR, PICTURE, PREVIEW, B, bake_vertex_ao, box, cylinder, export_tiled, hull, join, picture, reset, tiled_material, torus,
+                      tube, write_tiled_materials)
 
 GROUND_Y = -15.0
 ROTOR_HUB, ROTOR_RADIUS, ROTOR_RADIUS_LONG = (0.0, 20.0, -4.0), 67.0, 73.0
@@ -711,6 +711,9 @@ def main():
     rotor_long = write("rotor_long", build_rotor(m, ROTOR_RADIUS_LONG, 5.4), "madbeep_firefly_rotor_long.mesh")
     tail_rotor = write("tail_rotor", build_tail_rotor(m), "madbeep_firefly_tailrotor.mesh")
     write_tiled_materials(os.path.join(OUT_DIR, "madbeep_firefly.material"), prefix, used, OUT_DIR)
+
+    if PICTURE:
+        picture([body], PICTURE, [placed(tail_rotor, TAIL_HUB), placed(rotor, ROTOR_HUB)])
 
     if PREVIEW:
         show_tints(m)

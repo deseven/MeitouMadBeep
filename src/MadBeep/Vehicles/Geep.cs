@@ -8,32 +8,32 @@ public sealed partial class MadBeepMod
     /// <summary>
     /// The Geep: a one-seat scout cobbled from scrap on the lines of the quarter-ton field car, a stubby 2.4 m body round a full-size cockpit
     /// (its physics box 15 by 6 by 24), four wheels of 0.3 m radius 1.52 m apart, all driven, the front ones steering. Its seat is on the
-    /// centreline behind the cowl, open unless the closed cabin is picked; two headlamps in its grille; behind it the load bed, a 10 by 10
-    /// inventory without stacking; no attachments (art/build_geep.py makes its meshes). It hits the characters it runs into. A 490 kg
-    /// chassis; its engine, suspension, tyres, cabin and armour are picked (<see cref="VehicleParts.Geep"/>: the rebored inline-four makes
-    /// it 600 kg, 37.3 kW, 100 km/h).
+    /// centreline behind the cowl, open unless it has a hardtop; two headlamps in its grille; behind it the load bed, a 10 by 10
+    /// inventory without stacking (art/build_geep.py makes its meshes). It hits the characters it runs into. A 390 kg chassis that
+    /// needs an engine, springs and tyres (<see cref="GeepSlots"/>: its stock scrap inline-four, springs and road tyres make it
+    /// 585 kg, 28 kW, 85 km/h), and takes a hardtop and armour.
     /// </summary>
     static VehicleDefinition Geep(string id, string name) => new(id)
     {
         Name = name,
         Size = new Vector3(15, 6, 24),
-        Mass = 490,
+        Mass = 390,
         DesignLoad = OneRider,
         Health = 400,
         CentreOfMass = new Vector3(0, -2, 0),
-        Power = VehiclePower.Engine(37300),
-        // An open body's drag (about 1 m² at 0.8): the rebored inline-four reaches 100 km/h on dirt with power to spare.
+        Power = VehiclePower.Engine(0),
+        // An open body's drag (about 1 m² at 0.8); its gearing holds it to 85 km/h on the scrap inline-four.
         Drag = 0.1f,
+        Resistance = 0.1643f,
         Impacts = Impacts,
         Parts = [new VehiclePart("madbeep_geep_body.mesh")],
         Wheels = GeepWheels(),
         Drivetrain = Drivetrain with { Height = -3 },
-        // An open seat until the closed cabin is picked. The cushion's top at y 0, its middle at z -3: the sitting clip's hips 4.5 above and 1.5 ahead of the feet.
+        // An open seat without a hardtop. The cushion's top at y 0, its middle at z -3: the sitting clip's hips 4.5 above and 1.5 ahead of the feet.
         Seats = [new SeatDefinition(new Vector3(0, -4.5f, -4.5f)) { Name = "Driver", Driver = true, Side = -1, Secured = false }],
         Inventory = new InventoryDefinition(10, 10) { Stacks = false },
         // The headlamps in the grille's upper corners, their glass at z 10.5 (art/build_geep.py).
         Lights = HeadLights(3.65f, 2.5f, 11),
-        EngineSound = new EngineSoundDefinition(800, 6800) { Kind = EngineKind.Inline4, Reach = 1000 },
         // A scout's thin, high beep.
         Horn = new HornDefinition { Pitch = 640, Interval = 1.2f, Harmonics = 5 },
         // The tailpipe under the back on the right, back, out and up a little (art/build_geep.py).
@@ -41,8 +41,63 @@ public sealed partial class MadBeepMod
         // On the bonnet over the engine (art/build_geep.py).
         WreckFire = new Vector3(0, 4, 7.2f),
         WreckFireSize = 11,
-        Options = VehicleParts.Geep(),
+        Slots = GeepSlots(),
     };
+
+    /// <summary>
+    /// The Geep's slots: its engine (the fours' bay: the turbo shows on its bonnet, and the sixes, far too long for it, as six
+    /// pipes straight out of the bonnet's sides), its springs and its tyres (all four driven whatever it has), all three needed;
+    /// a cover (without one it is open behind its windscreen; with the hardtop, a roof on the windscreen's frame and the roll hoop
+    /// and a back wall, its seat holds its driver in) and armour (a grille guard, two entry plates and a shield behind the seat).
+    /// </summary>
+    static SlotDefinition[] GeepSlots()
+    {
+        var engine = new Vector3(0, 2, 7.2f);
+        const string sixes = "madbeep_geep_v6.mesh";
+        return
+        [
+            new SlotDefinition("engine")
+            {
+                Name = "Engine", Kind = Components.Engine, Width = 6, Height = 4, Required = true, Stock = Components.ScrapFour,
+                Mount = engine, Point = OnTop("geep", 0, 9),
+                Adapt = Shown(engine, (Components.TurboFour, "madbeep_geep_turbo.mesh"), (Components.SalvagedSix, sixes), (Components.BlownSix, sixes)),
+                Fit = (d, fitted) => Voiced(d, 0, 1000) with { Exhausts = fitted.Parts is [{ Mesh: sixes }] ? GeepPipes : d.Exhausts },
+            },
+            new SlotDefinition("suspension")
+            {
+                Name = "Suspension", Kind = Components.Suspension, Width = 6, Height = 3, Required = true, Stock = Components.StockSprings,
+                Mount = new Vector3(0, -3, -7.6f), Point = OnTop("geep", 0, -11), Draws = false, Empty = SlotDefinition.NoWheels,
+            },
+            new SlotDefinition("tyres")
+            {
+                Name = "Wheels", Kind = Components.Tyres, Width = 6, Height = 6, Required = true, Stock = Components.RoadTyres,
+                Mount = new Vector3(6.3f, -3, 7.6f), Point = OnTop("geep", 10, 8), Draws = false, Empty = SlotDefinition.NoWheels,
+                // The monster tyres 2.04 m apart instead of 1.26 m; the track units, wider than the wheels, 4 cm further out.
+                Fit = (d, tyres) => LightWheels(d, tyres, "madbeep_geep_wheel_offroad.mesh", null, 10.2f, 0.4f),
+            },
+            new SlotDefinition("cover")
+            {
+                Name = "Roof", Kind = Components.Cover, Width = 6, Height = 6, Point = OnTop("geep", 0, -3),
+                Adapt = Fitted((Components.Hardtop, [new("madbeep_geep_cabin.mesh")], null)),
+                Fit = (d, _) => d with { Seats = [.. d.Seats.Select(s => s with { Secured = true })] },
+                Empty = d => d with { Parts = [.. d.Parts, new VehiclePart("madbeep_geep_screen.mesh")] },
+            },
+            new SlotDefinition("armour")
+            {
+                Name = "Armor", Kind = Components.Armour, Width = 6, Height = 6, Point = OnTop("geep", -10, -1),
+                Adapt = Fitted((Components.ScrapPlates, [new("madbeep_geep_armour.mesh")], null)),
+            },
+        ];
+    }
+
+    /// <summary>
+    /// The sixes' pipes, three a side straight out of the bonnet's sides over the fenders (art/build_geep.py), each a small outlet.
+    /// </summary>
+    static readonly ExhaustPipe[] GeepPipes =
+    [
+        .. new[] { 5.7f, 7, 8.3f }.SelectMany(z => new[] { -1, 1 }.Select(side =>
+            new ExhaustPipe(new Vector3(side * 6.5f, 3.25f, z), new Vector3(side * 1.6f, 0.5f, -0.3f)) { Scale = 0.6f })),
+    ];
 
     /// <summary>
     /// The Geep's four wheels at (+-6.3, -3, +-7.6), radius 3: all driven, the front ones steering, the left ones mirrored.
@@ -59,93 +114,4 @@ public sealed partial class MadBeepMod
             new WheelDefinition(new Vector3(-x, y, -z), radius) { Driven = true, Mesh = mesh, Mirrored = true },
         ];
     }
-}
-
-static partial class VehicleParts
-{
-    /// <summary>
-    /// The Geep's: a scrap inline-four, the rebored one it was built with, a turbo, or a V6 far too big for it (made for the monster tyres
-    /// and the tracks); always 4x4; stock or off-road suspension; stock, off-road or monster tyres, or tracks; an open or a closed cabin; with
-    /// or without armour.
-    /// </summary>
-    public static OptionSlot[] Geep() =>
-    [
-        Slot("engine", "Engine",
-            Engine("scrap", "Scrap inline-four", 28, 85, 95, 750, 6000, EngineKind.Inline4),
-            Engine("rebored", "Rebored inline-four", 37.3f, 100, 110, 800, 6800, EngineKind.Inline4),
-            Engine("turbo", "Turbo inline-four", 50, 115, 125, 850, 7000, EngineKind.Inline4, turbo: true, part: "madbeep_geep_turbo.mesh"),
-            // A truck's V6 tuned up, in a car a sixth of that truck's mass.
-            Engine("v6", "Swapped V6", 110, 140, 185, 700, 6000, EngineKind.V6, louder: 3, part: "madbeep_geep_v6.mesh", exhausts: GeepPipes)),
-        Slot("drive", "Drive", Drive("4x4", "4x4", _ => true)),
-        Slot("suspension", "Suspension",
-            Suspension("stock", "Stock", 0.6f),
-            Suspension("offroad", "Off-road", 1)),
-        Slot("tyres", "Tires",
-            Tyres("stock", "Stock"),
-            Tyres("offroad", "Off-road", OffRoad, kg: 40, steer: 0.85f, mesh: "madbeep_geep_wheel_offroad.mesh"),
-            GeepMonster(),
-            // Wider than the wheels they replace, so set 4 cm further out; the car stands 0.22 m higher on them. The scrap inline-four
-            // makes less than they take: it can't move them.
-            Tracks(0.4f)),
-        Slot("cabin", "Cabin",
-            new VehicleOption("open") { Name = "Open", Apply = d => d with { Parts = [.. d.Parts, new VehiclePart("madbeep_geep_screen.mesh")] } },
-            // A roof on the windshield's frame and the roll hoop, a back wall: its seat holds its driver in (and out of an attacker's reach).
-            new VehicleOption("closed")
-            {
-                Name = "Closed",
-                Apply = d => d with
-                {
-                    Mass = d.Mass + 45,
-                    Parts = [.. d.Parts, new VehiclePart("madbeep_geep_cabin.mesh")],
-                    Seats = [.. d.Seats.Select(s => s with { Secured = true })],
-                },
-            }),
-        Slot("armour", "Armor",
-            new VehicleOption("none") { Name = "None" },
-            // About 0.15 m² of 6 mm plate a square metre covered: a grille guard, two entry plates and a shield behind the seat.
-            new VehicleOption("plates")
-            {
-                Name = "Scrap plates",
-                Apply = d => d with { Mass = d.Mass + 130, Health = d.Health + 250, Parts = [.. d.Parts, new VehiclePart("madbeep_geep_armour.mesh")] },
-            }),
-    ];
-
-    /// <summary>
-    /// The V6's six pipes, three a side straight out of the bonnet's sides over the fenders (art/build_geep.py), each a small outlet.
-    /// </summary>
-    static readonly ExhaustPipe[] GeepPipes =
-    [
-        .. new[] { 5.7f, 7, 8.3f }.SelectMany(z => new[] { -1, 1 }.Select(side =>
-            new ExhaustPipe(new Vector3(side * 6.5f, 3.25f, z), new Vector3(side * 1.6f, 0.5f, -0.3f)) { Scale = 0.6f })),
-    ];
-
-    /// <summary>
-    /// Mud tyres: paddle lugs that dig into anything loose and hold on it far better than the off-road ones, at the price of rolling harder
-    /// everywhere and squirming on hard floors.
-    /// </summary>
-    static readonly GroundResponse Mud = new(
-    [
-        new(0.07f, 0.88f),   // Sand
-        new(0.06f, 0.9f),    // Grass
-        new(0.04f, 0.85f),   // Concrete
-        new(0.04f, 0.78f),   // Wood
-        new(0.035f, 0.7f),   // Metal
-        new(0.14f, 0.5f),    // Water
-        new(0.07f, 0.9f),    // Mud
-        new(0.07f, 0.78f),   // Snow (ash)
-        new(0.05f, 0.95f),   // Dirt
-    ]);
-
-    /// <summary>
-    /// The monster tyres: mud tyres of twice the stock radius (0.6 m) and 0.4 m wide, too big for the arches, so on longer axles outside the
-    /// fenders (2.04 m apart instead of 1.26 m); the car stands 0.3 m higher on them. 45 kg more a corner with their wheels and the axles'
-    /// extensions, a top speed a quarter lower (the gearing is the stock tyres'), and less steering lock.
-    /// </summary>
-    static VehicleOption GeepMonster() =>
-        Tyres("monster", "Monster", Mud, kg: 180, steer: 0.75f, mesh: "madbeep_geep_wheel_monster.mesh").Then(d => d with
-        {
-            TopSpeed = d.TopSpeed * 0.75f,
-            Wheels = [.. d.Wheels.Select(w => w with { Radius = 6, Width = 4, Mount = w.Mount with { X = MathF.Sign(w.Mount.X) * 10.2f } })],
-            Drivetrain = d.Drivetrain is { } axles ? axles with { Radius = 0.5f } : null,
-        });
 }

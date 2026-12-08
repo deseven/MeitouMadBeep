@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Build settings and engine references: ../../Directory.Build.props. The engine's assemblies are not copied: GameAssemblies loads
+       them from the game's folder, as the game itself would supply them. The framework's is copied, the mod's project leaving it out. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <VehicleFrameworkDll>$(MSBuildThisFileDirectory)../../../MeitouVehicleFramework/src/VehicleFramework/bin/Release/net11.0/VehicleFramework.dll</VehicleFrameworkDll>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit.v3" Version="3.1.0" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../src/MadBeep/MadBeep.csproj" />
+    <Reference Include="VehicleFramework">
+      <HintPath>$(VehicleFrameworkDll)</HintPath>
+    </Reference>
+    <Using Include="Xunit" />
+    <AssemblyMetadata Include="MeitouGameDir" Value="$(MeitouGameDir)" />
+  </ItemGroup>
+
+</Project>

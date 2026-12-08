@@ -3,7 +3,7 @@ carriers (a collier with a deck built over it). A low steel pontoon hull with ra
 wide plank deck; five armoured gun pockets hanging off each side; at the stern a tall tower with the wheelhouse on top under a tiered roof,
 a stack at each of its back corners; at the bow a long ramp stowed under the deck behind a gate (their own meshes).
 
-    KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python build_dugong.py -- <textures dir> <out dir> [--preview <png>]
+    KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python build_dugong.py -- <textures dir> <out dir> [--preview <png>] [--picture <png>]
 
 Drawn with boatkit (the game's building textures tiled, ambient occlusion and grime in the vertex colours). Writes madbeep_dugong_body.mesh,
 madbeep_dugong_ramp.mesh, madbeep_dugong_gate.mesh and madbeep_dugong.material.
@@ -20,7 +20,8 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from blendkit import OUT_DIR, PREVIEW, B, bake_vertex_ao, box, cylinder, export_tiled, hull, join, reset, torus, tube, write_tiled_materials
+from blendkit import (OUT_DIR, PICTURE, PREVIEW, B, bake_vertex_ao, box, cylinder, export_tiled, hull, join, picture, placed, reset, torus, tube,
+                      write_tiled_materials)
 from boatkit import Hull, crate, ease, fender, house, materials, propeller, rails, render, render_setup, show_tints, views
 
 HALF_X, HALF_Z, BOTTOM, WATER = 60.0, 200.0, -16.0, 0.0
@@ -241,6 +242,9 @@ def main():
         bake_vertex_ao(ob)
         used += export_tiled(ob, prefix, os.path.join(OUT_DIR, f"madbeep_dugong_{name}.mesh"), dirt)
     write_tiled_materials(os.path.join(OUT_DIR, "madbeep_dugong.material"), prefix, used, OUT_DIR)
+
+    if PICTURE:
+        picture([body], PICTURE, [placed(ramp, (0, RAMP_Y, HALF_Z - RAMP_L), (0, 0, math.pi)), placed(gate, (0, RAMP_Y, HALF_Z + GATE_T / 2))])
 
     if PREVIEW:
         show_tints(m)

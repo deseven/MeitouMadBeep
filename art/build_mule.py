@@ -2,7 +2,7 @@
 between rounded front fenders, an upright grille with a chevron across it and a round headlamp on a bracket at each side of it, a steel
 bumper; a three-seat cab with a split windshield (empty frames, no glass); behind it a bare ladder frame that takes one of the attachments.
 
-    KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python build_mule.py -- <textures dir> <out dir> [--preview <png>]
+    KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python build_mule.py -- <textures dir> <out dir> [--preview <png>] [--picture <png>]
 
 Drawn as the Puma is (blendkit's tiled export: the game's building textures tiled over the parts, ambient occlusion and grime in the vertex
 colours; the tyres and the seats are the mod's own rubber and leather). Writes madbeep_mule_body.mesh, madbeep_mule_wheel.mesh,
@@ -23,8 +23,8 @@ import sys
 import bpy
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from blendkit import (OUT_DIR, PREVIEW, B, bake_vertex_ao, box, cylinder, export_tiled, hull, join, reset, tiled_material, torus, tube,
-                      write_tiled_materials)
+from blendkit import (OUT_DIR, PICTURE, PREVIEW, B, bake_vertex_ao, box, cylinder, export_tiled, hull, join, picture, reset, tiled_material, torus,
+                      tube, write_tiled_materials)
 
 WHEEL_RADIUS, WHEEL_WIDTH = 5.0, 3.2
 WHEEL_X, FRONT_Z, REAR_Z = 10.0, 25.0, -18.0
@@ -685,6 +685,11 @@ def main():
         used += export_tiled(extra, prefix, os.path.join(OUT_DIR, name + ".mesh"), grime)
         extras[name] = extra
     write_tiled_materials(os.path.join(OUT_DIR, "madbeep_mule.material"), prefix, used, OUT_DIR)
+
+    if PICTURE:
+        picture([body, extras["madbeep_mule_axles"]], PICTURE,
+                [place(wheels["madbeep_mule_wheel"], (x, -3.0, FRONT_Z)) for x in (-WHEEL_X, WHEEL_X)]
+                + [place(wheels["madbeep_mule_wheel_twin"], (x, -3.0, REAR_Z)) for x in (-REAR_X, REAR_X)])
 
     if PREVIEW:
         # One preview per attachment (none, cargo, passengers, turrets) on the stock wheels, and the bare one lifted on the off-road wheels.

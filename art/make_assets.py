@@ -19,8 +19,26 @@ def string(s):
     return s.encode() + b"\n"
 
 
+# Twice the area (square units) under which a triangle's winding is not checked.
+SLIVER = 0.05
+
+
+def check_winding(name, vertices, indices):
+    """Stops when a triangle winds clockwise seen from where its vertices' normals point: the game winds them counter-clockwise, and what
+    culls back faces (its item icons) draws such a mesh from the inside. vertices: tuples starting with a position and a normal."""
+    for i in range(0, len(indices), 3):
+        (p0, n0), (p1, n1), (p2, n2) = (vertices[k][:2] for k in indices[i:i + 3])
+        e1, e2 = [p1[k] - p0[k] for k in range(3)], [p2[k] - p0[k] for k in range(3)]
+        face = (e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0])
+        twice = math.sqrt(sum(c * c for c in face))
+        # A sliver of a few square centimetres (what a hull or a bevel leaves) has no direction to speak of.
+        if twice > SLIVER and sum(face[k] * (n0[k] + n1[k] + n2[k]) for k in range(3)) < -1e-3 * twice:
+            raise SystemExit(f"{name}: triangle {i // 3} at {p0}, {p1}, {p2} winds clockwise against its normals")
+
+
 def mesh_file(material, vertices, indices):
-    """vertices: (position, normal, uv) tuples; indices: triangle list."""
+    """vertices: (position, normal, uv) tuples; indices: triangle list, counter-clockwise seen from outside."""
+    check_winding(material, vertices, indices)
     elements = b"".join(chunk(0x5110, struct.pack("<HHHHH", 0, etype, semantic, offset, 0))
                         for etype, semantic, offset in ((2, 1, 0), (2, 4, 12), (1, 7, 24)))
     data = b"".join(struct.pack("<8f", *p, *n, *uv) for p, n, uv in vertices)
@@ -40,7 +58,8 @@ def mesh_file(material, vertices, indices):
 def submesh_chunk(material, vertices, indices):
     """One submesh of its own vertices: vertices are (position, normal, uv, tangent, colour) with the tangent (x, y, z, w), w the bitangent's
     sign (bitangent = w x normal cross tangent), and the colour (r, g, b, a) bytes (ABGR in memory order R, G, B, A); indices a 16-bit
-    triangle list."""
+    triangle list, counter-clockwise seen from outside."""
+    check_winding(material, vertices, indices)
     elements = b"".join(chunk(0x5110, struct.pack("<HHHHH", 0, etype, semantic, offset, 0))
                         for etype, semantic, offset in ((2, 1, 0), (2, 4, 12), (1, 7, 24), (3, 9, 32), (11, 5, 48)))
     data = b"".join(struct.pack("<12f4B", *p, *n, *uv, *t, *c) for p, n, uv, t, c in vertices)

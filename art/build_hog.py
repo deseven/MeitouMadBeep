@@ -2,7 +2,7 @@
 scrap. A tall narrow bonnet behind an upright radiator, a round headlamp on a bracket at each side of it, a covered three-seat cab under a
 canvas roof (empty frames, no glass), a flat bed behind it that takes one of the attachments; a hull tub between the running gear.
 
-    KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python build_hog.py -- <textures dir> <out dir> [--preview <png>]
+    KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python build_hog.py -- <textures dir> <out dir> [--preview <png>] [--picture <png>]
 
 Drawn as the Mule is (blendkit's tiled export). Writes madbeep_hog_body.mesh, the front wheel madbeep_hog_wheel.mesh, the running gears'
 body-fixed parts madbeep_hog_halftrack.mesh (front axle and mudguards, the rear track units' frames and guards) and
@@ -22,8 +22,8 @@ import sys
 import bpy
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from blendkit import (OUT_DIR, PREVIEW, B, bake_vertex_ao, box, cylinder, export_tiled, hull, join, reset, tiled_material, torus, tube,
-                      write_tiled_materials)
+from blendkit import (OUT_DIR, PICTURE, PREVIEW, B, bake_vertex_ao, box, cylinder, export_tiled, hull, join, picture, reset, tiled_material, torus,
+                      tube, write_tiled_materials)
 
 GROUND = -9.0
 # The front wheels: their radius and width, their hubs at rest (+-x, y, z).
@@ -863,6 +863,12 @@ def main():
         used += export_tiled(extra, prefix, os.path.join(OUT_DIR, name + ".mesh"), grime)
         extras[name] = extra
     write_tiled_materials(os.path.join(OUT_DIR, "madbeep_hog.material"), prefix, used, OUT_DIR)
+
+    if PICTURE:
+        copies = [place(gear["madbeep_hog_wheel"], (side * WHEEL_X, WHEEL_Y, FRONT_Z)) for side in (-1, 1)]
+        for side in (-1, 1):
+            show_track(copies, gear, side, HALF_SPROCKET, HALF_IDLER, HALF_ROADS, ("madbeep_hog_bogiewheel", BOGIE_Y, BOGIE_RADIUS), HALF_LINKS)
+        picture([body, extras["madbeep_hog_halftrack"]], PICTURE, copies)
 
     if PREVIEW:
         # The stock half-track bare; with the scrap plates, the V8 and the gun deck; the full track with the heavy plating, the V10 and the

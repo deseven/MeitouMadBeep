@@ -11,26 +11,26 @@ public sealed partial class MadBeepMod
     /// clear all round), standing on two skids. Its belly is faired and its bow round under the pilot's cabin (three body
     /// boxes; three chairs: the pilot's, the co-pilot's and the navigator's, the last two for show); a 3 by 2.2 m ramp closes the stern; a fenced
     /// pocket with a turret node at each of the deck's four corners. Its gas lifts 6.5 t whatever its engine does: 4 t of it is the
-    /// ship with its stock engine, so it takes a deck of people and four turrets, and climbs slower the more it carries (1 m/s with a
-    /// ton and a half to spare). A propeller in a ring under the bag's stern pushes it, forward and back, and a smaller one across
+    /// ship with its stock engine (a 3.5 t chassis and the V6 diesel), so it takes a deck of people and four turrets, and climbs slower
+    /// the more it carries (1 m/s with a ton and a half to spare). A propeller in a ring under the bag's stern pushes it, forward and back, and a smaller one across
     /// under its bow turns it: each runs only while it is needed, and it makes no way sideways. Slow (30 km/h with the stock engine),
     /// level and steady; broken it sinks to the ground, and only destroyed it falls (art/build_cicada.py makes the meshes). Its
-    /// engine, bag, frame and steering are picked (<see cref="VehicleParts.Cicada"/>).
+    /// engines, gas cells, armour and steering are its slots' (<see cref="CicadaSlots"/>): every one of them comes out of what its
+    /// deck carries.
     /// </summary>
     static VehicleDefinition Cicada(string id, string name) => new(id)
     {
         Name = name,
         Medium = VehicleMedium.Air,
         Size = new Vector3(50, 6, 160),
-        Mass = 3400,
+        Mass = 3500,
         // A deck of people with their gear and a turret or two.
         DesignLoad = 1500,
         Health = 1500,
         CentreOfMass = new Vector3(0, -1, 0),
-        Power = VehiclePower.Engine(75000),
-        TopSpeed = 30 / 0.36f,
-        // The bag's drag: its stock propeller could push it to about 40 km/h, so its engine's top speed is what holds it.
-        Drag = 2.5f,
+        Power = VehiclePower.Engine(0),
+        // The bag's drag: its propeller's push on the V6 diesel meets it at 30 km/h.
+        Drag = 6.24f,
         Parts = [new VehiclePart("madbeep_cicada_body.mesh")],
         Wheels = CicadaSkids(),
         Boxes =
@@ -85,7 +85,6 @@ public sealed partial class MadBeepMod
         },
         // A light frame on skids, set down gently or at the pace its leaking gas lets it (3.5 m/s): that it stands.
         Crashes = new CrashDefinition { VerticalShare = 0.6f, BreakSpeed = 8, RiderFullG = 18 },
-        EngineSound = new EngineSoundDefinition(650, 2200) { Kind = EngineKind.Diesel, VolumeDb = 3, Reach = 2500 },
         // An air horn: one long low note.
         Horn = new HornDefinition { Pitch = 180, Interval = 1, Harmonics = 12, VolumeDb = 4, Reach = 3500 },
         // The engine pod's pipe ahead of the stern propeller, down and back (art/build_cicada.py).
@@ -93,8 +92,62 @@ public sealed partial class MadBeepMod
         // The bag's middle: the gas burns.
         WreckFire = CicadaBag,
         WreckFireSize = 60,
-        Options = VehicleParts.Cicada(),
+        Slots = CicadaSlots(),
     };
+
+    /// <summary>
+    /// The Cicada's slots: two engines' places in the pod under the bag's stern (the heavy diesels' bay; it needs the first; a
+    /// bigger engine shows its radiator and air box on the pod, two a second block either side as well); a gas cell lashed along
+    /// each flank of the bag; armour on the platform and the cabin; and its steering (without a component, the bow propeller it
+    /// has; tail fins come with a five-bladed one).
+    /// </summary>
+    static SlotDefinition[] CicadaSlots()
+    {
+        var pod = new Vector3(0, 21, -164);
+        const string truck = "madbeep_cicada_engine_truck.mesh", twin = "madbeep_cicada_engine_twin.mesh";
+        return
+        [
+            new SlotDefinition("engine")
+            {
+                Name = "Engine", Kind = Components.Engine, Width = 10, Height = 8, Required = true, Stock = Components.V6Diesel,
+                Mount = pod, Point = OnTop("cicada", -9, -160), Box = OnTop("cicada", -143.8f, -186),
+                Adapt = Shown(pod, (Components.TidewaterV8, truck), (Components.V10Diesel, truck)),
+                Fit = (d, _) => Voiced(d, 3, 2500),
+            },
+            new SlotDefinition("engine2")
+            {
+                Name = "Second engine", Kind = Components.Engine, Width = 10, Height = 8,
+                Mount = pod, Point = OnTop("cicada", 9, -160), Box = OnTop("cicada", 143.8f, -165.1f), Draws = false,
+                // The twin's mesh has the single one's parts in it.
+                Fit = (d, _) => d with { Parts = [.. d.Parts.Where(p => p.Mesh != truck), new VehiclePart(twin)] },
+            },
+            new SlotDefinition("gas")
+            {
+                Name = "Gas cells", Kind = Components.Gas, Width = 12, Height = 20, Point = OnTop("cicada", -36, 60), Box = OnTop("cicada", -158, 60),
+                Adapt = Fitted((Components.SideCells, [new("madbeep_cicada_cells.mesh")], null)),
+            },
+            new SlotDefinition("armour")
+            {
+                Name = "Armor", Kind = Components.Armour, Width = 10, Height = 10, Point = OnTop("cicada", 0, 10), Box = OnTop("cicada", 143.8f, 10),
+                // One set of plates is drawn for either armour: the heavy plating has no mesh of its own yet.
+                Adapt = Fitted(
+                    (Components.ArmourPlates, [new("madbeep_cicada_armour.mesh")], null),
+                    (Components.HeavyPlating, [new("madbeep_cicada_armour.mesh")], null)),
+            },
+            new SlotDefinition("steering")
+            {
+                Name = "Tail", Kind = Components.Steering, Width = 8, Height = 8, Point = OnTop("cicada", 0, 195), Box = OnTop("cicada", 129.5f, 195),
+                Adapt = Fitted((Components.TailFins, [new("madbeep_cicada_fins.mesh")], null)),
+                Fit = (d, _) => d.Flight is not { } flight ? d : d with
+                {
+                    Flight = flight with
+                    {
+                        Rotors = [.. flight.Rotors.Select(r => r.Drive == RotorDrive.Turn ? r with { Mesh = "madbeep_cicada_thruster_big.mesh", Blades = 5 } : r)],
+                    },
+                },
+            },
+        ];
+    }
 
     /// <summary>
     /// The middle of the Cicada's bag, and the hubs of its propellers: the stern one that pushes it and the bow one that turns it.
@@ -136,65 +189,5 @@ public sealed partial class MadBeepMod
             new VehicleMount(new Vector3(34, 3, z), MathF.PI / 2),
             new VehicleMount(new Vector3(-34, 3, z), -MathF.PI / 2),
         }),
-    ];
-}
-
-static partial class VehicleParts
-{
-    /// <summary>
-    /// The Cicada's: a flat-four, a truck diesel or two of them (each faster and heavier, so it carries less); its patched bag alone or
-    /// with a gas cell lashed along each flank (a ton and a half more lift; more for the air to hold, so slower and slower to turn);
-    /// its bare frame or armour plates on the platform and the cabin (heavier, takes more before it breaks); its stock bow propeller or
-    /// a five-bladed one with tail fins (it turns much faster).
-    /// </summary>
-    public static OptionSlot[] Cicada() =>
-    [
-        Slot("engine", "Engine",
-            Engine("flat", "Flat-four", 75, 30, 600, 650, 2200, EngineKind.Diesel),
-            Engine("truck", "Truck diesel", 130, 38, 850, 600, 2300, EngineKind.Diesel, louder: 1, part: "madbeep_cicada_engine_truck.mesh"),
-            Engine("twin", "Twin diesel", 220, 45, 1250, 600, 2300, EngineKind.Diesel, louder: 3, part: "madbeep_cicada_engine_twin.mesh")),
-        Slot("bag", "Gas bag",
-            new VehicleOption("stock") { Name = "Patched bag" },
-            new VehicleOption("cells")
-            {
-                Name = "Side cells",
-                Apply = d => d.Flight is not { Gas: { } gas } flight ? d : d with
-                {
-                    Mass = d.Mass + 250,
-                    TopSpeed = d.TopSpeed * 0.9f,
-                    Drag = d.Drag * 1.2f,
-                    Parts = [.. d.Parts, new VehiclePart("madbeep_cicada_cells.mesh")],
-                    Flight = flight with { TurnRate = flight.TurnRate * 0.85f, Gas = gas with { Lift = gas.Lift + 1500 } },
-                },
-            }),
-        Slot("frame", "Frame",
-            new VehicleOption("stock") { Name = "Bare frame" },
-            new VehicleOption("armour")
-            {
-                Name = "Armour plates",
-                Apply = d => d with
-                {
-                    Mass = d.Mass + 450,
-                    Health = d.Health * 1.5f,
-                    Crashes = d.Crashes with { BreakSpeed = d.Crashes.BreakSpeed + 2 },
-                    Parts = [.. d.Parts, new VehiclePart("madbeep_cicada_armour.mesh")],
-                },
-            }),
-        Slot("steering", "Steering",
-            new VehicleOption("stock") { Name = "Bow propeller" },
-            new VehicleOption("fins")
-            {
-                Name = "Tail fins",
-                Apply = d => d.Flight is not { } flight ? d : d with
-                {
-                    Mass = d.Mass + 150,
-                    Parts = [.. d.Parts, new VehiclePart("madbeep_cicada_fins.mesh")],
-                    Flight = flight with
-                    {
-                        TurnRate = flight.TurnRate * 1.6f,
-                        Rotors = [.. flight.Rotors.Select(r => r.Drive == RotorDrive.Turn ? r with { Mesh = "madbeep_cicada_thruster_big.mesh", Blades = 5 } : r)],
-                    },
-                },
-            }),
     ];
 }

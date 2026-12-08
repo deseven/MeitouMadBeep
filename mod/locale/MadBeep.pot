@@ -2,49 +2,22 @@ msgid ""
 msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 
-msgid "10x10"
-msgstr ""
-
-msgid "2 seats"
-msgstr ""
-
-msgid "2 turrets"
-msgstr ""
-
-msgid "3 turrets"
-msgstr ""
-
-msgid "4 seats"
-msgstr ""
-
-msgid "4x4"
-msgstr ""
-
-msgid "6 seats"
-msgstr ""
-
-msgid "AWD"
-msgstr ""
-
-msgid "Aft deck"
+msgid "Aft bay"
 msgstr ""
 
 msgid "Armor"
 msgstr ""
 
-msgid "Armour plates"
-msgstr ""
-
-msgid "Balloon tyres"
+msgid "Armor plates"
 msgstr ""
 
 msgid "Bandstand gunner"
 msgstr ""
 
-msgid "Bare frame"
+msgid "Bay"
 msgstr ""
 
-msgid "Bare skin"
+msgid "Bays"
 msgstr ""
 
 msgid "Bed front left"
@@ -86,6 +59,9 @@ msgstr ""
 msgid "Bench right"
 msgstr ""
 
+msgid "Bench seats"
+msgstr ""
+
 msgid "Big-block V8"
 msgstr ""
 
@@ -98,25 +74,19 @@ msgstr ""
 msgid "Blown V12"
 msgstr ""
 
+msgid "Blown ship diesel"
+msgstr ""
+
 msgid "Blown six"
 msgstr ""
 
 msgid "Bow gunner"
 msgstr ""
 
-msgid "Bow propeller"
-msgstr ""
-
-msgid "Braced frame"
-msgstr ""
-
 msgid "Bridge left"
 msgstr ""
 
 msgid "Bridge right"
-msgstr ""
-
-msgid "Cabin"
 msgstr ""
 
 msgid "Cabin 1 left"
@@ -149,19 +119,10 @@ msgstr ""
 msgid "Cabin 5 right"
 msgstr ""
 
-msgid "Cargo"
-msgstr ""
-
 msgid "Cargo bay"
 msgstr ""
 
-msgid "Cargo boxes"
-msgstr ""
-
 msgid "Cargo racks"
-msgstr ""
-
-msgid "Carriage"
 msgstr ""
 
 msgid "Cart"
@@ -170,7 +131,10 @@ msgstr ""
 msgid "Cicada"
 msgstr ""
 
-msgid "Closed"
+msgid "Cicada gas cells"
+msgstr ""
+
+msgid "Cicada tail fins"
 msgstr ""
 
 msgid "Co-pilot"
@@ -179,16 +143,25 @@ msgstr ""
 msgid "Cod"
 msgstr ""
 
-msgid "Covered bed"
-msgstr ""
-
 msgid "Coxswain"
 msgstr ""
 
-msgid "Crew cabin"
+msgid "Dogfish"
 msgstr ""
 
-msgid "Dogfish"
+msgid "Dogfish crew cabin"
+msgstr ""
+
+msgid "Dogfish deck benches"
+msgstr ""
+
+msgid "Dogfish deck cargo"
+msgstr ""
+
+msgid "Dogfish triple gun deck"
+msgstr ""
+
+msgid "Dogfish twin gun deck"
 msgstr ""
 
 msgid "Drive"
@@ -198,6 +171,18 @@ msgid "Driver"
 msgstr ""
 
 msgid "Dromedary"
+msgstr ""
+
+msgid "Dromedary balloon tires"
+msgstr ""
+
+msgid "Dromedary heavy-duty springs"
+msgstr ""
+
+msgid "Dromedary springs"
+msgstr ""
+
+msgid "Dromedary tires"
 msgstr ""
 
 msgid "Dugong"
@@ -212,25 +197,64 @@ msgstr ""
 msgid "Firefly"
 msgstr ""
 
+msgid "Firefly cargo net"
+msgstr ""
+
+msgid "Firefly door gun"
+msgstr ""
+
+msgid "Firefly long blades"
+msgstr ""
+
+msgid "Firefly rotor blades"
+msgstr ""
+
 msgid "Flat twin 500"
 msgstr ""
 
 msgid "Flat twin 750"
 msgstr ""
 
-msgid "Flat-four"
-msgstr ""
-
 msgid "Fly"
 msgstr ""
 
-msgid "Forecastle"
+msgid "Fly frame bracing"
+msgstr ""
+
+msgid "Fly long blades"
+msgstr ""
+
+msgid "Fly rotor blades"
+msgstr ""
+
+msgid "Fore bay"
 msgstr ""
 
 msgid "Foxhound"
 msgstr ""
 
-msgid "Frame"
+msgid "Foxhound cargo sidecar"
+msgstr ""
+
+msgid "Foxhound gun sidecar"
+msgstr ""
+
+msgid "Foxhound knobby tires"
+msgstr ""
+
+msgid "Foxhound long-travel forks"
+msgstr ""
+
+msgid "Foxhound off-road forks"
+msgstr ""
+
+msgid "Foxhound road tires"
+msgstr ""
+
+msgid "Foxhound sidecar"
+msgstr ""
+
+msgid "Foxhound stock forks"
 msgstr ""
 
 msgid "Front gunner"
@@ -242,34 +266,31 @@ msgstr ""
 msgid "Front right"
 msgstr ""
 
-msgid "Full track"
-msgstr ""
-
-msgid "Gas bag"
+msgid "Gas cells"
 msgstr ""
 
 msgid "Geep"
 msgstr ""
 
+msgid "Geep hardtop"
+msgstr ""
+
+msgid "Geep scrap plates"
+msgstr ""
+
 msgid "Goby"
 msgstr ""
 
-msgid "Gun deck"
-msgstr ""
-
-msgid "Gun platform"
+msgid "Gun tub"
 msgstr ""
 
 msgid "Gunner"
 msgstr ""
 
-msgid "Half-track"
+msgid "Heavy engines"
 msgstr ""
 
 msgid "Heavy plating"
-msgstr ""
-
-msgid "Heavy-duty"
 msgstr ""
 
 msgid "Helmsman"
@@ -278,13 +299,31 @@ msgstr ""
 msgid "Hog"
 msgstr ""
 
-msgid "Inline-four"
+msgid "Hog full track"
+msgstr ""
+
+msgid "Hog gun deck"
+msgstr ""
+
+msgid "Hog half-track"
+msgstr ""
+
+msgid "Hog troop cabin"
 msgstr ""
 
 msgid "Kayak"
 msgstr ""
 
-msgid "Knobby tires"
+msgid "Large fast screw"
+msgstr ""
+
+msgid "Large stock screw"
+msgstr ""
+
+msgid "Large tug screw"
+msgstr ""
+
+msgid "Leaf springs"
 msgstr ""
 
 msgid "Left gunner"
@@ -293,13 +332,10 @@ msgstr ""
 msgid "Left side"
 msgstr ""
 
-msgid "Lifted"
+msgid "Light engines"
 msgstr ""
 
-msgid "Long blades"
-msgstr ""
-
-msgid "Long-travel"
+msgid "Long-travel springs"
 msgstr ""
 
 msgid "Lookout left"
@@ -311,40 +347,55 @@ msgstr ""
 msgid "Marine diesel"
 msgstr ""
 
+msgid "Medium engines"
+msgstr ""
+
 msgid "Middle"
 msgstr ""
 
 msgid "Middle gunner"
 msgstr ""
 
-msgid "Monster"
+msgid "Monster tires"
 msgstr ""
 
 msgid "Mule"
 msgstr ""
 
+msgid "Mule covered bed"
+msgstr ""
+
+msgid "Mule gun platform"
+msgstr ""
+
+msgid "Mule off-road tires"
+msgstr ""
+
+msgid "Mule passenger box"
+msgstr ""
+
+msgid "Mule tires"
+msgstr ""
+
 msgid "Navigator"
 msgstr ""
 
-msgid "None"
+msgid "Off-road leaf springs"
 msgstr ""
 
-msgid "Off-road"
+msgid "Off-road springs"
 msgstr ""
 
-msgid "Open"
+msgid "Off-road tires"
+msgstr ""
+
+msgid "Other parts"
 msgstr ""
 
 msgid "Paddler"
 msgstr ""
 
 msgid "Passenger"
-msgstr ""
-
-msgid "Passenger box"
-msgstr ""
-
-msgid "Patched bag"
 msgstr ""
 
 msgid "Pelican"
@@ -354,6 +405,9 @@ msgid "Pilot"
 msgstr ""
 
 msgid "Propeller"
+msgstr ""
+
+msgid "Propellers"
 msgstr ""
 
 msgid "Pull: back left"
@@ -377,12 +431,6 @@ msgstr ""
 msgid "Push"
 msgstr ""
 
-msgid "Rider"
-msgstr ""
-
-msgid "RWD"
-msgstr ""
-
 msgid "Rat"
 msgstr ""
 
@@ -404,13 +452,31 @@ msgstr ""
 msgid "Rickshaw"
 msgstr ""
 
+msgid "Rickshaw cargo box"
+msgstr ""
+
+msgid "Rickshaw passenger seat"
+msgstr ""
+
+msgid "Rider"
+msgstr ""
+
 msgid "Right gunner"
 msgstr ""
 
 msgid "Right side"
 msgstr ""
 
+msgid "Road tires"
+msgstr ""
+
+msgid "Roof"
+msgstr ""
+
 msgid "Rotor"
+msgstr ""
+
+msgid "Rotors"
 msgstr ""
 
 msgid "Row 1 left"
@@ -443,13 +509,7 @@ msgstr ""
 msgid "Row 5 right"
 msgstr ""
 
-msgid "Running gear"
-msgstr ""
-
 msgid "Salvaged six"
-msgstr ""
-
-msgid "Sand paddles"
 msgstr ""
 
 msgid "Scrap V12"
@@ -458,52 +518,49 @@ msgstr ""
 msgid "Scrap V6"
 msgstr ""
 
-msgid "Scrap blades"
-msgstr ""
-
-msgid "Scrap diesel"
-msgstr ""
-
 msgid "Scrap flat-four"
 msgstr ""
 
 msgid "Scrap inline-four"
 msgstr ""
 
-msgid "Scrap plates"
-msgstr ""
-
-msgid "Scrap twin"
-msgstr ""
-
-msgid "Seat"
+msgid "Second engine"
 msgstr ""
 
 msgid "Ship diesel"
 msgstr ""
 
-msgid "Side cells"
+msgid "Side"
 msgstr ""
 
-msgid "Sidecar"
+msgid "Sides"
 msgstr ""
 
-msgid "Steering"
+msgid "Small bench seat"
+msgstr ""
+
+msgid "Small trunk"
+msgstr ""
+
+msgid "Small turret mount"
 msgstr ""
 
 msgid "Stern gunner"
 msgstr ""
 
-msgid "Stock"
+msgid "Stock screw"
+msgstr ""
+
+msgid "Stock springs"
 msgstr ""
 
 msgid "Suspension"
 msgstr ""
 
-msgid "Swapped V6"
+msgid "Tail"
 msgstr ""
 
-msgid "Tail fins"
+msgid "Tank V12 diesel"
 msgstr ""
 
 msgid "Thumper single"
@@ -518,19 +575,13 @@ msgstr ""
 msgid "Tidewater V8"
 msgstr ""
 
-msgid "Tires"
+msgid "Track units"
 msgstr ""
 
-msgid "Tracks"
+msgid "Transfer case"
 msgstr ""
 
-msgid "Troop cabin"
-msgstr ""
-
-msgid "Truck diesel"
-msgstr ""
-
-msgid "Trunk"
+msgid "Truck V6"
 msgstr ""
 
 msgid "Tug screw"
@@ -539,25 +590,10 @@ msgstr ""
 msgid "Turbo V8"
 msgstr ""
 
-msgid "Turbo four"
-msgstr ""
-
 msgid "Turbo inline-four"
 msgstr ""
 
-msgid "Turret"
-msgstr ""
-
 msgid "Twin 2-stroke"
-msgstr ""
-
-msgid "Twin diesel"
-msgstr ""
-
-msgid "Twin marine"
-msgstr ""
-
-msgid "Twin ship diesel"
 msgstr ""
 
 msgid "Twin-blown V12"
@@ -569,5 +605,5 @@ msgstr ""
 msgid "V6 diesel"
 msgstr ""
 
-msgid "V8 diesel"
+msgid "Wheels"
 msgstr ""

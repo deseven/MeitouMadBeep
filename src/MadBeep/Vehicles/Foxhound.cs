@@ -6,30 +6,27 @@ namespace MadBeep;
 public sealed partial class MadBeepMod
 {
     /// <summary>
-    /// The sidecar's seat, its tub's cushion and the plates and pedestal of the gunner's tub (kg), on a 55 kg chassis with its wheel.
-    /// </summary>
-    const float SidecarChassis = 55, SidecarTub = 35, SidecarArmour = 60, SidecarBox = 45;
-
-    /// <summary>
     /// The Foxhound: a 2.2 m motorcycle on the lines of the wartime flat twins (its physics box 6 by 7 by 20), two spoked wheels of 0.34 m
     /// radius 1.44 m apart, the rear one driven by a shaft, the front one steering in a fork that turns with it, one headlamp, a sprung
     /// saddle for its rider and nothing else: no inventory. It stands on two wheels only while it is ridden or left on its stand
     /// (the framework's balance): it leans into its turns, and struck or thrown off its line it goes down with its rider and lies
     /// there until somebody takes the saddle. Its right side (-x) takes a sidecar, which makes it a three-wheeler that stands by
-    /// itself (art/build_foxhound.py makes its meshes). A 150 kg chassis; its engine, suspension and tyres are picked
-    /// (<see cref="VehicleParts.Foxhound"/>: the 500 makes it 195 kg, 13 kW, 85 km/h).
+    /// itself (art/build_foxhound.py makes its meshes). A 123 kg chassis that needs an engine, forks and tyres
+    /// (<see cref="FoxhoundSlots"/>: its stock flat twin 500, forks and road tyres make it 195 kg, 13 kW, 90 km/h: the quickest
+    /// thing on wheels for its power).
     /// </summary>
     static VehicleDefinition Foxhound(string id, string name) => new(id)
     {
         Name = name,
         Size = new Vector3(6, 7, 20),
-        Mass = 150,
+        Mass = 123,
         DesignLoad = OneRider,
         Health = 220,
         CentreOfMass = new Vector3(0, -1.5f, -0.5f),
-        Power = VehiclePower.Engine(13000),
-        // A rider's drag on a bare frame (about 0.6 m²): the engines' top speeds are what they reach with power to spare.
+        Power = VehiclePower.Engine(0),
+        // A rider's drag on a bare frame (about 0.6 m²); geared for 90 km/h on the flat twin 500.
         Drag = 0.03f,
+        Resistance = 0.0646f,
         Balance = new BalanceDefinition(),
         Impacts = Impacts,
         Parts =
@@ -51,7 +48,6 @@ public sealed partial class MadBeepMod
         Seats = [new SeatDefinition(new Vector3(0, -2.8f, -4)) { Name = "Rider", Driver = true, Side = 1, Secured = false, Pitch = 0.3f }],
         // The headlamp on the fork, its glass at z 8 (art/build_foxhound.py).
         Lights = [new VehicleLight(new Vector3(0, 3.4f, 8.4f), new Vector3(0, -0.1f, 1))],
-        EngineSound = new EngineSoundDefinition(900, 5800) { Kind = EngineKind.ParallelTwin, Reach = 1100 },
         // A motorcycle's small horn.
         Horn = new HornDefinition { Pitch = 560, Interval = 1.2f, Harmonics = 5 },
         // The two low pipes' ends behind the rear axle (art/build_foxhound.py).
@@ -59,8 +55,7 @@ public sealed partial class MadBeepMod
         // Over the crankcase, under the tank.
         WreckFire = new Vector3(0, 0, 1),
         WreckFireSize = 7,
-        Attachments = FoxhoundAttachments(),
-        Options = VehicleParts.Foxhound(),
+        Slots = FoxhoundSlots(),
     };
 
     /// <summary>
@@ -70,7 +65,7 @@ public sealed partial class MadBeepMod
 
     /// <summary>
     /// The Foxhound's two wheels in line, radius 3.4, the ground 6.5 under its origin with the stock suspension at rest: the front one
-    /// steers, the rear one is driven. Their travel is the off-road one (the stock suspension has 0.6 of it).
+    /// steers, the rear one is driven. Their travel is the off-road forks' (the stock ones have 0.6 of it).
     /// </summary>
     static WheelDefinition[] FoxhoundWheels()
     {
@@ -88,42 +83,52 @@ public sealed partial class MadBeepMod
     }
 
     /// <summary>
-    /// What the Foxhound's right side takes, each on the same sidecar chassis with a third wheel (<see cref="Sidecar"/>): a tub for
-    /// a passenger; an armoured tub with a crossbow turret on a pedestal behind its gunner's
-    /// bench; or a box (an 8 by 8 inventory, stacking). Their riders get out to the right of the sidecar's wheel.
+    /// The Foxhound's slots: its engine (the light bay: the flat twins as their own meshes, the two-strokes as the nearest of
+    /// them), its forks and its tyres, all three needed, and its right side, which takes a sidecar, each on the same chassis with a
+    /// third wheel (<see cref="Sidecar"/>): a tub for a passenger; an armoured tub with a crossbow turret on a pedestal behind its
+    /// gunner's bench; or a box. Their riders get out to the right of the sidecar's wheel.
     /// </summary>
-    static AttachmentDefinition[] FoxhoundAttachments()
+    static SlotDefinition[] FoxhoundSlots()
     {
+        var engine = new Vector3(0, 0, 1);
+        const string small = "madbeep_foxhound_engine_500.mesh", big = "madbeep_foxhound_engine_750.mesh", blown = "madbeep_foxhound_engine_blown.mesh";
         var chassis = new VehiclePart("madbeep_foxhound_sidecar.mesh");
         var exit = new Vector3(SidecarX - 7, -6, -2);
         return
         [
-            new AttachmentDefinition("sidecar")
+            new SlotDefinition("engine")
             {
-                Name = "Sidecar",
-                Mass = SidecarChassis + SidecarTub,
-                Parts = [chassis, new VehiclePart("madbeep_foxhound_tub.mesh")],
-                // On the tub's seat (its cushion's top at y -0.9, its middle at z -4.5): the sitting clip's hips 4.5 above and 1.5 ahead
-                // of the feet, the shins down through the floor inside the hull. The floor-sitting clip sprawled its body over the rim.
-                Seats = [new SeatDefinition(new Vector3(-7, -5.4f, -6)) { Name = "Passenger", Side = -1, Secured = false, Exit = exit }],
-                Apply = Sidecar,
+                Name = "Engine", Kind = Components.Engine, Width = 4, Height = 4, Required = true, Stock = Components.FlatTwin500,
+                Mount = engine, Point = OnTop("foxhound", 0, 1),
+                Adapt = Shown(engine, (Components.FlatTwin500, small), (Components.FlatTwin750, big), (Components.Blown750, blown),
+                    (Components.RattlerSingle, small), (Components.TwoStrokeTwin, small), (Components.BlowerTwin, blown)),
+                Fit = (d, _) => Voiced(d, 0, 1100),
             },
-            new AttachmentDefinition("turret")
+            new SlotDefinition("suspension")
             {
-                Name = "Turret",
-                Mass = SidecarChassis + SidecarTub + SidecarArmour + TurretMass,
-                Parts = [chassis, new VehiclePart("madbeep_foxhound_gun.mesh")],
-                // The turret's foot on the pedestal's ring behind the bench, its gunner's feet on the tub's floor (y -3.4).
-                Seats = [Gunner("Gunner", new Vector3(-7, 4.9f, -5.5f), -3.4f, 0) with { Side = -1, Secured = false, Exit = exit }],
-                Apply = Sidecar,
+                Name = "Suspension", Kind = Components.Suspension, Width = 4, Height = 3, Required = true, Stock = Components.StockForks,
+                Mount = new Vector3(0, 0, FoxhoundFront), Point = OnTop("foxhound", 0, 8), Draws = false, Empty = SlotDefinition.NoWheels,
             },
-            new AttachmentDefinition("cargo")
+            new SlotDefinition("tyres")
             {
-                Name = "Cargo",
-                Mass = SidecarChassis + SidecarBox,
-                Parts = [chassis, new VehiclePart("madbeep_foxhound_cargo.mesh")],
-                Inventory = new InventoryDefinition(8, 8),
-                Apply = Sidecar,
+                Name = "Wheels", Kind = Components.Tyres, Width = 4, Height = 2, Required = true, Stock = Components.BikeRoadTyres,
+                Mount = new Vector3(0, -3, FoxhoundRear), Point = OnTop("foxhound", 0, -8), Draws = false, Empty = SlotDefinition.NoWheels,
+                Fit = (d, tyres) => tyres.Mesh is not { } mesh ? d : d with { Wheels = [.. d.Wheels.Select(w => w with { Mesh = mesh })] },
+            },
+            new SlotDefinition("sidecar")
+            {
+                Name = "Side", Kind = Components.Sidecar, Width = 8, Height = 6, Point = OnTop("foxhound", -9, -2),
+                Adapt = Fitted(
+                    // On the tub's seat (its cushion's top at y -0.9, its middle at z -4.5): the sitting clip's hips 4.5 above and 1.5
+                    // ahead of the feet, the shins down through the floor inside the hull. The floor-sitting clip sprawled its body over
+                    // the rim.
+                    (Components.PassengerSidecar, [chassis, new("madbeep_foxhound_tub.mesh")],
+                        [new SeatDefinition(new Vector3(-7, -5.4f, -6)) { Name = "Passenger", Side = -1, Secured = false, Exit = exit }]),
+                    // The turret's foot on the pedestal's ring behind the bench, its gunner's feet on the tub's floor (y -3.4).
+                    (Components.GunSidecar, [chassis, new("madbeep_foxhound_gun.mesh")],
+                        [Gunner("Gunner", new Vector3(-7, 4.9f, -5.5f), -3.4f, 0) with { Side = -1, Secured = false, Exit = exit }]),
+                    (Components.CargoSidecar, [chassis, new("madbeep_foxhound_cargo.mesh")], null)),
+                Fit = (d, _) => Sidecar(d),
             },
         ];
     }
@@ -132,7 +137,8 @@ public sealed partial class MadBeepMod
     /// The Foxhound with a sidecar: no longer balanced by its rider but standing on three wheels, the third beside and a little ahead
     /// of the rear one and driven with it (as the wartime rigs', which keeps the drive from pulling it round), its box on the right
     /// and the centre of mass moved toward it and down. The weight is shared as it stands: most on the rear wheel, the least on
-    /// the sidecar's. A wider body drags more.
+    /// the sidecar's. A wider body drags more. Without its tyres or forks (no wheels) it is the same body lying on its frame and
+    /// the sidecar's box.
     /// </summary>
     static VehicleDefinition Sidecar(VehicleDefinition d) => d with
     {
@@ -142,33 +148,11 @@ public sealed partial class MadBeepMod
         CentreOfMass = new Vector3(-3, -2.3f, -1.5f),
         Drag = d.Drag * 1.6f,
         Boxes = [.. d.Boxes, new BodyBox(new Vector3(-8, -1.4f, -1), new Vector3(8, 4.4f, 18))],
-        Wheels =
+        Wheels = d.Wheels.Count < 2 ? d.Wheels :
         [
             d.Wheels[0],
             d.Wheels[1] with { Share = 1.6f },
             d.Wheels[1] with { Mount = d.Wheels[1].Mount with { X = SidecarX, Z = SidecarZ } },
         ],
     };
-}
-
-static partial class VehicleParts
-{
-    /// <summary>
-    /// The Foxhound's: a flat twin of half a litre, the 750 or the 750 with a blower; three suspensions; road tyres or knobby ones.
-    /// </summary>
-    public static OptionSlot[] Foxhound() =>
-    [
-        Slot("engine", "Engine",
-            Engine("500", "Flat twin 500", 13, 85, 45, 900, 5800, EngineKind.ParallelTwin, part: "madbeep_foxhound_engine_500.mesh"),
-            Engine("750", "Flat twin 750", 19, 100, 60, 800, 5600, EngineKind.ParallelTwin, part: "madbeep_foxhound_engine_750.mesh"),
-            Engine("blown", "Blown 750", 28, 120, 75, 900, 6200, EngineKind.ParallelTwin, turbo: true, louder: 2,
-                part: "madbeep_foxhound_engine_blown.mesh")),
-        Slot("suspension", "Suspension",
-            Suspension("stock", "Stock", 0.6f),
-            Suspension("offroad", "Off-road", 1),
-            Suspension("long", "Long-travel", 1.4f, frequency: 1.6f)),
-        Slot("tyres", "Tires",
-            Tyres("stock", "Stock"),
-            Tyres("offroad", "Knobby tires", OffRoad, kg: 6, mesh: "madbeep_foxhound_wheel_knobby.mesh")),
-    ];
 }

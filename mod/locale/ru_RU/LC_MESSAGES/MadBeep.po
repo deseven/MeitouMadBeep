@@ -3,50 +3,23 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: ru_RU\n"
 
-msgid "10x10"
-msgstr ""
-
-msgid "2 seats"
-msgstr "2 места"
-
-msgid "2 turrets"
-msgstr "2 турели"
-
-msgid "3 turrets"
-msgstr "3 турели"
-
-msgid "4 seats"
-msgstr "4 места"
-
-msgid "4x4"
-msgstr ""
-
-msgid "6 seats"
-msgstr "6 мест"
-
-msgid "AWD"
-msgstr "Полный привод"
-
-msgid "Aft deck"
-msgstr "Кормовая палуба"
+msgid "Aft bay"
+msgstr "Кормовой отсек"
 
 msgid "Armor"
 msgstr "Броня"
 
-msgid "Armour plates"
-msgstr "Бронеплиты"
-
-msgid "Balloon tyres"
-msgstr "Баллонные шины"
+msgid "Armor plates"
+msgstr "Бронелисты"
 
 msgid "Bandstand gunner"
 msgstr "Стрелок на площадке"
 
-msgid "Bare frame"
-msgstr "Голая рама"
+msgid "Bay"
+msgstr "Отсек"
 
-msgid "Bare skin"
-msgstr "Голая обшивка"
+msgid "Bays"
+msgstr "Отсеки"
 
 msgid "Bed front left"
 msgstr "Кузов спереди слева"
@@ -87,6 +60,9 @@ msgstr "Скамья в центре"
 msgid "Bench right"
 msgstr "Скамья справа"
 
+msgid "Bench seats"
+msgstr "Скамьи"
+
 msgid "Big-block V8"
 msgstr ""
 
@@ -99,26 +75,20 @@ msgstr ""
 msgid "Blown V12"
 msgstr ""
 
+msgid "Blown ship diesel"
+msgstr ""
+
 msgid "Blown six"
 msgstr ""
 
 msgid "Bow gunner"
 msgstr "Стрелок на носу"
 
-msgid "Bow propeller"
-msgstr "Носовой винт"
-
-msgid "Braced frame"
-msgstr "Усиленная рама"
-
 msgid "Bridge left"
 msgstr "Мостик слева"
 
 msgid "Bridge right"
 msgstr "Мостик справа"
-
-msgid "Cabin"
-msgstr "Кабина"
 
 msgid "Cabin 1 left"
 msgstr "Каюта 1 слева"
@@ -150,20 +120,11 @@ msgstr "Каюта 5 слева"
 msgid "Cabin 5 right"
 msgstr "Каюта 5 справа"
 
-msgid "Cargo"
-msgstr "Груз"
-
 msgid "Cargo bay"
 msgstr "Грузовой отсек"
 
-msgid "Cargo boxes"
-msgstr "Грузовые ящики"
-
 msgid "Cargo racks"
 msgstr "Грузовые стойки"
-
-msgid "Carriage"
-msgstr "Повозка"
 
 msgid "Cart"
 msgstr "Карт"
@@ -171,8 +132,11 @@ msgstr "Карт"
 msgid "Cicada"
 msgstr "Цикада"
 
-msgid "Closed"
-msgstr "Закрытая"
+msgid "Cicada gas cells"
+msgstr "Газовые баллоны Цикады"
+
+msgid "Cicada tail fins"
+msgstr "Хвостовое оперение Цикады"
 
 msgid "Co-pilot"
 msgstr "Второй пилот"
@@ -180,17 +144,26 @@ msgstr "Второй пилот"
 msgid "Cod"
 msgstr "Код"
 
-msgid "Covered bed"
-msgstr "Крытый кузов"
-
 msgid "Coxswain"
 msgstr "Старшина шлюпки"
 
-msgid "Crew cabin"
-msgstr "Кубрик экипажа"
-
 msgid "Dogfish"
 msgstr "Догфиш"
+
+msgid "Dogfish crew cabin"
+msgstr "Кубрик экипажа Догфиша"
+
+msgid "Dogfish deck benches"
+msgstr "Палубные скамьи Догфиша"
+
+msgid "Dogfish deck cargo"
+msgstr "Палубный груз Догфиша"
+
+msgid "Dogfish triple gun deck"
+msgstr "Палуба Догфиша с тремя арбалетами"
+
+msgid "Dogfish twin gun deck"
+msgstr "Палуба Догфиша с двумя арбалетами"
 
 msgid "Drive"
 msgstr "Привод"
@@ -200,6 +173,18 @@ msgstr "Водитель"
 
 msgid "Dromedary"
 msgstr "Дромедари"
+
+msgid "Dromedary balloon tires"
+msgstr "Шины низкого давления Дромедари"
+
+msgid "Dromedary heavy-duty springs"
+msgstr "Усиленные рессоры Дромедари"
+
+msgid "Dromedary springs"
+msgstr "Рессоры Дромедари"
+
+msgid "Dromedary tires"
+msgstr "Шины Дромедари"
 
 msgid "Dugong"
 msgstr "Дугонг"
@@ -213,26 +198,65 @@ msgstr "Быстрый винт"
 msgid "Firefly"
 msgstr "Файрфлай"
 
+msgid "Firefly cargo net"
+msgstr "Грузовая сетка Файрфлая"
+
+msgid "Firefly door gun"
+msgstr "Бортовой арбалет Файрфлая"
+
+msgid "Firefly long blades"
+msgstr "Длинные лопасти Файрфлая"
+
+msgid "Firefly rotor blades"
+msgstr "Лопасти винта Файрфлая"
+
 msgid "Flat twin 500"
 msgstr ""
 
 msgid "Flat twin 750"
 msgstr ""
 
-msgid "Flat-four"
-msgstr ""
-
 msgid "Fly"
 msgstr "Флай"
 
-msgid "Forecastle"
-msgstr "Бак"
+msgid "Fly frame bracing"
+msgstr "Усиление рамы Флая"
+
+msgid "Fly long blades"
+msgstr "Длинные лопасти Флая"
+
+msgid "Fly rotor blades"
+msgstr "Лопасти винта Флая"
+
+msgid "Fore bay"
+msgstr "Носовой отсек"
 
 msgid "Foxhound"
 msgstr "Фоксхаунд"
 
-msgid "Frame"
-msgstr "Рама"
+msgid "Foxhound cargo sidecar"
+msgstr "Грузовая коляска Фоксхаунда"
+
+msgid "Foxhound gun sidecar"
+msgstr "Коляска Фоксхаунда с арбалетом"
+
+msgid "Foxhound knobby tires"
+msgstr "Шипованные шины Фоксхаунда"
+
+msgid "Foxhound long-travel forks"
+msgstr "Длинноходная вилка Фоксхаунда"
+
+msgid "Foxhound off-road forks"
+msgstr "Внедорожная вилка Фоксхаунда"
+
+msgid "Foxhound road tires"
+msgstr "Дорожные шины Фоксхаунда"
+
+msgid "Foxhound sidecar"
+msgstr "Коляска Фоксхаунда"
+
+msgid "Foxhound stock forks"
+msgstr "Штатная вилка Фоксхаунда"
 
 msgid "Front gunner"
 msgstr "Стрелок спереди"
@@ -243,35 +267,32 @@ msgstr "Спереди слева"
 msgid "Front right"
 msgstr "Спереди справа"
 
-msgid "Full track"
-msgstr "Полный гусеничный ход"
-
-msgid "Gas bag"
-msgstr "Оболочка"
+msgid "Gas cells"
+msgstr "Газовые баллоны"
 
 msgid "Geep"
 msgstr "Джип"
 
+msgid "Geep hardtop"
+msgstr "Жёсткий верх Джипа"
+
+msgid "Geep scrap plates"
+msgstr "Листы из лома для Джипа"
+
 msgid "Goby"
 msgstr "Гоби"
 
-msgid "Gun deck"
-msgstr "Орудийная палуба"
-
-msgid "Gun platform"
-msgstr "Орудийная платформа"
+msgid "Gun tub"
+msgstr "Стрелковое гнездо"
 
 msgid "Gunner"
 msgstr "Стрелок"
 
-msgid "Half-track"
-msgstr "Полугусеничный ход"
+msgid "Heavy engines"
+msgstr "Тяжёлые двигатели"
 
 msgid "Heavy plating"
 msgstr "Тяжёлая броня"
-
-msgid "Heavy-duty"
-msgstr "Усиленная"
 
 msgid "Helmsman"
 msgstr "Рулевой"
@@ -279,14 +300,32 @@ msgstr "Рулевой"
 msgid "Hog"
 msgstr "Хог"
 
-msgid "Inline-four"
-msgstr ""
+msgid "Hog full track"
+msgstr "Полный гусеничный ход Хога"
+
+msgid "Hog gun deck"
+msgstr "Орудийная палуба Хога"
+
+msgid "Hog half-track"
+msgstr "Полугусеничный ход Хога"
+
+msgid "Hog troop cabin"
+msgstr "Десантная кабина Хога"
 
 msgid "Kayak"
 msgstr "Каяк"
 
-msgid "Knobby tires"
-msgstr "Шипованные шины"
+msgid "Large fast screw"
+msgstr "Большой быстрый винт"
+
+msgid "Large stock screw"
+msgstr "Большой штатный винт"
+
+msgid "Large tug screw"
+msgstr "Большой буксирный винт"
+
+msgid "Leaf springs"
+msgstr "Листовые рессоры"
 
 msgid "Left gunner"
 msgstr "Стрелок слева"
@@ -294,14 +333,11 @@ msgstr "Стрелок слева"
 msgid "Left side"
 msgstr "Левый борт"
 
-msgid "Lifted"
-msgstr "Поднятая"
+msgid "Light engines"
+msgstr "Лёгкие двигатели"
 
-msgid "Long blades"
-msgstr "Длинные лопасти"
-
-msgid "Long-travel"
-msgstr "Длинный ход"
+msgid "Long-travel springs"
+msgstr "Длинноходные пружины"
 
 msgid "Lookout left"
 msgstr "Наблюдатель слева"
@@ -312,41 +348,56 @@ msgstr "Наблюдатель справа"
 msgid "Marine diesel"
 msgstr ""
 
+msgid "Medium engines"
+msgstr "Средние двигатели"
+
 msgid "Middle"
 msgstr "Посередине"
 
 msgid "Middle gunner"
 msgstr "Стрелок в центре"
 
-msgid "Monster"
-msgstr "Монстр"
+msgid "Monster tires"
+msgstr "Монстр-шины"
 
 msgid "Mule"
 msgstr "Мьюл"
 
+msgid "Mule covered bed"
+msgstr "Крытый кузов Мьюла"
+
+msgid "Mule gun platform"
+msgstr "Орудийная платформа Мьюла"
+
+msgid "Mule off-road tires"
+msgstr "Внедорожные шины Мьюла"
+
+msgid "Mule passenger box"
+msgstr "Пассажирский короб Мьюла"
+
+msgid "Mule tires"
+msgstr "Шины Мьюла"
+
 msgid "Navigator"
 msgstr "Штурман"
 
-msgid "None"
-msgstr "Нет"
+msgid "Off-road leaf springs"
+msgstr "Внедорожные рессоры"
 
-msgid "Off-road"
-msgstr "Внедорожные"
+msgid "Off-road springs"
+msgstr "Внедорожные пружины"
 
-msgid "Open"
-msgstr "Открытая"
+msgid "Off-road tires"
+msgstr "Внедорожные шины"
+
+msgid "Other parts"
+msgstr "Прочие детали"
 
 msgid "Paddler"
 msgstr "Гребец"
 
 msgid "Passenger"
 msgstr "Пассажир"
-
-msgid "Passenger box"
-msgstr "Пассажирский короб"
-
-msgid "Patched bag"
-msgstr "Латаная оболочка"
 
 msgid "Pelican"
 msgstr "Пеликан"
@@ -356,6 +407,9 @@ msgstr "Пилот"
 
 msgid "Propeller"
 msgstr "Гребной винт"
+
+msgid "Propellers"
+msgstr "Гребные винты"
 
 msgid "Pull: back left"
 msgstr "Тянуть: сзади слева"
@@ -378,12 +432,6 @@ msgstr ""
 msgid "Push"
 msgstr "Толкать"
 
-msgid "Rider"
-msgstr "Ездок"
-
-msgid "RWD"
-msgstr "Задний привод"
-
 msgid "Rat"
 msgstr "Рэт"
 
@@ -405,14 +453,32 @@ msgstr ""
 msgid "Rickshaw"
 msgstr "Рикша"
 
+msgid "Rickshaw cargo box"
+msgstr "Грузовой ящик рикши"
+
+msgid "Rickshaw passenger seat"
+msgstr "Пассажирское сиденье рикши"
+
+msgid "Rider"
+msgstr "Ездок"
+
 msgid "Right gunner"
 msgstr "Стрелок справа"
 
 msgid "Right side"
 msgstr "Правый борт"
 
+msgid "Road tires"
+msgstr "Дорожные шины"
+
+msgid "Roof"
+msgstr "Крыша"
+
 msgid "Rotor"
 msgstr "Винт"
+
+msgid "Rotors"
+msgstr "Несущие винты"
 
 msgid "Row 1 left"
 msgstr "Ряд 1 слева"
@@ -444,25 +510,13 @@ msgstr "Ряд 5 слева"
 msgid "Row 5 right"
 msgstr "Ряд 5 справа"
 
-msgid "Running gear"
-msgstr "Ходовая часть"
-
 msgid "Salvaged six"
 msgstr ""
-
-msgid "Sand paddles"
-msgstr "Песчаные лопасти"
 
 msgid "Scrap V12"
 msgstr ""
 
 msgid "Scrap V6"
-msgstr ""
-
-msgid "Scrap blades"
-msgstr "Лопасти из хлама"
-
-msgid "Scrap diesel"
 msgstr ""
 
 msgid "Scrap flat-four"
@@ -471,41 +525,44 @@ msgstr ""
 msgid "Scrap inline-four"
 msgstr ""
 
-msgid "Scrap plates"
-msgstr "Листы из лома"
-
-msgid "Scrap twin"
-msgstr ""
-
-msgid "Seat"
-msgstr "Сиденье"
+msgid "Second engine"
+msgstr "Второй двигатель"
 
 msgid "Ship diesel"
 msgstr ""
 
-msgid "Side cells"
-msgstr "Боковые баллоны"
+msgid "Side"
+msgstr "Борт"
 
-msgid "Sidecar"
-msgstr "Коляска"
+msgid "Sides"
+msgstr "Борта"
 
-msgid "Steering"
-msgstr "Управление"
+msgid "Small bench seat"
+msgstr "Малая скамья"
+
+msgid "Small trunk"
+msgstr "Малый багажник"
+
+msgid "Small turret mount"
+msgstr "Малая турельная установка"
 
 msgid "Stern gunner"
 msgstr "Стрелок на корме"
 
-msgid "Stock"
-msgstr "Стандартные"
+msgid "Stock screw"
+msgstr "Стандартный винт"
+
+msgid "Stock springs"
+msgstr "Штатные пружины"
 
 msgid "Suspension"
 msgstr "Подвеска"
 
-msgid "Swapped V6"
-msgstr ""
+msgid "Tail"
+msgstr "Хвост"
 
-msgid "Tail fins"
-msgstr "Хвостовое оперение"
+msgid "Tank V12 diesel"
+msgstr ""
 
 msgid "Thumper single"
 msgstr ""
@@ -519,20 +576,14 @@ msgstr "Банка справа"
 msgid "Tidewater V8"
 msgstr ""
 
-msgid "Tires"
-msgstr "Шины"
+msgid "Track units"
+msgstr "Гусеничные модули"
 
-msgid "Tracks"
-msgstr "Гусеницы"
+msgid "Transfer case"
+msgstr "Раздаточная коробка"
 
-msgid "Troop cabin"
-msgstr "Десантная кабина"
-
-msgid "Truck diesel"
+msgid "Truck V6"
 msgstr ""
-
-msgid "Trunk"
-msgstr "Багажник"
 
 msgid "Tug screw"
 msgstr "Буксирный винт"
@@ -540,25 +591,10 @@ msgstr "Буксирный винт"
 msgid "Turbo V8"
 msgstr ""
 
-msgid "Turbo four"
-msgstr ""
-
 msgid "Turbo inline-four"
 msgstr ""
 
-msgid "Turret"
-msgstr "Турель"
-
 msgid "Twin 2-stroke"
-msgstr ""
-
-msgid "Twin diesel"
-msgstr ""
-
-msgid "Twin marine"
-msgstr ""
-
-msgid "Twin ship diesel"
 msgstr ""
 
 msgid "Twin-blown V12"
@@ -570,5 +606,5 @@ msgstr ""
 msgid "V6 diesel"
 msgstr ""
 
-msgid "V8 diesel"
-msgstr ""
+msgid "Wheels"
+msgstr "Колёса"

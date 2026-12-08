@@ -3,7 +3,7 @@ patched together from scrap plating. A hull with a raked forefoot, a plank well 
 station across the stern under a canvas awning (vision slits, the engine's hatch and its stack beside it), a lamp on each bow post, old tyres
 for fenders, and a bow ramp (its own mesh, drawn turned about the hinge).
 
-    KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python build_pelican.py -- <textures dir> <out dir> [--preview <png>]
+    KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python build_pelican.py -- <textures dir> <out dir> [--preview <png>] [--picture <png>]
 
 Drawn with boatkit (the game's building textures tiled, ambient occlusion and grime in the vertex colours). Writes madbeep_pelican_body.mesh,
 madbeep_pelican_ramp.mesh and madbeep_pelican.material.
@@ -17,7 +17,8 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from blendkit import OUT_DIR, PREVIEW, B, bake_vertex_ao, box, cylinder, export_tiled, hull, join, reset, torus, tube, write_tiled_materials
+from blendkit import (OUT_DIR, PICTURE, PREVIEW, B, bake_vertex_ao, box, cylinder, export_tiled, hull, join, picture, placed, reset, torus, tube,
+                      write_tiled_materials)
 from boatkit import fender, headlamp, materials, propeller, render, render_setup, show_tints, views
 
 HALF_X, HALF_Z, DECK, BOTTOM, WATER = 22.0, 65.0, 7.0, -7.0, 2.0
@@ -160,6 +161,9 @@ def main():
         bake_vertex_ao(ob)
         used += export_tiled(ob, prefix, os.path.join(OUT_DIR, f"madbeep_pelican_{name}.mesh"), dirt)
     write_tiled_materials(os.path.join(OUT_DIR, "madbeep_pelican.material"), prefix, used, OUT_DIR)
+
+    if PICTURE:
+        picture([body], PICTURE, [placed(ramp, (0, DECK, HALF_Z), (-1.5708, 0, 3.1416))])
 
     if PREVIEW:
         show_tints(m)

@@ -3,7 +3,7 @@ long bonnet with a raised power bulge and a scoop over the engine, a full-width 
 a steel bumper; a two-seat cab with a sloped windshield and a flat roof; behind it a pickup bed (mismatched, rusted panels, a welded
 tailgate) that takes one of the attachments, and two exhaust tips under the back.
 
-    KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python build_puma.py -- <textures dir> <out dir> [--preview <png>]
+    KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python build_puma.py -- <textures dir> <out dir> [--preview <png>] [--picture <png>]
 
 Drawn as the Geep is (blendkit's tiled export: the game's building textures tiled over the parts, ambient occlusion and grime in the vertex
 colours; the tyres and the seats are the mod's own rubber and leather). Writes madbeep_puma_body.mesh, madbeep_puma_wheel.mesh,
@@ -25,8 +25,8 @@ import sys
 import bpy
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from blendkit import (OUT_DIR, PREVIEW, B, bake_vertex_ao, box, cylinder, export_tiled, hull, join, strip, reset, tiled_material, torus, tube,
-                      write_tiled_materials)
+from blendkit import (OUT_DIR, PICTURE, PREVIEW, B, bake_vertex_ao, box, cylinder, export_tiled, hull, join, strip, picture, reset, tiled_material,
+                      torus, tube, write_tiled_materials)
 
 WHEEL_RADIUS, WHEEL_WIDTH = 3.6, 2.6
 # The front wheels stand inside the wings, the rear ones wider, out past the bed's sides under bolted-on flares.
@@ -555,6 +555,10 @@ def main():
         used += export_tiled(extra, prefix, os.path.join(OUT_DIR, name + ".mesh"), grime)
         extras[name] = extra
     write_tiled_materials(os.path.join(OUT_DIR, "madbeep_puma.material"), prefix, used, OUT_DIR)
+
+    if PICTURE:
+        picture([body, extras["madbeep_puma_axles"]], PICTURE, [place(wheels["madbeep_puma_wheel"], (side * x, -3.0, z + SHIFT))
+                                                                for side in (-1, 1) for x, z in ((FRONT_X, FRONT_Z), (REAR_X, REAR_Z))])
 
     if PREVIEW:
         # One preview per attachment (none, seats, cargo, turret) on the stock wheels, and the bare one on the off-road wheels.

@@ -3,7 +3,7 @@ spoked wheels with mudguards, a footboard, a paper lantern on a post, and ahead 
 two lanes, each puller walking between two poles behind the front or the middle bar (nobody behind the one by the footboard). Two short
 legs under the front bar for when it stands.
 
-    KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python build_rickshaw.py -- <textures dir> <out dir> [--preview <png>]
+    KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python build_rickshaw.py -- <textures dir> <out dir> [--preview <png>] [--picture <png>]
 
 Drawn with boatkit's materials (the game's building textures tiled, ambient occlusion and grime in the vertex colours). Writes
 madbeep_rickshaw_body.mesh, madbeep_rickshaw_wheel.mesh (centred on its axle, along x), the attachments' madbeep_rickshaw_seat.mesh (a
@@ -21,7 +21,8 @@ import sys
 import bpy
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from blendkit import OUT_DIR, PREVIEW, bake_vertex_ao, box, cylinder, export_tiled, hull, join, reset, torus, tube, write_tiled_materials
+from blendkit import (OUT_DIR, PICTURE, PREVIEW, bake_vertex_ao, box, cylinder, export_tiled, hull, join, picture, placed, reset, torus, tube,
+                      write_tiled_materials)
 from boatkit import crate, lantern, materials, render, render_setup, show_tints
 
 GROUND = -8.0
@@ -224,6 +225,9 @@ def main():
         bake_vertex_ao(ob)
         used += export_tiled(ob, prefix, os.path.join(OUT_DIR, f"madbeep_rickshaw_{name}.mesh"), dirt)
     write_tiled_materials(os.path.join(OUT_DIR, "madbeep_rickshaw.material"), prefix, used, OUT_DIR)
+
+    if PICTURE:
+        picture([objects["body"], objects["seat"]], PICTURE, [placed(objects["wheel"], (x, AXLE_Y, AXLE_Z)) for x in (-WHEEL_X, WHEEL_X)])
 
     if PREVIEW:
         show_tints(m)

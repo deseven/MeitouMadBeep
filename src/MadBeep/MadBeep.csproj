@@ -6,6 +6,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <InternalsVisibleTo Include="MadBeep.Tests" />
     <Reference Include="VehicleFramework">
       <HintPath>$(VehicleFrameworkDll)</HintPath>
       <Private>false</Private>

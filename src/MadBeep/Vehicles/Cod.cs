@@ -9,22 +9,22 @@ public sealed partial class MadBeepMod
     /// The Cod: a 9 m plank sampan, a common workhorse (its physics box 24 by 8 by 90), floating 35 cm deep. The helmsman sits on the stern
     /// deck's edge by the tiller of a scrap engine on a pivot (a long shaft over the transom), two more on a thwart under an arched straw-mat
     /// canopy; a 10 by 10 inventory without stacking, a lantern on a bamboo pole at the bow; the floor between the canopy and the bow deck
-    /// takes one of its attachments (art/build_cod.py makes its meshes). A 1500 kg hull; its engine and screw are picked
-    /// (<see cref="VehicleParts.Cod"/>: the thumper single makes it 1650 kg, 20 kW, 16 km/h).
+    /// takes a bay's kit (art/build_cod.py makes its meshes). A 1492 kg hull that needs an engine and a screw
+    /// (<see cref="CodSlots"/>: its stock thumper single and screw make it 1650 kg, 20 kW, 16 km/h).
     /// </summary>
     static VehicleDefinition Cod(string id, string name) => new(id)
     {
         Name = name,
         Medium = VehicleMedium.Water,
         Size = new Vector3(24, 8, 90),
-        Mass = 1500,
+        Mass = 1492,
         // Its crew and a load of goods: the floor (y 0.6) stays over the water with a full boat.
         DesignLoad = 800,
         Health = 900,
         CentreOfMass = new Vector3(0, -2, -3),
-        Power = VehiclePower.Engine(20000),
-        TopSpeed = 16 / 0.36f,
-        Hull = new WaterHull { Draft = 3.5f, Drag = 18, SideDrag = 30, TurnRate = 0.55f },
+        Power = VehiclePower.Engine(0),
+        // A full, heavy hull: the thumper single pushes it to 16 km/h.
+        Hull = new WaterHull { Draft = 3.5f, Drag = 22.7f, SideDrag = 30, TurnRate = 0.55f },
         Braking = 14,
         Parts = [new VehiclePart("madbeep_cod_body.mesh")],
         // Everyone's feet on the floor (y 0.6), the seats' tops 4.5 over it: the stern deck's edge (its middle at z -29.5) and the thwart
@@ -38,7 +38,6 @@ public sealed partial class MadBeepMod
         Inventory = new InventoryDefinition(10, 10) { Stacks = false },
         // The lantern on the bow pole (art/build_cod.py).
         Lights = [Lantern(new Vector3(0, 13.4f, 43.2f))],
-        EngineSound = new EngineSoundDefinition(450, 1900) { Kind = EngineKind.Diesel, Reach = 1500 },
         // A work boat's horn: one low note.
         Horn = new HornDefinition { Pitch = 260, Interval = 1, Harmonics = 10, Reach = 2000 },
         // The pipe over the engine on the stern deck, up and back (art/build_cod.py).
@@ -46,64 +45,47 @@ public sealed partial class MadBeepMod
         // The engine's head.
         WreckFire = new Vector3(0, 14.8f, -40),
         WreckFireSize = 12,
-        Attachments = CodAttachments(),
-        Options = VehicleParts.Cod(),
+        Slots = CodSlots(),
     };
 
     /// <summary>
-    /// What the Cod takes between its canopy and its bow deck (art/build_cod.py): two thwarts for four (their middles at z 15 and 23), cargo
-    /// under a net (a 30 by 30 inventory, stacking), or a crossbow turret on a pedestal with its gunner on a stool ahead of it.
+    /// The Cod's slots: its engine (the fours' bay; the engine on its pivot is part of the hull's mesh) and its screw, both needed,
+    /// and the floor between its canopy and its bow deck (art/build_cod.py): two thwarts for four (their middles at z 15 and 23),
+    /// cargo under a net, or a crossbow turret on a pedestal with its gunner on a stool ahead of it.
     /// </summary>
-    static AttachmentDefinition[] CodAttachments() =>
+    static SlotDefinition[] CodSlots() =>
     [
-        new AttachmentDefinition("seats")
+        new SlotDefinition("engine")
         {
-            Name = "4 seats",
-            Mass = 4 * SeatMass,
-            Parts = [new VehiclePart("madbeep_cod_seats.mesh")],
-            Seats =
-            [
-                new SeatDefinition(new Vector3(-4, 0.6f, 13.5f)) { Name = "Row 1 right", Side = -1, Secured = false },
-                new SeatDefinition(new Vector3(4, 0.6f, 13.5f)) { Name = "Row 1 left", Side = 1, Secured = false },
-                new SeatDefinition(new Vector3(-4, 0.6f, 21.5f)) { Name = "Row 2 right", Side = -1, Secured = false },
-                new SeatDefinition(new Vector3(4, 0.6f, 21.5f)) { Name = "Row 2 left", Side = 1, Secured = false },
-            ],
+            Name = "Engine", Kind = Components.Engine, Width = 6, Height = 4, Required = true, Stock = Components.ThumperSingle,
+            Mount = new Vector3(0, 12, -40), Point = OnTop("cod", 0, -38), Box = OnTop("cod", 34.1f, -23.2f), Draws = false,
+            Fit = (d, _) => Voiced(d, 0, 1500),
         },
-        new AttachmentDefinition("cargo")
+        new SlotDefinition("screw")
         {
-            Name = "Cargo",
-            Mass = 150,
-            Parts = [new VehiclePart("madbeep_cod_cargo.mesh")],
-            Inventory = new InventoryDefinition(30, 30),
+            Name = "Propeller", Kind = Components.Propeller, Width = 4, Height = 4, Required = true, Stock = Components.StockScrew,
+            Mount = new Vector3(0, -4, -50), Point = OnTop("cod", 0, -56), Box = OnTop("cod", 34.1f, -54.2f), Draws = false,
         },
-        new AttachmentDefinition("turret")
+        new SlotDefinition("bow")
         {
-            Name = "Turret",
-            Mass = TurretMass + 40,
-            Parts = [new VehiclePart("madbeep_cod_turret.mesh")],
-            // The turret's foot on the pedestal's ring, 3.5 behind and 8.3 over the gunner's feet (as the Puma's); the stool's middle at z 21.5.
-            Seats =
-            [
-                new SeatDefinition(new Vector3(0, 0.6f, 20))
-                {
-                    Name = "Gunner", Secured = false, Turret = new TurretSeat(CrossbowTurret, new Vector3(0, 8.9f, 16.5f), 0),
-                },
-            ],
+            Name = "Bay", Kind = Components.Bay, Width = 10, Height = 8, Point = OnTop("cod", 0, 19), Box = OnTop("cod", -42.6f, 19),
+            Adapt = Fitted(
+                (Components.BenchSeats, [new("madbeep_cod_seats.mesh")],
+                [
+                    new SeatDefinition(new Vector3(-4, 0.6f, 13.5f)) { Name = "Row 1 right", Side = -1, Secured = false },
+                    new SeatDefinition(new Vector3(4, 0.6f, 13.5f)) { Name = "Row 1 left", Side = 1, Secured = false },
+                    new SeatDefinition(new Vector3(-4, 0.6f, 21.5f)) { Name = "Row 2 right", Side = -1, Secured = false },
+                    new SeatDefinition(new Vector3(4, 0.6f, 21.5f)) { Name = "Row 2 left", Side = 1, Secured = false },
+                ]),
+                (Components.CargoRacks, [new("madbeep_cod_cargo.mesh")], null),
+                // The turret's foot on the pedestal's ring, 3.5 behind and 8.3 over the gunner's feet (as the Puma's); the stool's middle at z 21.5.
+                (Components.GunTub, [new("madbeep_cod_turret.mesh")],
+                [
+                    new SeatDefinition(new Vector3(0, 0.6f, 20))
+                    {
+                        Name = "Gunner", Secured = false, Turret = new TurretSeat(CrossbowTurret, new Vector3(0, 8.9f, 16.5f), 0),
+                    },
+                ])),
         },
-    ];
-}
-
-static partial class VehicleParts
-{
-    /// <summary>
-    /// The Cod's: a one-cylinder thumper, a scrap diesel or a truck's diesel; a stock, fast or tug screw.
-    /// </summary>
-    public static OptionSlot[] Cod() =>
-    [
-        Slot("engine", "Engine",
-            Engine("thumper", "Thumper single", 20, 16, 150, 450, 1900, EngineKind.Diesel),
-            Engine("diesel", "Scrap diesel", 35, 20, 220, 600, 2400, EngineKind.Diesel),
-            Engine("truck", "Truck diesel", 60, 24, 320, 600, 2600, EngineKind.Diesel, louder: 2)),
-        Screws(),
     ];
 }

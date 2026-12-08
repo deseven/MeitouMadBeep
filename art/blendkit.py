@@ -1,5 +1,5 @@
 """Shared Blender helpers for the MadBeep art scripts (build_rat.py, build_kayak.py): primitives placed in the game's vehicle space, the
-tiled materials, joining, UV unwrapping, the atlas bake (colour x ambient occlusion, shininess in alpha), the Ogre mesh export and the previews.
+tiled materials, joining, UV unwrapping, the atlas bake (colour x ambient occlusion, shininess in alpha), the Ogre mesh export, the previews and the vehicles' pictures.
 
 Game vehicle space: units of 10 cm, x across, y up, z forward; Blender gets (-x, z, y).
 """
@@ -10,15 +10,18 @@ import sys
 import bmesh
 import bpy
 import numpy as np
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+from icons import COMPONENT_ICONS  # noqa: E402
 from make_assets import mesh_file, mesh_file_multi  # noqa: E402
 
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 TEX_DIR, OUT_DIR = (ARGS + ["", ""])[:2]
 PREVIEW = ARGS[ARGS.index("--preview") + 1] if "--preview" in ARGS else None
+PICTURE = ARGS[ARGS.index("--picture") + 1] if "--picture" in ARGS else None
+ICON_DIR = ARGS[ARGS.index("--icons") + 1] if "--icons" in ARGS else None
 BAKE = "--no-bake" not in ARGS
 KENSHI = os.environ.get("KENSHI_PATH", "")
 
@@ -186,6 +189,14 @@ def torus(name, centre, major, minor, mat, axis="x", segments=24):
     return ob
 
 
+def placed(ob, at, rotation=(0, 0, 0)):
+    """A copy of ob (sharing its mesh) at a game point: a wheel or a rotor where the game puts it, for the previews and the picture."""
+    copy = ob.copy()
+    copy.location, copy.rotation_euler = B(at), rotation
+    bpy.context.collection.objects.link(copy)
+    return copy
+
+
 # --- joining, UVs, baking -----------------------------------------------------------------------------------------------------------------
 
 def stretch(parts, front_cut, front, rear_cut, rear, rigid_front=(), rigid_rear=()):
@@ -265,8 +276,8 @@ def bake(ob, size, kind, samples):
 
 
 def write_png(path, rgba):
-    size = rgba.shape[0]
-    image = bpy.data.images.new(os.path.basename(path), size, size, alpha=True)
+    height, width = rgba.shape[:2]
+    image = bpy.data.images.new(os.path.basename(path), width, height, alpha=True)
     image.pixels[:] = np.clip(rgba, 0, 1).ravel()
     image.filepath_raw = path
     image.file_format = "PNG"
@@ -294,7 +305,7 @@ def export(ob, material_name, path):
     uv = me.uv_layers["bake"].data
     index, vertices, indices = {}, [], []
     for tri in me.loop_triangles:
-        for loop in reversed(tri.loops):   # (-x, z, y) flips the handedness: reverse the winding
+        for loop in tri.loops:   # (-x, z, y) is a turn, not a mirror: the winding stays, counter-clockwise seen from outside
             p = me.vertices[me.loops[loop].vertex_index].co
             n = normals[loop]
             u = uv[loop].uv
@@ -308,6 +319,7 @@ def export(ob, material_name, path):
     with open(path, "wb") as f:
         f.write(mesh_file(material_name, vertices, indices))
     print(f"wrote {path}: {len(vertices)} vertices, {len(indices) // 3} triangles")
+    icons_due(ob, path)
 
 
 # --- tiled export (game textures, no bake) ------------------------------------------------------------------------------------------------
@@ -401,7 +413,7 @@ def export_tiled(ob, prefix, path, grime=None):
         verts, idx, index = groups.setdefault(mat.name, ([], [], {}))
         fn = tri.normal
         face = (-fn.x, fn.z, fn.y)
-        for loop in reversed(tri.loops):   # (-x, z, y) flips the handedness: reverse the winding
+        for loop in tri.loops:   # (-x, z, y) is a turn, not a mirror: the winding stays, counter-clockwise seen from outside
             co = me.vertices[me.loops[loop].vertex_index].co
             n = normals[loop]
             p, nn = (-co.x, co.z, co.y), (-n.x, n.z, n.y)
@@ -428,6 +440,7 @@ def export_tiled(ob, prefix, path, grime=None):
     with open(path, "wb") as f:
         f.write(mesh_file_multi(submeshes))
     print(f"wrote {path}: {sum(len(v) for _, v, _ in submeshes)} vertices in {len(submeshes)} submeshes")
+    icons_due(ob, path)
     return used
 
 
@@ -499,6 +512,182 @@ def preview(objects, path, scale=1.0):
         scene.render.filepath = out
         bpy.ops.render.render(write_still=True)
 
+
+# The picture's lines, and its fill: a middle tone, lighter than a dark panel and darker than a light one.
+INK, FILL = np.array((0.89, 0.86, 0.81), dtype=np.float32), np.array((0.42, 0.38, 0.33), dtype=np.float32)
+
+
+def picture(objects, path, copies=(), margin=0.04, size=512, fill=0.45, crease=120):
+    """The vehicle's picture for its window: a line drawing of objects and copies (the vehicle as it stands with its stock parts; copies are
+    the placed ones made for it, removed afterwards) seen from straight above, the nose up and game +x to the right, in light ink over a thin fill of the outline (fill its opacity) on a transparent ground. It covers a
+    rectangle centred on the origin, the objects' reach across and along plus margin, rounded up to whole units and printed (the vehicle's
+    definition has the same two numbers): a point (u, v) of the picture is x = (u - 0.5) * width, z = (0.5 - v) * length. Its long side is
+    size pixels; edges bent more sharply than crease degrees (Freestyle's angle between the faces) are drawn."""
+    scene = bpy.data.scenes.new("picture")
+    reach = np.zeros(3)
+    for ob in (*objects, *copies):
+        scene.collection.objects.link(ob)
+        co = np.empty(len(ob.data.vertices) * 3, dtype=np.float32)
+        ob.data.vertices.foreach_get("co", co)
+        # A copy just placed has no world matrix yet: its own is used.
+        reach = np.maximum(reach, np.abs(co.reshape(-1, 3) @ np.array(ob.matrix_basis.to_3x3()).T + np.array(ob.location)).max(axis=0))
+    top = reach[2]
+    width, length = (math.ceil(2 * side * (1 + margin)) for side in reach[:2])
+    # Rendered at twice the size and averaged down: Freestyle's own lines are a little rough.
+    px = 2 * size / max(width, length)
+    scene.render.resolution_x, scene.render.resolution_y = (2 * round(side * px / 2) for side in (width, length))
+    scene.render.engine = "CYCLES"
+    scene.cycles.device = "CPU"
+    scene.cycles.samples = 8
+    scene.render.film_transparent = True
+    scene.view_settings.view_transform = "Standard"
+    cam = bpy.data.objects.new("picture_cam", bpy.data.cameras.new("picture_cam"))
+    scene.collection.objects.link(cam)
+    cam.data.type, cam.data.ortho_scale, cam.data.clip_end = "ORTHO", max(width, length), 10000
+    cam.location = (0, 0, top + 100)
+    scene.camera = cam
+
+    # Black bodies with white lines: the alpha is the outline's fill, the brightness the lines.
+    black = bpy.data.materials.new("picture_fill")
+    black.use_nodes = True
+    black.node_tree.nodes.clear()
+    out, emission = black.node_tree.nodes.new("ShaderNodeOutputMaterial"), black.node_tree.nodes.new("ShaderNodeEmission")
+    emission.inputs["Color"].default_value = (0, 0, 0, 1)
+    black.node_tree.links.new(emission.outputs["Emission"], out.inputs["Surface"])
+    layer = scene.view_layers[0]
+    layer.material_override = black
+    scene.render.use_freestyle = True
+    scene.render.line_thickness_mode = "ABSOLUTE"
+    for name, thickness, kinds in (("outline", 4.4, ("external_contour",)), ("inner", 2.6, ("silhouette", "border", "crease"))):
+        lines = layer.freestyle_settings.linesets.new(name)
+        for kind in ("silhouette", "border", "crease", "external_contour", "contour", "edge_mark", "material_boundary"):
+            setattr(lines, "select_" + kind, kind in kinds)
+        lines.linestyle.color, lines.linestyle.thickness = (1, 1, 1), thickness
+    layer.freestyle_settings.crease_angle = math.radians(crease)
+
+    scene.render.image_settings.file_format, scene.render.image_settings.color_mode = "PNG", "RGBA"
+    scene.render.filepath = path
+    bpy.ops.render.render(write_still=True, scene=scene.name)
+    image = bpy.data.images.load(path)
+    image.colorspace_settings.name = "Non-Color"
+    w, h = image.size
+    raw = np.array(image.pixels[:], dtype=np.float32).reshape(h // 2, 2, w // 2, 2, 4).mean(axis=(1, 3))
+    # Blender's x is the game's -x: turned over, so that +x is on the right.
+    raw = raw[:, ::-1]
+    line = (raw[..., 3] * raw[..., :3].max(axis=2))[..., None]
+    body = fill * raw[..., 3:] * (1 - line)
+    alpha = line + body
+    write_png(path, np.concatenate([(line * INK + body * FILL) / np.maximum(alpha, 1e-6), alpha], axis=2))
+    bpy.data.scenes.remove(scene)
+    for ob in copies:
+        bpy.data.objects.remove(ob)
+    print(f"picture {os.path.basename(path)}: {width} x {length} units")
+
+
+# --- component icons -----------------------------------------------------------------------------------------------------------------------
+
+# Pixels of an icon per inventory cell (what the game draws its own at) and how much of the picture the item fills.
+ICON_CELL, ICON_FILL = 50, 0.92
+# Where the camera may stand: degrees round the item (0 looks along its width from its left, 90 from ahead), degrees up from level, and
+# how much worse than a three-quarter view from a little above it counts when its outline fits the footprint no better.
+ICON_VIEWS = ((35, 28, 0), (125, 28, 0), (90, 28, 0.1), (0, 28, 0.1), (35, 55, 0.15), (125, 55, 0.15), (90, 55, 0.25), (0, 55, 0.25))
+
+_EXPORTED, _DRAWN = {}, set()
+
+
+def icons_due(ob, path):
+    """With --icons: remembers the object exported as path and draws the icon of every component (icons.py) whose meshes are now all
+    exported, into the icons folder as <component id>.png."""
+    if not ICON_DIR:
+        return
+    _EXPORTED[os.path.basename(path)] = ob
+    for component, (width, height, meshes) in COMPONENT_ICONS.items():
+        if component not in _DRAWN and os.path.basename(path) in meshes and all(m in _EXPORTED for m in meshes):
+            _DRAWN.add(component)
+            os.makedirs(ICON_DIR, exist_ok=True)
+            icon([_EXPORTED[m] for m in meshes], os.path.join(ICON_DIR, component + ".png"), width, height)
+
+
+def tint_for_render(m):
+    """Puts a tiled material's tint, which the game gets through the vertex colours, into its nodes, so a render shows it."""
+    if m.get("tint") is None or m.get("tint_shown"):
+        return
+    m["tint_shown"] = True
+    nodes, links = m.node_tree.nodes, m.node_tree.links
+    base = nodes.get("Principled BSDF").inputs["Base Color"]
+    if not base.is_linked:
+        base.default_value = (*m["tint"], 1)
+        return
+    source = base.links[0].from_socket
+    times = nodes.new("ShaderNodeVectorMath")
+    times.operation = "MULTIPLY"
+    times.inputs[1].default_value = tuple(m["tint"])
+    links.new(source, times.inputs[0])
+    links.new(times.outputs["Vector"], base)
+
+
+def icon(objects, path, width, height):
+    """A component's icon for the inventory: objects alone, wherever they stand in the vehicle's space, with their materials on a
+    transparent ground, upright, lit from the camera as the game lights its own item icons. The picture is width by height cells and the
+    item fills it: of the views ICON_VIEWS gives, the one whose outline is nearest the footprint's proportion is taken."""
+    scene = bpy.data.scenes.new("icon")
+    points = []
+    for ob in objects:
+        scene.collection.objects.link(ob)
+        co = np.empty(len(ob.data.vertices) * 3, dtype=np.float32)
+        ob.data.vertices.foreach_get("co", co)
+        points.append(co.reshape(-1, 3) @ np.array(ob.matrix_basis.to_3x3()).T + np.array(ob.location))
+        for slot in ob.material_slots:
+            tint_for_render(slot.material)
+    points = np.concatenate(points)
+
+    best = None
+    for turn, up, worse in ICON_VIEWS:
+        a, e = math.radians(turn), math.radians(up)
+        toward = np.array((math.cos(e) * math.cos(a), math.cos(e) * math.sin(a), math.sin(e)))
+        across = np.cross((0, 0, 1), toward)
+        across /= np.linalg.norm(across)
+        along = np.cross(toward, across)
+        u, v = points @ across, points @ along
+        reach = np.array((u.max() - u.min(), v.max() - v.min()))
+        miss = abs(math.log((reach[0] / max(reach[1], 1e-6)) / (width / height))) + worse
+        if best is None or miss < best[0] - 1e-6:
+            best = (miss, across, along, toward, reach, np.array(((u.max() + u.min()) / 2, (v.max() + v.min()) / 2)), (points @ toward).max())
+    _, across, along, toward, reach, middle, front = best
+
+    scene.render.resolution_x, scene.render.resolution_y = width * ICON_CELL, height * ICON_CELL
+    scene.render.engine = "CYCLES"
+    scene.cycles.device = "CPU"
+    scene.cycles.samples = 32
+    scene.render.film_transparent = True
+    scene.view_settings.view_transform = "Standard"
+    scene.world = bpy.data.worlds.new("icon_world")
+    scene.world.use_nodes = True
+    scene.world.node_tree.nodes["Background"].inputs["Color"].default_value = (1, 1, 1, 1)
+    scene.world.node_tree.nodes["Background"].inputs["Strength"].default_value = 0.35
+
+    turned = Matrix((across, along, toward)).transposed().to_euler()
+    at = Vector(across * middle[0] + along * middle[1] + toward * (front + 100))
+    cam = bpy.data.objects.new("icon_cam", bpy.data.cameras.new("icon_cam"))
+    scene.collection.objects.link(cam)
+    cam.data.type, cam.data.clip_end = "ORTHO", 100000
+    # The scale is the picture's longer side in units.
+    cam.data.ortho_scale = max(reach[0] / width, reach[1] / height) / ICON_FILL * max(width, height)
+    cam.location, cam.rotation_euler = at, turned
+    scene.camera = cam
+    lamp = bpy.data.objects.new("icon_lamp", bpy.data.lights.new("icon_lamp", "SUN"))
+    lamp.data.energy, lamp.data.angle = 3.0, math.radians(20)
+    scene.collection.objects.link(lamp)
+    lamp.location, lamp.rotation_euler = at, turned
+
+    scene.render.image_settings.file_format, scene.render.image_settings.color_mode = "PNG", "RGBA"
+    scene.render.filepath = path
+    bpy.ops.render.render(write_still=True, scene=scene.name)
+    for ob in (cam, lamp):
+        bpy.data.objects.remove(ob)
+    bpy.data.worlds.remove(scene.world)
+    bpy.data.scenes.remove(scene)
+    print(f"icon {os.path.basename(path)}: {width} x {height} cells")
 
 
 def write_material(path, entries):

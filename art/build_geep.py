@@ -4,7 +4,7 @@ under a roof: the closed cabin), a salvaged bonnet over a slotted grille,
 mismatched flat-topped fenders, welded patch plates, and its load (a tarp-covered bundle, two boxes, a rolled tarp) in the tub behind the
 seat; a spare wheel and a fuel can on the back, the shovel on its left.
 
-    KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python build_geep.py -- <textures dir> <out dir> [--preview <png>]
+    KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python build_geep.py -- <textures dir> <out dir> [--preview <png>] [--picture <png>]
 
 Drawn as the Rat is (blendkit's tiled export): the game's building textures and their normal maps tiled over the parts (the Rat's
 rusted orange paint and steel, a green-painted bonnet, corroded and red-painted scrap, canvas, chequer plate), ambient occlusion and grime in
@@ -24,7 +24,7 @@ import sys
 import bpy
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from blendkit import (OUT_DIR, PREVIEW, B, bake_vertex_ao, box, cylinder, export_tiled, hull, join, strip, reset, tiled_material,
+from blendkit import (OUT_DIR, PICTURE, PREVIEW, B, bake_vertex_ao, box, cylinder, export_tiled, hull, join, strip, picture, reset, tiled_material,
                       torus, tube, write_tiled_materials)
 
 WHEEL_RADIUS, WHEEL_WIDTH = 3.0, 2.0
@@ -788,6 +788,10 @@ def main():
     for extra in extras.values():
         used += export_tiled(extra, prefix, os.path.join(OUT_DIR, extra.name + ".mesh"))
     write_tiled_materials(os.path.join(OUT_DIR, "madbeep_geep.material"), prefix, used, OUT_DIR)
+
+    if PICTURE:
+        picture([body, extras["screen"]], PICTURE, [instance(wheel, (side * WHEEL_X, -3.0, z), (0, 0, math.pi if side < 0 else 0))
+                                                    for side in (-1, 1) for z in (-WHEEL_Z, WHEEL_Z)])
 
     if PREVIEW:
         show_tints(m)

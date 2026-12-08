@@ -5,7 +5,7 @@ pilot's cabin on it with windows all round its curve and a turtle-back roof (thr
 (its own mesh), a fenced pocket for a turret at each corner. A propeller in a ring under the bag's stern, behind its engine pod, pushes it; a smaller one across under the bow turns it (each its
 own mesh, drawn turning).
 
-    KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python build_cicada.py -- <textures dir> <out dir> [--preview <png>]
+    KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python build_cicada.py -- <textures dir> <out dir> [--preview <png>] [--picture <png>]
 
 Drawn with boatkit's materials (the game's building textures tiled, ambient occlusion and grime in the vertex colours). Writes
 madbeep_cicada_body.mesh, _ramp, _propeller, _thruster, _thruster_big, _cells, _armour, _fins, _engine_truck, _engine_twin and
@@ -25,8 +25,8 @@ import bmesh
 import bpy
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from blendkit import (OUT_DIR, PREVIEW, B, bake_vertex_ao, box, cylinder, export_tiled, hull, join, mesh_object, reset, tiled_material, torus,
-                      tube, write_tiled_materials)
+from blendkit import (OUT_DIR, PICTURE, PREVIEW, B, bake_vertex_ao, box, cylinder, export_tiled, hull, join, mesh_object, picture, reset,
+                      tiled_material, torus, tube, write_tiled_materials)
 from boatkit import headlamp, materials, propeller, rails, show_tints
 
 HALF_X, HALF_Z, DECK, BOTTOM, GROUND = 25.0, 80.0, 3.0, -3.0, -4.5
@@ -558,6 +558,9 @@ def main():
     truck = write("engine_truck", build_engine(m, False))
     twin = write("engine_twin", build_engine(m, True))
     write_tiled_materials(os.path.join(OUT_DIR, "madbeep_cicada.material"), prefix, list(dict.fromkeys(used)), OUT_DIR)
+
+    if PICTURE:
+        picture([body], PICTURE, [placed(ramp, (0, DECK, -HALF_Z), (math.pi / 2, 0, 0)), placed(prop, PROPELLER), placed(thruster, THRUSTER)])
 
     if PREVIEW:
         show_tints(m)

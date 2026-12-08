@@ -3,7 +3,7 @@ timber frame, patched with a steel plate, two spoked wooden wheels with iron tyr
 casters on pins under its nose (they steer it), two shafts running back and up to a push bar, and a load of crates, sacks and a roll
 under a rope.
 
-    KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python build_cart.py -- <textures dir> <out dir> [--preview <png>]
+    KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python build_cart.py -- <textures dir> <out dir> [--preview <png>] [--picture <png>]
 
 Drawn with boatkit's materials (the game's building textures tiled, ambient occlusion and grime in the vertex colours). Writes
 madbeep_cart_body.mesh, madbeep_cart_wheel.mesh and madbeep_cart_caster.mesh (each centred on its axle, which runs along x) and
@@ -20,7 +20,8 @@ import sys
 import bpy
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from blendkit import OUT_DIR, PREVIEW, bake_vertex_ao, box, cylinder, export_tiled, hull, join, reset, torus, tube, write_tiled_materials
+from blendkit import (OUT_DIR, PICTURE, PREVIEW, bake_vertex_ao, box, cylinder, export_tiled, hull, join, picture, placed, reset, torus, tube,
+                      write_tiled_materials)
 from boatkit import crate, materials, render, render_setup, show_tints
 
 GROUND = -5.0
@@ -166,6 +167,10 @@ def main():
         bake_vertex_ao(ob)
         used += export_tiled(ob, prefix, os.path.join(OUT_DIR, f"madbeep_cart_{name}.mesh"), dirt)
     write_tiled_materials(os.path.join(OUT_DIR, "madbeep_cart.material"), prefix, used, OUT_DIR)
+
+    if PICTURE:
+        picture([objects["body"]], PICTURE, [placed(objects[name], (side * x, y, z)) for side in (-1, 1) for name, x, y, z in
+                                             (("wheel", WHEEL_X, AXLE_Y, AXLE_Z), ("caster", CASTER_X, GROUND + CASTER, CASTER_Z))])
 
     if PREVIEW:
         show_tints(m)

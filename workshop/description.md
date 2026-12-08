@@ -7,9 +7,9 @@
 
 ## Vehicles
 ### Ground
-- **Rat**: a dune buggy with a bay for two more seats, a trunk or a turret
+- **Rat**: a dune buggy with a bay for two more seats, a trunk or a turret, on anything from road tyres to tracks
 - **Foxhound**: a motorcycle that leans, falls and gets up again, with a sidecar for a passenger, a turret or cargo
-- **Geep**: a scout car that takes the most parts, up to a closed cabin, armour, monster tyres or tracks
+- **Geep**: a scout car that takes the most parts, up to a hardtop, armour, monster tyres or tracks
 - **Puma**: a muscle pickup with a bed for four seats, cargo or a turret
 - **Mule**: a medium truck that takes a covered bed, a passenger box or a gun platform with three turrets
 - **Hog**: an armoured assault half-track for a troop cabin or a gun deck with two turrets; on full tracks it steers like a tank and turns on the spot
@@ -18,7 +18,7 @@
 
 ### Water
 - **Kayak**: paddled by its rider
-- **Goby**: a fast skiff
+- **Goby**: a fast skiff with room for a second engine
 - **Cod**: a sampan for passengers, cargo or a turret
 - **Pelican**: a landing craft that runs onto the beach
 - **Dogfish**: a corvette, a warship or a trader with up to five turrets
@@ -26,10 +26,10 @@
 
 ### Air
 - **Fly**: a light one-seat helicopter that barely lifts its pilot
-- **Firefly**: a utility helicopter with side turrets and a cargo bay, if its engine can lift them
+- **Firefly**: a utility helicopter for five; side turrets, a cargo bay and armor need a stronger engine to lift them
 - **Cicada**: an airship with an open deck and four turret pockets
 
-Most of them take parts, picked for free in the vehicle's info window and shown on the model: engines, drives, suspensions, tyres and tracks, cabins, armour, propellers, rotors, gas bags and frames, and attachments (seats, cargo, turrets).
+Most of them are built from parts that are real items, each with a weight and a size, installed in the vehicle's slots and shown on the model where they can: engines, transfer cases, suspensions, tyres and tracks, hardtops, armour, propellers, rotors, gas cells and bracing, and bodies for their bays (seats, cargo, turrets). The parts are one catalogue shared by all the vehicles: one fits every slot of its kind and size, so a buggy's engine drives a skiff and a helicopter's makes a scout car very quick. What an engine makes of a vehicle follows from its power and weight. A vehicle missing a part it needs does not drive. A new vehicle comes with its stock parts. They are changed in the vehicle's window (Vehicle info in its menu): a picture of the vehicle with its slots, where parts are dragged in and out as in any inventory. The parts are ordinary items; until they can be bought or built, the game's own tools give them (the console's `give "<part>"`, the debug menu's item picker under MadBeep, in a group named after the slot).
 
 ## Getting one
 Vehicles are not part of the world yet. Open the console and type `vehicle-spawn` for the list, then `vehicle-spawn rat` (or any other) to put one in front of the camera. The debug menu (F10) has the same under Mods.

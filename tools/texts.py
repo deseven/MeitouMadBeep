@@ -11,9 +11,13 @@ for f in sorted(files):
     base = os.path.relpath(f, root)
     src = re.sub(r'///.*', '', src)
     for m in re.finditer(r'\bName = ' + lit, src): add(m.group(1), base)
-    for m in re.finditer(r'\b(?:Slot|Engine|Drive|Suspension|Ride|Tyres|Screw|Blades|HogArmour)\(\s*' + lit + r',\s*' + lit, src): add(m.group(2), base)
+    for m in re.finditer(r'\b(?:Light|Four|VBlock|HeavyDiesel|Twelve|Ship|Set|Springs|Screw|Blades|Plates|Pylon)\(\s*' + lit + r',\s*' + lit, src): add(m.group(2), base)
+    for m in re.finditer(r'\bKit\(\s*\w+,\s*' + lit + r',\s*' + lit, src): add(m.group(2), base)
+    for m in re.finditer(r'\bPylon\((?:[^()"]|' + lit + r')*,\s*' + lit + r'\)', src): add(m.group(m.lastindex), base)
     for m in re.finditer(r'\bGunner\(\s*' + lit, src): add(m.group(1), base)
     for m in re.finditer(r'string\[\] \w+Names\s*=\s*\[(.*?)\];', src, re.S):
         for s in re.finditer(lit, m.group(1)): add(s.group(1), base)
-    for m in re.finditer(r'\bAdd\(\w+\(\w+, ' + lit + r'\)\)', src): add(m.group(1), base)
+    for m in re.finditer(r'\w*Groups = new\(\)\s*\{(.*?)\};', src, re.S):
+        for s in re.finditer(lit, m.group(1)): add(s.group(1), base)
+    for m in re.finditer(r'\b\w+\(\w+Id, ' + lit + r'\)', src): add(m.group(1), base)
 for t in sorted(found): print(t)
