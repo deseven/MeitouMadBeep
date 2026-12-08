@@ -332,6 +332,21 @@ msgstr ""
 msgid "Gas cells"
 msgstr ""
 
+msgid "Gearbox"
+msgstr ""
+
+msgid "Gearboxes: heavy"
+msgstr ""
+
+msgid "Gearboxes: light"
+msgstr ""
+
+msgid "Gearboxes: medium"
+msgstr ""
+
+msgid "Gears"
+msgstr ""
+
 msgid "Geep"
 msgstr ""
 
@@ -365,10 +380,19 @@ msgstr ""
 msgid "Heavy auxiliary generator"
 msgstr ""
 
+msgid "Heavy gearbox"
+msgstr ""
+
 msgid "Heavy intercooler"
 msgstr ""
 
+msgid "Heavy low-range gearbox"
+msgstr ""
+
 msgid "Heavy overbore kit"
+msgstr ""
+
+msgid "Heavy overdrive gearbox"
 msgstr ""
 
 msgid "Heavy performance injection"
@@ -446,10 +470,19 @@ msgstr ""
 msgid "Light auxiliary generator"
 msgstr ""
 
+msgid "Light gearbox"
+msgstr ""
+
 msgid "Light intercooler"
 msgstr ""
 
+msgid "Light low-range gearbox"
+msgstr ""
+
 msgid "Light overbore kit"
+msgstr ""
+
+msgid "Light overdrive gearbox"
 msgstr ""
 
 msgid "Light performance injection"
@@ -470,19 +503,31 @@ msgstr ""
 msgid "Lookout right"
 msgstr ""
 
+msgid "Low gears: a hard pull from rest and up hills, so a weak engine moves a heavy load, but a low top speed."
+msgstr ""
+
 msgid "Low-pressure tires that ride over sand and ash rather than through them, rolling a little harder."
 msgstr ""
 
 msgid "Medium auxiliary generator"
 msgstr ""
 
+msgid "Medium gearbox"
+msgstr ""
+
 msgid "Medium intercooler"
+msgstr ""
+
+msgid "Medium low-range gearbox"
 msgstr ""
 
 msgid "Medium off-road tires"
 msgstr ""
 
 msgid "Medium overbore kit"
+msgstr ""
+
+msgid "Medium overdrive gearbox"
 msgstr ""
 
 msgid "Medium performance injection"
@@ -725,7 +770,13 @@ msgstr ""
 msgid "Tail"
 msgstr ""
 
+msgid "Tall gears for a high top speed, but a weak pull: it wants a strong engine, and on a weak one the vehicle does not move."
+msgstr ""
+
 msgid "The engine already has one of these."
+msgstr ""
+
+msgid "The gearbox a vehicle comes with: a fair pull and a top speed over what its stock engine makes."
 msgstr ""
 
 msgid "The longest travel and the highest ride, for the roughest ground. Only the bigger vehicles take it."

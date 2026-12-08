@@ -19,7 +19,7 @@ public sealed partial class MadBeepMod
     {
         Name = name,
         Size = new Vector3(100, 20, 300),
-        Mass = 33500,
+        Mass = 33200,
         // A crew and some cargo; a full deck sits it lower.
         DesignLoad = 2000,
         Health = 4000,
@@ -78,6 +78,7 @@ public sealed partial class MadBeepMod
                 Adapt = Shown(engine, (Components.V16, v16), (Components.V16Diesel, v16), (Components.V20, v20), (Components.V20Diesel, v20)),
                 Fit = (d, _) => Voiced(d, 6, 3000),
             },
+            Components.GearboxBay(EngineTier.Heavy, Components.StockGearbox(EngineTier.Heavy)) with { Point = OnTop("dromedary", 0, 80), Box = OnTop("dromedary", 149.3f, 60) },
             Sprung(new SlotDefinition("suspension") { Mount = new Vector3(0, -12.5f, 0), Point = OnTop("dromedary", -56, 0), Box = OnTop("dromedary", -149.3f, -73.1f), Draws = false },
                 [new(Components.StockSprings, 1500), new(Components.OffRoadSprings, 2000), new(Components.LongSprings, 2600)]),
             new SlotDefinition("tyres")

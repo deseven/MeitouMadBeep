@@ -333,6 +333,21 @@ msgstr "右前"
 msgid "Gas cells"
 msgstr "ガス嚢"
 
+msgid "Gearbox"
+msgstr "変速機"
+
+msgid "Gearboxes: heavy"
+msgstr "変速機：大型"
+
+msgid "Gearboxes: light"
+msgstr "変速機：軽量"
+
+msgid "Gearboxes: medium"
+msgstr "変速機：中型"
+
+msgid "Gears"
+msgstr "段数"
+
 msgid "Geep"
 msgstr "ジープ"
 
@@ -366,11 +381,20 @@ msgstr "耐久"
 msgid "Heavy auxiliary generator"
 msgstr "大型補助発電機"
 
+msgid "Heavy gearbox"
+msgstr "大型変速機"
+
 msgid "Heavy intercooler"
 msgstr "大型インタークーラー"
 
+msgid "Heavy low-range gearbox"
+msgstr "大型ローレンジ変速機"
+
 msgid "Heavy overbore kit"
 msgstr "大型ボアアップキット"
+
+msgid "Heavy overdrive gearbox"
+msgstr "大型オーバードライブ変速機"
 
 msgid "Heavy performance injection"
 msgstr "大型高性能インジェクション"
@@ -447,11 +471,20 @@ msgstr "リフトアップサスペンション"
 msgid "Light auxiliary generator"
 msgstr "軽量補助発電機"
 
+msgid "Light gearbox"
+msgstr "軽量変速機"
+
 msgid "Light intercooler"
 msgstr "軽量インタークーラー"
 
+msgid "Light low-range gearbox"
+msgstr "軽量ローレンジ変速機"
+
 msgid "Light overbore kit"
 msgstr "軽量ボアアップキット"
+
+msgid "Light overdrive gearbox"
+msgstr "軽量オーバードライブ変速機"
 
 msgid "Light performance injection"
 msgstr "軽量高性能インジェクション"
@@ -471,20 +504,32 @@ msgstr "見張り 左"
 msgid "Lookout right"
 msgstr "見張り 右"
 
+msgid "Low gears: a hard pull from rest and up hills, so a weak engine moves a heavy load, but a low top speed."
+msgstr "低いギア：発進と登坂で強く引くので、非力なエンジンでも重い荷を動かせるが、最高速度は低い。"
+
 msgid "Low-pressure tires that ride over sand and ash rather than through them, rolling a little harder."
 msgstr "砂や灰に沈まずその上を走る低圧タイヤ。転がりはやや重い。"
 
 msgid "Medium auxiliary generator"
 msgstr "中型補助発電機"
 
+msgid "Medium gearbox"
+msgstr "中型変速機"
+
 msgid "Medium intercooler"
 msgstr "中型インタークーラー"
+
+msgid "Medium low-range gearbox"
+msgstr "中型ローレンジ変速機"
 
 msgid "Medium off-road tires"
 msgstr "中型オフロードタイヤ"
 
 msgid "Medium overbore kit"
 msgstr "中型ボアアップキット"
+
+msgid "Medium overdrive gearbox"
+msgstr "中型オーバードライブ変速機"
 
 msgid "Medium performance injection"
 msgstr "中型高性能インジェクション"
@@ -726,8 +771,14 @@ msgstr "サスペンション"
 msgid "Tail"
 msgstr "尾部"
 
+msgid "Tall gears for a high top speed, but a weak pull: it wants a strong engine, and on a weak one the vehicle does not move."
+msgstr "高いギアで最高速度は高いが牽引力は弱い：強力なエンジンが必要で、非力なエンジンでは車両は動かない。"
+
 msgid "The engine already has one of these."
 msgstr "エンジンにはすでにこれが付いている。"
+
+msgid "The gearbox a vehicle comes with: a fair pull and a top speed over what its stock engine makes."
+msgstr "車両に標準で付く変速機：そこそこの牽引力と、標準エンジンの出せる速度を上回る最高速度。"
 
 msgid "The longest travel and the highest ride, for the roughest ground. Only the bigger vehicles take it."
 msgstr "最長のストロークと最高の車高で、最も荒れた地面向け。大型の車両にしか付けられない。"

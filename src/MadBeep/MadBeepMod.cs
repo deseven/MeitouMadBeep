@@ -110,14 +110,15 @@ public sealed partial class MadBeepMod : IMod, IModDataPhase
     const string IdPrefix = "madbeep-";
 
     /// <summary>
-    /// The least engine power a ground vehicle moves on (watts per kilogram with its crew, the framework's
-    /// <see cref="VehicleDefinition.LeastPower"/>): about 7 hp a tonne. Under it a light engine in a heavy chassis does not move at all,
-    /// where it would crawl and stall on the first hill.
+    /// The slope a ground vehicle with an engine must pull up from rest on dirt to move at all (degrees, the framework's
+    /// <see cref="VehicleDefinition.LeastClimb"/>): its power through its gearbox's first gear against its weight with the crew. The
+    /// route planners take slopes up to it freely, so a vehicle that moves gets up what they send it over, mostly. Under it a light
+    /// engine in a heavy chassis, or a weak one on an overdrive gearbox, does not move at all.
     /// </summary>
-    const float LeastGroundPower = 5;
+    const float LeastGroundClimb = 15;
 
     static VehicleDefinition Powered(VehicleDefinition vehicle) =>
-        vehicle.Medium == VehicleMedium.Ground && vehicle.Power.Source == PowerSource.Engine ? vehicle with { LeastPower = LeastGroundPower } : vehicle;
+        vehicle.Medium == VehicleMedium.Ground && vehicle.Power.Source == PowerSource.Engine ? vehicle with { LeastClimb = LeastGroundClimb } : vehicle;
 
     /// <summary>
     /// <paramref name="vehicle"/> with its picture from above (the file's name: <see cref="Initialize"/> knows the mod's folder).

@@ -19,7 +19,7 @@ public sealed partial class MadBeepMod
     {
         Name = name,
         Size = new Vector3(6, 7, 20),
-        Mass = 113,
+        Mass = 83,
         DesignLoad = OneRider,
         Health = 220,
         CentreOfMass = new Vector3(0, -1.5f, -0.5f),
@@ -107,6 +107,7 @@ public sealed partial class MadBeepMod
                     (Components.Six, four)),
                 Fit = (d, _) => Voiced(d, 0, 1100),
             },
+            Components.GearboxBay(EngineTier.Light, Components.StockGearbox(EngineTier.Light)) with { Point = OnTop("foxhound", 3, -3) },
             new SlotDefinition("suspension")
             {
                 Name = "Suspension", Kind = Components.Suspension, Width = 4, Height = 3, Required = true, Stock = Components.StockForks,

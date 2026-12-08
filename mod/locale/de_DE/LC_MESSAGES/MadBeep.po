@@ -333,6 +333,21 @@ msgstr "Vorn rechts"
 msgid "Gas cells"
 msgstr "Gaszellen"
 
+msgid "Gearbox"
+msgstr "Getriebe"
+
+msgid "Gearboxes: heavy"
+msgstr "Getriebe: schwer"
+
+msgid "Gearboxes: light"
+msgstr "Getriebe: leicht"
+
+msgid "Gearboxes: medium"
+msgstr "Getriebe: mittel"
+
+msgid "Gears"
+msgstr "Gänge"
+
 msgid "Geep"
 msgstr ""
 
@@ -366,11 +381,20 @@ msgstr "Zustand"
 msgid "Heavy auxiliary generator"
 msgstr "Schwerer Hilfsgenerator"
 
+msgid "Heavy gearbox"
+msgstr "Schweres Getriebe"
+
 msgid "Heavy intercooler"
 msgstr "Schwerer Ladeluftkühler"
 
+msgid "Heavy low-range gearbox"
+msgstr "Schweres Geländegetriebe"
+
 msgid "Heavy overbore kit"
 msgstr "Schwerer Aufbohrsatz"
+
+msgid "Heavy overdrive gearbox"
+msgstr "Schweres Schnellganggetriebe"
 
 msgid "Heavy performance injection"
 msgstr "Schwere Sporteinspritzung"
@@ -447,11 +471,20 @@ msgstr "Höhergelegte Federung"
 msgid "Light auxiliary generator"
 msgstr "Leichter Hilfsgenerator"
 
+msgid "Light gearbox"
+msgstr "Leichtes Getriebe"
+
 msgid "Light intercooler"
 msgstr "Leichter Ladeluftkühler"
 
+msgid "Light low-range gearbox"
+msgstr "Leichtes Geländegetriebe"
+
 msgid "Light overbore kit"
 msgstr "Leichter Aufbohrsatz"
+
+msgid "Light overdrive gearbox"
+msgstr "Leichtes Schnellganggetriebe"
 
 msgid "Light performance injection"
 msgstr "Leichte Sporteinspritzung"
@@ -471,20 +504,32 @@ msgstr "Ausguck links"
 msgid "Lookout right"
 msgstr "Ausguck rechts"
 
+msgid "Low gears: a hard pull from rest and up hills, so a weak engine moves a heavy load, but a low top speed."
+msgstr "Kurze Gänge: kräftiger Zug beim Anfahren und am Hang, so bewegt auch ein schwacher Motor eine schwere Last, aber die Höchstgeschwindigkeit ist niedrig."
+
 msgid "Low-pressure tires that ride over sand and ash rather than through them, rolling a little harder."
 msgstr "Niederdruckreifen, die über Sand und Asche rollen statt hindurch, bei etwas höherem Rollwiderstand."
 
 msgid "Medium auxiliary generator"
 msgstr "Mittlerer Hilfsgenerator"
 
+msgid "Medium gearbox"
+msgstr "Mittleres Getriebe"
+
 msgid "Medium intercooler"
 msgstr "Mittlerer Ladeluftkühler"
+
+msgid "Medium low-range gearbox"
+msgstr "Mittleres Geländegetriebe"
 
 msgid "Medium off-road tires"
 msgstr "Mittlere Geländereifen"
 
 msgid "Medium overbore kit"
 msgstr "Mittlerer Aufbohrsatz"
+
+msgid "Medium overdrive gearbox"
+msgstr "Mittleres Schnellganggetriebe"
 
 msgid "Medium performance injection"
 msgstr "Mittlere Sporteinspritzung"
@@ -726,8 +771,14 @@ msgstr "Federung"
 msgid "Tail"
 msgstr "Heck"
 
+msgid "Tall gears for a high top speed, but a weak pull: it wants a strong engine, and on a weak one the vehicle does not move."
+msgstr "Lange Gänge für eine hohe Höchstgeschwindigkeit, aber wenig Zugkraft: es braucht einen starken Motor, mit einem schwachen bewegt sich das Fahrzeug nicht."
+
 msgid "The engine already has one of these."
 msgstr "Der Motor hat schon eins davon."
+
+msgid "The gearbox a vehicle comes with: a fair pull and a top speed over what its stock engine makes."
+msgstr "Das Getriebe, mit dem ein Fahrzeug geliefert wird: ordentliche Zugkraft und eine Höchstgeschwindigkeit über dem, was sein Serienmotor schafft."
 
 msgid "The longest travel and the highest ride, for the roughest ground. Only the bigger vehicles take it."
 msgstr "Der längste Federweg und die höchste Lage, für das rauste Gelände. Nur größere Fahrzeuge nehmen sie auf."

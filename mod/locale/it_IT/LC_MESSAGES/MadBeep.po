@@ -333,6 +333,21 @@ msgstr "Davanti destra"
 msgid "Gas cells"
 msgstr "Celle di gas"
 
+msgid "Gearbox"
+msgstr "Cambio"
+
+msgid "Gearboxes: heavy"
+msgstr "Cambi: pesanti"
+
+msgid "Gearboxes: light"
+msgstr "Cambi: leggeri"
+
+msgid "Gearboxes: medium"
+msgstr "Cambi: medi"
+
+msgid "Gears"
+msgstr "Marce"
+
 msgid "Geep"
 msgstr ""
 
@@ -366,11 +381,20 @@ msgstr "Condizione"
 msgid "Heavy auxiliary generator"
 msgstr "Generatore ausiliario pesante"
 
+msgid "Heavy gearbox"
+msgstr "Cambio pesante"
+
 msgid "Heavy intercooler"
 msgstr "Intercooler pesante"
 
+msgid "Heavy low-range gearbox"
+msgstr "Cambio ridotto pesante"
+
 msgid "Heavy overbore kit"
 msgstr "Kit di maggiorazione pesante"
+
+msgid "Heavy overdrive gearbox"
+msgstr "Cambio con overdrive pesante"
 
 msgid "Heavy performance injection"
 msgstr "Iniezione ad alte prestazioni pesante"
@@ -447,11 +471,20 @@ msgstr "Sospensioni rialzate"
 msgid "Light auxiliary generator"
 msgstr "Generatore ausiliario leggero"
 
+msgid "Light gearbox"
+msgstr "Cambio leggero"
+
 msgid "Light intercooler"
 msgstr "Intercooler leggero"
 
+msgid "Light low-range gearbox"
+msgstr "Cambio ridotto leggero"
+
 msgid "Light overbore kit"
 msgstr "Kit di maggiorazione leggero"
+
+msgid "Light overdrive gearbox"
+msgstr "Cambio con overdrive leggero"
 
 msgid "Light performance injection"
 msgstr "Iniezione ad alte prestazioni leggera"
@@ -471,20 +504,32 @@ msgstr "Vedetta sinistra"
 msgid "Lookout right"
 msgstr "Vedetta destra"
 
+msgid "Low gears: a hard pull from rest and up hills, so a weak engine moves a heavy load, but a low top speed."
+msgstr "Marce corte: forte trazione in partenza e in salita, così un motore debole muove un carico pesante, ma la velocità massima è bassa."
+
 msgid "Low-pressure tires that ride over sand and ash rather than through them, rolling a little harder."
 msgstr "Pneumatici a bassa pressione che scorrono sopra sabbia e cenere invece di affondarvi, con un po' più di resistenza."
 
 msgid "Medium auxiliary generator"
 msgstr "Generatore ausiliario medio"
 
+msgid "Medium gearbox"
+msgstr "Cambio medio"
+
 msgid "Medium intercooler"
 msgstr "Intercooler medio"
+
+msgid "Medium low-range gearbox"
+msgstr "Cambio ridotto medio"
 
 msgid "Medium off-road tires"
 msgstr "Pneumatici fuoristrada medi"
 
 msgid "Medium overbore kit"
 msgstr "Kit di maggiorazione medio"
+
+msgid "Medium overdrive gearbox"
+msgstr "Cambio con overdrive medio"
 
 msgid "Medium performance injection"
 msgstr "Iniezione ad alte prestazioni media"
@@ -726,8 +771,14 @@ msgstr "Sospensioni"
 msgid "Tail"
 msgstr "Coda"
 
+msgid "Tall gears for a high top speed, but a weak pull: it wants a strong engine, and on a weak one the vehicle does not move."
+msgstr "Marce lunghe per un'alta velocità massima, ma poca trazione: vuole un motore potente, e con uno debole il veicolo non si muove."
+
 msgid "The engine already has one of these."
 msgstr "Il motore ne ha già uno."
+
+msgid "The gearbox a vehicle comes with: a fair pull and a top speed over what its stock engine makes."
+msgstr "Il cambio di serie del veicolo: una trazione discreta e una velocità massima oltre quella che dà il suo motore di serie."
 
 msgid "The longest travel and the highest ride, for the roughest ground. Only the bigger vehicles take it."
 msgstr "La massima escursione e l'assetto più alto, per i terreni più accidentati. Solo i veicoli più grandi le accettano."

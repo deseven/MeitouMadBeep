@@ -19,6 +19,8 @@ for f in sorted(files):
     for m in re.finditer(r'\bUpgrade\(\s*EngineTier\.\w+,\s*\w+,\s*' + lit, src): add(m.group(1), base)
     for m in re.finditer(r'\byield return new\(\s*' + lit, src): add(m.group(1), base)
     for m in re.finditer(r'\bconst string OnlyOne = ' + lit, src): add(m.group(1), base)
+    for m in re.finditer(r'\bGearbox\(\s*EngineTier\.\w+,\s*\w+,\s*' + lit, src): add(m.group(1), base)
+    for m in re.finditer(r'\b\w+Text = ' + lit, src): add(m.group(1), base)
     for m in re.finditer(r'string\[\] \w+Names\s*=\s*\[(.*?)\];', src, re.S):
         for s in re.finditer(lit, m.group(1)): add(s.group(1), base)
     for m in re.finditer(r'\w*(?:Groups|Texts) = new\(\)\s*\{(.*?)\};', src, re.S):

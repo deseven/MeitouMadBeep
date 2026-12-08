@@ -333,6 +333,21 @@ msgstr "Delante derecha"
 msgid "Gas cells"
 msgstr "Celdas de gas"
 
+msgid "Gearbox"
+msgstr "Caja de cambios"
+
+msgid "Gearboxes: heavy"
+msgstr "Cajas de cambios: pesadas"
+
+msgid "Gearboxes: light"
+msgstr "Cajas de cambios: ligeras"
+
+msgid "Gearboxes: medium"
+msgstr "Cajas de cambios: medianas"
+
+msgid "Gears"
+msgstr "Marchas"
+
 msgid "Geep"
 msgstr ""
 
@@ -366,11 +381,20 @@ msgstr "Estado"
 msgid "Heavy auxiliary generator"
 msgstr "Generador auxiliar pesado"
 
+msgid "Heavy gearbox"
+msgstr "Caja de cambios pesada"
+
 msgid "Heavy intercooler"
 msgstr "Intercooler pesado"
 
+msgid "Heavy low-range gearbox"
+msgstr "Caja reductora pesada"
+
 msgid "Heavy overbore kit"
 msgstr "Kit de sobremedida pesado"
+
+msgid "Heavy overdrive gearbox"
+msgstr "Caja con sobremarcha pesada"
 
 msgid "Heavy performance injection"
 msgstr "Inyección de alto rendimiento pesada"
@@ -447,11 +471,20 @@ msgstr "Suspensión elevada"
 msgid "Light auxiliary generator"
 msgstr "Generador auxiliar ligero"
 
+msgid "Light gearbox"
+msgstr "Caja de cambios ligera"
+
 msgid "Light intercooler"
 msgstr "Intercooler ligero"
 
+msgid "Light low-range gearbox"
+msgstr "Caja reductora ligera"
+
 msgid "Light overbore kit"
 msgstr "Kit de sobremedida ligero"
+
+msgid "Light overdrive gearbox"
+msgstr "Caja con sobremarcha ligera"
 
 msgid "Light performance injection"
 msgstr "Inyección de alto rendimiento ligera"
@@ -471,20 +504,32 @@ msgstr "Vigía izquierda"
 msgid "Lookout right"
 msgstr "Vigía derecha"
 
+msgid "Low gears: a hard pull from rest and up hills, so a weak engine moves a heavy load, but a low top speed."
+msgstr "Marchas cortas: mucha tracción al arrancar y en cuestas, así un motor débil mueve una carga pesada, pero con poca velocidad máxima."
+
 msgid "Low-pressure tires that ride over sand and ash rather than through them, rolling a little harder."
 msgstr "Neumáticos de baja presión que pasan por encima de la arena y la ceniza en vez de hundirse, con algo más de resistencia."
 
 msgid "Medium auxiliary generator"
 msgstr "Generador auxiliar mediano"
 
+msgid "Medium gearbox"
+msgstr "Caja de cambios mediana"
+
 msgid "Medium intercooler"
 msgstr "Intercooler mediano"
+
+msgid "Medium low-range gearbox"
+msgstr "Caja reductora mediana"
 
 msgid "Medium off-road tires"
 msgstr "Neumáticos todoterreno medianos"
 
 msgid "Medium overbore kit"
 msgstr "Kit de sobremedida mediano"
+
+msgid "Medium overdrive gearbox"
+msgstr "Caja con sobremarcha mediana"
 
 msgid "Medium performance injection"
 msgstr "Inyección de alto rendimiento mediana"
@@ -726,8 +771,14 @@ msgstr "Suspensión"
 msgid "Tail"
 msgstr "Cola"
 
+msgid "Tall gears for a high top speed, but a weak pull: it wants a strong engine, and on a weak one the vehicle does not move."
+msgstr "Marchas largas para una velocidad máxima alta, pero poca tracción: necesita un motor potente, y con uno débil el vehículo no se mueve."
+
 msgid "The engine already has one of these."
 msgstr "El motor ya tiene uno de estos."
+
+msgid "The gearbox a vehicle comes with: a fair pull and a top speed over what its stock engine makes."
+msgstr "La caja de cambios de serie: una tracción razonable y una velocidad máxima por encima de lo que da su motor de serie."
 
 msgid "The longest travel and the highest ride, for the roughest ground. Only the bigger vehicles take it."
 msgstr "El mayor recorrido y la mayor altura, para el terreno más abrupto. Solo la admiten los vehículos más grandes."

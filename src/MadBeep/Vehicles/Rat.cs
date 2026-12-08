@@ -15,7 +15,7 @@ public sealed partial class MadBeepMod
     static VehicleDefinition Rat(string id, string name) => Frame(id, name, VehiclePower.Engine(0)) with
     {
         Size = new Vector3(18, 6, 44),
-        Mass = 685,
+        Mass = 655,
         DesignLoad = OneRider,
         // A car's air drag for its frame, and all that holds it back: flat out 71 km/h on dirt with the Rattler single.
         Drag = 0.051f,
@@ -66,6 +66,7 @@ public sealed partial class MadBeepMod
                     (Components.Six, "madbeep_rat_engine_six.mesh")),
                 Fit = (d, _) => Voiced(d, 0, 1200),
             },
+            Components.GearboxBay(EngineTier.Light, Components.StockGearbox(EngineTier.Light)) with { Point = OnTop("rat", 0, -12), Box = OnTop("rat", 18.4f, -5.5f) },
             Sprung(new SlotDefinition("suspension") { Mount = new Vector3(0, -3.9f, 16), Point = OnTop("rat", 0, 17), Box = OnTop("rat", 18.8f, 17), Draws = false },
                 [new(Components.StockSprings, 40), new(Components.OffRoadSprings, 55)]),
             new SlotDefinition("tyres")

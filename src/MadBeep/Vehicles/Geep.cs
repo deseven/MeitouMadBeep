@@ -17,7 +17,7 @@ public sealed partial class MadBeepMod
     {
         Name = name,
         Size = new Vector3(15, 6, 24),
-        Mass = 375,
+        Mass = 345,
         DesignLoad = OneRider,
         Health = 400,
         CentreOfMass = new Vector3(0, -2, 0),
@@ -66,6 +66,7 @@ public sealed partial class MadBeepMod
                     Exhausts = fitted.Parts is [{ Mesh: six }] ? GeepPipes : fitted.Parts is [{ Mesh: flat }] ? GeepFlatPipes : d.Exhausts,
                 },
             },
+            Components.GearboxBay(EngineTier.Light, Components.StockGearbox(EngineTier.Light)) with { Point = OnTop("geep", 0, 3) },
             Sprung(new SlotDefinition("suspension") { Mount = new Vector3(0, -3, -7.6f), Point = OnTop("geep", 0, -11), Draws = false },
                 [new(Components.StockSprings, 40), new(Components.OffRoadSprings, 55)]),
             new SlotDefinition("tyres")

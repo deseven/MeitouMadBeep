@@ -16,7 +16,7 @@ public sealed partial class MadBeepMod
     {
         Name = name,
         Size = new Vector3(19, 8, 48),
-        Mass = 1020,
+        Mass = 930,
         DesignLoad = OneRider,
         Health = 900,
         // The engine's weight up front.
@@ -71,6 +71,7 @@ public sealed partial class MadBeepMod
                     (Components.V10Diesel, "madbeep_puma_engine_diesel.mesh")),
                 Fit = (d, _) => Voiced(d, 0, 1500),
             },
+            Components.GearboxBay(EngineTier.Medium, Components.StockGearbox(EngineTier.Medium)) with { Point = OnTop("puma", 0, 9), Box = OnTop("puma", 18.8f, 1) },
             // The lifted suspension on the off-road one's axles, set 8 cm lower under longer springs.
             Sprung(new SlotDefinition("suspension") { Point = OnTop("puma", -11, 15), Box = OnTop("puma", -17.9f, 15) },
                 [new(Components.StockSprings, 40), new(Components.OffRoadSprings, 55, 1), new(Components.LongSprings, 70, 1.8f, 1.2f)], PumaRest,

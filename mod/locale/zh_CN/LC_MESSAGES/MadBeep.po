@@ -333,6 +333,21 @@ msgstr "右前"
 msgid "Gas cells"
 msgstr "气囊"
 
+msgid "Gearbox"
+msgstr "变速箱"
+
+msgid "Gearboxes: heavy"
+msgstr "变速箱：重型"
+
+msgid "Gearboxes: light"
+msgstr "变速箱：轻型"
+
+msgid "Gearboxes: medium"
+msgstr "变速箱：中型"
+
+msgid "Gears"
+msgstr "挡位"
+
 msgid "Geep"
 msgstr "吉普"
 
@@ -366,11 +381,20 @@ msgstr "耐久"
 msgid "Heavy auxiliary generator"
 msgstr "重型辅助发电机"
 
+msgid "Heavy gearbox"
+msgstr "重型变速箱"
+
 msgid "Heavy intercooler"
 msgstr "重型中冷器"
 
+msgid "Heavy low-range gearbox"
+msgstr "重型低速挡变速箱"
+
 msgid "Heavy overbore kit"
 msgstr "重型扩缸套件"
+
+msgid "Heavy overdrive gearbox"
+msgstr "重型超速挡变速箱"
 
 msgid "Heavy performance injection"
 msgstr "重型高性能喷射"
@@ -447,11 +471,20 @@ msgstr "升高悬挂"
 msgid "Light auxiliary generator"
 msgstr "轻型辅助发电机"
 
+msgid "Light gearbox"
+msgstr "轻型变速箱"
+
 msgid "Light intercooler"
 msgstr "轻型中冷器"
 
+msgid "Light low-range gearbox"
+msgstr "轻型低速挡变速箱"
+
 msgid "Light overbore kit"
 msgstr "轻型扩缸套件"
+
+msgid "Light overdrive gearbox"
+msgstr "轻型超速挡变速箱"
 
 msgid "Light performance injection"
 msgstr "轻型高性能喷射"
@@ -471,20 +504,32 @@ msgstr "瞭望位 左侧"
 msgid "Lookout right"
 msgstr "瞭望位 右侧"
 
+msgid "Low gears: a hard pull from rest and up hills, so a weak engine moves a heavy load, but a low top speed."
+msgstr "低速挡：起步和爬坡时牵引力强，弱发动机也能拉动重载，但极限速度低。"
+
 msgid "Low-pressure tires that ride over sand and ash rather than through them, rolling a little harder."
 msgstr "低压轮胎，从沙地和灰烬上驶过而不是陷进去，滚动阻力略大。"
 
 msgid "Medium auxiliary generator"
 msgstr "中型辅助发电机"
 
+msgid "Medium gearbox"
+msgstr "中型变速箱"
+
 msgid "Medium intercooler"
 msgstr "中型中冷器"
+
+msgid "Medium low-range gearbox"
+msgstr "中型低速挡变速箱"
 
 msgid "Medium off-road tires"
 msgstr "中型越野轮胎"
 
 msgid "Medium overbore kit"
 msgstr "中型扩缸套件"
+
+msgid "Medium overdrive gearbox"
+msgstr "中型超速挡变速箱"
 
 msgid "Medium performance injection"
 msgstr "中型高性能喷射"
@@ -726,8 +771,14 @@ msgstr "悬挂"
 msgid "Tail"
 msgstr "尾部"
 
+msgid "Tall gears for a high top speed, but a weak pull: it wants a strong engine, and on a weak one the vehicle does not move."
+msgstr "高速挡带来高极限速度，但牵引力弱：需要强劲的发动机，弱发动机下车辆无法移动。"
+
 msgid "The engine already has one of these."
 msgstr "发动机上已经装了一个。"
+
+msgid "The gearbox a vehicle comes with: a fair pull and a top speed over what its stock engine makes."
+msgstr "车辆自带的变速箱：牵引力适中，极限速度高于原装发动机所能达到的速度。"
 
 msgid "The longest travel and the highest ride, for the roughest ground. Only the bigger vehicles take it."
 msgstr "最长的行程和最高的车身，适合最崎岖的地面。只有较大的载具可以安装。"

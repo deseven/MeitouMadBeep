@@ -29,7 +29,7 @@ public sealed partial class MadBeepMod
     {
         Name = name,
         Size = new Vector3(24, 10, 62),
-        Mass = 3480,
+        Mass = 3390,
         // Its crew and an attachment's riders.
         DesignLoad = 700,
         Health = 3500,
@@ -101,6 +101,7 @@ public sealed partial class MadBeepMod
                         : d.Exhausts,
                 },
             },
+            Components.GearboxBay(EngineTier.Medium, Components.StockGearbox(EngineTier.Medium)) with { Point = OnTop("hog", 0, 17), Box = OnTop("hog", 29.9f, 18) },
             new SlotDefinition("gear")
             {
                 Name = "Wheels", Kind = Components.Gear, Width = 12, Height = 20, Required = true, Stock = Components.HalfTrackBogies,

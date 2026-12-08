@@ -333,6 +333,21 @@ msgstr "오른쪽 앞"
 msgid "Gas cells"
 msgstr "가스 셀"
 
+msgid "Gearbox"
+msgstr "변속기"
+
+msgid "Gearboxes: heavy"
+msgstr "변속기: 대형"
+
+msgid "Gearboxes: light"
+msgstr "변속기: 경량"
+
+msgid "Gearboxes: medium"
+msgstr "변속기: 중형"
+
+msgid "Gears"
+msgstr "단수"
+
 msgid "Geep"
 msgstr "지프"
 
@@ -366,11 +381,20 @@ msgstr "내구도"
 msgid "Heavy auxiliary generator"
 msgstr "대형 보조 발전기"
 
+msgid "Heavy gearbox"
+msgstr "대형 변속기"
+
 msgid "Heavy intercooler"
 msgstr "대형 인터쿨러"
 
+msgid "Heavy low-range gearbox"
+msgstr "대형 저단 변속기"
+
 msgid "Heavy overbore kit"
 msgstr "대형 보어업 키트"
+
+msgid "Heavy overdrive gearbox"
+msgstr "대형 오버드라이브 변속기"
 
 msgid "Heavy performance injection"
 msgstr "대형 고성능 인젝션"
@@ -447,11 +471,20 @@ msgstr "리프트업 서스펜션"
 msgid "Light auxiliary generator"
 msgstr "경량 보조 발전기"
 
+msgid "Light gearbox"
+msgstr "경량 변속기"
+
 msgid "Light intercooler"
 msgstr "경량 인터쿨러"
 
+msgid "Light low-range gearbox"
+msgstr "경량 저단 변속기"
+
 msgid "Light overbore kit"
 msgstr "경량 보어업 키트"
+
+msgid "Light overdrive gearbox"
+msgstr "경량 오버드라이브 변속기"
 
 msgid "Light performance injection"
 msgstr "경량 고성능 인젝션"
@@ -471,20 +504,32 @@ msgstr "감시병 왼쪽"
 msgid "Lookout right"
 msgstr "감시병 오른쪽"
 
+msgid "Low gears: a hard pull from rest and up hills, so a weak engine moves a heavy load, but a low top speed."
+msgstr "낮은 기어: 출발과 오르막에서 힘차게 끌어 약한 엔진으로도 무거운 짐을 옮기지만, 최고 속도가 낮다."
+
 msgid "Low-pressure tires that ride over sand and ash rather than through them, rolling a little harder."
 msgstr "모래와 재에 빠지지 않고 그 위를 달리는 저압 타이어. 구름 저항이 조금 크다."
 
 msgid "Medium auxiliary generator"
 msgstr "중형 보조 발전기"
 
+msgid "Medium gearbox"
+msgstr "중형 변속기"
+
 msgid "Medium intercooler"
 msgstr "중형 인터쿨러"
+
+msgid "Medium low-range gearbox"
+msgstr "중형 저단 변속기"
 
 msgid "Medium off-road tires"
 msgstr "중형 오프로드 타이어"
 
 msgid "Medium overbore kit"
 msgstr "중형 보어업 키트"
+
+msgid "Medium overdrive gearbox"
+msgstr "중형 오버드라이브 변속기"
 
 msgid "Medium performance injection"
 msgstr "중형 고성능 인젝션"
@@ -726,8 +771,14 @@ msgstr "서스펜션"
 msgid "Tail"
 msgstr "꼬리"
 
+msgid "Tall gears for a high top speed, but a weak pull: it wants a strong engine, and on a weak one the vehicle does not move."
+msgstr "높은 기어로 최고 속도는 높지만 견인력이 약하다: 강한 엔진이 필요하며, 약한 엔진으로는 차량이 움직이지 않는다."
+
 msgid "The engine already has one of these."
 msgstr "엔진에 이미 하나 달려 있다."
+
+msgid "The gearbox a vehicle comes with: a fair pull and a top speed over what its stock engine makes."
+msgstr "차량에 기본으로 달린 변속기: 적당한 견인력과 기본 엔진이 내는 속도보다 높은 최고 속도."
 
 msgid "The longest travel and the highest ride, for the roughest ground. Only the bigger vehicles take it."
 msgstr "가장 긴 스트로크와 가장 높은 차체, 가장 험한 지형용. 큰 탈것에만 장착할 수 있다."

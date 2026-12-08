@@ -15,7 +15,7 @@ static partial class Components
     public const string Engine = "engine", Tyres = "tyres", Suspension = "suspension", Drive = "drive", Gear = "gear",
         Propeller = "propeller", Rotor = "rotor", Armour = "armour", Cover = "cover", Gas = "gas", Steering = "steering",
         Bay = "bay", Sidecar = "sidecar", Carriage = "carriage", Body = "body", Deck = "deck", Pylon = "pylon", Hold = "hold",
-        EngineUpgrade = "engine-upgrade";
+        EngineUpgrade = "engine-upgrade", GearboxKind = "gearbox";
 
     /// <summary>
     /// Where the debug menu's item picker lists the components: one category (the mod's name, not translated), and in it groups
@@ -35,6 +35,8 @@ static partial class Components
         [(Engine, EngineTier.Light)] = "Engines: light", [(Engine, EngineTier.Medium)] = "Engines: medium", [(Engine, EngineTier.Heavy)] = "Engines: heavy",
         [(EngineUpgrade, EngineTier.Light)] = "Engine components: light", [(EngineUpgrade, EngineTier.Medium)] = "Engine components: medium",
         [(EngineUpgrade, EngineTier.Heavy)] = "Engine components: heavy",
+        [(GearboxKind, EngineTier.Light)] = "Gearboxes: light", [(GearboxKind, EngineTier.Medium)] = "Gearboxes: medium",
+        [(GearboxKind, EngineTier.Heavy)] = "Gearboxes: heavy",
     };
 
     /// <summary>
@@ -81,6 +83,7 @@ static partial class Components
         Owners.TryGetValue(component.Id, out var own) ? own
         : component.Kind == Engine ? TierGroups[(Engine, TierOf(component))]
         : component.Kind == EngineUpgrade ? TierGroups[(EngineUpgrade, UpgradeTier(component))]
+        : component.Kind == GearboxKind ? TierGroups[(GearboxKind, GearboxTier(component))]
         : KindGroups[component.Kind];
 
     /// <summary>
@@ -98,7 +101,7 @@ static partial class Components
     /// Every shared component.
     /// </summary>
     public static ComponentDefinition[] All =>
-        [.. new[] { Engines, EngineUpgrades.All, Running, Fittings, Attachments }.SelectMany(c => c).Select(c => c with { Description = Description(c) })];
+        [.. new[] { Engines, EngineUpgrades.All, Gearboxes, Running, Fittings, Attachments }.SelectMany(c => c).Select(c => c with { Description = Description(c) })];
 
     /// <summary>
     /// What the shared parts do, as their items' descriptions say (the vehicles that take one are in its tooltip: the framework's).
@@ -121,6 +124,9 @@ static partial class Components
         (MonsterTyres, "Huge paddle tires that dig into anything loose and climb over a lot, but roll hard and turn wide."),
         (SmallBalloonTyres, "Low-pressure tires that ride over sand and ash rather than through them, rolling a little harder."),
         (BalloonTyres, "Low-pressure tires that ride over sand and ash rather than through them, rolling a little harder."),
+        (LightGearbox, StandardText), (MediumGearbox, StandardText), (HeavyGearbox, StandardText),
+        (LightLowGearbox, LowText), (MediumLowGearbox, LowText), (HeavyLowGearbox, LowText),
+        (LightOverdriveGearbox, OverdriveText), (MediumOverdriveGearbox, OverdriveText), (HeavyOverdriveGearbox, OverdriveText),
         (TrackUnits, "Track units in place of the wheels: they hold on any ground, but they are slow, hard to turn and take 30 kW of the engine's power."),
         (StockScrew, "A plain propeller."),
         (LargeStockScrew, "A plain propeller."),
@@ -129,6 +135,10 @@ static partial class Components
         (TugScrew, "A big, slow propeller: the boat turns faster but is slower."),
         (LargeTugScrew, "A big, slow propeller: the boat turns faster but is slower."),
     ];
+
+    const string StandardText = "The gearbox a vehicle comes with: a fair pull and a top speed over what its stock engine makes.",
+        LowText = "Low gears: a hard pull from rest and up hills, so a weak engine moves a heavy load, but a low top speed.",
+        OverdriveText = "Tall gears for a high top speed, but a weak pull: it wants a strong engine, and on a weak one the vehicle does not move.";
 
     /// <summary>
     /// A row of a part's tooltip: <paramref name="label"/> is translated, <paramref name="value"/> shown as given.

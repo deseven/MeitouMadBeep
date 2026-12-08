@@ -62,6 +62,7 @@ public class CatalogueTests
         ["Engines: heavy"] = ["Engine", "Second engine"], ["Engine components: light"] = s_upgradeSlots,
         ["Engine components: medium"] = s_upgradeSlots, ["Engine components: heavy"] = s_upgradeSlots, ["Wheels"] = ["Wheels"],
         ["Suspension"] = ["Suspension"], ["Optional upgrades"] = ["Drive"], ["Propellers"] = ["Propeller"], ["Armor"] = ["Armor"],
+        ["Gearboxes: light"] = ["Gearbox"], ["Gearboxes: medium"] = ["Gearbox"], ["Gearboxes: heavy"] = ["Gearbox"],
     };
 
     /// <summary>
@@ -229,19 +230,32 @@ public class CatalogueTests
     }
 
     /// <summary>
-    /// A ground vehicle does not move on less than about 5 kW a tonne: the Hog not on a light twin but on the inline four, the
-    /// Dromedary not on a V8 diesel but on a V10 diesel; the stock vehicles all move (the speed table), and so does a buggy on any light engine.
+    /// A ground vehicle moves only when its engine pulls it up 15 degrees through its gearbox's first gear: the Hog not on a light
+    /// twin whatever the gearbox, on the inline four only with low gears, the Dromedary on a V10 diesel only with low gears; an
+    /// overdrive box wants a strong engine (the Rat's stock single does not move on it). The gearbox caps the top speed, the power
+    /// decides under it: the Rat with a Six is held by the standard box and goes much faster on the overdrive, the stock Hog goes
+    /// about as fast on any of its gearboxes.
     /// </summary>
     [Fact]
-    public void AGroundVehicleNeedsAnEngineForItsWeight()
+    public void AGroundVehicleMovesOnItsEngineThroughItsGearbox()
     {
-        VehicleDefinition On(string id, ComponentDefinition engine) => s_vehicles.Single(v => v.Id == id).Stocked.With("engine", engine);
+        VehicleDefinition On(string id, ComponentDefinition engine, ComponentDefinition gearbox) =>
+            s_vehicles.Single(v => v.Id == id).Stocked.With("engine", engine).With("gearbox", gearbox);
+        ComponentDefinition[] medium = [Components.MediumGearbox, Components.MediumLowGearbox, Components.MediumOverdriveGearbox];
 
-        Assert.True(On(MadBeepMod.HogId, Components.FlatTwin).Powerless);
-        Assert.False(On(MadBeepMod.HogId, Components.InlineFour).Powerless);
-        Assert.True(On(MadBeepMod.DromedaryId, Components.V8Diesel).Powerless);
-        Assert.False(On(MadBeepMod.DromedaryId, Components.V10Diesel).Powerless);
-        Assert.False(On(MadBeepMod.RatId, Components.RattlerSingle).Powerless);
+        Assert.All(medium, g => Assert.True(On(MadBeepMod.HogId, Components.FlatTwin, g).Powerless));
+        Assert.True(On(MadBeepMod.HogId, Components.InlineFour, Components.MediumGearbox).Powerless);
+        Assert.False(On(MadBeepMod.HogId, Components.InlineFour, Components.MediumLowGearbox).Powerless);
+        Assert.True(On(MadBeepMod.DromedaryId, Components.V10Diesel, Components.HeavyGearbox).Powerless);
+        Assert.False(On(MadBeepMod.DromedaryId, Components.V10Diesel, Components.HeavyLowGearbox).Powerless);
+        Assert.True(On(MadBeepMod.RatId, Components.RattlerSingle, Components.LightOverdriveGearbox).Powerless);
+
+        var held = On(MadBeepMod.RatId, Components.Six, Components.LightGearbox);
+        Assert.Equal(Components.LightGearbox.Gearing!.TopSpeed, held.TopSpeed);
+        Assert.True(On(MadBeepMod.RatId, Components.Six, Components.LightOverdriveGearbox).TopSpeed > held.TopSpeed * 1.4f);
+        float stock = s_vehicles.Single(v => v.Id == MadBeepMod.HogId).Stocked.TopSpeed;
+        // Within a km/h: the gearboxes weigh a little differently.
+        Assert.All(medium, g => Assert.InRange(On(MadBeepMod.HogId, Components.V6Diesel, g).TopSpeed * 0.36f, stock * 0.36f - 1, stock * 0.36f));
     }
 
     /// <summary>

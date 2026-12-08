@@ -17,7 +17,7 @@ public sealed partial class MadBeepMod
     {
         Name = name,
         Size = new Vector3(24, 10, 78),
-        Mass = 3280,
+        Mass = 3190,
         // Its crew and some gear; a full bed sits it lower.
         DesignLoad = 600,
         Health = 2500,
@@ -85,6 +85,7 @@ public sealed partial class MadBeepMod
                     (Components.V8Diesel, "madbeep_mule_engine_v8.mesh"), (Components.V10Diesel, "madbeep_mule_engine_v8.mesh")),
                 Fit = (d, fitted) => Voiced(d, 2, 2000) with { Exhausts = fitted.Parts is { Count: > 0 } ? stack : d.Exhausts },
             },
+            Components.GearboxBay(EngineTier.Medium, Components.StockGearbox(EngineTier.Medium)) with { Point = OnTop("mule", 0, 20), Box = OnTop("mule", -27.3f, 5) },
             Sprung(new SlotDefinition("suspension") { Point = OnTop("mule", -13, 25), Box = OnTop("mule", -27.3f, 25) },
                 [new(Components.StockSprings, 200), new(Components.OffRoadSprings, 280, 1.5f, 1.3f)], MuleRest,
                 kit => [new(kit.Id == Components.StockSprings.Id ? "madbeep_mule_axles.mesh" : "madbeep_mule_axles_lifted.mesh")]),

@@ -333,6 +333,21 @@ msgstr "Спереди справа"
 msgid "Gas cells"
 msgstr "Газовые баллоны"
 
+msgid "Gearbox"
+msgstr "Коробка передач"
+
+msgid "Gearboxes: heavy"
+msgstr "Коробки передач: тяжёлые"
+
+msgid "Gearboxes: light"
+msgstr "Коробки передач: лёгкие"
+
+msgid "Gearboxes: medium"
+msgstr "Коробки передач: средние"
+
+msgid "Gears"
+msgstr "Передачи"
+
 msgid "Geep"
 msgstr "Джип"
 
@@ -366,11 +381,20 @@ msgstr "Прочность"
 msgid "Heavy auxiliary generator"
 msgstr "Тяжёлый вспомогательный генератор"
 
+msgid "Heavy gearbox"
+msgstr "Тяжёлая коробка передач"
+
 msgid "Heavy intercooler"
 msgstr "Тяжёлый интеркулер"
 
+msgid "Heavy low-range gearbox"
+msgstr "Тяжёлая понижающая коробка"
+
 msgid "Heavy overbore kit"
 msgstr "Комплект расточки (тяжёлый)"
+
+msgid "Heavy overdrive gearbox"
+msgstr "Тяжёлая коробка с овердрайвом"
 
 msgid "Heavy performance injection"
 msgstr "Форсированный впрыск (тяжёлый)"
@@ -447,11 +471,20 @@ msgstr "Лифтованная подвеска"
 msgid "Light auxiliary generator"
 msgstr "Лёгкий вспомогательный генератор"
 
+msgid "Light gearbox"
+msgstr "Лёгкая коробка передач"
+
 msgid "Light intercooler"
 msgstr "Лёгкий интеркулер"
 
+msgid "Light low-range gearbox"
+msgstr "Лёгкая понижающая коробка"
+
 msgid "Light overbore kit"
 msgstr "Комплект расточки (лёгкий)"
+
+msgid "Light overdrive gearbox"
+msgstr "Лёгкая коробка с овердрайвом"
 
 msgid "Light performance injection"
 msgstr "Форсированный впрыск (лёгкий)"
@@ -471,20 +504,32 @@ msgstr "Наблюдатель слева"
 msgid "Lookout right"
 msgstr "Наблюдатель справа"
 
+msgid "Low gears: a hard pull from rest and up hills, so a weak engine moves a heavy load, but a low top speed."
+msgstr "Короткие передачи: сильная тяга с места и в гору, так что и слабый двигатель везёт тяжёлый груз, но предел скорости низкий."
+
 msgid "Low-pressure tires that ride over sand and ash rather than through them, rolling a little harder."
 msgstr "Шины низкого давления идут по песку и пеплу, а не вязнут в них, но катятся чуть тяжелее."
 
 msgid "Medium auxiliary generator"
 msgstr "Средний вспомогательный генератор"
 
+msgid "Medium gearbox"
+msgstr "Средняя коробка передач"
+
 msgid "Medium intercooler"
 msgstr "Средний интеркулер"
+
+msgid "Medium low-range gearbox"
+msgstr "Средняя понижающая коробка"
 
 msgid "Medium off-road tires"
 msgstr "Средние внедорожные шины"
 
 msgid "Medium overbore kit"
 msgstr "Комплект расточки (средний)"
+
+msgid "Medium overdrive gearbox"
+msgstr "Средняя коробка с овердрайвом"
 
 msgid "Medium performance injection"
 msgstr "Форсированный впрыск (средний)"
@@ -726,8 +771,14 @@ msgstr "Подвеска"
 msgid "Tail"
 msgstr "Хвост"
 
+msgid "Tall gears for a high top speed, but a weak pull: it wants a strong engine, and on a weak one the vehicle does not move."
+msgstr "Длинные передачи для высокого предела скорости, но тяга слабая: нужен сильный двигатель, со слабым машина не сдвинется."
+
 msgid "The engine already has one of these."
 msgstr "На двигателе уже есть такой."
+
+msgid "The gearbox a vehicle comes with: a fair pull and a top speed over what its stock engine makes."
+msgstr "Коробка, с которой машина выходит с завода: приличная тяга и предел скорости выше того, что даёт её штатный двигатель."
 
 msgid "The longest travel and the highest ride, for the roughest ground. Only the bigger vehicles take it."
 msgstr "Самый большой ход и самая высокая посадка, для самого тяжёлого бездорожья. Ставится только на крупные машины."
