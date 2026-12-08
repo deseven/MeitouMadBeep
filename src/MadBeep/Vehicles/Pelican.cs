@@ -50,8 +50,8 @@ public sealed partial class MadBeepMod
     };
 
     /// <summary>
-    /// The Pelican's slots: two engines' places under the station's hatches (the heavy diesels' bay; it needs the first) and its
-    /// screw.
+    /// The Pelican's slots: two engines' places under the station's hatches (the heavy diesels' bay; it needs the first), its
+    /// screw, and armour up to plates.
     /// </summary>
     static SlotDefinition[] PelicanSlots() =>
     [
@@ -71,5 +71,6 @@ public sealed partial class MadBeepMod
             Name = "Propeller", Kind = Components.Propeller, Width = 8, Height = 8, Required = true, Stock = Components.LargeStockScrew,
             Mount = new Vector3(0, -6, -64), Point = OnTop("pelican", 0, -68), Box = OnTop("pelican", -51.1f, -47.5f), Draws = false,
         },
+        Armoured("pelican", OnTop("pelican", 0, 0), OnTop("pelican", 55.5f, 2.1f), 600, 1500),
     ];
 }

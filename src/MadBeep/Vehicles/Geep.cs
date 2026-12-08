@@ -48,7 +48,7 @@ public sealed partial class MadBeepMod
     /// The Geep's slots: its engine (the fours' bay: the turbo shows on its bonnet, and the sixes, far too long for it, as six
     /// pipes straight out of the bonnet's sides), its springs and its tyres (all four driven whatever it has), all three needed;
     /// a cover (without one it is open behind its windscreen; with the hardtop, a roof on the windscreen's frame and the roll hoop
-    /// and a back wall, its seat holds its driver in) and armour (a grille guard, two entry plates and a shield behind the seat).
+    /// and a back wall, its seat holds its driver in) and scrap armour.
     /// </summary>
     static SlotDefinition[] GeepSlots()
     {
@@ -63,17 +63,15 @@ public sealed partial class MadBeepMod
                 Adapt = Shown(engine, (Components.TurboFour, "madbeep_geep_turbo.mesh"), (Components.SalvagedSix, sixes), (Components.BlownSix, sixes)),
                 Fit = (d, fitted) => Voiced(d, 0, 1000) with { Exhausts = fitted.Parts is [{ Mesh: sixes }] ? GeepPipes : d.Exhausts },
             },
-            new SlotDefinition("suspension")
-            {
-                Name = "Suspension", Kind = Components.Suspension, Width = 6, Height = 3, Required = true, Stock = Components.StockSprings,
-                Mount = new Vector3(0, -3, -7.6f), Point = OnTop("geep", 0, -11), Draws = false, Empty = SlotDefinition.NoWheels,
-            },
+            Sprung(new SlotDefinition("suspension") { Mount = new Vector3(0, -3, -7.6f), Point = OnTop("geep", 0, -11), Draws = false },
+                [new(Components.StockSprings, 40), new(Components.OffRoadSprings, 55)]),
             new SlotDefinition("tyres")
             {
                 Name = "Wheels", Kind = Components.Tyres, Width = 6, Height = 6, Required = true, Stock = Components.RoadTyres,
                 Mount = new Vector3(6.3f, -3, 7.6f), Point = OnTop("geep", 10, 8), Draws = false, Empty = SlotDefinition.NoWheels,
-                // The monster tyres 2.04 m apart instead of 1.26 m; the track units, wider than the wheels, 4 cm further out.
-                Fit = (d, tyres) => LightWheels(d, tyres, "madbeep_geep_wheel_offroad.mesh", null, 10.2f, 0.4f),
+                Refuses = Only(Components.RoadTyres, Components.OffRoadTyres, Components.MonsterTyres, Components.SmallBalloonTyres, Components.TrackUnits),
+                // The monster tyres 2.04 m apart instead of 1.26 m, the balloon ones 2.02 m (clear of the bumper ends at full lock); the track units, wider than the wheels, 4 cm further out.
+                Fit = (d, tyres) => LightWheels(d, tyres, "madbeep_geep_wheel_offroad.mesh", null, 10.2f, 0.4f, 10.1f),
             },
             new SlotDefinition("cover")
             {
@@ -82,11 +80,7 @@ public sealed partial class MadBeepMod
                 Fit = (d, _) => d with { Seats = [.. d.Seats.Select(s => s with { Secured = true })] },
                 Empty = d => d with { Parts = [.. d.Parts, new VehiclePart("madbeep_geep_screen.mesh")] },
             },
-            new SlotDefinition("armour")
-            {
-                Name = "Armor", Kind = Components.Armour, Width = 6, Height = 6, Point = OnTop("geep", -10, -1),
-                Adapt = Fitted((Components.ScrapPlates, [new("madbeep_geep_armour.mesh")], null)),
-            },
+            Armoured("geep", OnTop("geep", -10, -1), null, 130),
         ];
     }
 

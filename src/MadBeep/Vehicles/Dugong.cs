@@ -55,7 +55,7 @@ public sealed partial class MadBeepMod
 
     /// <summary>
     /// The Dugong's slots: two engines' places in the house under the tower (the ships' bay; it needs the first, and a new one
-    /// has both) and its screw.
+    /// has both), its screw, and armour up to plates.
     /// </summary>
     static SlotDefinition[] DugongSlots() =>
     [
@@ -75,6 +75,7 @@ public sealed partial class MadBeepMod
             Name = "Propeller", Kind = Components.Propeller, Width = 8, Height = 8, Required = true, Stock = Components.LargeStockScrew,
             Mount = new Vector3(0, -12, -200), Point = OnTop("dugong", 0, -205), Box = OnTop("dugong", -150.5f, -146.1f), Draws = false,
         },
+        Armoured("dugong", OnTop("dugong", 0, 0), OnTop("dugong", 177.3f, 87), 6000, 15000),
     ];
 
     static readonly float[] DugongPocketZ = [-150, -90, -30, 30, 90];

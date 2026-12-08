@@ -11,7 +11,7 @@ public sealed partial class MadBeepMod
     /// steering. A tall bonnet between round fenders, a headlamp on a bracket either side of the grille, a three-seat cab (the bench's riders
     /// held in) with a 5 by 5 inventory, and behind it a bare frame that takes a body (art/build_mule.py makes its meshes). It
     /// runs over the characters it hits (past the impacts' heavy mass). A 3440 kg chassis that needs an engine, springs and tyres
-    /// (<see cref="MuleSlots"/>: its stock truck V6, leaf springs and Mule tires make it 4.2 t, 110 kW, 65 km/h).
+    /// (<see cref="MuleSlots"/>: its stock truck V6, stock suspension and medium road tires make it 4.2 t, 110 kW, 65 km/h).
     /// </summary>
     static VehicleDefinition Mule(string id, string name) => new(id)
     {
@@ -58,12 +58,12 @@ public sealed partial class MadBeepMod
 
     /// <summary>
     /// The Mule's slots: its engine (the V-blocks' bay; the V8s show through its bonnet and breathe out of a stack up the cab's back
-    /// right corner), its leaf springs (the off-road ones on its lifted axles, the body 15 cm higher) and its tyres (twins behind),
-    /// all three needed, a place for a transfer case (without one only the rear wheels are driven), and the frame behind the cab
+    /// right corner), its suspension (the off-road one on its lifted axles, the body 15 cm higher) and its tyres (twins behind),
+    /// all three needed, a place for an AWD kit (without one only the rear wheels are driven), and the frame behind the cab
     /// (each body with its own floor, its top at y 5.5 from z 0.6 to -38.8; art/build_mule.py): a covered bed, a passenger box (ten
     /// seats facing ahead in five rows either side of an aisle, held in), or a gun platform (three crossbow turrets down its middle
-    /// on tiers stepping up toward the back, each gunner on a stool in front of theirs behind armour, held in). All heavy: the
-    /// truck's springs are set for its chassis with a body on.
+    /// on tiers stepping up toward the back, each gunner on a stool in front of theirs behind armour, held in), all heavy: the
+    /// truck's springs are set for its chassis with a body on; and armour up to plates.
     /// </summary>
     static SlotDefinition[] MuleSlots()
     {
@@ -84,13 +84,9 @@ public sealed partial class MadBeepMod
                 Adapt = Shown(engine, (Components.BigBlockV8, "madbeep_mule_v8.mesh"), (Components.TurboV8, "madbeep_mule_v8turbo.mesh")),
                 Fit = (d, fitted) => Voiced(d, 2, 2000) with { Exhausts = fitted.Parts is { Count: > 0 } ? stack : d.Exhausts },
             },
-            new SlotDefinition("suspension")
-            {
-                Name = "Suspension", Kind = Components.Suspension, Width = 8, Height = 4, Required = true, Stock = Components.LeafSprings,
-                Point = OnTop("mule", -13, 25), Box = OnTop("mule", -27.3f, 25), Empty = SlotDefinition.NoWheels,
-                Adapt = kit => kit with { Parts = [new VehiclePart(kit.Id == Components.LeafSprings.Id ? "madbeep_mule_axles.mesh" : "madbeep_mule_axles_lifted.mesh")] },
-                Fit = (d, kit) => Ride(d, MuleRest, kit.Id == Components.LeafSprings.Id ? 0 : 1.5f),
-            },
+            Sprung(new SlotDefinition("suspension") { Point = OnTop("mule", -13, 25), Box = OnTop("mule", -27.3f, 25) },
+                [new(Components.StockSprings, 200), new(Components.OffRoadSprings, 280, 1.5f, 1.3f)], MuleRest,
+                kit => [new(kit.Id == Components.StockSprings.Id ? "madbeep_mule_axles.mesh" : "madbeep_mule_axles_lifted.mesh")]),
             new SlotDefinition("tyres")
             {
                 Name = "Wheels", Kind = Components.Tyres, Width = 8, Height = 8, Required = true, Stock = Components.TruckTyres,
@@ -102,7 +98,9 @@ public sealed partial class MadBeepMod
             },
             new SlotDefinition("drive")
             {
-                Name = "Drive", Kind = Components.Drive, Width = 4, Height = 3, Mount = new Vector3(0, -3, 4), Point = OnTop("mule", 0, 9), Box = OnTop("mule", 22.7f, 8.8f), Draws = false,
+                Name = "Drive", Kind = Components.Drive, Width = 6, Height = 4, Mount = new Vector3(0, -3, 4), Point = OnTop("mule", 0, 9), Box = OnTop("mule", 22.7f, 8.8f), Draws = false,
+                // A truck's heavier transfer case and shafts.
+                Adapt = kit => kit with { Weight = 90 },
             },
             new SlotDefinition("body")
             {
@@ -127,6 +125,7 @@ public sealed partial class MadBeepMod
                         }),
                     ])),
             },
+            Armoured("mule", OnTop("mule", 0, 14), OnTop("mule", -27.3f, 8), 250, 600),
         ];
     }
 
@@ -137,7 +136,7 @@ public sealed partial class MadBeepMod
 
     /// <summary>
     /// The Mule's wheels resting at (+-10, -3, 25) and, twins on one hub drawn as one wheel 0.61 m wide, (+-8.9, -3, -18) under the drawn axles (its suspension's slot sets their
-    /// mounts over that by their travel), radius 5: the rear ones driven (a transfer case drives all), the front ones steering, the
+    /// mounts over that by their travel), radius 5: the rear ones driven (an AWD kit drives all), the front ones steering, the
     /// left ones mirrored. Their travel is the off-road springs' (the stock ones have 0.6 of it: 2.5).
     /// </summary>
     static WheelDefinition[] MuleWheels()

@@ -32,15 +32,8 @@ public sealed partial class MadBeepMod
         Parts =
         [
             new VehiclePart("madbeep_foxhound_body.mesh"),
-            // The fork, the front mudguard, the headlamp and the bars turn with the front wheel, about the steering head's raked line
-            // (art/build_foxhound.py: through y 0.85, z 5.84 and y 3.75, z 5.07), which passes half a unit behind the axle.
-            new VehiclePart("madbeep_foxhound_fork.mesh")
-            {
-                Motion = new PartMotion(PartInput.Steer)
-                {
-                    Pivot = new Vector3(0, 2.3f, 5.455f), Axis = Vector3.Normalize(new Vector3(0, 2.9f, -0.77f)), Turn = 0.6f,
-                },
-            },
+            // The fork, the front mudguard, the headlamp and the bars turn with the front wheel.
+            new VehiclePart("madbeep_foxhound_fork.mesh") { Motion = FoxhoundSteer },
         ],
         Wheels = FoxhoundWheels(),
         // The saddle's top at y 1.7, its middle at z -2.5: the sitting clip's hips 4.5 above and 1.5 ahead of the feet, the whole pose
@@ -81,6 +74,15 @@ public sealed partial class MadBeepMod
             wheel with { Mount = wheel.Mount with { Z = FoxhoundRear }, Driven = true },
         ];
     }
+
+    /// <summary>
+    /// How the fork and what it carries turn with the front wheel: about the steering head's raked line (art/build_foxhound.py:
+    /// through y 0.85, z 5.84 and y 3.75, z 5.07), which passes half a unit behind the axle.
+    /// </summary>
+    static readonly PartMotion FoxhoundSteer = new(PartInput.Steer)
+    {
+        Pivot = new Vector3(0, 2.3f, 5.455f), Axis = Vector3.Normalize(new Vector3(0, 2.9f, -0.77f)), Turn = 0.6f,
+    };
 
     /// <summary>
     /// The Foxhound's slots: its engine (the light bay: the flat twins as their own meshes, the two-strokes as the nearest of
@@ -130,6 +132,13 @@ public sealed partial class MadBeepMod
                     (Components.CargoSidecar, [chassis, new("madbeep_foxhound_cargo.mesh")], null)),
                 Fit = (d, _) => Sidecar(d),
             },
+            // The scrap armour's guard over the headlamp turns with the fork.
+            Armoured("foxhound", OnTop("foxhound", 0, 4), null, 25) is var armour ? armour with
+            {
+                Adapt = kit => armour.Adapt!(kit) is { Parts: { Count: > 0 } parts } fitted
+                    ? fitted with { Parts = [.. parts, new VehiclePart("madbeep_foxhound_armour_scrap_fork.mesh") { Motion = FoxhoundSteer }] }
+                    : kit,
+            } : null!,
         ];
     }
 

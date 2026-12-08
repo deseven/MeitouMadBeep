@@ -66,7 +66,7 @@ public sealed partial class MadBeepMod
     /// y 11.5; art/build_dogfish.py): a crew cabin (ten seats in five rows either side of an aisle, held in), cargo under a derrick,
     /// or three crossbow turrets in gun tubs (one each side facing out, one at the stern facing astern); and its forecastle (its top
     /// at y 18.6): two benches of three facing ahead (their middles at z 56 and 66), or two crossbow turrets in gun tubs facing
-    /// ahead, the rear one on a bandstand 5 higher to fire over the front one.
+    /// ahead, the rear one on a bandstand 5 higher to fire over the front one; and armour up to plates.
     /// </summary>
     static SlotDefinition[] DogfishSlots()
     {
@@ -126,6 +126,7 @@ public sealed partial class MadBeepMod
                         Gunner("Bow gunner", new Vector3(0, fore + 8.3f, 86), fore, 0),
                     ])),
             },
+            Armoured("dogfish", OnTop("dogfish", 0, 20), OnTop("dogfish", -77.9f, -20.5f), 2000, 5000),
         ];
     }
 }

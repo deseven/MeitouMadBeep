@@ -9,7 +9,8 @@ Drawn as the Geep is (blendkit's tiled export: the game's building textures tile
 colours; the tyres and the seats are the mod's own rubber and leather). Writes madbeep_puma_body.mesh, madbeep_puma_wheel.mesh,
 madbeep_puma_wheel_offroad.mesh, the suspensions' madbeep_puma_axles.mesh and madbeep_puma_axles_lifted.mesh (axles, springs and shocks
 at the wheels' rest height), the attachments' madbeep_puma_seats.mesh (four seats in the bed), madbeep_puma_cargo.mesh (racks and the load)
-and madbeep_puma_turret.mesh (the gunner's stool, one turret pedestal and its bolt crates), and madbeep_puma.material.
+and madbeep_puma_turret.mesh (the gunner's stool, one turret pedestal and its bolt crates), the armour's madbeep_puma_armour_scrap.mesh and
+madbeep_puma_armour_plates.mesh (armourkit's tiers), and madbeep_puma.material.
 
 Geometry is drawn in the game's vehicle space (units of 10 cm; x across, -x the left, y up, z forward) with the cab's back near z -4, then
 moved SHIFT forward so the length is centred on the origin (the physics box's middle): the box is 19 by 8 by 48, the wheels at rest at
@@ -25,6 +26,7 @@ import sys
 import bpy
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import armourkit as ak  # noqa: E402
 from blendkit import (OUT_DIR, PICTURE, PREVIEW, B, bake_vertex_ao, box, cylinder, export_tiled, hull, join, strip, picture, reset, tiled_material,
                       torus, tube, write_tiled_materials)
 
@@ -422,6 +424,58 @@ def build_axles(m, lifted):
     return parts
 
 
+# --- the armour ---------------------------------------------------------------------------------------------------------------------------
+
+def windshield_at(y):
+    """The windshield's plane (its middle post's line) as a game point's (y, z): the z at height y."""
+    (y0, z0), (y1, z1) = (BELT_Y + 0.2, COWL_Z - 0.7), (ROOF_Y - 0.3, ROOF_FRONT + 0.2)
+    return z0 + (z1 - z0) * (y - y0) / (y1 - y0)
+
+
+def build_armour(m, tier):
+    """The armour of tier (armourkit), all on the cab and the front, the bed left clear and nothing over the roof: the scrap plates are a
+    guard of odd bars on the bumper before the grille, sheets over the doors and the windshield's lower half and one over the left fender's
+    top; the armour plates guard the grille with louvres and cover the doors with their open windows (a slit in each), the whole windshield
+    (a slit in each half) and both fenders' tops."""
+    parts = []
+    add = parts.append
+    # The grille's guard stands on the bumper, ahead of the blower's intercooler, between the headlamps; two stays to the surround's top.
+    gz = NOSE_Z + 1.25
+    outline = ak.rect("z", gz, (-5.5, -1.45), (5.5, BELT_Y - 0.6))
+    ak.grille(add, m, tier, "grille", outline, "+z", 5)
+    for side in (-1, 1):
+        x = side * (5.5 - 11.0 * 0.18)
+        add(tube(f"grille_stay{side}", [(x, BELT_Y - 1.0, gz + 0.2), (x, BELT_Y - 1.0, NOSE_Z + 0.2)], 0.12, m["weld" if tier == "scrap" else "bolt"]))
+    # The doors on short stand-offs clear of the handles; with the plates the open windows over them too, cut back under the mirror's arm.
+    for side in (-1, 1):
+        x, out = side * SIDE_X, "+x" if side > 0 else "-x"
+        if tier == "scrap":
+            outline = ak.rect("x", x, (-2.4, CAB_BACK + 0.5), (BELT_Y - 0.3, COWL_Z - 0.9))
+            ak.panel(add, m, tier, f"door_sheet{side}", outline, out, gap=0.2)
+        else:
+            outline = [(x, -2.4, CAB_BACK + 0.3), (x, -2.4, COWL_Z - 0.8), (x, BELT_Y - 0.6, COWL_Z - 0.8), (x, ROOF_Y - 0.8, ROOF_FRONT + 0.2),
+                       (x, ROOF_Y - 0.8, CAB_BACK + 0.3)]
+            ak.panel(add, m, tier, f"door{side}", outline, out, gap=0.2, slit=((x, 6.4, -0.6), 3.0))
+    # The windshield, off its frame on brackets: its lower half in scrap; else whole, a slit in each half either side of the post.
+    top = BELT_Y + 2.6 if tier == "scrap" else ROOF_Y - 0.9
+    lo, hi = BELT_Y + 0.4, top
+    normal = (0, COWL_Z - 0.7 - ROOF_FRONT - 0.2, ROOF_Y - 0.3 - BELT_Y - 0.2)
+    for side in (-1, 1):
+        x0, x1 = sorted((side * 0.05, side * 8.0))
+        outline = [(xx, y, windshield_at(y)) for (xx, y) in ((x0, lo), (x1, lo), (x1, hi), (x0, hi))]
+        brackets = [(side * 0.3, y, windshield_at(y)) for y in (lo + 0.2, hi - 0.3)] + [(side * 7.4, BELT_Y + 0.2, windshield_at(BELT_Y + 0.2))]
+        if tier != "scrap":
+            brackets.append((side * 7.9, hi - 0.3, windshield_at(hi - 0.3)))
+        slit = None if tier == "scrap" else ((side * 4.0, 6.6, windshield_at(6.6)), 3.6)
+        ak.panel(add, m, tier, f"windshield{side}", outline, normal, gap=0.4, brackets=brackets, slit=slit)
+    # The fenders' tops over the front wheels' arches, under the crease, clear of the bonnet's edge.
+    for side in (-1, 1) if tier != "scrap" else (-1,):
+        x = side * SIDE_X
+        outline = [(x, 1.7, COWL_Z), (x, 1.7, NOSE_Z - 0.4), (x, BELT_Y - 0.6, NOSE_Z - 0.4), (x, BELT_Y - 0.2, COWL_Z)]
+        ak.panel(add, m, tier, f"fender_top{side}", outline, "+x" if side > 0 else "-x", gap=0.25)
+    return parts
+
+
 # --- the wheels ---------------------------------------------------------------------------------------------------------------------------
 
 def build_wheel(m, offroad):
@@ -537,6 +591,7 @@ def main():
         "amber": tiled_material("Amber", "engine.png", 30, own=True, rough=0.2, bump=False, tint=(1.0, 0.62, 0.15)),
         "tail": tiled_material("Tail", "engine.png", 30, own=True, rough=0.2, bump=False, tint=(1.0, 0.25, 0.18)),
     }
+    m.update(ak.materials())
     body = centred(join("body", build_body(m)))
     bake_vertex_ao(body)
     used = export_tiled(body, prefix, os.path.join(OUT_DIR, "madbeep_puma_body.mesh"), grime)
@@ -549,7 +604,9 @@ def main():
     extras = {}
     for name, build in (("madbeep_puma_axles", lambda m: build_axles(m, False)), ("madbeep_puma_axles_lifted", lambda m: build_axles(m, True)),
                         ("madbeep_puma_seats", build_seats), ("madbeep_puma_cargo", build_cargo), ("madbeep_puma_turret", build_turret),
-                        ("madbeep_puma_v8", lambda m: build_engine(m, False)), ("madbeep_puma_v8turbo", lambda m: build_engine(m, True))):
+                        ("madbeep_puma_v8", lambda m: build_engine(m, False)), ("madbeep_puma_v8turbo", lambda m: build_engine(m, True)),
+                        ("madbeep_puma_armour_scrap", lambda m: build_armour(m, "scrap")),
+                        ("madbeep_puma_armour_plates", lambda m: build_armour(m, "plates"))):
         extra = centred(join(name, build(m)))
         bake_vertex_ao(extra)
         used += export_tiled(extra, prefix, os.path.join(OUT_DIR, name + ".mesh"), grime)
@@ -561,17 +618,19 @@ def main():
                                                                 for side in (-1, 1) for x, z in ((FRONT_X, FRONT_Z), (REAR_X, REAR_Z))])
 
     if PREVIEW:
-        # One preview per attachment (none, seats, cargo, turret) on the stock wheels, and the bare one on the off-road wheels.
+        # One preview per attachment (none, seats, cargo, turret) on the stock wheels, the bare one on the off-road wheels, and one per
+        # armour tier (the plates with the blower, its intercooler behind the grille's guard).
         show_tints(m)
         stock, offroad = wheels["madbeep_puma_wheel"], wheels["madbeep_puma_wheel_offroad"]
         render_setup = False
         for label, shown, wheel in (("", None, stock), ("-seats", "madbeep_puma_seats", stock), ("-cargo", "madbeep_puma_cargo", stock),
-                                    ("-turret", "madbeep_puma_v8", stock), ("-offroad", "madbeep_puma_v8turbo", offroad)):
+                                    ("-turret", "madbeep_puma_v8", stock), ("-offroad", "madbeep_puma_v8turbo", offroad),
+                                    ("-scrap", "madbeep_puma_armour_scrap", stock), ("-plates", ("madbeep_puma_armour_plates", "madbeep_puma_v8turbo"), stock)):
             for ob in [stock, offroad, *extras.values()]:
                 ob.hide_render = True
             extras["madbeep_puma_axles"].hide_render = False
-            if shown:
-                extras[shown].hide_render = False
+            for name in ((shown,) if isinstance(shown, str) else shown or ()):
+                extras[name].hide_render = False
             copies = [place(wheel, (side * x, -3.0, z + SHIFT)) for side in (-1, 1) for x, z in ((FRONT_X, FRONT_Z), (REAR_X, REAR_Z))]
             for c in copies:
                 c.hide_render = False

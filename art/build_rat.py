@@ -11,8 +11,9 @@ and grime in the vertex colours; the seats' leather and the tyres are the mod's 
 Writes madbeep_rat_body.mesh, the engines' madbeep_rat_engine_single, _twin and _blower.mesh (exactly one is shown on the body), the wheels'
 madbeep_rat_wheel.mesh (front) and madbeep_rat_wheel_rear.mesh and the sand tyres' madbeep_rat_wheel_paddle.mesh and
 madbeep_rat_wheel_rear_paddle.mesh, the attachments' madbeep_rat_seats.mesh (the second row) and madbeep_rat_gunmount.mesh
-(the gunner's seat in the bay and the armoured housing over the engine, the turret's foot), and madbeep_rat.material. --preview renders it
-(EEVEE, the tints shown) from four sides, the cockpit with seated dummies, the engine and each attachment.
+(the gunner's seat in the bay and the armoured housing over the engine, the turret's foot), the scrap plates' madbeep_rat_armour_scrap.mesh
+(made with armourkit) and madbeep_rat.material. --preview renders it (EEVEE, the tints shown) from four sides, the cockpit with seated
+dummies, the engine, each attachment and the scrap plates (-scrap).
 
 Geometry is in the game's vehicle space (units of 10 cm; x across, y up, z forward, origin at the physics box's middle): the box is 18 by 6
 by 44, the front wheels (radius 3.3, 2.4 wide) at (+-7.6, -3.7, 16), the rear ones (radius 4.2, 3.4 wide) at (+-9.4, -2.8, -16), so the ground at
@@ -29,6 +30,7 @@ import bpy
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from blendkit import (OUT_DIR, PICTURE, PREVIEW, B, bake_vertex_ao, box, cylinder, export_tiled, hull, join, mesh_object, picture, reset,
                       tiled_material, torus, tube, write_tiled_materials)
+import armourkit as ak  # noqa: E402
 
 # Small narrow wheels on a narrow front track, big fat ones on a wider rear track (MadBeepMod's wheels: +-x, their hubs' height at rest, +-z;
 # radius, width, the rim's radius). The ground at rest is at GROUND_Y under both.
@@ -624,6 +626,27 @@ def load(m, add):
         add(box(f"shovel_clip{i}", (-8.55, -0.6, z - 0.15), (-8.0, 0.0, z + 0.15), m["steel"], 0.02))
 
 
+# --- armour -------------------------------------------------------------------------------------------------------------------------------
+
+def build_armour_scrap(m):
+    """The scrap plates (armourkit's scrap tier), low and clear of the seats, the bay and the wheels: a shield welded into the bull bar,
+    sheets over the sill panels beside the seats (on stand-offs over the shovel on the left, under the sand ladder on the right) and over
+    the bay's sides outside its rails."""
+    parts = []
+    add = parts.append
+    # The bull bar's shield: on the bumper's top and the hoop's front, leaning back, under the headlamps' beams.
+    lean = lambda y: 22.55 - (y + 0.9) * 0.7 / 2.05
+    ak.panel(add, m, "scrap", "bull", [(x, y, lean(y)) for x, y in ((-4.0, -0.8), (4.0, -0.8), (4.0, 1.1), (-4.0, 1.1))], "+z")
+    c = CABIN_X
+    ak.panel(add, m, "scrap", "sill_r", ak.rect("x", c + 0.55, (-2.2, 0.0), (0.4, 9.2)), "+x")
+    ak.panel(add, m, "scrap", "sill_l", ak.rect("x", -c - 0.45, (-2.2, 0.0), (0.6, 9.2)), "-x", gap=0.65,
+             brackets=[(-c - 0.45, -1.85, 0.5), (-c - 0.45, -1.85, 8.8), (-c - 0.45, 0.4, 5.0)])
+    # The bay's sides: over its posts, under its rails, ahead of the rear tyres and their fenders.
+    for side, name in ((1, "bay_r"), (-1, "bay_left")):
+        ak.panel(add, m, "scrap", name, ak.rect("x", side * 7.6, (-1.4, -10.2), (1.9, -2.3)), "+x" if side > 0 else "-x")
+    return parts
+
+
 # --- attachments --------------------------------------------------------------------------------------------------------------------------
 
 def build_seats(m):
@@ -785,7 +808,7 @@ def dummy(n, at, mat):
 
 def render_preview(path, groups):
     """EEVEE renders, the tints shown: the stock buggy (the single, stock tyres) from the front and rear three-quarter, the side, the top,
-    the front and the back, the cockpit with seated dummies, each engine, the blower with the sand tyres, and each attachment."""
+    the front and the back, the cockpit with seated dummies, each engine, the blower with the sand tyres, each attachment, and the scrap plates."""
     scene = bpy.context.scene
     scene.render.engine = "BLENDER_EEVEE"
     scene.render.resolution_x, scene.render.resolution_y = 1400, 950
@@ -824,6 +847,11 @@ def render_preview(path, groups):
         ("-under", (-36, -4.5, 36), (0, -3, 4), 40, stock),
         ("-seats", (-30, 22, -34), (0, 2, -6), 40, stock + g["seats"] + riders + g["rear_riders"]),
         ("-gunmount", (-30, 22, -40), (0, 3, -10), 40, base + g["blower"] + g["gunmount"] + g["gunner"]),
+        ("-scrap", (38, 22, 50), (0, 0, 0), 40, stock + g["armour_scrap"]),
+        ("-scrap-rear", (-40, 24, -48), (0, 1, -2), 40, stock + g["armour_scrap"]),
+        ("-scrap-front", (-30, 8, 50), (0, 0, 4), 40, stock + g["armour_scrap"]),
+        ("-scrap-riders", (-22, 16, 16), (0, 2, 5), 40, stock + riders + g["armour_scrap"]),
+        ("-scrap-gunmount", (-30, 22, -40), (0, 3, -10), 40, base + g["twin"] + g["gunmount"] + g["gunner"] + g["armour_scrap"]),
     )
     everything = {ob for group in groups.values() for ob in (group if isinstance(group, list) else [group])}
     for suffix, eye, target, lens, shown in views:
@@ -869,6 +897,7 @@ def main():
         "glass": tiled_material("Glass", "engine.png", 30, own=True, rough=0.2, bump=False, tint=(0.75, 0.75, 0.68)),
         "tail": tiled_material("Tail", "engine.png", 30, own=True, rough=0.2, bump=False, tint=(1.0, 0.25, 0.18)),
     }
+    m.update(ak.materials())
     used = []
 
     def write(name, parts, file, dirt=None):
@@ -885,6 +914,7 @@ def main():
               for rear in (False, True) for paddle in (False, True)}
     seats = write("seats", build_seats(m), "madbeep_rat_seats.mesh", grime)
     gunmount = write("gunmount", build_gunmount(m), "madbeep_rat_gunmount.mesh", grime)
+    armour = write("armour_scrap", build_armour_scrap(m), "madbeep_rat_armour_scrap.mesh", grime)
     write_tiled_materials(os.path.join(OUT_DIR, "madbeep_rat.material"), prefix, used, OUT_DIR)
 
     def four(paddle):
@@ -915,6 +945,7 @@ def main():
             "rear_riders": [dummy(2 + i, seat_point(x, BAY_SEAT_Z), grey) for i, x in enumerate(SEATS)],
             "gunmount": [gunmount],
             "gunner": [dummy(4, seat_point(0.0, BAY_SEAT_Z), grey)],
+            "armour_scrap": [armour],
         }
         render_preview(PREVIEW, groups)
 

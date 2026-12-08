@@ -126,14 +126,7 @@ public sealed partial class MadBeepMod
                 Name = "Gas cells", Kind = Components.Gas, Width = 12, Height = 20, Point = OnTop("cicada", -36, 60), Box = OnTop("cicada", -158, 60),
                 Adapt = Fitted((Components.SideCells, [new("madbeep_cicada_cells.mesh")], null)),
             },
-            new SlotDefinition("armour")
-            {
-                Name = "Armor", Kind = Components.Armour, Width = 10, Height = 10, Point = OnTop("cicada", 0, 10), Box = OnTop("cicada", 143.8f, 10),
-                // One set of plates is drawn for either armour: the heavy plating has no mesh of its own yet.
-                Adapt = Fitted(
-                    (Components.ArmourPlates, [new("madbeep_cicada_armour.mesh")], null),
-                    (Components.HeavyPlating, [new("madbeep_cicada_armour.mesh")], null)),
-            },
+            Armoured("cicada", OnTop("cicada", 0, 10), OnTop("cicada", 143.8f, 10), 150, 350),
             new SlotDefinition("steering")
             {
                 Name = "Tail", Kind = Components.Steering, Width = 8, Height = 8, Point = OnTop("cicada", 0, 195), Box = OnTop("cicada", 129.5f, 195),

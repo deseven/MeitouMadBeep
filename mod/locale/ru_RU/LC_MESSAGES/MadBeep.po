@@ -3,23 +3,41 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: ru_RU\n"
 
+msgid "A big, slow propeller: the boat turns faster but is slower."
+msgstr "Большой медленный винт: лодка поворачивает быстрее, но идёт медленнее."
+
+msgid "A coarse pitch: faster, but the boat turns slower."
+msgstr "Крупный шаг: быстрее, но лодка поворачивает медленнее."
+
+msgid "A plain propeller."
+msgstr "Обычный винт."
+
+msgid "A transfer case and shafts that drive every wheel: a better hold on loose ground and slopes."
+msgstr "Раздаточная коробка и валы на все колёса: лучше держит на рыхлом грунте и склонах."
+
+msgid "AWD kit"
+msgstr "Комплект полного привода"
+
 msgid "Aft bay"
 msgstr "Кормовой отсек"
+
+msgid "Air drag"
+msgstr "Сопротивление воздуха"
+
+msgid "All wheels driven"
+msgstr "Привод на все колёса"
 
 msgid "Armor"
 msgstr "Броня"
 
-msgid "Armor plates"
-msgstr "Бронелисты"
+msgid "Armor plates kit"
+msgstr "Комплект бронелистов"
 
 msgid "Bandstand gunner"
 msgstr "Стрелок на площадке"
 
 msgid "Bay"
 msgstr "Отсек"
-
-msgid "Bays"
-msgstr "Отсеки"
 
 msgid "Bed front left"
 msgstr "Кузов спереди слева"
@@ -60,9 +78,6 @@ msgstr "Скамья в центре"
 msgid "Bench right"
 msgstr "Скамья справа"
 
-msgid "Bench seats"
-msgstr "Скамьи"
-
 msgid "Big-block V8"
 msgstr ""
 
@@ -80,6 +95,9 @@ msgstr ""
 
 msgid "Blown six"
 msgstr ""
+
+msgid "Bolted steel panels over the vital parts: 50% more health, and it takes a harder crash."
+msgstr "Стальные листы на болтах поверх важных узлов: на 50% больше здоровья, и выдерживает более сильные удары."
 
 msgid "Bow gunner"
 msgstr "Стрелок на носу"
@@ -123,14 +141,14 @@ msgstr "Каюта 5 справа"
 msgid "Cargo bay"
 msgstr "Грузовой отсек"
 
-msgid "Cargo racks"
-msgstr "Грузовые стойки"
-
 msgid "Cart"
 msgstr "Карт"
 
 msgid "Cicada"
 msgstr "Цикада"
+
+msgid "Cicada components"
+msgstr "Детали Цикады"
 
 msgid "Cicada gas cells"
 msgstr "Газовые баллоны Цикады"
@@ -144,11 +162,32 @@ msgstr "Второй пилот"
 msgid "Cod"
 msgstr "Код"
 
+msgid "Cod cargo net"
+msgstr "Грузовая сетка Кода"
+
+msgid "Cod components"
+msgstr "Детали Кода"
+
+msgid "Cod gun pedestal"
+msgstr "Орудийная тумба Кода"
+
+msgid "Cod thwarts"
+msgstr "Банки Кода"
+
 msgid "Coxswain"
 msgstr "Старшина шлюпки"
 
+msgid "Crash tolerance"
+msgstr "Стойкость к столкновениям"
+
+msgid "Deep tread: far better on sand, ash and mud, a little less grip on hard floors, wider turns."
+msgstr "Глубокий протектор: намного лучше на песке, пепле и грязи, чуть хуже сцепление на твёрдом, шире повороты."
+
 msgid "Dogfish"
 msgstr "Догфиш"
+
+msgid "Dogfish components"
+msgstr "Детали Догфиша"
 
 msgid "Dogfish crew cabin"
 msgstr "Кубрик экипажа Догфиша"
@@ -171,20 +210,11 @@ msgstr "Привод"
 msgid "Driver"
 msgstr "Водитель"
 
+msgid "Driver out of reach"
+msgstr "Водитель недосягаем"
+
 msgid "Dromedary"
 msgstr "Дромедари"
-
-msgid "Dromedary balloon tires"
-msgstr "Шины низкого давления Дромедари"
-
-msgid "Dromedary heavy-duty springs"
-msgstr "Усиленные рессоры Дромедари"
-
-msgid "Dromedary springs"
-msgstr "Рессоры Дромедари"
-
-msgid "Dromedary tires"
-msgstr "Шины Дромедари"
 
 msgid "Dugong"
 msgstr "Дугонг"
@@ -192,14 +222,17 @@ msgstr "Дугонг"
 msgid "Engine"
 msgstr "Двигатель"
 
-msgid "Fast screw"
-msgstr "Быстрый винт"
+msgid "Engine power cost"
+msgstr "Расход мощности двигателя"
 
 msgid "Firefly"
 msgstr "Файрфлай"
 
 msgid "Firefly cargo net"
 msgstr "Грузовая сетка Файрфлая"
+
+msgid "Firefly components"
+msgstr "Детали Файрфлая"
 
 msgid "Firefly door gun"
 msgstr "Бортовой арбалет Файрфлая"
@@ -219,8 +252,8 @@ msgstr ""
 msgid "Fly"
 msgstr "Флай"
 
-msgid "Fly frame bracing"
-msgstr "Усиление рамы Флая"
+msgid "Fly components"
+msgstr "Детали Флая"
 
 msgid "Fly long blades"
 msgstr "Длинные лопасти Флая"
@@ -236,6 +269,9 @@ msgstr "Фоксхаунд"
 
 msgid "Foxhound cargo sidecar"
 msgstr "Грузовая коляска Фоксхаунда"
+
+msgid "Foxhound components"
+msgstr "Детали Фоксхаунда"
 
 msgid "Foxhound gun sidecar"
 msgstr "Коляска Фоксхаунда с арбалетом"
@@ -273,32 +309,47 @@ msgstr "Газовые баллоны"
 msgid "Geep"
 msgstr "Джип"
 
+msgid "Geep components"
+msgstr "Детали Джипа"
+
 msgid "Geep hardtop"
 msgstr "Жёсткий верх Джипа"
-
-msgid "Geep scrap plates"
-msgstr "Листы из лома для Джипа"
 
 msgid "Goby"
 msgstr "Гоби"
 
-msgid "Gun tub"
-msgstr "Стрелковое гнездо"
+msgid "Goby bench seat"
+msgstr "Скамья Гоби"
+
+msgid "Goby cargo crates"
+msgstr "Грузовые ящики Гоби"
+
+msgid "Goby components"
+msgstr "Детали Гоби"
+
+msgid "Goby turret mount"
+msgstr "Турельная установка Гоби"
 
 msgid "Gunner"
 msgstr "Стрелок"
 
+msgid "Health"
+msgstr "Прочность"
+
 msgid "Heavy engines"
 msgstr "Тяжёлые двигатели"
 
-msgid "Heavy plating"
-msgstr "Тяжёлая броня"
+msgid "Heavy plating kit"
+msgstr "Комплект тяжёлой брони"
 
 msgid "Helmsman"
 msgstr "Рулевой"
 
 msgid "Hog"
 msgstr "Хог"
+
+msgid "Hog components"
+msgstr "Детали Хога"
 
 msgid "Hog full track"
 msgstr "Полный гусеничный ход Хога"
@@ -312,20 +363,29 @@ msgstr "Полугусеничный ход Хога"
 msgid "Hog troop cabin"
 msgstr "Десантная кабина Хога"
 
+msgid "Huge paddle tires that dig into anything loose and climb over a lot, but roll hard and turn wide."
+msgstr "Огромные лопастные шины: вгрызаются во всё рыхлое и много где пролезут, но катятся тяжело и поворачивают широко."
+
 msgid "Kayak"
 msgstr "Каяк"
 
-msgid "Large fast screw"
+msgid "Large balloon tires"
+msgstr "Большие шины низкого давления"
+
+msgid "Large fast propeller"
 msgstr "Большой быстрый винт"
 
-msgid "Large stock screw"
+msgid "Large off-road tires"
+msgstr "Большие внедорожные шины"
+
+msgid "Large road tires"
+msgstr "Большие дорожные шины"
+
+msgid "Large stock propeller"
 msgstr "Большой штатный винт"
 
-msgid "Large tug screw"
+msgid "Large tug propeller"
 msgstr "Большой буксирный винт"
-
-msgid "Leaf springs"
-msgstr "Листовые рессоры"
 
 msgid "Left gunner"
 msgstr "Стрелок слева"
@@ -333,11 +393,17 @@ msgstr "Стрелок слева"
 msgid "Left side"
 msgstr "Левый борт"
 
+msgid "Lift"
+msgstr "Подъёмная сила"
+
+msgid "Lifted suspension"
+msgstr "Лифтованная подвеска"
+
 msgid "Light engines"
 msgstr "Лёгкие двигатели"
 
-msgid "Long-travel springs"
-msgstr "Длинноходные пружины"
+msgid "Longer travel for rough ground: the vehicle rides higher and keeps its wheels down."
+msgstr "Больший ход для бездорожья: машина сидит выше и не отрывает колёс от земли."
 
 msgid "Lookout left"
 msgstr "Наблюдатель слева"
@@ -345,11 +411,20 @@ msgstr "Наблюдатель слева"
 msgid "Lookout right"
 msgstr "Наблюдатель справа"
 
+msgid "Low-pressure tires that ride over sand and ash rather than through them, rolling a little harder."
+msgstr "Шины низкого давления идут по песку и пеплу, а не вязнут в них, но катятся чуть тяжелее."
+
 msgid "Marine diesel"
 msgstr ""
 
 msgid "Medium engines"
 msgstr "Средние двигатели"
+
+msgid "Medium off-road tires"
+msgstr "Средние внедорожные шины"
+
+msgid "Medium road tires"
+msgstr "Средние дорожные шины"
 
 msgid "Middle"
 msgstr "Посередине"
@@ -357,11 +432,11 @@ msgstr "Посередине"
 msgid "Middle gunner"
 msgstr "Стрелок в центре"
 
-msgid "Monster tires"
-msgstr "Монстр-шины"
-
 msgid "Mule"
 msgstr "Мьюл"
+
+msgid "Mule components"
+msgstr "Детали Мьюла"
 
 msgid "Mule covered bed"
 msgstr "Крытый кузов Мьюла"
@@ -369,29 +444,17 @@ msgstr "Крытый кузов Мьюла"
 msgid "Mule gun platform"
 msgstr "Орудийная платформа Мьюла"
 
-msgid "Mule off-road tires"
-msgstr "Внедорожные шины Мьюла"
-
 msgid "Mule passenger box"
 msgstr "Пассажирский короб Мьюла"
-
-msgid "Mule tires"
-msgstr "Шины Мьюла"
 
 msgid "Navigator"
 msgstr "Штурман"
 
-msgid "Off-road leaf springs"
-msgstr "Внедорожные рессоры"
+msgid "Off-road suspension"
+msgstr "Внедорожная подвеска"
 
-msgid "Off-road springs"
-msgstr "Внедорожные пружины"
-
-msgid "Off-road tires"
-msgstr "Внедорожные шины"
-
-msgid "Other parts"
-msgstr "Прочие детали"
+msgid "Optional upgrades"
+msgstr "Дополнительные улучшения"
 
 msgid "Paddler"
 msgstr "Гребец"
@@ -404,6 +467,9 @@ msgstr "Пеликан"
 
 msgid "Pilot"
 msgstr "Пилот"
+
+msgid "Plain tires for roads and hard ground."
+msgstr "Обычные шины для дорог и твёрдого грунта."
 
 msgid "Propeller"
 msgstr "Гребной винт"
@@ -426,6 +492,18 @@ msgstr "Тянуть: спереди справа"
 msgid "Puma"
 msgstr "Пума"
 
+msgid "Puma bench seats"
+msgstr "Скамьи Пумы"
+
+msgid "Puma cargo racks"
+msgstr "Грузовые стойки Пумы"
+
+msgid "Puma components"
+msgstr "Детали Пумы"
+
+msgid "Puma gun pedestal"
+msgstr "Орудийная тумба Пумы"
+
 msgid "Pump diesel"
 msgstr ""
 
@@ -434,6 +512,18 @@ msgstr "Толкать"
 
 msgid "Rat"
 msgstr "Рэт"
+
+msgid "Rat bench seat"
+msgstr "Скамья Рэта"
+
+msgid "Rat components"
+msgstr "Детали Рэта"
+
+msgid "Rat trunk"
+msgstr "Багажник Рэта"
+
+msgid "Rat turret mount"
+msgstr "Турельная установка Рэта"
 
 msgid "Rattler single"
 msgstr ""
@@ -456,11 +546,17 @@ msgstr "Рикша"
 msgid "Rickshaw cargo box"
 msgstr "Грузовой ящик рикши"
 
+msgid "Rickshaw components"
+msgstr "Детали рикши"
+
 msgid "Rickshaw passenger seat"
 msgstr "Пассажирское сиденье рикши"
 
 msgid "Rider"
 msgstr "Ездок"
+
+msgid "Riders out of reach"
+msgstr "Седоки недосягаемы"
 
 msgid "Right gunner"
 msgstr "Стрелок справа"
@@ -468,8 +564,8 @@ msgstr "Стрелок справа"
 msgid "Right side"
 msgstr "Правый борт"
 
-msgid "Road tires"
-msgstr "Дорожные шины"
+msgid "Rolling resistance"
+msgstr "Сопротивление качению"
 
 msgid "Roof"
 msgstr "Крыша"
@@ -477,8 +573,8 @@ msgstr "Крыша"
 msgid "Rotor"
 msgstr "Винт"
 
-msgid "Rotors"
-msgstr "Несущие винты"
+msgid "Rotor diameter"
+msgstr "Диаметр винта"
 
 msgid "Row 1 left"
 msgstr "Ряд 1 слева"
@@ -510,6 +606,9 @@ msgstr "Ряд 5 слева"
 msgid "Row 5 right"
 msgstr "Ряд 5 справа"
 
+msgid "Salvaged plates welded over the worst gaps: 20% more health."
+msgstr "Листы из лома, наваренные на самые большие дыры: на 20% больше здоровья."
+
 msgid "Salvaged six"
 msgstr ""
 
@@ -525,6 +624,9 @@ msgstr ""
 msgid "Scrap inline-four"
 msgstr ""
 
+msgid "Scrap plates kit"
+msgstr "Комплект листов из лома"
+
 msgid "Second engine"
 msgstr "Второй двигатель"
 
@@ -534,26 +636,35 @@ msgstr ""
 msgid "Side"
 msgstr "Борт"
 
-msgid "Sides"
-msgstr "Борта"
+msgid "Small balloon tires"
+msgstr "Малые шины низкого давления"
 
-msgid "Small bench seat"
-msgstr "Малая скамья"
+msgid "Small fast propeller"
+msgstr "Малый быстрый винт"
 
-msgid "Small trunk"
-msgstr "Малый багажник"
+msgid "Small monster tires"
+msgstr "Малые монстр-шины"
 
-msgid "Small turret mount"
-msgstr "Малая турельная установка"
+msgid "Small off-road tires"
+msgstr "Малые внедорожные шины"
+
+msgid "Small road tires"
+msgstr "Малые дорожные шины"
+
+msgid "Small stock propeller"
+msgstr "Малый штатный винт"
+
+msgid "Small tug propeller"
+msgstr "Малый буксирный винт"
+
+msgid "Steering lock"
+msgstr "Угол поворота колёс"
 
 msgid "Stern gunner"
 msgstr "Стрелок на корме"
 
-msgid "Stock screw"
-msgstr "Стандартный винт"
-
-msgid "Stock springs"
-msgstr "Штатные пружины"
+msgid "Stock suspension"
+msgstr "Штатная подвеска"
 
 msgid "Suspension"
 msgstr "Подвеска"
@@ -563,6 +674,18 @@ msgstr "Хвост"
 
 msgid "Tank V12 diesel"
 msgstr ""
+
+msgid "The longest travel and the highest ride, for the roughest ground. Only the bigger vehicles take it."
+msgstr "Самый большой ход и самая высокая посадка, для самого тяжёлого бездорожья. Ставится только на крупные машины."
+
+msgid "The suspension a vehicle comes with."
+msgstr "Подвеска, с которой машина выходит с завода."
+
+msgid "Thick slabs over nearly everything: twice the health, and it takes a much harder crash. Only vehicles built for it carry it."
+msgstr "Толстые плиты почти везде: вдвое больше здоровья, и выдерживает намного более сильные удары. Ставится только на машины, созданные для неё."
+
+msgid "This part is not compatible with this vehicle."
+msgstr "Эта деталь несовместима с этим транспортом."
 
 msgid "Thumper single"
 msgstr ""
@@ -576,23 +699,26 @@ msgstr "Банка справа"
 msgid "Tidewater V8"
 msgstr ""
 
-msgid "Track units"
-msgstr "Гусеничные модули"
+msgid "Track units in place of the wheels: they hold on any ground, but they are slow, hard to turn and take 30 kW of the engine's power."
+msgstr "Гусеничные модули вместо колёс: держат на любом грунте, но медленные, плохо поворачивают и отнимают 30 кВт мощности двигателя."
 
-msgid "Transfer case"
-msgstr "Раздаточная коробка"
+msgid "Tracks kit"
+msgstr "Гусеничный комплект"
 
 msgid "Truck V6"
 msgstr ""
-
-msgid "Tug screw"
-msgstr "Буксирный винт"
 
 msgid "Turbo V8"
 msgstr ""
 
 msgid "Turbo inline-four"
 msgstr ""
+
+msgid "Turning"
+msgstr "Поворот"
+
+msgid "Turns on the spot"
+msgstr "Разворот на месте"
 
 msgid "Twin 2-stroke"
 msgstr ""
@@ -605,6 +731,12 @@ msgstr ""
 
 msgid "V6 diesel"
 msgstr ""
+
+msgid "Water drag"
+msgstr "Сопротивление воды"
+
+msgid "Wheel travel"
+msgstr "Ход подвески"
 
 msgid "Wheels"
 msgstr "Колёса"

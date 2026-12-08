@@ -8,7 +8,8 @@ own mesh, drawn turning).
     KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python build_cicada.py -- <textures dir> <out dir> [--preview <png>] [--picture <png>]
 
 Drawn with boatkit's materials (the game's building textures tiled, ambient occlusion and grime in the vertex colours). Writes
-madbeep_cicada_body.mesh, _ramp, _propeller, _thruster, _thruster_big, _cells, _armour, _fins, _engine_truck, _engine_twin and
+madbeep_cicada_body.mesh, _ramp, _propeller, _thruster, _thruster_big, _cells, _armour_scrap and
+_armour_plates (armourkit's scrap and plates tiers), _fins, _engine_truck, _engine_twin and
 madbeep_cicada.material.
 
 Geometry is in the game's vehicle space (units of 10 cm; x across, y up, z forward, origin at the physics box's middle): the platform's box is
@@ -28,6 +29,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from blendkit import (OUT_DIR, PICTURE, PREVIEW, B, bake_vertex_ao, box, cylinder, export_tiled, hull, join, mesh_object, picture, reset,
                       tiled_material, torus, tube, write_tiled_materials)
 from boatkit import headlamp, materials, propeller, rails, show_tints
+import armourkit as ak  # noqa: E402
 
 HALF_X, HALF_Z, DECK, BOTTOM, GROUND = 25.0, 80.0, 3.0, -3.0, -4.5
 DECK_X = 23.0
@@ -389,37 +391,57 @@ def build_cells(m):
     return parts
 
 
-def build_armour(m):
-    """The armour: plates hung outside the rails along both sides and the stern, round the pockets, and over the cabin's walls under its
-    windows."""
+def build_armour(m, tier):
+    """The armour of tier (armourkit), hung outside the guard rails on the frame's beams: the scrap plates are odd sheets along parts of
+    the sides, on the left of the cabin and the right of the stern, and over the outer rails of the front right and the rear left pockets; the armour plates
+    run along both sides between the pockets and up to the cabin, round each pocket's three outer sides, across the stern either side of
+    the ramp and round the cabin under its windows (the bow's curve in pieces, clear of the lamp)."""
     parts = []
     add = parts.append
-    lo, hi = DECK - 2.0, DECK + 9.5
+    # The plates stand on the beams' tops (y 3.3) outside the posts that carry the platform, up to under the rails' top wire; on the cabin
+    # up to under its windows.
+    lo, hi, sill = DECK + 0.35, DECK + 9.0, DECK + 7.6
+    rail_x, cabin_x = HALF_X - 0.45, DECK_X + 0.25
+    if tier == "scrap":
+        for side, z0, z1, top in ((1, -44.0, -24.0, hi - 1.0), (1, 2.0, 22.0, hi - 2.5), (-1, -34.0, -8.0, hi - 1.8), (-1, 8.0, 20.0, hi - 0.6),
+                                     (-1, -54.0, -42.0, hi - 2.2)):
+            ak.panel(add, m, tier, f"side{side}_{int(z0)}", ak.rect("x", side * rail_x, (lo, z0), (top, z1)), "+x" if side > 0 else "-x")
+        ak.panel(add, m, tier, "cabin", ak.rect("x", -cabin_x, (DECK + 0.6, 53.0), (sill - 0.4, 61.5)), "-x")
+        ak.panel(add, m, tier, "stern", ak.rect("z", -HALF_Z + 0.45, (RAMP_W / 2 + 1.6, lo), (HALF_X - 0.6, hi - 2.0)), "-z")
+        ak.panel(add, m, tier, "pocket", ak.rect("x", POCKET_X, (DECK - 1.2, POCKETS[0] - 7.0), (DECK + 6.0, POCKETS[0] + 6.0)), "+x")
+        ak.panel(add, m, tier, "pocket_rear", ak.rect("x", -POCKET_X, (DECK - 1.0, POCKETS[1] - 4.0), (DECK + 5.0, POCKETS[1] + 8.5)), "-x")
+        return parts
+    (a0, a1), (b0, b1) = openings()
     for side in (-1, 1):
-        a = -HALF_Z
-        for i, (z0, z1) in enumerate(openings() + [(CABIN_Z, CABIN_Z)]):
-            x0, x1 = sorted((side * (HALF_X + 0.3), side * (HALF_X + 0.9)))
-            z = a
-            k = 0
-            while z0 - z > 2.0:
-                end = min(z0, z + 14.0)
-                add(box(f"armour{side}{i}{k}", (x0, lo, z + 0.2), (x1, hi - (k % 2) * 0.8, end - 0.2), m["grey" if k % 3 else "rust"], 0.15))
-                z, k = end, k + 1
-            a = z1
-        # Round each pocket.
+        out = "+x" if side > 0 else "-x"
+        # Along the side between the pockets' openings and from the front one to the cabin; on the cabin's side.
+        for i, (z0, z1, top) in enumerate(((-HALF_Z + 0.6, a0 - 0.05, hi), (a1 + 0.05, b0 - 0.05, hi), (b1 + 0.05, CABIN_Z - 0.1, sill))):
+            ak.panel(add, m, tier, f"side{side}{i}", ak.rect("x", side * rail_x, (lo, z0), (top, z1)), out)
+        ak.panel(add, m, tier, f"cabin{side}", ak.rect("x", side * cabin_x, (lo, CABIN_Z + 0.2), (sill, SHOULDER_Z - 0.05)), out)
+        # Round each pocket: its outer side on the floor's edge, its ends from the platform's side out to that.
         for i, z in enumerate(POCKETS):
-            x0, x1 = sorted((side * (POCKET_X + 0.2), side * (POCKET_X + 0.8)))
-            add(box(f"armour_pocket{side}{i}", (x0, lo + 1.0, z - POCKET_L / 2), (x1, hi - 1.5, z + POCKET_L / 2), m["grey"], 0.15))
-            for k, dz in enumerate((-POCKET_L / 2 - 0.7, POCKET_L / 2 + 0.1)):
-                px0, px1 = sorted((side * (HALF_X + 1.0), side * (POCKET_X + 0.8)))
-                add(box(f"armour_pocket_end{side}{i}{k}", (px0, lo + 1.0, z + dz), (px1, hi - 1.5, z + dz + 0.6), m["rust" if k else "grey"], 0.15))
-        # The stern either side of the ramp, the cabin's side.
-        sx0, sx1 = sorted((side * (RAMP_W / 2 + 1.5), side * HALF_X))
-        add(box(f"armour_stern{side}", (sx0, lo, -HALF_Z - 0.9), (sx1, hi, -HALF_Z - 0.3), m["grey"], 0.15))
-        cx0, cx1 = sorted((side * (HALF_X + 0.3), side * (HALF_X + 0.9)))
-        add(box(f"armour_cabin{side}", (cx0, lo, CABIN_Z + 0.2), (cx1, DECK + 7.6, SHOULDER_Z - 0.2), m["grey"], 0.15))
-    for n, (a, b) in enumerate(zip(bow(HALF_X, HALF_Z - SHOULDER_Z), bow(HALF_X, HALF_Z - SHOULDER_Z)[1:])):
-        cabin_wall(add, f"armour_bow{n}", a, b, lo, DECK + 7.6 - (n % 2) * 0.6, m["grey" if n % 4 else "rust"], thick=0.6, out=0.95)
+            ak.panel(add, m, tier, f"pocket{side}{i}", ak.rect("x", side * POCKET_X, (DECK - 1.4, z - POCKET_L / 2 + 0.05), (hi, z + POCKET_L / 2 - 0.05)), out)
+            for k, way in enumerate((-1, 1)):
+                x0, x1 = sorted((side * (HALF_X + 0.25), side * (POCKET_X - 0.05)))
+                ak.panel(add, m, tier, f"pocket_end{side}{i}{k}", ak.rect("z", z + way * POCKET_L / 2, (x0, DECK - 1.4), (x1, hi)),
+                         "+z" if way > 0 else "-z")
+        # The stern from the ramp's side out to the corner.
+        x0, x1 = sorted((side * (RAMP_W / 2 + 1.6), side * (HALF_X + 0.2)))
+        ak.panel(add, m, tier, f"stern{side}", ak.rect("z", -HALF_Z + 0.45, (x0, lo), (x1, hi)), "-z")
+    # The cabin's round front under its windows, a piece over each of the bow's just outside its wall; the lamp's bracket at the stem
+    # left clear.
+    clear = 2.6
+    curve = bow(cabin_x, HALF_Z - SHOULDER_Z + 0.3)
+    for n, (a, b) in enumerate(zip(curve, curve[1:])):
+        if abs(a[0]) < clear and abs(b[0]) < clear:
+            continue
+        if abs(a[0]) < clear or abs(b[0]) < clear:
+            p, q = (a, b) if abs(a[0]) < clear else (b, a)
+            k = (abs(q[0]) - clear) / (abs(q[0]) - abs(p[0]))
+            p = (q[0] + (p[0] - q[0]) * k, q[1] + (p[1] - q[1]) * k)
+            a, b = (p, q) if abs(a[0]) < clear else (q, p)
+        mid = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 - SHOULDER_Z)
+        ak.panel(add, m, tier, f"bow{n}", [(a[0], lo, a[1]), (b[0], lo, b[1]), (b[0], sill, b[1]), (a[0], sill, a[1])], (mid[0], 0, mid[1]))
     return parts
 
 
@@ -486,7 +508,7 @@ def placed(ob, at, turn=None):
 
 def render_preview(path, groups):
     """EEVEE renders, the tints shown: the stock ship from the front and rear three-quarters, the side, under the bow and the stern, the
-    deck with figures on it, and the ship with every upgrade."""
+    deck with figures on it, the platform with each tier of armour, and the ship with every upgrade (the armour plates)."""
     scene = bpy.context.scene
     scene.render.engine = "BLENDER_EEVEE"
     scene.render.resolution_x, scene.render.resolution_y = 1400, 950
@@ -504,7 +526,7 @@ def render_preview(path, groups):
     bpy.context.collection.objects.link(cam)
     cam.data.clip_end = 8000
     scene.camera = cam
-    stock, full, people = groups["stock"], groups["full"], groups["people"]
+    stock, full, people, scrap, plates = groups["stock"], groups["full"], groups["people"], groups["scrap"], groups["plates"]
     views = (
         ("", (330, 110, 430), (0, 55, 0), 34, stock + people),
         ("-rear", (-330, 120, -440), (0, 55, 0), 34, stock + people),
@@ -516,11 +538,15 @@ def render_preview(path, groups):
         ("-under", (90, -3, 40), (0, 0, 20), 30, stock),
         ("-stern", (-110, 20, -270), (0, 26, -170), 34, stock + people),
         ("-bow", (90, 12, 280), (0, 30, 180), 34, stock + people),
+        ("-scrap", (100, 34, 125), (0, 4, 5), 28, scrap + people),
+        ("-scrap-rear", (-100, 38, -130), (0, 4, -10), 28, scrap + people),
+        ("-plates", (100, 34, 125), (0, 4, 5), 28, plates + people),
+        ("-plates-rear", (-100, 38, -130), (0, 4, -10), 28, plates + people),
         ("-full", (330, 110, 430), (0, 55, 0), 34, full + people),
         ("-full-rear", (-300, 150, -460), (0, 60, -60), 34, full + people),
         ("-full-deck", (-95, 30, -40), (0, 8, 10), 30, full + people),
     )
-    everything = set(stock + full + people)
+    everything = set(stock + full + people + scrap + plates)
     for suffix, eye, target, lens, shown in views:
         for ob in everything:
             ob.hide_render = ob not in shown
@@ -539,6 +565,7 @@ def main():
     m["bag"] = tiled_material("Bag", "Tiling_Cloth_diffuse.dds", 16, "Tiling_Cloth_normal.dds", rough=0.9, tint=(0.8, 0.76, 0.62))
     m["bag_patch"] = tiled_material("BagPatch", "Tiling_Cloth_diffuse.dds", 9, "Tiling_Cloth_normal.dds", rough=0.9, tint=(0.62, 0.55, 0.4))
     m["bag_dark"] = tiled_material("BagDark", "Tiling_Cloth_diffuse.dds", 12, "Tiling_Cloth_normal.dds", rough=0.9, tint=(0.56, 0.53, 0.44))
+    m.update(ak.materials())
     used = []
 
     def write(name, parts, dirt=grime):
@@ -553,7 +580,8 @@ def main():
     thruster = write("thruster", [across(join("thruster_z", build_propeller(m, THRUSTER_R, 3, "thruster")))], None)
     thruster_big = write("thruster_big", [across(join("thruster_big_z", build_propeller(m, THRUSTER_R + 0.6, 5, "thruster_big")))], None)
     cells = write("cells", build_cells(m))
-    armour = write("armour", build_armour(m))
+    scrap = write("armour_scrap", build_armour(m, "scrap"))
+    plates = write("armour_plates", build_armour(m, "plates"))
     fins = write("fins", build_fins(m))
     truck = write("engine_truck", build_engine(m, False))
     twin = write("engine_twin", build_engine(m, True))
@@ -575,7 +603,8 @@ def main():
         up = placed(ramp, (0, DECK, -HALF_Z), (math.pi / 2, 0, 0))
         shown = [body, up, placed(prop, PROPELLER)]
         groups = {"stock": shown + [placed(thruster, THRUSTER)],
-                  "full": shown + [placed(thruster_big, THRUSTER), cells, armour, fins, twin],
+                  "full": shown + [placed(thruster_big, THRUSTER), cells, plates, fins, twin],
+                  "scrap": shown + [placed(thruster, THRUSTER), scrap], "plates": shown + [placed(thruster, THRUSTER), plates],
                   "people": people}
         for ob in (ramp, prop, thruster, thruster_big, truck):
             bpy.data.objects.remove(ob)

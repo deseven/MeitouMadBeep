@@ -51,7 +51,7 @@ public sealed partial class MadBeepMod
     /// <summary>
     /// The Cod's slots: its engine (the fours' bay; the engine on its pivot is part of the hull's mesh) and its screw, both needed,
     /// and the floor between its canopy and its bow deck (art/build_cod.py): two thwarts for four (their middles at z 15 and 23),
-    /// cargo under a net, or a crossbow turret on a pedestal with its gunner on a stool ahead of it.
+    /// cargo under a net, or a crossbow turret on a pedestal with its gunner on a stool ahead of it; and armour up to plates.
     /// </summary>
     static SlotDefinition[] CodSlots() =>
     [
@@ -69,17 +69,18 @@ public sealed partial class MadBeepMod
         new SlotDefinition("bow")
         {
             Name = "Bay", Kind = Components.Bay, Width = 10, Height = 8, Point = OnTop("cod", 0, 19), Box = OnTop("cod", -42.6f, 19),
+            Refuses = Only(Components.CodBenches, Components.CodRacks, Components.CodGunTub),
             Adapt = Fitted(
-                (Components.BenchSeats, [new("madbeep_cod_seats.mesh")],
+                (Components.CodBenches, [new("madbeep_cod_seats.mesh")],
                 [
                     new SeatDefinition(new Vector3(-4, 0.6f, 13.5f)) { Name = "Row 1 right", Side = -1, Secured = false },
                     new SeatDefinition(new Vector3(4, 0.6f, 13.5f)) { Name = "Row 1 left", Side = 1, Secured = false },
                     new SeatDefinition(new Vector3(-4, 0.6f, 21.5f)) { Name = "Row 2 right", Side = -1, Secured = false },
                     new SeatDefinition(new Vector3(4, 0.6f, 21.5f)) { Name = "Row 2 left", Side = 1, Secured = false },
                 ]),
-                (Components.CargoRacks, [new("madbeep_cod_cargo.mesh")], null),
+                (Components.CodRacks, [new("madbeep_cod_cargo.mesh")], null),
                 // The turret's foot on the pedestal's ring, 3.5 behind and 8.3 over the gunner's feet (as the Puma's); the stool's middle at z 21.5.
-                (Components.GunTub, [new("madbeep_cod_turret.mesh")],
+                (Components.CodGunTub, [new("madbeep_cod_turret.mesh")],
                 [
                     new SeatDefinition(new Vector3(0, 0.6f, 20))
                     {
@@ -87,5 +88,6 @@ public sealed partial class MadBeepMod
                     },
                 ])),
         },
+        Armoured("cod", OnTop("cod", 0, -15), OnTop("cod", -42.6f, -15), 120, 250),
     ];
 }

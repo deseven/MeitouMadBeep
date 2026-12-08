@@ -9,7 +9,7 @@ feet, a patch plate on the frame, wire braces.
 Drawn as the Geep is (blendkit's tiled export): the game's building textures and their normal maps tiled over the parts, ambient occlusion
 and grime in the vertex colours; the tyres and the seat are the Rat's own rubber and leather (art/textures). Writes madbeep_fly_body.mesh,
 madbeep_fly_rotor.mesh, madbeep_fly_rotor_long.mesh, madbeep_fly_tailrotor.mesh, madbeep_fly_wheel.mesh, madbeep_fly_wheel_small.mesh,
-madbeep_fly_bracing.mesh (an upgrade drawn over the body) and madbeep_fly.material.
+the scrap plates' madbeep_fly_armour_scrap.mesh (armourkit's scrap tier, drawn over the body) and madbeep_fly.material.
 
 Geometry is in the game's vehicle space (units of 10 cm; x across, -x the left, y up, z forward, origin at the physics box's middle): the box
 is 16 by 16 by 78, the ground at rest at y -11.2. The game puts the main rotor's hub at ROTOR_HUB, the tail rotor's at TAIL_HUB (its disc
@@ -26,6 +26,7 @@ import bpy
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from blendkit import (OUT_DIR, PICTURE, PREVIEW, B, bake_vertex_ao, box, cylinder, export_tiled, hull, join, picture, reset, tiled_material,
                       torus, tube, write_tiled_materials)
+import armourkit as ak  # noqa: E402
 
 GROUND_Y = -11.2
 ROTOR_HUB, ROTOR_RADIUS, ROTOR_RADIUS_LONG = (0.0, 14.0, 13.0), 42.0, 48.0
@@ -419,49 +420,20 @@ def build_wheel(m, wheel):
     return parts
 
 
-# --- the bracing (an upgrade over the body) -----------------------------------------------------------------------------------------------
+# --- the armour (an upgrade over the body) ------------------------------------------------------------------------------------------------
 
-def build_bracing(m):
-    """Added reinforcement in another steel: a second diagonal across each bay of the main frame's sides (outside the first), one beside
-    the pilot, diagonals along the boom's top and sides, a skid plate under the keel from the engine to the seat, gussets at the mast's
-    foot and the frame's corners."""
+def build_armour_scrap(m):
+    """The scrap plates (armourkit's scrap tier), a few light patches on a machine that barely lifts its pilot: a shield on the back of the
+    screen behind the seat, a low sheet outside each side of the pilot's bay under the slanting tube (the right one smaller), and one
+    over the engine's left side (the exhaust leaves on the right). Nothing up near the rotor or out on the boom."""
     parts = []
     add = parts.append
-    b = m["brace"]
-    for side in (-1, 1):
-        x = side * (SIDE + 0.42)
-        add(pipe(f"x_a{side}", [(x, top(BACK), BACK), (x, KEEL, MID)], R_LIGHT, b))
-        add(pipe(f"x_b{side}", [(x, KEEL, MID), (x, top(WALL), WALL)], R_LIGHT, b))
-        add(pipe(f"x_c{side}", [(x, KEEL, WALL), (x, 0.0, 23.5)], R_LIGHT, b))
-        for name, p in (("a", (BACK, top(BACK))), ("b", (MID, KEEL)), ("c", (WALL, top(WALL))), ("d", (WALL, KEEL))):
-            z, y = p
-            s = 1 if y < 0 else -1
-            add(hull(f"gusset_{name}{side}", [(xx, yy, zz) for xx in (x - 0.5, x - 0.38) for (yy, zz) in ((y - s * 0.06, z - 1.5), (y - s * 0.06, z + 1.5), (y + s * 1.6, z))], b, 0.0))
-        # Along the boom: the diagonals the other way in the first three bays.
-        for i in range(1, 4):
-            z0, w0, _, yb0 = BOOM[i - 1]
-            z1, w1, yt1, _ = BOOM[i]
-            off = 0.3
-            add(pipe(f"boom_x{i}{side}", [(side * off, yb0 - 0.1, z0), (side * (w1 + 0.25), yt1, z1)], 0.14, b))
-    for i in range(1, 4):
-        z0, w0, yt0, _ = BOOM[i - 1]
-        z1, w1, yt1, _ = BOOM[i]
-        s = -1 if i % 2 else 1
-        add(pipe(f"boom_top_x{i}", [(s * w0, yt0 + 0.3, z0), (-s * w1, yt1 + 0.3, z1)], 0.14, b))
-    add(box("skid", (-SIDE + 0.3, KEEL - 0.55, 0.0), (SIDE - 0.3, KEEL - 0.4, 27.0), b, 0.04))
-    for i, z in enumerate((2.0, 13.5, 25.0)):
-        add(box(f"skid_rib{i}", (-SIDE - 0.3, KEEL - 0.7, z - 0.4), (SIDE + 0.3, KEEL - 0.55, z + 0.4), b, 0.0))
-    add(hull("skid_lip", [(x, y, z) for x in (-SIDE + 0.3, SIDE - 0.3) for (y, z) in ((KEEL - 0.55, 27.0), (KEEL - 0.4, 27.0), (KEEL - 0.2, 28.6),
-                                                                                      (KEEL - 0.06, 28.6))], b, 0.0))
-    # Gussets at the mast's foot: four fins from the bearing up the mast, and a collar.
-    hz, y0 = MAST_Z, top(MAST_Z) + 0.45
-    for i, (dx, dz) in enumerate(((1, 0), (-1, 0), (0, 1), (0, -1))):
-        px, pz = dz * 0.07, dx * 0.07
-        pts = [(sx * px + ox, y, sz * pz + oz) for sx, sz in ((1, 1), (-1, -1))
-               for (ox, y, oz) in ((dx * 0.4, y0, hz + dz * 0.4), (dx * 2.6, y0, hz + dz * 2.6), (dx * 0.4, y0 + 2.4, hz + dz * 0.4))]
-        add(hull(f"mast_gusset{i}", pts, b, 0.0))
-    add(cylinder("mast_sleeve", (0.0, y0 + 1.0, hz), 0.62, 1.2, b, axis="y", segments=10, bevel=0.0))
-    add(box("mast_plate", (-2.7, y0 - 0.12, hz - 2.7), (2.7, y0 + 0.08, hz + 2.7), b, 0.0))
+    ak.panel(add, m, "scrap", "seat_back", [(-3.6, 1.0, WALL - 0.1), (3.6, 1.0, WALL - 0.1), (3.6, 6.4, WALL - 0.1), (2.6, 7.2, WALL - 0.1),
+                                       (-2.6, 7.2, WALL - 0.1), (-3.6, 6.4, WALL - 0.1)], "-z")
+    x = SIDE + 0.3
+    ak.panel(add, m, "scrap", "bay_l", [(-x, -7.6, 18.2), (-x, -7.6, 28.4), (-x, -3.6, 25.6), (-x, -3.6, 18.2)], "-x")
+    ak.panel(add, m, "scrap", "bay_right", ak.rect("x", x, (-7.6, 19.2), (-4.4, 25.8)), "+x")
+    ak.panel(add, m, "scrap", "engine_l", ak.rect("x", -x, (-7.3, 3.0), (-1.2, 10.4)), "-x")
     return parts
 
 
@@ -564,7 +536,7 @@ def pilot_dummy():
 
 def render_preview(path, groups):
     """EEVEE renders, the tints shown: the stock machine from the front and rear three-quarter, the side and the top, the cockpit with a
-    seated dummy, and the upgrades (long rotor, bracing) from the front and under the rear."""
+    seated dummy, the long rotor from the front, and the scrap plates from the front, the rear, the left and the cockpit."""
     scene = bpy.context.scene
     scene.render.engine = "BLENDER_EEVEE"
     scene.render.resolution_x, scene.render.resolution_y = 1400, 950
@@ -582,7 +554,7 @@ def render_preview(path, groups):
     bpy.context.collection.objects.link(cam)
     cam.data.clip_end = 2000
     scene.camera = cam
-    stock, upgrade, pilot = groups["stock"], groups["upgrade"], groups["pilot"]
+    stock, upgrade, scrap, pilot = groups["stock"], groups["upgrade"], groups["scrap"], groups["pilot"]
     views = (
         ("", (48, 22, 78), (0, 3, 6), 34, stock),
         ("-rear", (-52, 24, -74), (0, 3, -4), 34, stock),
@@ -592,9 +564,12 @@ def render_preview(path, groups):
         ("-engine", (22, 10, -16), (0, 0, 8), 40, stock),
         ("-tail", (26, 16, -52), (0, 6, -30), 40, stock),
         ("-upgrade", (48, 22, 78), (0, 3, 6), 34, upgrade),
-        ("-upgrade-under", (-30, -6, -8), (0, -2, 8), 32, upgrade),
+        ("-scrap", (48, 22, 78), (0, 3, 6), 34, scrap),
+        ("-scrap-rear", (-52, 24, -74), (0, 3, -4), 34, scrap),
+        ("-scrap-side", (-60, 6, 30), (0, -2, 12), 40, scrap),
+        ("-scrap-cockpit", (20, 8, 44), (0, -1, 18), 40, scrap + pilot),
     )
-    everything = set(stock + upgrade + pilot)
+    everything = set(stock + upgrade + scrap + pilot)
     for suffix, eye, target, lens, shown in views:
         for ob in everything:
             ob.hide_render = ob not in shown
@@ -616,7 +591,6 @@ def main():
         "patch": tiled_material("Patch", "redpaintrust.dds", 10, "redpaintrust_n.dds", rough=0.7, tint=(0.78, 0.5, 0.42)),
         "steel": tiled_material("Steel", "basicGate.dds", 8, "basicGate_n.dds", rough=0.5, metal=0.6, tint=(0.6, 0.62, 0.62)),
         "dark": tiled_material("Dark", "basicGate.dds", 6, "basicGate_n.dds", rough=0.55, metal=0.5, tint=(0.45, 0.45, 0.45)),
-        "brace": tiled_material("Brace", "basicGate.dds", 7, "basicGate_n.dds", rough=0.45, metal=0.6, tint=(0.82, 0.9, 1.0)),
         "plate": tiled_material("Plate", "Diamondplate2.dds", 6, rough=0.5, metal=0.6, tint=(0.6, 0.6, 0.55)),
         "blade": tiled_material("Blade", "Severe_C_01.dds", 9, rough=0.65, tint=(0.72, 0.74, 0.66)),
         "blade_odd": tiled_material("BladeOdd", "horange1-cropped.dds", 9, "horange1-cropped_n.dds", rough=0.7, tint=(0.8, 0.66, 0.6)),
@@ -625,6 +599,7 @@ def main():
         "tarp": tiled_material("Tarp", "Tiling_Cloth_diffuse.dds", 10, "Tiling_Cloth_normal.dds", rough=0.9, tint=(0.6, 0.55, 0.45)),
         "rubber": tiled_material("Rubber", "rubber.png", 5, own=True, rough=0.95, tint=(0.7, 0.7, 0.7)),
     }
+    m.update(ak.materials())
     used = []
 
     def write(name, parts, file, dirt=None, what=None):
@@ -638,7 +613,7 @@ def main():
         return ob
 
     body = write("body", build_body(m), "madbeep_fly_body.mesh", grime, "body")
-    bracing = write("bracing", build_bracing(m), "madbeep_fly_bracing.mesh", grime, "bracing")
+    armour = write("armour_scrap", build_armour_scrap(m), "madbeep_fly_armour_scrap.mesh", grime, "scrap armour")
     rotor = write("rotor", build_rotor(m, ROTOR_RADIUS, 2.6), "madbeep_fly_rotor.mesh")
     rotor_long = write("rotor_long", build_rotor(m, ROTOR_RADIUS_LONG, 3.0), "madbeep_fly_rotor_long.mesh")
     tail_rotor = write("tail_rotor", build_tail_rotor(m), "madbeep_fly_tailrotor.mesh")
@@ -658,7 +633,8 @@ def main():
     if PREVIEW:
         show_tints(m)
         common = [body] + fitted()
-        groups = {"stock": common + [placed(rotor, ROTOR_HUB)], "upgrade": common + [placed(rotor_long, ROTOR_HUB), bracing],
+        groups = {"stock": common + [placed(rotor, ROTOR_HUB)], "upgrade": common + [placed(rotor_long, ROTOR_HUB)],
+                  "scrap": common + [placed(rotor, ROTOR_HUB), armour],
                   "pilot": [pilot_dummy()]}
         for ob in (rotor, rotor_long, tail_rotor, wheel, wheel_small):
             bpy.data.objects.remove(ob)

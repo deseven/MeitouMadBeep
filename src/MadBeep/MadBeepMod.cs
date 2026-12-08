@@ -195,6 +195,71 @@ public sealed partial class MadBeepMod : IMod, IModDataPhase
             : component;
 
     /// <summary>
+    /// Why a slot refuses a part of its kind and size that is not for this vehicle.
+    /// </summary>
+    const string Refused = "This part is not compatible with this vehicle.";
+
+    /// <summary>
+    /// A slot's rule (<see cref="SlotDefinition.Refuses"/>) taking only <paramref name="parts"/> of what fits it.
+    /// </summary>
+    static Func<ComponentDefinition, string?> Only(params IEnumerable<ComponentDefinition> parts)
+    {
+        var ids = parts.Select(p => p.Id).ToHashSet(StringComparer.Ordinal);
+        return part => ids.Contains(part.Id) ? null : Refused;
+    }
+
+    /// <summary>
+    /// A vehicle's armour slot, taking the tiers of armour up to the one <paramref name="kg"/> gives a weight for (scrap plates, armor
+    /// plates, heavy plating, in that order): sized for the heaviest and taking the lighter ones too; each weighs its figure here and is
+    /// drawn as <c>madbeep_&lt;vehicle&gt;_armour_&lt;scrap|plates|heavy&gt;.mesh</c> (made by the vehicle's build script, in its space).
+    /// </summary>
+    static SlotDefinition Armoured(string vehicle, Vector2 point, Vector2? box, params float[] kg)
+    {
+        ComponentDefinition[] tiers = [Components.ScrapPlates, Components.ArmourPlates, Components.HeavyPlating];
+        string[] looks = ["scrap", "plates", "heavy"];
+        var heaviest = tiers[kg.Length - 1];
+        return new SlotDefinition("armour")
+        {
+            Name = "Armor", Kind = Components.Armour, Width = heaviest.Width, Height = heaviest.Height,
+            Smaller = [.. tiers.Take(kg.Length - 1).Select(t => (t.Width, t.Height))],
+            Point = point, Box = box,
+            Adapt = kit => Array.FindIndex(tiers, t => t.Id == kit.Id) is var i and >= 0 && i < kg.Length
+                ? kit with { Weight = kg[i], Parts = [new VehiclePart($"madbeep_{vehicle}_armour_{looks[i]}.mesh")] }
+                : kit,
+        };
+    }
+
+    /// <summary>
+    /// A suspension as one chassis has it: what it weighs there, how much higher it sets the body over the stock one (for a chassis
+    /// drawn with its axles, <see cref="Sprung"/>'s <c>rest</c>) and its springs' natural frequency (null: the wheels' own).
+    /// </summary>
+    readonly record struct Springing(ComponentDefinition Kit, float Kg, float Lift = 0, float? Frequency = null);
+
+    /// <summary>
+    /// <paramref name="slot"/> (its places and mount) made a ground vehicle's suspension slot, needed, the stock suspension in it,
+    /// taking the suspensions <paramref name="kits"/> gives as it says. With <paramref name="rest"/>, the wheels rest each kit's lift
+    /// under it (<see cref="Ride"/>: a chassis drawn with its axles, <paramref name="axles"/> its mesh for each kit); without, a
+    /// longer travel lifts the body by itself.
+    /// </summary>
+    static SlotDefinition Sprung(SlotDefinition slot, Springing[] kits, float? rest = null, Func<ComponentDefinition, VehiclePart[]>? axles = null)
+    {
+        Springing? Of(ComponentDefinition kit) => kits.Any(k => k.Kit.Id == kit.Id) ? kits.First(k => k.Kit.Id == kit.Id) : null;
+        return slot with
+        {
+            Name = "Suspension", Kind = Components.Suspension, Width = Components.StockSprings.Width, Height = Components.StockSprings.Height,
+            Required = true, Stock = Components.StockSprings, Empty = SlotDefinition.NoWheels,
+            Refuses = Only(kits.Select(k => k.Kit)),
+            Adapt = kit => Of(kit) is { } k ? kit with { Weight = k.Kg, Parts = axles?.Invoke(kit) ?? kit.Parts } : kit,
+            Fit = (d, kit) =>
+            {
+                if (Of(kit) is not { } k) return d;
+                if (k.Frequency is { } f) d = d with { Wheels = [.. d.Wheels.Select(w => w with { Frequency = f })] };
+                return rest is { } r ? Ride(d, r, k.Lift) : d;
+            },
+        };
+    }
+
+    /// <summary>
     /// The track unit a light car's hub takes in its wheel's place (art/build_geep.py makes its meshes for every car that takes it:
     /// the sprocket on the hub, an idler low at each end, a belt of 22 links 0.3 m wide).
     /// </summary>
@@ -214,11 +279,12 @@ public sealed partial class MadBeepMod : IMod, IModDataPhase
     /// A light car's wheels for a set of its tyres (a tyres slot's <see cref="SlotDefinition.Fit"/>): the off-road ones as
     /// <paramref name="offRoad"/> (<paramref name="offRoadRear"/> behind, when the rear wheels are drawn differently); the monster
     /// tyres, 0.6 m in radius and 0.4 m wide, too big for the arches, so on longer axles <paramref name="monsterX"/> from the
-    /// middle; the track units, each a wheel of 0.52 m radius on the ground and only drawn as a track, <paramref name="trackOutset"/>
-    /// further out than the wheel it replaces. Both big sets stand on one line (the lowest mounts'), and the framework lifts the
-    /// body by what they add.
+    /// middle; the balloon tyres, 0.4 m in radius and 0.44 m wide, <paramref name="balloonX"/> from the middle; the track units, each
+    /// a wheel of 0.52 m radius on the ground and only drawn as a track, <paramref name="trackOutset"/> further out than the wheel it
+    /// replaces. The big sets stand on one line (the lowest mounts'), and the framework lifts the body by what they add.
     /// </summary>
-    static VehicleDefinition LightWheels(VehicleDefinition d, ComponentDefinition tyres, string offRoad, string? offRoadRear, float monsterX, float trackOutset)
+    static VehicleDefinition LightWheels(VehicleDefinition d, ComponentDefinition tyres, string offRoad, string? offRoadRear, float monsterX,
+        float trackOutset, float balloonX = 0)
     {
         if (d.Wheels.Count == 0) return d;
 
@@ -236,6 +302,17 @@ public sealed partial class MadBeepMod : IMod, IModDataPhase
                     }),
                 ],
                 Drivetrain = d.Drivetrain is { } axles ? axles with { Radius = 0.5f } : null,
+            };
+        if (tyres.Id == Components.SmallBalloonTyres.Id)
+            return d with
+            {
+                Wheels =
+                [
+                    .. d.Wheels.Select(w => w with
+                    {
+                        Radius = 4, Width = 4.4f, Mesh = tyres.Mesh, Mount = w.Mount with { X = MathF.Sign(w.Mount.X) * balloonX, Y = line },
+                    }),
+                ],
             };
         if (tyres.Id == Components.TrackUnits.Id)
             return d with

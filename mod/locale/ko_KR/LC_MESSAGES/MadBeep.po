@@ -3,22 +3,40 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: ko_KR\n"
 
+msgid "A big, slow propeller: the boat turns faster but is slower."
+msgstr "크고 느린 스크루: 배가 더 빨리 선회하지만 속도는 느려진다."
+
+msgid "A coarse pitch: faster, but the boat turns slower."
+msgstr "피치가 큰 스크루: 더 빠르지만 배의 선회가 느려진다."
+
+msgid "A plain propeller."
+msgstr "평범한 스크루."
+
+msgid "A transfer case and shafts that drive every wheel: a better hold on loose ground and slopes."
+msgstr "모든 바퀴를 구동하는 트랜스퍼 케이스와 축: 무른 땅과 비탈에서 접지력이 좋아진다."
+
+msgid "AWD kit"
+msgstr "AWD 키트"
+
 msgid "Aft bay"
 msgstr "후방 적재칸"
+
+msgid "Air drag"
+msgstr "공기 저항"
+
+msgid "All wheels driven"
+msgstr "전륜 구동"
 
 msgid "Armor"
 msgstr "장갑"
 
-msgid "Armor plates"
-msgstr "장갑판"
+msgid "Armor plates kit"
+msgstr "장갑판 키트"
 
 msgid "Bandstand gunner"
 msgstr "사수 단상"
 
 msgid "Bay"
-msgstr "적재칸"
-
-msgid "Bays"
 msgstr "적재칸"
 
 msgid "Bed front left"
@@ -60,9 +78,6 @@ msgstr "벤치 가운데"
 msgid "Bench right"
 msgstr "벤치 오른쪽"
 
-msgid "Bench seats"
-msgstr "벤치 좌석 2열"
-
 msgid "Big-block V8"
 msgstr ""
 
@@ -80,6 +95,9 @@ msgstr ""
 
 msgid "Blown six"
 msgstr ""
+
+msgid "Bolted steel panels over the vital parts: 50% more health, and it takes a harder crash."
+msgstr "주요 부위에 볼트로 고정한 강철판: 체력 50% 증가, 더 강한 충돌을 견딘다."
 
 msgid "Bow gunner"
 msgstr "사수 선수"
@@ -123,14 +141,14 @@ msgstr "선실 5 오른쪽"
 msgid "Cargo bay"
 msgstr "화물칸"
 
-msgid "Cargo racks"
-msgstr "화물 선반"
-
 msgid "Cart"
 msgstr "카트"
 
 msgid "Cicada"
 msgstr "시케이다"
+
+msgid "Cicada components"
+msgstr "시케이다 부품"
 
 msgid "Cicada gas cells"
 msgstr "시케이다 가스 셀"
@@ -144,11 +162,32 @@ msgstr "부조종사"
 msgid "Cod"
 msgstr "코드"
 
+msgid "Cod cargo net"
+msgstr "코드 화물망"
+
+msgid "Cod components"
+msgstr "코드 부품"
+
+msgid "Cod gun pedestal"
+msgstr "코드 포좌 받침대"
+
+msgid "Cod thwarts"
+msgstr "코드 노 젓는 자리"
+
 msgid "Coxswain"
 msgstr "정장"
 
+msgid "Crash tolerance"
+msgstr "충돌 내성"
+
+msgid "Deep tread: far better on sand, ash and mud, a little less grip on hard floors, wider turns."
+msgstr "깊은 트레드: 모래, 재, 진흙에서 훨씬 낫지만 단단한 바닥에서는 접지력이 조금 떨어지고 회전 반경이 커진다."
+
 msgid "Dogfish"
 msgstr "도그피시"
+
+msgid "Dogfish components"
+msgstr "도그피시 부품"
 
 msgid "Dogfish crew cabin"
 msgstr "도그피시 승무원 선실"
@@ -171,20 +210,11 @@ msgstr "구동"
 msgid "Driver"
 msgstr "운전사"
 
+msgid "Driver out of reach"
+msgstr "운전자 보호"
+
 msgid "Dromedary"
 msgstr "드로메더리"
-
-msgid "Dromedary balloon tires"
-msgstr "드로메더리 벌룬 타이어"
-
-msgid "Dromedary heavy-duty springs"
-msgstr "드로메더리 강화 스프링"
-
-msgid "Dromedary springs"
-msgstr "드로메더리 스프링"
-
-msgid "Dromedary tires"
-msgstr "드로메더리 타이어"
 
 msgid "Dugong"
 msgstr "듀공"
@@ -192,14 +222,17 @@ msgstr "듀공"
 msgid "Engine"
 msgstr "엔진"
 
-msgid "Fast screw"
-msgstr "고속 스크루"
+msgid "Engine power cost"
+msgstr "엔진 출력 소모"
 
 msgid "Firefly"
 msgstr "파이어플라이"
 
 msgid "Firefly cargo net"
 msgstr "파이어플라이 화물망"
+
+msgid "Firefly components"
+msgstr "파이어플라이 부품"
 
 msgid "Firefly door gun"
 msgstr "파이어플라이 도어 건"
@@ -219,8 +252,8 @@ msgstr ""
 msgid "Fly"
 msgstr "플라이"
 
-msgid "Fly frame bracing"
-msgstr "플라이 프레임 보강재"
+msgid "Fly components"
+msgstr "플라이 부품"
 
 msgid "Fly long blades"
 msgstr "플라이 긴 블레이드"
@@ -236,6 +269,9 @@ msgstr "폭스하운드"
 
 msgid "Foxhound cargo sidecar"
 msgstr "폭스하운드 화물 사이드카"
+
+msgid "Foxhound components"
+msgstr "폭스하운드 부품"
 
 msgid "Foxhound gun sidecar"
 msgstr "폭스하운드 포탑 사이드카"
@@ -273,32 +309,47 @@ msgstr "가스 셀"
 msgid "Geep"
 msgstr "지프"
 
+msgid "Geep components"
+msgstr "지프 부품"
+
 msgid "Geep hardtop"
 msgstr "지프 하드톱"
-
-msgid "Geep scrap plates"
-msgstr "지프 고철 장갑판"
 
 msgid "Goby"
 msgstr "고비"
 
-msgid "Gun tub"
-msgstr "포좌"
+msgid "Goby bench seat"
+msgstr "고비 벤치 좌석"
+
+msgid "Goby cargo crates"
+msgstr "고비 화물 상자"
+
+msgid "Goby components"
+msgstr "고비 부품"
+
+msgid "Goby turret mount"
+msgstr "고비 포탑 거치대"
 
 msgid "Gunner"
 msgstr "사수"
 
+msgid "Health"
+msgstr "내구도"
+
 msgid "Heavy engines"
 msgstr "대형 엔진"
 
-msgid "Heavy plating"
-msgstr "중장갑판"
+msgid "Heavy plating kit"
+msgstr "중장갑판 키트"
 
 msgid "Helmsman"
 msgstr "조타수"
 
 msgid "Hog"
 msgstr "호그"
+
+msgid "Hog components"
+msgstr "호그 부품"
 
 msgid "Hog full track"
 msgstr "호그 전궤도"
@@ -312,20 +363,29 @@ msgstr "호그 반궤도"
 msgid "Hog troop cabin"
 msgstr "호그 병력 칸"
 
+msgid "Huge paddle tires that dig into anything loose and climb over a lot, but roll hard and turn wide."
+msgstr "무른 곳은 어디든 파고들고 많은 것을 넘어가는 거대한 패들 타이어. 하지만 구름 저항이 크고 크게 돈다."
+
 msgid "Kayak"
 msgstr "카약"
 
-msgid "Large fast screw"
+msgid "Large balloon tires"
+msgstr "대형 벌룬 타이어"
+
+msgid "Large fast propeller"
 msgstr "대형 고속 스크루"
 
-msgid "Large stock screw"
+msgid "Large off-road tires"
+msgstr "대형 오프로드 타이어"
+
+msgid "Large road tires"
+msgstr "대형 도로용 타이어"
+
+msgid "Large stock propeller"
 msgstr "대형 기본 스크루"
 
-msgid "Large tug screw"
+msgid "Large tug propeller"
 msgstr "대형 예인선 스크루"
-
-msgid "Leaf springs"
-msgstr "판스프링"
 
 msgid "Left gunner"
 msgstr "사수 왼쪽"
@@ -333,11 +393,17 @@ msgstr "사수 왼쪽"
 msgid "Left side"
 msgstr "왼쪽 측면"
 
+msgid "Lift"
+msgstr "양력"
+
+msgid "Lifted suspension"
+msgstr "리프트업 서스펜션"
+
 msgid "Light engines"
 msgstr "경량 엔진"
 
-msgid "Long-travel springs"
-msgstr "롱 트래블 스프링"
+msgid "Longer travel for rough ground: the vehicle rides higher and keeps its wheels down."
+msgstr "험지를 위한 더 긴 스트로크: 차체가 높아지고 바퀴가 땅에서 잘 떨어지지 않는다."
 
 msgid "Lookout left"
 msgstr "감시병 왼쪽"
@@ -345,11 +411,20 @@ msgstr "감시병 왼쪽"
 msgid "Lookout right"
 msgstr "감시병 오른쪽"
 
+msgid "Low-pressure tires that ride over sand and ash rather than through them, rolling a little harder."
+msgstr "모래와 재에 빠지지 않고 그 위를 달리는 저압 타이어. 구름 저항이 조금 크다."
+
 msgid "Marine diesel"
 msgstr ""
 
 msgid "Medium engines"
 msgstr "중형 엔진"
+
+msgid "Medium off-road tires"
+msgstr "중형 오프로드 타이어"
+
+msgid "Medium road tires"
+msgstr "중형 도로용 타이어"
 
 msgid "Middle"
 msgstr "가운데"
@@ -357,11 +432,11 @@ msgstr "가운데"
 msgid "Middle gunner"
 msgstr "사수 가운데"
 
-msgid "Monster tires"
-msgstr "몬스터 타이어"
-
 msgid "Mule"
 msgstr "뮬"
+
+msgid "Mule components"
+msgstr "뮬 부품"
 
 msgid "Mule covered bed"
 msgstr "뮬 덮개 적재함"
@@ -369,29 +444,17 @@ msgstr "뮬 덮개 적재함"
 msgid "Mule gun platform"
 msgstr "뮬 포대"
 
-msgid "Mule off-road tires"
-msgstr "뮬 오프로드 타이어"
-
 msgid "Mule passenger box"
 msgstr "뮬 승객 칸"
-
-msgid "Mule tires"
-msgstr "뮬 타이어"
 
 msgid "Navigator"
 msgstr "항법사"
 
-msgid "Off-road leaf springs"
-msgstr "오프로드 판스프링"
+msgid "Off-road suspension"
+msgstr "오프로드 서스펜션"
 
-msgid "Off-road springs"
-msgstr "오프로드 스프링"
-
-msgid "Off-road tires"
-msgstr "오프로드 타이어"
-
-msgid "Other parts"
-msgstr "기타 부품"
+msgid "Optional upgrades"
+msgstr "선택 업그레이드"
 
 msgid "Paddler"
 msgstr "노 젓는 사람"
@@ -404,6 +467,9 @@ msgstr "펠리컨"
 
 msgid "Pilot"
 msgstr "조종사"
+
+msgid "Plain tires for roads and hard ground."
+msgstr "도로와 단단한 땅을 위한 평범한 타이어."
 
 msgid "Propeller"
 msgstr "프로펠러"
@@ -426,6 +492,18 @@ msgstr "끌기: 오른쪽 앞"
 msgid "Puma"
 msgstr "퓨마"
 
+msgid "Puma bench seats"
+msgstr "퓨마 벤치 좌석 2열"
+
+msgid "Puma cargo racks"
+msgstr "퓨마 화물 선반"
+
+msgid "Puma components"
+msgstr "퓨마 부품"
+
+msgid "Puma gun pedestal"
+msgstr "퓨마 포좌 받침대"
+
 msgid "Pump diesel"
 msgstr ""
 
@@ -434,6 +512,18 @@ msgstr "밀기"
 
 msgid "Rat"
 msgstr "랫"
+
+msgid "Rat bench seat"
+msgstr "랫 벤치 좌석"
+
+msgid "Rat components"
+msgstr "랫 부품"
+
+msgid "Rat trunk"
+msgstr "랫 트렁크"
+
+msgid "Rat turret mount"
+msgstr "랫 포탑 거치대"
 
 msgid "Rattler single"
 msgstr ""
@@ -456,11 +546,17 @@ msgstr "릭샤"
 msgid "Rickshaw cargo box"
 msgstr "릭샤 화물 상자"
 
+msgid "Rickshaw components"
+msgstr "릭샤 부품"
+
 msgid "Rickshaw passenger seat"
 msgstr "릭샤 승객석"
 
 msgid "Rider"
 msgstr "라이더"
+
+msgid "Riders out of reach"
+msgstr "탑승자 보호"
 
 msgid "Right gunner"
 msgstr "사수 오른쪽"
@@ -468,8 +564,8 @@ msgstr "사수 오른쪽"
 msgid "Right side"
 msgstr "오른쪽 측면"
 
-msgid "Road tires"
-msgstr "도로용 타이어"
+msgid "Rolling resistance"
+msgstr "구름 저항"
 
 msgid "Roof"
 msgstr "지붕"
@@ -477,8 +573,8 @@ msgstr "지붕"
 msgid "Rotor"
 msgstr "로터"
 
-msgid "Rotors"
-msgstr "로터"
+msgid "Rotor diameter"
+msgstr "로터 직경"
 
 msgid "Row 1 left"
 msgstr "1열 왼쪽"
@@ -510,6 +606,9 @@ msgstr "5열 왼쪽"
 msgid "Row 5 right"
 msgstr "5열 오른쪽"
 
+msgid "Salvaged plates welded over the worst gaps: 20% more health."
+msgstr "가장 큰 틈에 용접한 고철판: 체력 20% 증가."
+
 msgid "Salvaged six"
 msgstr ""
 
@@ -525,6 +624,9 @@ msgstr ""
 msgid "Scrap inline-four"
 msgstr ""
 
+msgid "Scrap plates kit"
+msgstr "고철 장갑판 키트"
+
 msgid "Second engine"
 msgstr "두 번째 엔진"
 
@@ -534,26 +636,35 @@ msgstr ""
 msgid "Side"
 msgstr "측면"
 
-msgid "Sides"
-msgstr "측면"
+msgid "Small balloon tires"
+msgstr "소형 벌룬 타이어"
 
-msgid "Small bench seat"
-msgstr "소형 벤치 좌석"
+msgid "Small fast propeller"
+msgstr "소형 고속 스크루"
 
-msgid "Small trunk"
-msgstr "소형 트렁크"
+msgid "Small monster tires"
+msgstr "소형 몬스터 타이어"
 
-msgid "Small turret mount"
-msgstr "소형 포탑 거치대"
+msgid "Small off-road tires"
+msgstr "소형 오프로드 타이어"
+
+msgid "Small road tires"
+msgstr "소형 도로용 타이어"
+
+msgid "Small stock propeller"
+msgstr "소형 기본 스크루"
+
+msgid "Small tug propeller"
+msgstr "소형 예인선 스크루"
+
+msgid "Steering lock"
+msgstr "조향각"
 
 msgid "Stern gunner"
 msgstr "사수 선미"
 
-msgid "Stock screw"
-msgstr "기본 스크루"
-
-msgid "Stock springs"
-msgstr "기본 스프링"
+msgid "Stock suspension"
+msgstr "기본 서스펜션"
 
 msgid "Suspension"
 msgstr "서스펜션"
@@ -563,6 +674,18 @@ msgstr "꼬리"
 
 msgid "Tank V12 diesel"
 msgstr ""
+
+msgid "The longest travel and the highest ride, for the roughest ground. Only the bigger vehicles take it."
+msgstr "가장 긴 스트로크와 가장 높은 차체, 가장 험한 지형용. 큰 탈것에만 장착할 수 있다."
+
+msgid "The suspension a vehicle comes with."
+msgstr "탈것에 기본으로 달린 서스펜션."
+
+msgid "Thick slabs over nearly everything: twice the health, and it takes a much harder crash. Only vehicles built for it carry it."
+msgstr "거의 모든 곳을 덮는 두꺼운 판: 체력 두 배, 훨씬 강한 충돌을 견딘다. 이를 위해 만든 탈것에만 장착된다."
+
+msgid "This part is not compatible with this vehicle."
+msgstr "이 부품은 이 탈것과 호환되지 않습니다."
 
 msgid "Thumper single"
 msgstr ""
@@ -576,23 +699,26 @@ msgstr "노 젓는 자리 오른쪽"
 msgid "Tidewater V8"
 msgstr ""
 
-msgid "Track units"
-msgstr "궤도 유닛"
+msgid "Track units in place of the wheels: they hold on any ground, but they are slow, hard to turn and take 30 kW of the engine's power."
+msgstr "바퀴 대신 궤도 유닛: 어떤 땅에서도 버티지만 느리고 잘 돌지 않으며 엔진 출력 30 kW를 잡아먹는다."
 
-msgid "Transfer case"
-msgstr "트랜스퍼 케이스"
+msgid "Tracks kit"
+msgstr "궤도 키트"
 
 msgid "Truck V6"
 msgstr ""
-
-msgid "Tug screw"
-msgstr "예인용 스크루"
 
 msgid "Turbo V8"
 msgstr ""
 
 msgid "Turbo inline-four"
 msgstr ""
+
+msgid "Turning"
+msgstr "선회"
+
+msgid "Turns on the spot"
+msgstr "제자리 선회"
 
 msgid "Twin 2-stroke"
 msgstr ""
@@ -605,6 +731,12 @@ msgstr ""
 
 msgid "V6 diesel"
 msgstr ""
+
+msgid "Water drag"
+msgstr "수중 저항"
+
+msgid "Wheel travel"
+msgstr "휠 트래블"
 
 msgid "Wheels"
 msgstr "바퀴"

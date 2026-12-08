@@ -22,7 +22,7 @@ public sealed partial class MadBeepMod
     /// A covered three-seat cab (held in) with a 5 by 5 inventory without stacking, and behind it a flat bed that takes a body
     /// (art/build_hog.py makes its meshes). Heavier, tougher and slower than the trucks, and it runs over the characters it
     /// hits. A 3400 kg chassis that needs an engine, running gear and springs (<see cref="HogSlots"/>: its stock V6 diesel,
-    /// Hog half-track and leaf springs make it 5.3 t, 120 kW, 40 km/h; the full track takes the front wheels off and steers by
+    /// Hog half-track and stock suspension make it 5.3 t, 120 kW, 40 km/h; the full track takes the front wheels off and steers by
     /// its sides' drive), and takes armour.
     /// </summary>
     static VehicleDefinition Hog(string id, string name) => new(id)
@@ -73,8 +73,8 @@ public sealed partial class MadBeepMod
 
     /// <summary>
     /// The Hog's slots: its engine (the heavy diesels' bay; the V8 and the V10 show through its bonnet with a second stack), its
-    /// running gear (the bogies under the wheels the chassis has, or the full track's own), its leaf springs (after the running
-    /// gear: they scale that one's wheels), all three needed; armour; and its bed (its floor's top at y 2 from z -2.5 to -30.5;
+    /// running gear (the bogies under the wheels the chassis has, or the full track's own), its suspension (after the running
+    /// gear: it scales that one's wheels), all three needed; armour of every tier; and its bed (its floor's top at y 2 from z -2.5 to -30.5;
     /// art/build_hog.py): a troop cabin (six seats on two benches along its sides facing inward, held in under its roof) or a gun
     /// deck (an open bench for three with its back to the cab, facing the turrets, and two crossbow turrets at its back corners
     /// facing out, each gunner on a stool outboard of theirs in a shielded tub).
@@ -106,16 +106,9 @@ public sealed partial class MadBeepMod
                 Point = OnTop("hog", 15, -15), Box = OnTop("hog", 29.9f, -13.9f), Empty = SlotDefinition.NoWheels,
                 Fit = (d, gear) => gear.Id == Components.FullTrack.Id ? d with { Wheels = HogFullTrack() } : d,
             },
-            new SlotDefinition("suspension")
-            {
-                Name = "Suspension", Kind = Components.Suspension, Width = 8, Height = 4, Required = true, Stock = Components.LeafSprings,
-                Mount = new Vector3(0, HogFrontY, 23), Point = OnTop("hog", -13, 23), Box = OnTop("hog", -26, 7.8f), Draws = false, Empty = SlotDefinition.NoWheels,
-            },
-            new SlotDefinition("armour")
-            {
-                Name = "Armor", Kind = Components.Armour, Width = 10, Height = 10, Point = OnTop("hog", 0, 6), Box = OnTop("hog", 28, 21.2f),
-                Adapt = Fitted((Components.ArmourPlates, [new("madbeep_hog_plates.mesh")], null), (Components.HeavyPlating, [new("madbeep_hog_heavy.mesh")], null)),
-            },
+            Sprung(new SlotDefinition("suspension") { Mount = new Vector3(0, HogFrontY, 23), Point = OnTop("hog", -13, 23), Box = OnTop("hog", -26, 7.8f), Draws = false },
+                [new(Components.StockSprings, 200), new(Components.OffRoadSprings, 280, Frequency: 1.3f), new(Components.LongSprings, 360, Frequency: 1.1f)]),
+            Armoured("hog", OnTop("hog", 0, 6), OnTop("hog", 28, 21.2f), 150, 350, 850),
             new SlotDefinition("bed")
             {
                 Name = "Bay", Kind = Components.Body, Width = 12, Height = 16, Point = OnTop("hog", -2, -17), Box = OnTop("hog", -29.9f, -17.8f),

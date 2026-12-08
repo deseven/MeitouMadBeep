@@ -8,7 +8,8 @@ Drawn as the Puma is (blendkit's tiled export: the game's building textures tile
 colours; the tyres and the seats are the mod's own rubber and leather). Writes madbeep_mule_body.mesh, madbeep_mule_wheel.mesh,
 madbeep_mule_wheel_offroad.mesh, the rear twins madbeep_mule_wheel_twin.mesh and madbeep_mule_wheel_twin_offroad.mesh, the suspensions' madbeep_mule_axles.mesh and madbeep_mule_axles_lifted.mesh, the attachments'
 madbeep_mule_cargo.mesh (a covered bed), madbeep_mule_bus.mesh (a windowed box of seats) and madbeep_mule_turrets.mesh (a fortified,
-stepped platform of three turret pedestals), and madbeep_mule.material.
+stepped platform of three turret pedestals), the armour's madbeep_mule_armour_scrap.mesh and madbeep_mule_armour_plates.mesh (armourkit's
+tiers), and madbeep_mule.material.
 
 Geometry is drawn in the game's vehicle space (units of 10 cm; x across, -x the driver's side, y up, z forward), its length centred on the
 origin (the physics box's middle): the box is 24 by 10 by 78, the wheels at rest at (+-WHEEL_X, -3, FRONT_Z) and, twins, (+-REAR_X, -3, REAR_Z)
@@ -23,6 +24,7 @@ import sys
 import bpy
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import armourkit as ak  # noqa: E402
 from blendkit import (OUT_DIR, PICTURE, PREVIEW, B, bake_vertex_ao, box, cylinder, export_tiled, hull, join, picture, reset, tiled_material, torus,
                       tube, write_tiled_materials)
 
@@ -531,6 +533,61 @@ def build_axles(m, lifted):
     return parts
 
 
+# --- the armour ---------------------------------------------------------------------------------------------------------------------------
+
+def windshield_at(y):
+    """The windshield's plane (its middle post's line): the z at height y."""
+    (y0, z0), (y1, z1) = (BELT_Y + 0.1, COWL_Z - 0.4), (ROOF_Y - 0.5, COWL_Z - 1.6)
+    return z0 + (z1 - z0) * (y - y0) / (y1 - y0)
+
+
+def build_armour(m, tier):
+    """The armour of tier (armourkit), on the cab and the front only (the frame behind takes bodies with walls of their own): the scrap
+    plates are a guard of odd bars standing on the bumper before the grille, sheets on stand-offs over the doors and the windshield's lower
+    half, one along the bonnet's left side; the armour plates guard the grille with louvres and cover the doors and the quarters, the whole
+    windshield (a slit in each pane), both of the bonnet's sides under the engines' cleaner and blower, and its top either side of the
+    hinge."""
+    parts = []
+    add = parts.append
+    # The grille's guard on the bumper, ahead of the blower's intercooler, as wide as the surround; two stays back to the surround's top.
+    gz = NOSE_Z - 0.8
+    ak.grille(add, m, tier, "grille", ak.rect("z", gz, (-BONNET_X, 1.1), (BONNET_X, BONNET_Y - 1.5)), "+z", 6)
+    for side in (-1, 1):
+        x = side * BONNET_X * 0.64
+        add(tube(f"grille_stay{side}", [(x, BONNET_Y - 2.0, gz + 0.2), (x, BONNET_Y - 2.0, GRILLE_Z)], 0.15, m["weld" if tier == "scrap" else "bolt"]))
+    # The doors (and with the plates the quarters) on stand-offs clear of the hinges, the handles and the patch.
+    for side in (-1, 1):
+        x, out = side * CAB_X, "+x" if side > 0 else "-x"
+        back = 7.0 if tier == "scrap" else CAB_BACK + 0.6
+        ak.panel(add, m, tier, f"door{side}", ak.rect("x", x, (CAB_FLOOR - 0.4, back), (BELT_Y - 0.6, COWL_Z - 1.3)), out, gap=0.42,
+                 brackets=[(x, y, z) for y in (CAB_FLOOR + 0.4, BELT_Y - 1.8) for z in (back + 0.8, COWL_Z - 2.1)])
+    # The windshield off its frame on brackets: its lower half in scrap; else whole, a slit in each pane.
+    lo, hi = BELT_Y + 0.1, (BELT_Y + 3.8 if tier == "scrap" else ROOF_Y - 0.7)
+    normal = (0, 1.2, ROOF_Y - 0.6 - BELT_Y)
+    for side in (-1, 1):
+        x0, x1 = sorted((side * 0.05, side * (CAB_X - 0.7)))
+        outline = [(xx, y, windshield_at(y)) for (xx, y) in ((x0, lo), (x1, lo), (x1, hi), (x0, hi))]
+        # On the bottom rail and the post; with the whole windshield on the top rail too.
+        spots = [(0.35, lo + 0.1), (CAB_X - 1.5, lo + 0.1), (0.35, hi - 0.1)] + ([(CAB_X - 1.5, hi)] if tier != "scrap" else [])
+        brackets = [(side * xx, y, windshield_at(y)) for xx, y in spots]
+        slit = None if tier == "scrap" else ((side * 4.8, 15.2, windshield_at(15.2)), 4.0)
+        ak.panel(add, m, tier, f"windshield{side}", outline, normal, gap=0.45, brackets=brackets, slit=slit)
+    # The bonnet's sides, over the louvres, under the cleaner's and the blower's pipes, behind the lamps' arms.
+    for side in (-1, 1) if tier != "scrap" else (-1,):
+        x = side * (BONNET_X + 0.15)
+        ak.panel(add, m, tier, f"bonnet_side{side}", ak.rect("x", x, (2.6, COWL_Z + 1.0), (6.0, GRILLE_Z - 2.8)), "+x" if side > 0 else "-x")
+    if tier == "scrap":
+        return parts
+    # The bonnet's top either side of the hinge, behind the filler caps, along its fall to the grille.
+    for side in (-1, 1):
+        x0, x1 = sorted((side * 0.45, side * (BONNET_X - 1.5)))
+        z0, z1 = COWL_Z + 3.0, GRILLE_Z - 0.8
+        y0, y1 = (BONNET_Y + (BONNET_Y - 0.5 - BONNET_Y) * (z - COWL_Z) / (GRILLE_Z - COWL_Z) for z in (z0, z1))
+        outline = [(x0, y0, z0), (x1, y0, z0), (x1, y1, z1), (x0, y1, z1)]
+        ak.panel(add, m, tier, f"bonnet_top{side}", outline, "+y", gap=0.1)
+    return parts
+
+
 # --- the wheels ---------------------------------------------------------------------------------------------------------------------------
 
 def build_wheel(m, offroad, width=WHEEL_WIDTH, dx=0.0, tag="", faces=(-1, 1)):
@@ -665,6 +722,7 @@ def main():
         "amber": tiled_material("Amber", "engine.png", 30, own=True, rough=0.2, bump=False, tint=(1.0, 0.62, 0.15)),
         "tail": tiled_material("Tail", "engine.png", 30, own=True, rough=0.2, bump=False, tint=(1.0, 0.25, 0.18)),
     }
+    m.update(ak.materials())
     body = join("body", build_body(m))
     bake_vertex_ao(body)
     used = export_tiled(body, prefix, os.path.join(OUT_DIR, "madbeep_mule_body.mesh"), grime)
@@ -679,7 +737,9 @@ def main():
     extras = {}
     for name, build in (("madbeep_mule_axles", lambda m: build_axles(m, False)), ("madbeep_mule_axles_lifted", lambda m: build_axles(m, True)),
                         ("madbeep_mule_cargo", build_cargo), ("madbeep_mule_bus", build_bus), ("madbeep_mule_turrets", build_turrets),
-                        ("madbeep_mule_v8", lambda m: build_engine(m, False)), ("madbeep_mule_v8turbo", lambda m: build_engine(m, True))):
+                        ("madbeep_mule_v8", lambda m: build_engine(m, False)), ("madbeep_mule_v8turbo", lambda m: build_engine(m, True)),
+                        ("madbeep_mule_armour_scrap", lambda m: build_armour(m, "scrap")),
+                        ("madbeep_mule_armour_plates", lambda m: build_armour(m, "plates"))):
         extra = join(name, build(m))
         bake_vertex_ao(extra)
         used += export_tiled(extra, prefix, os.path.join(OUT_DIR, name + ".mesh"), grime)
@@ -692,20 +752,23 @@ def main():
                 + [place(wheels["madbeep_mule_wheel_twin"], (x, -3.0, REAR_Z)) for x in (-REAR_X, REAR_X)])
 
     if PREVIEW:
-        # One preview per attachment (none, cargo, passengers, turrets) on the stock wheels, and the bare one lifted on the off-road wheels.
+        # One preview per attachment (none, cargo, passengers, turrets) on the stock wheels, the bare one lifted on the off-road wheels, and one
+        # per armour tier (the scrap plates with the covered bed, the armour plates with the turrets and the blown V8).
         show_tints(m)
         render_setup()
         stock, offroad = wheels["madbeep_mule_wheel"], wheels["madbeep_mule_wheel_offroad"]
         twins = {stock: wheels["madbeep_mule_wheel_twin"], offroad: wheels["madbeep_mule_wheel_twin_offroad"]}
         for label, shown, wheel, lifted in (("", None, stock, False), ("-cargo", "madbeep_mule_cargo", stock, False),
                                             ("-bus", "madbeep_mule_bus", stock, False), ("-turrets", "madbeep_mule_turrets", stock, False),
-                                            ("-offroad", "madbeep_mule_v8turbo", offroad, True)):
+                                            ("-offroad", "madbeep_mule_v8turbo", offroad, True),
+                                            ("-scrap", ("madbeep_mule_armour_scrap", "madbeep_mule_cargo"), stock, False),
+                                            ("-plates", ("madbeep_mule_armour_plates", "madbeep_mule_turrets", "madbeep_mule_v8turbo"), stock, False)):
             for ob in [*wheels.values(), *extras.values()]:
                 ob.hide_render = True
             axles = extras["madbeep_mule_axles_lifted" if lifted else "madbeep_mule_axles"]
             axles.hide_render = False
-            if shown:
-                extras[shown].hide_render = False
+            for name in ((shown,) if isinstance(shown, str) else shown or ()):
+                extras[name].hide_render = False
             copies = ([place(wheel, (x, -3.0, FRONT_Z)) for x in (-WHEEL_X, WHEEL_X)]
                       + [place(twins[wheel], (x, -3.0, REAR_Z)) for x in (-REAR_X, REAR_X)])
             for c in copies:

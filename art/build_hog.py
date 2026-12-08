@@ -8,7 +8,8 @@ Drawn as the Mule is (blendkit's tiled export). Writes madbeep_hog_body.mesh, th
 body-fixed parts madbeep_hog_halftrack.mesh (front axle and mudguards, the rear track units' frames and guards) and
 madbeep_hog_fulltrack.mesh (the long tracks' frames and guards, a nose plate), the tracks' madbeep_hog_link.mesh,
 madbeep_hog_roadwheel.mesh, madbeep_hog_bogiewheel.mesh, madbeep_hog_sprocket.mesh and madbeep_hog_idler.mesh (the game runs the belt round them), the bigger engines'
-madbeep_hog_v8.mesh and madbeep_hog_v10.mesh, the armour's madbeep_hog_plates.mesh and madbeep_hog_heavy.mesh, the attachments'
+madbeep_hog_v8.mesh and madbeep_hog_v10.mesh, the armour's madbeep_hog_armour_scrap.mesh, madbeep_hog_armour_plates.mesh and
+madbeep_hog_armour_heavy.mesh (armourkit's three tiers), the attachments'
 madbeep_hog_cabin.mesh (a covered troop cabin) and madbeep_hog_guns.mesh (an open gun deck), and madbeep_hog.material.
 
 Geometry is drawn in the game's vehicle space (units of 10 cm; x across, -x the driver's side, y up, z forward), its length centred on the
@@ -22,6 +23,7 @@ import sys
 import bpy
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import armourkit as ak  # noqa: E402
 from blendkit import (OUT_DIR, PICTURE, PREVIEW, B, bake_vertex_ao, box, cylinder, export_tiled, hull, join, picture, reset, tiled_material, torus,
                       tube, write_tiled_materials)
 
@@ -493,76 +495,58 @@ def build_engine(m, big):
     return parts
 
 
-def slit_plate(add, name, lo, hi, mat, m, axis, slit, out=0):
-    """An armour plate with a dark vision slit (lo, hi corners of the slit, a little proud of the plate)."""
-    plate(add, name, lo, hi, mat, axis, out)
-    add(box(f"{name}_slit", slit[0], slit[1], m["dark"], 0.0))
-
-
-def build_plates(m):
-    """The scrap plates: a guard of bars before the radiator, a plate on each door, a plate with a slit over each half of the windshield."""
+def build_armour(m, tier):
+    """The armour of tier (armourkit): the scrap plates are a guard of odd bars over the radiator, sheets on stand-offs over the doors and
+    over the windshield's lower half, one on the left of the bonnet; the armour plates guard the radiator with louvres and cover the
+    bonnet's sides, the cab's sides, the whole windshield (a slit in each half, a gap where the stacks rise) and the bed's sides; the
+    heavy plating covers all of that thicker, and the bonnet's shoulders, the open sides over the doors (slits), and skirts over the
+    tracks' upper runs."""
     parts = []
     add = parts.append
-    z = GRILLE_Z + 0.35
-    for i in range(6):
-        x = -5.0 + i * 2.0
-        add(box(f"bar{i}", (x - 0.35, HULL_TOP + 0.6, z), (x + 0.35, BONNET_Y - 1.4, z + 0.3), m["armour"] if i % 2 else m["rust"], 0.05))
-    for y in (2.0, 8.4):
-        add(box(f"bar_rail{y}", (-BONNET_X, y, z + 0.25), (BONNET_X, y + 0.7, z + 0.55), m["steel"], 0.05))
+    # The radiator's guard, clear of the lamps either side and the bumper under it.
+    ak.grille(add, m, tier, "grille", ak.rect("z", GRILLE_Z + 0.05, (-6.4, -0.4), (6.4, 9.9)), "+z", {"heavy": 4}.get(tier, 5), gap=0.1)
+    # The cab's sides on stand-offs clear of the hinges and the handles: the doors only, or the doors and the quarters.
+    back = 4.6 if tier == "scrap" else -1.6
     for side in (-1, 1):
-        x = side * (CAB_X + 0.06)
-        a, b = min(x, x + side * 0.3), max(x, x + side * 0.3)
-        plate(add, f"door_plate{side}", (a, CAB_FLOOR - 0.4, 4.6), (b, BELT_Y + 0.6, COWL_Z - 1.0), m["armour"] if side < 0 else m["rust"], "x")
-        s0, s1 = sorted((side * 0.7, side * (CAB_X - 0.8)))
-        zf = COWL_Z - 0.05
-        slit_plate(add, f"ws_plate{side}", (s0, BELT_Y + 0.5, zf), (s1, ROOF_Y - 1.6, zf + 0.3), m["rust"] if side < 0 else m["armour"], m, "z",
-                   ((s0 + 1.6, 13.0, zf + 0.28), (s1 - 1.6, 13.8, zf + 0.36)), out=1)
-    return parts
-
-
-def build_heavy(m):
-    """The heavy plating: thick riveted plate over the radiator (shuttered), the bonnet's sides and top, the cab's doors, sides and
-    windshield (slits to see through), and along the bed's sides."""
-    parts = []
-    add = parts.append
-    A, R = m["armour"], m["rust"]
-    z = GRILLE_Z + 0.3
-    for i in range(4):
-        y = HULL_TOP + 0.4 + i * 2.5
-        add(hull(f"shutter{i}", [(x, yy, zz) for x in (-BONNET_X - 0.2, BONNET_X + 0.2) for (yy, zz) in ((y, z + 0.9), (y + 0.4, z + 1.1), (y + 2.6, z),
-                                                                                                        (y + 2.8, z + 0.3))], A if i % 2 else R, 0.05))
+        x, out = side * CAB_X, "+x" if side > 0 else "-x"
+        ak.panel(add, m, tier, f"cab_side{side}", ak.rect("x", x, (1.4, back), (9.4 if tier != "scrap" else 9.0, 12.9)), out, gap=0.42,
+                 brackets=[(x, 2.2, back + 0.8), (x, 2.2, 12.1), (x, 8.4, 7.6), (x, 8.4, 12.1)])
+        if tier == "heavy":
+            ak.panel(add, m, tier, f"cab_upper{side}", ak.rect("x", x, (9.9, -1.4), (18.2, 12.6)), out, gap=0.42,
+                     brackets=[(x, 10.6, -0.6), (x, 17.4, -0.6), (x, 10.6, 11.8), (x, 17.4, 11.8)], slit=((x, 14.2, 6.0), 5.0))
+    # The windshield: its lower half in scrap; else whole, a slit in each inner pane, the outer panes beyond a gap the stacks rise through.
+    zf = COWL_Z + 0.02
+    if tier == "scrap":
+        ak.panel(add, m, tier, "windshield", ak.rect("z", zf, (-10.8, 9.8), (10.8, 13.4)), "+z")
+    else:
+        for side in (-1, 1):
+            x0, x1 = sorted((side * 0.45, side * 6.55))
+            ak.panel(add, m, tier, f"windshield{side}", ak.rect("z", zf, (x0, 9.2), (x1, 18.2)), "+z", slit=((side * 3.5, 14.2, zf), 3.6))
+            x0, x1 = sorted((side * 8.45, side * 10.8))
+            ak.panel(add, m, tier, f"windshield_outer{side}", ak.rect("z", zf, (x0, 9.2), (x1, 18.2)), "+z")
+    # The bonnet's sides between the straps and the lamps' arms, over the louvres.
+    for side in (-1, 1) if tier != "scrap" else (-1,):
+        ak.panel(add, m, tier, f"bonnet_side{side}", ak.rect("x", side * (BONNET_X + 0.22), (2.4, 22.0), (9.0, 27.8)), "+x" if side > 0 else "-x")
+    if tier == "scrap":
+        return parts
+    # The bed's sides: a low wall standing on the edge rail on stand-offs out past the lashing rings, short of the gun deck's tubs.
     for side in (-1, 1):
-        add(box(f"shutter_post{side}", (side * (BONNET_X + 0.2) - 0.3, HULL_TOP, z - 0.2), (side * (BONNET_X + 0.2) + 0.3, BONNET_Y - 0.6, z + 1.2),
-                m["steel"], 0.05))
-        x = side * (BONNET_X + 0.2)
-        a, b = min(x, x + side * 0.4), max(x, x + side * 0.4)
-        plate(add, f"bonnet_plate_a{side}", (a, HULL_TOP + 0.2, 21.8), (b, BONNET_Y - 1.2, GRILLE_Z - 0.4), A, "x")
-        plate(add, f"bonnet_plate_b{side}", (a + side * 0.08, HULL_TOP + 0.5, 18.2), (b + side * 0.08, BONNET_Y - 1.5, 22.2),
-              R if side < 0 else A, "x")
-        x = side * (CAB_X + 0.06)
-        a, b = min(x, x + side * 0.45), max(x, x + side * 0.45)
-        plate(add, f"door_plate{side}", (a, CAB_FLOOR - 0.9, 4.3), (b, BELT_Y + 0.8, COWL_Z - 0.6), A, "x")
-        plate(add, f"quarter_plate{side}", (a, CAB_FLOOR - 0.9, CAB_BACK + 0.1), (b, BELT_Y + 2.2, 4.1), R if side > 0 else A, "x")
-        # Over the open side: a plate hung from the roof rail, a slit in it.
-        slit_plate(add, f"side_plate{side}", (a + 0.02, BELT_Y + 2.4, CAB_BACK + 0.3), (b - 0.02, ROOF_Y - 1.5, COWL_Z - 1.0), A if side > 0 else R, m, "x",
-                   ((min(b, b + side * 0.08) if side > 0 else a - 0.08, 13.0, 4.5), (b + 0.08 if side > 0 else a, 13.8, 11.0)))
-        plate(add, f"side_skirt{side}", (a + 0.04, BELT_Y + 0.9, 4.4), (b - 0.04, BELT_Y + 2.5, COWL_Z - 0.8), A, "x")
-        s0, s1 = sorted((side * 0.2, side * (CAB_X - 0.3)))
-        zf = COWL_Z - 0.05
-        slit_plate(add, f"ws_plate{side}", (s0, BELT_Y + 0.3, zf), (s1, ROOF_Y - 1.5, zf + 0.45), A, m, "z",
-                   ((s0 + 2.0, 13.0, zf + 0.42), (s1 - 2.0, 13.8, zf + 0.5)), out=1)
-        # Along the bed: a row of overlapping plates standing on its edge rail.
-        edges = [BED_FRONT - 0.26 - i * 4.55 for i in range(5)]
-        for i, (za, zb) in enumerate(zip(edges, edges[1:])):
-            lap = 0.07 * (i % 2)
-            x = side * (BED_X + 0.07 + lap)
-            a, b = min(x, x + side * 0.4), max(x, x + side * 0.4)
-            plate(add, f"bed_plate{side}{i}", (a, BED_TOP - 1.6 - lap, zb - 0.2), (b, BED_TOP + 3.6 + 0.5 * (i % 2), za + 0.2), (A, R, A, m["patch"])[(i + (side > 0)) % 4],
-                  "x")
-    add(hull("bonnet_roof", [(x, y, z) for (x, dy) in ((-BONNET_X - 0.3, -0.9), (BONNET_X + 0.3, -0.9), (-BONNET_X + 1.6, 0.2), (BONNET_X - 1.6, 0.2))
-                             for (y, z) in ((BONNET_Y + 0.1 + dy, COWL_Z + 4.4), (BONNET_Y + 0.5 + dy, COWL_Z + 4.4), (BONNET_Y - 0.4 + dy, GRILLE_Z + 0.2),
-                                            (BONNET_Y + dy, GRILLE_Z + 0.2))], A, 0.08))
-    rivets(add, "bonnet_roof", [(sx * 4.0, BONNET_Y + 0.5, zz) for sx in (-1, 1) for zz in (20, 24, 28)], "y", A)
+        x = side * BED_X
+        ak.panel(add, m, tier, f"bed_side{side}", ak.rect("x", x, (0.4, -21.0), (5.4, -3.0)), "+x" if side > 0 else "-x", gap=0.85,
+                 brackets=[(x, 1.5, z) for z in (-18.0, -9.5, -4.0)])
+    if tier != "heavy":
+        return parts
+    # The bonnet's shoulders beside the hinge and the air cleaners, along its slope.
+    for side in (-1, 1):
+        pts = []
+        for z in (21.0, 29.5):
+            drop = 0.5 * (z - COWL_Z) / (GRILLE_Z - 0.3 - COWL_Z)
+            pts.append([(side * 5.0, BONNET_Y - 0.1 - drop, z), (side * 6.5, BONNET_Y - 1.0 - drop, z)])
+        outline = [pts[0][0], pts[0][1], pts[1][1], pts[1][0]]
+        ak.panel(add, m, tier, f"shoulder{side}", outline, (side * 0.53, 0.85, 0))
+    # Skirts over the tracks' upper runs, outside the bogies' beams and the rails.
+    for side in (-1, 1):
+        ak.panel(add, m, tier, f"skirt{side}", ak.rect("x", side * 13.25, (-3.2, -29.6), (-0.4, -1.6)), "+x" if side > 0 else "-x")
     return parts
 
 
@@ -840,6 +824,7 @@ def main():
         "glass": tiled_material("Glass", "engine.png", 30, own=True, rough=0.2, bump=False, tint=(0.5, 0.58, 0.66)),
         "tail": tiled_material("Tail", "engine.png", 30, own=True, rough=0.2, bump=False, tint=(1.0, 0.25, 0.18)),
     }
+    m.update(ak.materials())
     body = join("body", build_body(m))
     bake_vertex_ao(body)
     used = export_tiled(body, prefix, os.path.join(OUT_DIR, "madbeep_hog_body.mesh"), grime)
@@ -856,7 +841,9 @@ def main():
     extras = {}
     for name, build in (("madbeep_hog_halftrack", build_halftrack), ("madbeep_hog_fulltrack", build_fulltrack),
                         ("madbeep_hog_v8", lambda m: build_engine(m, False)), ("madbeep_hog_v10", lambda m: build_engine(m, True)),
-                        ("madbeep_hog_plates", build_plates), ("madbeep_hog_heavy", build_heavy), ("madbeep_hog_cabin", build_cabin),
+                        ("madbeep_hog_armour_scrap", lambda m: build_armour(m, "scrap")),
+                        ("madbeep_hog_armour_plates", lambda m: build_armour(m, "plates")),
+                        ("madbeep_hog_armour_heavy", lambda m: build_armour(m, "heavy")), ("madbeep_hog_cabin", build_cabin),
                         ("madbeep_hog_guns", build_guns)):
         extra = join(name, build(m))
         bake_vertex_ao(extra)
@@ -871,12 +858,13 @@ def main():
         picture([body, extras["madbeep_hog_halftrack"]], PICTURE, copies)
 
     if PREVIEW:
-        # The stock half-track bare; with the scrap plates, the V8 and the gun deck; the full track with the heavy plating, the V10 and the
-        # troop cabin; the full track bare.
+        # The stock half-track bare; with the scrap plates; with the armour plates, the V8 and the gun deck; the full track with the heavy
+        # plating, the V10 and the troop cabin; the full track bare.
         show_tints(m)
         render_setup()
-        for label, full, shown, views in (("", False, (), VIEWS), ("-guns", False, ("plates", "v8", "guns"), VIEWS[:2]),
-                                          ("-full", True, ("heavy", "v10", "cabin"), VIEWS), ("-full-bare", True, (), VIEWS[:1])):
+        for label, full, shown, views in (("", False, (), VIEWS), ("-scrap", False, ("armour_scrap",), VIEWS),
+                                          ("-guns", False, ("armour_plates", "v8", "guns"), VIEWS),
+                                          ("-full", True, ("armour_heavy", "v10", "cabin"), VIEWS), ("-full-bare", True, (), VIEWS[:1])):
             for ob in [*gear.values(), *extras.values()]:
                 ob.hide_render = True
             for name in (("fulltrack" if full else "halftrack"), *shown):

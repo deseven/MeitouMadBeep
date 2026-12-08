@@ -109,7 +109,7 @@ public sealed partial class MadBeepMod
     /// <summary>
     /// The Firefly's slots (art/build_firefly.py): its engine (the V12s' bay: as much power as the troop carriers it copies had,
     /// 660 to 1000 kW; more lifts more and climbs faster) and its rotor, both needed, the rotor drawn turning on its hub with its
-    /// sweep as a solid box (the last of the boxes); armour; at each of the cabin's open sides a pylon for a door gun outside it (on
+    /// sweep as a solid box (the last of the boxes); armour of every tier; at each of the cabin's open sides a pylon for a door gun outside it (on
     /// a deck level with the cabin's floor), facing out, its gunner on a stool at the cabin's edge (not held in); and the cargo bay,
     /// the cabin's middle. All heavy for what lifts them.
     /// </summary>
@@ -146,14 +146,7 @@ public sealed partial class MadBeepMod
                     Flight = flight with { Rotors = [new RotorDefinition(mesh, FireflyHub, Vector3.UnitY) { Rpm = 324, Blades = 2 }, .. flight.Rotors] },
                 },
             },
-            new SlotDefinition("armour")
-            {
-                Name = "Armor", Kind = Components.Armour, Width = 10, Height = 10, Point = OnTop("firefly", 0, 24), Box = OnTop("firefly", -52, 24),
-                // One set of plates is drawn for either armour: the heavy plating has no mesh of its own yet.
-                Adapt = Fitted(
-                    (Components.ArmourPlates, [new("madbeep_firefly_armour.mesh")], null),
-                    (Components.HeavyPlating, [new("madbeep_firefly_armour.mesh")], null)),
-            },
+            Armoured("firefly", OnTop("firefly", 0, 24), OnTop("firefly", -52, 24), 150, 350, 850),
             Pylon("left", "Left side", 1, "madbeep_firefly_turret_left.mesh", "Left gunner"),
             Pylon("right", "Right side", -1, "madbeep_firefly_turret_right.mesh", "Right gunner"),
             new SlotDefinition("bay")

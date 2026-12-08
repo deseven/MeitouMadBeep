@@ -2,22 +2,40 @@ msgid ""
 msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 
+msgid "A big, slow propeller: the boat turns faster but is slower."
+msgstr ""
+
+msgid "A coarse pitch: faster, but the boat turns slower."
+msgstr ""
+
+msgid "A plain propeller."
+msgstr ""
+
+msgid "A transfer case and shafts that drive every wheel: a better hold on loose ground and slopes."
+msgstr ""
+
+msgid "AWD kit"
+msgstr ""
+
 msgid "Aft bay"
+msgstr ""
+
+msgid "Air drag"
+msgstr ""
+
+msgid "All wheels driven"
 msgstr ""
 
 msgid "Armor"
 msgstr ""
 
-msgid "Armor plates"
+msgid "Armor plates kit"
 msgstr ""
 
 msgid "Bandstand gunner"
 msgstr ""
 
 msgid "Bay"
-msgstr ""
-
-msgid "Bays"
 msgstr ""
 
 msgid "Bed front left"
@@ -59,9 +77,6 @@ msgstr ""
 msgid "Bench right"
 msgstr ""
 
-msgid "Bench seats"
-msgstr ""
-
 msgid "Big-block V8"
 msgstr ""
 
@@ -78,6 +93,9 @@ msgid "Blown ship diesel"
 msgstr ""
 
 msgid "Blown six"
+msgstr ""
+
+msgid "Bolted steel panels over the vital parts: 50% more health, and it takes a harder crash."
 msgstr ""
 
 msgid "Bow gunner"
@@ -122,13 +140,13 @@ msgstr ""
 msgid "Cargo bay"
 msgstr ""
 
-msgid "Cargo racks"
-msgstr ""
-
 msgid "Cart"
 msgstr ""
 
 msgid "Cicada"
+msgstr ""
+
+msgid "Cicada components"
 msgstr ""
 
 msgid "Cicada gas cells"
@@ -143,10 +161,31 @@ msgstr ""
 msgid "Cod"
 msgstr ""
 
+msgid "Cod cargo net"
+msgstr ""
+
+msgid "Cod components"
+msgstr ""
+
+msgid "Cod gun pedestal"
+msgstr ""
+
+msgid "Cod thwarts"
+msgstr ""
+
 msgid "Coxswain"
 msgstr ""
 
+msgid "Crash tolerance"
+msgstr ""
+
+msgid "Deep tread: far better on sand, ash and mud, a little less grip on hard floors, wider turns."
+msgstr ""
+
 msgid "Dogfish"
+msgstr ""
+
+msgid "Dogfish components"
 msgstr ""
 
 msgid "Dogfish crew cabin"
@@ -170,19 +209,10 @@ msgstr ""
 msgid "Driver"
 msgstr ""
 
+msgid "Driver out of reach"
+msgstr ""
+
 msgid "Dromedary"
-msgstr ""
-
-msgid "Dromedary balloon tires"
-msgstr ""
-
-msgid "Dromedary heavy-duty springs"
-msgstr ""
-
-msgid "Dromedary springs"
-msgstr ""
-
-msgid "Dromedary tires"
 msgstr ""
 
 msgid "Dugong"
@@ -191,13 +221,16 @@ msgstr ""
 msgid "Engine"
 msgstr ""
 
-msgid "Fast screw"
+msgid "Engine power cost"
 msgstr ""
 
 msgid "Firefly"
 msgstr ""
 
 msgid "Firefly cargo net"
+msgstr ""
+
+msgid "Firefly components"
 msgstr ""
 
 msgid "Firefly door gun"
@@ -218,7 +251,7 @@ msgstr ""
 msgid "Fly"
 msgstr ""
 
-msgid "Fly frame bracing"
+msgid "Fly components"
 msgstr ""
 
 msgid "Fly long blades"
@@ -234,6 +267,9 @@ msgid "Foxhound"
 msgstr ""
 
 msgid "Foxhound cargo sidecar"
+msgstr ""
+
+msgid "Foxhound components"
 msgstr ""
 
 msgid "Foxhound gun sidecar"
@@ -272,31 +308,46 @@ msgstr ""
 msgid "Geep"
 msgstr ""
 
-msgid "Geep hardtop"
+msgid "Geep components"
 msgstr ""
 
-msgid "Geep scrap plates"
+msgid "Geep hardtop"
 msgstr ""
 
 msgid "Goby"
 msgstr ""
 
-msgid "Gun tub"
+msgid "Goby bench seat"
+msgstr ""
+
+msgid "Goby cargo crates"
+msgstr ""
+
+msgid "Goby components"
+msgstr ""
+
+msgid "Goby turret mount"
 msgstr ""
 
 msgid "Gunner"
 msgstr ""
 
+msgid "Health"
+msgstr ""
+
 msgid "Heavy engines"
 msgstr ""
 
-msgid "Heavy plating"
+msgid "Heavy plating kit"
 msgstr ""
 
 msgid "Helmsman"
 msgstr ""
 
 msgid "Hog"
+msgstr ""
+
+msgid "Hog components"
 msgstr ""
 
 msgid "Hog full track"
@@ -311,19 +362,28 @@ msgstr ""
 msgid "Hog troop cabin"
 msgstr ""
 
+msgid "Huge paddle tires that dig into anything loose and climb over a lot, but roll hard and turn wide."
+msgstr ""
+
 msgid "Kayak"
 msgstr ""
 
-msgid "Large fast screw"
+msgid "Large balloon tires"
 msgstr ""
 
-msgid "Large stock screw"
+msgid "Large fast propeller"
 msgstr ""
 
-msgid "Large tug screw"
+msgid "Large off-road tires"
 msgstr ""
 
-msgid "Leaf springs"
+msgid "Large road tires"
+msgstr ""
+
+msgid "Large stock propeller"
+msgstr ""
+
+msgid "Large tug propeller"
 msgstr ""
 
 msgid "Left gunner"
@@ -332,10 +392,16 @@ msgstr ""
 msgid "Left side"
 msgstr ""
 
+msgid "Lift"
+msgstr ""
+
+msgid "Lifted suspension"
+msgstr ""
+
 msgid "Light engines"
 msgstr ""
 
-msgid "Long-travel springs"
+msgid "Longer travel for rough ground: the vehicle rides higher and keeps its wheels down."
 msgstr ""
 
 msgid "Lookout left"
@@ -344,10 +410,19 @@ msgstr ""
 msgid "Lookout right"
 msgstr ""
 
+msgid "Low-pressure tires that ride over sand and ash rather than through them, rolling a little harder."
+msgstr ""
+
 msgid "Marine diesel"
 msgstr ""
 
 msgid "Medium engines"
+msgstr ""
+
+msgid "Medium off-road tires"
+msgstr ""
+
+msgid "Medium road tires"
 msgstr ""
 
 msgid "Middle"
@@ -356,10 +431,10 @@ msgstr ""
 msgid "Middle gunner"
 msgstr ""
 
-msgid "Monster tires"
+msgid "Mule"
 msgstr ""
 
-msgid "Mule"
+msgid "Mule components"
 msgstr ""
 
 msgid "Mule covered bed"
@@ -368,28 +443,16 @@ msgstr ""
 msgid "Mule gun platform"
 msgstr ""
 
-msgid "Mule off-road tires"
-msgstr ""
-
 msgid "Mule passenger box"
-msgstr ""
-
-msgid "Mule tires"
 msgstr ""
 
 msgid "Navigator"
 msgstr ""
 
-msgid "Off-road leaf springs"
+msgid "Off-road suspension"
 msgstr ""
 
-msgid "Off-road springs"
-msgstr ""
-
-msgid "Off-road tires"
-msgstr ""
-
-msgid "Other parts"
+msgid "Optional upgrades"
 msgstr ""
 
 msgid "Paddler"
@@ -402,6 +465,9 @@ msgid "Pelican"
 msgstr ""
 
 msgid "Pilot"
+msgstr ""
+
+msgid "Plain tires for roads and hard ground."
 msgstr ""
 
 msgid "Propeller"
@@ -425,6 +491,18 @@ msgstr ""
 msgid "Puma"
 msgstr ""
 
+msgid "Puma bench seats"
+msgstr ""
+
+msgid "Puma cargo racks"
+msgstr ""
+
+msgid "Puma components"
+msgstr ""
+
+msgid "Puma gun pedestal"
+msgstr ""
+
 msgid "Pump diesel"
 msgstr ""
 
@@ -432,6 +510,18 @@ msgid "Push"
 msgstr ""
 
 msgid "Rat"
+msgstr ""
+
+msgid "Rat bench seat"
+msgstr ""
+
+msgid "Rat components"
+msgstr ""
+
+msgid "Rat trunk"
+msgstr ""
+
+msgid "Rat turret mount"
 msgstr ""
 
 msgid "Rattler single"
@@ -455,10 +545,16 @@ msgstr ""
 msgid "Rickshaw cargo box"
 msgstr ""
 
+msgid "Rickshaw components"
+msgstr ""
+
 msgid "Rickshaw passenger seat"
 msgstr ""
 
 msgid "Rider"
+msgstr ""
+
+msgid "Riders out of reach"
 msgstr ""
 
 msgid "Right gunner"
@@ -467,7 +563,7 @@ msgstr ""
 msgid "Right side"
 msgstr ""
 
-msgid "Road tires"
+msgid "Rolling resistance"
 msgstr ""
 
 msgid "Roof"
@@ -476,7 +572,7 @@ msgstr ""
 msgid "Rotor"
 msgstr ""
 
-msgid "Rotors"
+msgid "Rotor diameter"
 msgstr ""
 
 msgid "Row 1 left"
@@ -509,6 +605,9 @@ msgstr ""
 msgid "Row 5 right"
 msgstr ""
 
+msgid "Salvaged plates welded over the worst gaps: 20% more health."
+msgstr ""
+
 msgid "Salvaged six"
 msgstr ""
 
@@ -524,6 +623,9 @@ msgstr ""
 msgid "Scrap inline-four"
 msgstr ""
 
+msgid "Scrap plates kit"
+msgstr ""
+
 msgid "Second engine"
 msgstr ""
 
@@ -533,25 +635,34 @@ msgstr ""
 msgid "Side"
 msgstr ""
 
-msgid "Sides"
+msgid "Small balloon tires"
 msgstr ""
 
-msgid "Small bench seat"
+msgid "Small fast propeller"
 msgstr ""
 
-msgid "Small trunk"
+msgid "Small monster tires"
 msgstr ""
 
-msgid "Small turret mount"
+msgid "Small off-road tires"
+msgstr ""
+
+msgid "Small road tires"
+msgstr ""
+
+msgid "Small stock propeller"
+msgstr ""
+
+msgid "Small tug propeller"
+msgstr ""
+
+msgid "Steering lock"
 msgstr ""
 
 msgid "Stern gunner"
 msgstr ""
 
-msgid "Stock screw"
-msgstr ""
-
-msgid "Stock springs"
+msgid "Stock suspension"
 msgstr ""
 
 msgid "Suspension"
@@ -561,6 +672,18 @@ msgid "Tail"
 msgstr ""
 
 msgid "Tank V12 diesel"
+msgstr ""
+
+msgid "The longest travel and the highest ride, for the roughest ground. Only the bigger vehicles take it."
+msgstr ""
+
+msgid "The suspension a vehicle comes with."
+msgstr ""
+
+msgid "Thick slabs over nearly everything: twice the health, and it takes a much harder crash. Only vehicles built for it carry it."
+msgstr ""
+
+msgid "This part is not compatible with this vehicle."
 msgstr ""
 
 msgid "Thumper single"
@@ -575,22 +698,25 @@ msgstr ""
 msgid "Tidewater V8"
 msgstr ""
 
-msgid "Track units"
+msgid "Track units in place of the wheels: they hold on any ground, but they are slow, hard to turn and take 30 kW of the engine's power."
 msgstr ""
 
-msgid "Transfer case"
+msgid "Tracks kit"
 msgstr ""
 
 msgid "Truck V6"
-msgstr ""
-
-msgid "Tug screw"
 msgstr ""
 
 msgid "Turbo V8"
 msgstr ""
 
 msgid "Turbo inline-four"
+msgstr ""
+
+msgid "Turning"
+msgstr ""
+
+msgid "Turns on the spot"
 msgstr ""
 
 msgid "Twin 2-stroke"
@@ -603,6 +729,12 @@ msgid "V10 diesel"
 msgstr ""
 
 msgid "V6 diesel"
+msgstr ""
+
+msgid "Water drag"
+msgstr ""
+
+msgid "Wheel travel"
 msgstr ""
 
 msgid "Wheels"

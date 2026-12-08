@@ -12,8 +12,10 @@ colours). Writes madbeep_foxhound_body.mesh, madbeep_foxhound_fork.mesh (what tu
 madbeep_foxhound_wheel.mesh and madbeep_foxhound_wheel_knobby.mesh (each centred on its axle, which runs along x), the engines'
 madbeep_foxhound_engine_500, _750 and _blown.mesh (the cylinders on the body's crankcase: exactly one is shown), the sidecar's
 madbeep_foxhound_sidecar.mesh (its chassis) and what rides on it, madbeep_foxhound_tub.mesh, madbeep_foxhound_gun.mesh and
-madbeep_foxhound_cargo.mesh, and madbeep_foxhound.material. --preview renders the bike from four sides, with a seated dummy, each engine
-and each sidecar.
+madbeep_foxhound_cargo.mesh, the scrap plates' madbeep_foxhound_armour_scrap.mesh (on the body) and
+madbeep_foxhound_armour_scrap_fork.mesh (the headlamp's guard, modelled in place: it turns with the fork), made with armourkit, and
+madbeep_foxhound.material. --preview renders the bike from four sides, with a seated dummy, each engine, each sidecar and the scrap
+plates (-scrap).
 
 Geometry is in the game's vehicle space (units of 10 cm; x across, y up, z forward, origin at the physics box's middle; -x is the
 vehicle's right): the box is 6 by 7 by 20, the ground at GROUND. MadBeepMod has the wheels at FRONT_AXLE, REAR_AXLE and SIDE_AXLE with
@@ -32,6 +34,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from blendkit import (OUT_DIR, PICTURE, PREVIEW, B, bake_vertex_ao, box, cylinder, export_tiled, hull, join, mesh_object, picture, reset,
                       tiled_material, torus, tube, write_tiled_materials)
 from boatkit import crate, materials, show_tints
+import armourkit as ak  # noqa: E402
 
 GROUND = -6.5
 RADIUS, RIM, TYRE, TYRE_KNOBBY = 3.4, 2.5, 1.3, 1.6
@@ -806,6 +809,29 @@ def build_cargo(m):
     return parts
 
 
+# --- armour -------------------------------------------------------------------------------------------------------------------------------
+
+def build_armour_scrap(m):
+    """The scrap plates on the body (armourkit's scrap tier), small and clear of the rider's knees and feet, the fork's sweep and the
+    sidecar's struts: a sheet on each side of the tank ahead of the knees (behind the gear lever on the right), one over the toolbox on
+    the left and one over the shaft drive on the right."""
+    parts = []
+    add = parts.append
+    ak.panel(add, m, "scrap", "tank_l", ak.rect("x", 1.5, (1.7, 2.0), (2.8, 3.5)), "+x")
+    ak.panel(add, m, "scrap", "tank_r", [(-1.45, 1.8, 3.7), (-1.45, 2.9, 3.7), (-1.18, 2.9, 4.7), (-1.18, 1.8, 4.7)], "-x")
+    ak.panel(add, m, "scrap", "toolbox", ak.rect("x", 2.21, (-1.4, -6.5), (0.3, -4.3)), "+x")
+    ak.panel(add, m, "scrap", "shaft", ak.rect("x", -1.68, (-3.2, -6.4), (-2.2, -3.8)), "-x")
+    return parts
+
+
+def build_armour_scrap_fork(m):
+    """The scrap headlamp guard, on the fork: odd bars welded across the lamp's face on two uprights resting on its ring."""
+    parts = []
+    lx, ly, lz = LAMP
+    ak.grille(parts.append, m, "scrap", "lamp_guard", ak.rect("z", lz - 0.12, (-0.9, ly - 0.95), (0.9, ly + 0.9)), "+z", 3)
+    return parts
+
+
 # --- shading, previews --------------------------------------------------------------------------------------------------------------------
 
 def grime(p):
@@ -853,7 +879,8 @@ def riders(mat):
 
 def render_preview(path, groups):
     """EEVEE renders, the tints shown: the bike alone (the 750, road tyres) from its left side, the front and rear three-quarters, the top
-    and its right side, with the rider, each engine close up, the knobby tyres, and each sidecar from the front and the rear."""
+    and its right side, with the rider, each engine close up, the knobby tyres, each sidecar from the front and the rear, and the scrap
+    plates."""
     scene = bpy.context.scene
     scene.render.engine = "BLENDER_EEVEE"
     scene.render.resolution_x, scene.render.resolution_y = 1400, 950
@@ -901,6 +928,11 @@ def render_preview(path, groups):
         ("-cargo", front, target, 50, bike + side + [g["cargo"]]),
         ("-cargo-rear", back, target, 50, bike + side + [g["cargo"]]),
         ("-under", (-20, -4.5, 24), (-4, -3, 0), 50, bike + side + [g["tub"]]),
+        ("-scrap", (17, 7, 27), (0, -1, 0.5), 50, bike + g["armour_scrap"]),
+        ("-scrap-rear", (19, 9, -26), (0, -1, -0.5), 50, bike + g["armour_scrap"]),
+        ("-scrap-right", (-48, 0, 0.2), (0, -0.8, 0.2), 60, bike + g["armour_scrap"]),
+        ("-scrap-rider", (30, 7, 20), (0, 2, -0.5), 50, bike + [g["rider"]] + g["armour_scrap"]),
+        ("-scrap-gun", front, target, 50, bike + side + [g["gun"], g["rider"], g["gunner"]] + g["armour_scrap"]),
     )
     everything = {ob for group in groups.values() for ob in (group if isinstance(group, list) else [group])}
     for suffix, eye, at, lens, shown in views:
@@ -933,6 +965,7 @@ def main():
         "rubber": tiled_material("Rubber", "rubber.png", 5, own=True, rough=0.95, tint=(0.7, 0.7, 0.7)),
         "hide": tiled_material("Hide", "hide.png", 6, own=True, rough=0.9),
     })
+    m.update(ak.materials())
     used = []
 
     def write(name, parts, dirt=grime):
@@ -943,7 +976,8 @@ def main():
 
     obs = {name: write(name, build(m)) for name, build in (
         ("body", build_body), ("fork", build_fork), ("engine_500", build_500), ("engine_750", build_750), ("engine_blown", build_blown),
-        ("sidecar", build_sidecar), ("tub", build_tub), ("gun", build_gun), ("cargo", build_cargo))}
+        ("sidecar", build_sidecar), ("tub", build_tub), ("gun", build_gun), ("cargo", build_cargo),
+        ("armour_scrap", build_armour_scrap), ("armour_scrap_fork", build_armour_scrap_fork))}
     wheel = write("wheel", build_wheel(m, False), None)
     knobby = write("wheel_knobby", build_wheel(m, True), None)
     write_tiled_materials(os.path.join(OUT_DIR, "madbeep_foxhound.material"), prefix, used, OUT_DIR)
@@ -962,6 +996,7 @@ def main():
             "wheels": [placed(wheel, FRONT_AXLE), placed(wheel, REAR_AXLE)], "knobby": [placed(knobby, FRONT_AXLE), placed(knobby, REAR_AXLE)],
             "sidecar": obs["sidecar"], "side_wheel": placed(wheel, SIDE_AXLE), "tub": obs["tub"], "gun": obs["gun"], "cargo": obs["cargo"],
             "rider": rider, "passenger": passenger, "gunner": gunner,
+            "armour_scrap": [obs["armour_scrap"], obs["armour_scrap_fork"]],
         }
         for ob in (wheel, knobby):
             bpy.data.objects.remove(ob)

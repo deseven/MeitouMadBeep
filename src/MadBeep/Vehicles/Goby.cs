@@ -50,7 +50,7 @@ public sealed partial class MadBeepMod
     /// <summary>
     /// The Goby's slots: two engines' places on its transom (the light bay, as the Rat's; it needs the first, and the engine drawn
     /// there is part of the hull's mesh), its screw, and the space ahead of the console (art/build_goby.py): a second bench (its
-    /// cushion's middle at z 8), crates on the floor and the foredeck, or a crossbow turret with its gunner on the floor behind it.
+    /// cushion's middle at z 8), crates on the floor and the foredeck, or a crossbow turret with its gunner on the floor behind it; and scrap armour.
     /// </summary>
     static SlotDefinition[] GobySlots() =>
     [
@@ -73,15 +73,17 @@ public sealed partial class MadBeepMod
         new SlotDefinition("foredeck")
         {
             Name = "Bay", Kind = Components.Bay, Width = 8, Height = 6, Point = OnTop("goby", 0, 10), Box = OnTop("goby", -21.1f, 10),
+            Refuses = Only(Components.GobyBench, Components.GobyTrunk, Components.GobyTurret),
             Adapt = Fitted(
-                (Components.BenchSeat, [new("madbeep_goby_seats.mesh")],
+                (Components.GobyBench, [new("madbeep_goby_seats.mesh")],
                 [
                     new SeatDefinition(new Vector3(-3.6f, 0, 6.5f)) { Name = "Front right", Side = -1, Secured = false },
                     new SeatDefinition(new Vector3(3.6f, 0, 6.5f)) { Name = "Front left", Side = 1, Secured = false },
                 ]),
-                (Components.Trunk, [new("madbeep_goby_cargo.mesh")], null),
+                (Components.GobyTrunk, [new("madbeep_goby_cargo.mesh")], null),
                 // No mount of its own yet: the turret stands over the floor ahead of the console, its gunner behind it.
-                (Components.TurretMount, [], [Gunner("Gunner", new Vector3(0, 8.3f, 4.5f), 0, 0) with { Secured = false }])),
+                (Components.GobyTurret, [], [Gunner("Gunner", new Vector3(0, 8.3f, 4.5f), 0, 0) with { Secured = false }])),
         },
+        Armoured("goby", OnTop("goby", 0, -10), OnTop("goby", -19, -10), 40),
     ];
 }

@@ -7,7 +7,7 @@ public sealed partial class MadBeepMod
 {
     /// <summary>
     /// The Rat: a 4.4 m buggy frame (its physics box 18 by 6 by 44) under a roll cage, a short bonnet, four wheels 3.2 m
-    /// apart (a narrow front pair of 0.33 m radius, a wider rear one of 0.42 m on fat tyres), the rear ones driven (a transfer case drives all), the front ones steering, two headlamps on the bonnet, two bucket seats side by side (the driver's on its -x side) and behind them an empty bay for one of its
+    /// apart (a narrow front pair of 0.33 m radius, a wider rear one of 0.42 m on fat tyres), the rear ones driven (an AWD kit drives all), the front ones steering, two headlamps on the bonnet, two bucket seats side by side (the driver's on its -x side) and behind them an empty bay for one of its
     /// kits, a 5 by 5 inventory of its own (art/build_rat.py makes its meshes); it hits the characters it runs into. A 685 kg chassis
     /// that needs an engine, a suspension and tyres (<see cref="RatSlots"/>: its stock Rattler single, springs and road tyres make it
     /// 820 kg, 11 kW, 71 km/h); without tyres or suspension it lies on its frame.
@@ -46,10 +46,10 @@ public sealed partial class MadBeepMod
 
     /// <summary>
     /// The Rat's slots: its engine (the light bay; the two-strokes show as their own meshes behind the bay, the flat twins as the
-    /// nearest of them), its springs and its tyres (the off-road ones as its paddle wheels), all three needed, a place for a
-    /// transfer case (without one only the rear wheels are driven), and the bay behind the seats (its floor at y -2, z -1.5 to
+    /// nearest of them), its springs and its tyres (the off-road ones as its paddle wheels), all three needed, a place for an
+    /// AWD kit (without one only the rear wheels are driven), the bay behind the seats (its floor at y -2, z -1.5 to
     /// -14.4): a second row of two seats (their cushions' middles at z -8; -x is the vehicle's right), a trunk (the game's chest
-    /// across it) or the crossbow turret on an armoured housing over the engine with its gunner's seat in the bay.
+    /// across it) or the crossbow turret on an armoured housing over the engine with its gunner's seat in the bay; and scrap armour.
     /// </summary>
     static SlotDefinition[] RatSlots()
     {
@@ -65,35 +65,34 @@ public sealed partial class MadBeepMod
                     (Components.FlatTwin500, twin), (Components.FlatTwin750, twin), (Components.Blown750, blower)),
                 Fit = (d, _) => Voiced(d, 0, 1200),
             },
-            new SlotDefinition("suspension")
-            {
-                Name = "Suspension", Kind = Components.Suspension, Width = 6, Height = 3, Required = true, Stock = Components.StockSprings,
-                Mount = new Vector3(0, -3.9f, 16), Point = OnTop("rat", 0, 17), Box = OnTop("rat", 18.8f, 17), Draws = false, Empty = SlotDefinition.NoWheels,
-            },
+            Sprung(new SlotDefinition("suspension") { Mount = new Vector3(0, -3.9f, 16), Point = OnTop("rat", 0, 17), Box = OnTop("rat", 18.8f, 17), Draws = false },
+                [new(Components.StockSprings, 40), new(Components.OffRoadSprings, 55)]),
             new SlotDefinition("tyres")
             {
                 Name = "Wheels", Kind = Components.Tyres, Width = 6, Height = 6, Required = true, Stock = Components.RoadTyres,
                 Mount = new Vector3(9.4f, -2.8f, -16), Point = OnTop("rat", 11, -16), Box = OnTop("rat", 18.4f, -16), Draws = false, Empty = SlotDefinition.NoWheels,
+                Refuses = Only(Components.RoadTyres, Components.OffRoadTyres),
                 Fit = (d, tyres) => LightWheels(d, tyres, "madbeep_rat_wheel_paddle.mesh", "madbeep_rat_wheel_rear_paddle.mesh", 11.6f, 0.3f),
             },
             new SlotDefinition("drive")
             {
-                Name = "Drive", Kind = Components.Drive, Width = 4, Height = 3, Mount = new Vector3(0, -3.9f, 0), Point = OnTop("rat", 0, 5), Box = OnTop("rat", 17.1f, 5), Draws = false,
+                Name = "Drive", Kind = Components.Drive, Width = 6, Height = 4, Mount = new Vector3(0, -3.9f, 0), Point = OnTop("rat", 0, 5), Box = OnTop("rat", 17.1f, 5), Draws = false,
             },
             new SlotDefinition("bay")
             {
                 Name = "Bay", Kind = Components.Bay, Width = 8, Height = 6, Point = OnTop("rat", 0, -8), Box = OnTop("rat", -19.8f, -8),
+                Refuses = Only(Components.RatBench, Components.RatTrunk, Components.RatTurret),
                 Adapt = Fitted(
-                    (Components.BenchSeat, [new("madbeep_rat_seats.mesh")],
+                    (Components.RatBench, [new("madbeep_rat_seats.mesh")],
                     [
                         new SeatDefinition(new Vector3(-3.4f, -4.5f, -9.5f)) { Name = "Rear right", Side = -1, Secured = false },
                         new SeatDefinition(new Vector3(3.4f, -4.5f, -9.5f)) { Name = "Rear left", Side = 1, Secured = false },
                     ]),
-                    (Components.Trunk,
+                    (Components.RatTrunk,
                         [new("chest.mesh") { Offset = new Vector3(0, -1.7f, -8), Rotation = Quaternion.CreateFromAxisAngle(Vector3.UnitY, MathF.PI / 2) }],
                         null),
                     // The turret's foot on the housing's top (y 8.2), its stem below the foot buried in it as in a wall, facing ahead.
-                    (Components.TurretMount, [new("madbeep_rat_gunmount.mesh")],
+                    (Components.RatTurret, [new("madbeep_rat_gunmount.mesh")],
                     [
                         new SeatDefinition(new Vector3(0, -4.5f, -9.5f))
                         {
@@ -101,12 +100,13 @@ public sealed partial class MadBeepMod
                         },
                     ])),
             },
+            Armoured("rat", OnTop("rat", 0, 12), OnTop("rat", -18.8f, 12), 90),
         ];
     }
 
     /// <summary>
     /// The Rat's four wheels, 3.2 m apart, the ground 7 under its origin at rest: a narrow front pair of radius 3.3 at x +-7.6 that steers,
-    /// a wider rear pair of radius 4.2 on fat tyres at x +-9.4, driven (a transfer case drives all), with their own mesh; the left ones
+    /// a wider rear pair of radius 4.2 on fat tyres at x +-9.4, driven (an AWD kit drives all), with their own mesh; the left ones
     /// mirrored (art/build_rat.py).
     /// </summary>
     static WheelDefinition[] RatWheels()

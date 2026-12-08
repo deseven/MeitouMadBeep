@@ -3,10 +3,10 @@ using VehicleFramework.Vehicles;
 namespace MadBeep;
 
 /// <summary>
-/// What a ground vehicle runs on: sets of tyres (one item is the whole set), suspensions, the transfer case and the Hog's running
-/// gear. A set of tyres brings its ground response, its steering lock and what it costs in speed; a suspension scales the travel a
-/// chassis gives its wheels (which is the off-road one's) and may set the springs' frequency. Wheel meshes, radii and places, the
-/// axles' meshes and the lift are each chassis' own (its slot's).
+/// What a ground vehicle runs on: sets of tyres (one item is the whole set) in three sizes, suspensions, the AWD kit, and the
+/// Foxhound's and the Hog's own running gear. A set of tyres brings its ground response, its steering lock and what it costs in
+/// speed; a suspension scales the travel a chassis gives its wheels (which is the off-road one's). Wheel meshes, radii and places,
+/// the axles' meshes, the lift, the springs' stiffness and what a suspension weighs there are each chassis' own (its slot's).
 /// </summary>
 static partial class Components
 {
@@ -82,39 +82,42 @@ static partial class Components
     ]);
 
     /// <summary>
-    /// A motorcycle's pair, 4 by 2 cells.
+    /// The Foxhound's pair, 4 by 2 cells.
     /// </summary>
     public static readonly ComponentDefinition
         BikeRoadTyres = Set("bike-road", "Foxhound road tires", 4, 2, 12, 300, "madbeep_foxhound_wheel.mesh"),
         KnobbyTyres = Set("bike-knobby", "Foxhound knobby tires", 4, 2, 18, 600, "madbeep_foxhound_wheel_knobby.mesh", OffRoad);
 
     /// <summary>
-    /// A light car's four, 6 by 6 cells: road tyres; off-road ones; monster tyres of 0.6 m radius, which roll hard and are geared
-    /// for the stock ones; and track units in the wheels' places, their soles 0.52 m under the hubs, which hold on anything, cost
-    /// the most to turn and take <see cref="TrackLoss"/> of the engine's power.
+    /// Small wheels, a light car's four, 6 by 6 cells: road tyres; off-road ones; monster tyres of 0.6 m radius, which roll hard
+    /// and are geared for the stock ones; balloon tyres of 0.4 m that ride over sand and ash; and a tracks kit, track units in the
+    /// wheels' places, their soles 0.52 m under the hubs, which hold on anything, cost the most to turn and take
+    /// <see cref="TrackLoss"/> of the engine's power. How each sits on a chassis is that chassis' (its tyres slot's).
     /// </summary>
     public static readonly ComponentDefinition
-        RoadTyres = Set("road", "Road tires", 6, 6, 60, 600, "madbeep_rat_wheel.mesh"),
-        OffRoadTyres = Set("offroad", "Off-road tires", 6, 6, 100, 1200, "madbeep_geep_wheel_offroad.mesh", OffRoad, steer: 0.85f),
-        MonsterTyres = Set("monster", "Monster tires", 6, 6, 240, 2500, "madbeep_geep_wheel_monster.mesh", Mud, steer: 0.75f, resistance: 2.2f),
-        TrackUnits = Set("tracks", "Track units", 6, 6, 300, 5000, "madbeep_track_frame.mesh", Tracked, steer: 0.8f, resistance: 6, loss: TrackLoss);
+        RoadTyres = Set("road", "Small road tires", 6, 6, 60, 600, "madbeep_rat_wheel.mesh"),
+        OffRoadTyres = Set("offroad", "Small off-road tires", 6, 6, 100, 1200, "madbeep_geep_wheel_offroad.mesh", OffRoad, steer: 0.85f),
+        MonsterTyres = Set("monster", "Small monster tires", 6, 6, 240, 2500, "madbeep_geep_wheel_monster.mesh", Mud, steer: 0.75f, resistance: 2.2f),
+        SmallBalloonTyres = Set("balloon-small", "Small balloon tires", 6, 6, 140, 2000, "madbeep_geep_wheel_balloon.mesh", Balloon, steer: 0.85f, resistance: 1.3f),
+        TrackUnits = Set("tracks", "Tracks kit", 6, 6, 300, 5000, "madbeep_track_frame.mesh", Tracked, steer: 0.8f, resistance: 6, loss: TrackLoss);
 
     /// <summary>
-    /// A truck's six (twins behind), 8 by 8 cells.
+    /// Medium wheels, a truck's six (twins behind), 8 by 8 cells.
     /// </summary>
     public static readonly ComponentDefinition
-        TruckTyres = Set("truck", "Mule tires", 8, 8, 300, 1500, "madbeep_mule_wheel.mesh"),
-        OffRoadTruckTyres = Set("truck-offroad", "Mule off-road tires", 8, 8, 500, 3000, "madbeep_mule_wheel_offroad.mesh", OffRoad, steer: 0.85f);
+        TruckTyres = Set("truck", "Medium road tires", 8, 8, 300, 1500, "madbeep_mule_wheel.mesh"),
+        OffRoadTruckTyres = Set("truck-offroad", "Medium off-road tires", 8, 8, 500, 3000, "madbeep_mule_wheel_offroad.mesh", OffRoad, steer: 0.85f);
 
     /// <summary>
-    /// A land barge's ten, 12 by 12 cells: the balloon ones ride over sand and ash rather than through them.
+    /// Large wheels, a land barge's ten, 12 by 12 cells: the balloon ones ride over sand and ash rather than through them.
     /// </summary>
     public static readonly ComponentDefinition
-        BargeTyres = Set("barge", "Dromedary tires", 12, 12, 2500, 6000, "madbeep_dromedary_wheel.mesh"),
-        BalloonTyres = Set("balloon", "Dromedary balloon tires", 12, 12, 3100, 10000, "madbeep_dromedary_wheel_balloon.mesh", Balloon, steer: 0.85f);
+        BargeTyres = Set("barge", "Large road tires", 12, 12, 2500, 6000, "madbeep_dromedary_wheel.mesh"),
+        OffRoadBargeTyres = Set("barge-offroad", "Large off-road tires", 12, 12, 2900, 8000, "madbeep_dromedary_wheel_offroad.mesh", OffRoad, steer: 0.9f),
+        BalloonTyres = Set("balloon", "Large balloon tires", 12, 12, 3100, 10000, "madbeep_dromedary_wheel_balloon.mesh", Balloon, steer: 0.85f);
 
     /// <summary>
-    /// A motorcycle's forks and rear springs, 4 by 3 cells.
+    /// The Foxhound's forks and rear springs, 4 by 3 cells.
     /// </summary>
     public static readonly ComponentDefinition
         StockForks = Springs("forks-stock", "Foxhound stock forks", 4, 3, 15, 300, 0.6f),
@@ -122,33 +125,22 @@ static partial class Components
         LongForks = Springs("forks-long", "Foxhound long-travel forks", 4, 3, 25, 1200, 1.4f, 1.6f);
 
     /// <summary>
-    /// A light car's springs, 6 by 3 cells.
+    /// The ground vehicles' suspensions, 8 by 5 cells: the stock one, the off-road one and the lifted one, each a step more
+    /// travel. What one weighs on a chassis, how high it sets the body and how stiff its springs are is that chassis' (its
+    /// suspension slot's, <see cref="MadBeepMod"/>'s <c>Sprung</c>).
     /// </summary>
     public static readonly ComponentDefinition
-        StockSprings = Springs("stock", "Stock springs", 6, 3, 40, 400, 0.6f),
-        OffRoadSprings = Springs("offroad", "Off-road springs", 6, 3, 55, 900, 1),
-        LongSprings = Springs("long", "Long-travel springs", 6, 3, 70, 1500, 1.4f, 1.2f);
+        StockSprings = Springs("stock", "Stock suspension", 8, 5, 60, 400, 0.6f),
+        OffRoadSprings = Springs("offroad", "Off-road suspension", 8, 5, 90, 1500, 1),
+        LongSprings = Springs("lifted", "Lifted suspension", 8, 5, 120, 3000, 1.4f);
 
     /// <summary>
-    /// A truck's or a half-track's leaf springs, 8 by 4 cells: the off-road ones are longer and softer.
-    /// </summary>
-    public static readonly ComponentDefinition
-        LeafSprings = Springs("leaf", "Leaf springs", 8, 4, 200, 1200, 0.6f),
-        OffRoadLeafSprings = Springs("leaf-offroad", "Off-road leaf springs", 8, 4, 280, 2400, 1, 1.3f);
-
-    /// <summary>
-    /// A land barge's springs, 12 by 6 cells.
-    /// </summary>
-    public static readonly ComponentDefinition
-        BargeSprings = Springs("barge", "Dromedary springs", 12, 6, 1500, 5000, 0.6f),
-        HeavyDutySprings = Springs("barge-heavy", "Dromedary heavy-duty springs", 12, 6, 2000, 8000, 1);
-
-    /// <summary>
-    /// A transfer case, 4 by 3 cells: every wheel driven (without one, the wheels the chassis drives).
+    /// An AWD kit, 6 by 4 cells: a transfer case and the shafts that drive every wheel (without one, the wheels the chassis drives).
     /// </summary>
     public static readonly ComponentDefinition TransferCase = new("madbeep-drive-transfer")
     {
-        Name = "Transfer case", Kind = Drive, Width = 4, Height = 3, Weight = 45, Value = 1200, Mesh = Cogs,
+        Name = "AWD kit", Kind = Drive, Width = 6, Height = 4, Weight = 45, Value = 1500, Mesh = Cogs,
+        Details = [Detail("All wheels driven")],
         Apply = d => d with { Wheels = [.. d.Wheels.Select(w => w with { Driven = true })] },
     };
 
@@ -166,14 +158,17 @@ static partial class Components
         FullTrack = new("madbeep-gear-fulltrack")
         {
             Name = "Hog full track", Kind = Gear, Width = 12, Height = 20, Weight = 1600, Value = 9000, Mesh = "madbeep_hog_fulltrack.mesh",
-            Apply = d => d with { Skid = new SkidSteering { TurnRate = 0.7f }, Resistance = d.Resistance * 1.8f },
+            Details = [Detail("Turns on the spot"), Detail("Rolling resistance", Change(FullTrackResistance))],
+            Apply = d => d with { Skid = new SkidSteering { TurnRate = 0.7f }, Resistance = d.Resistance * FullTrackResistance },
         };
+
+    const float FullTrackResistance = 1.8f;
 
     static ComponentDefinition[] Running =>
     [
-        BikeRoadTyres, KnobbyTyres, RoadTyres, OffRoadTyres, MonsterTyres, TrackUnits, TruckTyres, OffRoadTruckTyres, BargeTyres, BalloonTyres,
-        StockForks, OffRoadForks, LongForks, StockSprings, OffRoadSprings, LongSprings, LeafSprings, OffRoadLeafSprings, BargeSprings,
-        HeavyDutySprings, TransferCase, HalfTrackBogies, FullTrack,
+        BikeRoadTyres, KnobbyTyres, RoadTyres, OffRoadTyres, MonsterTyres, SmallBalloonTyres, TrackUnits, TruckTyres, OffRoadTruckTyres,
+        BargeTyres, OffRoadBargeTyres, BalloonTyres, StockForks, OffRoadForks, LongForks, StockSprings, OffRoadSprings, LongSprings,
+        TransferCase, HalfTrackBogies, FullTrack,
     ];
 
     /// <summary>
@@ -185,6 +180,11 @@ static partial class Components
         float steer = 1, float resistance = 1, float loss = 0) => new($"madbeep-tyres-{id}")
     {
         Name = name, Kind = Tyres, Width = width, Height = height, Weight = kg, Value = value, Mesh = mesh,
+        Details =
+        [
+            .. Changed("Steering lock", steer), .. Changed("Rolling resistance", resistance),
+            .. loss > 0 ? [Detail("Engine power cost", watts: loss * 1000)] : Array.Empty<ComponentDetail>(),
+        ],
         Apply = d => d with
         {
             Ground = ground ?? d.Ground,
@@ -202,6 +202,8 @@ static partial class Components
         new($"madbeep-suspension-{id}")
         {
             Name = name, Kind = Suspension, Width = width, Height = height, Weight = kg, Value = value, Mesh = Hydraulics,
+            // Against the stock one's.
+            Details = [.. Changed("Wheel travel", travel / 0.6f)],
             Apply = d => d with { Wheels = [.. d.Wheels.Select(w => w with { Travel = w.Travel * travel, Frequency = frequency ?? w.Frequency })] },
         };
 }

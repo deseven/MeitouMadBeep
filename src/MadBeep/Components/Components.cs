@@ -13,22 +13,20 @@ static partial class Components
     /// The kinds of slot.
     /// </summary>
     public const string Engine = "engine", Tyres = "tyres", Suspension = "suspension", Drive = "drive", Gear = "gear",
-        Propeller = "propeller", Rotor = "rotor", Armour = "armour", Frame = "frame", Cover = "cover", Gas = "gas", Steering = "steering",
+        Propeller = "propeller", Rotor = "rotor", Armour = "armour", Cover = "cover", Gas = "gas", Steering = "steering",
         Bay = "bay", Sidecar = "sidecar", Carriage = "carriage", Body = "body", Deck = "deck", Pylon = "pylon", Hold = "hold";
 
     /// <summary>
-    /// Where the debug menu's item picker lists the components: one category (the mod's name, not translated), and in it groups
-    /// named after the slots they serve, so that a slot's name in a vehicle's window leads to its parts. A component's group is its
-    /// kind's (<see cref="KindGroups"/>), an engine's its bay's (<see cref="EngineGroups"/>, by footprint).
+    /// Where the debug menu's item picker lists the components: one category (the mod's name, not translated), and in it groups.
+    /// The parts many vehicles share are in groups by what they are (<see cref="KindGroups"/>, the engines by their bay's size,
+    /// <see cref="EngineGroups"/>), named after the slots they go into; a part only one vehicle takes is in that vehicle's own group
+    /// (<see cref="VehicleGroups"/>).
     /// </summary>
     public const string PickerCategory = "MadBeep";
 
     static readonly Dictionary<string, string> KindGroups = new()
     {
-        [Tyres] = "Wheels", [Gear] = "Wheels", [Suspension] = "Suspension", [Drive] = "Drive", [Propeller] = "Propellers",
-        [Rotor] = "Rotors", [Armour] = "Armor", [Frame] = "Armor", [Sidecar] = "Sides", [Pylon] = "Sides", [Bay] = "Bays",
-        [Carriage] = "Bays", [Body] = "Bays", [Deck] = "Bays", [Hold] = "Bays", [Cover] = "Other parts", [Gas] = "Other parts",
-        [Steering] = "Other parts",
+        [Tyres] = "Wheels", [Suspension] = "Suspension", [Drive] = "Optional upgrades", [Propeller] = "Propellers", [Armour] = "Armor",
     };
 
     static readonly Dictionary<(int Width, int Height), string> EngineGroups = new()
@@ -38,10 +36,49 @@ static partial class Components
     };
 
     /// <summary>
+    /// The vehicles' own parts, each group named after its vehicle.
+    /// </summary>
+    static readonly Dictionary<string, string> VehicleGroups = new()
+    {
+        ["Rat"] = "Rat components", ["Geep"] = "Geep components", ["Puma"] = "Puma components", ["Mule"] = "Mule components",
+        ["Hog"] = "Hog components", ["Foxhound"] = "Foxhound components", ["Rickshaw"] = "Rickshaw components", ["Goby"] = "Goby components",
+        ["Cod"] = "Cod components", ["Dogfish"] = "Dogfish components", ["Fly"] = "Fly components", ["Firefly"] = "Firefly components",
+        ["Cicada"] = "Cicada components",
+    };
+
+    static Dictionary<string, string> Owners => field ??= new(
+    [
+        .. Own("Rat", RatBench, RatTrunk, RatTurret),
+        .. Own("Geep", Hardtop),
+        .. Own("Puma", PumaBenches, PumaRacks, PumaGunTub),
+        .. Own("Mule", CoveredBed, PassengerBox, GunPlatform),
+        .. Own("Hog", HalfTrackBogies, FullTrack, TroopCabin, GunDeck),
+        .. Own("Foxhound", BikeRoadTyres, KnobbyTyres, StockForks, OffRoadForks, LongForks, PassengerSidecar, GunSidecar, CargoSidecar),
+        .. Own("Rickshaw", PassengerSeat, CargoBox),
+        .. Own("Goby", GobyBench, GobyTrunk, GobyTurret),
+        .. Own("Cod", CodBenches, CodRacks, CodGunTub),
+        .. Own("Dogfish", CrewCabin, DeckCargo, TripleGunDeck, DeckBenches, TwinGunDeck),
+        .. Own("Fly", ScrapBlades, LongBlades),
+        .. Own("Firefly", BroadScrapBlades, BroadLongBlades, DoorGun, LashedCargo),
+        .. Own("Cicada", SideCells, TailFins),
+    ]);
+
+    static IEnumerable<KeyValuePair<string, string>> Own(string vehicle, params ComponentDefinition[] parts) =>
+        parts.Select(p => KeyValuePair.Create(p.Id, VehicleGroups[vehicle]));
+
+    /// <summary>
+    /// The vehicle whose own part <paramref name="component"/> is (its name, as the vehicle is called in English), or null for a shared one.
+    /// </summary>
+    public static string? Owner(ComponentDefinition component) =>
+        Owners.TryGetValue(component.Id, out var group) ? VehicleGroups.First(g => g.Value == group).Key : null;
+
+    /// <summary>
     /// The picker's group <paramref name="component"/> is listed in (not translated).
     /// </summary>
     public static string Group(ComponentDefinition component) =>
-        component.Kind == Engine ? EngineGroups[(component.Width, component.Height)] : KindGroups[component.Kind];
+        Owners.TryGetValue(component.Id, out var own) ? own
+        : component.Kind == Engine ? EngineGroups[(component.Width, component.Height)]
+        : KindGroups[component.Kind];
 
     /// <summary>
     /// The game's meshes the components lie on the ground as (and are drawn in their icons from) until they have meshes of their own.
@@ -52,5 +89,54 @@ static partial class Components
     /// <summary>
     /// Every shared component.
     /// </summary>
-    public static ComponentDefinition[] All => [.. Engines, .. Running, .. Fittings, .. Attachments];
+    public static ComponentDefinition[] All =>
+        [.. new[] { Engines, Running, Fittings, Attachments }.SelectMany(c => c).Select(c => c with { Description = Description(c) })];
+
+    /// <summary>
+    /// What the shared parts do, as their items' descriptions say (the vehicles that take one are in its tooltip: the framework's).
+    /// </summary>
+    static (ComponentDefinition Part, string Text)[] Descriptions => field ??=
+    [
+        (ScrapPlates, "Salvaged plates welded over the worst gaps: 20% more health."),
+        (ArmourPlates, "Bolted steel panels over the vital parts: 50% more health, and it takes a harder crash."),
+        (HeavyPlating, "Thick slabs over nearly everything: twice the health, and it takes a much harder crash. Only vehicles built for it carry it."),
+        (StockSprings, "The suspension a vehicle comes with."),
+        (OffRoadSprings, "Longer travel for rough ground: the vehicle rides higher and keeps its wheels down."),
+        (LongSprings, "The longest travel and the highest ride, for the roughest ground. Only the bigger vehicles take it."),
+        (TransferCase, "A transfer case and shafts that drive every wheel: a better hold on loose ground and slopes."),
+        (RoadTyres, "Plain tires for roads and hard ground."),
+        (TruckTyres, "Plain tires for roads and hard ground."),
+        (BargeTyres, "Plain tires for roads and hard ground."),
+        (OffRoadTyres, "Deep tread: far better on sand, ash and mud, a little less grip on hard floors, wider turns."),
+        (OffRoadTruckTyres, "Deep tread: far better on sand, ash and mud, a little less grip on hard floors, wider turns."),
+        (OffRoadBargeTyres, "Deep tread: far better on sand, ash and mud, a little less grip on hard floors, wider turns."),
+        (MonsterTyres, "Huge paddle tires that dig into anything loose and climb over a lot, but roll hard and turn wide."),
+        (SmallBalloonTyres, "Low-pressure tires that ride over sand and ash rather than through them, rolling a little harder."),
+        (BalloonTyres, "Low-pressure tires that ride over sand and ash rather than through them, rolling a little harder."),
+        (TrackUnits, "Track units in place of the wheels: they hold on any ground, but they are slow, hard to turn and take 30 kW of the engine's power."),
+        (StockScrew, "A plain propeller."),
+        (LargeStockScrew, "A plain propeller."),
+        (FastScrew, "A coarse pitch: faster, but the boat turns slower."),
+        (LargeFastScrew, "A coarse pitch: faster, but the boat turns slower."),
+        (TugScrew, "A big, slow propeller: the boat turns faster but is slower."),
+        (LargeTugScrew, "A big, slow propeller: the boat turns faster but is slower."),
+    ];
+
+    /// <summary>
+    /// A row of a part's tooltip: <paramref name="label"/> is translated, <paramref name="value"/> shown as given.
+    /// </summary>
+    static ComponentDetail Detail(string label, string value = "", float watts = 0) => new(label, value, watts);
+
+    /// <summary>
+    /// A factor as the change it makes, in whole percent ("+20%", "-15%").
+    /// </summary>
+    static string Change(float factor) =>
+        (MathF.Round((factor - 1) * 100) is var percent && percent > 0 ? "+" : "") + percent.ToString("0", System.Globalization.CultureInfo.InvariantCulture) + "%";
+
+    /// <summary>
+    /// The rows a factor gives: none when it changes nothing.
+    /// </summary>
+    static IEnumerable<ComponentDetail> Changed(string label, float factor) => MathF.Abs(factor - 1) < 0.005f ? [] : [Detail(label, Change(factor))];
+
+    static string Description(ComponentDefinition part) => Descriptions.FirstOrDefault(d => d.Part.Id == part.Id).Text ?? part.Description;
 }

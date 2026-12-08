@@ -6,7 +6,8 @@ for fenders, and a bow ramp (its own mesh, drawn turned about the hinge).
     KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python build_pelican.py -- <textures dir> <out dir> [--preview <png>] [--picture <png>]
 
 Drawn with boatkit (the game's building textures tiled, ambient occlusion and grime in the vertex colours). Writes madbeep_pelican_body.mesh,
-madbeep_pelican_ramp.mesh and madbeep_pelican.material.
+madbeep_pelican_ramp.mesh, the armour's madbeep_pelican_armour_scrap.mesh and madbeep_pelican_armour_plates.mesh (armourkit's scrap and plates
+tiers) and madbeep_pelican.material.
 
 Geometry is in the game's vehicle space (units of 10 cm; x across, y up, z forward, origin at the physics box's middle): the hull box is 44 by
 14 by 130, floating 9 deep, so the water is at y 2; the deck at y 7 inside the sides, x +-19, z +-62; the station's box spans x -20..20,
@@ -20,6 +21,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from blendkit import (OUT_DIR, PICTURE, PREVIEW, B, bake_vertex_ao, box, cylinder, export_tiled, hull, join, picture, placed, reset, torus, tube,
                       write_tiled_materials)
 from boatkit import fender, headlamp, materials, propeller, render, render_setup, show_tints, views
+import armourkit as ak  # noqa: E402
 
 HALF_X, HALF_Z, DECK, BOTTOM, WATER = 22.0, 65.0, 7.0, -7.0, 2.0
 SIDE_IN, SIDE_TOP = 19.0, 23.0
@@ -29,6 +31,8 @@ WALL_TOP, AWNING = 21.0, 31.0
 RAMP_W, RAMP_L = 30.0, 22.0
 # The bow posts' lamps (+-x, y, z of their glass): MadBeepMod's lights.
 LAMP = (20.5, 29.0, 64.4)
+# The ribs' outer face and the fenders' middles along the sides (the right side's 3 ahead, the left's 3 astern).
+RIB_OUT, FENDERS = HALF_X + 0.6, (-36.0, 4.0, 40.0)
 # The stack's end at the station's right back corner, pointing up and back (0, 1, -0.6): MadBeepMod's outlet.
 EXHAUST_END = (16.0, 38.0, -62.4)
 
@@ -70,7 +74,7 @@ def build_sides(m):
         add(box(f"bow{side}", (bx0, DECK - 0.45, HALF_Z - 3), (bx1, SIDE_TOP + 4, HALF_Z + 0.1), m["plating"], 0.4))
         add(tube(f"lamp_stalk{side}", [(side * lx, SIDE_TOP + 4, HALF_Z - 1.5), (side * lx, ly, HALF_Z - 1.5)], 0.3, m["dark"]))
         headlamp(add, f"lamp{side}", (side * lx, ly, lz), m, radius=1.3)
-        for i, z in enumerate((-36.0, 4.0, 40.0)):
+        for i, z in enumerate(FENDERS):
             fender(add, f"fender{side}{i}", (side * (HALF_X + 1.6), 6.0, z + side * 3), m, radius=2.6)
     for name, side, z0, z1, y0, y1, mat in (("patch_a", 1, -20.0, -6.0, 9.0, 19.0, "rust"), ("patch_b", 1, 22.0, 31.0, 12.0, 21.0, "red"),
                                             ("patch_c", -1, -44.0, -34.0, 10.0, 20.0, "red"), ("patch_d", -1, 8.0, 22.0, 8.0, 16.0, "rust"),
@@ -144,6 +148,48 @@ def build_ramp(m):
     return parts
 
 
+def build_armour(m, tier):
+    """The armour of tier (armourkit) on the outsides of the sides above the water line, standing on their ribs, and round the station:
+    the scrap plates are odd sheets on parts of both sides between the fenders, on the transom's left and under the station's right slit;
+    the armour plates are a band along each side from the fenders' ropes to under the cap with panels between the fenders under it, the
+    transom, and the station's front wall either side of its doorway with a slit over each of its own."""
+    parts = []
+    add = parts.append
+    # The sides' outer face (the ribs stand 0.6 proud of it): the plates stand just off the ribs, on stand-offs off the side between them.
+    gap = RIB_OUT - HALF_X + ak.GAP
+    bays = [-HALF_Z + 8 + 14.5 * i + 7.25 for i in range(7)] + [55.0]
+
+    def side_panel(side, name, z0, z1, y0, y1):
+        x = side * HALF_X
+        held = [(x, y, z) for z in bays if z0 + 0.8 < z < z1 - 0.8 for y in (y0 + 1.2, y1 - 1.2)]
+        # Sections a rib's pitch long: the armour plates' default would pass a mesh's 16-bit indices in bolts alone.
+        ak.panel(add, m, tier, f"{name}{side}", ak.rect("x", x, (y0, z0), (y1, z1)), "+x" if side > 0 else "-x", gap=gap, brackets=held or None,
+                 seams=14.5)
+
+    (x0, y0, z0), (x1, y1, z1) = STATION
+    if tier == "scrap":
+        for side, z0_, z1_, lo, hi in ((1, -60.0, -40.0, 5.0, 16.0), (1, -26.0, -4.0, 9.0, 21.0), (1, 14.0, 34.0, 6.0, 18.0),
+                                       (-1, -30.0, -8.0, 6.0, 17.0), (-1, 8.0, 28.0, 11.0, 21.0), (-1, 44.0, 58.0, 5.0, 15.0)):
+            side_panel(side, f"side{int(z0_)}_", z0_, z1_, lo, hi)
+        ak.panel(add, m, tier, "transom", ak.rect("z", -HALF_Z, (-20.0, 8.0), (-6.0, 18.0)), "-z")
+        ak.panel(add, m, tier, "station", ak.rect("z", z1, (6.0, DECK + 0.5), (17.0, 15.0)), "+z")
+        return parts
+    for side in (-1, 1):
+        # The band from over the fenders' ropes to under the cap, the length of the side.
+        side_panel(side, "band", -HALF_Z + 0.5, HALF_Z - 0.5, 13.3, SIDE_TOP - 0.4)
+        # Under it, between the fenders (each 3.6 round its middle), short of the forefoot's rake.
+        ends = [-HALF_Z + 0.5] + [e for z in FENDERS for e in (z + side * 3 - 4.0, z + side * 3 + 4.0)] + [HALF_Z - 5.0]
+        for i in range(0, len(ends), 2):
+            side_panel(side, f"low{i}_", ends[i], ends[i + 1], 4.6, 12.9)
+        # The station's front wall either side of its doorway, a slit over each of its own.
+        xa, xb = sorted((side * 5.6, side * (SIDE_IN - 0.4)))
+        ak.panel(add, m, tier, f"station{side}", ak.rect("z", z1, (xa, DECK + 0.4), (xb, WALL_TOP - 0.4)), "+z",
+                 slit=((side * 12.5, WALL_TOP - 4.3, z1), 7.0))
+    # The transom, its ends over the sides' bands.
+    ak.panel(add, m, tier, "transom", ak.rect("z", -HALF_Z, (-RIB_OUT - 0.65, DECK), (RIB_OUT + 0.65, SIDE_TOP - 0.4)), "-z")
+    return parts
+
+
 def grime(p):
     """The dirt on the craft (a vertex colour factor, 1 clean): darker at and under the water line."""
     return 0.68 + 0.32 * max(0.0, min(1.0, (p[1] - WATER + 1) / 6))
@@ -154,10 +200,12 @@ def main():
     os.makedirs(OUT_DIR, exist_ok=True)
     prefix = "MadBeepPelican"
     m = materials()
+    m.update(ak.materials())
     body = join("body", build_hull(m) + build_sides(m) + build_station(m))
     ramp = join("ramp", build_ramp(m))
+    armour = {tier: join(f"armour_{tier}", build_armour(m, tier)) for tier in ("scrap", "plates")}
     used = []
-    for ob, name, dirt in ((body, "body", grime), (ramp, "ramp", None)):
+    for ob, name, dirt in ((body, "body", grime), (ramp, "ramp", None), *((ob, f"armour_{tier}", grime) for tier, ob in armour.items())):
         bake_vertex_ao(ob)
         used += export_tiled(ob, prefix, os.path.join(OUT_DIR, f"madbeep_pelican_{name}.mesh"), dirt)
     write_tiled_materials(os.path.join(OUT_DIR, "madbeep_pelican.material"), prefix, used, OUT_DIR)
@@ -171,8 +219,13 @@ def main():
         ramp.location = B((0, DECK, HALF_Z))
         ramp.rotation_euler = (-1.5708, 0, 3.1416)
         cam = render_setup(WATER)
-        render(cam, PREVIEW, views(3.4), target=(0, 10, 0))
-        render(cam, PREVIEW, [("-station", (-30, 70, -20))], target=(0, 14, -55))
+        # Bare, then with each tier of armour.
+        for label, shown in (("", None), ("-scrap", "scrap"), ("-plates", "plates")):
+            for tier, ob in armour.items():
+                ob.hide_render = tier != shown
+            path = PREVIEW.replace(".png", label + ".png")
+            render(cam, path, views(3.4), target=(0, 10, 0))
+            render(cam, path, [("-station", (-30, 70, -20))], target=(0, 14, -55))
 
 
 main()

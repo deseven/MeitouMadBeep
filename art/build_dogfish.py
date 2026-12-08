@@ -8,7 +8,8 @@ Two attachment points: the main deck aft and the forecastle.
 Drawn with boatkit (the game's building textures tiled, ambient occlusion and grime in the vertex colours). Writes madbeep_dogfish_body.mesh,
 the aft point's madbeep_dogfish_aft_cabin.mesh (a crew cabin of ten seats), madbeep_dogfish_aft_cargo.mesh (crates and drums under a derrick)
 and madbeep_dogfish_aft_turrets.mesh (three gun tubs: one each side, one at the stern), the fore point's madbeep_dogfish_fore_seats.mesh (two
-benches of three) and madbeep_dogfish_fore_turrets.mesh (two gun tubs, the rear one on a bandstand), and madbeep_dogfish.material.
+benches of three) and madbeep_dogfish_fore_turrets.mesh (two gun tubs, the rear one on a bandstand), the armour's
+madbeep_dogfish_armour_scrap.mesh and madbeep_dogfish_armour_plates.mesh (armourkit's two lighter tiers), and madbeep_dogfish.material.
 
 Geometry is in the game's vehicle space (units of 10 cm; x across, y up, z forward, origin at the physics box's middle): the box is 50 by
 24 by 220, floating 14 deep, so the water is at y 2. The main deck's top is at DECK, the forecastle's and the bridge's floor at FC, from
@@ -25,6 +26,7 @@ from blendkit import (OUT_DIR, PICTURE, PREVIEW, bake_vertex_ao, box, cylinder, 
                       write_tiled_materials)
 from boatkit import (Hull, bench, crate, ease, fender, headlamp, house, lantern, materials, propeller, rails, render, render_setup, show_tints,
                      stool, turret_tub, views)
+import armourkit as ak  # noqa: E402
 
 STERN, BOW, BOTTOM, WATER = -110.0, 110.0, -12.0, 2.0
 DECK, FC, BREAK = 11.5, 18.6, 40.0
@@ -324,6 +326,59 @@ def build_fore_turrets(m):
     return parts
 
 
+def belt(add, m, tier, name, side, z0, z1, y0, y1, gap):
+    """A plate of tier on the hull's side (1 or -1) from z0 to z1 and y0 to y1, on stand-offs about every 10 along it, clear of the strake."""
+    outline = [(side * HULL.side(z, y), y, z) for z, y in ((z0, y0), (z1, y0), (z1, y1), (z0, y1))]
+    n = max(1, round((z1 - z0) / 10))
+    zs = [z0 + 1.5 + (z1 - z0 - 3.0) * i / n for i in range(n + 1)]
+    brackets = [(side * HULL.side(z, y), y, z) for z in zs for y in (y0 + 1.2, y1 - 1.0)]
+    ak.panel(add, m, tier, name, outline, "+x" if side > 0 else "-x", gap=gap, brackets=brackets, seams=21.0)
+
+
+def build_armour(m, tier):
+    """The armour of tier (armourkit), clear of the main deck aft and the forecastle (their attachments' places), the wings and the
+    doors: the scrap plates are odd sheets over the wheelhouse's front up to half its windows, over its right side's lower part and the
+    left side of the bridge's base, and on stand-offs over two stretches of the hull's sides amidships; the armour plates cover the
+    wheelhouse's front and sides whole (a slit over each window, the side's back part over the life ring only from its windows up), the
+    bridge base's sides between the wings' braces, and a belt on stand-offs along both sides of the hull from the water line to the
+    sheer, between the fenders, from the stern's taper to under the forecastle's ports."""
+    parts = []
+    add = parts.append
+    x0, x1, z0, z1 = BRIDGE
+    mid = (SILL + HEAD) / 2
+    top = BRIDGE_TOP - 0.06
+    # The hull's sides on stand-offs over the strake and the patches: 0.9 off the plating, between the fenders.
+    gap = 0.9
+    if tier == "scrap":
+        belt(add, m, tier, "belt_r", 1, -74.0, -36.0, 4.0, 11.6, gap)
+        belt(add, m, tier, "belt_l", -1, -24.0, 14.0, 3.0, 11.2, gap)
+        ak.panel(add, m, tier, "front", ak.rect("z", z1, (-12.5, FC + 1.0), (12.5, mid)), "+z")
+        ak.panel(add, m, tier, "side_r", ak.rect("x", x1, (FC + 0.1, 21.0), (SILL + 2.0, 39.4)), "+x")
+        ak.panel(add, m, tier, "base_l", ak.rect("x", x0, (DECK + 0.3, 8.6), (FC - 0.8, 21.2)), "-x")
+        return parts
+    for side in (-1, 1):
+        s = "rl"[side > 0]
+        # Aft, where the hull narrows to the stern, in short facets; then the straight run, the bridge and the forecastle under its ports.
+        for i, (a, b) in enumerate(((-105.0, -98.0), (-98.0, -91.0), (-91.0, -84.5))):
+            belt(add, m, tier, f"belt_aft{s}{i}", side, a, b, 3.0, 12.0, gap)
+        belt(add, m, tier, f"belt_a{s}", side, -75.5, -34.5, 3.0, 12.0, gap)
+        belt(add, m, tier, f"belt_b{s}", side, -25.5, 15.5, 3.0, 12.0, gap)
+        belt(add, m, tier, f"belt_c{s}", side, 24.5, 38.0, 3.0, 12.0, gap)
+        for i, (a, b) in enumerate(((40.0, 52.0), (52.0, 64.0), (64.0, 76.0))):
+            belt(add, m, tier, f"belt_fc{s}{i}", side, a, b, 3.0, 13.6, gap)
+        # The wheelhouse's side ahead of the life ring and clear of the wing rail's post, slit over its windows; behind, from the windows up.
+        x, out = side * x1, "+x" if side > 0 else "-x"
+        ak.panel(add, m, tier, f"side{s}", ak.rect("x", x, (FC + 0.1, 20.8), (top, 39.6)), out, slit=((x, mid, 30.2), 6.0))
+        ak.panel(add, m, tier, f"side_back{s}", ak.rect("x", x, (26.6, 8.4), (top, 20.6)), out, slit=((x, mid, 14.5), 3.0))
+        # The base's sides under the wing, between its braces.
+        for i, (a, b) in enumerate(((8.4, 21.4), (22.6, 35.4), (36.6, 39.8))):
+            ak.panel(add, m, tier, f"base{s}{i}", ak.rect("x", x, (DECK + 0.2, a), (FC - 0.8, b)), out)
+    # The front under the roof's overhang, a panel and a slit to each of its three windows.
+    for i, (a, b) in enumerate(((-13.9, -4.75), (-4.65, 4.65), (4.75, 13.9))):
+        ak.panel(add, m, tier, f"front{i}", ak.rect("z", z1, (a, FC + 0.1), (b, top)), "+z", slit=(((a + b) / 2, mid, z1), 4.0))
+    return parts
+
+
 def grime(p):
     """The dirt on the ship (a vertex colour factor, 1 clean): darker at and under the water line."""
     return 0.66 + 0.34 * max(0.0, min(1.0, (p[1] - WATER + 1) / 7))
@@ -334,8 +389,10 @@ def main():
     os.makedirs(OUT_DIR, exist_ok=True)
     prefix = "MadBeepDogfish"
     m = materials()
+    m.update(ak.materials())
     builds = (("body", build_body), ("aft_cabin", build_aft_cabin), ("aft_cargo", build_aft_cargo), ("aft_turrets", build_aft_turrets),
-              ("fore_seats", build_fore_seats), ("fore_turrets", build_fore_turrets))
+              ("fore_seats", build_fore_seats), ("fore_turrets", build_fore_turrets), ("armour_scrap", lambda m: build_armour(m, "scrap")),
+              ("armour_plates", lambda m: build_armour(m, "plates")))
     used, objects = [], {}
     for name, build in builds:
         ob = objects[name] = join(name, build(m))
@@ -360,6 +417,10 @@ def main():
         for suffix, names in (("-a", ("aft_cabin", "fore_seats")), ("-b", ("aft_cargo", "fore_turrets")), ("-c", ("aft_turrets",))):
             show(names)
             render(cam, PREVIEW, [(suffix, (120, 110, 150)), (suffix + "-rear", (-110, 100, -190))], target=(0, 18, 0))
+        # The armour: the scrap plates alone; the armour plates with the gun tubs fore and aft, to show them clear.
+        for suffix, names in (("-scrap", ("armour_scrap",)), ("-plates", ("armour_plates", "aft_turrets", "fore_turrets"))):
+            show(names)
+            render(cam, PREVIEW, [(suffix + s, eye) for s, eye in views(5.6)], target=(0, 18, 0))
 
 
 main()

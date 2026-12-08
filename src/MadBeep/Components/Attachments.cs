@@ -11,20 +11,27 @@ namespace MadBeep;
 static partial class Components
 {
     /// <summary>
-    /// A small bay, 8 by 6 cells (a buggy's, a skiff's foredeck).
+    /// The Rat's bay behind its seats and the Goby's ahead of its console, 8 by 6 cells: a bench, a trunk or a turret, each the
+    /// vehicle's own.
     /// </summary>
     public static readonly ComponentDefinition
-        BenchSeat = Kit(Bay, "bench", "Small bench seat", 8, 6, 40, 400, Materials, seats: 2),
-        Trunk = Kit(Bay, "trunk", "Small trunk", 8, 6, 40, 500, Chest, storage: new InventoryDefinition(20, 20) { Stacks = false }),
-        TurretMount = Kit(Bay, "turret", "Small turret mount", 8, 6, 50, 2500, Bars, turrets: 1);
+        RatBench = Kit(Bay, "bench", "Rat bench seat", 8, 6, 40, 400, Materials, seats: 2),
+        RatTrunk = Kit(Bay, "trunk", "Rat trunk", 8, 6, 40, 500, Chest, storage: new InventoryDefinition(20, 20) { Stacks = false }),
+        RatTurret = Kit(Bay, "turret", "Rat turret mount", 8, 6, 50, 2500, Bars, turrets: 1),
+        GobyBench = Kit(Bay, "goby-bench", "Goby bench seat", 8, 6, 40, 400, Materials, seats: 2),
+        GobyTrunk = Kit(Bay, "goby-trunk", "Goby cargo crates", 8, 6, 40, 500, Chest, storage: new InventoryDefinition(20, 20) { Stacks = false }),
+        GobyTurret = Kit(Bay, "goby-turret", "Goby turret mount", 8, 6, 50, 2500, Bars, turrets: 1);
 
     /// <summary>
-    /// A pickup's bed or a work boat's bow, 10 by 8 cells.
+    /// The Puma's bed and the Cod's bow, 10 by 8 cells: benches, cargo racks or a gun tub, each the vehicle's own.
     /// </summary>
     public static readonly ComponentDefinition
-        BenchSeats = Kit(Bay, "benches", "Bench seats", 10, 8, 80, 800, Materials, seats: 4),
-        CargoRacks = Kit(Bay, "racks", "Cargo racks", 10, 8, 100, 900, Bars, storage: new InventoryDefinition(20, 20)),
-        GunTub = Kit(Bay, "guntub", "Gun tub", 10, 8, 90, 3000, Plating, turrets: 1);
+        PumaBenches = Kit(Bay, "benches", "Puma bench seats", 10, 8, 80, 800, Materials, seats: 4),
+        PumaRacks = Kit(Bay, "racks", "Puma cargo racks", 10, 8, 100, 900, Bars, storage: new InventoryDefinition(20, 20)),
+        PumaGunTub = Kit(Bay, "guntub", "Puma gun pedestal", 10, 8, 90, 3000, Plating, turrets: 1),
+        CodBenches = Kit(Bay, "cod-benches", "Cod thwarts", 10, 8, 80, 800, Materials, seats: 4),
+        CodRacks = Kit(Bay, "cod-racks", "Cod cargo net", 10, 8, 100, 900, Bars, storage: new InventoryDefinition(20, 20)),
+        CodGunTub = Kit(Bay, "cod-guntub", "Cod gun pedestal", 10, 8, 90, 3000, Plating, turrets: 1);
 
     /// <summary>
     /// A motorcycle's sidecars, 8 by 6 cells, each on a chassis with a third wheel: a tub for a passenger, an armoured tub with a
@@ -82,7 +89,8 @@ static partial class Components
 
     static ComponentDefinition[] Attachments =>
     [
-        BenchSeat, Trunk, TurretMount, BenchSeats, CargoRacks, GunTub, PassengerSidecar, GunSidecar, CargoSidecar, PassengerSeat, CargoBox,
+        RatBench, RatTrunk, RatTurret, GobyBench, GobyTrunk, GobyTurret, PumaBenches, PumaRacks, PumaGunTub, CodBenches, CodRacks, CodGunTub,
+        PassengerSidecar, GunSidecar, CargoSidecar, PassengerSeat, CargoBox,
         CoveredBed, PassengerBox, GunPlatform, TroopCabin, GunDeck, CrewCabin, DeckCargo, TripleGunDeck, DeckBenches, TwinGunDeck, DoorGun,
         LashedCargo,
     ];
@@ -95,6 +103,7 @@ static partial class Components
         int turrets = 0, bool held = false, InventoryDefinition? storage = null) => new($"madbeep-{kind}-{id}")
     {
         Name = name, Kind = kind, Width = width, Height = height, Weight = kg, Value = value, Mesh = mesh, Inventory = storage,
+        Details = held ? [Detail("Riders out of reach")] : [],
         Seats =
         [
             .. Enumerable.Range(0, seats + turrets).Select(i =>

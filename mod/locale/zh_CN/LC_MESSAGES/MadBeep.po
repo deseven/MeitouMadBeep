@@ -3,22 +3,40 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: zh_CN\n"
 
+msgid "A big, slow propeller: the boat turns faster but is slower."
+msgstr "大而慢的螺旋桨：船转向更快，但航速更慢。"
+
+msgid "A coarse pitch: faster, but the boat turns slower."
+msgstr "大螺距：更快，但船转向更慢。"
+
+msgid "A plain propeller."
+msgstr "普通的螺旋桨。"
+
+msgid "A transfer case and shafts that drive every wheel: a better hold on loose ground and slopes."
+msgstr "驱动所有车轮的分动箱和传动轴：在松软地面和坡道上抓地更好。"
+
+msgid "AWD kit"
+msgstr "全轮驱动套件"
+
 msgid "Aft bay"
 msgstr "后货舱"
+
+msgid "Air drag"
+msgstr "空气阻力"
+
+msgid "All wheels driven"
+msgstr "全轮驱动"
 
 msgid "Armor"
 msgstr "装甲"
 
-msgid "Armor plates"
-msgstr "装甲板"
+msgid "Armor plates kit"
+msgstr "装甲板套件"
 
 msgid "Bandstand gunner"
 msgstr "炮手 平台"
 
 msgid "Bay"
-msgstr "货舱"
-
-msgid "Bays"
 msgstr "货舱"
 
 msgid "Bed front left"
@@ -60,9 +78,6 @@ msgstr "长椅 中间"
 msgid "Bench right"
 msgstr "长椅 右侧"
 
-msgid "Bench seats"
-msgstr "双排长椅"
-
 msgid "Big-block V8"
 msgstr ""
 
@@ -80,6 +95,9 @@ msgstr ""
 
 msgid "Blown six"
 msgstr ""
+
+msgid "Bolted steel panels over the vital parts: 50% more health, and it takes a harder crash."
+msgstr "螺栓固定在要害部位的钢板：生命值提高50%，能承受更猛烈的撞击。"
 
 msgid "Bow gunner"
 msgstr "炮手 船头"
@@ -123,14 +141,14 @@ msgstr "船舱 5 右侧"
 msgid "Cargo bay"
 msgstr "货舱"
 
-msgid "Cargo racks"
-msgstr "货架"
-
 msgid "Cart"
 msgstr "卡特"
 
 msgid "Cicada"
 msgstr "蝉"
+
+msgid "Cicada components"
+msgstr "蝉部件"
 
 msgid "Cicada gas cells"
 msgstr "蝉气囊"
@@ -144,11 +162,32 @@ msgstr "副驾驶"
 msgid "Cod"
 msgstr "科德"
 
+msgid "Cod cargo net"
+msgstr "科德货网"
+
+msgid "Cod components"
+msgstr "科德部件"
+
+msgid "Cod gun pedestal"
+msgstr "科德弩炮底座"
+
+msgid "Cod thwarts"
+msgstr "科德划手座"
+
 msgid "Coxswain"
 msgstr "掌舵手"
 
+msgid "Crash tolerance"
+msgstr "碰撞耐受"
+
+msgid "Deep tread: far better on sand, ash and mud, a little less grip on hard floors, wider turns."
+msgstr "深花纹：在沙地、灰烬和泥地上好得多，在硬地上抓地力略差，转弯半径更大。"
+
 msgid "Dogfish"
 msgstr "多格菲什"
+
+msgid "Dogfish components"
+msgstr "多格菲什部件"
 
 msgid "Dogfish crew cabin"
 msgstr "多格菲什乘员舱"
@@ -171,20 +210,11 @@ msgstr "驱动"
 msgid "Driver"
 msgstr "驾驶员"
 
+msgid "Driver out of reach"
+msgstr "驾驶员受保护"
+
 msgid "Dromedary"
 msgstr "德罗梅达里"
-
-msgid "Dromedary balloon tires"
-msgstr "德罗梅达里低压宽胎"
-
-msgid "Dromedary heavy-duty springs"
-msgstr "德罗梅达里重型弹簧"
-
-msgid "Dromedary springs"
-msgstr "德罗梅达里弹簧"
-
-msgid "Dromedary tires"
-msgstr "德罗梅达里轮胎"
 
 msgid "Dugong"
 msgstr "儒艮"
@@ -192,14 +222,17 @@ msgstr "儒艮"
 msgid "Engine"
 msgstr "发动机"
 
-msgid "Fast screw"
-msgstr "高速螺旋桨"
+msgid "Engine power cost"
+msgstr "发动机功率消耗"
 
 msgid "Firefly"
 msgstr "法尔弗莱"
 
 msgid "Firefly cargo net"
 msgstr "法尔弗莱货网"
+
+msgid "Firefly components"
+msgstr "法尔弗莱部件"
 
 msgid "Firefly door gun"
 msgstr "法尔弗莱舱门弩炮"
@@ -219,8 +252,8 @@ msgstr ""
 msgid "Fly"
 msgstr "弗莱"
 
-msgid "Fly frame bracing"
-msgstr "弗莱机架加固"
+msgid "Fly components"
+msgstr "弗莱部件"
 
 msgid "Fly long blades"
 msgstr "弗莱长桨叶"
@@ -236,6 +269,9 @@ msgstr "猎狐犬"
 
 msgid "Foxhound cargo sidecar"
 msgstr "猎狐犬载货边车"
+
+msgid "Foxhound components"
+msgstr "猎狐犬部件"
 
 msgid "Foxhound gun sidecar"
 msgstr "猎狐犬武装边车"
@@ -273,32 +309,47 @@ msgstr "气囊"
 msgid "Geep"
 msgstr "吉普"
 
+msgid "Geep components"
+msgstr "吉普部件"
+
 msgid "Geep hardtop"
 msgstr "吉普硬顶"
-
-msgid "Geep scrap plates"
-msgstr "吉普废铁装甲板"
 
 msgid "Goby"
 msgstr "戈比"
 
-msgid "Gun tub"
-msgstr "弩炮座"
+msgid "Goby bench seat"
+msgstr "戈比长椅座位"
+
+msgid "Goby cargo crates"
+msgstr "戈比货箱"
+
+msgid "Goby components"
+msgstr "戈比部件"
+
+msgid "Goby turret mount"
+msgstr "戈比炮塔支座"
 
 msgid "Gunner"
 msgstr "炮手"
 
+msgid "Health"
+msgstr "耐久"
+
 msgid "Heavy engines"
 msgstr "重型发动机"
 
-msgid "Heavy plating"
-msgstr "重型装甲板"
+msgid "Heavy plating kit"
+msgstr "重型装甲板套件"
 
 msgid "Helmsman"
 msgstr "舵手"
 
 msgid "Hog"
 msgstr "霍格"
+
+msgid "Hog components"
+msgstr "霍格部件"
 
 msgid "Hog full track"
 msgstr "霍格全履带"
@@ -312,20 +363,29 @@ msgstr "霍格半履带"
 msgid "Hog troop cabin"
 msgstr "霍格运兵舱"
 
+msgid "Huge paddle tires that dig into anything loose and climb over a lot, but roll hard and turn wide."
+msgstr "巨大的桨叶轮胎，能咬入任何松软地面并翻越许多障碍，但滚动阻力大，转弯半径大。"
+
 msgid "Kayak"
 msgstr "皮划艇"
 
-msgid "Large fast screw"
+msgid "Large balloon tires"
+msgstr "大型低压宽胎"
+
+msgid "Large fast propeller"
 msgstr "大型高速螺旋桨"
 
-msgid "Large stock screw"
+msgid "Large off-road tires"
+msgstr "大型越野轮胎"
+
+msgid "Large road tires"
+msgstr "大型公路轮胎"
+
+msgid "Large stock propeller"
 msgstr "大型标准螺旋桨"
 
-msgid "Large tug screw"
+msgid "Large tug propeller"
 msgstr "大型拖船螺旋桨"
-
-msgid "Leaf springs"
-msgstr "钢板弹簧"
 
 msgid "Left gunner"
 msgstr "炮手 左侧"
@@ -333,11 +393,17 @@ msgstr "炮手 左侧"
 msgid "Left side"
 msgstr "左侧"
 
+msgid "Lift"
+msgstr "升力"
+
+msgid "Lifted suspension"
+msgstr "升高悬挂"
+
 msgid "Light engines"
 msgstr "轻型发动机"
 
-msgid "Long-travel springs"
-msgstr "长行程弹簧"
+msgid "Longer travel for rough ground: the vehicle rides higher and keeps its wheels down."
+msgstr "为崎岖地面加长行程：车身更高，车轮更能贴地。"
 
 msgid "Lookout left"
 msgstr "瞭望位 左侧"
@@ -345,11 +411,20 @@ msgstr "瞭望位 左侧"
 msgid "Lookout right"
 msgstr "瞭望位 右侧"
 
+msgid "Low-pressure tires that ride over sand and ash rather than through them, rolling a little harder."
+msgstr "低压轮胎，从沙地和灰烬上驶过而不是陷进去，滚动阻力略大。"
+
 msgid "Marine diesel"
 msgstr ""
 
 msgid "Medium engines"
 msgstr "中型发动机"
+
+msgid "Medium off-road tires"
+msgstr "中型越野轮胎"
+
+msgid "Medium road tires"
+msgstr "中型公路轮胎"
 
 msgid "Middle"
 msgstr "中间"
@@ -357,11 +432,11 @@ msgstr "中间"
 msgid "Middle gunner"
 msgstr "炮手 中间"
 
-msgid "Monster tires"
-msgstr "怪兽轮胎"
-
 msgid "Mule"
 msgstr "缪尔"
+
+msgid "Mule components"
+msgstr "缪尔部件"
 
 msgid "Mule covered bed"
 msgstr "缪尔篷布货斗"
@@ -369,29 +444,17 @@ msgstr "缪尔篷布货斗"
 msgid "Mule gun platform"
 msgstr "缪尔炮台"
 
-msgid "Mule off-road tires"
-msgstr "缪尔越野轮胎"
-
 msgid "Mule passenger box"
 msgstr "缪尔乘客车厢"
-
-msgid "Mule tires"
-msgstr "缪尔轮胎"
 
 msgid "Navigator"
 msgstr "领航员"
 
-msgid "Off-road leaf springs"
-msgstr "越野钢板弹簧"
+msgid "Off-road suspension"
+msgstr "越野悬挂"
 
-msgid "Off-road springs"
-msgstr "越野弹簧"
-
-msgid "Off-road tires"
-msgstr "越野轮胎"
-
-msgid "Other parts"
-msgstr "其他部件"
+msgid "Optional upgrades"
+msgstr "可选升级"
 
 msgid "Paddler"
 msgstr "划桨手"
@@ -404,6 +467,9 @@ msgstr "佩利坎"
 
 msgid "Pilot"
 msgstr "飞行员"
+
+msgid "Plain tires for roads and hard ground."
+msgstr "适合公路和硬地的普通轮胎。"
 
 msgid "Propeller"
 msgstr "螺旋桨"
@@ -426,6 +492,18 @@ msgstr "拉: 右前"
 msgid "Puma"
 msgstr "普马"
 
+msgid "Puma bench seats"
+msgstr "普马双排长椅"
+
+msgid "Puma cargo racks"
+msgstr "普马货架"
+
+msgid "Puma components"
+msgstr "普马部件"
+
+msgid "Puma gun pedestal"
+msgstr "普马弩炮底座"
+
 msgid "Pump diesel"
 msgstr ""
 
@@ -434,6 +512,18 @@ msgstr "推"
 
 msgid "Rat"
 msgstr "拉特"
+
+msgid "Rat bench seat"
+msgstr "拉特长椅座位"
+
+msgid "Rat components"
+msgstr "拉特部件"
+
+msgid "Rat trunk"
+msgstr "拉特后备箱"
+
+msgid "Rat turret mount"
+msgstr "拉特炮塔支座"
 
 msgid "Rattler single"
 msgstr ""
@@ -456,11 +546,17 @@ msgstr "黄包车"
 msgid "Rickshaw cargo box"
 msgstr "黄包车货箱"
 
+msgid "Rickshaw components"
+msgstr "黄包车部件"
+
 msgid "Rickshaw passenger seat"
 msgstr "黄包车乘客座椅"
 
 msgid "Rider"
 msgstr "骑手"
+
+msgid "Riders out of reach"
+msgstr "乘员受保护"
 
 msgid "Right gunner"
 msgstr "炮手 右侧"
@@ -468,8 +564,8 @@ msgstr "炮手 右侧"
 msgid "Right side"
 msgstr "右侧"
 
-msgid "Road tires"
-msgstr "公路轮胎"
+msgid "Rolling resistance"
+msgstr "滚动阻力"
 
 msgid "Roof"
 msgstr "车顶"
@@ -477,8 +573,8 @@ msgstr "车顶"
 msgid "Rotor"
 msgstr "旋翼"
 
-msgid "Rotors"
-msgstr "旋翼"
+msgid "Rotor diameter"
+msgstr "旋翼直径"
 
 msgid "Row 1 left"
 msgstr "第1排 左侧"
@@ -510,6 +606,9 @@ msgstr "第5排 左侧"
 msgid "Row 5 right"
 msgstr "第5排 右侧"
 
+msgid "Salvaged plates welded over the worst gaps: 20% more health."
+msgstr "焊在最大破洞上的回收钢板：生命值提高20%。"
+
 msgid "Salvaged six"
 msgstr ""
 
@@ -525,6 +624,9 @@ msgstr ""
 msgid "Scrap inline-four"
 msgstr ""
 
+msgid "Scrap plates kit"
+msgstr "废铁装甲板套件"
+
 msgid "Second engine"
 msgstr "第二引擎"
 
@@ -534,26 +636,35 @@ msgstr ""
 msgid "Side"
 msgstr "侧面"
 
-msgid "Sides"
-msgstr "侧面"
+msgid "Small balloon tires"
+msgstr "小型低压宽胎"
 
-msgid "Small bench seat"
-msgstr "小长椅座位"
+msgid "Small fast propeller"
+msgstr "小型高速螺旋桨"
 
-msgid "Small trunk"
-msgstr "小后备箱"
+msgid "Small monster tires"
+msgstr "小型怪兽轮胎"
 
-msgid "Small turret mount"
-msgstr "小炮塔支座"
+msgid "Small off-road tires"
+msgstr "小型越野轮胎"
+
+msgid "Small road tires"
+msgstr "小型公路轮胎"
+
+msgid "Small stock propeller"
+msgstr "小型标准螺旋桨"
+
+msgid "Small tug propeller"
+msgstr "小型拖船螺旋桨"
+
+msgid "Steering lock"
+msgstr "转向角"
 
 msgid "Stern gunner"
 msgstr "炮手 船尾"
 
-msgid "Stock screw"
-msgstr "原装螺旋桨"
-
-msgid "Stock springs"
-msgstr "标准弹簧"
+msgid "Stock suspension"
+msgstr "标准悬挂"
 
 msgid "Suspension"
 msgstr "悬挂"
@@ -563,6 +674,18 @@ msgstr "尾部"
 
 msgid "Tank V12 diesel"
 msgstr ""
+
+msgid "The longest travel and the highest ride, for the roughest ground. Only the bigger vehicles take it."
+msgstr "最长的行程和最高的车身，适合最崎岖的地面。只有较大的载具可以安装。"
+
+msgid "The suspension a vehicle comes with."
+msgstr "载具出厂自带的悬挂。"
+
+msgid "Thick slabs over nearly everything: twice the health, and it takes a much harder crash. Only vehicles built for it carry it."
+msgstr "几乎覆盖全身的厚重装甲：生命值翻倍，能承受猛烈得多的撞击。只有专门设计的载具才能装备。"
+
+msgid "This part is not compatible with this vehicle."
+msgstr "此部件与该载具不兼容。"
 
 msgid "Thumper single"
 msgstr ""
@@ -576,23 +699,26 @@ msgstr "划手座 右侧"
 msgid "Tidewater V8"
 msgstr ""
 
-msgid "Track units"
-msgstr "履带单元"
+msgid "Track units in place of the wheels: they hold on any ground, but they are slow, hard to turn and take 30 kW of the engine's power."
+msgstr "用履带单元代替车轮：在任何地面都能抓牢，但速度慢、难以转向，并占用发动机30 kW功率。"
 
-msgid "Transfer case"
-msgstr "分动箱"
+msgid "Tracks kit"
+msgstr "履带套件"
 
 msgid "Truck V6"
 msgstr ""
-
-msgid "Tug screw"
-msgstr "拖船螺旋桨"
 
 msgid "Turbo V8"
 msgstr ""
 
 msgid "Turbo inline-four"
 msgstr ""
+
+msgid "Turning"
+msgstr "转向"
+
+msgid "Turns on the spot"
+msgstr "原地转向"
 
 msgid "Twin 2-stroke"
 msgstr ""
@@ -605,6 +731,12 @@ msgstr ""
 
 msgid "V6 diesel"
 msgstr ""
+
+msgid "Water drag"
+msgstr "水阻力"
+
+msgid "Wheel travel"
+msgstr "悬挂行程"
 
 msgid "Wheels"
 msgstr "车轮"

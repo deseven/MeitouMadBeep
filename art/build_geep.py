@@ -9,8 +9,8 @@ seat; a spare wheel and a fuel can on the back, the shovel on its left.
 Drawn as the Rat is (blendkit's tiled export): the game's building textures and their normal maps tiled over the parts (the Rat's
 rusted orange paint and steel, a green-painted bonnet, corroded and red-painted scrap, canvas, chequer plate), ambient occlusion and grime in
 the vertex colours; the tyres and the seat are the Rat's own rubber and leather (art/textures), the lamps' glass the engine texture. Writes madbeep_geep_body.mesh, madbeep_geep_wheel.mesh, a mesh for each picked part (the other
-tyres, the track units' frame, link and wheels, the turbo's and the V6's parts, the folded windshield frame, the closed cabin, the armour)
-and madbeep_geep.material.
+tyres (the off-road, monster and balloon ones), the track units' frame, link and wheels, the turbo's and the V6's parts, the folded windshield frame, the closed cabin,
+the scrap plates' madbeep_geep_armour_scrap.mesh, made with armourkit) and madbeep_geep.material.
 
 Geometry is in the game's vehicle space (units of 10 cm; x across, -x the left, y up, z forward, origin at the physics box's middle): the box
 is 15 by 6 by 24 (a short bonnet and load bed round a full-size cockpit), the wheels at (+-6.3, -3, +-7.6), radius 3, width 2, so the ground
@@ -21,11 +21,13 @@ import math
 import os
 import sys
 
+import bmesh
 import bpy
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from blendkit import (OUT_DIR, PICTURE, PREVIEW, B, bake_vertex_ao, box, cylinder, export_tiled, hull, join, strip, picture, reset, tiled_material,
-                      torus, tube, write_tiled_materials)
+from blendkit import (OUT_DIR, PICTURE, PREVIEW, B, bake_vertex_ao, box, cylinder, export_tiled, hull, join, mesh_object, strip, picture, reset,
+                      tiled_material, torus, tube, write_tiled_materials)
+import armourkit as ak  # noqa: E402
 
 WHEEL_RADIUS, WHEEL_WIDTH = 3.0, 2.0
 WHEEL_X, WHEEL_Z = 6.3, 7.6
@@ -419,38 +421,21 @@ def build_v6(m):
     return parts
 
 
-def build_armour(m):
-    """The armour: plates of thick scrap hung on the body, each on stand-off brackets with its bolts showing. A slatted guard over the
-    grille between the lamps, a plate over each entry's lower half (over the tools on the left), and a shield behind the seat on the roll
-    hoop with a slit to see back through."""
+def build_armour_scrap(m):
+    """The scrap plates (armourkit's scrap tier): a guard of odd bars welded over the grille between the lamps, sheets over each entry's
+    lower half (on stand-offs over the tools on the left), and a shield behind the seat on the roll hoop with a slit to see back through."""
     parts = []
     add = parts.append
-    # The grille guard: four slats leaning forward at the top, on two uprights.
-    gz = NOSE_Z + 0.95
-    for i in range(4):
-        y = -0.9 + 1.15 * i
-        slat = [(x, yy, zz) for x in (-2.75, 2.75) for (yy, zz) in ((y, gz), (y + 1.0, gz + 0.3), (y, gz + 0.14), (y + 1.0, gz + 0.44))]
-        add(hull(f"slat{i}", slat, m["rust"] if i % 2 else m["steel"], 0.03))
-    for side in (-1, 1):
-        add(box(f"guard_post{side}", (side * 2.3 - 0.2, -1.1, gz - 0.35), (side * 2.3 + 0.2, 3.7, gz + 0.05), m["dark"], 0.04))
-
-    # The entry plates, from under the floor up to the entry's sill, the left one further out over the shovel and the axe.
-    for side, out, mat in ((-1, 6.85, m["steel"]), (1, 6.5, m["rust"])):
-        x0, x1 = sorted((side * out, side * (out + 0.18)))
-        plate(add, f"door{side}", (x0, -3.0, -5.4), (x1, 0.5, 2.4), mat, "x")
-        for z in (-4.6, 1.6):
-            b0, b1 = sorted((side * (SIDE_X - 0.05), side * out))
-            add(box(f"door_bracket{side}{z}", (b0, -2.3, z - 0.25), (b1, -1.9, z + 0.25), m["dark"], 0.03))
-    plate(add, "door_patch", (6.66, -2.4, -1.4), (6.78, -0.6, 1.2), m["plate"], "x")
-
-    # The shield behind the seat: across the hoop, from the seat back's height to under the hoop's top, a slit at eye height.
-    sz0, sz1 = -6.62, -6.45
-    add(box("shield_low", (-5.3, 3.1, sz0), (5.3, 7.2, sz1), m["steel"], 0.06))
-    add(box("shield_high", (-4.4, 7.75, sz0), (4.4, 9.3, sz1), m["rust"], 0.06))
-    for side in (-1, 1):
-        add(box(f"shield_side{side}", (min(side * 3.4, side * 5.0), 7.1, sz0), (max(side * 3.4, side * 5.0), 7.85, sz1), m["steel"], 0.04))
-        for y in (3.6, 6.7):
-            add(cylinder(f"shield_bolt{side}{y}", (side * 4.9, y, sz0 - 0.02), 0.16, 0.14, m["dark"], axis="z", segments=8, bevel=0.0))
+    ak.grille(add, m, "scrap", "grille_guard", ak.rect("z", NOSE_Z + 0.75, (-2.6, -1.2), (2.6, 3.5)), "+z", 4)
+    # The entry plates, from under the floor up to the entry's sill, between the wheels; the left one out past the shovel and the axe,
+    # its brackets clear of them.
+    ak.panel(add, m, "scrap", "entry_r", ak.rect("x", SIDE_X + 0.12, (-3.0, -4.0), (0.4, 2.2)), "+x")
+    ak.panel(add, m, "scrap", "entry_l", ak.rect("x", -SIDE_X, (-3.0, -4.0), (0.4, 2.2)), "-x", gap=0.55,
+          brackets=[(-SIDE_X, -2.4, -3.4), (-SIDE_X, -2.4, 1.8), (-SIDE_X, 0.0, -1.4)])
+    # The shield on the hoop behind the seat's back (and behind the closed cabin's back wall), from over the load to under the hoop's top,
+    # a slit at eye height.
+    ak.panel(add, m, "scrap", "shield", [(-5.0, 3.2, -6.9), (5.0, 3.2, -6.9), (5.0, 7.4, -6.9), (3.8, 9.3, -6.9), (-3.8, 9.3, -6.9),
+                                      (-5.0, 7.4, -6.9)], "-z", slit=((0, 7.6, -6.9), 4.0))
     return parts
 
 
@@ -490,6 +475,53 @@ def build_monster(m):
             b2 = a + math.pi / 6
             parts.append(cylinder(f"hole{side}{i}", (side * (half + 0.2), math.cos(b2) * 2.3, math.sin(b2) * 2.3), 0.2, 0.12, m["steel"],
                                   axis="x", segments=8, bevel=0.0))
+    return parts
+
+
+# The balloon tyres: fat and soft, a third over the stock wheel's radius and over twice its width, on the stock mounts' line but further out.
+BALLOON_RADIUS, BALLOON_WIDTH, BALLOON_X = 4.0, 4.4, 10.1
+
+
+def lathe(name, profile, mat, segments=32):
+    """A closed ring of revolution round game x: profile is (radius, x) points round its section."""
+    bm = bmesh.new()
+    rings = [[bm.verts.new(B((x, r * math.cos(2 * math.pi * i / segments), r * math.sin(2 * math.pi * i / segments)))) for i in range(segments)]
+             for r, x in profile]
+    for a, b in zip(rings, rings[1:] + rings[:1]):
+        for i in range(segments):
+            j = (i + 1) % segments
+            bm.faces.new((a[i], a[j], b[j], b[i]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return mesh_object(name, bm, mat)
+
+
+def build_balloon(m):
+    """One balloon wheel centred on the origin, its axle along x: a fat low-pressure tyre, round from bead to bead, with shallow straight bars
+    across its tread, on a small steel wheel deep inside it (a dished rim, a red disc with five nuts, a valve)."""
+    r, half = BALLOON_RADIUS, BALLOON_WIDTH / 2
+    tyre = [(1.75, -1.45), (2.2, -1.95), (2.9, -2.2), (3.4, -2.1), (3.7, -1.8), (3.86, -1.2), (3.9, -0.4)]
+    tyre += [(rr, -x) for rr, x in reversed(tyre)]
+    parts = [lathe("tyre", tyre, m["rubber"], 36)]
+    bars = 16
+    for i in range(bars):
+        a = 2 * math.pi * i / bars
+        pts = []
+        for u, rr in ((-1.75, r - 0.3), (-1.2, r), (1.2, r), (1.75, r - 0.3)):
+            for dt in (-0.32, 0.32):
+                for inner in (0.45, 0.0):
+                    ang = a + dt / r
+                    pts.append((u, (rr - inner) * math.cos(ang), (rr - inner) * math.sin(ang)))
+        parts.append(hull(f"bar{i}", pts, m["rubber"], 0.08))
+    rim = [(0.3, -1.3), (0.45, -1.3), (0.55, -0.95), (1.35, -0.85), (1.6, -1.35), (1.9, -1.5), (1.95, -1.3), (1.75, -1.05)]
+    parts.append(lathe("rim", rim + [(rr, -x) for rr, x in reversed(rim)], m["steel"], 28))
+    for side in (-1, 1):
+        parts.append(cylinder(f"disc{side}", (side * 1.0, 0, 0), 1.3, 0.2, m["patch"], axis="x", segments=20, bevel=0.05))
+        parts.append(cylinder(f"hub{side}", (side * 1.25, 0, 0), 0.45, 0.4, m["dark"], axis="x", segments=10, bevel=0.08))
+        for i in range(5):
+            a = 2 * math.pi * i / 5
+            parts.append(cylinder(f"nut{side}{i}", (side * 1.15, math.cos(a) * 0.8, math.sin(a) * 0.8), 0.12, 0.2, m["dark"], axis="x", segments=6,
+                                  bevel=0.0))
+        parts.append(cylinder(f"valve{side}", (side * 1.4, 1.6, 0), 0.07, 0.5, m["dark"], axis="x", segments=6, bevel=0.0))
     return parts
 
 
@@ -760,14 +792,16 @@ def main():
         "glass": tiled_material("Glass", "engine.png", 30, own=True, rough=0.2, bump=False, tint=(0.55, 0.62, 0.7)),
         "tail": tiled_material("Tail", "engine.png", 30, own=True, rough=0.2, bump=False, tint=(1.0, 0.25, 0.18)),
     }
+    m.update(ak.materials())
     builds = {
         "wheel_offroad": lambda: build_wheel(m, True),
         "wheel_monster": lambda: build_monster(m),
+        "wheel_balloon": lambda: build_balloon(m),
         "turbo": lambda: build_turbo(m),
         "v6": lambda: build_v6(m),
         "screen": lambda: build_screen(m),
         "cabin": lambda: build_cabin(m),
-        "armour": lambda: build_armour(m),
+        "armour_scrap": lambda: build_armour_scrap(m),
         "track_frame": lambda: build_track_frame(m),
         "track_link": lambda: build_track_link(m),
         "track_sprocket": lambda: track_disc(m, "sprocket", TRACK_WHEELS[0][2], 6, 1.35, 0.3),
@@ -799,21 +833,27 @@ def main():
             ob.hide_render = True
 
         def fitted(*names):
-            for name in ("turbo", "v6", "screen", "cabin", "armour"):
+            for name in ("turbo", "v6", "screen", "cabin", "armour_scrap"):
                 extras[name].hide_render = name not in names
 
         shown = []
         fitted("screen")
         show_wheels(shown, wheel, WHEEL_X)
         render_preview(PREVIEW)
-        # Again as upgraded: the turbo's parts and the off-road tyres; the closed cabin, the V6, the armour and the monster tyres; the
-        # tracks under the open car with the V6.
+        # Again as upgraded: the turbo's parts and the off-road tyres; the scrap plates on the open car; the closed cabin, the V6, the
+        # armour and the monster tyres; the balloon tyres on the open car; the tracks under the open car with the V6.
         fitted("screen", "turbo")
         show_wheels(shown, extras["wheel_offroad"], WHEEL_X)
         render_preview(PREVIEW.replace(".png", "-turbo.png"))
-        fitted("cabin", "v6", "armour")
+        fitted("screen", "armour_scrap")
+        show_wheels(shown, wheel, WHEEL_X)
+        render_preview(PREVIEW.replace(".png", "-armour.png"))
+        fitted("cabin", "v6", "armour_scrap")
         show_wheels(shown, extras["wheel_monster"], MONSTER_X)
         render_preview(PREVIEW.replace(".png", "-monster.png"), -3.0 - MONSTER_RADIUS, 1.25)
+        fitted("screen")
+        show_wheels(shown, extras["wheel_balloon"], BALLOON_X)
+        render_preview(PREVIEW.replace(".png", "-balloon.png"), -3.0 - BALLOON_RADIUS, 1.15)
         fitted("screen", "v6")
         show_tracks(shown, extras["track_frame"], extras["track_link"], extras["track_sprocket"], extras["track_idler"])
         render_preview(PREVIEW.replace(".png", "-tracks.png"), -3.0 - TRACK_RADIUS, 1.1)

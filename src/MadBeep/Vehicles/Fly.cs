@@ -55,7 +55,7 @@ public sealed partial class MadBeepMod
     /// <summary>
     /// The Fly's slots: its engine (the fours' bay: only the aero engines lift it; the engine under the mast is part of the
     /// frame's mesh) and its rotor, both needed, the rotor drawn turning on its hub with its sweep as a solid box (the last of the
-    /// boxes), and a place for a frame's bracing.
+    /// boxes), and scrap armour.
     /// </summary>
     static SlotDefinition[] FlySlots() =>
     [
@@ -75,11 +75,7 @@ public sealed partial class MadBeepMod
                 Flight = flight with { Rotors = [new RotorDefinition(mesh, FlyHub, Vector3.UnitY) { Rpm = 260, Blades = 3 }, .. flight.Rotors] },
             },
         },
-        new SlotDefinition("frame")
-        {
-            Name = "Armor", Kind = Components.Frame, Width = 4, Height = 6, Point = OnTop("fly", 0, -16), Box = OnTop("fly", -51.9f, -16),
-            Adapt = Fitted((Components.Bracing, [new("madbeep_fly_bracing.mesh")], null)),
-        },
+        Armoured("fly", OnTop("fly", 0, -16), OnTop("fly", -51.9f, -16), 30),
     ];
 
     internal static readonly Vector3 FlyHub = new(0, 14, 13);

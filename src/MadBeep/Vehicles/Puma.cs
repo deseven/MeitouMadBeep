@@ -51,11 +51,11 @@ public sealed partial class MadBeepMod
     };
 
     /// <summary>
-    /// The Puma's slots: its engine (the V-blocks' bay; the V8s show through its bonnet), its springs (the off-road and the
-    /// long-travel ones on its lifted axles, the body 10 cm higher) and its tyres, all three needed, a place for a transfer case
+    /// The Puma's slots: its engine (the V-blocks' bay; the V8s show through its bonnet), its suspension (the off-road and the
+    /// lifted ones on its lifted axles, the body 10 and 18 cm higher) and its tyres, all three needed, a place for an AWD kit
     /// (without one only the rear wheels are driven), and its bed (its floor at y -0.4, z -1.55 to -21.35; art/build_puma.py): four
     /// seats in two rows (their cushions' tops at y 2, their middles at z -6.35 and -14.95), cargo racks, or a crossbow turret on a
-    /// pedestal over the rear axle, tall enough to fire over the cab, its gunner on a stool in front of it.
+    /// pedestal over the rear axle, tall enough to fire over the cab, its gunner on a stool in front of it; and armour up to plates.
     /// </summary>
     static SlotDefinition[] PumaSlots()
     {
@@ -69,38 +69,39 @@ public sealed partial class MadBeepMod
                 Adapt = Shown(engine, (Components.BigBlockV8, "madbeep_puma_v8.mesh"), (Components.TurboV8, "madbeep_puma_v8turbo.mesh")),
                 Fit = (d, _) => Voiced(d, 0, 1500),
             },
-            new SlotDefinition("suspension")
-            {
-                Name = "Suspension", Kind = Components.Suspension, Width = 6, Height = 3, Required = true, Stock = Components.StockSprings,
-                Point = OnTop("puma", -11, 15), Box = OnTop("puma", -17.9f, 15), Empty = SlotDefinition.NoWheels,
-                Adapt = kit => kit with { Parts = [new VehiclePart(kit.Id == Components.StockSprings.Id ? "madbeep_puma_axles.mesh" : "madbeep_puma_axles_lifted.mesh")] },
-                Fit = (d, kit) => Ride(d, PumaRest, kit.Id == Components.StockSprings.Id ? 0 : 1),
-            },
+            // The lifted suspension on the off-road one's axles, set 8 cm lower under longer springs.
+            Sprung(new SlotDefinition("suspension") { Point = OnTop("puma", -11, 15), Box = OnTop("puma", -17.9f, 15) },
+                [new(Components.StockSprings, 40), new(Components.OffRoadSprings, 55, 1), new(Components.LongSprings, 70, 1.8f, 1.2f)], PumaRest,
+                kit => kit.Id == Components.StockSprings.Id ? [new("madbeep_puma_axles.mesh")]
+                    : kit.Id == Components.LongSprings.Id ? [new("madbeep_puma_axles_lifted.mesh") { Offset = new Vector3(0, -0.8f, 0) }]
+                    : [new("madbeep_puma_axles_lifted.mesh")]),
             new SlotDefinition("tyres")
             {
                 Name = "Wheels", Kind = Components.Tyres, Width = 6, Height = 6, Required = true, Stock = Components.RoadTyres,
                 Mount = new Vector3(8.7f, -3, -12.75f), Point = OnTop("puma", 12, -13), Box = OnTop("puma", 17.4f, -13), Draws = false, Empty = SlotDefinition.NoWheels,
+                Refuses = Only(Components.RoadTyres, Components.OffRoadTyres, Components.TrackUnits),
                 // The track units, a little wider than its tyres, 2 cm further out.
                 Fit = (d, tyres) => LightWheels(d, tyres, "madbeep_puma_wheel_offroad.mesh", null, 12, 0.2f),
             },
             new SlotDefinition("drive")
             {
-                Name = "Drive", Kind = Components.Drive, Width = 4, Height = 3, Mount = new Vector3(0, -3, 2), Point = OnTop("puma", 0, 3), Box = OnTop("puma", -16.1f, 3), Draws = false,
+                Name = "Drive", Kind = Components.Drive, Width = 6, Height = 4, Mount = new Vector3(0, -3, 2), Point = OnTop("puma", 0, 3), Box = OnTop("puma", -16.1f, 3), Draws = false,
             },
             new SlotDefinition("bed")
             {
                 Name = "Bay", Kind = Components.Bay, Width = 10, Height = 8, Point = OnTop("puma", 0, -12), Box = OnTop("puma", -20.1f, -12),
+                Refuses = Only(Components.PumaBenches, Components.PumaRacks, Components.PumaGunTub),
                 Adapt = Fitted(
-                    (Components.BenchSeats, [new("madbeep_puma_seats.mesh")],
+                    (Components.PumaBenches, [new("madbeep_puma_seats.mesh")],
                     [
                         new SeatDefinition(new Vector3(-3.2f, -2.5f, -7.85f)) { Name = "Bed front right", Side = -1, Secured = false },
                         new SeatDefinition(new Vector3(3.2f, -2.5f, -7.85f)) { Name = "Bed front left", Side = 1, Secured = false },
                         new SeatDefinition(new Vector3(-3.2f, -2.5f, -16.45f)) { Name = "Bed rear right", Side = -1, Secured = false },
                         new SeatDefinition(new Vector3(3.2f, -2.5f, -16.45f)) { Name = "Bed rear left", Side = 1, Secured = false },
                     ]),
-                    (Components.CargoRacks, [new("madbeep_puma_cargo.mesh")], null),
+                    (Components.PumaRacks, [new("madbeep_puma_cargo.mesh")], null),
                     // The turret's foot on the pedestal's ring; the gunner's stool's top at y 1.
-                    (Components.GunTub, [new("madbeep_puma_turret.mesh")],
+                    (Components.PumaGunTub, [new("madbeep_puma_turret.mesh")],
                     [
                         new SeatDefinition(new Vector3(0, -3.5f, -8.65f))
                         {
@@ -108,6 +109,7 @@ public sealed partial class MadBeepMod
                         },
                     ])),
             },
+            Armoured("puma", OnTop("puma", 0, 1), OnTop("puma", 18, 1), 150, 350),
         ];
     }
 
@@ -118,7 +120,7 @@ public sealed partial class MadBeepMod
 
     /// <summary>
     /// The Puma's four wheels resting at (+-7.8, -3, 15.25) and, wider under the bed's flares, (+-8.7, -3, -12.75) under the drawn axles
-    /// (its suspension's slot sets their mounts over that by their travel), radius 3.6: the rear ones driven (a transfer case drives
+    /// (its suspension's slot sets their mounts over that by their travel), radius 3.6: the rear ones driven (an AWD kit drives
     /// all), the front ones steering, the left ones mirrored. Their travel is the off-road springs' (the stock ones have 0.6 of it: 2).
     /// </summary>
     static WheelDefinition[] PumaWheels()

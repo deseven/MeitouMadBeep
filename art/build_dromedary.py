@@ -8,10 +8,10 @@ sides between the wheels, a gusseted tray with a mud flap over each wheel (the t
 sheets of uneven height (open at the stern for the ramp); a wheelhouse of bare window frames at the front in the middle (the driver's chair,
 wheel and console inside, a visor, searchlights, horns, a mast with a flag, a roof rack, a ladder, an awning over its door at the back) with
 the diesel's casings and stacks at its back corners; a ramp stowed in the hull under the deck that slides out of a slot in the stern (its own
-mesh) and a gate closing the stern while it is stowed (its own mesh, sinking into the stern). The picked parts have meshes of their own: the balloon tyres' wheel, and what the twin and the ship
-diesel add round the stacks (drawn over the body, in the vehicle's space; the stock engine adds nothing). Output: madbeep_dromedary_body,
-madbeep_dromedary_wheel, madbeep_dromedary_wheel_balloon, madbeep_dromedary_engine_twin, madbeep_dromedary_engine_ship,
-madbeep_dromedary_ramp and madbeep_dromedary_gate (.mesh) and madbeep_dromedary.material. --fast bakes a rough
+mesh) and a gate closing the stern while it is stowed (its own mesh, sinking into the stern). The picked parts have meshes of their own: the off-road and the balloon tyres' wheels, what the twin and the ship
+diesel add round the stacks, and the scrap plates and the armour plates (armourkit's tiers; drawn over the body, in the vehicle's space; the stock engine adds nothing). Output: madbeep_dromedary_body,
+madbeep_dromedary_wheel, madbeep_dromedary_wheel_offroad, madbeep_dromedary_wheel_balloon, madbeep_dromedary_engine_twin, madbeep_dromedary_engine_ship,
+madbeep_dromedary_ramp, madbeep_dromedary_gate, madbeep_dromedary_armour_scrap and madbeep_dromedary_armour_plates (.mesh) and madbeep_dromedary.material. --fast bakes a rough
 ambient occlusion (for looking at previews only).
 
 Geometry is in the game's vehicle space (units of 10 cm; x across, y up, z forward, origin at the physics box's middle): the hull box is 100 by
@@ -33,6 +33,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from blendkit import (ARGS, OUT_DIR, PICTURE, PREVIEW, B, bake_vertex_ao, box, vary, cylinder, export_tiled, hull, join, mesh_object, picture,
                       placed, reset, tiled_material, torus, tube, write_tiled_materials)
 from boatkit import headlamp, house, rails, render, render_setup, show_tints
+import armourkit as ak  # noqa: E402
 
 HALF_X, HALF_Z, DECK = 50.0, 150.0, 10.0
 FENCE_X, FENCE_Z = 47.5, 147.5
@@ -602,6 +603,12 @@ def build_wheel(m):
                         ang = a + (dt + 0.5 * u) / (r - 0.5)
                         pts.append((side * u, rr * math.cos(ang), rr * math.sin(ang)))
             parts.append(hull(f"lug{i}_{row}", pts, m["rubber"], 0.15))
+    return parts + wheel_rim(m)
+
+
+def wheel_rim(m):
+    """The stock and the off-road tyres' wheel: a deep dished yellow rim with a bolt circle and a hub reduction on each side."""
+    parts = []
     half = [(0.0, -4.4), (1.7, -4.4), (1.9, -3.4), (3.2, -3.2), (3.4, -2.0), (6.3, -1.4), (7.3, -3.7), (8.2, -4.1), (8.4, -3.5), (7.9, -2.6)]
     rim = half + [(rr, -x) for rr, x in reversed(half)]
     parts.append(lathe("rim", rim, m["yellow"], 32))
@@ -616,6 +623,32 @@ def build_wheel(m):
             parts.append(cylinder(f"hubbolt{side}{i}", (side * 3.35, math.cos(a) * 2.5, math.sin(a) * 2.5), 0.3, 0.5, m["engine"], axis="x",
                                   segments=6, bevel=0))
     return parts
+
+
+def build_wheel_offroad(m):
+    """The off-road tyres' wheel, the stock one's size and rim: a lower carcass under few deep square blocks with wide gaps between them (two
+    staggered rows, each block running from the tread's middle over the shoulder and down the sidewall)."""
+    r, w = WHEEL_RADIUS, WHEEL_WIDTH / 2
+    tyre = [(7.7, -3.7), (9.4, -4.8), (10.3, -4.8), (10.8, -4.3), (11.0, -3.3), (11.0, 3.3), (10.8, 4.3), (10.3, 4.8), (9.4, 4.8), (7.7, 3.7)]
+    parts = [lathe("tyre", tyre, m["rubber"], 40, closed=True)]
+    blocks = 12
+    for i in range(blocks):
+        for row, side in enumerate((-1, 1)):
+            a = 2 * math.pi * (i + 0.5 * row) / blocks
+            pts = []
+            # The block's face at the full radius, rounding over the shoulder, its foot sunk into the carcass.
+            for u, top in ((-0.6, r - 0.3), (0.2, r), (3.8, r), (w - 0.05, r - 1.2)):
+                for dt in (-1.7, 1.7):
+                    for rr in (top, 10.2):
+                        ang = a + (dt + 0.3 * u) / (r - 1)
+                        pts.append((side * u, rr * math.cos(ang), rr * math.sin(ang)))
+            parts.append(hull(f"block{i}_{row}", pts, m["rubber"], 0.25))
+            # Its tail down the sidewall.
+            ang = a + 0.3 * w / (r - 1)
+            pts = [(side * u, rr * math.cos(ang + dt / rr), rr * math.sin(ang + dt / rr)) for u in (w - 1.0, w + 0.05) for rr in (9.4, 11.6)
+                   for dt in (-1.2, 1.2)]
+            parts.append(hull(f"side_block{i}_{row}", pts, m["rubber"], 0.15))
+    return parts + wheel_rim(m)
 
 
 def build_wheel_balloon(m):
@@ -771,10 +804,84 @@ def build_gate(m):
     return parts
 
 
-def render_preview(path, body, wheel, balloon, twin, ship, ramp, gate):
+# --- the armour ---------------------------------------------------------------------------------------------------------------------------
+
+# Where the armour stands on the body: the hull's sides out of their sheets, the pockets' outer bulwarks and the bow's out of their sheets'
+# outermost points, the wheelhouse's front and sides out of its belts (all measured on the body).
+SIDE_PLATE_X, POCKET_PLATE_X, BOW_FENCE_Z, BOW_PLATE_Z = HALF_X + 0.25, 65.9, 148.75, HALF_Z + 0.25
+CAB_FRONT_Z, CAB_SIDE_X = CABIN[1][2] + 0.4, CABIN[1][0] + 0.4
+LADDER_Z = (85.0, 95.0)   # the ladder up the left side: left clear
+
+
+def side_spans(side):
+    """The hull side's stretches between the pockets (z0, z1), short of the trays, on side; the left one round the ladder."""
+    cuts = [-HALF_Z + 1] + [c for a in sorted(AXLES) for c in (a - POCKET_HALF_Z - 0.5, a + POCKET_HALF_Z + 0.5)] + [HALF_Z - 1]
+    spans = [(cuts[i], cuts[i + 1]) for i in range(0, len(cuts), 2)]
+    if side < 0:
+        spans = [p for a, b in spans for p in (((a, LADDER_Z[0]), (LADDER_Z[1], b)) if a < LADDER_Z[0] < b else ((a, b),))]
+    return spans
+
+
+def build_armour(m, tier):
+    """The armour of tier (armourkit), on the bulwark's outside between the pockets (hung over the hull's top edge), the pockets' outer bulwarks (under their tops: the guns fire over them), the bow and the wheelhouse; the deck, the ramp, the
+    gate, the stern, the wheels, the lamps and the ladder stay clear. The scrap plates are a guard of odd bars over the radiator, sheets on
+    the bow's left, a few of the bulwark's stretches, two pockets and the wheelhouse's front windows' lower half; the armour plates guard the
+    radiator with louvres and cover the bow either side of the lamps, the bow's bulwark, every stretch of the side bulwarks and every pocket,
+    and the wheelhouse's front (a slit before the driver) and the front of its sides."""
+    parts = []
+    add = parts.append
+    scrap = tier == "scrap"
+    ak.grille(add, m, tier, "grille", ak.rect("z", HALF_Z + 1.25, (-16.4, -0.8), (16.4, 7.9)), "+z", 5 if scrap else 6, gap=0.1)
+    # The bow either side of the grille, clear of the lamps' brackets.
+    for side in (-1,) if scrap else (-1, 1):
+        for k, (a, b, y0) in enumerate(((19.2, 36.8, -0.4), (43.2, 49.0, 0.6))):
+            x0, x1 = sorted((side * a, side * b))
+            ak.panel(add, m, tier, f"bow{side}_{k}", ak.rect("z", BOW_PLATE_Z, (x0, y0), (x1, 9.2)), "+z")
+    # The bulwark's outside between the pockets, hung over the hull's top edge (its sheets stand in from the hull's side); long sections, or
+    # the bolts would be too many for one mesh.
+    top = 17.0 if scrap else 19.0
+    for side in (-1, 1):
+        x, out = side * SIDE_PLATE_X, "+x" if side > 0 else "-x"
+        for z0, z1 in side_spans(side):
+            if scrap and (side, round((z0 + z1) / 2)) not in ((1, 30), (1, 143), (-1, -90), (-1, -30)):
+                continue
+            ak.panel(add, m, tier, f"side{side}_{z0:.0f}", ak.rect("x", x, (DECK - 3.0, z0), (top, z1)), out, seams=13.0)
+    # The pockets' outer bulwarks, from the deck to under their tops; the scrap plates on two of them. Their bolts are a submesh of their
+    # own (a copy of the bolts' material): one would hold more vertices than 16-bit indices reach.
+    m = dict(m, bolt=m["bolt_pockets"])
+    for side in (-1, 1):
+        x, out = side * POCKET_PLATE_X, "+x" if side > 0 else "-x"
+        for z in AXLES:
+            if scrap and (side, z) not in ((1, 60.0), (-1, -60.0)):
+                continue
+            ak.panel(add, m, tier, f"pocket{side}_{z:.0f}", ak.rect("x", x, (DECK + 0.3, z - POCKET_HALF_Z + 0.5), (top, z + POCKET_HALF_Z - 0.5)), out,
+                     seams=17.0)
+    m = dict(m, bolt=m["bolt_front"])
+    if not scrap:
+        # The bow's bulwark, lower before the wheelhouse.
+        for k, (x0, x1, height) in enumerate(((-FENCE_X, -18.5, 20.0), (-18.0, 18.0, 16.5), (18.5, FENCE_X, 20.0))):
+            ak.panel(add, m, tier, f"bow_fence{k}", ak.rect("z", BOW_FENCE_Z, (x0, DECK + 0.3), (x1, height)), "+z")
+    # The wheelhouse's front over its windows (its lower half in scrap), a slit before the driver; the front of its sides.
+    (cx0, _, _), (cx1, _, _) = CABIN
+    sill = CABIN[0][1] + 11.0
+    if scrap:
+        ak.panel(add, m, tier, "cab_front", ak.rect("z", CAB_FRONT_Z, (cx0 - 0.2, sill - 0.2), (cx1 + 0.2, sill + 6.0)), "+z")
+        ak.panel(add, m, tier, "cab_side", ak.rect("x", -CAB_SIDE_X, (sill - 0.2, 137.0), (sill + 6.0, CABIN[1][2] + 0.3)), "-x")
+        return parts
+    for side in (-1, 1):
+        x0, x1 = sorted((side * 0.05, side * (cx1 + 1.1)))
+        ak.panel(add, m, tier, f"cab_front{side}", ak.rect("z", CAB_FRONT_Z, (x0, sill - 0.2), (x1, sill + 12.2)), "+z",
+                 slit=((side * 7.5, sill + 6.0, CAB_FRONT_Z), 5.0))
+        ak.panel(add, m, tier, f"cab_side{side}", ak.rect("x", side * CAB_SIDE_X, (sill - 0.2, 136.0), (sill + 12.2, CABIN[1][2] + 0.3)),
+                 "+x" if side > 0 else "-x", slit=((side * CAB_SIDE_X, sill + 6.0, 141.0), 4.0))
+    return parts
+
+
+def render_preview(path, body, wheel, offroad, balloon, twin, ship, ramp, gate, armour):
     """EEVEE renders, the tints shown, the wheels placed, the ramp lowered at 15 degrees with the gate sunk: the stock machine's front
     and rear three-quarters and side, its wheelhouse from ahead and from behind, a wheel under its pocket and the bow; then the balloon
-    tyres with the ship diesel, and the twin diesel."""
+    tyres with the ship diesel, and the twin diesel; the off-road tyres under their pocket; the scrap plates on the stock machine, the armour
+    plates on the off-road tyres (each from the front and rear three-quarters, the side, the wheelhouse and the bow from ahead)."""
     ground = WHEEL_Y - 2 - WHEEL_RADIUS
     cam = render_setup(None)
     bpy.ops.mesh.primitive_plane_add(size=6000, location=B((0, ground, 0)))
@@ -785,13 +892,16 @@ def render_preview(path, body, wheel, balloon, twin, ship, ramp, gate):
             bpy.context.collection.objects.link(w)
             w.location = B((x, WHEEL_Y - 2, z))
             wheels.append(w)
-    wheel.location = B((0, -400, 0))
-    balloon.location = B((0, -400, 0))
+    for ob in (wheel, offroad, balloon):
+        ob.location = B((0, -400, 0))
     twin.hide_render = ship.hide_render = True
+    for ob in armour.values():
+        ob.hide_render = True
     ramp.location = B((0, RAMP_Y, -HALF_Z))
     ramp.rotation_euler = (-0.26, 0, 0)
     gate.location = B((0, RAMP_Y - 16, -HALF_Z - GATE_T / 2))
-    render(cam, path, [("", (210, 120, 290)), ("-rear", (-230, 130, -330)), ("-side", (-330, 30, 20))], target=(0, 0, -20))
+    whole = [("", (210, 120, 290)), ("-rear", (-230, 130, -330)), ("-side", (-330, 30, 20))]
+    render(cam, path, whole, target=(0, 0, -20))
     render(cam, path, [("-cabin", (62, 62, 205))], target=(0, 30, 128))
     render(cam, path, [("-cabin-rear", (-55, 58, 52))], target=(0, 28, 118))
     render(cam, path, [("-wheel", (128, 6, 100))], target=(54, -4, 50))
@@ -805,6 +915,18 @@ def render_preview(path, body, wheel, balloon, twin, ship, ramp, gate):
     render(cam, path, [("-ship", (-62, 62, 52))], target=(0, 30, 118))
     render(cam, path, [("-ship-front", (150, 70, 250))], target=(20, 5, 90))
     render(cam, path, [("-balloon", (128, 6, 100))], target=(54, -4, 50))
+    ship.hide_render = True
+    for w in wheels:
+        w.data = offroad.data
+    render(cam, path, [("-offroad", (128, 6, 100))], target=(54, -4, 50))
+    for tier, tyres in (("scrap", wheel), ("plates", offroad)):
+        for w in wheels:
+            w.data = tyres.data
+        for name, ob in armour.items():
+            ob.hide_render = name != tier
+        render(cam, path, [(f"-{tier}{suffix}", eye) for suffix, eye in whole], target=(0, 0, -20))
+        render(cam, path, [(f"-{tier}-cabin", (62, 62, 205))], target=(0, 30, 128))
+        render(cam, path, [(f"-{tier}-bow", (90, 25, 260))], target=(0, 6, 140))
 
 
 def main():
@@ -833,19 +955,26 @@ def main():
         "tail": tiled_material("Tail", "engine.png", 30, own=True, rough=0.2, bump=False, tint=(1.0, 0.25, 0.18)),
     }
     m["dark"] = m["engine"]   # boatkit's name for it
+    m.update(ak.materials())
+    for name in ("bolt_pockets", "bolt_front"):
+        m[name] = m["bolt"].copy()
+        m[name].name = "Armour" + "".join(w.title() for w in name.split("_"))
     body = join("body", build_hull(m, random.Random(11)) + build_bow(m) + build_pockets(m) + build_gear(m) + build_fence(m) + build_cabin(m))
     wheel = join("wheel", build_wheel(m))
+    offroad = join("wheel_offroad", build_wheel_offroad(m))
     balloon = join("wheel_balloon", build_wheel_balloon(m))
     twin = join("engine_twin", build_engine_twin(m))
     ship = join("engine_ship", build_engine_ship(m))
     ramp = join("ramp", build_ramp(m))
     gate = join("gate", build_gate(m))
+    armour = {tier: join(f"armour_{tier}", build_armour(m, tier)) for tier in ("scrap", "plates")}
     used = []
-    for ob, name in ((body, "madbeep_dromedary_body"), (wheel, "madbeep_dromedary_wheel"), (balloon, "madbeep_dromedary_wheel_balloon"),
-                     (twin, "madbeep_dromedary_engine_twin"), (ship, "madbeep_dromedary_engine_ship"), (ramp, "madbeep_dromedary_ramp"),
-                     (gate, "madbeep_dromedary_gate")):
+    for ob, name in ((body, "madbeep_dromedary_body"), (wheel, "madbeep_dromedary_wheel"), (offroad, "madbeep_dromedary_wheel_offroad"),
+                     (balloon, "madbeep_dromedary_wheel_balloon"), (twin, "madbeep_dromedary_engine_twin"), (ship, "madbeep_dromedary_engine_ship"),
+                     (ramp, "madbeep_dromedary_ramp"), (gate, "madbeep_dromedary_gate"),
+                     *((ob, f"madbeep_dromedary_armour_{tier}") for tier, ob in armour.items())):
         bake_vertex_ao(ob, 4 if FAST else 48)
-        used += export_tiled(ob, "MadBeepDromedary", os.path.join(OUT_DIR, name + ".mesh"), None if ob in (wheel, balloon) else grime)
+        used += export_tiled(ob, "MadBeepDromedary", os.path.join(OUT_DIR, name + ".mesh"), None if ob in (wheel, offroad, balloon) else grime)
     write_tiled_materials(os.path.join(OUT_DIR, "madbeep_dromedary.material"), "MadBeepDromedary", used, OUT_DIR)
 
     if PICTURE:
@@ -854,7 +983,7 @@ def main():
 
     if PREVIEW:
         show_tints({mat.name: mat for mat in m.values()})
-        render_preview(PREVIEW, body, wheel, balloon, twin, ship, ramp, gate)
+        render_preview(PREVIEW, body, wheel, offroad, balloon, twin, ship, ramp, gate, armour)
 
 
 main()

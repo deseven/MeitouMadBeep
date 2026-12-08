@@ -9,7 +9,8 @@ stabiliser bar. The skin is mismatched sheet, patched and riveted.
 Drawn as the Fly is (blendkit's tiled export): only the game's building textures and their normal maps, tiled, ambient occlusion and
 grime in the vertex colours. Writes madbeep_firefly_body.mesh, madbeep_firefly_rotor.mesh, madbeep_firefly_rotor_long.mesh,
 madbeep_firefly_tailrotor.mesh, the attachments' meshes (madbeep_firefly_turret_left.mesh, madbeep_firefly_turret_right.mesh,
-madbeep_firefly_cargo.mesh), the armour upgrade's (madbeep_firefly_armour.mesh) and madbeep_firefly.material.
+madbeep_firefly_cargo.mesh), the armour's madbeep_firefly_armour_scrap.mesh, madbeep_firefly_armour_plates.mesh and
+madbeep_firefly_armour_heavy.mesh (armourkit's three tiers) and madbeep_firefly.material.
 
 Geometry is in the game's vehicle space (units of 10 cm; x across, +x the left, y up, z forward, origin at the middle of the physics
 box of the cabin, 24 by 18 by 60): the ground at rest at GROUND_Y, the main rotor's hub at ROTOR_HUB, the tail rotor's at TAIL_HUB (its
@@ -25,6 +26,7 @@ import bpy
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from blendkit import (OUT_DIR, PICTURE, PREVIEW, B, bake_vertex_ao, box, cylinder, export_tiled, hull, join, picture, reset, tiled_material, torus,
                       tube, write_tiled_materials)
+import armourkit as ak  # noqa: E402
 
 GROUND_Y = -15.0
 ROTOR_HUB, ROTOR_RADIUS, ROTOR_RADIUS_LONG = (0.0, 20.0, -4.0), 67.0, 73.0
@@ -428,37 +430,64 @@ def build_cargo(m):
     return parts
 
 
-def build_armour(m):
-    """Armour plates in another steel: over the nose's front, the front doors, under the belly and the front seats' floor, beside the
-    engine's banks and round the gearbox's foot, and stiffening straps round the boom."""
+def windshield(f0, f1, x0, x1):
+    """The outline of a part of the windshield over its frames' tubes: across from x0 to x1, from f0 to f1 of the way from its foot up to
+    its top."""
+    def at(x, f):
+        # The frames' plane from the foot's tube up to the top's, set out by their radius along its normal (0, 0.545, 0.839).
+        return (x, -1.3 + 9.4 * f + 0.23, COWL + 0.1 - 6.1 * f + 0.35)
+    return [at(x0, f0), at(x1, f0), at(x1, f1), at(x0, f1)]
+
+
+def build_armour(m, tier):
+    """The armour of tier (armourkit), clear of the cabin's open sides (the door guns' pylons, the gunners, the way in), the cargo bay
+    and the fuel cans on the back panels, the rotor's gearbox and the rotors. The scrap plates are a sheet over the nose's front, the
+    windshield's lower part, the left front door and the engine's right side; the armour plates cover the nose's front and cheeks, both
+    front doors, the whole windshield (a slit before each front seat), the belly before and behind the skids' front cross tube, both of
+    the engine's sides, and guard its cooler with louvres; the heavy plating covers all of that thicker, and the front doors' open
+    windows (slits), the open side's back panels above the fuel cans, and the fuselage's flanks behind the cabin."""
     parts = []
     add = parts.append
-    a = m["armour"]
-    add(hull("nose_plate", [(x, y, z) for (x, y, z) in ((-5.8, -8.0, NOSE + 0.05), (5.8, -8.0, NOSE + 0.05), (-5.8, -3.2, NOSE + 0.05),
-                                                        (5.8, -3.2, NOSE + 0.05), (-5.8, -8.0, NOSE + 0.35), (5.8, -8.0, NOSE + 0.35),
-                                                        (-5.8, -3.2, NOSE + 0.35), (5.8, -3.2, NOSE + 0.35))], a, 0.05))
+    ak.panel(add, m, tier, "nose", [(x, y, NOSE) for x, y in ring(5.0, -7.4, -3.8, 1.3)], "+z")
+    if tier == "scrap":
+        ak.panel(add, m, tier, "windshield", windshield(0.2, 0.48, -11.4, 11.4), (0, 0.545, 0.839))
+    else:
+        for side in (-1, 1):
+            x0, x1 = sorted((side * 0.45, side * 11.6))
+            slit = (windshield(0.62, 0.62, side * 6.0, side * 6.0)[0], 4.0)
+            ak.panel(add, m, tier, f"windshield{side}", windshield(0.2, 0.93, x0, x1), (0, 0.545, 0.839), slit=slit)
+    for side in (1,) if tier == "scrap" else (-1, 1):
+        out = "+x" if side > 0 else "-x"
+        # The front door's lower half, the rail along its top left showing.
+        ak.panel(add, m, tier, f"door{side}", ak.rect("x", side * 12.22, (-9.0, 11.0), (-2.7, 21.9)), out)
+        if tier == "scrap":
+            continue
+        # The nose's cheek, canted in as the nose narrows.
+        cheek = [(side * (12.0 - (z - 22.6) * 0.3673), y, z) for z, y in ((23.2, -7.4), (23.2, -3.4), (27.2, -4.4), (27.2, -6.7))]
+        ak.panel(add, m, tier, f"cheek{side}", cheek, out)
+    # The engine's sides on the fuselage's back, outside the exhausts, their feet let into the skin.
+    for side in (-1,) if tier == "scrap" else (-1, 1):
+        x = side * 6.2
+        ak.panel(add, m, tier, f"engine{side}", [(x, 8.1, -22.0), (x, 8.5, -11.0), (x, 13.6, -11.0), (x, 13.6, -22.0)],
+                 "+x" if side > 0 else "-x")
+    if tier == "scrap":
+        return parts
+    ak.grille(add, m, tier, "cooler", ak.rect("z", -29.65, (-3.2, 8.6), (3.2, 12.2)), "-z", 3)
+    # The belly, either side of the skids' front cross tube.
+    for i, (z0, z1) in enumerate(((-10.0, 9.0), (11.0, 22.0))):
+        ak.panel(add, m, tier, f"belly{i}", ak.rect("y", BELLY, (-HALF + 0.8, z0), (HALF - 0.8, z1)), "-y")
+    if tier != "heavy":
+        return parts
     for side in (-1, 1):
-        x0, x1 = sorted((side * (HALF + 0.12), side * (HALF + 0.42)))
-        plate(add, f"door_plate{side}", (x0, BELLY + 0.3, POST + 1.2), (x1, -2.0, COWL - 1.0), a, "x")
-        plate(add, f"quarter_plate{side}", (x0, BELLY + 0.3, WALL + 0.3), (x1, -1.4, -6.8), a, "x")
-        # The nose's flanks: a plate canted in as the nose narrows.
-        pts = [(side * (w + e), y, z) for (w, z) in ((HALF + 0.15, COWL - 0.2), (10.45, 27.2)) for y in (-8.6, -2.6) for e in (0.0, 0.3)]
-        add(hull(f"cheek_plate{side}", pts, a, 0.04))
-        x0, x1 = sorted((side * 5.6, side * 5.9))
-        add(box(f"engine_plate{side}", (x0, 8.8, -27.5), (x1, 13.4, -10.5), a, 0.05))
-        for z in (-25.0, -13.0):
-            add(pipe(f"engine_plate_stay{side}{z}", [(side * 5.7, 9.2, z), (side * 3.2, 8.5, z)], 0.16, a, 0))
-    add(box("belly_plate", (-HALF + 1.0, BELLY - 0.3, WALL + 1.0), (HALF - 1.0, BELLY - 0.02, COWL - 1.0), a, 0.05))
-    for i, z in enumerate((-4.0, 3.0, 17.0)):
-        add(box(f"belly_rib{i}", (-HALF - 0.1, BELLY - 0.45, z - 0.5), (HALF + 0.1, BELLY - 0.25, z + 0.5), a, 0.0))
-    for i, (z, w, y0, y1) in enumerate(((-40.0, 3.3, 0.9, 7.5), (-50.0, 3.0, 1.8, 7.7), (-72.0, 2.35, 3.8, 8.0), (-82.0, 2.0, 4.5, 8.2))):
-        add(box(f"boom_strap{i}", (-w, y0, z - 0.5), (w, y1, z + 0.5), a, 0.08))
-    for i, (dx, dz) in enumerate(((1, 0), (-1, 0), (0, 1), (0, -1))):
-        px, pz = dz * 0.1, dx * 0.1
-        hz = ROTOR_HUB[2]
-        pts = [(sx * px + ox, y, sz * pz + oz) for sx, sz in ((1, 1), (-1, -1))
-               for (ox, y, oz) in ((dx * 0.6, 13.2, hz + dz * 0.6), (dx * 2.9, 13.0, hz + dz * 2.9), (dx * 0.6, 15.0, hz + dz * 0.6))]
-        add(hull(f"mast_gusset{i}", pts, a, 0.0))
+        x, out = side * 12.2, "+x" if side > 0 else "-x"
+        # Over the front door's open window, on the post, the door's rail and the windshield's post.
+        ak.panel(add, m, tier, f"window{side}", [(x, -2.55, 11.0), (x, -2.55, 22.0), (x, 6.8, 17.3), (x, 6.8, 11.0)], out,
+                 slit=((x, 4.6, 13.6), 3.4), seams=12.0)
+        # The open side's back panel and its bare window frame, above the fuel cans.
+        ak.panel(add, m, tier, f"quarter{side}", ak.rect("x", x, (-2.7, -11.8), (6.9, -6.6)), out)
+        # The fuselage's flank behind the cabin, drawn in toward the boom.
+        flank = [(side * (12.0 - (z + 13.0) * 3.4 / 9.0), y, z) for z, y in ((-13.6, -7.2), (-13.6, 6.6), (-20.6, 6.3), (-20.6, -5.1))]
+        ak.panel(add, m, tier, f"flank{side}", flank, out)
     return parts
 
 
@@ -625,7 +654,8 @@ def dummy(n, at, mat):
 
 def render_preview(path, groups):
     """EEVEE renders, the tints shown: the stock machine from the front and rear three-quarter, the side, the top and the front, the
-    cabin with seated dummies, the engine, the tail, and all the attachments with the upgrades."""
+    cabin with seated dummies, the engine, the tail, all the attachments with the upgrades (the heavy plating), and each armour tier
+    alone from the front, the rear, the left with riders and under the front."""
     scene = bpy.context.scene
     scene.render.engine = "BLENDER_EEVEE"
     scene.render.resolution_x, scene.render.resolution_y = 1400, 950
@@ -644,6 +674,7 @@ def render_preview(path, groups):
     cam.data.clip_end = 4000
     scene.camera = cam
     stock, full, riders = groups["stock"], groups["full"], groups["riders"]
+    tiers = [(tier, groups[tier]) for tier in ("scrap", "plates", "heavy")]
     views = (
         ("", (95, 40, 120), (0, 2, -25), 34, stock),
         ("-rear", (-95, 45, -190), (0, 4, -35), 34, stock),
@@ -658,8 +689,14 @@ def render_preview(path, groups):
         ("-full-left", (70, 12, 30), (0, -2, 0), 40, full + riders),
         ("-full-right", (-70, 12, 12), (0, -2, 0), 40, full + riders),
         ("-full-under", (-60, -9, 50), (0, -4, 0), 36, full),
+        *[view for tier, shown in tiers for view in (
+            (f"-{tier}", (95, 40, 120), (0, 2, -25), 34, shown),
+            (f"-{tier}-rear", (-80, 40, -110), (0, 4, -15), 36, shown),
+            (f"-{tier}-left", (70, 12, 30), (0, -2, 0), 40, shown + riders),
+            (f"-{tier}-under", (-60, -9, 50), (0, -4, 0), 36, shown),
+        )],
     )
-    everything = set(stock + full + riders)
+    everything = set(stock + full + riders + [ob for _, shown in tiers for ob in shown])
     for suffix, eye, target, lens, shown in views:
         for ob in everything:
             ob.hide_render = ob not in shown
@@ -690,6 +727,7 @@ def main():
         "tarp": tiled_material("Tarp", "Tiling_Cloth_diffuse.dds", 10, "Tiling_Cloth_normal.dds", rough=0.9, tint=(0.55, 0.52, 0.4)),
         "crate": tiled_material("Crate", "ConcretePlates0097_23_M.dds", 12, "ConcretePlates0097_23_M_n.dds", rough=0.8, tint=(0.85, 0.7, 0.5)),
     }
+    m.update(ak.materials())
     used = []
 
     def write(name, parts, file, dirt=None, what=None):
@@ -706,7 +744,8 @@ def main():
     left = write("turret_left", build_turret(m, 1), "madbeep_firefly_turret_left.mesh", grime, "left turret")
     right = write("turret_right", build_turret(m, -1), "madbeep_firefly_turret_right.mesh", grime, "right turret")
     cargo = write("cargo", build_cargo(m), "madbeep_firefly_cargo.mesh", grime, "cargo")
-    armour = write("armour", build_armour(m), "madbeep_firefly_armour.mesh", grime, "armour")
+    armour = {tier: write(f"armour_{tier}", build_armour(m, tier), f"madbeep_firefly_armour_{tier}.mesh", grime, f"{tier} armour")
+              for tier in ak.TIERS}
     rotor = write("rotor", build_rotor(m, ROTOR_RADIUS, 5.0), "madbeep_firefly_rotor.mesh")
     rotor_long = write("rotor_long", build_rotor(m, ROTOR_RADIUS_LONG, 5.4), "madbeep_firefly_rotor_long.mesh")
     tail_rotor = write("tail_rotor", build_tail_rotor(m), "madbeep_firefly_tailrotor.mesh")
@@ -723,8 +762,10 @@ def main():
         skin["tint"] = (1.0, 1.0, 1.0)
         seats = [*FRONT_SEATS, *BENCH_SEATS, (GUNNER_X, FLOOR, GUNNER_Z), (-GUNNER_X, FLOOR, GUNNER_Z)]
         tail = placed(tail_rotor, TAIL_HUB)
-        groups = {"stock": [body, tail, placed(rotor, ROTOR_HUB)],
-                  "full": [body, tail, placed(rotor_long, ROTOR_HUB), left, right, cargo, armour],
+        hub = placed(rotor, ROTOR_HUB)
+        groups = {"stock": [body, tail, hub],
+                  "full": [body, tail, placed(rotor_long, ROTOR_HUB), left, right, cargo, armour["heavy"]],
+                  **{tier: [body, tail, hub, ob] for tier, ob in armour.items()},
                   "riders": [dummy(i, at, skin) for i, at in enumerate(seats)]}
         for ob in (rotor, rotor_long, tail_rotor):
             bpy.data.objects.remove(ob)

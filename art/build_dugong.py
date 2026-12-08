@@ -6,7 +6,8 @@ a stack at each of its back corners; at the bow a long ramp stowed under the dec
     KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python build_dugong.py -- <textures dir> <out dir> [--preview <png>] [--picture <png>]
 
 Drawn with boatkit (the game's building textures tiled, ambient occlusion and grime in the vertex colours). Writes madbeep_dugong_body.mesh,
-madbeep_dugong_ramp.mesh, madbeep_dugong_gate.mesh and madbeep_dugong.material.
+madbeep_dugong_ramp.mesh, madbeep_dugong_gate.mesh, the armour's madbeep_dugong_armour_scrap.mesh and madbeep_dugong_armour_plates.mesh
+(armourkit's two lighter tiers) and madbeep_dugong.material.
 
 Geometry is in the game's vehicle space (units of 10 cm; x across, y up, z forward, origin at the physics box's middle): the box is 120 by
 32 by 400, floating 16 deep, so the water is at y 0 and the deck's top at y 16 (DECK). The deck people walk on is x +-DECK_X, z +-196; a
@@ -23,6 +24,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from blendkit import (OUT_DIR, PICTURE, PREVIEW, B, bake_vertex_ao, box, cylinder, export_tiled, hull, join, picture, placed, reset, torus, tube,
                       write_tiled_materials)
 from boatkit import Hull, crate, ease, fender, house, materials, propeller, rails, render, render_setup, show_tints, views
+import armourkit as ak  # noqa: E402
 
 HALF_X, HALF_Z, BOTTOM, WATER = 60.0, 200.0, -16.0, 0.0
 HULL_TOP, DECK, DECK_X = 6.0, 16.0, 54.0
@@ -224,6 +226,57 @@ def build_gate(m):
     return parts
 
 
+def curtain(add, m, tier, name, side, z0, z1, top):
+    """A plate of tier closing the lattice on side (1 or -1) from z0 to z1: from the hull's gunwale up to top, leaning in to the deck's edge
+    beam (at 14, under it)."""
+    x0, x1 = HULL.beam(0.0), 58.65
+    xt = x0 + (x1 - x0) * (top - HULL_TOP - 0.05) / (14.0 - HULL_TOP - 0.05)
+    outline = [(side * x0, HULL_TOP + 0.05, z0), (side * x0, HULL_TOP + 0.05, z1), (side * xt, top, z1), (side * xt, top, z0)]
+    ak.panel(add, m, tier, name, outline, "+x" if side > 0 else "-x", seams=0)
+
+
+def build_armour(m, tier):
+    """The armour of tier (armourkit), clear of the deck, the bow's ramp and gate, the gun pockets (the turrets' places), the tower's
+    door, ladder and stacks: the scrap plates are odd sheets over the lattice's open sides in a few bays between the pockets, over the
+    tower's sides' lower part and the wheelhouse's front up to half its windows; the armour plates close the lattice's sides between the
+    pockets along the whole straight of the hull, cover the tower's base all round but its door, ladder and stacks, and the
+    wheelhouse's sides, front and back (a slit over each window)."""
+    parts = []
+    add = parts.append
+    x0, x1, z0, z1 = TOWER
+    mid = (CABIN + 8.4 + CABIN + 15.4) / 2
+    top = CABIN + 17.5
+    if tier == "scrap":
+        for side, bays in ((1, (-120.0, 0.0, 120.0)), (-1, (-60.0, 0.0, 60.0))):
+            for i, c in enumerate(bays):
+                curtain(add, m, tier, f"bay{side}{i}", side, c - 14.0, c + 14.0, 13.6)
+        for side in (-1, 1):
+            ak.panel(add, m, tier, f"tower{side}", ak.rect("x", side * x1, (DECK + 0.1, z0 + 1.0), (DECK + 12.0 + 3.0 * side, z1 - 1.5)),
+                     "+x" if side > 0 else "-x")
+        ak.panel(add, m, tier, "house_front", ak.rect("z", z1, (-13.6, CABIN + 1.3), (13.6, mid)), "+z")
+        return parts
+    # The lattice's sides between the pockets, from the stern's taper to the bow's (under a pocket its own floor and plates stand over it).
+    for side in (-1, 1):
+        ends = [-170.0] + [z + s * (POCKET_HALF + 0.1) for z in POCKET_Z for s in (-1, 1)] + [150.0]
+        for i in range(0, len(ends), 2):
+            curtain(add, m, tier, f"curtain{side}{i // 2}", side, ends[i], ends[i + 1], 14.0)
+    # The tower's base: its sides; its front either side of the door and beside the ladder; its back between the stacks.
+    for side in (-1, 1):
+        x, out = side * x1, "+x" if side > 0 else "-x"
+        ak.panel(add, m, tier, f"base{side}", ak.rect("x", x, (DECK + 0.1, z0 + 0.4), (CABIN - 0.9, z1 - 0.4)), out, seams=0)
+        ak.panel(add, m, tier, f"wheelhouse{side}", ak.rect("x", x, (CABIN + 0.1, z0 + 0.4), (top, z1 - 0.4)), out,
+                 slit=((x, mid, (z0 + z1) / 2), 8.0), seams=0)
+    for i, (a, b) in enumerate(((-14.6, -3.7), (3.7, 5.9), (10.2, 14.6))):
+        ak.panel(add, m, tier, f"base_front{i}", ak.rect("z", z1, (a, DECK + 0.1), (b, CABIN - 0.9)), "+z", seams=0)
+    for i, (a, b) in enumerate(((-9.4, -3.7), (3.7, 9.4))):
+        ak.panel(add, m, tier, f"base_back{i}", ak.rect("z", z0, (a, DECK + 0.1), (b, CABIN - 0.9)), "-z", seams=0)
+        ak.panel(add, m, tier, f"wheelhouse_back{i}", ak.rect("z", z0, (a, CABIN + 0.1), (b, top)), "-z", slit=(((a + b) / 2, mid, z0), 2.6), seams=0)
+    # The wheelhouse's front over the ladder's top: a panel and a slit to each of its three windows.
+    for i, (a, b) in enumerate(((-14.6, -5.05), (-4.95, 4.95), (5.05, 14.6))):
+        ak.panel(add, m, tier, f"wheelhouse_front{i}", ak.rect("z", z1, (a, CABIN + 1.3), (b, top)), "+z", slit=(((a + b) / 2, mid, z1), 4.0), seams=0)
+    return parts
+
+
 def grime(p):
     """The dirt on the barge (a vertex colour factor, 1 clean): darker at and under the water line."""
     return 0.66 + 0.34 * max(0.0, min(1.0, (p[1] - WATER + 1) / 7))
@@ -234,11 +287,14 @@ def main():
     os.makedirs(OUT_DIR, exist_ok=True)
     prefix = "MadBeepDugong"
     m = materials()
+    m.update(ak.materials())
     body = join("body", build_body(m))
     ramp = join("ramp", build_ramp(m))
     gate = join("gate", build_gate(m))
+    armour = {tier: join(f"armour_{tier}", build_armour(m, tier)) for tier in ("scrap", "plates")}
     used = []
-    for ob, name, dirt in ((body, "body", grime), (ramp, "ramp", None), (gate, "gate", None)):
+    for ob, name, dirt in ((body, "body", grime), (ramp, "ramp", None), (gate, "gate", None), (armour["scrap"], "armour_scrap", grime),
+                           (armour["plates"], "armour_plates", grime)):
         bake_vertex_ao(ob)
         used += export_tiled(ob, prefix, os.path.join(OUT_DIR, f"madbeep_dugong_{name}.mesh"), dirt)
     write_tiled_materials(os.path.join(OUT_DIR, "madbeep_dugong.material"), prefix, used, OUT_DIR)
@@ -253,8 +309,12 @@ def main():
         ramp.rotation_euler = (0, 0, math.pi)
         gate.location = B((0, RAMP_Y, HALF_Z + GATE_T / 2))
         cam = render_setup(WATER, size=12000)
-        render(cam, PREVIEW, views(10.0), target=(0, 20, 0))
-        render(cam, PREVIEW, [("-tower", (-90, 110, -90))], target=(0, 45, -185))
+        # Bare, then with each tier of armour.
+        for label, shown in (("", None), ("-scrap", "scrap"), ("-plates", "plates")):
+            for tier, ob in armour.items():
+                ob.hide_render = tier != shown
+            render(cam, PREVIEW, [(label + s, eye) for s, eye in views(10.0)], target=(0, 20, 0))
+            render(cam, PREVIEW, [(label + "-tower", (-90, 110, -90))], target=(0, 45, -185))
 
 
 main()

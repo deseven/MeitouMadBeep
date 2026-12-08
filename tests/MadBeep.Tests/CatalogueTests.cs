@@ -41,43 +41,90 @@ public class CatalogueTests
         foreach (var c in s_components)
         {
             Assert.Null(c.Problem());
-            Assert.True(s_vehicles.Any(v => v.Slots.Any(s => s.Fits(c))), $"no slot takes {c.Id}");
+            Assert.True(s_vehicles.Any(v => v.Slots.Any(s => s.Takes(c))), $"no slot takes {c.Id}");
         }
     }
 
     /// <summary>
-    /// The picker's groups, named after the slots they serve; the slots whose name differs from their group's.
+    /// The picker's shared groups, each named after the slots its parts go into (the engines' after the bays' sizes); every other
+    /// part is in its vehicle's own group.
     /// </summary>
-    static readonly string[] s_groups =
-        ["Light engines", "Medium engines", "Heavy engines", "Wheels", "Suspension", "Drive", "Propellers", "Rotors", "Armor", "Sides", "Bays", "Other parts"];
-
-    static readonly Dictionary<string, string[]> s_slotGroups = new()
+    static readonly Dictionary<string, string[]> s_sharedGroups = new()
     {
-        ["Engine"] = ["Light engines", "Medium engines", "Heavy engines"], ["Second engine"] = ["Light engines", "Medium engines", "Heavy engines"],
-        ["Left side"] = ["Sides"], ["Right side"] = ["Sides"], ["Aft bay"] = ["Bays"], ["Fore bay"] = ["Bays"], ["Cargo bay"] = ["Bays"],
-        ["Roof"] = ["Other parts"], ["Gas cells"] = ["Other parts"], ["Tail"] = ["Other parts"],
+        ["Light engines"] = ["Engine", "Second engine"], ["Medium engines"] = ["Engine", "Second engine"],
+        ["Heavy engines"] = ["Engine", "Second engine"], ["Wheels"] = ["Wheels"], ["Suspension"] = ["Suspension"],
+        ["Optional upgrades"] = ["Drive"], ["Propellers"] = ["Propeller"], ["Armor"] = ["Armor"],
     };
 
     /// <summary>
-    /// A part only one vehicle takes carries its name, a shared one none; every part is in one of the picker's groups, and a slot's
-    /// name leads to its group.
+    /// A vehicle's own part carries its name, is in its group and is taken by it alone; a shared part names no vehicle and is in a
+    /// shared group, which its slots are named after.
     /// </summary>
     [Fact]
-    public void PartsAreNamedAndGroupedAfterTheirVehiclesAndSlots()
+    public void PartsAreNamedAndGroupedAfterTheirVehiclesOrTheirSlots()
     {
+        string[] names = [.. s_vehicles.Select(v => v.Name)];
         foreach (var c in s_components)
         {
-            string[] takers = [.. s_vehicles.Where(v => v.Slots.Any(s => s.Fits(c))).Select(v => v.Name)];
-            string[] named = [.. s_vehicles.Select(v => v.Name).Where(n => c.Name.Split(' ').Contains(n))];
-            Assert.True(takers.Length == 1 ? named.SequenceEqual(takers) : named.Length == 0, $"{c.Name} names [{string.Join(", ", named)}], taken by [{string.Join(", ", takers)}]");
-            Assert.Contains(Components.Group(c), s_groups);
+            string[] takers = [.. s_vehicles.Where(v => v.Slots.Any(s => s.Takes(c))).Select(v => v.Name)];
+            string[] named = [.. names.Where(n => c.Name.Split(' ').Contains(n))];
+            string group = Components.Group(c);
+            if (Components.Owner(c) is { } owner)
+            {
+                Assert.Equal([owner], takers);
+                Assert.Equal([owner], named);
+                Assert.Equal(owner + " components", group);
+            }
+            else
+            {
+                Assert.True(named.Length == 0, $"the shared {c.Name} names a vehicle");
+                Assert.True(s_sharedGroups.ContainsKey(group), $"{c.Name} is in {group}");
+                foreach (var slot in s_vehicles.SelectMany(v => v.Slots).Where(s => s.Takes(c)))
+                    Assert.True(s_sharedGroups[group].Contains(slot.Name), $"{c.Name} ({group}) goes into the slot {slot.Name}");
+            }
+        }
+    }
+
+    /// <summary>
+    /// The light vehicles take scrap plates only, heavy plating goes on the Hog and the Firefly alone, and whatever takes a heavier
+    /// tier takes the lighter ones; the stock vehicles go without.
+    /// </summary>
+    [Fact]
+    public void ArmourComesInTiersByTheVehiclesWeight()
+    {
+        string[] light = [MadBeepMod.RatId, MadBeepMod.GeepId, MadBeepMod.FlyId, MadBeepMod.FoxhoundId, MadBeepMod.GobyId];
+        string[] heavy = [MadBeepMod.HogId, MadBeepMod.FireflyId];
+        ComponentDefinition[] tiers = [Components.ScrapPlates, Components.ArmourPlates, Components.HeavyPlating];
+        foreach (var v in s_vehicles)
+        {
+            var slot = v.Slots.SingleOrDefault(s => s.Kind == Components.Armour);
+            if (slot is null) continue;
+
+            int top = heavy.Contains(v.Id) ? 3 : light.Contains(v.Id) ? 1 : 2;
+            for (int i = 0; i < tiers.Length; i++) Assert.True(slot.Takes(tiers[i]) == i < top, $"{v.Id} and {tiers[i].Id}");
+            Assert.Null(slot.Stock);
         }
 
-        foreach (var slot in s_vehicles.SelectMany(v => v.Slots))
+        Assert.All((string[])[.. light, .. heavy], id => Assert.Contains(s_vehicles.Single(v => v.Id == id).Slots, s => s.Kind == Components.Armour));
+    }
+
+    /// <summary>
+    /// The lifted suspension is not for the Rat, the Geep and the Mule; an AWD kit only goes where not every wheel is driven already.
+    /// </summary>
+    [Fact]
+    public void SuspensionsAndTheAwdKitGoWhereTheyMeanSomething()
+    {
+        string[] unlifted = [MadBeepMod.RatId, MadBeepMod.GeepId, MadBeepMod.MuleId];
+        foreach (var v in s_vehicles)
         {
-            string[] groups = s_slotGroups.TryGetValue(slot.Name, out var g) ? g : [slot.Name, slot.Name + "s"];
-            Assert.True(s_components.Where(slot.Fits).All(c => groups.Contains(Components.Group(c))), $"the slot {slot.Name} has parts outside [{string.Join(", ", groups)}]");
-            Assert.True(groups.Any(s_groups.Contains), $"no group for the slot {slot.Name}");
+            if (v.Slots.SingleOrDefault(s => s.Takes(Components.StockSprings)) is { } springs)
+            {
+                Assert.True(springs.Takes(Components.OffRoadSprings), v.Id);
+                Assert.True(springs.Takes(Components.LongSprings) != unlifted.Contains(v.Id), v.Id);
+            }
+
+            bool awd = v.Slots.Any(s => s.Takes(Components.TransferCase));
+            Assert.True(!awd || v.Stocked.Wheels.Any(w => !w.Driven), $"{v.Id} takes an AWD kit with every wheel driven");
         }
     }
 
@@ -92,8 +139,8 @@ public class CatalogueTests
         Assert.Null(vehicle.WithInstalled(new Dictionary<string, ComponentDefinition>()).Problem());
         foreach (var slot in vehicle.Slots)
         {
-            Assert.True(s_components.Any(slot.Fits), $"nothing fits {id}'s slot {slot.Id}");
-            foreach (var component in s_components.Where(slot.Fits).Append(null))
+            Assert.True(s_components.Any(slot.Takes), $"nothing fits {id}'s slot {slot.Id}");
+            foreach (var component in s_components.Where(slot.Takes).Append(null))
             {
                 var installed = new Dictionary<string, ComponentDefinition>(stock);
                 installed.Remove(slot.Id);
@@ -108,14 +155,14 @@ public class CatalogueTests
     }
 
     /// <summary>
-    /// Track units take more power than the Rat's stock single makes: it does not move on them, as the Puma on its V6 does.
+    /// Track units take more power than the Geep's stock four makes: it does not move on them, as the Puma on its V6 does.
     /// </summary>
     [Fact]
     public void TrackUnitsNeedAnEngineThatTurnsThem()
     {
         VehicleDefinition Tracked(string id) => s_vehicles.Single(v => v.Id == id).Stocked.With("tyres", Components.TrackUnits);
 
-        Assert.True(Tracked(MadBeepMod.RatId).Powerless);
+        Assert.True(Tracked(MadBeepMod.GeepId).Powerless);
         Assert.False(Tracked(MadBeepMod.PumaId).Powerless);
     }
 

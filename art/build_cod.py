@@ -6,7 +6,8 @@ shaft over the transom (a long-tail), a lantern on a bamboo pole at the bow, a s
 
 Drawn with boatkit (the game's building textures tiled, ambient occlusion and grime in the vertex colours). Writes madbeep_cod_body.mesh,
 the attachments' madbeep_cod_seats.mesh (two thwarts ahead of the canopy), madbeep_cod_cargo.mesh (crates, sacks and baskets under a net) and
-madbeep_cod_turret.mesh (a pedestal and its gunner's stool), and madbeep_cod.material.
+madbeep_cod_turret.mesh (a pedestal and its gunner's stool), the armour's madbeep_cod_armour_scrap.mesh and madbeep_cod_armour_plates.mesh
+(armourkit's tiers), and madbeep_cod.material.
 
 Geometry is in the game's vehicle space (units of 10 cm; x across, y up, z forward, origin at the physics box's middle): the box is 24 by 8
 by 90, floating 3.5 deep, so the water is at y -0.5 (the floor is over it with a full load too, or the water would show inside). The floor's
@@ -18,7 +19,10 @@ import math
 import os
 import sys
 
+import numpy as np
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import armourkit as ak  # noqa: E402
 from blendkit import (OUT_DIR, PICTURE, PREVIEW, bake_vertex_ao, box, cylinder, export_tiled, hull, join, picture, reset, torus, tube,
                       write_tiled_materials)
 from boatkit import Hull, bench, crate, ease, lantern, materials, propeller, render, render_setup, show_tints, views
@@ -222,6 +226,57 @@ def build_turret(m):
     return parts
 
 
+def side_panel(add, m, tier, name, side, za, zb, ya, below, level=False):
+    """A plate on the planking's outside on side (1 or -1) from za to zb, from ya up to below under the sheer (level: its top level, below
+    the sheer's lowest there). The planking curves both ways: the plate's plane is fitted to it over the area and moved out until it only
+    touches it, so short plates stand at most about 2 cm off it."""
+    def top(z):
+        return min(HULL.sheer(za), HULL.sheer(zb)) - below if level else HULL.sheer(z) - below
+    pts = np.array([(1.0, y, z) for z in np.linspace(za, zb, 9) for y in np.linspace(ya, top(z), 9)])
+    xs = np.array([HULL.side(z, y) for _, y, z in pts])
+    c, *_ = np.linalg.lstsq(pts, xs, rcond=None)
+    c[0] += (xs - pts @ c).max()
+    outline = [(side * (c[0] + c[1] * y + c[2] * z), y, z) for z, y in ((za, ya), (zb, ya), (zb, top(zb)), (za, top(za)))]
+    ak.panel(add, m, tier, name, outline, "+x" if side > 0 else "-x")
+
+
+def bulwark(add, m, tier, name, side, za, zb, rise):
+    """A plate standing on the gunwale's top on side from za to zb, let into it and rising rise over the sheer; its back over the planking's
+    inside, inboard of the strake and the oar."""
+    def at(z, y):
+        # The chord between the ends: the gunwale curves in plan.
+        k = (z - za) / (zb - za)
+        return (side * ((HULL.beam(za) * (1 - k) + HULL.beam(zb) * k) - 0.62), y, z)
+    outline = [at(za, HULL.sheer(za) - 0.25), at(zb, HULL.sheer(zb) - 0.25), at(zb, HULL.sheer(zb) + rise), at(za, HULL.sheer(za) + rise)]
+    ak.panel(add, m, tier, name, outline, "+x" if side > 0 else "-x")
+
+
+def build_armour(m, tier):
+    """The armour of tier (armourkit), all of it outboard, the floor left clear: the scrap plates are a few sheets on the sides above the water line
+    and a low wall on the gunwale beside the helmsman (the tiller's side, a short one on the other); the armour plates are a row of
+    panels along both sides from the stern deck to the bow deck and walls on both gunwales the length of the stern deck."""
+    parts = []
+    add = parts.append
+    if tier == "scrap":
+        # Level tops and narrow pieces of wall: overlapping scrap sheets cut by one slanted edge would share its plane.
+        for name, side, za, zb in (("side_l", -1, -25.0, -13.0), ("side_l2", -1, 3.0, 13.0), ("side_r", 1, -17.0, -5.0),
+                                   ("side_r_fore", 1, 12.0, 22.0)):
+            side_panel(add, m, tier, name, side, za, zb, 0.8, 0.9, level=True)
+        for name, side, za, zb in (("bulwark_l", -1, -37.0, -27.0), ("bulwark_r", 1, -34.0, -28.8)):
+            n = round((zb - za) / 2.5)
+            for i in range(n):
+                a, b = za + (zb - za) * i / n, za + (zb - za) * (i + 1) / n
+                bulwark(add, m, tier, f"{name}{i}", side, a + 0.05, b - 0.05, 3.0)
+        return parts
+    edges = np.linspace(-38.0, 30.0, 9)
+    for side in (-1, 1):
+        for i, (za, zb) in enumerate(zip(edges, edges[1:])):
+            side_panel(add, m, tier, f"side{side}_{i}", side, za + 0.06, zb - 0.06, 0.8, 0.8)
+        for i, (za, zb) in enumerate(((-43.5, -37.5), (-37.4, -31.4), (-31.3, -25.3))):
+            bulwark(add, m, tier, f"bulwark{side}_{i}", side, za, zb, 3.5)
+    return parts
+
+
 def grime(p):
     """The dirt on the boat (a vertex colour factor, 1 clean): darker at and under the water line."""
     return 0.7 + 0.3 * max(0.0, min(1.0, (p[1] - WATER + 0.5) / 3))
@@ -232,9 +287,12 @@ def main():
     os.makedirs(OUT_DIR, exist_ok=True)
     prefix = "MadBeepCod"
     m = materials()
+    m.update(ak.materials())
     used, objects = [], {}
     extras = ("seats", "cargo", "turret")
-    for name, parts in (("body", build_body(m)), ("seats", build_seats(m)), ("cargo", build_cargo(m)), ("turret", build_turret(m))):
+    tiers = ("scrap", "plates")
+    for name, parts in (("body", build_body(m)), ("seats", build_seats(m)), ("cargo", build_cargo(m)), ("turret", build_turret(m)),
+                        *((f"armour_{tier}", build_armour(m, tier)) for tier in tiers)):
         ob = objects[name] = join(name, parts)
         bake_vertex_ao(ob)
         used += export_tiled(ob, prefix, os.path.join(OUT_DIR, f"madbeep_cod_{name}.mesh"), grime)
@@ -246,13 +304,18 @@ def main():
     if PREVIEW:
         show_tints(m)
         cam = render_setup(WATER)
-        for name in extras:
+        for name in (*extras, *(f"armour_{tier}" for tier in tiers)):
             objects[name].hide_render = True
         render(cam, PREVIEW, views(2.4), target=(0, 4, 0))
         for name in extras:
             objects[name].hide_render = False
             render(cam, PREVIEW, [(f"-{name}", (30, 40, 62))], target=(0, 4, 16))
             objects[name].hide_render = True
+        # Each armour tier alone.
+        for tier in tiers:
+            objects[f"armour_{tier}"].hide_render = False
+            render(cam, PREVIEW.replace(".png", f"-{tier}.png"), views(2.4), target=(0, 4, 0))
+            objects[f"armour_{tier}"].hide_render = True
 
 
 main()

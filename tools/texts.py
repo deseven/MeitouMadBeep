@@ -20,4 +20,9 @@ for f in sorted(files):
     for m in re.finditer(r'\w*Groups = new\(\)\s*\{(.*?)\};', src, re.S):
         for s in re.finditer(lit, m.group(1)): add(s.group(1), base)
     for m in re.finditer(r'\b\w+\(\w+Id, ' + lit + r'\)', src): add(m.group(1), base)
+    for m in re.finditer(r'\bconst string Refused = ' + lit, src): add(m.group(1), base)
+    for m in re.finditer(r'\bDetail\(\s*' + lit, src): add(m.group(1), base)
+    for m in re.finditer(r'\bChanged\(\s*' + lit, src): add(m.group(1), base)
+    for m in re.finditer(r'\bDescriptions => field \?\?=\s*\[(.*?)\];', src, re.S):
+        for s in re.finditer(r'\(\w+, ' + lit + r'\)', m.group(1)): add(s.group(1), base)
 for t in sorted(found): print(t)

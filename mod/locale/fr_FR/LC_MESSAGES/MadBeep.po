@@ -3,23 +3,41 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: fr_FR\n"
 
+msgid "A big, slow propeller: the boat turns faster but is slower."
+msgstr "Une grande hélice lente: le bateau tourne plus vite mais avance moins vite."
+
+msgid "A coarse pitch: faster, but the boat turns slower."
+msgstr "Un pas long: plus rapide, mais le bateau tourne moins vite."
+
+msgid "A plain propeller."
+msgstr "Une hélice ordinaire."
+
+msgid "A transfer case and shafts that drive every wheel: a better hold on loose ground and slopes."
+msgstr "Une boîte de transfert et des arbres qui entraînent toutes les roues: meilleure tenue sur sol meuble et en pente."
+
+msgid "AWD kit"
+msgstr "Kit traction intégrale"
+
 msgid "Aft bay"
 msgstr "Baie arrière"
+
+msgid "Air drag"
+msgstr "Traînée"
+
+msgid "All wheels driven"
+msgstr "Toutes roues motrices"
 
 msgid "Armor"
 msgstr "Blindage"
 
-msgid "Armor plates"
-msgstr "Plaques de blindage"
+msgid "Armor plates kit"
+msgstr "Kit de plaques de blindage"
 
 msgid "Bandstand gunner"
 msgstr "Tireur kiosque"
 
 msgid "Bay"
 msgstr "Baie"
-
-msgid "Bays"
-msgstr "Baies"
 
 msgid "Bed front left"
 msgstr "Benne avant gauche"
@@ -60,9 +78,6 @@ msgstr "Banc milieu"
 msgid "Bench right"
 msgstr "Banc droite"
 
-msgid "Bench seats"
-msgstr "Banquettes"
-
 msgid "Big-block V8"
 msgstr ""
 
@@ -80,6 +95,9 @@ msgstr ""
 
 msgid "Blown six"
 msgstr ""
+
+msgid "Bolted steel panels over the vital parts: 50% more health, and it takes a harder crash."
+msgstr "Des panneaux d'acier boulonnés sur les parties vitales: 50 % de santé en plus, et il encaisse des chocs plus durs."
 
 msgid "Bow gunner"
 msgstr "Tireur proue"
@@ -123,14 +141,14 @@ msgstr "Cabine 5 droite"
 msgid "Cargo bay"
 msgstr "Soute"
 
-msgid "Cargo racks"
-msgstr "Porte-bagages"
-
 msgid "Cart"
 msgstr ""
 
 msgid "Cicada"
 msgstr ""
+
+msgid "Cicada components"
+msgstr "Pièces du Cicada"
 
 msgid "Cicada gas cells"
 msgstr "Cellules de gaz du Cicada"
@@ -144,11 +162,32 @@ msgstr "Copilote"
 msgid "Cod"
 msgstr ""
 
+msgid "Cod cargo net"
+msgstr "Filet de fret du Cod"
+
+msgid "Cod components"
+msgstr "Pièces du Cod"
+
+msgid "Cod gun pedestal"
+msgstr "Socle d'arme du Cod"
+
+msgid "Cod thwarts"
+msgstr "Bancs de nage du Cod"
+
 msgid "Coxswain"
 msgstr "Chef de nage"
 
+msgid "Crash tolerance"
+msgstr "Résistance aux chocs"
+
+msgid "Deep tread: far better on sand, ash and mud, a little less grip on hard floors, wider turns."
+msgstr "Sculpture profonde: bien meilleur sur le sable, la cendre et la boue, un peu moins d'adhérence sur sol dur, virages plus larges."
+
 msgid "Dogfish"
 msgstr ""
+
+msgid "Dogfish components"
+msgstr "Pièces du Dogfish"
 
 msgid "Dogfish crew cabin"
 msgstr "Cabine d'équipage du Dogfish"
@@ -171,20 +210,11 @@ msgstr "Transmission"
 msgid "Driver"
 msgstr "Conducteur"
 
+msgid "Driver out of reach"
+msgstr "Conducteur à l'abri"
+
 msgid "Dromedary"
 msgstr ""
-
-msgid "Dromedary balloon tires"
-msgstr "Pneus ballon du Dromedary"
-
-msgid "Dromedary heavy-duty springs"
-msgstr "Ressorts renforcés du Dromedary"
-
-msgid "Dromedary springs"
-msgstr "Ressorts du Dromedary"
-
-msgid "Dromedary tires"
-msgstr "Pneus du Dromedary"
 
 msgid "Dugong"
 msgstr ""
@@ -192,14 +222,17 @@ msgstr ""
 msgid "Engine"
 msgstr "Moteur"
 
-msgid "Fast screw"
-msgstr "Hélice rapide"
+msgid "Engine power cost"
+msgstr "Puissance moteur consommée"
 
 msgid "Firefly"
 msgstr ""
 
 msgid "Firefly cargo net"
 msgstr "Filet de fret du Firefly"
+
+msgid "Firefly components"
+msgstr "Pièces du Firefly"
 
 msgid "Firefly door gun"
 msgstr "Arbalète de porte du Firefly"
@@ -219,8 +252,8 @@ msgstr ""
 msgid "Fly"
 msgstr ""
 
-msgid "Fly frame bracing"
-msgstr "Renfort de châssis du Fly"
+msgid "Fly components"
+msgstr "Pièces du Fly"
 
 msgid "Fly long blades"
 msgstr "Pales longues du Fly"
@@ -236,6 +269,9 @@ msgstr ""
 
 msgid "Foxhound cargo sidecar"
 msgstr "Side-car de fret du Foxhound"
+
+msgid "Foxhound components"
+msgstr "Pièces du Foxhound"
 
 msgid "Foxhound gun sidecar"
 msgstr "Side-car armé du Foxhound"
@@ -273,32 +309,47 @@ msgstr "Cellules de gaz"
 msgid "Geep"
 msgstr ""
 
+msgid "Geep components"
+msgstr "Pièces du Geep"
+
 msgid "Geep hardtop"
 msgstr "Toit rigide du Geep"
-
-msgid "Geep scrap plates"
-msgstr "Plaques de ferraille du Geep"
 
 msgid "Goby"
 msgstr ""
 
-msgid "Gun tub"
-msgstr "Cuve de tir"
+msgid "Goby bench seat"
+msgstr "Banquette du Goby"
+
+msgid "Goby cargo crates"
+msgstr "Caisses de fret du Goby"
+
+msgid "Goby components"
+msgstr "Pièces du Goby"
+
+msgid "Goby turret mount"
+msgstr "Affût de tourelle du Goby"
 
 msgid "Gunner"
 msgstr "Tireur"
 
+msgid "Health"
+msgstr "État"
+
 msgid "Heavy engines"
 msgstr "Moteurs lourds"
 
-msgid "Heavy plating"
-msgstr "Blindage lourd"
+msgid "Heavy plating kit"
+msgstr "Kit de blindage lourd"
 
 msgid "Helmsman"
 msgstr "Barreur"
 
 msgid "Hog"
 msgstr ""
+
+msgid "Hog components"
+msgstr "Pièces du Hog"
 
 msgid "Hog full track"
 msgstr "Chenilles intégrales du Hog"
@@ -312,20 +363,29 @@ msgstr "Semi-chenilles du Hog"
 msgid "Hog troop cabin"
 msgstr "Cabine de troupe du Hog"
 
+msgid "Huge paddle tires that dig into anything loose and climb over a lot, but roll hard and turn wide."
+msgstr "D'énormes pneus à palettes qui mordent dans tout sol meuble et franchissent beaucoup, mais roulent difficilement et tournent large."
+
 msgid "Kayak"
 msgstr ""
 
-msgid "Large fast screw"
+msgid "Large balloon tires"
+msgstr "Grands pneus ballon"
+
+msgid "Large fast propeller"
 msgstr "Grande hélice rapide"
 
-msgid "Large stock screw"
+msgid "Large off-road tires"
+msgstr "Grands pneus tout-terrain"
+
+msgid "Large road tires"
+msgstr "Grands pneus route"
+
+msgid "Large stock propeller"
 msgstr "Grande hélice d'origine"
 
-msgid "Large tug screw"
+msgid "Large tug propeller"
 msgstr "Grande hélice de remorqueur"
-
-msgid "Leaf springs"
-msgstr "Ressorts à lames"
 
 msgid "Left gunner"
 msgstr "Tireur gauche"
@@ -333,11 +393,17 @@ msgstr "Tireur gauche"
 msgid "Left side"
 msgstr "Côté gauche"
 
+msgid "Lift"
+msgstr "Portance"
+
+msgid "Lifted suspension"
+msgstr "Suspension surélevée"
+
 msgid "Light engines"
 msgstr "Moteurs légers"
 
-msgid "Long-travel springs"
-msgstr "Ressorts à grand débattement"
+msgid "Longer travel for rough ground: the vehicle rides higher and keeps its wheels down."
+msgstr "Plus de débattement pour le terrain accidenté: le véhicule est plus haut et garde ses roues au sol."
 
 msgid "Lookout left"
 msgstr "Vigie gauche"
@@ -345,11 +411,20 @@ msgstr "Vigie gauche"
 msgid "Lookout right"
 msgstr "Vigie droite"
 
+msgid "Low-pressure tires that ride over sand and ash rather than through them, rolling a little harder."
+msgstr "Des pneus basse pression qui passent sur le sable et la cendre au lieu de s'y enfoncer, en roulant un peu plus dur."
+
 msgid "Marine diesel"
 msgstr ""
 
 msgid "Medium engines"
 msgstr "Moteurs moyens"
+
+msgid "Medium off-road tires"
+msgstr "Pneus tout-terrain moyens"
+
+msgid "Medium road tires"
+msgstr "Pneus route moyens"
 
 msgid "Middle"
 msgstr "Milieu"
@@ -357,11 +432,11 @@ msgstr "Milieu"
 msgid "Middle gunner"
 msgstr "Tireur milieu"
 
-msgid "Monster tires"
-msgstr "Pneus monstres"
-
 msgid "Mule"
 msgstr ""
+
+msgid "Mule components"
+msgstr "Pièces du Mule"
 
 msgid "Mule covered bed"
 msgstr "Benne bâchée du Mule"
@@ -369,29 +444,17 @@ msgstr "Benne bâchée du Mule"
 msgid "Mule gun platform"
 msgstr "Plateforme de tir du Mule"
 
-msgid "Mule off-road tires"
-msgstr "Pneus tout-terrain du Mule"
-
 msgid "Mule passenger box"
 msgstr "Caisson passagers du Mule"
-
-msgid "Mule tires"
-msgstr "Pneus du Mule"
 
 msgid "Navigator"
 msgstr "Navigateur"
 
-msgid "Off-road leaf springs"
-msgstr "Ressorts à lames tout-terrain"
+msgid "Off-road suspension"
+msgstr "Suspension tout-terrain"
 
-msgid "Off-road springs"
-msgstr "Ressorts tout-terrain"
-
-msgid "Off-road tires"
-msgstr "Pneus tout-terrain"
-
-msgid "Other parts"
-msgstr "Autres pièces"
+msgid "Optional upgrades"
+msgstr "Améliorations optionnelles"
 
 msgid "Paddler"
 msgstr "Pagayeur"
@@ -404,6 +467,9 @@ msgstr ""
 
 msgid "Pilot"
 msgstr "Pilote"
+
+msgid "Plain tires for roads and hard ground."
+msgstr "Des pneus ordinaires pour la route et le sol dur."
 
 msgid "Propeller"
 msgstr "Hélice"
@@ -426,6 +492,18 @@ msgstr "Tirer: avant droite"
 msgid "Puma"
 msgstr ""
 
+msgid "Puma bench seats"
+msgstr "Banquettes du Puma"
+
+msgid "Puma cargo racks"
+msgstr "Porte-bagages du Puma"
+
+msgid "Puma components"
+msgstr "Pièces du Puma"
+
+msgid "Puma gun pedestal"
+msgstr "Socle d'arme du Puma"
+
 msgid "Pump diesel"
 msgstr ""
 
@@ -434,6 +512,18 @@ msgstr "Pousser"
 
 msgid "Rat"
 msgstr ""
+
+msgid "Rat bench seat"
+msgstr "Banquette du Rat"
+
+msgid "Rat components"
+msgstr "Pièces du Rat"
+
+msgid "Rat trunk"
+msgstr "Coffre du Rat"
+
+msgid "Rat turret mount"
+msgstr "Affût de tourelle du Rat"
 
 msgid "Rattler single"
 msgstr ""
@@ -456,11 +546,17 @@ msgstr ""
 msgid "Rickshaw cargo box"
 msgstr "Caisse de fret du Rickshaw"
 
+msgid "Rickshaw components"
+msgstr "Pièces du Rickshaw"
+
 msgid "Rickshaw passenger seat"
 msgstr "Siège passager du Rickshaw"
 
 msgid "Rider"
 msgstr "Pilote"
+
+msgid "Riders out of reach"
+msgstr "Passagers à l'abri"
 
 msgid "Right gunner"
 msgstr "Tireur droite"
@@ -468,8 +564,8 @@ msgstr "Tireur droite"
 msgid "Right side"
 msgstr "Côté droit"
 
-msgid "Road tires"
-msgstr "Pneus route"
+msgid "Rolling resistance"
+msgstr "Résistance au roulement"
 
 msgid "Roof"
 msgstr "Toit"
@@ -477,8 +573,8 @@ msgstr "Toit"
 msgid "Rotor"
 msgstr ""
 
-msgid "Rotors"
-msgstr "Rotors"
+msgid "Rotor diameter"
+msgstr "Diamètre du rotor"
 
 msgid "Row 1 left"
 msgstr "Rangée 1 gauche"
@@ -510,6 +606,9 @@ msgstr "Rangée 5 gauche"
 msgid "Row 5 right"
 msgstr "Rangée 5 droite"
 
+msgid "Salvaged plates welded over the worst gaps: 20% more health."
+msgstr "Des plaques de récupération soudées sur les pires brèches: 20 % de santé en plus."
+
 msgid "Salvaged six"
 msgstr ""
 
@@ -525,6 +624,9 @@ msgstr ""
 msgid "Scrap inline-four"
 msgstr ""
 
+msgid "Scrap plates kit"
+msgstr "Kit de plaques de ferraille"
+
 msgid "Second engine"
 msgstr "Second moteur"
 
@@ -534,26 +636,35 @@ msgstr ""
 msgid "Side"
 msgstr "Côté"
 
-msgid "Sides"
-msgstr "Côtés"
+msgid "Small balloon tires"
+msgstr "Petits pneus ballon"
 
-msgid "Small bench seat"
-msgstr "Petite banquette"
+msgid "Small fast propeller"
+msgstr "Petite hélice rapide"
 
-msgid "Small trunk"
-msgstr "Petit coffre"
+msgid "Small monster tires"
+msgstr "Petits pneus monstres"
 
-msgid "Small turret mount"
-msgstr "Petit affût de tourelle"
+msgid "Small off-road tires"
+msgstr "Petits pneus tout-terrain"
+
+msgid "Small road tires"
+msgstr "Petits pneus route"
+
+msgid "Small stock propeller"
+msgstr "Petite hélice d'origine"
+
+msgid "Small tug propeller"
+msgstr "Petite hélice de remorqueur"
+
+msgid "Steering lock"
+msgstr "Braquage"
 
 msgid "Stern gunner"
 msgstr "Tireur poupe"
 
-msgid "Stock screw"
-msgstr "Hélice d'origine"
-
-msgid "Stock springs"
-msgstr "Ressorts d'origine"
+msgid "Stock suspension"
+msgstr "Suspension d'origine"
 
 msgid "Suspension"
 msgstr ""
@@ -563,6 +674,18 @@ msgstr "Queue"
 
 msgid "Tank V12 diesel"
 msgstr ""
+
+msgid "The longest travel and the highest ride, for the roughest ground. Only the bigger vehicles take it."
+msgstr "Le plus grand débattement et la plus haute garde au sol, pour le terrain le plus accidenté. Seuls les gros véhicules l'acceptent."
+
+msgid "The suspension a vehicle comes with."
+msgstr "La suspension d'origine du véhicule."
+
+msgid "Thick slabs over nearly everything: twice the health, and it takes a much harder crash. Only vehicles built for it carry it."
+msgstr "D'épaisses plaques sur presque tout: deux fois plus de santé, et il encaisse des chocs bien plus durs. Seuls les véhicules conçus pour le portent."
+
+msgid "This part is not compatible with this vehicle."
+msgstr "Cette pièce n'est pas compatible avec ce véhicule."
 
 msgid "Thumper single"
 msgstr ""
@@ -576,23 +699,26 @@ msgstr "Banc de nage droite"
 msgid "Tidewater V8"
 msgstr ""
 
-msgid "Track units"
-msgstr "Trains de chenilles"
+msgid "Track units in place of the wheels: they hold on any ground, but they are slow, hard to turn and take 30 kW of the engine's power."
+msgstr "Des chenilles à la place des roues: elles tiennent sur tout terrain, mais sont lentes, tournent mal et prennent 30 kW à la puissance du moteur."
 
-msgid "Transfer case"
-msgstr "Boîte de transfert"
+msgid "Tracks kit"
+msgstr "Kit de chenilles"
 
 msgid "Truck V6"
 msgstr ""
-
-msgid "Tug screw"
-msgstr "Hélice de remorqueur"
 
 msgid "Turbo V8"
 msgstr ""
 
 msgid "Turbo inline-four"
 msgstr ""
+
+msgid "Turning"
+msgstr "Virage"
+
+msgid "Turns on the spot"
+msgstr "Tourne sur place"
 
 msgid "Twin 2-stroke"
 msgstr ""
@@ -605,6 +731,12 @@ msgstr ""
 
 msgid "V6 diesel"
 msgstr ""
+
+msgid "Water drag"
+msgstr "Traînée dans l'eau"
+
+msgid "Wheel travel"
+msgstr "Débattement"
 
 msgid "Wheels"
 msgstr "Roues"

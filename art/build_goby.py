@@ -6,7 +6,7 @@ scrap engine clamped on the transom with its pipe turned up and back.
 
 Drawn with boatkit (the game's building textures tiled, ambient occlusion and grime in the vertex colours). Writes madbeep_goby_body.mesh,
 the attachments' madbeep_goby_seats.mesh (a second bench ahead of the console) and madbeep_goby_cargo.mesh (crates on the floor and the
-foredeck), and madbeep_goby.material.
+foredeck), the armour's madbeep_goby_armour_scrap.mesh (armourkit's scrap tier) and madbeep_goby.material.
 
 Geometry is in the game's vehicle space (units of 10 cm; x across, -x the driver's side, y up, z forward, origin at the physics box's middle):
 the box is 18 by 6 by 55, floating 1.5 deep, so the water is at y -1.5 (the floor is over it with a full load too, or the water would show
@@ -17,6 +17,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import armourkit as ak  # noqa: E402
 from blendkit import (OUT_DIR, PICTURE, PREVIEW, bake_vertex_ao, box, cylinder, export_tiled, hull, join, picture, reset, torus, tube,
                       write_tiled_materials)
 from boatkit import Hull, bench, crate, ease, lantern, materials, propeller, render, render_setup, show_tints, views
@@ -156,6 +157,28 @@ def build_cargo(m):
     return parts
 
 
+def build_armour_scrap(m):
+    """The scrap plates (armourkit's scrap tier): sheets over the planking's flat sides above the water line, the driver's beside the
+    bench and the passenger's ahead of it, a small one on each stern quarter, and sheets over the console's front and its passenger's
+    side."""
+    parts = []
+    add = parts.append
+
+    def side(name, s, za, zb, ya, yb):
+        # The hull's sides are one plane each from the stern to z 4.
+        outline = [(s * HULL.side(z, y), y, z) for z, y in ((za, ya), (zb, ya), (zb, yb), (za, yb))]
+        ak.panel(add, m, "scrap", name, outline, "+x" if s > 0 else "-x")
+
+    side("side_l", -1, -19.0, -6.0, -0.4, 3.3)
+    side("side_r", 1, -9.0, 3.6, -0.6, 3.2)
+    side("quarter_l", -1, -26.6, -21.8, 0.4, 3.3)
+    side("quarter_r", 1, -26.8, -20.6, -0.2, 2.8)
+    ak.panel(add, m, "scrap", "console_front", ak.rect("z", CONSOLE_FRONT, (CONSOLE_X - 2.8, 0.3), (CONSOLE_X + 2.8, CONSOLE_TOP - 0.6)), "+z")
+    ak.panel(add, m, "scrap", "console_side", ak.rect("x", CONSOLE_X + 3.0, (0.3, CONSOLE_BACK + 0.3), (CONSOLE_TOP - 1.4, CONSOLE_FRONT - 0.3)),
+             "+x")
+    return parts
+
+
 def grime(p):
     """The dirt on the boat (a vertex colour factor, 1 clean): darker at and under the water line."""
     return 0.7 + 0.3 * max(0.0, min(1.0, (p[1] - WATER + 0.5) / 3))
@@ -166,8 +189,10 @@ def main():
     os.makedirs(OUT_DIR, exist_ok=True)
     prefix = "MadBeepGoby"
     m = materials()
+    m.update(ak.materials())
     used, objects = [], {}
-    for name, parts in (("body", build_body(m)), ("seats", build_seats(m)), ("cargo", build_cargo(m))):
+    extras = ("seats", "cargo", "armour_scrap")
+    for name, parts in (("body", build_body(m)), ("seats", build_seats(m)), ("cargo", build_cargo(m)), ("armour_scrap", build_armour_scrap(m))):
         ob = objects[name] = join(name, parts)
         bake_vertex_ao(ob)
         used += export_tiled(ob, prefix, os.path.join(OUT_DIR, f"madbeep_goby_{name}.mesh"), grime)
@@ -179,13 +204,15 @@ def main():
     if PREVIEW:
         show_tints(m)
         cam = render_setup(WATER)
-        for name in ("seats", "cargo"):
+        for name in extras:
             objects[name].hide_render = True
         render(cam, PREVIEW, views(1.5))
         for name in ("seats", "cargo"):
             objects[name].hide_render = False
             render(cam, PREVIEW, [(f"-{name}", (22, 30, 30))])
             objects[name].hide_render = True
+        objects["armour_scrap"].hide_render = False
+        render(cam, PREVIEW.replace(".png", "-scrap.png"), views(1.5))
 
 
 main()
