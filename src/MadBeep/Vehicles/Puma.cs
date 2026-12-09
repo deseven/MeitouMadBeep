@@ -65,15 +65,15 @@ public sealed partial class MadBeepMod
             Components.EngineBay("engine", "Engine", EngineTier.Medium) with
             {
                 Required = true, Stock = Components.V6,
-                Mount = engine, Point = OnTop("puma", 0, 16), Box = OnTop("puma", 18.8f, 16),
+                Mount = engine, Point = OnTop("puma", 0, 16), Box = OnTop("puma", -22, 17.9f),
                 Adapt = Shown(engine, (Components.V8, "madbeep_puma_engine_v8.mesh"), (Components.V10, "madbeep_puma_engine_v8.mesh"),
                     (Components.V6Diesel, "madbeep_puma_engine_diesel.mesh"), (Components.V8Diesel, "madbeep_puma_engine_diesel.mesh"),
                     (Components.V10Diesel, "madbeep_puma_engine_diesel.mesh")),
                 Fit = (d, _) => Voiced(d, 0, 1500),
             },
-            Components.GearboxBay(EngineTier.Medium, Components.StockGearbox(EngineTier.Medium)) with { Point = OnTop("puma", 0, 9), Box = OnTop("puma", 18.8f, 1) },
+            Components.GearboxBay(EngineTier.Medium, Components.StockGearbox(EngineTier.Medium)) with { Point = OnTop("puma", 0, 9), Box = OnTop("puma", 22, 7.8f) },
             // The lifted suspension on the off-road one's axles, set 8 cm lower under longer springs.
-            Sprung(new SlotDefinition("suspension") { Point = OnTop("puma", -11, 15), Box = OnTop("puma", -17.9f, 15) },
+            Sprung(new SlotDefinition("suspension") { Point = OnTop("puma", -4.9f, 15.2f), Box = OnTop("puma", -22, 11) },
                 [new(Components.StockSprings, 40), new(Components.OffRoadSprings, 55, 1), new(Components.LongSprings, 70, 1.8f, 1.2f)], PumaRest,
                 kit => kit.Id == Components.StockSprings.Id ? [new("madbeep_puma_axles.mesh")]
                     : kit.Id == Components.LongSprings.Id ? [new("madbeep_puma_axles_lifted.mesh") { Offset = new Vector3(0, -0.8f, 0) }]
@@ -81,18 +81,18 @@ public sealed partial class MadBeepMod
             new SlotDefinition("tyres")
             {
                 Name = "Wheels", Kind = Components.Tyres, Width = 6, Height = 6, Required = true, Stock = Components.RoadTyres,
-                Mount = new Vector3(8.7f, -3, -12.75f), Point = OnTop("puma", 12, -13), Box = OnTop("puma", 17.4f, -13), Draws = false, Empty = SlotDefinition.NoWheels,
+                Mount = new Vector3(8.7f, -3, -12.75f), Point = OnTop("puma", 8.7f, -12.8f), Box = OnTop("puma", 22, -13.9f), Draws = false, Empty = SlotDefinition.NoWheels,
                 Refuses = Only(Components.RoadTyres, Components.OffRoadTyres, Components.TrackUnits),
                 // The track units, a little wider than its tyres, 2 cm further out.
                 Fit = (d, tyres) => LightWheels(d, tyres, "madbeep_puma_wheel_offroad.mesh", null, 12, 0.2f),
             },
             new SlotDefinition("drive")
             {
-                Name = "Drive", Kind = Components.Drive, Width = 6, Height = 4, Mount = new Vector3(0, -3, 2), Point = OnTop("puma", 0, 3), Box = OnTop("puma", -16.1f, 3), Draws = false,
+                Name = "AWD", Kind = Components.Drive, Width = 6, Height = 4, Mount = new Vector3(0, -3, 2), Point = OnTop("puma", 0, 3), Box = OnTop("puma", -22, 1.8f), Draws = false,
             },
             new SlotDefinition("bed")
             {
-                Name = "Bay", Kind = Components.Bay, Width = 10, Height = 8, Point = OnTop("puma", 0, -12), Box = OnTop("puma", -20.1f, -12),
+                Name = "Bay", Kind = Components.Bay, Width = 10, Height = 8, Point = OnTop("puma", 0, -12), Box = OnTop("puma", -22, -13.2f),
                 Refuses = Only(Components.PumaBenches, Components.PumaRacks, Components.PumaGunTub),
                 Adapt = Fitted(
                     (Components.PumaBenches, [new("madbeep_puma_seats.mesh")],
@@ -112,7 +112,7 @@ public sealed partial class MadBeepMod
                         },
                     ])),
             },
-            Armoured("puma", OnTop("puma", 0, 1), OnTop("puma", 18, 1), 150, 350),
+            Armoured("puma", OnTop("puma", 0, 1), OnTop("puma", 22, -0.2f), 150, 350),
         ];
     }
 

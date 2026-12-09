@@ -517,12 +517,31 @@ def preview(objects, path, scale=1.0):
 INK, FILL = np.array((0.89, 0.86, 0.81), dtype=np.float32), np.array((0.42, 0.38, 0.33), dtype=np.float32)
 
 
-def picture(objects, path, copies=(), margin=0.04, size=512, fill=0.45, crease=120):
+def suspension_frame(axles):
+    """A plain suspension for the picture alone, which the game draws from its slot and no mesh shows from above: for each axle (z, half
+    span, y: its wheels' inner faces and its height) a beam across and a coil spring standing on each end of it."""
+    mat = bpy.data.materials.get("picture_frame") or bpy.data.materials.new("picture_frame")
+    parts = []
+    for i, (z, half, y) in enumerate(axles):
+        parts.append(box(f"frame_beam{i}", (-half, y - 0.4, z - 0.4), (half, y + 0.4, z + 0.4), mat, bevel=0))
+        # A coil as wide as a light car's, or a tenth of the span on a large vehicle, so it shows at the picture's scale.
+        coil = max(1.4, half / 10)
+        for side in (-1, 1):
+            parts.append(cylinder(f"frame_coil{i}{side}", (side * (half - coil - 0.2), y + 1.4, z), coil, 2.8, mat, axis="y", segments=16, bevel=0))
+    return join("suspension_frame", parts, weighted=False)
+
+
+# Dashes of what the picture shows through the body (pixels at twice the picture's size).
+DASH, GAP = 10, 7
+
+
+def picture(objects, path, copies=(), margin=0.04, size=512, fill=0.45, crease=120, beneath=()):
     """The vehicle's picture for its window: a line drawing of objects and copies (the vehicle as it stands with its stock parts; copies are
     the placed ones made for it, removed afterwards) seen from straight above, the nose up and game +x to the right, in light ink over a thin fill of the outline (fill its opacity) on a transparent ground. It covers a
     rectangle centred on the origin, the objects' reach across and along plus margin, rounded up to whole units and printed (the vehicle's
     definition has the same two numbers): a point (u, v) of the picture is x = (u - 0.5) * width, z = (0.5 - v) * length. Its long side is
-    size pixels; edges bent more sharply than crease degrees (Freestyle's angle between the faces) are drawn."""
+    size pixels; edges bent more sharply than crease degrees (Freestyle's angle between the faces) are drawn. What beneath holds (a
+    suspension_frame) is also drawn where the body hides it, in thinner dashed lines; it does not widen the picture."""
     scene = bpy.data.scenes.new("picture")
     reach = np.zeros(3)
     for ob in (*objects, *copies):
@@ -531,6 +550,10 @@ def picture(objects, path, copies=(), margin=0.04, size=512, fill=0.45, crease=1
         ob.data.vertices.foreach_get("co", co)
         # A copy just placed has no world matrix yet: its own is used.
         reach = np.maximum(reach, np.abs(co.reshape(-1, 3) @ np.array(ob.matrix_basis.to_3x3()).T + np.array(ob.location)).max(axis=0))
+    hidden = bpy.data.collections.new("picture_beneath")
+    scene.collection.children.link(hidden)
+    for ob in beneath:
+        hidden.objects.link(ob)
     top = reach[2]
     width, length = (math.ceil(2 * side * (1 + margin)) for side in reach[:2])
     # Rendered at twice the size and averaged down: Freestyle's own lines are a little rough.
@@ -563,6 +586,14 @@ def picture(objects, path, copies=(), margin=0.04, size=512, fill=0.45, crease=1
         for kind in ("silhouette", "border", "crease", "external_contour", "contour", "edge_mark", "material_boundary"):
             setattr(lines, "select_" + kind, kind in kinds)
         lines.linestyle.color, lines.linestyle.thickness = (1, 1, 1), thickness
+    if beneath:
+        lines = layer.freestyle_settings.linesets.new("beneath")
+        for kind in ("silhouette", "border", "crease", "external_contour", "contour", "edge_mark", "material_boundary"):
+            setattr(lines, "select_" + kind, kind in ("silhouette", "border", "crease", "external_contour"))
+        lines.select_by_visibility, lines.visibility = True, "HIDDEN"
+        lines.select_by_collection, lines.collection = True, hidden
+        lines.linestyle.color, lines.linestyle.thickness = (1, 1, 1), 3.0
+        lines.linestyle.use_dashed_line, lines.linestyle.dash1, lines.linestyle.gap1 = True, DASH, GAP
     layer.freestyle_settings.crease_angle = math.radians(crease)
 
     scene.render.image_settings.file_format, scene.render.image_settings.color_mode = "PNG", "RGBA"
@@ -579,8 +610,9 @@ def picture(objects, path, copies=(), margin=0.04, size=512, fill=0.45, crease=1
     alpha = line + body
     write_png(path, np.concatenate([(line * INK + body * FILL) / np.maximum(alpha, 1e-6), alpha], axis=2))
     bpy.data.scenes.remove(scene)
-    for ob in copies:
+    for ob in (*copies, *beneath):
         bpy.data.objects.remove(ob)
+    bpy.data.collections.remove(hidden)
     print(f"picture {os.path.basename(path)}: {width} x {length} units")
 
 

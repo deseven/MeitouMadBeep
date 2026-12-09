@@ -24,7 +24,7 @@ import bpy
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import armourkit as ak  # noqa: E402
-from blendkit import (OUT_DIR, PICTURE, PREVIEW, B, bake_vertex_ao, box, cylinder, export_tiled, hull, join, picture, reset, tiled_material, torus,
+from blendkit import (suspension_frame, OUT_DIR, PICTURE, PREVIEW, B, bake_vertex_ao, box, cylinder, export_tiled, hull, join, picture, reset, tiled_material, torus,
                       tube, write_tiled_materials)
 
 GROUND = -9.0
@@ -855,7 +855,7 @@ def main():
         copies = [place(gear["madbeep_hog_wheel"], (side * WHEEL_X, WHEEL_Y, FRONT_Z)) for side in (-1, 1)]
         for side in (-1, 1):
             show_track(copies, gear, side, HALF_SPROCKET, HALF_IDLER, HALF_ROADS, ("madbeep_hog_bogiewheel", BOGIE_Y, BOGIE_RADIUS), HALF_LINKS)
-        picture([body, extras["madbeep_hog_halftrack"]], PICTURE, copies)
+        picture([body, extras["madbeep_hog_halftrack"]], PICTURE, copies, beneath=[suspension_frame([(FRONT_Z, WHEEL_X - WHEEL_WIDTH / 2, WHEEL_Y)])])
 
     if PREVIEW:
         # The stock half-track bare; with the scrap plates; with the armour plates, the V8 and the gun deck; the full track with the heavy

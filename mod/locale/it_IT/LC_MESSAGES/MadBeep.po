@@ -207,8 +207,8 @@ msgstr "Ponte a due balestre del Dogfish"
 msgid "Dogfish: components"
 msgstr "Dogfish: componenti"
 
-msgid "Drive"
-msgstr "Trazione"
+msgid "AWD"
+msgstr "Trazione integrale"
 
 msgid "Driver"
 msgstr "Autista"

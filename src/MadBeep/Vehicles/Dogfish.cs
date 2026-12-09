@@ -83,17 +83,17 @@ public sealed partial class MadBeepMod
             Components.EngineBay("engine", "Engine", EngineTier.Heavy) with
             {
                 Required = true, Stock = Components.V12Diesel,
-                Mount = new Vector3(0, 16, -18), Point = OnTop("dogfish", 0, -14), Box = OnTop("dogfish", 77.9f, -20.5f), Draws = false,
+                Mount = new Vector3(0, 16, -18), Point = OnTop("dogfish", 0, -14), Box = OnTop("dogfish", -77.2f, -19.5f), Draws = false,
                 Fit = (d, _) => Voiced(d, 5, 3000),
             },
             new SlotDefinition("screw")
             {
                 Name = "Propeller", Kind = Components.Propeller, Width = 8, Height = 8, Required = true, Stock = Components.LargeStockScrew,
-                Mount = new Vector3(0, -10, -105), Point = OnTop("dogfish", 0, -106), Box = OnTop("dogfish", -64.7f, -80), Draws = false,
+                Mount = new Vector3(0, -10, -105), Point = OnTop("dogfish", 0, -100), Box = OnTop("dogfish", -77.2f, -105.5f), Draws = false,
             },
             new SlotDefinition("aft")
             {
-                Name = "Aft bay", Kind = Components.Deck, Width = 12, Height = 20, Point = OnTop("dogfish", 0, -60), Box = OnTop("dogfish", -77.9f, 35),
+                Name = "Aft bay", Kind = Components.Deck, Width = 12, Height = 20, Point = OnTop("dogfish", 0, -60), Box = OnTop("dogfish", 77.2f, -65.5f),
                 Adapt = Fitted(
                     (Components.CrewCabin, [new("madbeep_dogfish_aft_cabin.mesh")],
                     [
@@ -113,7 +113,7 @@ public sealed partial class MadBeepMod
             },
             new SlotDefinition("fore")
             {
-                Name = "Fore bay", Kind = Components.Deck, Width = 12, Height = 12, Point = OnTop("dogfish", 0, 68), Box = OnTop("dogfish", 77.9f, 68),
+                Name = "Fore bay", Kind = Components.Deck, Width = 12, Height = 12, Point = OnTop("dogfish", 0, 68), Box = OnTop("dogfish", -77.2f, 62.5f),
                 Adapt = Fitted(
                     (Components.DeckBenches, [new("madbeep_dogfish_fore_seats.mesh")],
                     [
@@ -126,7 +126,7 @@ public sealed partial class MadBeepMod
                         Gunner("Bow gunner", new Vector3(0, fore + 8.3f, 86), fore, 0),
                     ])),
             },
-            Armoured("dogfish", OnTop("dogfish", 0, 20), OnTop("dogfish", -77.9f, -20.5f), 2000, 5000),
+            Armoured("dogfish", OnTop("dogfish", 0, 20), OnTop("dogfish", 77.2f, 14.5f), 2000, 5000),
         ];
     }
 }

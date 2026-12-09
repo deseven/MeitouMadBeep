@@ -206,7 +206,7 @@ msgstr ""
 msgid "Dogfish: components"
 msgstr ""
 
-msgid "Drive"
+msgid "AWD"
 msgstr ""
 
 msgid "Driver"

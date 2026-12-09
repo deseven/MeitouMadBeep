@@ -207,8 +207,8 @@ msgstr "多格菲什双联弩炮甲板"
 msgid "Dogfish: components"
 msgstr "多格菲什：部件"
 
-msgid "Drive"
-msgstr "驱动"
+msgid "AWD"
+msgstr "全轮驱动"
 
 msgid "Driver"
 msgstr "驾驶员"

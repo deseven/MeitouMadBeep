@@ -207,8 +207,8 @@ msgstr "Pont à deux arbalètes du Dogfish"
 msgid "Dogfish: components"
 msgstr "Dogfish : composants"
 
-msgid "Drive"
-msgstr "Transmission"
+msgid "AWD"
+msgstr "Traction intégrale"
 
 msgid "Driver"
 msgstr "Conducteur"

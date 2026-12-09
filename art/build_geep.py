@@ -25,7 +25,7 @@ import bmesh
 import bpy
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from blendkit import (OUT_DIR, PICTURE, PREVIEW, B, bake_vertex_ao, box, cylinder, export_tiled, hull, join, mesh_object, strip, picture, reset,
+from blendkit import (suspension_frame, OUT_DIR, PICTURE, PREVIEW, B, bake_vertex_ao, box, cylinder, export_tiled, hull, join, mesh_object, strip, picture, reset,
                       tiled_material, torus, tube, write_tiled_materials)
 import armourkit as ak  # noqa: E402
 
@@ -810,7 +810,8 @@ def main():
 
     if PICTURE:
         picture([body, extras["screen"]], PICTURE, [instance(wheel, (side * WHEEL_X, -3.0, z), (0, 0, math.pi if side < 0 else 0))
-                                                    for side in (-1, 1) for z in (-WHEEL_Z, WHEEL_Z)])
+                                                    for side in (-1, 1) for z in (-WHEEL_Z, WHEEL_Z)],
+                beneath=[suspension_frame([(z, WHEEL_X - WHEEL_WIDTH / 2, -3.0) for z in (WHEEL_Z, -WHEEL_Z)])])
 
     if PREVIEW:
         show_tints(m)

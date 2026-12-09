@@ -207,8 +207,8 @@ msgstr "도그피시 2연장 포갑판"
 msgid "Dogfish: components"
 msgstr "도그피시: 부품"
 
-msgid "Drive"
-msgstr "구동"
+msgid "AWD"
+msgstr "AWD"
 
 msgid "Driver"
 msgstr "운전사"

@@ -207,8 +207,8 @@ msgstr "Cubierta de dos ballestas del Dogfish"
 msgid "Dogfish: components"
 msgstr "Dogfish: componentes"
 
-msgid "Drive"
-msgstr "Tracción"
+msgid "AWD"
+msgstr "Tracción total"
 
 msgid "Driver"
 msgstr "Conductor"

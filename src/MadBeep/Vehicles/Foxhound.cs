@@ -101,27 +101,27 @@ public sealed partial class MadBeepMod
             Components.EngineBay("engine", "Engine", EngineTier.Light) with
             {
                 Required = true, Stock = Components.FlatTwin,
-                Mount = engine, Point = OnTop("foxhound", 0, 1),
+                Mount = engine, Point = OnTop("foxhound", 0, 1), Box = OnTop("foxhound", -9.6f, 0.5f),
                 Adapt = Shown(engine, (Components.FlatTwin, "madbeep_foxhound_engine_flattwin.mesh"), (Components.RattlerSingle, small),
                     (Components.TwoStrokeTwin, small), (Components.ThumperSingle, small), (Components.InlineFour, four), (Components.FlatFour, four),
                     (Components.Six, four)),
                 Fit = (d, _) => Voiced(d, 0, 1100),
             },
-            Components.GearboxBay(EngineTier.Light, Components.StockGearbox(EngineTier.Light)) with { Point = OnTop("foxhound", 3, -3) },
+            Components.GearboxBay(EngineTier.Light, Components.StockGearbox(EngineTier.Light)) with { Point = OnTop("foxhound", 1.5f, -3), Box = OnTop("foxhound", 9.6f, -3.5f) },
             new SlotDefinition("suspension")
             {
                 Name = "Suspension", Kind = Components.Suspension, Width = 4, Height = 3, Required = true, Stock = Components.StockForks,
-                Mount = new Vector3(0, 0, FoxhoundFront), Point = OnTop("foxhound", 0, 8), Draws = false, Empty = SlotDefinition.NoWheels,
+                Mount = new Vector3(0, 0, FoxhoundFront), Point = OnTop("foxhound", 0, 8), Box = OnTop("foxhound", -9.6f, 7.5f), Draws = false, Empty = SlotDefinition.NoWheels,
             },
             new SlotDefinition("tyres")
             {
                 Name = "Wheels", Kind = Components.Tyres, Width = 4, Height = 2, Required = true, Stock = Components.BikeRoadTyres,
-                Mount = new Vector3(0, -3, FoxhoundRear), Point = OnTop("foxhound", 0, -8), Draws = false, Empty = SlotDefinition.NoWheels,
+                Mount = new Vector3(0, -3, FoxhoundRear), Point = OnTop("foxhound", 0, -8), Box = OnTop("foxhound", 9.6f, -8.5f), Draws = false, Empty = SlotDefinition.NoWheels,
                 Fit = (d, tyres) => tyres.Mesh is not { } mesh ? d : d with { Wheels = [.. d.Wheels.Select(w => w with { Mesh = mesh })] },
             },
             new SlotDefinition("sidecar")
             {
-                Name = "Side", Kind = Components.Sidecar, Width = 8, Height = 6, Point = OnTop("foxhound", -9, -2),
+                Name = "Side", Kind = Components.Sidecar, Width = 8, Height = 6, Point = OnTop("foxhound", -2.5f, -2), Box = OnTop("foxhound", -9.6f, -2.6f),
                 Adapt = Fitted(
                     // On the tub's seat (its cushion's top at y -0.9, its middle at z -4.5): the sitting clip's hips 4.5 above and 1.5
                     // ahead of the feet, the shins down through the floor inside the hull. The floor-sitting clip sprawled its body over
@@ -135,7 +135,7 @@ public sealed partial class MadBeepMod
                 Fit = (d, _) => Sidecar(d),
             },
             // The scrap armour's guard over the headlamp turns with the fork.
-            Armoured("foxhound", OnTop("foxhound", 0, 4), null, 25) is var armour ? armour with
+            Armoured("foxhound", OnTop("foxhound", 0, 4), OnTop("foxhound", 9.6f, 3.5f), 25) is var armour ? armour with
             {
                 Adapt = kit => armour.Adapt!(kit) is { Parts: { Count: > 0 } parts } fitted
                     ? fitted with { Parts = [.. parts, new VehiclePart("madbeep_foxhound_armour_scrap_fork.mesh") { Motion = FoxhoundSteer }] }

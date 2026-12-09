@@ -27,7 +27,7 @@ import bpy
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import armourkit as ak  # noqa: E402
-from blendkit import (OUT_DIR, PICTURE, PREVIEW, B, bake_vertex_ao, box, cylinder, export_tiled, hull, join, strip, picture, reset, tiled_material,
+from blendkit import (suspension_frame, OUT_DIR, PICTURE, PREVIEW, B, bake_vertex_ao, box, cylinder, export_tiled, hull, join, strip, picture, reset, tiled_material,
                       torus, tube, write_tiled_materials)
 
 WHEEL_RADIUS, WHEEL_WIDTH = 3.6, 2.6
@@ -602,7 +602,8 @@ def main():
 
     if PICTURE:
         picture([body, extras["madbeep_puma_axles"]], PICTURE, [place(wheels["madbeep_puma_wheel"], (side * x, -3.0, z + SHIFT))
-                                                                for side in (-1, 1) for x, z in ((FRONT_X, FRONT_Z), (REAR_X, REAR_Z))])
+                                                                for side in (-1, 1) for x, z in ((FRONT_X, FRONT_Z), (REAR_X, REAR_Z))],
+                beneath=[suspension_frame([(z + SHIFT, x - WHEEL_WIDTH / 2, -3.0) for x, z in ((FRONT_X, FRONT_Z), (REAR_X, REAR_Z))])])
 
     if PREVIEW:
         # One preview per attachment (none, seats, cargo, turret) on the stock wheels, the bare one on the off-road wheels, and one per

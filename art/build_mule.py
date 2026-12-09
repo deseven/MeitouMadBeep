@@ -25,7 +25,7 @@ import bpy
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import armourkit as ak  # noqa: E402
-from blendkit import (OUT_DIR, PICTURE, PREVIEW, B, bake_vertex_ao, box, cylinder, export_tiled, hull, join, picture, reset, tiled_material, torus,
+from blendkit import (suspension_frame, OUT_DIR, PICTURE, PREVIEW, B, bake_vertex_ao, box, cylinder, export_tiled, hull, join, picture, reset, tiled_material, torus,
                       tube, write_tiled_materials)
 
 WHEEL_RADIUS, WHEEL_WIDTH = 5.0, 3.2
@@ -733,7 +733,8 @@ def main():
     if PICTURE:
         picture([body, extras["madbeep_mule_axles"]], PICTURE,
                 [place(wheels["madbeep_mule_wheel"], (x, -3.0, FRONT_Z)) for x in (-WHEEL_X, WHEEL_X)]
-                + [place(wheels["madbeep_mule_wheel_twin"], (x, -3.0, REAR_Z)) for x in (-REAR_X, REAR_X)])
+                + [place(wheels["madbeep_mule_wheel_twin"], (x, -3.0, REAR_Z)) for x in (-REAR_X, REAR_X)],
+                beneath=[suspension_frame([(FRONT_Z, WHEEL_X - WHEEL_WIDTH / 2, -3.0), (REAR_Z, REAR_X - TWIN_WIDTH - TWIN_GAP / 2, -3.0)])])
 
     if PREVIEW:
         # One preview per attachment (none, cargo, passengers, turrets) on the stock wheels, the bare one lifted on the off-road wheels, and one

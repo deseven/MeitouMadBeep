@@ -61,7 +61,7 @@ public class CatalogueTests
         ["Engines: light"] = ["Engine", "Second engine"], ["Engines: medium"] = ["Engine", "Second engine"],
         ["Engines: heavy"] = ["Engine", "Second engine"], ["Engine components: light"] = s_upgradeSlots,
         ["Engine components: medium"] = s_upgradeSlots, ["Engine components: heavy"] = s_upgradeSlots, ["Wheels"] = ["Wheels"],
-        ["Suspension"] = ["Suspension"], ["Optional upgrades"] = ["Drive"], ["Propellers"] = ["Propeller"], ["Armor"] = ["Armor"],
+        ["Suspension"] = ["Suspension"], ["Optional upgrades"] = ["AWD"], ["Propellers"] = ["Propeller"], ["Armor"] = ["Armor"],
         ["Gearboxes: light"] = ["Gearbox"], ["Gearboxes: medium"] = ["Gearbox"], ["Gearboxes: heavy"] = ["Gearbox"],
     };
 

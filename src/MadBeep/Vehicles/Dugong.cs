@@ -62,20 +62,20 @@ public sealed partial class MadBeepMod
         Components.EngineBay("engine", "Engine", EngineTier.Heavy) with
         {
             Required = true, Stock = Components.V12Diesel,
-            Mount = new Vector3(-20, 17, -168), Point = OnTop("dugong", -25, -150), Box = OnTop("dugong", -177.3f, 87), Draws = false,
+            Mount = new Vector3(-20, 17, -168), Point = OnTop("dugong", -25, -150), Box = OnTop("dugong", -168.6f, -160.3f), Draws = false,
             Fit = (d, _) => Voiced(d, 7, 3500),
         },
         Components.EngineBay("engine2", "Second engine", EngineTier.Heavy) with
         {
             Stock = Components.V12Diesel,
-            Mount = new Vector3(20, 17, -168), Point = OnTop("dugong", 25, -150), Box = OnTop("dugong", 177.3f, -65.5f), Draws = false,
+            Mount = new Vector3(20, 17, -168), Point = OnTop("dugong", 25, -150), Box = OnTop("dugong", 168.6f, -155.3f), Draws = false,
         },
         new SlotDefinition("screw")
         {
             Name = "Propeller", Kind = Components.Propeller, Width = 8, Height = 8, Required = true, Stock = Components.LargeStockScrew,
-            Mount = new Vector3(0, -12, -200), Point = OnTop("dugong", 0, -205), Box = OnTop("dugong", -150.5f, -146.1f), Draws = false,
+            Mount = new Vector3(0, -12, -200), Point = OnTop("dugong", 0, -200), Box = OnTop("dugong", 168.6f, -215.3f), Draws = false,
         },
-        Armoured("dugong", OnTop("dugong", 0, 0), OnTop("dugong", 177.3f, 87), 6000, 15000),
+        Armoured("dugong", OnTop("dugong", 0, 0), OnTop("dugong", -168.6f, -10.3f), 6000, 15000),
     ];
 
     static readonly float[] DugongPocketZ = [-150, -90, -30, 30, 90];

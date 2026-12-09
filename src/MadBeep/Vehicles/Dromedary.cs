@@ -74,20 +74,20 @@ public sealed partial class MadBeepMod
             Components.EngineBay("engine", "Engine", EngineTier.Heavy) with
             {
                 Required = true, Stock = Components.V12Diesel,
-                Mount = engine, Point = OnTop("dromedary", 0, 95), Box = OnTop("dromedary", -149.3f, 95),
+                Mount = engine, Point = OnTop("dromedary", 0, 95), Box = OnTop("dromedary", 142.6f, 87.1f),
                 Adapt = Shown(engine, (Components.V16, v16), (Components.V16Diesel, v16), (Components.V20, v20), (Components.V20Diesel, v20)),
                 Fit = (d, _) => Voiced(d, 6, 3000),
             },
-            Components.GearboxBay(EngineTier.Heavy, Components.StockGearbox(EngineTier.Heavy)) with { Point = OnTop("dromedary", 0, 80), Box = OnTop("dromedary", 149.3f, 60) },
-            Sprung(new SlotDefinition("suspension") { Mount = new Vector3(0, -12.5f, 0), Point = OnTop("dromedary", -56, 0), Box = OnTop("dromedary", -149.3f, -73.1f), Draws = false },
+            Components.GearboxBay(EngineTier.Heavy, Components.StockGearbox(EngineTier.Heavy)) with { Point = OnTop("dromedary", 0, 80), Box = OnTop("dromedary", -142.6f, 72.1f) },
+            Sprung(new SlotDefinition("suspension") { Mount = new Vector3(0, -12.5f, 0), Point = OnTop("dromedary", -45.7f, 0), Box = OnTop("dromedary", -142.6f, -7.9f), Draws = false },
                 [new(Components.StockSprings, 1500), new(Components.OffRoadSprings, 2000), new(Components.LongSprings, 2600)]),
             new SlotDefinition("tyres")
             {
                 Name = "Wheels", Kind = Components.Tyres, Width = 12, Height = 12, Required = true, Stock = Components.BargeTyres,
-                Mount = new Vector3(56, -10, -60), Point = OnTop("dromedary", 56, -60), Box = OnTop("dromedary", 149.3f, -60), Draws = false, Empty = SlotDefinition.NoWheels,
+                Mount = new Vector3(56, -10, -60), Point = OnTop("dromedary", 56, -60), Box = OnTop("dromedary", 142.6f, -67.9f), Draws = false, Empty = SlotDefinition.NoWheels,
                 Fit = (d, tyres) => tyres.Mesh is not { } mesh ? d : d with { Wheels = [.. d.Wheels.Select(w => w with { Mesh = mesh })] },
             },
-            Armoured("dromedary", OnTop("dromedary", 0, 130), OnTop("dromedary", 149.3f, 60), 1500, 4000),
+            Armoured("dromedary", OnTop("dromedary", 0, 130), OnTop("dromedary", -142.6f, 122.1f), 1500, 4000),
         ];
     }
 

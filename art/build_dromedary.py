@@ -30,7 +30,7 @@ import bmesh
 import bpy
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from blendkit import (ARGS, OUT_DIR, PICTURE, PREVIEW, B, bake_vertex_ao, box, vary, cylinder, export_tiled, hull, join, mesh_object, picture,
+from blendkit import (suspension_frame, ARGS, OUT_DIR, PICTURE, PREVIEW, B, bake_vertex_ao, box, vary, cylinder, export_tiled, hull, join, mesh_object, picture,
                       placed, reset, tiled_material, torus, tube, write_tiled_materials)
 from boatkit import headlamp, house, rails, render, render_setup, show_tints
 import armourkit as ak  # noqa: E402
@@ -979,7 +979,8 @@ def main():
 
     if PICTURE:
         picture([body], PICTURE, [placed(gate, (0, RAMP_Y, -HALF_Z - GATE_T / 2))]
-                + [placed(wheel, (x, WHEEL_Y - 2, z)) for z in AXLES for x in (-WHEEL_X, WHEEL_X)])
+                + [placed(wheel, (x, WHEEL_Y - 2, z)) for z in AXLES for x in (-WHEEL_X, WHEEL_X)],
+                beneath=[suspension_frame([(z, WHEEL_X - WHEEL_WIDTH / 2, WHEEL_Y) for z in AXLES])])
 
     if PREVIEW:
         show_tints({mat.name: mat for mat in m.values()})

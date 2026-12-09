@@ -57,21 +57,21 @@ public sealed partial class MadBeepMod
         Components.EngineBay("engine", "Engine", EngineTier.Light) with
         {
             Required = true, Stock = Components.TwoStrokeTwin,
-            Mount = new Vector3(0, 6, -29), Point = OnTop("goby", -4, -27), Box = OnTop("goby", -17.2f, -27), Draws = false,
+            Mount = new Vector3(0, 6, -29), Point = OnTop("goby", -4, -27), Box = OnTop("goby", -24.8f, -25.5f), Draws = false,
             Fit = (d, _) => Voiced(d, 0, 1200),
         },
         Components.EngineBay("engine2", "Second engine", EngineTier.Light) with
         {
-            Mount = new Vector3(4, 6, -29), Point = OnTop("goby", 4, -27), Box = OnTop("goby", 21.7f, -13), Draws = false,
+            Mount = new Vector3(4, 6, -29), Point = OnTop("goby", 4, -27), Box = OnTop("goby", 24.8f, -28.6f), Draws = false,
         },
         new SlotDefinition("screw")
         {
             Name = "Propeller", Kind = Components.Propeller, Width = 4, Height = 4, Required = true, Stock = Components.StockScrew,
-            Mount = new Vector3(0, -3, -30), Point = OnTop("goby", 0, -36), Box = OnTop("goby", 19.2f, -27.2f), Draws = false,
+            Mount = new Vector3(0, -3, -30), Point = OnTop("goby", 0, -30), Box = OnTop("goby", -24.8f, -34.7f), Draws = false,
         },
         new SlotDefinition("foredeck")
         {
-            Name = "Bay", Kind = Components.Bay, Width = 8, Height = 6, Point = OnTop("goby", 0, 10), Box = OnTop("goby", -21.1f, 10),
+            Name = "Bay", Kind = Components.Bay, Width = 8, Height = 6, Point = OnTop("goby", 0, 10), Box = OnTop("goby", -24.8f, 8.4f),
             Refuses = Only(Components.GobyBench, Components.GobyTrunk, Components.GobyTurret),
             Adapt = Fitted(
                 (Components.GobyBench, [new("madbeep_goby_seats.mesh")],
@@ -83,6 +83,6 @@ public sealed partial class MadBeepMod
                 // No mount of its own yet: the turret stands over the floor ahead of the console, its gunner behind it.
                 (Components.GobyTurret, [], [Gunner("Gunner", new Vector3(0, 8.3f, 4.5f), 0, 0) with { Secured = false }])),
         },
-        Armoured("goby", OnTop("goby", 0, -10), OnTop("goby", -19, -10), 40),
+        Armoured("goby", OnTop("goby", 0, -10), OnTop("goby", 24.8f, -11.6f), 40),
     ];
 }

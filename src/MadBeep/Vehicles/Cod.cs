@@ -58,17 +58,17 @@ public sealed partial class MadBeepMod
         Components.EngineBay("engine", "Engine", EngineTier.Light) with
         {
             Required = true, Stock = Components.ThumperSingle,
-            Mount = new Vector3(0, 12, -40), Point = OnTop("cod", 0, -38), Box = OnTop("cod", 34.1f, -23.2f), Draws = false,
+            Mount = new Vector3(0, 12, -40), Point = OnTop("cod", 0, -38), Box = OnTop("cod", -44, -41.2f), Draws = false,
             Fit = (d, _) => Voiced(d, 0, 1500),
         },
         new SlotDefinition("screw")
         {
             Name = "Propeller", Kind = Components.Propeller, Width = 4, Height = 4, Required = true, Stock = Components.StockScrew,
-            Mount = new Vector3(0, -4, -50), Point = OnTop("cod", 0, -56), Box = OnTop("cod", 34.1f, -54.2f), Draws = false,
+            Mount = new Vector3(0, -4, -50), Point = OnTop("cod", 0, -46), Box = OnTop("cod", 44, -49.2f), Draws = false,
         },
         new SlotDefinition("bow")
         {
-            Name = "Bay", Kind = Components.Bay, Width = 10, Height = 8, Point = OnTop("cod", 0, 19), Box = OnTop("cod", -42.6f, 19),
+            Name = "Bay", Kind = Components.Bay, Width = 10, Height = 8, Point = OnTop("cod", 0, 19), Box = OnTop("cod", -44, 15.8f),
             Refuses = Only(Components.CodBenches, Components.CodRacks, Components.CodGunTub),
             Adapt = Fitted(
                 (Components.CodBenches, [new("madbeep_cod_seats.mesh")],
@@ -88,6 +88,6 @@ public sealed partial class MadBeepMod
                     },
                 ])),
         },
-        Armoured("cod", OnTop("cod", 0, -15), OnTop("cod", -42.6f, -15), 120, 250),
+        Armoured("cod", OnTop("cod", 0, -15), OnTop("cod", 44, -18.2f), 120, 250),
     ];
 }

@@ -59,32 +59,32 @@ public sealed partial class MadBeepMod
             Components.EngineBay("engine", "Engine", EngineTier.Light) with
             {
                 Required = true, Stock = Components.InlineFour,
-                Mount = engine, Point = OnTop("geep", 0, 9),
+                Mount = engine, Point = OnTop("geep", 0, 9), Box = OnTop("geep", 14.7f, 9.6f),
                 Adapt = Shown(engine, (Components.Six, six), (Components.FlatFour, flat)),
                 Fit = (d, fitted) => Voiced(d, 0, 1000) with
                 {
                     Exhausts = fitted.Parts is [{ Mesh: six }] ? GeepPipes : fitted.Parts is [{ Mesh: flat }] ? GeepFlatPipes : d.Exhausts,
                 },
             },
-            Components.GearboxBay(EngineTier.Light, Components.StockGearbox(EngineTier.Light)) with { Point = OnTop("geep", 0, 3) },
-            Sprung(new SlotDefinition("suspension") { Mount = new Vector3(0, -3, -7.6f), Point = OnTop("geep", 0, -11), Draws = false },
+            Components.GearboxBay(EngineTier.Light, Components.StockGearbox(EngineTier.Light)) with { Point = OnTop("geep", 0, 3), Box = OnTop("geep", -14.7f, 2.3f) },
+            Sprung(new SlotDefinition("suspension") { Mount = new Vector3(0, -3, -7.6f), Point = OnTop("geep", -3.7f, -7.6f), Box = OnTop("geep", -14.7f, -8.3f), Draws = false },
                 [new(Components.StockSprings, 40), new(Components.OffRoadSprings, 55)]),
             new SlotDefinition("tyres")
             {
                 Name = "Wheels", Kind = Components.Tyres, Width = 6, Height = 6, Required = true, Stock = Components.RoadTyres,
-                Mount = new Vector3(6.3f, -3, 7.6f), Point = OnTop("geep", 10, 8), Draws = false, Empty = SlotDefinition.NoWheels,
+                Mount = new Vector3(6.3f, -3, 7.6f), Point = OnTop("geep", 6.3f, 7.6f), Box = OnTop("geep", 14.7f, 5.7f), Draws = false, Empty = SlotDefinition.NoWheels,
                 Refuses = Only(Components.RoadTyres, Components.OffRoadTyres, Components.MonsterTyres, Components.SmallBalloonTyres, Components.TrackUnits),
                 // The monster tyres 2.04 m apart instead of 1.26 m, the balloon ones 2.02 m (clear of the bumper ends at full lock); the track units, wider than the wheels, 4 cm further out.
                 Fit = (d, tyres) => LightWheels(d, tyres, "madbeep_geep_wheel_offroad.mesh", null, 10.2f, 0.4f, 10.1f),
             },
             new SlotDefinition("cover")
             {
-                Name = "Roof", Kind = Components.Cover, Width = 6, Height = 6, Point = OnTop("geep", 0, -3),
+                Name = "Roof", Kind = Components.Cover, Width = 6, Height = 6, Point = OnTop("geep", 0, -3), Box = OnTop("geep", 14.7f, -3.7f),
                 Adapt = Fitted((Components.Hardtop, [new("madbeep_geep_cabin.mesh")], null)),
                 Fit = (d, _) => d with { Seats = [.. d.Seats.Select(s => s with { Secured = true })] },
                 Empty = d => d with { Parts = [.. d.Parts, new VehiclePart("madbeep_geep_screen.mesh")] },
             },
-            Armoured("geep", OnTop("geep", -10, -1), null, 130),
+            Armoured("geep", OnTop("geep", -6, -1), OnTop("geep", -14.7f, -1.7f), 130),
         ];
     }
 

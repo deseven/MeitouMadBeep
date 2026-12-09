@@ -207,8 +207,8 @@ msgstr "Палуба Догфиша с двумя арбалетами"
 msgid "Dogfish: components"
 msgstr "Догфиш: детали"
 
-msgid "Drive"
-msgstr "Привод"
+msgid "AWD"
+msgstr "Полный привод"
 
 msgid "Driver"
 msgstr "Водитель"

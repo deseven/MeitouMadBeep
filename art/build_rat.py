@@ -28,7 +28,7 @@ import bmesh
 import bpy
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from blendkit import (OUT_DIR, PICTURE, PREVIEW, B, bake_vertex_ao, box, cylinder, export_tiled, hull, join, mesh_object, picture, reset,
+from blendkit import (suspension_frame, OUT_DIR, PICTURE, PREVIEW, B, bake_vertex_ao, box, cylinder, export_tiled, hull, join, mesh_object, picture, reset,
                       tiled_material, torus, tube, write_tiled_materials)
 import armourkit as ak  # noqa: E402
 import enginekit as ek  # noqa: E402
@@ -990,7 +990,8 @@ def main():
         return out
 
     if PICTURE:
-        picture([body, engines["twin2"]], PICTURE, four(False))
+        picture([body, engines["twin2"]], PICTURE, four(False),
+                beneath=[suspension_frame([(WHEEL_Z, FRONT_X - FRONT_WIDTH / 2, FRONT_Y), (-WHEEL_Z, REAR_X - REAR_WIDTH / 2, REAR_Y)])])
 
     if PREVIEW:
         show_tints(m)

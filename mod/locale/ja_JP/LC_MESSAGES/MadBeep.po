@@ -207,8 +207,8 @@ msgstr "ドッグフィッシュ用連装銃座甲板"
 msgid "Dogfish: components"
 msgstr "ドッグフィッシュ：部品"
 
-msgid "Drive"
-msgstr "駆動"
+msgid "AWD"
+msgstr "全輪駆動"
 
 msgid "Driver"
 msgstr "運転手"

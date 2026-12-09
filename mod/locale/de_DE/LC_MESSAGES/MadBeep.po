@@ -207,8 +207,8 @@ msgstr "Dogfish-Zwillings-Geschützdeck"
 msgid "Dogfish: components"
 msgstr "Dogfish: Teile"
 
-msgid "Drive"
-msgstr "Antrieb"
+msgid "AWD"
+msgstr "Allrad"
 
 msgid "Driver"
 msgstr "Fahrer"
