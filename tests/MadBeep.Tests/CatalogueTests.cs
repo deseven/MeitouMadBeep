@@ -218,15 +218,52 @@ public class CatalogueTests
     }
 
     /// <summary>
-    /// Track units take more power than the Geep's stock four makes: it does not move on them, as the Puma on its V6 does.
+    /// Track units are for the Geep and the Puma only, and take more power than the Geep's stock four makes: it does not move on
+    /// them, as the Puma on its V6 does.
     /// </summary>
     [Fact]
-    public void TrackUnitsNeedAnEngineThatTurnsThem()
+    public void TrackUnitsAreTheGeepsAndThePumasAndNeedAnEngineThatTurnsThem()
     {
-        VehicleDefinition Tracked(string id) => s_vehicles.Single(v => v.Id == id).Stocked.With("tyres", Components.TrackUnits);
+        VehicleDefinition Stock(string id) => s_vehicles.Single(v => v.Id == id).Stocked;
 
-        Assert.True(Tracked(MadBeepMod.GeepId).Powerless);
-        Assert.False(Tracked(MadBeepMod.PumaId).Powerless);
+        Assert.Equal([MadBeepMod.GeepId, MadBeepMod.PumaId],
+            s_vehicles.Where(v => v.Stocked.Slots.Any(s => s.Id == "tyres") && v.Stocked.Refusal("tyres", Components.TrackUnits) is null)
+                .Select(v => v.Id).Order(StringComparer.Ordinal));
+        Assert.True(Stock(MadBeepMod.GeepId).With("tyres", Components.TrackUnits).Powerless);
+        Assert.False(Stock(MadBeepMod.PumaId).With("tyres", Components.TrackUnits).Powerless);
+    }
+
+    /// <summary>
+    /// Every type of tyre fits every vehicle of its size, and none is faster than road tyres: the top speed falls with the type's
+    /// drag (all-terrain and paddles a little, off-road and balloons more, track units the most), whose rolling on dirt is road
+    /// tyres'.
+    /// </summary>
+    [Fact]
+    public void EveryTyreFitsItsSizeAndCostsTopSpeedByItsDrag()
+    {
+        (string Vehicle, ComponentDefinition[] Sets)[] sizes =
+        [
+            (MadBeepMod.RatId, [Components.RoadTyres, Components.AllTerrainTyres, Components.PaddleTyres, Components.OffRoadTyres, Components.BalloonTyres]),
+            (MadBeepMod.GeepId, [Components.RoadTyres, Components.AllTerrainTyres, Components.PaddleTyres, Components.OffRoadTyres, Components.BalloonTyres, Components.TrackUnits]),
+            (MadBeepMod.PumaId, [Components.RoadTyres, Components.AllTerrainTyres, Components.PaddleTyres, Components.OffRoadTyres, Components.BalloonTyres, Components.TrackUnits]),
+            (MadBeepMod.MuleId, [Components.MediumRoadTyres, Components.MediumAllTerrainTyres, Components.MediumPaddleTyres, Components.MediumOffRoadTyres, Components.MediumBalloonTyres]),
+            (MadBeepMod.DromedaryId, [Components.LargeRoadTyres, Components.LargeAllTerrainTyres, Components.LargePaddleTyres, Components.LargeOffRoadTyres, Components.LargeBalloonTyres]),
+            (MadBeepMod.FoxhoundId, [Components.BikeRoadTyres, Components.BikePaddleTyres, Components.BikeOffRoadTyres]),
+        ];
+        foreach (var (id, sets) in sizes)
+        {
+            var stock = s_vehicles.Single(v => v.Id == id).Stocked;
+            float? last = null;
+            foreach (var set in sets)
+            {
+                Assert.Null(stock.Refusal("tyres", set));
+                var shod = stock.With("tyres", set);
+                Assert.Equal(GroundResponse.Default[Meitou.Data.World.GroundType.Dirt].Rolling, shod.Ground![Meitou.Data.World.GroundType.Dirt].Rolling);
+                if (shod.Powerless) continue;
+                Assert.True(shod.TopSpeed <= (last ?? stock.TopSpeed) + 0.01f, $"{id} on {set.Id}: {shod.TopSpeed}");
+                last = shod.TopSpeed;
+            }
+        }
     }
 
     /// <summary>

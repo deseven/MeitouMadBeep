@@ -8,9 +8,9 @@ seat; a spare wheel and a fuel can on the back, the shovel on its left.
 
 Drawn as the Rat is (blendkit's tiled export): the game's building textures and their normal maps tiled over the parts (the Rat's
 rusted orange paint and steel, a green-painted bonnet, corroded and red-painted scrap, canvas, chequer plate), ambient occlusion and grime in
-the vertex colours; the tyres and the seat are the Rat's own rubber and leather (art/textures), the lamps' glass the engine texture. Writes madbeep_geep_body.mesh, madbeep_geep_wheel.mesh, a mesh for each picked part (the other
-tyres (the off-road, monster and balloon ones), the track units' frame, link and wheels, what the six and the flat-four show (madbeep_geep_engine_six, _engine_flat4), the folded windshield frame, the closed cabin,
-the scrap plates' madbeep_geep_armour_scrap.mesh, made with armourkit) and madbeep_geep.material.
+the vertex colours; the tyres and the seat are the Rat's own rubber and leather (art/textures), the lamps' glass the engine texture. Writes madbeep_geep_body.mesh, a mesh for each picked part (the track units' frame, link and wheels, what the six and the flat-four show (madbeep_geep_engine_six, _engine_flat4), the folded windshield frame, the closed cabin,
+the scrap plates' madbeep_geep_armour_scrap.mesh, made with armourkit) and madbeep_geep.material. The game draws the tyres with
+build_tyres.py's shared models: the stock wheel is built here only for the picture and the preview.
 
 Geometry is in the game's vehicle space (units of 10 cm; x across, -x the left, y up, z forward, origin at the physics box's middle): the box
 is 15 by 6 by 24 (a short bonnet and load bed round a full-size cockpit), the wheels at (+-6.3, -3, +-7.6), radius 3, width 2, so the ground
@@ -21,11 +21,10 @@ import math
 import os
 import sys
 
-import bmesh
 import bpy
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from blendkit import (suspension_frame, OUT_DIR, PICTURE, PREVIEW, B, bake_vertex_ao, box, cylinder, export_tiled, hull, join, mesh_object, strip, picture, reset,
+from blendkit import (suspension_frame, OUT_DIR, PICTURE, PREVIEW, B, bake_vertex_ao, box, cylinder, export_tiled, hull, join, strip, picture, reset,
                       tiled_material, torus, tube, write_tiled_materials)
 import armourkit as ak  # noqa: E402
 
@@ -442,92 +441,6 @@ def build_armour_scrap(m):
     return parts
 
 
-# The monster tyres: twice the stock wheel's radius, too big for the arches, so they stand outside the fenders.
-MONSTER_RADIUS, MONSTER_WIDTH, MONSTER_X = 6.0, 4.0, 10.2
-
-
-def build_monster(m):
-    """One monster wheel centred on the origin, its axle along x: a fat mud tyre with tall paddle lugs in two offset rows running down
-    onto the sidewalls, on a small deep-dished steel wheel."""
-    radius, half = MONSTER_RADIUS, MONSTER_WIDTH / 2
-    parts = [cylinder("tyre", (0, 0, 0), radius - 0.75, MONSTER_WIDTH, m["rubber"], axis="x", segments=40, bevel=1.1)]
-    count = 14
-    for i in range(count):
-        for row, side in enumerate((-1, 1)):
-            a = 2 * math.pi * (i + 0.5 * row) / count
-            lug = box(f"lug{i}_{row}", (min(-0.25 * side, side * (half + 0.1)), -0.7, -0.85), (max(-0.25 * side, side * (half + 0.1)), 0.7, 0.85),
-                      m["rubber"], 0.2)
-            lug.location = B((0, math.cos(a) * (radius - 0.7), math.sin(a) * (radius - 0.7)))
-            lug.rotation_euler = (-a, side * math.radians(24), 0)
-            parts.append(lug)
-            block = box(f"shoulder{i}_{row}", (side * (half - 0.25), -0.55, -0.6), (side * (half + 0.12), 0.55, 0.6), m["rubber"], 0.1)
-            block.location = B((0, math.cos(a) * (radius - 1.75), math.sin(a) * (radius - 1.75)))
-            block.rotation_euler = (-a, 0, 0)
-            parts.append(block)
-    # The steel wheel stands a little proud of the tyre's flat sidewall, which would hide it.
-    rim = 2.7
-    for side in (-1, 1):
-        parts.append(torus(f"rim{side}", (side * (half + 0.12), 0, 0), rim, 0.24, m["steel"], axis="x", segments=28))
-        parts.append(cylinder(f"well{side}", (side * half, 0, 0), rim, 0.4, m["dark"], axis="x", segments=28, bevel=0.05))
-        parts.append(cylinder(f"disc{side}", (side * (half + 0.1), 0, 0), 1.9, 0.3, m["patch"], axis="x", segments=20, bevel=0.1))
-        parts.append(cylinder(f"hub{side}", (side * (half + 0.15), 0, 0), 0.75, 0.56, m["steel"], axis="x", segments=10, bevel=0.1))
-        for i in range(6):
-            a = 2 * math.pi * i / 6
-            parts.append(cylinder(f"nut{side}{i}", (side * (half + 0.22), math.cos(a) * 1.3, math.sin(a) * 1.3), 0.16, 0.24, m["dark"],
-                                  axis="x", segments=6, bevel=0.0))
-            b2 = a + math.pi / 6
-            parts.append(cylinder(f"hole{side}{i}", (side * (half + 0.2), math.cos(b2) * 2.3, math.sin(b2) * 2.3), 0.2, 0.12, m["steel"],
-                                  axis="x", segments=8, bevel=0.0))
-    return parts
-
-
-# The balloon tyres: fat and soft, a third over the stock wheel's radius and over twice its width, on the stock mounts' line but further out.
-BALLOON_RADIUS, BALLOON_WIDTH, BALLOON_X = 4.0, 4.4, 10.1
-
-
-def lathe(name, profile, mat, segments=32):
-    """A closed ring of revolution round game x: profile is (radius, x) points round its section."""
-    bm = bmesh.new()
-    rings = [[bm.verts.new(B((x, r * math.cos(2 * math.pi * i / segments), r * math.sin(2 * math.pi * i / segments)))) for i in range(segments)]
-             for r, x in profile]
-    for a, b in zip(rings, rings[1:] + rings[:1]):
-        for i in range(segments):
-            j = (i + 1) % segments
-            bm.faces.new((a[i], a[j], b[j], b[i]))
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    return mesh_object(name, bm, mat)
-
-
-def build_balloon(m):
-    """One balloon wheel centred on the origin, its axle along x: a fat low-pressure tyre, round from bead to bead, with shallow straight bars
-    across its tread, on a small steel wheel deep inside it (a dished rim, a red disc with five nuts, a valve)."""
-    r, half = BALLOON_RADIUS, BALLOON_WIDTH / 2
-    tyre = [(1.75, -1.45), (2.2, -1.95), (2.9, -2.2), (3.4, -2.1), (3.7, -1.8), (3.86, -1.2), (3.9, -0.4)]
-    tyre += [(rr, -x) for rr, x in reversed(tyre)]
-    parts = [lathe("tyre", tyre, m["rubber"], 36)]
-    bars = 16
-    for i in range(bars):
-        a = 2 * math.pi * i / bars
-        pts = []
-        for u, rr in ((-1.75, r - 0.3), (-1.2, r), (1.2, r), (1.75, r - 0.3)):
-            for dt in (-0.32, 0.32):
-                for inner in (0.45, 0.0):
-                    ang = a + dt / r
-                    pts.append((u, (rr - inner) * math.cos(ang), (rr - inner) * math.sin(ang)))
-        parts.append(hull(f"bar{i}", pts, m["rubber"], 0.08))
-    rim = [(0.3, -1.3), (0.45, -1.3), (0.55, -0.95), (1.35, -0.85), (1.6, -1.35), (1.9, -1.5), (1.95, -1.3), (1.75, -1.05)]
-    parts.append(lathe("rim", rim + [(rr, -x) for rr, x in reversed(rim)], m["steel"], 28))
-    for side in (-1, 1):
-        parts.append(cylinder(f"disc{side}", (side * 1.0, 0, 0), 1.3, 0.2, m["patch"], axis="x", segments=20, bevel=0.05))
-        parts.append(cylinder(f"hub{side}", (side * 1.25, 0, 0), 0.45, 0.4, m["dark"], axis="x", segments=10, bevel=0.08))
-        for i in range(5):
-            a = 2 * math.pi * i / 5
-            parts.append(cylinder(f"nut{side}{i}", (side * 1.15, math.cos(a) * 0.8, math.sin(a) * 0.8), 0.12, 0.2, m["dark"], axis="x", segments=6,
-                                  bevel=0.0))
-        parts.append(cylinder(f"valve{side}", (side * 1.4, 1.6, 0), 0.07, 0.5, m["dark"], axis="x", segments=6, bevel=0.0))
-    return parts
-
-
 # The track unit (in its own space: the hub at the origin, x out along the axle, z forward): the drive sprocket on the hub and an idler low
 # at each end, as (z, y, radius); how far outside their rims the links' middles run, how many links, the belt's width; the unit's place
 # across the Geep's body (wider than a wheel, so set a little further out). MadBeepMod's track definition has the same numbers; other
@@ -637,13 +550,12 @@ def belt_points(count):
     return points
 
 
-def build_wheel(m, offroad=False):
+def build_wheel(m):
     """One wheel centred on the origin, its axle along x: a narrow tyre with chevron lugs (two rows offset) and ribbed shoulders, a dished
     steel wheel on each face: the rim's edge, a disc set back in it with five holes, the hub's cap and the five nuts round it."""
     half = WHEEL_WIDTH / 2
     parts = [cylinder("tyre", (0, 0, 0), WHEEL_RADIUS - 0.35, WHEEL_WIDTH, m["rubber"], axis="x", segments=32, bevel=0.5)]
-    # The off-road tyre: fewer, taller and longer lugs, standing proud of the sidewalls.
-    count, tall, reach, long = (12, 0.6, 1.15, 0.55) if offroad else (18, 0.35, 0.9, 0.4)
+    count, tall, reach, long = 18, 0.35, 0.9, 0.4
     for i in range(count):
         for row, side in enumerate((-1, 1)):
             a = 2 * math.pi * (i + 0.5 * row) / count
@@ -779,9 +691,6 @@ def main():
     }
     m.update(ak.materials())
     builds = {
-        "wheel_offroad": lambda: build_wheel(m, True),
-        "wheel_monster": lambda: build_monster(m),
-        "wheel_balloon": lambda: build_balloon(m),
         "engine_six": lambda: build_flat(m, "six"),
         "engine_flat4": lambda: build_flat(m, "flat4"),
         "screen": lambda: build_screen(m),
@@ -801,9 +710,9 @@ def main():
     body = join("body", build_body(m))
     bake_vertex_ao(body)
     used = export_tiled(body, prefix, os.path.join(OUT_DIR, "madbeep_geep_body.mesh"), grime)
+    # Not exported: the game draws build_tyres.py's tyres; this is the picture's and the preview's.
     wheel = join("wheel", build_wheel(m))
     bake_vertex_ao(wheel)
-    used += export_tiled(wheel, prefix, os.path.join(OUT_DIR, "madbeep_geep_wheel.mesh"))
     for extra in extras.values():
         used += export_tiled(extra, prefix, os.path.join(OUT_DIR, extra.name + ".mesh"))
     write_tiled_materials(os.path.join(OUT_DIR, "madbeep_geep.material"), prefix, used, OUT_DIR)
@@ -826,20 +735,14 @@ def main():
         fitted("screen")
         show_wheels(shown, wheel, WHEEL_X)
         render_preview(PREVIEW)
-        # Again as upgraded: the flat-four's parts and the off-road tyres; the scrap plates on the open car; the closed cabin, the six,
-        # the armour and the monster tyres; the balloon tyres on the open car; the tracks under the open car with the six.
+        # Again as upgraded: the flat-four's parts; the scrap plates on the open car; the closed cabin, the six and the armour; the tracks
+        # under the open car with the six.
         fitted("screen", "engine_flat4")
-        show_wheels(shown, extras["wheel_offroad"], WHEEL_X)
         render_preview(PREVIEW.replace(".png", "-flat4.png"))
         fitted("screen", "armour_scrap")
-        show_wheels(shown, wheel, WHEEL_X)
         render_preview(PREVIEW.replace(".png", "-armour.png"))
         fitted("cabin", "engine_six", "armour_scrap")
-        show_wheels(shown, extras["wheel_monster"], MONSTER_X)
-        render_preview(PREVIEW.replace(".png", "-monster.png"), -3.0 - MONSTER_RADIUS, 1.25)
-        fitted("screen")
-        show_wheels(shown, extras["wheel_balloon"], BALLOON_X)
-        render_preview(PREVIEW.replace(".png", "-balloon.png"), -3.0 - BALLOON_RADIUS, 1.15)
+        render_preview(PREVIEW.replace(".png", "-cabin.png"))
         fitted("screen", "engine_six")
         show_tracks(shown, extras["track_frame"], extras["track_link"], extras["track_sprocket"], extras["track_idler"])
         render_preview(PREVIEW.replace(".png", "-tracks.png"), -3.0 - TRACK_RADIUS, 1.1)

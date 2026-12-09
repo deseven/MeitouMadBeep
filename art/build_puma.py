@@ -6,11 +6,11 @@ tailgate) that takes one of the attachments, and two exhaust tips under the back
     KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python build_puma.py -- <textures dir> <out dir> [--preview <png>] [--picture <png>]
 
 Drawn as the Geep is (blendkit's tiled export: the game's building textures tiled over the parts, ambient occlusion and grime in the vertex
-colours; the tyres and the seats are the mod's own rubber and leather). Writes madbeep_puma_body.mesh, madbeep_puma_wheel.mesh,
-madbeep_puma_wheel_offroad.mesh, the suspensions' madbeep_puma_axles.mesh and madbeep_puma_axles_lifted.mesh (axles, springs and shocks
+colours; the tyres and the seats are the mod's own rubber and leather). Writes madbeep_puma_body.mesh, the suspensions' madbeep_puma_axles.mesh and madbeep_puma_axles_lifted.mesh (axles, springs and shocks
 at the wheels' rest height), the attachments' madbeep_puma_seats.mesh (four seats in the bed), madbeep_puma_cargo.mesh (racks and the load)
 and madbeep_puma_turret.mesh (the gunner's stool, one turret pedestal and its bolt crates), the armour's madbeep_puma_armour_scrap.mesh and
-madbeep_puma_armour_plates.mesh (armourkit's tiers), and madbeep_puma.material.
+madbeep_puma_armour_plates.mesh (armourkit's tiers), and madbeep_puma.material. The game draws the tyres with build_tyres.py's shared
+models: the stock wheel is built here only for the picture and the preview.
 
 Geometry is drawn in the game's vehicle space (units of 10 cm; x across, -x the left, y up, z forward) with the cab's back near z -4, then
 moved SHIFT forward so the length is centred on the origin (the physics box's middle): the box is 19 by 8 by 48, the wheels at rest at
@@ -465,19 +465,10 @@ def build_armour(m, tier):
 
 # --- the wheels ---------------------------------------------------------------------------------------------------------------------------
 
-def build_wheel(m, offroad):
-    """One wheel centred on the origin, its axle along x: a wide street tyre (shallow grooves) or a knobby off-road one, a steel rim with
-    five spokes and a chrome cap."""
-    parts = [cylinder("tyre", (0, 0, 0), WHEEL_RADIUS - (0.45 if offroad else 0.05), WHEEL_WIDTH, m["rubber"], axis="x", segments=32,
-                      bevel=0.6)]
-    if offroad:
-        for i in range(20):
-            for row, side in enumerate((-1, 1)):
-                a = 2 * math.pi * (i + 0.5 * row) / 20
-                lug = box(f"lug{i}_{row}", (min(0, side * 1.25), -0.45, -0.5), (max(0, side * 1.25), 0.45, 0.5), m["rubber"], 0.12)
-                lug.location = B((0, math.cos(a) * (WHEEL_RADIUS - 0.45), math.sin(a) * (WHEEL_RADIUS - 0.45)))
-                lug.rotation_euler = (-a, 0, 0)
-                parts.append(lug)
+def build_wheel(m):
+    """One wheel centred on the origin, its axle along x: a wide street tyre (shallow grooves), a steel rim with five spokes and a chrome
+    cap."""
+    parts = [cylinder("tyre", (0, 0, 0), WHEEL_RADIUS - 0.05, WHEEL_WIDTH, m["rubber"], axis="x", segments=32, bevel=0.6)]
     for side in (-1, 1):
         x = side * (WHEEL_WIDTH / 2 - 0.1)
         parts.append(torus(f"rim{side}", (x, 0, 0), 2.1, 0.22, m["dark"], axis="x", segments=24))
@@ -582,12 +573,9 @@ def main():
     body = centred(join("body", build_body(m)))
     bake_vertex_ao(body)
     used = export_tiled(body, prefix, os.path.join(OUT_DIR, "madbeep_puma_body.mesh"), grime)
-    wheels = {}
-    for name, offroad in (("madbeep_puma_wheel", False), ("madbeep_puma_wheel_offroad", True)):
-        wheel = join(name, build_wheel(m, offroad))
-        bake_vertex_ao(wheel)
-        used += export_tiled(wheel, prefix, os.path.join(OUT_DIR, name + ".mesh"))
-        wheels[name] = wheel
+    # Not exported: the game draws build_tyres.py's tyres; this is the picture's and the preview's.
+    stock = join("wheel", build_wheel(m))
+    bake_vertex_ao(stock)
     extras = {}
     for name, build in (("madbeep_puma_axles", lambda m: build_axles(m, False)), ("madbeep_puma_axles_lifted", lambda m: build_axles(m, True)),
                         ("madbeep_puma_seats", build_seats), ("madbeep_puma_cargo", build_cargo), ("madbeep_puma_turret", build_turret),
@@ -601,25 +589,24 @@ def main():
     write_tiled_materials(os.path.join(OUT_DIR, "madbeep_puma.material"), prefix, used, OUT_DIR)
 
     if PICTURE:
-        picture([body, extras["madbeep_puma_axles"]], PICTURE, [place(wheels["madbeep_puma_wheel"], (side * x, -3.0, z + SHIFT))
+        picture([body, extras["madbeep_puma_axles"]], PICTURE, [place(stock, (side * x, -3.0, z + SHIFT))
                                                                 for side in (-1, 1) for x, z in ((FRONT_X, FRONT_Z), (REAR_X, REAR_Z))],
                 beneath=[suspension_frame([(z + SHIFT, x - WHEEL_WIDTH / 2, -3.0) for x, z in ((FRONT_X, FRONT_Z), (REAR_X, REAR_Z))])])
 
     if PREVIEW:
-        # One preview per attachment (none, seats, cargo, turret) on the stock wheels, the bare one on the off-road wheels, and one per
-        # armour tier (the plates with a diesel's pre-cleaner).
+        # One preview per attachment (none, seats, cargo, turret), the bare one with the diesel, and one per armour tier (the plates with
+        # a diesel's pre-cleaner).
         show_tints(m)
-        stock, offroad = wheels["madbeep_puma_wheel"], wheels["madbeep_puma_wheel_offroad"]
         render_setup = False
-        for label, shown, wheel in (("", None, stock), ("-seats", "madbeep_puma_seats", stock), ("-cargo", "madbeep_puma_cargo", stock),
-                                    ("-turret", "madbeep_puma_engine_v8", stock), ("-offroad", "madbeep_puma_engine_diesel", offroad),
-                                    ("-scrap", "madbeep_puma_armour_scrap", stock), ("-plates", ("madbeep_puma_armour_plates", "madbeep_puma_engine_diesel"), stock)):
-            for ob in [stock, offroad, *extras.values()]:
+        for label, shown in (("", None), ("-seats", "madbeep_puma_seats"), ("-cargo", "madbeep_puma_cargo"), ("-turret", "madbeep_puma_engine_v8"),
+                             ("-diesel", "madbeep_puma_engine_diesel"), ("-scrap", "madbeep_puma_armour_scrap"),
+                             ("-plates", ("madbeep_puma_armour_plates", "madbeep_puma_engine_diesel"))):
+            for ob in [stock, *extras.values()]:
                 ob.hide_render = True
             extras["madbeep_puma_axles"].hide_render = False
             for name in ((shown,) if isinstance(shown, str) else shown or ()):
                 extras[name].hide_render = False
-            copies = [place(wheel, (side * x, -3.0, z + SHIFT)) for side in (-1, 1) for x, z in ((FRONT_X, FRONT_Z), (REAR_X, REAR_Z))]
+            copies = [place(stock, (side * x, -3.0, z + SHIFT)) for side in (-1, 1) for x, z in ((FRONT_X, FRONT_Z), (REAR_X, REAR_Z))]
             for c in copies:
                 c.hide_render = False
             if not render_setup:

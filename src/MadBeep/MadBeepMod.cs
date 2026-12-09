@@ -220,6 +220,15 @@ public sealed partial class MadBeepMod : IMod, IModDataPhase
     }
 
     /// <summary>
+    /// A slot's rule (<see cref="SlotDefinition.Refuses"/>) taking all that fits it but <paramref name="parts"/>.
+    /// </summary>
+    static Func<ComponentDefinition, string?> Not(params IEnumerable<ComponentDefinition> parts)
+    {
+        var ids = parts.Select(p => p.Id).ToHashSet(StringComparer.Ordinal);
+        return part => ids.Contains(part.Id) ? Refused : null;
+    }
+
+    /// <summary>
     /// A vehicle's armour slot, taking the tiers of armour up to the one <paramref name="kg"/> gives a weight for (scrap plates, armor
     /// plates, heavy plating, in that order): sized for the heaviest and taking the lighter ones too; each weighs its figure here and is
     /// drawn as <c>madbeep_&lt;vehicle&gt;_armour_&lt;scrap|plates|heavy&gt;.mesh</c> (made by the vehicle's build script, in its space).
@@ -271,8 +280,8 @@ public sealed partial class MadBeepMod : IMod, IModDataPhase
     }
 
     /// <summary>
-    /// The track unit a light car's hub takes in its wheel's place (art/build_geep.py makes its meshes for every car that takes it:
-    /// the sprocket on the hub, an idler low at each end, a belt of 22 links 0.3 m wide).
+    /// The track unit a hub takes in its wheel's place (art/build_geep.py makes its meshes: the frame, the sprocket on the hub, an
+    /// idler low at each end, a belt of 22 links 0.3 m wide).
     /// </summary>
     static readonly TrackDefinition TrackUnit = new("madbeep_track_link.mesh")
     {
@@ -287,58 +296,57 @@ public sealed partial class MadBeepMod : IMod, IModDataPhase
     };
 
     /// <summary>
-    /// A light car's wheels for a set of its tyres (a tyres slot's <see cref="SlotDefinition.Fit"/>): the off-road ones as
-    /// <paramref name="offRoad"/> (<paramref name="offRoadRear"/> behind, when the rear wheels are drawn differently); the monster
-    /// tyres, 0.6 m in radius and 0.4 m wide, too big for the arches, so on longer axles <paramref name="monsterX"/> from the
-    /// middle; the balloon tyres, 0.4 m in radius and 0.44 m wide, <paramref name="balloonX"/> from the middle; the track units, each
-    /// a wheel of 0.52 m radius on the ground and only drawn as a track, <paramref name="trackOutset"/> further out than the wheel it
-    /// replaces. The big sets stand on one line (the lowest mounts'), and the framework lifts the body by what they add.
+    /// The road tyres' model (unit radius and width), which the chassis' own wheels are drawn with.
     /// </summary>
-    static VehicleDefinition LightWheels(VehicleDefinition d, ComponentDefinition tyres, string offRoad, string? offRoadRear, float monsterX,
-        float trackOutset, float balloonX = 0)
+    const string RoadTyre = "madbeep_tyre_road.mesh";
+
+    /// <summary>
+    /// A tyre model's twin: two of it side by side in the same unit, a truck's dual wheels.
+    /// </summary>
+    static string Twin(string mesh) => mesh.Replace(".mesh", "_twin.mesh");
+
+    /// <summary>
+    /// The track unit's frame: its reach to the sole and its width (units), as modelled.
+    /// </summary>
+    static readonly Vector2 TrackFrameSize = new(5.2f, 3);
+
+    /// <summary>
+    /// A chassis' wheels for a set of tyres (a tyres slot's <see cref="SlotDefinition.Fit"/>, the chassis' own wheels being the
+    /// road ones): each drawn with its type's model, as much bigger as the type is, and moved out by half of what it gains in
+    /// width so that it clears the body. Track units (one size, the frame as modelled) stand in the wheels' places, on one line (the lowest
+    /// mounts'), moved out as far as they are wider than the wheels; the framework lifts the body by what a bigger wheel adds. The
+    /// wheels <paramref name="twin"/> picks are dual wheels on one hub, drawn with the type's twin model.
+    /// </summary>
+    static VehicleDefinition Shod(VehicleDefinition d, ComponentDefinition tyres, Func<WheelDefinition, bool>? twin = null)
     {
-        if (d.Wheels.Count == 0) return d;
+        if (d.Wheels.Count == 0 || Components.SetOf(tyres) is not var (tread, _)) return d;
 
         float line = d.Wheels.Min(w => w.Mount.Y);
-        if (tyres.Id == Components.OffRoadTyres.Id)
-            return d with { Wheels = [.. d.Wheels.Select(w => w with { Mesh = w.Steers ? offRoad : offRoadRear ?? offRoad })] };
-        if (tyres.Id == Components.MonsterTyres.Id)
-            return d with
-            {
-                Wheels =
-                [
-                    .. d.Wheels.Select(w => w with
+        return d with
+        {
+            Wheels =
+            [
+                .. d.Wheels.Select(w =>
+                {
+                    if (tread.Mesh is { } mesh)
                     {
-                        Radius = 6, Width = 4, Mesh = tyres.Mesh, Mount = w.Mount with { X = MathF.Sign(w.Mount.X) * monsterX, Y = line },
-                    }),
-                ],
-                Drivetrain = d.Drivetrain is { } axles ? axles with { Radius = 0.5f } : null,
-            };
-        if (tyres.Id == Components.SmallBalloonTyres.Id)
-            return d with
-            {
-                Wheels =
-                [
-                    .. d.Wheels.Select(w => w with
-                    {
-                        Radius = 4, Width = 4.4f, Mesh = tyres.Mesh, Mount = w.Mount with { X = MathF.Sign(w.Mount.X) * balloonX, Y = line },
-                    }),
-                ],
-            };
-        if (tyres.Id == Components.TrackUnits.Id)
-            return d with
-            {
-                Wheels =
-                [
-                    .. d.Wheels.Select(w => w with
-                    {
-                        Radius = 5.2f, Width = 3, Mesh = tyres.Mesh, Track = TrackUnit,
-                        Mount = w.Mount with { X = w.Mount.X + MathF.Sign(w.Mount.X) * trackOutset, Y = line },
-                    }),
-                ],
-            };
+                        float width = w.TreadWidth * tread.Widen;
+                        return w with
+                        {
+                            Radius = w.Radius * tread.Grow, Width = width, Mesh = twin?.Invoke(w) == true ? Twin(mesh) : mesh, MeshSize = Vector2.One,
+                            Mount = w.Mount with { X = w.Mount.X + MathF.Sign(w.Mount.X) * (width - w.TreadWidth) / 2 },
+                        };
+                    }
 
-        return d;
+                    var unit = TrackFrameSize;
+                    return w with
+                    {
+                        Radius = unit.X, Width = unit.Y, Mesh = "madbeep_track_frame.mesh", MeshSize = TrackFrameSize, Track = TrackUnit,
+                        Mount = w.Mount with { X = w.Mount.X + MathF.Sign(w.Mount.X) * MathF.Max(0, (unit.Y - w.TreadWidth) / 2), Y = line },
+                    };
+                }),
+            ],
+        };
     }
 
     /// <summary>

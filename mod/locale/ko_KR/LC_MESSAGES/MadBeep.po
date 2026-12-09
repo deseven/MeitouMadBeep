@@ -15,6 +15,9 @@ msgstr "피치가 큰 스크루: 더 빠르지만 배의 선회가 느려진다.
 msgid "A dynamo run off the engine. It costs power and weight and does nothing yet."
 msgstr "엔진으로 돌리는 발전기. 출력과 무게를 잡아먹지만 아직은 쓸모가 없다."
 
+msgid "A mild block tread: a little better on all loose ground, a little worse on roads, a little slower."
+msgstr "순한 블록 트레드: 모든 무른 땅에서 조금 낫고, 도로에서는 조금 못하며, 조금 느리다."
+
 msgid "A plain propeller."
 msgstr "평범한 스크루."
 
@@ -89,6 +92,9 @@ msgstr "벤치 가운데"
 
 msgid "Bench right"
 msgstr "벤치 오른쪽"
+
+msgid "Better grip on all terrain"
+msgstr "모든 지형에서 접지력 향상"
 
 msgid "Bolted steel panels over the vital parts: 50% more health, and it takes a harder crash."
 msgstr "주요 부위에 볼트로 고정한 강철판: 체력 50% 증가, 더 강한 충돌을 견딘다."
@@ -183,8 +189,8 @@ msgstr "충돌 내성"
 msgid "Cylinders bored out with bigger pistons: more power and a lighter block, but the vehicle has less health. An engine takes one."
 msgstr "실린더를 넓히고 더 큰 피스톤을 넣는다: 출력이 오르고 블록이 가벼워지지만 차량의 체력이 줄어든다. 엔진당 하나."
 
-msgid "Deep tread: far better on sand, ash and mud, a little less grip on hard floors, wider turns."
-msgstr "깊은 트레드: 모래, 재, 진흙에서 훨씬 낫지만 단단한 바닥에서는 접지력이 조금 떨어지고 회전 반경이 커진다."
+msgid "Deep lugs: far better on sand, ash and dirt, worse on roads, slower and turning wider."
+msgstr "깊은 러그: 모래, 재, 흙에서 훨씬 낫지만 도로에서는 못하고, 느리며 회전 반경이 커진다."
 
 msgid "Dogfish"
 msgstr "도그피시"
@@ -209,6 +215,9 @@ msgstr "도그피시: 부품"
 
 msgid "AWD"
 msgstr "AWD"
+
+msgid "Drag at speed"
+msgstr "고속 저항"
 
 msgid "Driver"
 msgstr "운전사"
@@ -251,6 +260,9 @@ msgstr "엔진: 경량"
 
 msgid "Engines: medium"
 msgstr "엔진: 중형"
+
+msgid "Fat low-pressure tires that ride over shallow water, ash and soft sand, but are slow and sluggish on hard ground."
+msgstr "얕은 물, 재, 부드러운 모래 위를 달리는 굵은 저압 타이어. 하지만 단단한 땅에서는 느리고 둔하다."
 
 msgid "Firefly"
 msgstr "파이어플라이"
@@ -300,17 +312,20 @@ msgstr "폭스하운드 화물 사이드카"
 msgid "Foxhound gun sidecar"
 msgstr "폭스하운드 포탑 사이드카"
 
-msgid "Foxhound knobby tires"
-msgstr "폭스하운드 블록 타이어"
-
 msgid "Foxhound long-travel forks"
 msgstr "폭스하운드 롱 트래블 포크"
 
 msgid "Foxhound off-road forks"
 msgstr "폭스하운드 오프로드 포크"
 
+msgid "Foxhound off-road tires"
+msgstr "폭스하운드 오프로드 타이어"
+
 msgid "Foxhound road tires"
 msgstr "폭스하운드 도로용 타이어"
+
+msgid "Foxhound sand paddles"
+msgstr "폭스하운드 샌드 패들"
 
 msgid "Foxhound sidecar"
 msgstr "폭스하운드 사이드카"
@@ -372,6 +387,21 @@ msgstr "고비 포탑 거치대"
 msgid "Goby: components"
 msgstr "고비: 부품"
 
+msgid "Grip in water"
+msgstr "물속 접지력"
+
+msgid "Grip on ash"
+msgstr "재 접지력"
+
+msgid "Grip on dirt"
+msgstr "흙 접지력"
+
+msgid "Grip on roads"
+msgstr "도로 접지력"
+
+msgid "Grip on sand"
+msgstr "모래 접지력"
+
 msgid "Gunner"
 msgstr "사수"
 
@@ -429,14 +459,14 @@ msgstr "호그 병력 칸"
 msgid "Hog: components"
 msgstr "호그: 부품"
 
-msgid "Huge paddle tires that dig into anything loose and climb over a lot, but roll hard and turn wide."
-msgstr "무른 곳은 어디든 파고들고 많은 것을 넘어가는 거대한 패들 타이어. 하지만 구름 저항이 크고 크게 돈다."
-
 msgid "Inline-four"
 msgstr ""
 
 msgid "Kayak"
 msgstr "카약"
+
+msgid "Large all-terrain tires"
+msgstr "대형 올터레인 타이어"
 
 msgid "Large balloon tires"
 msgstr "대형 벌룬 타이어"
@@ -449,6 +479,9 @@ msgstr "대형 오프로드 타이어"
 
 msgid "Large road tires"
 msgstr "대형 도로용 타이어"
+
+msgid "Large sand paddles"
+msgstr "대형 샌드 패들"
 
 msgid "Large stock propeller"
 msgstr "대형 기본 스크루"
@@ -507,11 +540,14 @@ msgstr "감시병 오른쪽"
 msgid "Low gears: a hard pull from rest and up hills, so a weak engine moves a heavy load, but a low top speed."
 msgstr "낮은 기어: 출발과 오르막에서 힘차게 끌어 약한 엔진으로도 무거운 짐을 옮기지만, 최고 속도가 낮다."
 
-msgid "Low-pressure tires that ride over sand and ash rather than through them, rolling a little harder."
-msgstr "모래와 재에 빠지지 않고 그 위를 달리는 저압 타이어. 구름 저항이 조금 크다."
+msgid "Medium all-terrain tires"
+msgstr "중형 올터레인 타이어"
 
 msgid "Medium auxiliary generator"
 msgstr "중형 보조 발전기"
+
+msgid "Medium balloon tires"
+msgstr "중형 벌룬 타이어"
 
 msgid "Medium gearbox"
 msgstr "중형 변속기"
@@ -536,6 +572,9 @@ msgstr "중형 고성능 인젝션"
 
 msgid "Medium road tires"
 msgstr "중형 도로용 타이어"
+
+msgid "Medium sand paddles"
+msgstr "중형 샌드 패들"
 
 msgid "Medium supercharger"
 msgstr "중형 슈퍼차저"
@@ -678,8 +717,17 @@ msgstr "사수 오른쪽"
 msgid "Right side"
 msgstr "오른쪽 측면"
 
-msgid "Rolling resistance"
-msgstr "구름 저항"
+msgid "Rolling in water"
+msgstr "물속 구름 저항"
+
+msgid "Rolling on ash"
+msgstr "재 구름 저항"
+
+msgid "Rolling on roads"
+msgstr "도로 구름 저항"
+
+msgid "Rolling on sand"
+msgstr "모래 구름 저항"
 
 msgid "Roof"
 msgstr "지붕"
@@ -735,14 +783,14 @@ msgstr "측면"
 msgid "Six"
 msgstr ""
 
+msgid "Small all-terrain tires"
+msgstr "소형 올터레인 타이어"
+
 msgid "Small balloon tires"
 msgstr "소형 벌룬 타이어"
 
 msgid "Small fast propeller"
 msgstr "소형 고속 스크루"
-
-msgid "Small monster tires"
-msgstr "소형 몬스터 타이어"
 
 msgid "Small off-road tires"
 msgstr "소형 오프로드 타이어"
@@ -750,8 +798,14 @@ msgstr "소형 오프로드 타이어"
 msgid "Small road tires"
 msgstr "소형 도로용 타이어"
 
+msgid "Small sand paddles"
+msgstr "소형 샌드 패들"
+
 msgid "Small stock propeller"
 msgstr "소형 기본 스크루"
+
+msgid "Small track units"
+msgstr "소형 궤도 유닛"
 
 msgid "Small tug propeller"
 msgstr "소형 예인선 스크루"
@@ -773,6 +827,9 @@ msgstr "꼬리"
 
 msgid "Tall gears for a high top speed, but a weak pull: it wants a strong engine, and on a weak one the vehicle does not move."
 msgstr "높은 기어로 최고 속도는 높지만 견인력이 약하다: 강한 엔진이 필요하며, 약한 엔진으로는 차량이 움직이지 않는다."
+
+msgid "Tall paddles that scoop through sand like nothing else, but slip on hard floors."
+msgstr "무엇보다도 모래를 잘 퍼내며 나아가는 높은 패들. 하지만 단단한 바닥에서는 미끄러진다."
 
 msgid "The engine already has one of these."
 msgstr "엔진에 이미 하나 달려 있다."
@@ -801,11 +858,8 @@ msgstr "노 젓는 자리 왼쪽"
 msgid "Thwart right"
 msgstr "노 젓는 자리 오른쪽"
 
-msgid "Track units in place of the wheels: they hold on any ground, but they are slow, hard to turn and take 30 kW of the engine's power."
-msgstr "바퀴 대신 궤도 유닛: 어떤 땅에서도 버티지만 느리고 잘 돌지 않으며 엔진 출력 30 kW를 잡아먹는다."
-
-msgid "Tracks kit"
-msgstr "궤도 키트"
+msgid "Track units in place of the wheels: they hold on any ground, but they are slow, hard to turn and take part of the engine's power."
+msgstr "바퀴 대신 궤도 유닛: 어떤 땅에서도 버티지만 느리고 잘 돌지 않으며 엔진 출력의 일부를 잡아먹는다."
 
 msgid "Turning"
 msgstr "선회"

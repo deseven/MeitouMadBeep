@@ -15,6 +15,9 @@ msgstr "Un passo lungo: più veloce, ma la barca vira più lentamente."
 msgid "A dynamo run off the engine. It costs power and weight and does nothing yet."
 msgstr "Una dinamo mossa dal motore. Costa potenza e peso e per ora non serve a nulla."
 
+msgid "A mild block tread: a little better on all loose ground, a little worse on roads, a little slower."
+msgstr "Un battistrada a blocchi leggero: un po' meglio su ogni terreno sciolto, un po' peggio su strada, un po' più lento."
+
 msgid "A plain propeller."
 msgstr "Un'elica semplice."
 
@@ -89,6 +92,9 @@ msgstr "Panca centro"
 
 msgid "Bench right"
 msgstr "Panca destra"
+
+msgid "Better grip on all terrain"
+msgstr "Più aderenza su ogni terreno"
 
 msgid "Bolted steel panels over the vital parts: 50% more health, and it takes a harder crash."
 msgstr "Pannelli d'acciaio imbullonati sulle parti vitali: 50% di salute in più, e regge urti più forti."
@@ -183,8 +189,8 @@ msgstr "Tolleranza agli urti"
 msgid "Cylinders bored out with bigger pistons: more power and a lighter block, but the vehicle has less health. An engine takes one."
 msgstr "Cilindri alesati con pistoni più grandi: più potenza e un blocco più leggero, ma il veicolo ha meno salute. Un motore ne monta uno."
 
-msgid "Deep tread: far better on sand, ash and mud, a little less grip on hard floors, wider turns."
-msgstr "Battistrada profondo: molto meglio su sabbia, cenere e fango, un po' meno aderenza su fondo duro, curve più larghe."
+msgid "Deep lugs: far better on sand, ash and dirt, worse on roads, slower and turning wider."
+msgstr "Tasselli profondi: molto meglio su sabbia, cenere e sterrato, peggio su strada, più lenti e con curve più larghe."
 
 msgid "Dogfish"
 msgstr ""
@@ -209,6 +215,9 @@ msgstr "Dogfish: componenti"
 
 msgid "AWD"
 msgstr "Trazione integrale"
+
+msgid "Drag at speed"
+msgstr "Resistenza ad alta velocità"
 
 msgid "Driver"
 msgstr "Autista"
@@ -251,6 +260,9 @@ msgstr "Motori: leggeri"
 
 msgid "Engines: medium"
 msgstr "Motori: medi"
+
+msgid "Fat low-pressure tires that ride over shallow water, ash and soft sand, but are slow and sluggish on hard ground."
+msgstr "Grossi pneumatici a bassa pressione che passano sopra acqua bassa, cenere e sabbia morbida, ma sono lenti e fiacchi su fondo duro."
 
 msgid "Firefly"
 msgstr ""
@@ -300,17 +312,20 @@ msgstr "Sidecar da carico del Foxhound"
 msgid "Foxhound gun sidecar"
 msgstr "Sidecar armato del Foxhound"
 
-msgid "Foxhound knobby tires"
-msgstr "Gomme tassellate del Foxhound"
-
 msgid "Foxhound long-travel forks"
 msgstr "Forcella a lunga escursione del Foxhound"
 
 msgid "Foxhound off-road forks"
 msgstr "Forcella fuoristrada del Foxhound"
 
+msgid "Foxhound off-road tires"
+msgstr "Pneumatici fuoristrada del Foxhound"
+
 msgid "Foxhound road tires"
 msgstr "Pneumatici stradali del Foxhound"
+
+msgid "Foxhound sand paddles"
+msgstr "Pale da sabbia del Foxhound"
 
 msgid "Foxhound sidecar"
 msgstr "Sidecar del Foxhound"
@@ -372,6 +387,21 @@ msgstr "Affusto per torretta del Goby"
 msgid "Goby: components"
 msgstr "Goby: componenti"
 
+msgid "Grip in water"
+msgstr "Aderenza in acqua"
+
+msgid "Grip on ash"
+msgstr "Aderenza su cenere"
+
+msgid "Grip on dirt"
+msgstr "Aderenza su sterrato"
+
+msgid "Grip on roads"
+msgstr "Aderenza su strada"
+
+msgid "Grip on sand"
+msgstr "Aderenza su sabbia"
+
 msgid "Gunner"
 msgstr "Artigliere"
 
@@ -429,14 +459,14 @@ msgstr "Cabina truppe dell'Hog"
 msgid "Hog: components"
 msgstr "Hog: componenti"
 
-msgid "Huge paddle tires that dig into anything loose and climb over a lot, but roll hard and turn wide."
-msgstr "Enormi pneumatici a pale che affondano in tutto ciò che è sciolto e superano molto, ma rotolano a fatica e curvano largo."
-
 msgid "Inline-four"
 msgstr ""
 
 msgid "Kayak"
 msgstr ""
+
+msgid "Large all-terrain tires"
+msgstr "Pneumatici misti grandi"
 
 msgid "Large balloon tires"
 msgstr "Pneumatici a bassa pressione grandi"
@@ -449,6 +479,9 @@ msgstr "Pneumatici fuoristrada grandi"
 
 msgid "Large road tires"
 msgstr "Pneumatici stradali grandi"
+
+msgid "Large sand paddles"
+msgstr "Pale da sabbia grandi"
 
 msgid "Large stock propeller"
 msgstr "Elica di serie grande"
@@ -507,11 +540,14 @@ msgstr "Vedetta destra"
 msgid "Low gears: a hard pull from rest and up hills, so a weak engine moves a heavy load, but a low top speed."
 msgstr "Marce corte: forte trazione in partenza e in salita, così un motore debole muove un carico pesante, ma la velocità massima è bassa."
 
-msgid "Low-pressure tires that ride over sand and ash rather than through them, rolling a little harder."
-msgstr "Pneumatici a bassa pressione che scorrono sopra sabbia e cenere invece di affondarvi, con un po' più di resistenza."
+msgid "Medium all-terrain tires"
+msgstr "Pneumatici misti medi"
 
 msgid "Medium auxiliary generator"
 msgstr "Generatore ausiliario medio"
+
+msgid "Medium balloon tires"
+msgstr "Pneumatici a bassa pressione medi"
 
 msgid "Medium gearbox"
 msgstr "Cambio medio"
@@ -536,6 +572,9 @@ msgstr "Iniezione ad alte prestazioni media"
 
 msgid "Medium road tires"
 msgstr "Pneumatici stradali medi"
+
+msgid "Medium sand paddles"
+msgstr "Pale da sabbia medie"
 
 msgid "Medium supercharger"
 msgstr "Compressore volumetrico medio"
@@ -678,8 +717,17 @@ msgstr "Artigliere destra"
 msgid "Right side"
 msgstr "Lato destro"
 
-msgid "Rolling resistance"
-msgstr "Resistenza al rotolamento"
+msgid "Rolling in water"
+msgstr "Rotolamento in acqua"
+
+msgid "Rolling on ash"
+msgstr "Rotolamento su cenere"
+
+msgid "Rolling on roads"
+msgstr "Rotolamento su strada"
+
+msgid "Rolling on sand"
+msgstr "Rotolamento su sabbia"
 
 msgid "Roof"
 msgstr "Tetto"
@@ -735,14 +783,14 @@ msgstr "Lato"
 msgid "Six"
 msgstr ""
 
+msgid "Small all-terrain tires"
+msgstr "Pneumatici misti piccoli"
+
 msgid "Small balloon tires"
 msgstr "Pneumatici a bassa pressione piccoli"
 
 msgid "Small fast propeller"
 msgstr "Elica veloce piccola"
-
-msgid "Small monster tires"
-msgstr "Pneumatici monster piccoli"
 
 msgid "Small off-road tires"
 msgstr "Pneumatici fuoristrada piccoli"
@@ -750,8 +798,14 @@ msgstr "Pneumatici fuoristrada piccoli"
 msgid "Small road tires"
 msgstr "Pneumatici stradali piccoli"
 
+msgid "Small sand paddles"
+msgstr "Pale da sabbia piccole"
+
 msgid "Small stock propeller"
 msgstr "Elica di serie piccola"
+
+msgid "Small track units"
+msgstr "Unità cingolate piccole"
 
 msgid "Small tug propeller"
 msgstr "Elica da rimorchiatore piccola"
@@ -773,6 +827,9 @@ msgstr "Coda"
 
 msgid "Tall gears for a high top speed, but a weak pull: it wants a strong engine, and on a weak one the vehicle does not move."
 msgstr "Marce lunghe per un'alta velocità massima, ma poca trazione: vuole un motore potente, e con uno debole il veicolo non si muove."
+
+msgid "Tall paddles that scoop through sand like nothing else, but slip on hard floors."
+msgstr "Pale alte che avanzano nella sabbia come nient'altro, ma slittano su fondo duro."
 
 msgid "The engine already has one of these."
 msgstr "Il motore ne ha già uno."
@@ -801,11 +858,8 @@ msgstr "Banco di voga sinistra"
 msgid "Thwart right"
 msgstr "Banco di voga destra"
 
-msgid "Track units in place of the wheels: they hold on any ground, but they are slow, hard to turn and take 30 kW of the engine's power."
-msgstr "Cingoli al posto delle ruote: tengono su ogni terreno, ma sono lenti, sterzano male e sottraggono 30 kW alla potenza del motore."
-
-msgid "Tracks kit"
-msgstr "Kit di cingoli"
+msgid "Track units in place of the wheels: they hold on any ground, but they are slow, hard to turn and take part of the engine's power."
+msgstr "Cingoli al posto delle ruote: tengono su ogni terreno, ma sono lenti, sterzano male e sottraggono parte della potenza del motore."
 
 msgid "Turning"
 msgstr "Virata"

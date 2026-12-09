@@ -8,10 +8,11 @@ sides between the wheels, a gusseted tray with a mud flap over each wheel (the t
 sheets of uneven height (open at the stern for the ramp); a wheelhouse of bare window frames at the front in the middle (the driver's chair,
 wheel and console inside, a visor, searchlights, horns, a mast with a flag, a roof rack, a ladder, an awning over its door at the back) with
 the diesel's casings and stacks at its back corners; a ramp stowed in the hull under the deck that slides out of a slot in the stern (its own
-mesh) and a gate closing the stern while it is stowed (its own mesh, sinking into the stern). The picked parts have meshes of their own: the off-road and the balloon tyres' wheels, what the V16s and the V20s
+mesh) and a gate closing the stern while it is stowed (its own mesh, sinking into the stern). The picked parts have meshes of their own: what the V16s and the V20s
 add round the stacks, and the scrap plates and the armour plates (armourkit's tiers; drawn over the body, in the vehicle's space; a V12 or a smaller engine adds nothing). Output: madbeep_dromedary_body,
-madbeep_dromedary_wheel, madbeep_dromedary_wheel_offroad, madbeep_dromedary_wheel_balloon, madbeep_dromedary_engine_v16, madbeep_dromedary_engine_v20,
-madbeep_dromedary_ramp, madbeep_dromedary_gate, madbeep_dromedary_armour_scrap and madbeep_dromedary_armour_plates (.mesh) and madbeep_dromedary.material. --fast bakes a rough
+madbeep_dromedary_engine_v16, madbeep_dromedary_engine_v20,
+madbeep_dromedary_ramp, madbeep_dromedary_gate, madbeep_dromedary_armour_scrap and madbeep_dromedary_armour_plates (.mesh) and madbeep_dromedary.material. The game draws the tyres
+with build_tyres.py's shared models: the stock wheel is built here only for the picture and the preview. --fast bakes a rough
 ambient occlusion (for looking at previews only).
 
 Geometry is in the game's vehicle space (units of 10 cm; x across, y up, z forward, origin at the physics box's middle): the hull box is 100 by
@@ -607,7 +608,7 @@ def build_wheel(m):
 
 
 def wheel_rim(m):
-    """The stock and the off-road tyres' wheel: a deep dished yellow rim with a bolt circle and a hub reduction on each side."""
+    """The wheel's rim: a deep dished yellow rim with a bolt circle and a hub reduction on each side."""
     parts = []
     half = [(0.0, -4.4), (1.7, -4.4), (1.9, -3.4), (3.2, -3.2), (3.4, -2.0), (6.3, -1.4), (7.3, -3.7), (8.2, -4.1), (8.4, -3.5), (7.9, -2.6)]
     rim = half + [(rr, -x) for rr, x in reversed(half)]
@@ -622,60 +623,6 @@ def wheel_rim(m):
             a = 2 * math.pi * (i + 0.5) / 5
             parts.append(cylinder(f"hubbolt{side}{i}", (side * 3.35, math.cos(a) * 2.5, math.sin(a) * 2.5), 0.3, 0.5, m["engine"], axis="x",
                                   segments=6, bevel=0))
-    return parts
-
-
-def build_wheel_offroad(m):
-    """The off-road tyres' wheel, the stock one's size and rim: a lower carcass under few deep square blocks with wide gaps between them (two
-    staggered rows, each block running from the tread's middle over the shoulder and down the sidewall)."""
-    r, w = WHEEL_RADIUS, WHEEL_WIDTH / 2
-    tyre = [(7.7, -3.7), (9.4, -4.8), (10.3, -4.8), (10.8, -4.3), (11.0, -3.3), (11.0, 3.3), (10.8, 4.3), (10.3, 4.8), (9.4, 4.8), (7.7, 3.7)]
-    parts = [lathe("tyre", tyre, m["rubber"], 40, closed=True)]
-    blocks = 12
-    for i in range(blocks):
-        for row, side in enumerate((-1, 1)):
-            a = 2 * math.pi * (i + 0.5 * row) / blocks
-            pts = []
-            # The block's face at the full radius, rounding over the shoulder, its foot sunk into the carcass.
-            for u, top in ((-0.6, r - 0.3), (0.2, r), (3.8, r), (w - 0.05, r - 1.2)):
-                for dt in (-1.7, 1.7):
-                    for rr in (top, 10.2):
-                        ang = a + (dt + 0.3 * u) / (r - 1)
-                        pts.append((side * u, rr * math.cos(ang), rr * math.sin(ang)))
-            parts.append(hull(f"block{i}_{row}", pts, m["rubber"], 0.25))
-            # Its tail down the sidewall.
-            ang = a + 0.3 * w / (r - 1)
-            pts = [(side * u, rr * math.cos(ang + dt / rr), rr * math.sin(ang + dt / rr)) for u in (w - 1.0, w + 0.05) for rr in (9.4, 11.6)
-                   for dt in (-1.2, 1.2)]
-            parts.append(hull(f"side_block{i}_{row}", pts, m["rubber"], 0.15))
-    return parts + wheel_rim(m)
-
-
-def build_wheel_balloon(m):
-    """The balloon tyres' wheel, the stock one's size: a fat low-pressure tyre, round from bead to bead, with shallow straight bars across
-    its tread, on a small pale rim deep inside it."""
-    r, w = WHEEL_RADIUS, WHEEL_WIDTH / 2
-    tyre = [(5.4, -3.4), (6.6, -4.5), (8.6, -4.95), (10.6, -4.8), (11.9, -4.0), (12.55, -2.6), (12.7, -1.0), (12.7, 1.0), (12.55, 2.6), (11.9, 4.0),
-            (10.6, 4.8), (8.6, 4.95), (6.6, 4.5), (5.4, 3.4)]
-    parts = [lathe("tyre", tyre, m["rubber"], 40, closed=True)]
-    bars = 14
-    for i in range(bars):
-        a = 2 * math.pi * i / bars
-        pts = []
-        for u, rr in ((-3.6, r - 0.75), (-2.2, r - 0.1), (2.2, r - 0.1), (3.6, r - 0.75)):
-            for dt in (-1.25, 1.25):
-                for inner in (1.0, 0.0):
-                    ang = a + dt / r
-                    pts.append((u, (rr - inner) * math.cos(ang), (rr - inner) * math.sin(ang)))
-        parts.append(hull(f"bar{i}", pts, m["rubber"], 0.2))
-    half = [(0.0, -3.0), (1.3, -3.0), (1.5, -2.1), (4.0, -1.8), (4.9, -3.0), (5.7, -3.3), (5.8, -2.8), (5.3, -2.2)]
-    parts.append(lathe("rim", half + [(rr, -x) for rr, x in reversed(half)], m["white"], 28))
-    for side in (-1, 1):
-        for i in range(6):
-            a = 2 * math.pi * i / 6
-            parts.append(cylinder(f"bolt{side}{i}", (side * 2.1, math.cos(a) * 2.9, math.sin(a) * 2.9), 0.4, 0.8, m["engine"], axis="x", segments=6,
-                                  bevel=0))
-        parts.append(cylinder(f"valve{side}", (side * 3.0, 5.0, 0), 0.2, 1.4, m["engine"], axis="x", segments=6, bevel=0))
     return parts
 
 
@@ -877,11 +824,10 @@ def build_armour(m, tier):
     return parts
 
 
-def render_preview(path, body, wheel, offroad, balloon, twin, ship, ramp, gate, armour):
+def render_preview(path, body, wheel, twin, ship, ramp, gate, armour):
     """EEVEE renders, the tints shown, the wheels placed, the ramp lowered at 15 degrees with the gate sunk: the stock machine's front
-    and rear three-quarters and side, its wheelhouse from ahead and from behind, a wheel under its pocket and the bow; then the balloon
-    tyres with a V20's parts, and a V16's; the off-road tyres under their pocket; the scrap plates on the stock machine, the armour
-    plates on the off-road tyres (each from the front and rear three-quarters, the side, the wheelhouse and the bow from ahead)."""
+    and rear three-quarters and side, its wheelhouse from ahead and from behind, a wheel under its pocket and the bow; then a V16's
+    parts and a V20's; each armour tier (from the front and rear three-quarters, the side, the wheelhouse and the bow from ahead)."""
     ground = WHEEL_Y - 2 - WHEEL_RADIUS
     cam = render_setup(None)
     bpy.ops.mesh.primitive_plane_add(size=6000, location=B((0, ground, 0)))
@@ -892,8 +838,7 @@ def render_preview(path, body, wheel, offroad, balloon, twin, ship, ramp, gate, 
             bpy.context.collection.objects.link(w)
             w.location = B((x, WHEEL_Y - 2, z))
             wheels.append(w)
-    for ob in (wheel, offroad, balloon):
-        ob.location = B((0, -400, 0))
+    wheel.location = B((0, -400, 0))
     twin.hide_render = ship.hide_render = True
     for ob in armour.values():
         ob.hide_render = True
@@ -910,18 +855,10 @@ def render_preview(path, body, wheel, offroad, balloon, twin, ship, ramp, gate, 
     twin.hide_render = False
     render(cam, path, [("-twin", (-62, 62, 52))], target=(0, 30, 118))
     twin.hide_render, ship.hide_render = True, False
-    for w in wheels:
-        w.data = balloon.data
     render(cam, path, [("-ship", (-62, 62, 52))], target=(0, 30, 118))
     render(cam, path, [("-ship-front", (150, 70, 250))], target=(20, 5, 90))
-    render(cam, path, [("-balloon", (128, 6, 100))], target=(54, -4, 50))
     ship.hide_render = True
-    for w in wheels:
-        w.data = offroad.data
-    render(cam, path, [("-offroad", (128, 6, 100))], target=(54, -4, 50))
-    for tier, tyres in (("scrap", wheel), ("plates", offroad)):
-        for w in wheels:
-            w.data = tyres.data
+    for tier in ("scrap", "plates"):
         for name, ob in armour.items():
             ob.hide_render = name != tier
         render(cam, path, [(f"-{tier}{suffix}", eye) for suffix, eye in whole], target=(0, 0, -20))
@@ -960,21 +897,20 @@ def main():
         m[name] = m["bolt"].copy()
         m[name].name = "Armour" + "".join(w.title() for w in name.split("_"))
     body = join("body", build_hull(m, random.Random(11)) + build_bow(m) + build_pockets(m) + build_gear(m) + build_fence(m) + build_cabin(m))
+    # Not exported: the game draws build_tyres.py's tyres; this is the picture's and the preview's.
     wheel = join("wheel", build_wheel(m))
-    offroad = join("wheel_offroad", build_wheel_offroad(m))
-    balloon = join("wheel_balloon", build_wheel_balloon(m))
     twin = join("engine_v16", build_engine_v16(m))
     ship = join("engine_v20", build_engine_v20(m))
     ramp = join("ramp", build_ramp(m))
     gate = join("gate", build_gate(m))
     armour = {tier: join(f"armour_{tier}", build_armour(m, tier)) for tier in ("scrap", "plates")}
     used = []
-    for ob, name in ((body, "madbeep_dromedary_body"), (wheel, "madbeep_dromedary_wheel"), (offroad, "madbeep_dromedary_wheel_offroad"),
-                     (balloon, "madbeep_dromedary_wheel_balloon"), (twin, "madbeep_dromedary_engine_v16"), (ship, "madbeep_dromedary_engine_v20"),
+    bake_vertex_ao(wheel, 4 if FAST else 48)
+    for ob, name in ((body, "madbeep_dromedary_body"), (twin, "madbeep_dromedary_engine_v16"), (ship, "madbeep_dromedary_engine_v20"),
                      (ramp, "madbeep_dromedary_ramp"), (gate, "madbeep_dromedary_gate"),
                      *((ob, f"madbeep_dromedary_armour_{tier}") for tier, ob in armour.items())):
         bake_vertex_ao(ob, 4 if FAST else 48)
-        used += export_tiled(ob, "MadBeepDromedary", os.path.join(OUT_DIR, name + ".mesh"), None if ob in (wheel, offroad, balloon) else grime)
+        used += export_tiled(ob, "MadBeepDromedary", os.path.join(OUT_DIR, name + ".mesh"), grime)
     write_tiled_materials(os.path.join(OUT_DIR, "madbeep_dromedary.material"), "MadBeepDromedary", used, OUT_DIR)
 
     if PICTURE:
@@ -984,7 +920,7 @@ def main():
 
     if PREVIEW:
         show_tints({mat.name: mat for mat in m.values()})
-        render_preview(PREVIEW, body, wheel, offroad, balloon, twin, ship, ramp, gate, armour)
+        render_preview(PREVIEW, body, wheel, twin, ship, ramp, gate, armour)
 
 
 main()

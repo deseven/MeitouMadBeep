@@ -83,9 +83,9 @@ public sealed partial class MadBeepMod
                 [new(Components.StockSprings, 1500), new(Components.OffRoadSprings, 2000), new(Components.LongSprings, 2600)]),
             new SlotDefinition("tyres")
             {
-                Name = "Wheels", Kind = Components.Tyres, Width = 12, Height = 12, Required = true, Stock = Components.BargeTyres,
+                Name = "Wheels", Kind = Components.Tyres, Width = 12, Height = 12, Required = true, Stock = Components.LargeRoadTyres,
                 Mount = new Vector3(56, -10, -60), Point = OnTop("dromedary", 56, -60), Box = OnTop("dromedary", 142.6f, -67.9f), Draws = false, Empty = SlotDefinition.NoWheels,
-                Fit = (d, tyres) => tyres.Mesh is not { } mesh ? d : d with { Wheels = [.. d.Wheels.Select(w => w with { Mesh = mesh })] },
+                Fit = (d, tyres) => Shod(d, tyres),
             },
             Armoured("dromedary", OnTop("dromedary", 0, 130), OnTop("dromedary", -142.6f, 122.1f), 1500, 4000),
         ];
@@ -131,7 +131,7 @@ public sealed partial class MadBeepMod
         {
             var wheel = new WheelDefinition(new Vector3(x, y, z), radius)
             {
-                Travel = 14, Rest = 0.5f, Width = 10, Steers = z > 30, Driven = true, Mesh = "madbeep_dromedary_wheel.mesh",
+                Travel = 14, Rest = 0.5f, Width = 10, Steers = z > 30, Driven = true, Mesh = RoadTyre, MeshSize = Vector2.One,
             };
             wheels.Add(wheel);
             wheels.Add(wheel with { Mount = new Vector3(-x, y, z), Mirrored = true });

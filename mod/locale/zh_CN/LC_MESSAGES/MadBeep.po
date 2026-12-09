@@ -15,6 +15,9 @@ msgstr "大螺距：更快，但船转向更慢。"
 msgid "A dynamo run off the engine. It costs power and weight and does nothing yet."
 msgstr "由发动机带动的发电机。消耗功率、增加重量，目前还没有任何用处。"
 
+msgid "A mild block tread: a little better on all loose ground, a little worse on roads, a little slower."
+msgstr "温和的块状花纹：在所有松软地面上略好，在公路上略差，速度略慢。"
+
 msgid "A plain propeller."
 msgstr "普通的螺旋桨。"
 
@@ -89,6 +92,9 @@ msgstr "长椅 中间"
 
 msgid "Bench right"
 msgstr "长椅 右侧"
+
+msgid "Better grip on all terrain"
+msgstr "全地形抓地力更好"
 
 msgid "Bolted steel panels over the vital parts: 50% more health, and it takes a harder crash."
 msgstr "螺栓固定在要害部位的钢板：生命值提高50%，能承受更猛烈的撞击。"
@@ -183,8 +189,8 @@ msgstr "碰撞耐受"
 msgid "Cylinders bored out with bigger pistons: more power and a lighter block, but the vehicle has less health. An engine takes one."
 msgstr "扩大缸径并换上更大的活塞：功率更高、缸体更轻，但载具耐久度降低。每台发动机限装一个。"
 
-msgid "Deep tread: far better on sand, ash and mud, a little less grip on hard floors, wider turns."
-msgstr "深花纹：在沙地、灰烬和泥地上好得多，在硬地上抓地力略差，转弯半径更大。"
+msgid "Deep lugs: far better on sand, ash and dirt, worse on roads, slower and turning wider."
+msgstr "深齿花纹：在沙地、灰烬和土地上好得多，在公路上较差，速度更慢，转弯半径更大。"
 
 msgid "Dogfish"
 msgstr "多格菲什"
@@ -209,6 +215,9 @@ msgstr "多格菲什：部件"
 
 msgid "AWD"
 msgstr "全轮驱动"
+
+msgid "Drag at speed"
+msgstr "高速阻力"
 
 msgid "Driver"
 msgstr "驾驶员"
@@ -251,6 +260,9 @@ msgstr "发动机：轻型"
 
 msgid "Engines: medium"
 msgstr "发动机：中型"
+
+msgid "Fat low-pressure tires that ride over shallow water, ash and soft sand, but are slow and sluggish on hard ground."
+msgstr "宽大的低压轮胎，能驶过浅水、灰烬和松软沙地，但在硬地上又慢又迟钝。"
 
 msgid "Firefly"
 msgstr "法尔弗莱"
@@ -300,17 +312,20 @@ msgstr "猎狐犬载货边车"
 msgid "Foxhound gun sidecar"
 msgstr "猎狐犬武装边车"
 
-msgid "Foxhound knobby tires"
-msgstr "猎狐犬越野齿胎"
-
 msgid "Foxhound long-travel forks"
 msgstr "猎狐犬长行程前叉"
 
 msgid "Foxhound off-road forks"
 msgstr "猎狐犬越野前叉"
 
+msgid "Foxhound off-road tires"
+msgstr "猎狐犬越野轮胎"
+
 msgid "Foxhound road tires"
 msgstr "猎狐犬公路轮胎"
+
+msgid "Foxhound sand paddles"
+msgstr "猎狐犬沙地桨叶胎"
 
 msgid "Foxhound sidecar"
 msgstr "猎狐犬边车"
@@ -372,6 +387,21 @@ msgstr "戈比炮塔支座"
 msgid "Goby: components"
 msgstr "戈比：部件"
 
+msgid "Grip in water"
+msgstr "水中抓地力"
+
+msgid "Grip on ash"
+msgstr "灰烬抓地力"
+
+msgid "Grip on dirt"
+msgstr "土地抓地力"
+
+msgid "Grip on roads"
+msgstr "公路抓地力"
+
+msgid "Grip on sand"
+msgstr "沙地抓地力"
+
 msgid "Gunner"
 msgstr "炮手"
 
@@ -429,14 +459,14 @@ msgstr "霍格运兵舱"
 msgid "Hog: components"
 msgstr "霍格：部件"
 
-msgid "Huge paddle tires that dig into anything loose and climb over a lot, but roll hard and turn wide."
-msgstr "巨大的桨叶轮胎，能咬入任何松软地面并翻越许多障碍，但滚动阻力大，转弯半径大。"
-
 msgid "Inline-four"
 msgstr ""
 
 msgid "Kayak"
 msgstr "皮划艇"
+
+msgid "Large all-terrain tires"
+msgstr "大型全地形轮胎"
 
 msgid "Large balloon tires"
 msgstr "大型低压宽胎"
@@ -449,6 +479,9 @@ msgstr "大型越野轮胎"
 
 msgid "Large road tires"
 msgstr "大型公路轮胎"
+
+msgid "Large sand paddles"
+msgstr "大型沙地桨叶胎"
 
 msgid "Large stock propeller"
 msgstr "大型标准螺旋桨"
@@ -507,11 +540,14 @@ msgstr "瞭望位 右侧"
 msgid "Low gears: a hard pull from rest and up hills, so a weak engine moves a heavy load, but a low top speed."
 msgstr "低速挡：起步和爬坡时牵引力强，弱发动机也能拉动重载，但极限速度低。"
 
-msgid "Low-pressure tires that ride over sand and ash rather than through them, rolling a little harder."
-msgstr "低压轮胎，从沙地和灰烬上驶过而不是陷进去，滚动阻力略大。"
+msgid "Medium all-terrain tires"
+msgstr "中型全地形轮胎"
 
 msgid "Medium auxiliary generator"
 msgstr "中型辅助发电机"
+
+msgid "Medium balloon tires"
+msgstr "中型低压宽胎"
 
 msgid "Medium gearbox"
 msgstr "中型变速箱"
@@ -536,6 +572,9 @@ msgstr "中型高性能喷射"
 
 msgid "Medium road tires"
 msgstr "中型公路轮胎"
+
+msgid "Medium sand paddles"
+msgstr "中型沙地桨叶胎"
 
 msgid "Medium supercharger"
 msgstr "中型机械增压器"
@@ -678,8 +717,17 @@ msgstr "炮手 右侧"
 msgid "Right side"
 msgstr "右侧"
 
-msgid "Rolling resistance"
-msgstr "滚动阻力"
+msgid "Rolling in water"
+msgstr "水中滚动阻力"
+
+msgid "Rolling on ash"
+msgstr "灰烬滚动阻力"
+
+msgid "Rolling on roads"
+msgstr "公路滚动阻力"
+
+msgid "Rolling on sand"
+msgstr "沙地滚动阻力"
 
 msgid "Roof"
 msgstr "车顶"
@@ -735,14 +783,14 @@ msgstr "侧面"
 msgid "Six"
 msgstr ""
 
+msgid "Small all-terrain tires"
+msgstr "小型全地形轮胎"
+
 msgid "Small balloon tires"
 msgstr "小型低压宽胎"
 
 msgid "Small fast propeller"
 msgstr "小型高速螺旋桨"
-
-msgid "Small monster tires"
-msgstr "小型怪兽轮胎"
 
 msgid "Small off-road tires"
 msgstr "小型越野轮胎"
@@ -750,8 +798,14 @@ msgstr "小型越野轮胎"
 msgid "Small road tires"
 msgstr "小型公路轮胎"
 
+msgid "Small sand paddles"
+msgstr "小型沙地桨叶胎"
+
 msgid "Small stock propeller"
 msgstr "小型标准螺旋桨"
+
+msgid "Small track units"
+msgstr "小型履带单元"
 
 msgid "Small tug propeller"
 msgstr "小型拖船螺旋桨"
@@ -773,6 +827,9 @@ msgstr "尾部"
 
 msgid "Tall gears for a high top speed, but a weak pull: it wants a strong engine, and on a weak one the vehicle does not move."
 msgstr "高速挡带来高极限速度，但牵引力弱：需要强劲的发动机，弱发动机下车辆无法移动。"
+
+msgid "Tall paddles that scoop through sand like nothing else, but slip on hard floors."
+msgstr "高大的桨叶，在沙地中推进无可比拟，但在硬地上会打滑。"
 
 msgid "The engine already has one of these."
 msgstr "发动机上已经装了一个。"
@@ -801,11 +858,8 @@ msgstr "划手座 左侧"
 msgid "Thwart right"
 msgstr "划手座 右侧"
 
-msgid "Track units in place of the wheels: they hold on any ground, but they are slow, hard to turn and take 30 kW of the engine's power."
-msgstr "用履带单元代替车轮：在任何地面都能抓牢，但速度慢、难以转向，并占用发动机30 kW功率。"
-
-msgid "Tracks kit"
-msgstr "履带套件"
+msgid "Track units in place of the wheels: they hold on any ground, but they are slow, hard to turn and take part of the engine's power."
+msgstr "用履带单元代替车轮：在任何地面都能抓牢，但速度慢、难以转向，并占用发动机的部分功率。"
 
 msgid "Turning"
 msgstr "转向"

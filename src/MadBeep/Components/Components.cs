@@ -57,7 +57,7 @@ static partial class Components
         .. Own("Puma", PumaBenches, PumaRacks, PumaGunTub),
         .. Own("Mule", CoveredBed, PassengerBox, GunPlatform),
         .. Own("Hog", HalfTrackBogies, FullTrack, TroopCabin, GunDeck),
-        .. Own("Foxhound", BikeRoadTyres, KnobbyTyres, StockForks, OffRoadForks, LongForks, PassengerSidecar, GunSidecar, CargoSidecar),
+        .. Own("Foxhound", BikeRoadTyres, BikeOffRoadTyres, BikePaddleTyres, StockForks, OffRoadForks, LongForks, PassengerSidecar, GunSidecar, CargoSidecar),
         .. Own("Rickshaw", PassengerSeat, CargoBox),
         .. Own("Goby", GobyBench, GobyTrunk, GobyTurret),
         .. Own("Cod", CodBenches, CodRacks, CodGunTub),
@@ -115,19 +115,11 @@ static partial class Components
         (OffRoadSprings, "Longer travel for rough ground: the vehicle rides higher and keeps its wheels down."),
         (LongSprings, "The longest travel and the highest ride, for the roughest ground. Only the bigger vehicles take it."),
         (TransferCase, "A transfer case and shafts that drive every wheel: a better hold on loose ground and slopes."),
-        (RoadTyres, "Plain tires for roads and hard ground."),
-        (TruckTyres, "Plain tires for roads and hard ground."),
-        (BargeTyres, "Plain tires for roads and hard ground."),
-        (OffRoadTyres, "Deep tread: far better on sand, ash and mud, a little less grip on hard floors, wider turns."),
-        (OffRoadTruckTyres, "Deep tread: far better on sand, ash and mud, a little less grip on hard floors, wider turns."),
-        (OffRoadBargeTyres, "Deep tread: far better on sand, ash and mud, a little less grip on hard floors, wider turns."),
-        (MonsterTyres, "Huge paddle tires that dig into anything loose and climb over a lot, but roll hard and turn wide."),
-        (SmallBalloonTyres, "Low-pressure tires that ride over sand and ash rather than through them, rolling a little harder."),
-        (BalloonTyres, "Low-pressure tires that ride over sand and ash rather than through them, rolling a little harder."),
+        .. Typed(RoadTread, RoadTyresText), .. Typed(AllTerrainTread, AllTerrainText), .. Typed(OffRoadTread, OffRoadTyresText),
+        .. Typed(PaddleTread, PaddleText), .. Typed(BalloonTread, BalloonText), .. Typed(TrackTread, TracksText),
         (LightGearbox, StandardText), (MediumGearbox, StandardText), (HeavyGearbox, StandardText),
         (LightLowGearbox, LowText), (MediumLowGearbox, LowText), (HeavyLowGearbox, LowText),
         (LightOverdriveGearbox, OverdriveText), (MediumOverdriveGearbox, OverdriveText), (HeavyOverdriveGearbox, OverdriveText),
-        (TrackUnits, "Track units in place of the wheels: they hold on any ground, but they are slow, hard to turn and take 30 kW of the engine's power."),
         (StockScrew, "A plain propeller."),
         (LargeStockScrew, "A plain propeller."),
         (FastScrew, "A coarse pitch: faster, but the boat turns slower."),
@@ -135,6 +127,19 @@ static partial class Components
         (TugScrew, "A big, slow propeller: the boat turns faster but is slower."),
         (LargeTugScrew, "A big, slow propeller: the boat turns faster but is slower."),
     ];
+
+    const string RoadTyresText = "Plain tires for roads and hard ground.",
+        AllTerrainText = "A mild block tread: a little better on all loose ground, a little worse on roads, a little slower.",
+        OffRoadTyresText = "Deep lugs: far better on sand, ash and dirt, worse on roads, slower and turning wider.",
+        PaddleText = "Tall paddles that scoop through sand like nothing else, but slip on hard floors.",
+        BalloonText = "Fat low-pressure tires that ride over shallow water, ash and soft sand, but are slow and sluggish on hard ground.",
+        TracksText = "Track units in place of the wheels: they hold on any ground, but they are slow, hard to turn and take part of the engine's power.";
+
+    /// <summary>
+    /// Every set of tyres of a type, each with its description.
+    /// </summary>
+    static IEnumerable<(ComponentDefinition Part, string Text)> Typed(Tread tread, string text) =>
+        Running.Where(c => SetOf(c)?.Tread == tread).Select(c => (c, text));
 
     const string StandardText = "The gearbox a vehicle comes with: a fair pull and a top speed over what its stock engine makes.",
         LowText = "Low gears: a hard pull from rest and up hills, so a weak engine moves a heavy load, but a low top speed.",

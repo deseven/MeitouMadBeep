@@ -12,6 +12,7 @@ for f in sorted(files):
     src = re.sub(r'///.*', '', src)
     for m in re.finditer(r'\bName = ' + lit, src): add(m.group(1), base)
     for m in re.finditer(r'\b(?:Light|Medium|Heavy|Set|Springs|Screw|Blades|Plates|Pylon)\(\s*' + lit + r',\s*' + lit, src): add(m.group(2), base)
+    for m in re.finditer(r'\bSet\(\s*\w+,\s*\w+,\s*' + lit, src): add(m.group(1), base)
     for m in re.finditer(r'\bKit\(\s*\w+,\s*' + lit + r',\s*' + lit, src): add(m.group(2), base)
     for m in re.finditer(r'\bPylon\((?:[^()"]|' + lit + r')*,\s*' + lit + r'\)', src): add(m.group(m.lastindex), base)
     for m in re.finditer(r'\bGunner\(\s*' + lit, src): add(m.group(1), base)
@@ -28,7 +29,7 @@ for f in sorted(files):
     for m in re.finditer(r'\b\w+\(\w+Id, ' + lit + r'\)', src): add(m.group(1), base)
     for m in re.finditer(r'\bconst string Refused = ' + lit, src): add(m.group(1), base)
     for m in re.finditer(r'\bDetail\(\s*' + lit, src): add(m.group(1), base)
-    for m in re.finditer(r'\bChanged\(\s*' + lit, src): add(m.group(1), base)
+    for m in re.finditer(r'\b(?:Changed|Noted)\(\s*' + lit, src): add(m.group(1), base)
     for m in re.finditer(r'\bDescriptions => field \?\?=\s*\[(.*?)\];', src, re.S):
         for s in re.finditer(r'\(\w+, ' + lit + r'\)', m.group(1)): add(s.group(1), base)
 for t in sorted(found): print(t)

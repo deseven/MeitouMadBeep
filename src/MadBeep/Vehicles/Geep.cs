@@ -73,9 +73,7 @@ public sealed partial class MadBeepMod
             {
                 Name = "Wheels", Kind = Components.Tyres, Width = 6, Height = 6, Required = true, Stock = Components.RoadTyres,
                 Mount = new Vector3(6.3f, -3, 7.6f), Point = OnTop("geep", 6.3f, 7.6f), Box = OnTop("geep", 14.7f, 5.7f), Draws = false, Empty = SlotDefinition.NoWheels,
-                Refuses = Only(Components.RoadTyres, Components.OffRoadTyres, Components.MonsterTyres, Components.SmallBalloonTyres, Components.TrackUnits),
-                // The monster tyres 2.04 m apart instead of 1.26 m, the balloon ones 2.02 m (clear of the bumper ends at full lock); the track units, wider than the wheels, 4 cm further out.
-                Fit = (d, tyres) => LightWheels(d, tyres, "madbeep_geep_wheel_offroad.mesh", null, 10.2f, 0.4f, 10.1f),
+                Fit = (d, tyres) => Shod(d, tyres),
             },
             new SlotDefinition("cover")
             {
@@ -112,13 +110,13 @@ public sealed partial class MadBeepMod
     static WheelDefinition[] GeepWheels()
     {
         const float x = 6.3f, y = -3, z = 7.6f, radius = 3;
-        const string mesh = "madbeep_geep_wheel.mesh";
+        const string mesh = RoadTyre;
         return
         [
-            new WheelDefinition(new Vector3(x, y, z), radius) { Steers = true, Driven = true, Mesh = mesh },
-            new WheelDefinition(new Vector3(-x, y, z), radius) { Steers = true, Driven = true, Mesh = mesh, Mirrored = true },
-            new WheelDefinition(new Vector3(x, y, -z), radius) { Driven = true, Mesh = mesh },
-            new WheelDefinition(new Vector3(-x, y, -z), radius) { Driven = true, Mesh = mesh, Mirrored = true },
+            new WheelDefinition(new Vector3(x, y, z), radius) { Steers = true, Driven = true, Mesh = mesh, MeshSize = Vector2.One },
+            new WheelDefinition(new Vector3(-x, y, z), radius) { Steers = true, Driven = true, Mesh = mesh, MeshSize = Vector2.One, Mirrored = true },
+            new WheelDefinition(new Vector3(x, y, -z), radius) { Driven = true, Mesh = mesh, MeshSize = Vector2.One },
+            new WheelDefinition(new Vector3(-x, y, -z), radius) { Driven = true, Mesh = mesh, MeshSize = Vector2.One, Mirrored = true },
         ];
     }
 }

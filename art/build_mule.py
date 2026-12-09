@@ -5,11 +5,11 @@ bumper; a three-seat cab with a split windshield (empty frames, no glass); behin
     KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python build_mule.py -- <textures dir> <out dir> [--preview <png>] [--picture <png>]
 
 Drawn as the Puma is (blendkit's tiled export: the game's building textures tiled over the parts, ambient occlusion and grime in the vertex
-colours; the tyres and the seats are the mod's own rubber and leather). Writes madbeep_mule_body.mesh, madbeep_mule_wheel.mesh,
-madbeep_mule_wheel_offroad.mesh, the rear twins madbeep_mule_wheel_twin.mesh and madbeep_mule_wheel_twin_offroad.mesh, the suspensions' madbeep_mule_axles.mesh and madbeep_mule_axles_lifted.mesh, the bigger engines' madbeep_mule_engine_v8.mesh, the attachments'
+colours; the tyres and the seats are the mod's own rubber and leather). Writes madbeep_mule_body.mesh, the suspensions' madbeep_mule_axles.mesh and madbeep_mule_axles_lifted.mesh, the bigger engines' madbeep_mule_engine_v8.mesh, the attachments'
 madbeep_mule_cargo.mesh (a covered bed), madbeep_mule_bus.mesh (a windowed box of seats) and madbeep_mule_turrets.mesh (a fortified,
 stepped platform of three turret pedestals), the armour's madbeep_mule_armour_scrap.mesh and madbeep_mule_armour_plates.mesh (armourkit's
-tiers), and madbeep_mule.material.
+tiers), and madbeep_mule.material. The game draws the tyres with build_tyres.py's shared models: the stock wheels (the front ones and
+the rear twins) are built here only for the picture and the preview.
 
 Geometry is drawn in the game's vehicle space (units of 10 cm; x across, -x the driver's side, y up, z forward), its length centred on the
 origin (the physics box's middle): the box is 24 by 10 by 78, the wheels at rest at (+-WHEEL_X, -3, FRONT_Z) and, twins, (+-REAR_X, -3, REAR_Z)
@@ -574,23 +574,12 @@ def build_armour(m, tier):
 
 # --- the wheels ---------------------------------------------------------------------------------------------------------------------------
 
-def build_wheel(m, offroad, width=WHEEL_WIDTH, dx=0.0, tag="", faces=(-1, 1)):
-    """One wheel centred on the origin (dx along its axle from it), its axle along x: a truck's tyre with ribs round it, or a knobby off-road
-    one with chevron lugs; a dished steel disc painted red long ago, a ring of holes in it, a hub with its studs, on each of its faces."""
-    core = WHEEL_RADIUS - (0.55 if offroad else 0.05)
-    parts = [cylinder(f"tyre{tag}", (dx, 0, 0), core, width, m["rubber"], axis="x", segments=36, bevel=0.7)]
-    if offroad:
-        reach = width / 2 - 0.1
-        for i in range(22):
-            for row, side in enumerate((-1, 1)):
-                a = 2 * math.pi * (i + 0.5 * row) / 22
-                lug = box(f"lug{tag}{i}_{row}", (min(0, side * reach), -0.6, -0.6), (max(0, side * reach), 0.6, 0.6), m["rubber"], 0.15)
-                lug.location = B((dx, math.cos(a) * core, math.sin(a) * core))
-                lug.rotation_euler = (-a, math.radians(12 * side), 0)
-                parts.append(lug)
-    else:
-        for x in (-0.22 * width, 0.22 * width):
-            parts.append(torus(f"groove{tag}{x}", (dx + x, 0, 0), WHEEL_RADIUS - 0.02, 0.14, m["dark"], axis="x", segments=36))
+def build_wheel(m, width=WHEEL_WIDTH, dx=0.0, tag="", faces=(-1, 1)):
+    """One wheel centred on the origin (dx along its axle from it), its axle along x: a truck's tyre with ribs round it; a dished steel disc
+    painted red long ago, a ring of holes in it, a hub with its studs, on each of its faces."""
+    parts = [cylinder(f"tyre{tag}", (dx, 0, 0), WHEEL_RADIUS - 0.05, width, m["rubber"], axis="x", segments=36, bevel=0.7)]
+    for x in (-0.22 * width, 0.22 * width):
+        parts.append(torus(f"groove{tag}{x}", (dx + x, 0, 0), WHEEL_RADIUS - 0.02, 0.14, m["dark"], axis="x", segments=36))
     for side in faces:
         x = dx + side * (width / 2 - 0.15)
         parts.append(torus(f"rim{tag}{side}", (x, 0, 0), 3.0, 0.3, m["patch"], axis="x", segments=28))
@@ -606,11 +595,11 @@ def build_wheel(m, offroad, width=WHEEL_WIDTH, dx=0.0, tag="", faces=(-1, 1)):
     return parts
 
 
-def build_twin(m, offroad):
+def build_twin(m):
     """A rear pair on one hub, centred on the origin: two narrower tyres side by side, each showing its disc on its outer face, and the
     axle's end between them."""
     off = (TWIN_WIDTH + TWIN_GAP) / 2
-    parts = build_wheel(m, offroad, TWIN_WIDTH, -off, "a", faces=(-1,)) + build_wheel(m, offroad, TWIN_WIDTH, off, "b", faces=(1,))
+    parts = build_wheel(m, TWIN_WIDTH, -off, "a", faces=(-1,)) + build_wheel(m, TWIN_WIDTH, off, "b", faces=(1,))
     parts.append(cylinder("spacer", (0, 0, 0), 2.2, TWIN_GAP + 1.4, m["dark"], axis="x", segments=20, bevel=0.1))
     return parts
 
@@ -710,14 +699,10 @@ def main():
     body = join("body", build_body(m))
     bake_vertex_ao(body)
     used = export_tiled(body, prefix, os.path.join(OUT_DIR, "madbeep_mule_body.mesh"), grime)
-    wheels = {}
-    for name, build in (("madbeep_mule_wheel", lambda: build_wheel(m, False)), ("madbeep_mule_wheel_offroad", lambda: build_wheel(m, True)),
-                        ("madbeep_mule_wheel_twin", lambda: build_twin(m, False)),
-                        ("madbeep_mule_wheel_twin_offroad", lambda: build_twin(m, True))):
-        wheel = join(name, build())
-        bake_vertex_ao(wheel)
-        used += export_tiled(wheel, prefix, os.path.join(OUT_DIR, name + ".mesh"))
-        wheels[name] = wheel
+    # Not exported: the game draws build_tyres.py's tyres; these are the picture's and the preview's.
+    wheel, twin = join("wheel", build_wheel(m)), join("wheel_twin", build_twin(m))
+    for ob in (wheel, twin):
+        bake_vertex_ao(ob)
     extras = {}
     for name, build in (("madbeep_mule_axles", lambda m: build_axles(m, False)), ("madbeep_mule_axles_lifted", lambda m: build_axles(m, True)),
                         ("madbeep_mule_cargo", build_cargo), ("madbeep_mule_bus", build_bus), ("madbeep_mule_turrets", build_turrets),
@@ -732,30 +717,27 @@ def main():
 
     if PICTURE:
         picture([body, extras["madbeep_mule_axles"]], PICTURE,
-                [place(wheels["madbeep_mule_wheel"], (x, -3.0, FRONT_Z)) for x in (-WHEEL_X, WHEEL_X)]
-                + [place(wheels["madbeep_mule_wheel_twin"], (x, -3.0, REAR_Z)) for x in (-REAR_X, REAR_X)],
+                [place(wheel, (x, -3.0, FRONT_Z)) for x in (-WHEEL_X, WHEEL_X)]
+                + [place(twin, (x, -3.0, REAR_Z)) for x in (-REAR_X, REAR_X)],
                 beneath=[suspension_frame([(FRONT_Z, WHEEL_X - WHEEL_WIDTH / 2, -3.0), (REAR_Z, REAR_X - TWIN_WIDTH - TWIN_GAP / 2, -3.0)])])
 
     if PREVIEW:
-        # One preview per attachment (none, cargo, passengers, turrets) on the stock wheels, the bare one lifted on the off-road wheels, and one
-        # per armour tier (the scrap plates with the covered bed, the armour plates with the turrets and a V8).
+        # One preview per attachment (none, cargo, passengers, turrets), the bare one lifted with a V8, and one per armour tier (the scrap
+        # plates with the covered bed, the armour plates with the turrets and a V8).
         show_tints(m)
         render_setup()
-        stock, offroad = wheels["madbeep_mule_wheel"], wheels["madbeep_mule_wheel_offroad"]
-        twins = {stock: wheels["madbeep_mule_wheel_twin"], offroad: wheels["madbeep_mule_wheel_twin_offroad"]}
-        for label, shown, wheel, lifted in (("", None, stock, False), ("-cargo", "madbeep_mule_cargo", stock, False),
-                                            ("-bus", "madbeep_mule_bus", stock, False), ("-turrets", "madbeep_mule_turrets", stock, False),
-                                            ("-offroad", "madbeep_mule_engine_v8", offroad, True),
-                                            ("-scrap", ("madbeep_mule_armour_scrap", "madbeep_mule_cargo"), stock, False),
-                                            ("-plates", ("madbeep_mule_armour_plates", "madbeep_mule_turrets", "madbeep_mule_engine_v8"), stock, False)):
-            for ob in [*wheels.values(), *extras.values()]:
+        for label, shown, lifted in (("", None, False), ("-cargo", "madbeep_mule_cargo", False), ("-bus", "madbeep_mule_bus", False),
+                                     ("-turrets", "madbeep_mule_turrets", False), ("-lifted", "madbeep_mule_engine_v8", True),
+                                     ("-scrap", ("madbeep_mule_armour_scrap", "madbeep_mule_cargo"), False),
+                                     ("-plates", ("madbeep_mule_armour_plates", "madbeep_mule_turrets", "madbeep_mule_engine_v8"), False)):
+            for ob in [wheel, twin, *extras.values()]:
                 ob.hide_render = True
             axles = extras["madbeep_mule_axles_lifted" if lifted else "madbeep_mule_axles"]
             axles.hide_render = False
             for name in ((shown,) if isinstance(shown, str) else shown or ()):
                 extras[name].hide_render = False
             copies = ([place(wheel, (x, -3.0, FRONT_Z)) for x in (-WHEEL_X, WHEEL_X)]
-                      + [place(twins[wheel], (x, -3.0, REAR_Z)) for x in (-REAR_X, REAR_X)])
+                      + [place(twin, (x, -3.0, REAR_Z)) for x in (-REAR_X, REAR_X)])
             for c in copies:
                 c.hide_render = False
                 if c.location.x > 0:   # game -x: the left side, mirrored as the game draws it

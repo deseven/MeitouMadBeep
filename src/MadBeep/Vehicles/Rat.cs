@@ -46,7 +46,7 @@ public sealed partial class MadBeepMod
 
     /// <summary>
     /// The Rat's slots: its engine (the light bay; each light engine shows as its own mesh behind the bay, all breathing out of
-    /// the two-strokes' expansion chambers), its springs and its tyres (the off-road ones as its paddle wheels), all three needed, a place for an
+    /// the two-strokes' expansion chambers), its springs and its tyres (any but the track units), all three needed, a place for an
     /// AWD kit (without one only the rear wheels are driven), the bay behind the seats (its floor at y -2, z -1.5 to
     /// -14.4): a second row of two seats (their cushions' middles at z -8; -x is the vehicle's right), a trunk (the game's chest
     /// across it) or the crossbow turret on an armoured housing over the engine with its gunner's seat in the bay; and scrap armour.
@@ -73,8 +73,8 @@ public sealed partial class MadBeepMod
             {
                 Name = "Wheels", Kind = Components.Tyres, Width = 6, Height = 6, Required = true, Stock = Components.RoadTyres,
                 Mount = new Vector3(9.4f, -2.8f, -16), Point = OnTop("rat", 9.4f, -16), Box = OnTop("rat", 23, -18.6f), Draws = false, Empty = SlotDefinition.NoWheels,
-                Refuses = Only(Components.RoadTyres, Components.OffRoadTyres),
-                Fit = (d, tyres) => LightWheels(d, tyres, "madbeep_rat_wheel_paddle.mesh", "madbeep_rat_wheel_rear_paddle.mesh", 11.6f, 0.3f),
+                Refuses = Not(Components.TrackUnits),
+                Fit = (d, tyres) => Shod(d, tyres),
             },
             new SlotDefinition("drive")
             {
@@ -115,8 +115,8 @@ public sealed partial class MadBeepMod
     {
         // The mounts a radius over the same line, so the frame sits level on wheels of two sizes.
         const float frontX = 7.6f, rearX = 9.4f, z = 16, ground = -7;
-        var front = new WheelDefinition(Vector3.Zero, 3.3f) { Width = 2.4f, Steers = true, Mesh = "madbeep_rat_wheel.mesh" };
-        var rear = new WheelDefinition(Vector3.Zero, 4.2f) { Width = 3.4f, Driven = true, Mesh = "madbeep_rat_wheel_rear.mesh" };
+        var front = new WheelDefinition(Vector3.Zero, 3.3f) { Width = 2.4f, Steers = true, Mesh = RoadTyre, MeshSize = Vector2.One };
+        var rear = new WheelDefinition(Vector3.Zero, 4.2f) { Width = 3.4f, Driven = true, Mesh = RoadTyre, MeshSize = Vector2.One };
         return
         [
             front with { Mount = new Vector3(frontX, ground + front.Radius, z) },

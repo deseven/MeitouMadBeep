@@ -8,11 +8,10 @@ flat ones laid fore and aft, the four and the thumper set across) with an expans
 
 Drawn as the Geep is (blendkit's tiled export): the game's building textures and their normal maps tiled over the parts, ambient occlusion
 and grime in the vertex colours; the seats' leather and the tyres are the mod's own textures (art/textures), with normal maps made from them.
-Writes madbeep_rat_body.mesh, the engines' madbeep_rat_engine_<id>.mesh (ENGINES; exactly one is shown on the body), the wheels'
-madbeep_rat_wheel.mesh (front) and madbeep_rat_wheel_rear.mesh and the sand tyres' madbeep_rat_wheel_paddle.mesh and
-madbeep_rat_wheel_rear_paddle.mesh, the attachments' madbeep_rat_seats.mesh (the second row) and madbeep_rat_gunmount.mesh
+Writes madbeep_rat_body.mesh, the engines' madbeep_rat_engine_<id>.mesh (ENGINES; exactly one is shown on the body), the attachments' madbeep_rat_seats.mesh (the second row) and madbeep_rat_gunmount.mesh
 (the gunner's seat in the bay and the armoured housing over the engine, the turret's foot), the scrap plates' madbeep_rat_armour_scrap.mesh
-(made with armourkit) and madbeep_rat.material. --preview renders it (EEVEE, the tints shown) from four sides, the cockpit with seated
+(made with armourkit) and madbeep_rat.material. The game draws the tyres with build_tyres.py's shared models: the stock wheels are built
+here only for the picture and the preview. --preview renders it (EEVEE, the tints shown) from four sides, the cockpit with seated
 dummies, the engine, each attachment and the scrap plates (-scrap).
 
 Geometry is in the game's vehicle space (units of 10 cm; x across, y up, z forward, origin at the physics box's middle): the box is 18 by 6
@@ -786,36 +785,15 @@ def wheel_centre(add, m, rim, face, back):
     add(cylinder("cap_back", (back - 0.1, 0, 0), 0.6 * k, 0.4, m["dark"], axis="x", segments=8, bevel=0.08))
 
 
-def build_wheel(m, rear, paddle):
-    """One wheel centred on the origin, its axle along x, drawn as the +x one (its nuts and, at the rear, its deep dish outward). Stock: a
-    tyre with staggered rows of knobs (two on the narrow front one, three on the fat rear one). The sand tyres (paddle): at the front a
-    smooth tyre with three ribs round it, at the rear a smooth carcass with ten cupped paddles across it."""
+def build_wheel(m, rear):
+    """One wheel centred on the origin, its axle along x, drawn as the +x one (its nuts and, at the rear, its deep dish outward): a tyre
+    with staggered rows of knobs (two on the narrow front one, three on the fat rear one)."""
     radius, width, rim = (REAR_RADIUS, REAR_WIDTH, REAR_RIM) if rear else (FRONT_RADIUS, FRONT_WIDTH, FRONT_RIM)
-    h = width / 2
     parts = []
     add = parts.append
-    if not paddle:
-        add(lathe("tyre", tyre_profile(width, radius - 0.3, rim), m["rubber"], segments=28))
-        blocks(add, "knob", m["rubber"], "x", (0, 0, 0), radius - 0.42, radius, 18 if rear else 16, knob_rows(width, 3 if rear else 2),
-               0.105 if rear else 0.12)
-    elif not rear:
-        add(lathe("tyre", tyre_profile(width, radius - 0.22, rim), m["rubber_smooth"], segments=28))
-        for i, x in enumerate((-0.65, 0.0, 0.65)):
-            add(lathe(f"rib{i}", [(radius - 0.3, x - 0.2), (radius, x - 0.09), (radius, x + 0.09), (radius - 0.3, x + 0.2)], m["rubber_smooth"],
-                      segments=28))
-    else:
-        carcass = radius - 0.8
-        add(lathe("tyre", tyre_profile(width, carcass, rim), m["rubber_smooth"], segments=28))
-        for i in range(10):
-            a = 2 * math.pi * i / 10
-            # Each paddle is two halves meeting in the tyre's middle, their outer ends swept round: a cup that throws the sand back.
-            for k, (ha, hb) in enumerate(((-h + 0.05, 0.0), (0.0, h - 0.05))):
-                pts = []
-                for hh in (ha, hb):
-                    sweep = 0.0 if hh == 0.0 else 0.14
-                    pts += [spin_point("x", (0, 0, 0), hh, carcass - 0.1, a + sweep + d) for d in (-0.1, 0.1)]
-                    pts += [spin_point("x", (0, 0, 0), hh, radius, a + sweep + d) for d in (0.02, 0.07)]
-                add(hull(f"paddle{i}_{k}", pts, m["rubber_smooth"], 0.03))
+    add(lathe("tyre", tyre_profile(width, radius - 0.3, rim), m["rubber"], segments=28))
+    blocks(add, "knob", m["rubber"], "x", (0, 0, 0), radius - 0.42, radius, 18 if rear else 16, knob_rows(width, 3 if rear else 2),
+           0.105 if rear else 0.12)
     add(lathe("rim", rim_profile(width, rim, 0.5 if rear else None), m["rim"], segments=20))
     if rear:
         wheel_centre(add, m, rim, -0.5, -1.0)
@@ -871,8 +849,7 @@ def dummy(n, at, mat):
 
 def render_preview(path, groups):
     """EEVEE renders, the tints shown: the stock buggy (the single, stock tyres) from the front and rear three-quarter, the side, the top,
-    the front and the back, the cockpit with seated dummies, each engine (and from above), the six with the sand tyres, each attachment,
-    and the scrap plates."""
+    the front and the back, the cockpit with seated dummies, each engine (and from above), each attachment and the scrap plates."""
     scene = bpy.context.scene
     scene.render.engine = "BLENDER_EEVEE"
     scene.render.resolution_x, scene.render.resolution_y = 1400, 950
@@ -904,7 +881,6 @@ def render_preview(path, groups):
         ("-dash", (2, 9, -6), (-2, 2, 12), 28, stock),
         *((f"-engine-{name}", *engine_view, base + g[name]) for name in ENGINES),
         *((f"-engine-{name}-top", (-14, 26, -30), (0, 3, -17), 60, [g["body"]] + g[name]) for name in ENGINES),
-        ("-paddles", (-40, 24, -48), (0, 1, -2), 40, [g["body"]] + g["paddles"] + g["six"]),
         ("-under", (-36, -4.5, 36), (0, -3, 4), 40, stock),
         ("-seats", (-30, 22, -34), (0, 2, -6), 40, stock + g["seats"] + riders + g["rear_riders"]),
         ("-gunmount", (-30, 22, -40), (0, 3, -10), 40, base + g["thumper"] + g["gunmount"] + g["gunner"]),
@@ -951,7 +927,6 @@ def main():
         "rope": tiled_material("Rope", "Tiling_Cloth_diffuse.dds", 3, "Tiling_Cloth_normal.dds", rough=0.9, tint=(0.62, 0.56, 0.46)),
         "wood": tiled_material("Wood", "Tiling_Cloth_diffuse.dds", 6, "Tiling_Cloth_normal.dds", rough=0.85, tint=(0.62, 0.45, 0.3)),
         "rubber": tiled_material("Rubber", "rubber.png", 5, own=True, rough=0.95, tint=(0.7, 0.7, 0.7)),
-        "rubber_smooth": tiled_material("Sand", "basicGate.dds", 6, "basicGate_n.dds", rough=0.95, tint=(0.2, 0.2, 0.2)),
         "rubber_flat": tiled_material("Hose", gate[0], 6, gate[1], rough=0.9, tint=(0.16, 0.16, 0.16)),
         "leather": tiled_material("Leather", "leather.png", 6, own=True, rough=0.8),
         "leather_dark": tiled_material("Strap", "Tiling_Cloth_diffuse.dds", 4, "Tiling_Cloth_normal.dds", rough=0.85, tint=(0.3, 0.24, 0.2)),
@@ -972,37 +947,39 @@ def main():
     builds = {"rattler": build_single, "twin2": build_twin, "flattwin": lambda m: build_flat(m, "flattwin"), "thumper": build_thumper,
               "four": build_four, "flat4": lambda m: build_flat(m, "flat4"), "six": lambda m: build_flat(m, "six")}
     engines = {name: write(name, builds[name](m), f"madbeep_rat_engine_{name}.mesh", grime) for name in ENGINES}
-    wheels = {(rear, paddle): write(f"wheel{rear}{paddle}", build_wheel(m, rear, paddle),
-                                    f"madbeep_rat_wheel{'_rear' if rear else ''}{'_paddle' if paddle else ''}.mesh")
-              for rear in (False, True) for paddle in (False, True)}
+    # Not exported: the game draws build_tyres.py's tyres; these are the picture's and the preview's.
+    wheels = {}
+    for rear in (False, True):
+        wheels[rear] = join(f"wheel{rear}", build_wheel(m, rear))
+        bake_vertex_ao(wheels[rear])
     seats = write("seats", build_seats(m), "madbeep_rat_seats.mesh", grime)
     gunmount = write("gunmount", build_gunmount(m), "madbeep_rat_gunmount.mesh", grime)
     armour = write("armour_scrap", build_armour_scrap(m), "madbeep_rat_armour_scrap.mesh", grime)
     write_tiled_materials(os.path.join(OUT_DIR, "madbeep_rat.material"), prefix, used, OUT_DIR)
 
-    def four(paddle):
+    def four():
         out = []
         for rear, x, y, z in ((False, FRONT_X, FRONT_Y, WHEEL_Z), (True, REAR_X, REAR_Y, -WHEEL_Z)):
-            out.append(placed(wheels[(rear, paddle)], (x, y, z)))
-            left = placed(wheels[(rear, paddle)], (-x, y, z))
+            out.append(placed(wheels[rear], (x, y, z)))
+            left = placed(wheels[rear], (-x, y, z))
             left.rotation_euler = (0, 0, math.pi)
             out.append(left)
         return out
 
     if PICTURE:
-        picture([body, engines["twin2"]], PICTURE, four(False),
+        picture([body, engines["twin2"]], PICTURE, four(),
                 beneath=[suspension_frame([(WHEEL_Z, FRONT_X - FRONT_WIDTH / 2, FRONT_Y), (-WHEEL_Z, REAR_X - REAR_WIDTH / 2, REAR_Y)])])
 
     if PREVIEW:
         show_tints(m)
-        stock_wheels, paddle_wheels = four(False), four(True)
+        stock_wheels = four()
         for ob in wheels.values():
             bpy.data.objects.remove(ob)
         grey = bpy.data.materials.new("dummy")
         grey.diffuse_color = (0.5, 0.55, 0.6, 1)
         seat_point = lambda x, z: (x, -4.5, z - 1.5)
         groups = {
-            "body": body, "wheels": stock_wheels, "paddles": paddle_wheels,
+            "body": body, "wheels": stock_wheels,
             **{name: [ob] for name, ob in engines.items()},
             "riders": [dummy(i, seat_point(x, SEAT_Z), grey) for i, x in enumerate(SEATS)],
             "seats": [seats],

@@ -82,9 +82,7 @@ public sealed partial class MadBeepMod
             {
                 Name = "Wheels", Kind = Components.Tyres, Width = 6, Height = 6, Required = true, Stock = Components.RoadTyres,
                 Mount = new Vector3(8.7f, -3, -12.75f), Point = OnTop("puma", 8.7f, -12.8f), Box = OnTop("puma", 22, -13.9f), Draws = false, Empty = SlotDefinition.NoWheels,
-                Refuses = Only(Components.RoadTyres, Components.OffRoadTyres, Components.TrackUnits),
-                // The track units, a little wider than its tyres, 2 cm further out.
-                Fit = (d, tyres) => LightWheels(d, tyres, "madbeep_puma_wheel_offroad.mesh", null, 12, 0.2f),
+                Fit = (d, tyres) => Shod(d, tyres),
             },
             new SlotDefinition("drive")
             {
@@ -129,7 +127,7 @@ public sealed partial class MadBeepMod
     static WheelDefinition[] PumaWheels()
     {
         const float frontX = 7.8f, rearX = 8.7f, front = 15.25f, rear = -12.75f, radius = 3.6f, travel = 2 / 0.6f;
-        var wheel = new WheelDefinition(Vector3.Zero, radius) { Travel = travel, Width = 2.6f, Mesh = "madbeep_puma_wheel.mesh" };
+        var wheel = new WheelDefinition(Vector3.Zero, radius) { Travel = travel, Width = 2.6f, Mesh = RoadTyre, MeshSize = Vector2.One };
         float y = PumaRest + (1 - wheel.Rest) * travel;
         return
         [

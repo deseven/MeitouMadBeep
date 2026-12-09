@@ -15,6 +15,9 @@ msgstr "Крупный шаг: быстрее, но лодка поворачи�
 msgid "A dynamo run off the engine. It costs power and weight and does nothing yet."
 msgstr "Динамо-машина с приводом от двигателя. Отнимает мощность и вес, а пользы пока никакой."
 
+msgid "A mild block tread: a little better on all loose ground, a little worse on roads, a little slower."
+msgstr "Мягкий блочный протектор: чуть лучше на любом рыхлом грунте, чуть хуже на дорогах, чуть медленнее."
+
 msgid "A plain propeller."
 msgstr "Обычный винт."
 
@@ -89,6 +92,9 @@ msgstr "Скамья в центре"
 
 msgid "Bench right"
 msgstr "Скамья справа"
+
+msgid "Better grip on all terrain"
+msgstr "Лучше сцепление на любой местности"
 
 msgid "Bolted steel panels over the vital parts: 50% more health, and it takes a harder crash."
 msgstr "Стальные листы на болтах поверх важных узлов: на 50% больше здоровья, и выдерживает более сильные удары."
@@ -183,8 +189,8 @@ msgstr "Стойкость к столкновениям"
 msgid "Cylinders bored out with bigger pistons: more power and a lighter block, but the vehicle has less health. An engine takes one."
 msgstr "Расточенные цилиндры с поршнями побольше: больше мощности и легче блок, но у машины меньше прочности. На двигатель — один."
 
-msgid "Deep tread: far better on sand, ash and mud, a little less grip on hard floors, wider turns."
-msgstr "Глубокий протектор: намного лучше на песке, пепле и грязи, чуть хуже сцепление на твёрдом, шире повороты."
+msgid "Deep lugs: far better on sand, ash and dirt, worse on roads, slower and turning wider."
+msgstr "Глубокие грунтозацепы: намного лучше на песке, пепле и грунте, хуже на дорогах, медленнее и шире повороты."
 
 msgid "Dogfish"
 msgstr "Догфиш"
@@ -209,6 +215,9 @@ msgstr "Догфиш: детали"
 
 msgid "AWD"
 msgstr "Полный привод"
+
+msgid "Drag at speed"
+msgstr "Сопротивление на скорости"
 
 msgid "Driver"
 msgstr "Водитель"
@@ -251,6 +260,9 @@ msgstr "Двигатели: лёгкие"
 
 msgid "Engines: medium"
 msgstr "Двигатели: средние"
+
+msgid "Fat low-pressure tires that ride over shallow water, ash and soft sand, but are slow and sluggish on hard ground."
+msgstr "Широкие шины низкого давления идут по мелководью, пеплу и мягкому песку, но на твёрдом грунте медленные и вялые."
 
 msgid "Firefly"
 msgstr "Файрфлай"
@@ -300,17 +312,20 @@ msgstr "Грузовая коляска Фоксхаунда"
 msgid "Foxhound gun sidecar"
 msgstr "Коляска Фоксхаунда с арбалетом"
 
-msgid "Foxhound knobby tires"
-msgstr "Шипованные шины Фоксхаунда"
-
 msgid "Foxhound long-travel forks"
 msgstr "Длинноходная вилка Фоксхаунда"
 
 msgid "Foxhound off-road forks"
 msgstr "Внедорожная вилка Фоксхаунда"
 
+msgid "Foxhound off-road tires"
+msgstr "Внедорожные шины Фоксхаунда"
+
 msgid "Foxhound road tires"
 msgstr "Дорожные шины Фоксхаунда"
+
+msgid "Foxhound sand paddles"
+msgstr "Лопастные шины Фоксхаунда"
 
 msgid "Foxhound sidecar"
 msgstr "Коляска Фоксхаунда"
@@ -372,6 +387,21 @@ msgstr "Турельная установка Гоби"
 msgid "Goby: components"
 msgstr "Гоби: детали"
 
+msgid "Grip in water"
+msgstr "Сцепление в воде"
+
+msgid "Grip on ash"
+msgstr "Сцепление на пепле"
+
+msgid "Grip on dirt"
+msgstr "Сцепление на грунте"
+
+msgid "Grip on roads"
+msgstr "Сцепление на дорогах"
+
+msgid "Grip on sand"
+msgstr "Сцепление на песке"
+
 msgid "Gunner"
 msgstr "Стрелок"
 
@@ -429,14 +459,14 @@ msgstr "Десантная кабина Хога"
 msgid "Hog: components"
 msgstr "Хог: детали"
 
-msgid "Huge paddle tires that dig into anything loose and climb over a lot, but roll hard and turn wide."
-msgstr "Огромные лопастные шины: вгрызаются во всё рыхлое и много где пролезут, но катятся тяжело и поворачивают широко."
-
 msgid "Inline-four"
 msgstr ""
 
 msgid "Kayak"
 msgstr "Каяк"
+
+msgid "Large all-terrain tires"
+msgstr "Большие универсальные шины"
 
 msgid "Large balloon tires"
 msgstr "Большие шины низкого давления"
@@ -449,6 +479,9 @@ msgstr "Большие внедорожные шины"
 
 msgid "Large road tires"
 msgstr "Большие дорожные шины"
+
+msgid "Large sand paddles"
+msgstr "Большие лопастные шины"
 
 msgid "Large stock propeller"
 msgstr "Большой штатный винт"
@@ -507,11 +540,14 @@ msgstr "Наблюдатель справа"
 msgid "Low gears: a hard pull from rest and up hills, so a weak engine moves a heavy load, but a low top speed."
 msgstr "Короткие передачи: сильная тяга с места и в гору, так что и слабый двигатель везёт тяжёлый груз, но предел скорости низкий."
 
-msgid "Low-pressure tires that ride over sand and ash rather than through them, rolling a little harder."
-msgstr "Шины низкого давления идут по песку и пеплу, а не вязнут в них, но катятся чуть тяжелее."
+msgid "Medium all-terrain tires"
+msgstr "Средние универсальные шины"
 
 msgid "Medium auxiliary generator"
 msgstr "Средний вспомогательный генератор"
+
+msgid "Medium balloon tires"
+msgstr "Средние шины низкого давления"
 
 msgid "Medium gearbox"
 msgstr "Средняя коробка передач"
@@ -536,6 +572,9 @@ msgstr "Форсированный впрыск (средний)"
 
 msgid "Medium road tires"
 msgstr "Средние дорожные шины"
+
+msgid "Medium sand paddles"
+msgstr "Средние лопастные шины"
 
 msgid "Medium supercharger"
 msgstr "Средний нагнетатель"
@@ -678,8 +717,17 @@ msgstr "Стрелок справа"
 msgid "Right side"
 msgstr "Правый борт"
 
-msgid "Rolling resistance"
-msgstr "Сопротивление качению"
+msgid "Rolling in water"
+msgstr "Качение в воде"
+
+msgid "Rolling on ash"
+msgstr "Качение по пеплу"
+
+msgid "Rolling on roads"
+msgstr "Качение по дорогам"
+
+msgid "Rolling on sand"
+msgstr "Качение по песку"
 
 msgid "Roof"
 msgstr "Крыша"
@@ -735,14 +783,14 @@ msgstr "Борт"
 msgid "Six"
 msgstr ""
 
+msgid "Small all-terrain tires"
+msgstr "Малые универсальные шины"
+
 msgid "Small balloon tires"
 msgstr "Малые шины низкого давления"
 
 msgid "Small fast propeller"
 msgstr "Малый быстрый винт"
-
-msgid "Small monster tires"
-msgstr "Малые монстр-шины"
 
 msgid "Small off-road tires"
 msgstr "Малые внедорожные шины"
@@ -750,8 +798,14 @@ msgstr "Малые внедорожные шины"
 msgid "Small road tires"
 msgstr "Малые дорожные шины"
 
+msgid "Small sand paddles"
+msgstr "Малые лопастные шины"
+
 msgid "Small stock propeller"
 msgstr "Малый штатный винт"
+
+msgid "Small track units"
+msgstr "Малые гусеничные модули"
 
 msgid "Small tug propeller"
 msgstr "Малый буксирный винт"
@@ -773,6 +827,9 @@ msgstr "Хвост"
 
 msgid "Tall gears for a high top speed, but a weak pull: it wants a strong engine, and on a weak one the vehicle does not move."
 msgstr "Длинные передачи для высокого предела скорости, но тяга слабая: нужен сильный двигатель, со слабым машина не сдвинется."
+
+msgid "Tall paddles that scoop through sand like nothing else, but slip on hard floors."
+msgstr "Высокие лопасти загребают песок как ничто другое, но скользят на твёрдом."
 
 msgid "The engine already has one of these."
 msgstr "На двигателе уже есть такой."
@@ -801,11 +858,8 @@ msgstr "Банка слева"
 msgid "Thwart right"
 msgstr "Банка справа"
 
-msgid "Track units in place of the wheels: they hold on any ground, but they are slow, hard to turn and take 30 kW of the engine's power."
-msgstr "Гусеничные модули вместо колёс: держат на любом грунте, но медленные, плохо поворачивают и отнимают 30 кВт мощности двигателя."
-
-msgid "Tracks kit"
-msgstr "Гусеничный комплект"
+msgid "Track units in place of the wheels: they hold on any ground, but they are slow, hard to turn and take part of the engine's power."
+msgstr "Гусеничные модули вместо колёс: держат на любом грунте, но медленные, плохо поворачивают и отнимают часть мощности двигателя."
 
 msgid "Turning"
 msgstr "Поворот"

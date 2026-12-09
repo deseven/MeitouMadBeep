@@ -66,7 +66,7 @@ public sealed partial class MadBeepMod
         // The mount over the axle's place at rest by what the stock travel drops it.
         var wheel = new WheelDefinition(new Vector3(0, ground + radius + (1 - rest) * travel * 0.6f, 0), radius)
         {
-            Width = 1.3f, Travel = travel, Rest = rest, Frequency = 2, Damping = 0.5f, Mesh = "madbeep_foxhound_wheel.mesh",
+            Width = 1.3f, Travel = travel, Rest = rest, Frequency = 2, Damping = 0.5f, Mesh = RoadTyre, MeshSize = Vector2.One,
         };
         return
         [
@@ -117,7 +117,7 @@ public sealed partial class MadBeepMod
             {
                 Name = "Wheels", Kind = Components.Tyres, Width = 4, Height = 2, Required = true, Stock = Components.BikeRoadTyres,
                 Mount = new Vector3(0, -3, FoxhoundRear), Point = OnTop("foxhound", 0, -8), Box = OnTop("foxhound", 9.6f, -8.5f), Draws = false, Empty = SlotDefinition.NoWheels,
-                Fit = (d, tyres) => tyres.Mesh is not { } mesh ? d : d with { Wheels = [.. d.Wheels.Select(w => w with { Mesh = mesh })] },
+                Fit = (d, tyres) => Shod(d, tyres),
             },
             new SlotDefinition("sidecar")
             {

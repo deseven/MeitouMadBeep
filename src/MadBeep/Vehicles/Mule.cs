@@ -91,12 +91,9 @@ public sealed partial class MadBeepMod
                 kit => [new(kit.Id == Components.StockSprings.Id ? "madbeep_mule_axles.mesh" : "madbeep_mule_axles_lifted.mesh")]),
             new SlotDefinition("tyres")
             {
-                Name = "Wheels", Kind = Components.Tyres, Width = 8, Height = 8, Required = true, Stock = Components.TruckTyres,
+                Name = "Wheels", Kind = Components.Tyres, Width = 8, Height = 8, Required = true, Stock = Components.MediumRoadTyres,
                 Mount = new Vector3(8.9f, -3, -18), Point = OnTop("mule", 8.9f, -18), Box = OnTop("mule", 32.9f, -20), Draws = false, Empty = SlotDefinition.NoWheels,
-                Fit = (d, tyres) => tyres.Id != Components.OffRoadTruckTyres.Id ? d : d with
-                {
-                    Wheels = [.. d.Wheels.Select(w => w with { Mesh = w.Steers ? "madbeep_mule_wheel_offroad.mesh" : "madbeep_mule_wheel_twin_offroad.mesh" })],
-                },
+                Fit = (d, tyres) => Shod(d, tyres, twin: w => !w.Steers),
             },
             new SlotDefinition("drive")
             {
@@ -137,21 +134,21 @@ public sealed partial class MadBeepMod
     const float MuleRest = -3;
 
     /// <summary>
-    /// The Mule's wheels resting at (+-10, -3, 25) and, twins on one hub drawn as one wheel 0.61 m wide, (+-8.9, -3, -18) under the drawn axles (its suspension's slot sets their
+    /// The Mule's wheels resting at (+-10, -3, 25) and, twins on one hub 0.61 m wide (drawn with the twin models), (+-8.9, -3, -18) under the drawn axles (its suspension's slot sets their
     /// mounts over that by their travel), radius 5: the rear ones driven (an AWD kit drives all), the front ones steering, the
     /// left ones mirrored. Their travel is the off-road springs' (the stock ones have 0.6 of it: 2.5).
     /// </summary>
     static WheelDefinition[] MuleWheels()
     {
         const float x = 10, rearX = 8.9f, front = 25, rear = -18, radius = 5, travel = 2.5f / 0.6f;
-        var wheel = new WheelDefinition(Vector3.Zero, radius) { Travel = travel, Width = 3.2f, Mesh = "madbeep_mule_wheel.mesh" };
+        var wheel = new WheelDefinition(Vector3.Zero, radius) { Travel = travel, Width = 3.2f, Mesh = RoadTyre, MeshSize = Vector2.One };
         float y = MuleRest + (1 - wheel.Rest) * travel;
         return
         [
             wheel with { Mount = new Vector3(x, y, front), Steers = true },
             wheel with { Mount = new Vector3(-x, y, front), Steers = true, Mirrored = true },
-            wheel with { Mount = new Vector3(rearX, y, rear), Driven = true, Width = 6.1f, Mesh = "madbeep_mule_wheel_twin.mesh" },
-            wheel with { Mount = new Vector3(-rearX, y, rear), Driven = true, Mirrored = true, Width = 6.1f, Mesh = "madbeep_mule_wheel_twin.mesh" },
+            wheel with { Mount = new Vector3(rearX, y, rear), Driven = true, Width = 6.1f, Mesh = Twin(RoadTyre) },
+            wheel with { Mount = new Vector3(-rearX, y, rear), Driven = true, Mirrored = true, Width = 6.1f, Mesh = Twin(RoadTyre) },
         ];
     }
 }

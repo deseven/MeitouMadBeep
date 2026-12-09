@@ -202,25 +202,6 @@ material MadBeepPumaTail
     }
 }
 
-material MadBeepPumaRubber
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture madbeep_rubber_g04.png
-            }
-            texture_unit normal
-            {
-                texture madbeep_rubber_g04_n.png
-            }
-        }
-    }
-}
-
 material MadBeepPumaWood
 {
     technique
