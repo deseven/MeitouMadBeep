@@ -48,6 +48,21 @@ msgstr "Panzerung"
 msgid "Armor plates kit"
 msgstr "Panzerplatten-Kit"
 
+msgid "Back"
+msgstr "Rücken"
+
+msgid "Back left gunner"
+msgstr "Schütze hinten links"
+
+msgid "Back right gunner"
+msgstr "Schütze hinten rechts"
+
+msgid "Back top gunner"
+msgstr "Schütze hinten oben"
+
+msgid "Balance recovery"
+msgstr "Erholung des Gleichgewichts"
+
 msgid "Bandstand gunner"
 msgstr "Schütze Aufbau"
 
@@ -303,6 +318,12 @@ msgstr "Fly: Teile"
 msgid "Fore bay"
 msgstr "Vordere Ladebucht"
 
+msgid "Four legs under the body, pacing by sides"
+msgstr "Vier Beine unter dem Rumpf, Passgang seitenweise"
+
+msgid "Six splayed legs, stepping in threes"
+msgstr "Sechs gespreizte Beine, schreiten zu dritt"
+
 msgid "Foxhound"
 msgstr ""
 
@@ -489,11 +510,23 @@ msgstr "Großer Serienpropeller"
 msgid "Large tug propeller"
 msgstr "Großer Schlepperpropeller"
 
+msgid "Left front gunner"
+msgstr "Schütze links vorn"
+
 msgid "Left gunner"
 msgstr "Schütze links"
 
+msgid "Left rear gunner"
+msgstr "Schütze links hinten"
+
 msgid "Left side"
 msgstr "Linke Seite"
+
+msgid "Left top gunner"
+msgstr "Schütze links oben"
+
+msgid "Legs"
+msgstr "Beine"
 
 msgid "Lift"
 msgstr "Auftrieb"
@@ -539,6 +572,9 @@ msgstr "Ausguck rechts"
 
 msgid "Low gears: a hard pull from rest and up hills, so a weak engine moves a heavy load, but a low top speed."
 msgstr "Kurze Gänge: kräftiger Zug beim Anfahren und am Hang, so bewegt auch ein schwacher Motor eine schwere Last, aber die Höchstgeschwindigkeit ist niedrig."
+
+msgid "Lower stance, longer stride"
+msgstr "Tieferer Stand, längerer Schritt"
 
 msgid "Medium all-terrain tires"
 msgstr "Mittlere All-Terrain-Reifen"
@@ -711,11 +747,20 @@ msgstr "Fahrer"
 msgid "Riders out of reach"
 msgstr "Insassen geschützt"
 
+msgid "Right front gunner"
+msgstr "Schütze rechts vorn"
+
 msgid "Right gunner"
 msgstr "Schütze rechts"
 
+msgid "Right rear gunner"
+msgstr "Schütze rechts hinten"
+
 msgid "Right side"
 msgstr "Rechte Seite"
+
+msgid "Right top gunner"
+msgstr "Schütze rechts oben"
 
 msgid "Rolling in water"
 msgstr "Rollwiderstand im Wasser"
@@ -810,6 +855,9 @@ msgstr "Kleine Raupenlaufwerke"
 msgid "Small tug propeller"
 msgstr "Kleiner Schlepperpropeller"
 
+msgid "Steadiness under blows"
+msgstr "Standfestigkeit bei Treffern"
+
 msgid "Steering lock"
 msgstr "Lenkeinschlag"
 
@@ -869,6 +917,30 @@ msgstr "Wendet auf der Stelle"
 
 msgid "Twin 2-stroke"
 msgstr ""
+
+msgid "MWP1"
+msgstr ""
+
+msgid "MWP1 legs"
+msgstr "MWP1-Beine"
+
+msgid "MWP1 quadruped legs"
+msgstr "MWP1-Vierbeinerbeine"
+
+msgid "MWP1 reverse-joint legs"
+msgstr "MWP1-Beine mit Rückwärtsgelenk"
+
+msgid "MWP1 spider legs"
+msgstr "MWP1-Spinnenbeine"
+
+msgid "MWP1 cargo box"
+msgstr "MWP1-Frachtkiste"
+
+msgid "MWP1 turret pod"
+msgstr "MWP1-Geschützkapsel"
+
+msgid "MWP1: components"
+msgstr "MWP1: Teile"
 
 msgid "Upgrade 1"
 msgstr "Ausbau 1"

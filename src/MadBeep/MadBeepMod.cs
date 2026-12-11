@@ -10,8 +10,8 @@ namespace MadBeep;
 /// truck whose frame takes a body), the Hog (an assault half-track that can be put on full tracks), the Foxhound (a motorcycle that
 /// takes a sidecar), the Cart (a hand cart, pushed by whoever walks behind its bar), the Rickshaw (a carriage pulled by up to four),
 /// the Kayak, the Dromedary (the land barge), the Pelican (the landing craft), the Goby (a fast skiff), the Cod (a sampan), the
-/// Dogfish (a corvette), the Dugong (a carrier barge), the Fly (a one-seat helicopter), the Firefly (a utility helicopter) and the
-/// Cicada (an airship with an open deck). Each is a chassis with slots; what goes into them is the shared catalogue
+/// Dogfish (a corvette), the Dugong (a carrier barge), the Fly (a one-seat helicopter), the Firefly (a utility helicopter), the
+/// Cicada (an airship with an open deck) and the MWP1 (a two-legged walker). Each is a chassis with slots; what goes into them is the shared catalogue
 /// (<see cref="Components"/>). The framework's <c>vehicle-spawn</c> and <c>vehicle-recover</c> spawn and move them.
 /// </summary>
 public sealed partial class MadBeepMod : IMod, IModDataPhase
@@ -20,7 +20,7 @@ public sealed partial class MadBeepMod : IMod, IModDataPhase
         PelicanId = "madbeep-pelican", GeepId = "madbeep-geep", PumaId = "madbeep-puma", MuleId = "madbeep-mule", GobyId = "madbeep-goby",
         CodId = "madbeep-cod", DogfishId = "madbeep-dogfish", DugongId = "madbeep-dugong", FlyId = "madbeep-fly",
         FireflyId = "madbeep-firefly", RickshawId = "madbeep-rickshaw", CicadaId = "madbeep-cicada", HogId = "madbeep-hog",
-        FoxhoundId = "madbeep-foxhound";
+        FoxhoundId = "madbeep-foxhound", Mwp1Id = "madbeep-mwp1";
 
     /// <summary>
     /// The Mounted Crossbow mkII (the game's BUILDING; it needs no power).
@@ -87,7 +87,7 @@ public sealed partial class MadBeepMod : IMod, IModDataPhase
             Foxhound(FoxhoundId, "Foxhound"), Cart(CartId, "Cart"), Rickshaw(RickshawId, "Rickshaw"), Kayak(KayakId, "Kayak"),
             Dromedary(DromedaryId, "Dromedary"), Pelican(PelicanId, "Pelican"), Goby(GobyId, "Goby"), Cod(CodId, "Cod"),
             Dogfish(DogfishId, "Dogfish"), Dugong(DugongId, "Dugong"), Fly(FlyId, "Fly"), Firefly(FireflyId, "Firefly"),
-            Cicada(CicadaId, "Cicada"),
+            Cicada(CicadaId, "Cicada"), Mwp1(Mwp1Id, "MWP1"),
         ];
         return ([.. vehicles.Select(Pictured).Select(Powered)], Components.All);
     });
@@ -101,7 +101,7 @@ public sealed partial class MadBeepMod : IMod, IModDataPhase
         ["rat"] = new(24, 50), ["goby"] = new(20, 67), ["fly"] = new(77, 115), ["cart"] = new(13, 29), ["cicada"] = new(95, 526),
         ["cod"] = new(28, 136), ["dogfish"] = new(53, 230), ["dromedary"] = new(139, 332), ["dugong"] = new(146, 434),
         ["firefly"] = new(30, 215), ["foxhound"] = new(9, 23), ["geep"] = new(17, 28), ["hog"] = new(30, 71), ["kayak"] = new(8, 43),
-        ["mule"] = new(28, 86), ["pelican"] = new(52, 141), ["puma"] = new(22, 50), ["rickshaw"] = new(18, 56),
+        ["mule"] = new(28, 86), ["pelican"] = new(52, 141), ["puma"] = new(22, 50), ["rickshaw"] = new(18, 56), ["mwp1"] = new(41, 55),
     };
 
     /// <summary>

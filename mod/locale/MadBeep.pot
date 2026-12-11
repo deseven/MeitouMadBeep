@@ -47,6 +47,21 @@ msgstr ""
 msgid "Armor plates kit"
 msgstr ""
 
+msgid "Back"
+msgstr ""
+
+msgid "Back left gunner"
+msgstr ""
+
+msgid "Back right gunner"
+msgstr ""
+
+msgid "Back top gunner"
+msgstr ""
+
+msgid "Balance recovery"
+msgstr ""
+
 msgid "Bandstand gunner"
 msgstr ""
 
@@ -302,6 +317,12 @@ msgstr ""
 msgid "Fore bay"
 msgstr ""
 
+msgid "Four legs under the body, pacing by sides"
+msgstr ""
+
+msgid "Six splayed legs, stepping in threes"
+msgstr ""
+
 msgid "Foxhound"
 msgstr ""
 
@@ -488,10 +509,22 @@ msgstr ""
 msgid "Large tug propeller"
 msgstr ""
 
+msgid "Left front gunner"
+msgstr ""
+
 msgid "Left gunner"
 msgstr ""
 
+msgid "Left rear gunner"
+msgstr ""
+
 msgid "Left side"
+msgstr ""
+
+msgid "Left top gunner"
+msgstr ""
+
+msgid "Legs"
 msgstr ""
 
 msgid "Lift"
@@ -537,6 +570,9 @@ msgid "Lookout right"
 msgstr ""
 
 msgid "Low gears: a hard pull from rest and up hills, so a weak engine moves a heavy load, but a low top speed."
+msgstr ""
+
+msgid "Lower stance, longer stride"
 msgstr ""
 
 msgid "Medium all-terrain tires"
@@ -710,10 +746,19 @@ msgstr ""
 msgid "Riders out of reach"
 msgstr ""
 
+msgid "Right front gunner"
+msgstr ""
+
 msgid "Right gunner"
 msgstr ""
 
+msgid "Right rear gunner"
+msgstr ""
+
 msgid "Right side"
+msgstr ""
+
+msgid "Right top gunner"
 msgstr ""
 
 msgid "Rolling in water"
@@ -809,6 +854,9 @@ msgstr ""
 msgid "Small tug propeller"
 msgstr ""
 
+msgid "Steadiness under blows"
+msgstr ""
+
 msgid "Steering lock"
 msgstr ""
 
@@ -867,6 +915,30 @@ msgid "Turns on the spot"
 msgstr ""
 
 msgid "Twin 2-stroke"
+msgstr ""
+
+msgid "MWP1"
+msgstr ""
+
+msgid "MWP1 legs"
+msgstr ""
+
+msgid "MWP1 quadruped legs"
+msgstr ""
+
+msgid "MWP1 reverse-joint legs"
+msgstr ""
+
+msgid "MWP1 spider legs"
+msgstr ""
+
+msgid "MWP1 cargo box"
+msgstr ""
+
+msgid "MWP1 turret pod"
+msgstr ""
+
+msgid "MWP1: components"
 msgstr ""
 
 msgid "Upgrade 1"

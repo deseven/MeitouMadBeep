@@ -48,6 +48,21 @@ msgstr "Blindage"
 msgid "Armor plates kit"
 msgstr "Kit de plaques de blindage"
 
+msgid "Back"
+msgstr "Dos"
+
+msgid "Back left gunner"
+msgstr "Tireur dos gauche"
+
+msgid "Back right gunner"
+msgstr "Tireur dos droit"
+
+msgid "Back top gunner"
+msgstr "Tireur dos haut"
+
+msgid "Balance recovery"
+msgstr "Récupération de l'équilibre"
+
 msgid "Bandstand gunner"
 msgstr "Tireur kiosque"
 
@@ -303,6 +318,12 @@ msgstr "Fly : composants"
 msgid "Fore bay"
 msgstr "Baie avant"
 
+msgid "Four legs under the body, pacing by sides"
+msgstr "Quatre pattes sous le corps, amble côté par côté"
+
+msgid "Six splayed legs, stepping in threes"
+msgstr "Six pattes écartées, avancent trois par trois"
+
 msgid "Foxhound"
 msgstr ""
 
@@ -489,11 +510,23 @@ msgstr "Grande hélice d'origine"
 msgid "Large tug propeller"
 msgstr "Grande hélice de remorqueur"
 
+msgid "Left front gunner"
+msgstr "Tireur gauche avant"
+
 msgid "Left gunner"
 msgstr "Tireur gauche"
 
+msgid "Left rear gunner"
+msgstr "Tireur gauche arrière"
+
 msgid "Left side"
 msgstr "Côté gauche"
+
+msgid "Left top gunner"
+msgstr "Tireur gauche haut"
+
+msgid "Legs"
+msgstr "Jambes"
 
 msgid "Lift"
 msgstr "Portance"
@@ -539,6 +572,9 @@ msgstr "Vigie droite"
 
 msgid "Low gears: a hard pull from rest and up hills, so a weak engine moves a heavy load, but a low top speed."
 msgstr "Rapports courts : forte traction au démarrage et en côte, si bien qu'un moteur faible déplace une lourde charge, mais la vitesse maximale est basse."
+
+msgid "Lower stance, longer stride"
+msgstr "Posture plus basse, foulée plus longue"
 
 msgid "Medium all-terrain tires"
 msgstr "Pneus mixtes moyens"
@@ -711,11 +747,20 @@ msgstr "Pilote"
 msgid "Riders out of reach"
 msgstr "Passagers à l'abri"
 
+msgid "Right front gunner"
+msgstr "Tireur droit avant"
+
 msgid "Right gunner"
 msgstr "Tireur droite"
 
+msgid "Right rear gunner"
+msgstr "Tireur droit arrière"
+
 msgid "Right side"
 msgstr "Côté droit"
+
+msgid "Right top gunner"
+msgstr "Tireur droit haut"
 
 msgid "Rolling in water"
 msgstr "Roulement dans l'eau"
@@ -810,6 +855,9 @@ msgstr "Petits trains de chenilles"
 msgid "Small tug propeller"
 msgstr "Petite hélice de remorqueur"
 
+msgid "Steadiness under blows"
+msgstr "Stabilité face aux coups"
+
 msgid "Steering lock"
 msgstr "Braquage"
 
@@ -869,6 +917,30 @@ msgstr "Tourne sur place"
 
 msgid "Twin 2-stroke"
 msgstr ""
+
+msgid "MWP1"
+msgstr ""
+
+msgid "MWP1 legs"
+msgstr "Jambes de l'MWP1"
+
+msgid "MWP1 quadruped legs"
+msgstr "Pattes de quadrupède de l'MWP1"
+
+msgid "MWP1 reverse-joint legs"
+msgstr "Jambes à articulation inversée de l'MWP1"
+
+msgid "MWP1 spider legs"
+msgstr "Pattes d'araignée de l'MWP1"
+
+msgid "MWP1 cargo box"
+msgstr "Caisse de fret de l'MWP1"
+
+msgid "MWP1 turret pod"
+msgstr "Nacelle de tourelles de l'MWP1"
+
+msgid "MWP1: components"
+msgstr "MWP1 : composants"
 
 msgid "Upgrade 1"
 msgstr "Amélioration 1"

@@ -87,12 +87,19 @@ static partial class Components
         DoorGun = Kit(Pylon, "gun", "Firefly door gun", 6, 8, 200, 3000, Bars, turrets: 1),
         LashedCargo = Kit(Hold, "cargo", "Firefly cargo net", 8, 8, 450, 1200, Chest, storage: new InventoryDefinition(15, 15));
 
+    /// <summary>
+    /// What hangs on a walker's shoulder or back, 10 by 10 cells: a closed turret pod, its three gunners inside, or a cargo box.
+    /// </summary>
+    public static readonly ComponentDefinition
+        Mwp1TurretPod = Kit(Pod, "turrets", "MWP1 turret pod", 10, 10, 1400, 9000, "madbeep_mwp1_turrets.mesh", turrets: 3, held: true),
+        Mwp1CargoPod = Kit(Pod, "cargo", "MWP1 cargo box", 10, 10, 300, 1500, "madbeep_mwp1_cargo.mesh", storage: new InventoryDefinition(20, 20));
+
     static ComponentDefinition[] Attachments =>
     [
         RatBench, RatTrunk, RatTurret, GobyBench, GobyTrunk, GobyTurret, PumaBenches, PumaRacks, PumaGunTub, CodBenches, CodRacks, CodGunTub,
         PassengerSidecar, GunSidecar, CargoSidecar, PassengerSeat, CargoBox,
         CoveredBed, PassengerBox, GunPlatform, TroopCabin, GunDeck, CrewCabin, DeckCargo, TripleGunDeck, DeckBenches, TwinGunDeck, DoorGun,
-        LashedCargo,
+        LashedCargo, Mwp1TurretPod, Mwp1CargoPod,
     ];
 
     /// <summary>

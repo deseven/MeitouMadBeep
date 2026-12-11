@@ -48,6 +48,21 @@ msgstr "Броня"
 msgid "Armor plates kit"
 msgstr "Комплект бронелистов"
 
+msgid "Back"
+msgstr "Спина"
+
+msgid "Back left gunner"
+msgstr "Стрелок на спине слева"
+
+msgid "Back right gunner"
+msgstr "Стрелок на спине справа"
+
+msgid "Back top gunner"
+msgstr "Стрелок на спине сверху"
+
+msgid "Balance recovery"
+msgstr "Восстановление равновесия"
+
 msgid "Bandstand gunner"
 msgstr "Стрелок на площадке"
 
@@ -303,6 +318,12 @@ msgstr "Флай: детали"
 msgid "Fore bay"
 msgstr "Носовой отсек"
 
+msgid "Four legs under the body, pacing by sides"
+msgstr "Четыре ноги под корпусом, иноходь по сторонам"
+
+msgid "Six splayed legs, stepping in threes"
+msgstr "Шесть расставленных ног, шагают тройками"
+
 msgid "Foxhound"
 msgstr "Фоксхаунд"
 
@@ -489,11 +510,23 @@ msgstr "Большой штатный винт"
 msgid "Large tug propeller"
 msgstr "Большой буксирный винт"
 
+msgid "Left front gunner"
+msgstr "Стрелок слева спереди"
+
 msgid "Left gunner"
 msgstr "Стрелок слева"
 
+msgid "Left rear gunner"
+msgstr "Стрелок слева сзади"
+
 msgid "Left side"
 msgstr "Левый борт"
+
+msgid "Left top gunner"
+msgstr "Стрелок слева сверху"
+
+msgid "Legs"
+msgstr "Ноги"
 
 msgid "Lift"
 msgstr "Подъёмная сила"
@@ -539,6 +572,9 @@ msgstr "Наблюдатель справа"
 
 msgid "Low gears: a hard pull from rest and up hills, so a weak engine moves a heavy load, but a low top speed."
 msgstr "Короткие передачи: сильная тяга с места и в гору, так что и слабый двигатель везёт тяжёлый груз, но предел скорости низкий."
+
+msgid "Lower stance, longer stride"
+msgstr "Ниже стойка, длиннее шаг"
 
 msgid "Medium all-terrain tires"
 msgstr "Средние универсальные шины"
@@ -711,11 +747,20 @@ msgstr "Ездок"
 msgid "Riders out of reach"
 msgstr "Седоки недосягаемы"
 
+msgid "Right front gunner"
+msgstr "Стрелок справа спереди"
+
 msgid "Right gunner"
 msgstr "Стрелок справа"
 
+msgid "Right rear gunner"
+msgstr "Стрелок справа сзади"
+
 msgid "Right side"
 msgstr "Правый борт"
+
+msgid "Right top gunner"
+msgstr "Стрелок справа сверху"
 
 msgid "Rolling in water"
 msgstr "Качение в воде"
@@ -810,6 +855,9 @@ msgstr "Малые гусеничные модули"
 msgid "Small tug propeller"
 msgstr "Малый буксирный винт"
 
+msgid "Steadiness under blows"
+msgstr "Устойчивость к ударам"
+
 msgid "Steering lock"
 msgstr "Угол поворота колёс"
 
@@ -869,6 +917,30 @@ msgstr "Разворот на месте"
 
 msgid "Twin 2-stroke"
 msgstr ""
+
+msgid "MWP1"
+msgstr "MWP1"
+
+msgid "MWP1 legs"
+msgstr "Ноги MWP1"
+
+msgid "MWP1 quadruped legs"
+msgstr "Четвероногое шасси MWP1"
+
+msgid "MWP1 reverse-joint legs"
+msgstr "Ноги MWP1 с обратным коленом"
+
+msgid "MWP1 spider legs"
+msgstr "Паучьи ноги MWP1"
+
+msgid "MWP1 cargo box"
+msgstr "Грузовой ящик MWP1"
+
+msgid "MWP1 turret pod"
+msgstr "Орудийная капсула MWP1"
+
+msgid "MWP1: components"
+msgstr "MWP1: детали"
 
 msgid "Upgrade 1"
 msgstr "Улучшение 1"

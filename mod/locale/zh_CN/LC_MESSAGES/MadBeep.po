@@ -48,6 +48,21 @@ msgstr "装甲"
 msgid "Armor plates kit"
 msgstr "装甲板套件"
 
+msgid "Back"
+msgstr "背部"
+
+msgid "Back left gunner"
+msgstr "炮手 背部左"
+
+msgid "Back right gunner"
+msgstr "炮手 背部右"
+
+msgid "Back top gunner"
+msgstr "炮手 背部上"
+
+msgid "Balance recovery"
+msgstr "平衡恢复"
+
 msgid "Bandstand gunner"
 msgstr "炮手 平台"
 
@@ -303,6 +318,12 @@ msgstr "弗莱：部件"
 msgid "Fore bay"
 msgstr "前货舱"
 
+msgid "Four legs under the body, pacing by sides"
+msgstr "机身下四条腿，同侧成对溜蹄"
+
+msgid "Six splayed legs, stepping in threes"
+msgstr "六条外展的腿，三条一组迈步"
+
 msgid "Foxhound"
 msgstr "猎狐犬"
 
@@ -489,11 +510,23 @@ msgstr "大型标准螺旋桨"
 msgid "Large tug propeller"
 msgstr "大型拖船螺旋桨"
 
+msgid "Left front gunner"
+msgstr "炮手 左前"
+
 msgid "Left gunner"
 msgstr "炮手 左侧"
 
+msgid "Left rear gunner"
+msgstr "炮手 左后"
+
 msgid "Left side"
 msgstr "左侧"
+
+msgid "Left top gunner"
+msgstr "炮手 左上"
+
+msgid "Legs"
+msgstr "腿部"
 
 msgid "Lift"
 msgstr "升力"
@@ -539,6 +572,9 @@ msgstr "瞭望位 右侧"
 
 msgid "Low gears: a hard pull from rest and up hills, so a weak engine moves a heavy load, but a low top speed."
 msgstr "低速挡：起步和爬坡时牵引力强，弱发动机也能拉动重载，但极限速度低。"
+
+msgid "Lower stance, longer stride"
+msgstr "站姿更低，步幅更长"
 
 msgid "Medium all-terrain tires"
 msgstr "中型全地形轮胎"
@@ -711,11 +747,20 @@ msgstr "骑手"
 msgid "Riders out of reach"
 msgstr "乘员受保护"
 
+msgid "Right front gunner"
+msgstr "炮手 右前"
+
 msgid "Right gunner"
 msgstr "炮手 右侧"
 
+msgid "Right rear gunner"
+msgstr "炮手 右后"
+
 msgid "Right side"
 msgstr "右侧"
+
+msgid "Right top gunner"
+msgstr "炮手 右上"
 
 msgid "Rolling in water"
 msgstr "水中滚动阻力"
@@ -810,6 +855,9 @@ msgstr "小型履带单元"
 msgid "Small tug propeller"
 msgstr "小型拖船螺旋桨"
 
+msgid "Steadiness under blows"
+msgstr "受击稳定性"
+
 msgid "Steering lock"
 msgstr "转向角"
 
@@ -869,6 +917,30 @@ msgstr "原地转向"
 
 msgid "Twin 2-stroke"
 msgstr ""
+
+msgid "MWP1"
+msgstr "MWP1"
+
+msgid "MWP1 legs"
+msgstr "MWP1腿部"
+
+msgid "MWP1 quadruped legs"
+msgstr "MWP1四足腿部"
+
+msgid "MWP1 reverse-joint legs"
+msgstr "MWP1反关节腿部"
+
+msgid "MWP1 spider legs"
+msgstr "MWP1蜘蛛腿部"
+
+msgid "MWP1 cargo box"
+msgstr "MWP1货箱"
+
+msgid "MWP1 turret pod"
+msgstr "MWP1炮塔舱"
+
+msgid "MWP1: components"
+msgstr "MWP1：部件"
 
 msgid "Upgrade 1"
 msgstr "改装 1"

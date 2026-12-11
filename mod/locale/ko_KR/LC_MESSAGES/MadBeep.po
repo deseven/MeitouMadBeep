@@ -48,6 +48,21 @@ msgstr "장갑"
 msgid "Armor plates kit"
 msgstr "장갑판 키트"
 
+msgid "Back"
+msgstr "등"
+
+msgid "Back left gunner"
+msgstr "사수 등 왼쪽"
+
+msgid "Back right gunner"
+msgstr "사수 등 오른쪽"
+
+msgid "Back top gunner"
+msgstr "사수 등 위"
+
+msgid "Balance recovery"
+msgstr "균형 회복"
+
 msgid "Bandstand gunner"
 msgstr "사수 단상"
 
@@ -303,6 +318,12 @@ msgstr "플라이: 부품"
 msgid "Fore bay"
 msgstr "전방 적재칸"
 
+msgid "Four legs under the body, pacing by sides"
+msgstr "몸체 아래 네 다리, 같은 쪽 두 개씩 측대보"
+
+msgid "Six splayed legs, stepping in threes"
+msgstr "넓게 벌린 여섯 다리, 세 개씩 디딤"
+
 msgid "Foxhound"
 msgstr "폭스하운드"
 
@@ -489,11 +510,23 @@ msgstr "대형 기본 스크루"
 msgid "Large tug propeller"
 msgstr "대형 예인선 스크루"
 
+msgid "Left front gunner"
+msgstr "사수 왼쪽 앞"
+
 msgid "Left gunner"
 msgstr "사수 왼쪽"
 
+msgid "Left rear gunner"
+msgstr "사수 왼쪽 뒤"
+
 msgid "Left side"
 msgstr "왼쪽 측면"
+
+msgid "Left top gunner"
+msgstr "사수 왼쪽 위"
+
+msgid "Legs"
+msgstr "다리"
 
 msgid "Lift"
 msgstr "양력"
@@ -539,6 +572,9 @@ msgstr "감시병 오른쪽"
 
 msgid "Low gears: a hard pull from rest and up hills, so a weak engine moves a heavy load, but a low top speed."
 msgstr "낮은 기어: 출발과 오르막에서 힘차게 끌어 약한 엔진으로도 무거운 짐을 옮기지만, 최고 속도가 낮다."
+
+msgid "Lower stance, longer stride"
+msgstr "낮은 자세, 긴 보폭"
 
 msgid "Medium all-terrain tires"
 msgstr "중형 올터레인 타이어"
@@ -711,11 +747,20 @@ msgstr "라이더"
 msgid "Riders out of reach"
 msgstr "탑승자 보호"
 
+msgid "Right front gunner"
+msgstr "사수 오른쪽 앞"
+
 msgid "Right gunner"
 msgstr "사수 오른쪽"
 
+msgid "Right rear gunner"
+msgstr "사수 오른쪽 뒤"
+
 msgid "Right side"
 msgstr "오른쪽 측면"
+
+msgid "Right top gunner"
+msgstr "사수 오른쪽 위"
 
 msgid "Rolling in water"
 msgstr "물속 구름 저항"
@@ -810,6 +855,9 @@ msgstr "소형 궤도 유닛"
 msgid "Small tug propeller"
 msgstr "소형 예인선 스크루"
 
+msgid "Steadiness under blows"
+msgstr "피격 시 안정성"
+
 msgid "Steering lock"
 msgstr "조향각"
 
@@ -869,6 +917,30 @@ msgstr "제자리 선회"
 
 msgid "Twin 2-stroke"
 msgstr ""
+
+msgid "MWP1"
+msgstr "MWP1"
+
+msgid "MWP1 legs"
+msgstr "MWP1 다리"
+
+msgid "MWP1 quadruped legs"
+msgstr "MWP1 사족 다리"
+
+msgid "MWP1 reverse-joint legs"
+msgstr "MWP1 역관절 다리"
+
+msgid "MWP1 spider legs"
+msgstr "MWP1 거미 다리"
+
+msgid "MWP1 cargo box"
+msgstr "MWP1 화물함"
+
+msgid "MWP1 turret pod"
+msgstr "MWP1 포탑 포드"
+
+msgid "MWP1: components"
+msgstr "MWP1: 부품"
 
 msgid "Upgrade 1"
 msgstr "강화 1"

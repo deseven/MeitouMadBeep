@@ -15,7 +15,7 @@ static partial class Components
     public const string Engine = "engine", Tyres = "tyres", Suspension = "suspension", Drive = "drive", Gear = "gear",
         Propeller = "propeller", Rotor = "rotor", Armour = "armour", Cover = "cover", Gas = "gas", Steering = "steering",
         Bay = "bay", Sidecar = "sidecar", Carriage = "carriage", Body = "body", Deck = "deck", Pylon = "pylon", Hold = "hold",
-        EngineUpgrade = "engine-upgrade", GearboxKind = "gearbox";
+        EngineUpgrade = "engine-upgrade", GearboxKind = "gearbox", Legs = "legs", Pod = "pod";
 
     /// <summary>
     /// Where the debug menu's item picker lists the components: one category (the mod's name, not translated), and in it groups
@@ -47,7 +47,7 @@ static partial class Components
         ["Rat"] = "Rat: components", ["Geep"] = "Geep: components", ["Puma"] = "Puma: components", ["Mule"] = "Mule: components",
         ["Hog"] = "Hog: components", ["Foxhound"] = "Foxhound: components", ["Rickshaw"] = "Rickshaw: components", ["Goby"] = "Goby: components",
         ["Cod"] = "Cod: components", ["Dogfish"] = "Dogfish: components", ["Fly"] = "Fly: components", ["Firefly"] = "Firefly: components",
-        ["Cicada"] = "Cicada: components",
+        ["Cicada"] = "Cicada: components", ["MWP1"] = "MWP1: components",
     };
 
     static Dictionary<string, string> Owners => field ??= new(
@@ -65,6 +65,7 @@ static partial class Components
         .. Own("Fly", ScrapBlades, LongBlades),
         .. Own("Firefly", BroadScrapBlades, BroadLongBlades, DoorGun, LashedCargo),
         .. Own("Cicada", SideCells, TailFins),
+        .. Own("MWP1", ForwardLegs, ReverseLegs, SpiderLegs, QuadLegs, Mwp1TurretPod, Mwp1CargoPod),
     ]);
 
     static IEnumerable<KeyValuePair<string, string>> Own(string vehicle, params ComponentDefinition[] parts) =>

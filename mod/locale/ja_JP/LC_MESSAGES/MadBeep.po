@@ -48,6 +48,21 @@ msgstr "装甲"
 msgid "Armor plates kit"
 msgstr "装甲板キット"
 
+msgid "Back"
+msgstr "背部"
+
+msgid "Back left gunner"
+msgstr "銃手 背部左"
+
+msgid "Back right gunner"
+msgstr "銃手 背部右"
+
+msgid "Back top gunner"
+msgstr "銃手 背部上"
+
+msgid "Balance recovery"
+msgstr "バランスの回復"
+
 msgid "Bandstand gunner"
 msgstr "銃手 高台"
 
@@ -303,6 +318,12 @@ msgstr "フライ：部品"
 msgid "Fore bay"
 msgstr "前部荷室"
 
+msgid "Four legs under the body, pacing by sides"
+msgstr "胴体下の四本脚、左右二本ずつの側対歩"
+
+msgid "Six splayed legs, stepping in threes"
+msgstr "開いた六本脚、三本ずつ踏み出す"
+
 msgid "Foxhound"
 msgstr "フォックスハウンド"
 
@@ -489,11 +510,23 @@ msgstr "大型標準スクリュー"
 msgid "Large tug propeller"
 msgstr "大型タグ用スクリュー"
 
+msgid "Left front gunner"
+msgstr "銃手 左前"
+
 msgid "Left gunner"
 msgstr "銃手 左"
 
+msgid "Left rear gunner"
+msgstr "銃手 左後ろ"
+
 msgid "Left side"
 msgstr "左舷"
+
+msgid "Left top gunner"
+msgstr "銃手 左上"
+
+msgid "Legs"
+msgstr "脚部"
 
 msgid "Lift"
 msgstr "浮力"
@@ -539,6 +572,9 @@ msgstr "見張り 右"
 
 msgid "Low gears: a hard pull from rest and up hills, so a weak engine moves a heavy load, but a low top speed."
 msgstr "低いギア：発進と登坂で強く引くので、非力なエンジンでも重い荷を動かせるが、最高速度は低い。"
+
+msgid "Lower stance, longer stride"
+msgstr "低い姿勢、長い歩幅"
 
 msgid "Medium all-terrain tires"
 msgstr "中型オールテレーンタイヤ"
@@ -711,11 +747,20 @@ msgstr "ライダー"
 msgid "Riders out of reach"
 msgstr "乗員は攻撃されない"
 
+msgid "Right front gunner"
+msgstr "銃手 右前"
+
 msgid "Right gunner"
 msgstr "銃手 右"
 
+msgid "Right rear gunner"
+msgstr "銃手 右後ろ"
+
 msgid "Right side"
 msgstr "右舷"
+
+msgid "Right top gunner"
+msgstr "銃手 右上"
 
 msgid "Rolling in water"
 msgstr "水中での転がり抵抗"
@@ -810,6 +855,9 @@ msgstr "小型履帯ユニット"
 msgid "Small tug propeller"
 msgstr "小型タグ用スクリュー"
 
+msgid "Steadiness under blows"
+msgstr "被弾時の安定性"
+
 msgid "Steering lock"
 msgstr "最大舵角"
 
@@ -869,6 +917,30 @@ msgstr "その場で旋回"
 
 msgid "Twin 2-stroke"
 msgstr ""
+
+msgid "MWP1"
+msgstr "MWP1"
+
+msgid "MWP1 legs"
+msgstr "MWP1用脚部"
+
+msgid "MWP1 quadruped legs"
+msgstr "MWP1用四足脚部"
+
+msgid "MWP1 reverse-joint legs"
+msgstr "MWP1用逆関節脚部"
+
+msgid "MWP1 spider legs"
+msgstr "MWP1用蜘蛛型脚部"
+
+msgid "MWP1 cargo box"
+msgstr "MWP1用貨物箱"
+
+msgid "MWP1 turret pod"
+msgstr "MWP1用銃塔ポッド"
+
+msgid "MWP1: components"
+msgstr "MWP1：部品"
 
 msgid "Upgrade 1"
 msgstr "強化 1"

@@ -1,3 +1,4 @@
+using System.Numerics;
 using VehicleFramework.Vehicles;
 
 namespace MadBeep.Tests;
@@ -25,6 +26,7 @@ public class CatalogueTests
         [MadBeepMod.RatId] = 71, [MadBeepMod.FoxhoundId] = 90, [MadBeepMod.GeepId] = 85, [MadBeepMod.PumaId] = 70, [MadBeepMod.MuleId] = 65,
         [MadBeepMod.HogId] = 40, [MadBeepMod.DromedaryId] = 25, [MadBeepMod.GobyId] = 30, [MadBeepMod.CodId] = 16, [MadBeepMod.PelicanId] = 14,
         [MadBeepMod.DogfishId] = 23, [MadBeepMod.DugongId] = 10, [MadBeepMod.FlyId] = 80, [MadBeepMod.FireflyId] = 140, [MadBeepMod.CicadaId] = 30,
+        [MadBeepMod.Mwp1Id] = 40,
     };
 
     /// <summary>
@@ -95,14 +97,14 @@ public class CatalogueTests
     }
 
     /// <summary>
-    /// The light vehicles take scrap plates only, heavy plating goes on the Hog and the Firefly alone, and whatever takes a heavier
+    /// The light vehicles take scrap plates only, heavy plating goes on the Hog, the Firefly and the MWP1 alone, and whatever takes a heavier
     /// tier takes the lighter ones; the stock vehicles go without.
     /// </summary>
     [Fact]
     public void ArmourComesInTiersByTheVehiclesWeight()
     {
         string[] light = [MadBeepMod.RatId, MadBeepMod.GeepId, MadBeepMod.FlyId, MadBeepMod.FoxhoundId, MadBeepMod.GobyId];
-        string[] heavy = [MadBeepMod.HogId, MadBeepMod.FireflyId];
+        string[] heavy = [MadBeepMod.HogId, MadBeepMod.FireflyId, MadBeepMod.Mwp1Id];
         ComponentDefinition[] tiers = [Components.ScrapPlates, Components.ArmourPlates, Components.HeavyPlating];
         foreach (var v in s_vehicles)
         {
@@ -310,6 +312,108 @@ public class CatalogueTests
             Assert.Equal(rig.Boxes, lying.Boxes);
             Assert.Equal(rig.MassSize, lying.MassSize);
         }
+    }
+
+    /// <summary>
+    /// The MWP1 stands on either pair of legs and does not work without: the reverse-joint ones bend backward, weigh what the
+    /// stock ones do, stand lower and are knocked over sooner.
+    /// </summary>
+    [Fact]
+    public void TheMwp1WalksOnEitherLegsAndNotWithoutThem()
+    {
+        var stock = s_vehicles.Single(v => v.Id == MadBeepMod.Mwp1Id).Stocked;
+        Assert.Equal(20000, stock.Mass);
+        Assert.All(stock.Walker!.Legs, l => Assert.Equal(KneeBend.Forward, l.Knee));
+
+        var reverse = stock.With("legs", Components.ReverseLegs);
+        Assert.True(reverse.Operable);
+        Assert.Equal(stock.Mass, reverse.Mass);
+        Assert.All(reverse.Walker!.Legs, l => Assert.True(l.Knee == KneeBend.Backward && l.ThighMesh != stock.Walker.Legs[0].ThighMesh));
+        Assert.True(reverse.Walker.Stand < stock.Walker.Stand && reverse.Walker.KnockSpeed < stock.Walker.KnockSpeed);
+        Assert.True(reverse.Walker.Pace > stock.Walker.Pace);
+
+        var without = stock.With("legs", null);
+        Assert.Null(without.Problem());
+        Assert.False(without.Operable);
+    }
+
+    /// <summary>
+    /// The MWP1 walks on the spider's six legs and the quadruped's four with the set's frame under it: the spider legs splayed,
+    /// their knees outward, in two tripods (the ends of a side with the middle of the other); the quadruped legs fore and aft, the fore knees forward and the hind ones backward, both legs of
+    /// a side together. Both are heavier and harder to knock over than the stock pair, the spider legs the more and the slowest, the
+    /// quadruped legs the fastest.
+    /// </summary>
+    [Fact]
+    public void TheMwp1WalksOnSixLegsAndOnFour()
+    {
+        var stock = s_vehicles.Single(v => v.Id == MadBeepMod.Mwp1Id).Stocked;
+        var spider = stock.With("legs", Components.SpiderLegs);
+        var quad = stock.With("legs", Components.QuadLegs);
+        foreach (var made in (VehicleDefinition[])[spider, quad])
+        {
+            Assert.Null(stock.Refusal("legs", made == spider ? Components.SpiderLegs : Components.QuadLegs));
+            Assert.Null(made.Problem());
+            Assert.True(made.Operable && !made.Powerless && made.TopSpeed > 0);
+            Assert.Equal(made == spider ? 6 : 4, made.Walker!.Legs.Count);
+            Assert.All(made.Walker.Legs, l => Assert.True(l.ThighMesh is not null && l.ShinMesh is not null && l.FootMesh is not null));
+            Assert.Equal(stock.Parts.Count + 1, made.Parts.Count);
+            Assert.True(made.Walker.Lean < stock.Walker!.Lean);
+            Assert.True(made.TopSpeed <= made.Walker.Pace + 0.01f);
+        }
+
+        // Each side hind, middle, fore: two tripods, each foot out the way of its own place and all as far under the body.
+        Assert.Equal([0, 1, 0, 1, 0, 1], spider.Walker!.Legs.Select(l => l.Group));
+        Assert.Equal([(1, -1), (1, 0), (1, 1), (-1, -1), (-1, 0), (-1, 1)], spider.Walker.Legs.Select(l => (MathF.Sign(l.Hip.X), MathF.Sign(l.Hip.Z + 1))));
+        Assert.All(spider.Walker.Legs, l => Assert.Equal(spider.Walker.Legs[0].Splay.Length(), l.Splay.Length(), 3));
+        Assert.All(spider.Walker.Legs, l => Assert.True(l.Knee == KneeBend.Outward && MathF.Sign(l.Splay.X) == MathF.Sign(l.Hip.X)
+            && MathF.Sign(l.Splay.Y) == MathF.Sign(l.Hip.Z + 1) && MathF.Abs(l.Toes - MathF.Atan2(l.Splay.X, l.Splay.Y)) < 1e-4f));
+
+        Assert.Equal(2, quad.Walker!.Legs.Select(l => l.Group).Distinct().Count());
+        Assert.All(quad.Walker.Legs, l => Assert.Equal(l.Hip.Z > 0 ? KneeBend.Forward : KneeBend.Backward, l.Knee));
+        Assert.All(quad.Walker.Legs.GroupBy(l => l.Group), pair => Assert.True(pair.Count() == 2 && MathF.Abs(pair.Sum(l => MathF.Sign(l.Hip.X))) == 2
+            && pair.Count(l => l.Hip.Z > 0) == 1));
+
+        Assert.True(stock.Mass < quad.Mass && quad.Mass < spider.Mass);
+        Assert.True(stock.Walker!.KnockSpeed < quad.Walker.KnockSpeed && quad.Walker.KnockSpeed < spider.Walker.KnockSpeed);
+        Assert.True(spider.Walker.Recovery > stock.Walker.Recovery);
+        Assert.True(spider.TopSpeed < stock.TopSpeed && stock.TopSpeed < quad.TopSpeed);
+    }
+
+    /// <summary>
+    /// The MWP1 hangs a pod on each shoulder and on its back, a cargo box on the back as it comes: its storage is what its cargo
+    /// boxes hold together, none without one. A turret pod's three gunners sit held in inside it, each manning a turret of its own
+    /// out on its roof; the right pod is the left one mirrored, the back one turned. Each pod brings a box of its own.
+    /// </summary>
+    [Fact]
+    public void TheMwp1CarriesPodsOnItsShouldersAndItsBack()
+    {
+        var stock = s_vehicles.Single(v => v.Id == MadBeepMod.Mwp1Id).Stocked;
+        string[] pods = ["left", "right", "back"];
+        Assert.All(pods, p => Assert.True(stock.Slots.Single(s => s.Id == p).Takes(Components.Mwp1TurretPod) && stock.Slots.Single(s => s.Id == p).Takes(Components.Mwp1CargoPod)));
+        Assert.Equal(Components.Mwp1CargoPod.Inventory, stock.Inventory);
+        Assert.True(stock.Inventory!.Stacks);
+        Assert.Null(stock.With("back", null).Inventory);
+
+        var boxes = stock.With("left", Components.Mwp1CargoPod).With("right", Components.Mwp1CargoPod);
+        Assert.Equal(new InventoryDefinition(20, 60), boxes.Inventory);
+        Assert.Equal(stock.Boxes.Count + 2, boxes.Boxes.Count);
+
+        var armed = stock.With("left", Components.Mwp1TurretPod).With("right", Components.Mwp1TurretPod).With("back", Components.Mwp1TurretPod);
+        Assert.Null(armed.Problem());
+        Assert.Null(armed.Inventory);
+        Assert.Equal(1 + 9, armed.Seats.Count);
+        var gunners = armed.Seats.Skip(1).ToArray();
+        Assert.All(gunners, g => Assert.True(g.Secured && g.Turret is not null && g.Turret.Position.Y > g.Position.Y + 10));
+        Assert.Equal(9, gunners.Select(g => g.Name).Distinct().Count());
+        Assert.Equal(9, gunners.Select(g => g.Turret!.Position).Distinct().Count());
+        var left = gunners[..3];
+        var right = gunners[3..6];
+        Assert.All(left.Zip(right), p => Assert.True(Vector3.Distance(p.First.Turret!.Position with { X = -p.First.Turret.Position.X }, p.Second.Turret!.Position) < 1e-4f
+            && MathF.Abs(p.First.Turret.Yaw + p.Second.Turret.Yaw) < 1e-4f));
+        Assert.All(left, g => Assert.True(g.Turret!.Position.X > 19));
+        Assert.All(gunners[6..], g => Assert.True(g.Turret!.Position.Z < -15.5f));
+        Assert.True(armed.Mass > stock.Mass);
+        Assert.True(armed.TopSpeed <= stock.TopSpeed);
     }
 
     [Fact]

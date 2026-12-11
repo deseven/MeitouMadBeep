@@ -48,6 +48,21 @@ msgstr "Blindaje"
 msgid "Armor plates kit"
 msgstr "Kit de placas de blindaje"
 
+msgid "Back"
+msgstr "Espalda"
+
+msgid "Back left gunner"
+msgstr "Artillero espalda izquierda"
+
+msgid "Back right gunner"
+msgstr "Artillero espalda derecha"
+
+msgid "Back top gunner"
+msgstr "Artillero espalda arriba"
+
+msgid "Balance recovery"
+msgstr "Recuperación del equilibrio"
+
 msgid "Bandstand gunner"
 msgstr "Artillero plataforma"
 
@@ -303,6 +318,12 @@ msgstr "Fly: componentes"
 msgid "Fore bay"
 msgstr "Compartimento de proa"
 
+msgid "Four legs under the body, pacing by sides"
+msgstr "Cuatro patas bajo el cuerpo, ambladura por lados"
+
+msgid "Six splayed legs, stepping in threes"
+msgstr "Seis patas abiertas, avanzan de tres en tres"
+
 msgid "Foxhound"
 msgstr ""
 
@@ -489,11 +510,23 @@ msgstr "Hélice de serie grande"
 msgid "Large tug propeller"
 msgstr "Hélice de remolcador grande"
 
+msgid "Left front gunner"
+msgstr "Artillero izquierda delante"
+
 msgid "Left gunner"
 msgstr "Artillero izquierda"
 
+msgid "Left rear gunner"
+msgstr "Artillero izquierda detrás"
+
 msgid "Left side"
 msgstr "Lado izquierdo"
+
+msgid "Left top gunner"
+msgstr "Artillero izquierda arriba"
+
+msgid "Legs"
+msgstr "Patas"
 
 msgid "Lift"
 msgstr "Sustentación"
@@ -539,6 +572,9 @@ msgstr "Vigía derecha"
 
 msgid "Low gears: a hard pull from rest and up hills, so a weak engine moves a heavy load, but a low top speed."
 msgstr "Marchas cortas: mucha tracción al arrancar y en cuestas, así un motor débil mueve una carga pesada, pero con poca velocidad máxima."
+
+msgid "Lower stance, longer stride"
+msgstr "Postura más baja, zancada más larga"
 
 msgid "Medium all-terrain tires"
 msgstr "Neumáticos mixtos medianos"
@@ -711,11 +747,20 @@ msgstr "Piloto"
 msgid "Riders out of reach"
 msgstr "Pasajeros protegidos"
 
+msgid "Right front gunner"
+msgstr "Artillero derecha delante"
+
 msgid "Right gunner"
 msgstr "Artillero derecha"
 
+msgid "Right rear gunner"
+msgstr "Artillero derecha detrás"
+
 msgid "Right side"
 msgstr "Lado derecho"
+
+msgid "Right top gunner"
+msgstr "Artillero derecha arriba"
 
 msgid "Rolling in water"
 msgstr "Rodadura en el agua"
@@ -810,6 +855,9 @@ msgstr "Unidades de oruga pequeñas"
 msgid "Small tug propeller"
 msgstr "Hélice de remolcador pequeña"
 
+msgid "Steadiness under blows"
+msgstr "Estabilidad ante golpes"
+
 msgid "Steering lock"
 msgstr "Ángulo de giro"
 
@@ -869,6 +917,30 @@ msgstr "Gira sobre sí mismo"
 
 msgid "Twin 2-stroke"
 msgstr ""
+
+msgid "MWP1"
+msgstr ""
+
+msgid "MWP1 legs"
+msgstr "Patas del MWP1"
+
+msgid "MWP1 quadruped legs"
+msgstr "Patas de cuadrúpedo del MWP1"
+
+msgid "MWP1 reverse-joint legs"
+msgstr "Patas de articulación inversa del MWP1"
+
+msgid "MWP1 spider legs"
+msgstr "Patas de araña del MWP1"
+
+msgid "MWP1 cargo box"
+msgstr "Caja de carga del MWP1"
+
+msgid "MWP1 turret pod"
+msgstr "Cápsula de torretas del MWP1"
+
+msgid "MWP1: components"
+msgstr "MWP1: componentes"
 
 msgid "Upgrade 1"
 msgstr "Mejora 1"

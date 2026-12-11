@@ -5,7 +5,7 @@ namespace MadBeep;
 
 /// <summary>
 /// What a ground vehicle runs on: sets of tyres (one item is the whole set) of six types in three sizes and the Foxhound's pairs,
-/// suspensions, the AWD kit, and the Foxhound's and the Hog's own running gear. A set of tyres brings its ground response, its
+/// suspensions, the AWD kit, and the Foxhound's and the Hog's own running gear and the MWP1's legs. A set of tyres brings its ground response, its
 /// steering lock and its drag at speed; a suspension scales the travel a chassis gives its wheels (which is the off-road one's).
 /// Every type shares one model, drawn at each vehicle's size (<see cref="MadBeepMod"/>'s <c>Shod</c>); the axles' meshes, the
 /// lift, the springs' stiffness and what a suspension weighs there are each chassis' own (its slot's).
@@ -220,13 +220,115 @@ static partial class Components
 
     const float FullTrackResistance = 1.8f;
 
+    /// <summary>
+    /// The MWP1's legs, 12 by 14 cells, the pair of them one part: the stock ones, which bend forward at the knee, and
+    /// reverse-joint ones, which bend backward as a bird's. The same lengths, feet and weight; the reverse-joint ones are a side-grade on
+    /// purpose: they stand more crouched, which leaves the legs a longer stride (so a higher pace for a stronger engine to reach), and
+    /// a blow throws them off their balance sooner. Two sets of more legs, side-grades too, each heavier and bringing the frame that
+    /// carries its hips: the six spider legs stand splayed round the body and step in threes, the slowest and by far the hardest to
+    /// knock over; the quadruped legs stand under it fore and aft and pace by sides, between the two in both. On them
+    /// the body is held level. What each looks like and how its legs stand on the chassis is the chassis'.
+    /// </summary>
+    public static readonly ComponentDefinition
+        ForwardLegs = new("madbeep-legs-forward")
+        {
+            Name = "MWP1 legs", Kind = Legs, Width = 12, Height = 14, Weight = 6000, Value = 20000, Mesh = "madbeep_mwp1_legs.mesh",
+        },
+        ReverseLegs = new("madbeep-legs-reverse")
+        {
+            Name = "MWP1 reverse-joint legs", Kind = Legs, Width = 12, Height = 14, Weight = 6000, Value = 20000,
+            Mesh = "madbeep_mwp1_legs_reverse.mesh",
+            Details = [Detail("Lower stance, longer stride")],
+            Apply = d => d with { Resistance = d.Resistance * ReverseLegsResistance },
+        },
+        SpiderLegs = new("madbeep-legs-spider")
+        {
+            Name = "MWP1 spider legs", Kind = Legs, Width = 12, Height = 14, Weight = 8000, Value = 26000,
+            Mesh = "madbeep_mwp1_legs_spider.mesh",
+            Details =
+            [
+                Detail("Six splayed legs, stepping in threes"), .. Changed("Steadiness under blows", SpiderLegsKnock),
+                .. Changed("Balance recovery", SpiderLegsRecovery),
+            ],
+            Apply = d => d with { Ground = Gripping(SpiderLegsGrip) },
+        },
+        QuadLegs = new("madbeep-legs-quad")
+        {
+            Name = "MWP1 quadruped legs", Kind = Legs, Width = 12, Height = 14, Weight = 7000, Value = 23000,
+            Mesh = "madbeep_mwp1_legs_quad.mesh",
+            Details = [Detail("Four legs under the body, pacing by sides"), .. Changed("Steadiness under blows", QuadLegsKnock)],
+            Apply = d => d with { Resistance = d.Resistance * QuadLegsResistance, Ground = Gripping(QuadLegsGrip) },
+        };
+
+    /// <summary>
+    /// What a set of legs makes of the walker its chassis has on it (the chassis' slot calls this once it has put the legs on:
+    /// a component's own function runs before its slot's, when there is no walker yet).
+    /// </summary>
+    internal static WalkerDefinition Tuned(ComponentDefinition legs, WalkerDefinition walker)
+    {
+        var made = legs.Id == ReverseLegs.Id ? walker with { Stand = walker.Stand * ReverseLegsStand, RunLift = 0.2f, RiseSeconds = 5 }
+            : legs.Id == SpiderLegs.Id ? walker with
+            {
+                KnockSpeed = walker.KnockSpeed * SpiderLegsKnock, Recovery = walker.Recovery * SpiderLegsRecovery, Lean = walker.Lean * FourLegsLean,
+                Collapses = true, RunLift = 0.05f, AnkleTilt = SpiderLegsSlope * MathF.PI / 180, RiseSeconds = 3,
+            }
+            : legs.Id == QuadLegs.Id ? walker with
+            {
+                KnockSpeed = walker.KnockSpeed * QuadLegsKnock, Lean = walker.Lean * FourLegsLean, RunLift = 0.15f, AnkleTilt = QuadLegsSlope * MathF.PI / 180, RiseSeconds = 4,
+            }
+            : walker with { KnockSpeed = walker.KnockSpeed * ForwardLegsKnock, RunLift = 0.18f, RiseSeconds = 5 };
+        // A foot always down, whatever the legs: made up in the air, speed its steps did not keep up with looked like sliding.
+        return (made with { Flight = 0 }).Paced((LegsPace(legs) + PaceOver) / 0.36f);
+    }
+
+    /// <summary>
+    /// The fastest each set of legs carries a walker (km/h), whatever its engine: the quadruped legs the fastest, the reverse-joint
+    /// ones a middle, the stock ones slow and the spider legs the slowest. How soon it gets there is its engine's and its load's.
+    /// </summary>
+    /// <summary>
+    /// What a pace is set over its figure (km/h), so that the window, which cuts the decimals off, shows the figure.
+    /// </summary>
+    const float PaceOver = 0.2f;
+
+    static float LegsPace(ComponentDefinition legs) =>
+        legs.Id == QuadLegs.Id ? 90 : legs.Id == ReverseLegs.Id ? 65 : legs.Id == SpiderLegs.Id ? 25 : 40;
+
+    /// <summary>
+    /// What the reverse-joint legs make of a walker's stand (art/build_mwp1.py has the MWP1's as STAND_REVERSE); what the quick
+    /// sets leave of what walking costs it, so that its engine takes it to their pace; the stock legs' steadiness under blows.
+    /// </summary>
+    const float ReverseLegsStand = 0.96f, ReverseLegsResistance = 0.5f, QuadLegsResistance = 0.1f, ForwardLegsKnock = 1.2f;
+
+    /// <summary>
+    /// The steepest ground the many-legged sets' feet hold (degrees; a walker's default is 30): its planner takes slopes up to that.
+    /// </summary>
+    const float SpiderLegsSlope = 45, QuadLegsSlope = 38;
+
+    /// <summary>
+    /// How much better than a plain sole the many-legged sets' feet hold the ground (the spider's claws, the quadruped's hooves):
+    /// a slope is taken only as far as the feet's grip holds on it.
+    /// </summary>
+    const float SpiderLegsGrip = 1.5f, QuadLegsGrip = 1.2f;
+
+    /// <summary>
+    /// A walker's feet on each ground with <paramref name="grip"/> times the hold.
+    /// </summary>
+    static GroundResponse Gripping(float grip) =>
+        new([.. Enumerable.Range(0, GroundResponse.Count).Select(t => WalkerDefinition.Feet[(GroundType)t] with { Grip = WalkerDefinition.Feet[(GroundType)t].Grip * grip })]);
+
+    /// <summary>
+    /// What four legs make of the blow that knocks a walker over (the spider legs' also of how fast its balance comes back), and of
+    /// how far it leans into its pull and its turns: legs fore and aft hold the body level.
+    /// </summary>
+    const float SpiderLegsKnock = 1.6f, SpiderLegsRecovery = 1.5f, QuadLegsKnock = 1.3f, FourLegsLean = 0.3f;
+
     static ComponentDefinition[] Running =>
     [
         RoadTyres, AllTerrainTyres, OffRoadTyres, PaddleTyres, BalloonTyres, TrackUnits,
         MediumRoadTyres, MediumAllTerrainTyres, MediumOffRoadTyres, MediumPaddleTyres, MediumBalloonTyres,
         LargeRoadTyres, LargeAllTerrainTyres, LargeOffRoadTyres, LargePaddleTyres, LargeBalloonTyres,
         BikeRoadTyres, BikeOffRoadTyres, BikePaddleTyres, StockForks, OffRoadForks, LongForks, StockSprings, OffRoadSprings, LongSprings,
-        TransferCase, HalfTrackBogies, FullTrack,
+        TransferCase, HalfTrackBogies, FullTrack, ForwardLegs, ReverseLegs, SpiderLegs, QuadLegs,
     ];
 
     /// <summary>
