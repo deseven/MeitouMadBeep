@@ -12,8 +12,8 @@ msgstr "크랭크로 구동되어 공기를 더 밀어 넣는 블로어: 출력�
 msgid "A coarse pitch: faster, but the boat turns slower."
 msgstr "피치가 큰 스크루: 더 빠르지만 배의 선회가 느려진다."
 
-msgid "A dynamo run off the engine. It costs power and weight and does nothing yet."
-msgstr "엔진으로 돌리는 발전기. 출력과 무게를 잡아먹지만 아직은 쓸모가 없다."
+msgid "A second dynamo run off the engine: it makes as much electricity again as the engine's own. An engine takes several. What they make takes engine power."
+msgstr "엔진으로 돌리는 두 번째 발전기. 엔진 자체 발전기만큼의 전력을 더 만든다. 엔진 하나에 여러 개를 달 수 있다. 만든 전력만큼 엔진 출력을 쓴다."
 
 msgid "A mild block tread: a little better on all loose ground, a little worse on roads, a little slower."
 msgstr "순한 블록 트레드: 모든 무른 땅에서 조금 낫고, 도로에서는 조금 못하며, 조금 느리다."
@@ -1004,3 +1004,54 @@ msgstr "휠 트래블"
 
 msgid "Wheels"
 msgstr "바퀴"
+
+msgid "Mounted crossbow"
+msgstr "거치식 석궁"
+
+msgid "Mounted crossbow mkII"
+msgstr "거치식 석궁 mkII"
+
+msgid "Harpoon turret"
+msgstr "작살 포탑"
+
+msgid "Harpoon turret mkII"
+msgstr "작살 포탑 mkII"
+
+msgid "Double-barrel harpoon turret"
+msgstr "쌍열 작살 포탑"
+
+msgid "Multi-barrel harpoon turret"
+msgstr "다열 작살 포탑"
+
+msgid "Turret mount 1"
+msgstr "포탑 거치대 1"
+
+msgid "Turret mount 2"
+msgstr "포탑 거치대 2"
+
+msgid "Turret mount 3"
+msgstr "포탑 거치대 3"
+
+msgid "Turrets"
+msgstr "포탑"
+
+msgid "Generator output"
+msgstr "발전량"
+
+msgid "A heavy crossbow on a swivel. It needs no electricity."
+msgstr "회전대에 얹은 무거운 석궁. 전력이 필요 없다."
+
+msgid "A stronger crossbow on a swivel that shoots farther. It needs no electricity."
+msgstr "회전대에 얹은 더 강하고 사거리가 긴 석궁. 전력이 필요 없다."
+
+msgid "A harpoon gun, easy to handle and quick to reload. It needs electricity."
+msgstr "다루기 쉽고 재장전이 빠른 작살포. 전력이 필요하다."
+
+msgid "A harpoon gun with more power. It needs more electricity."
+msgstr "위력이 더 강한 작살포. 전력이 더 많이 필요하다."
+
+msgid "Two barrels for two shots, each a little weaker. It needs electricity."
+msgstr "포신 두 개로 두 발을 쏘지만 한 발의 위력은 조금 약하다. 전력이 필요하다."
+
+msgid "Six barrels fired one after another, at a shorter range. It needs a lot of electricity."
+msgstr "포신 여섯 개를 차례로 쏘지만 사거리는 짧다. 전력이 많이 필요하다."

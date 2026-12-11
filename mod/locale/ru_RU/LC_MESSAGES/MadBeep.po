@@ -12,8 +12,8 @@ msgstr "Нагнетатель с приводом от коленвала, вг
 msgid "A coarse pitch: faster, but the boat turns slower."
 msgstr "Крупный шаг: быстрее, но лодка поворачивает медленнее."
 
-msgid "A dynamo run off the engine. It costs power and weight and does nothing yet."
-msgstr "Динамо-машина с приводом от двигателя. Отнимает мощность и вес, а пользы пока никакой."
+msgid "A second dynamo run off the engine: it makes as much electricity again as the engine's own. An engine takes several. What they make takes engine power."
+msgstr "Вторая динамо-машина с приводом от двигателя: даёт столько же электричества, сколько собственная у двигателя. На двигатель ставится несколько. Выработка отнимает мощность двигателя."
 
 msgid "A mild block tread: a little better on all loose ground, a little worse on roads, a little slower."
 msgstr "Мягкий блочный протектор: чуть лучше на любом рыхлом грунте, чуть хуже на дорогах, чуть медленнее."
@@ -1004,3 +1004,54 @@ msgstr "Ход подвески"
 
 msgid "Wheels"
 msgstr "Колёса"
+
+msgid "Mounted crossbow"
+msgstr "Станковый арбалет"
+
+msgid "Mounted crossbow mkII"
+msgstr "Станковый арбалет mkII"
+
+msgid "Harpoon turret"
+msgstr "Гарпунная турель"
+
+msgid "Harpoon turret mkII"
+msgstr "Гарпунная турель mkII"
+
+msgid "Double-barrel harpoon turret"
+msgstr "Двуствольная гарпунная турель"
+
+msgid "Multi-barrel harpoon turret"
+msgstr "Многоствольная гарпунная турель"
+
+msgid "Turret mount 1"
+msgstr "Крепление турели 1"
+
+msgid "Turret mount 2"
+msgstr "Крепление турели 2"
+
+msgid "Turret mount 3"
+msgstr "Крепление турели 3"
+
+msgid "Turrets"
+msgstr "Турели"
+
+msgid "Generator output"
+msgstr "Выработка генератора"
+
+msgid "A heavy crossbow on a swivel. It needs no electricity."
+msgstr "Тяжёлый арбалет на вертлюге. Электричество не нужно."
+
+msgid "A stronger crossbow on a swivel that shoots farther. It needs no electricity."
+msgstr "Более мощный арбалет на вертлюге, бьёт дальше. Электричество не нужно."
+
+msgid "A harpoon gun, easy to handle and quick to reload. It needs electricity."
+msgstr "Гарпунная пушка: проста в обращении и быстро перезаряжается. Нужно электричество."
+
+msgid "A harpoon gun with more power. It needs more electricity."
+msgstr "Гарпунная пушка помощнее. Нужно больше электричества."
+
+msgid "Two barrels for two shots, each a little weaker. It needs electricity."
+msgstr "Два ствола — два выстрела, каждый чуть слабее. Нужно электричество."
+
+msgid "Six barrels fired one after another, at a shorter range. It needs a lot of electricity."
+msgstr "Шесть стволов стреляют один за другим, но бьют ближе. Нужно много электричества."

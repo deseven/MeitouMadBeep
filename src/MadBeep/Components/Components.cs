@@ -15,7 +15,7 @@ static partial class Components
     public const string Engine = "engine", Tyres = "tyres", Suspension = "suspension", Drive = "drive", Gear = "gear",
         Propeller = "propeller", Rotor = "rotor", Armour = "armour", Cover = "cover", Gas = "gas", Steering = "steering",
         Bay = "bay", Sidecar = "sidecar", Carriage = "carriage", Body = "body", Deck = "deck", Pylon = "pylon", Hold = "hold",
-        EngineUpgrade = "engine-upgrade", GearboxKind = "gearbox", Legs = "legs", Pod = "pod";
+        EngineUpgrade = "engine-upgrade", GearboxKind = "gearbox", Legs = "legs", Pod = "pod", Turret = "turret";
 
     /// <summary>
     /// Where the debug menu's item picker lists the components: one category (the mod's name, not translated), and in it groups
@@ -28,6 +28,7 @@ static partial class Components
     static readonly Dictionary<string, string> KindGroups = new()
     {
         [Tyres] = "Wheels", [Suspension] = "Suspension", [Drive] = "Optional upgrades", [Propeller] = "Propellers", [Armour] = "Armor",
+        [Turret] = "Turrets",
     };
 
     static readonly Dictionary<(string Kind, EngineTier Tier), string> TierGroups = new()
@@ -102,7 +103,7 @@ static partial class Components
     /// Every shared component.
     /// </summary>
     public static ComponentDefinition[] All =>
-        [.. new[] { Engines, EngineUpgrades.All, Gearboxes, Running, Fittings, Attachments }.SelectMany(c => c).Select(c => c with { Description = Description(c) })];
+        [.. new[] { Engines, EngineUpgrades.All, Gearboxes, Running, Fittings, Attachments, Turrets }.SelectMany(c => c).Select(c => c with { Description = Description(c) })];
 
     /// <summary>
     /// What the shared parts do, as their items' descriptions say (the vehicles that take one are in its tooltip: the framework's).
@@ -127,6 +128,12 @@ static partial class Components
         (LargeFastScrew, "A coarse pitch: faster, but the boat turns slower."),
         (TugScrew, "A big, slow propeller: the boat turns faster but is slower."),
         (LargeTugScrew, "A big, slow propeller: the boat turns faster but is slower."),
+        (MountedCrossbow, "A heavy crossbow on a swivel. It needs no electricity."),
+        (MountedCrossbowMk2, "A stronger crossbow on a swivel that shoots farther. It needs no electricity."),
+        (HarpoonTurret, "A harpoon gun, easy to handle and quick to reload. It needs electricity."),
+        (HarpoonTurretMk2, "A harpoon gun with more power. It needs more electricity."),
+        (DoubleHarpoonTurret, "Two barrels for two shots, each a little weaker. It needs electricity."),
+        (MultiHarpoonTurret, "Six barrels fired one after another, at a shorter range. It needs a lot of electricity."),
     ];
 
     const string RoadTyresText = "Plain tires for roads and hard ground.",

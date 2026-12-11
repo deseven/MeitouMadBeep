@@ -48,7 +48,7 @@ public sealed partial class MadBeepMod
         // The searchlight on the bridge's roof, reaching far ahead, and the lamps either side of the bow (art/build_dogfish.py).
         Lights =
         [
-            new VehicleLight(new Vector3(0, 40.7f, 38.6f), new Vector3(0, -0.2f, 1)) { Radius = 700, Inner = 12 * MathF.PI / 180, Outer = 40 * MathF.PI / 180 },
+            new VehicleLight(new Vector3(0, 40.7f, 38.6f), new Vector3(0, -0.2f, 1)) { Radius = 700, Inner = 12 * MathF.PI / 180, Outer = 40 * MathF.PI / 180, Draw = 4 * LampDraw },
             .. HeadLights(5, 25.2f, 99.2f),
         ],
         // A warship's horn: one low note, heard far.

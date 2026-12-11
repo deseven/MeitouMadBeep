@@ -12,8 +12,8 @@ msgstr "Ein von der Kurbelwelle angetriebenes Gebläse, das mehr Luft hineinpres
 msgid "A coarse pitch: faster, but the boat turns slower."
 msgstr "Eine grobe Steigung: schneller, aber das Boot wendet langsamer."
 
-msgid "A dynamo run off the engine. It costs power and weight and does nothing yet."
-msgstr "Eine vom Motor angetriebene Lichtmaschine. Kostet Leistung und Gewicht und hat noch keinen Nutzen."
+msgid "A second dynamo run off the engine: it makes as much electricity again as the engine's own. An engine takes several. What they make takes engine power."
+msgstr "Ein zweiter Dynamo am Motor: Er liefert noch einmal so viel Strom wie der eigene des Motors. Ein Motor nimmt mehrere auf. Was sie erzeugen, kostet Motorleistung."
 
 msgid "A mild block tread: a little better on all loose ground, a little worse on roads, a little slower."
 msgstr "Mildes Blockprofil: etwas besser auf jedem losen Boden, etwas schlechter auf Straßen, etwas langsamer."
@@ -1004,3 +1004,54 @@ msgstr "Federweg"
 
 msgid "Wheels"
 msgstr "Räder"
+
+msgid "Mounted crossbow"
+msgstr "Lafetten-Armbrust"
+
+msgid "Mounted crossbow mkII"
+msgstr "Lafetten-Armbrust MkII"
+
+msgid "Harpoon turret"
+msgstr "Harpunengeschütz"
+
+msgid "Harpoon turret mkII"
+msgstr "Harpunengeschütz MkII"
+
+msgid "Double-barrel harpoon turret"
+msgstr "Doppelläufiges Harpunengeschütz"
+
+msgid "Multi-barrel harpoon turret"
+msgstr "Mehrläufiges Harpunengeschütz"
+
+msgid "Turret mount 1"
+msgstr "Geschützlafette 1"
+
+msgid "Turret mount 2"
+msgstr "Geschützlafette 2"
+
+msgid "Turret mount 3"
+msgstr "Geschützlafette 3"
+
+msgid "Turrets"
+msgstr "Geschütze"
+
+msgid "Generator output"
+msgstr "Generatorleistung"
+
+msgid "A heavy crossbow on a swivel. It needs no electricity."
+msgstr "Eine schwere Armbrust auf einer Drehlafette. Sie braucht keinen Strom."
+
+msgid "A stronger crossbow on a swivel that shoots farther. It needs no electricity."
+msgstr "Eine stärkere Armbrust auf einer Drehlafette, die weiter schießt. Sie braucht keinen Strom."
+
+msgid "A harpoon gun, easy to handle and quick to reload. It needs electricity."
+msgstr "Ein Harpunengeschütz, leicht zu bedienen und schnell nachgeladen. Es braucht Strom."
+
+msgid "A harpoon gun with more power. It needs more electricity."
+msgstr "Ein Harpunengeschütz mit mehr Wucht. Es braucht mehr Strom."
+
+msgid "Two barrels for two shots, each a little weaker. It needs electricity."
+msgstr "Zwei Läufe für zwei Schüsse, jeder etwas schwächer. Es braucht Strom."
+
+msgid "Six barrels fired one after another, at a shorter range. It needs a lot of electricity."
+msgstr "Sechs Läufe, nacheinander abgefeuert, mit kürzerer Reichweite. Es braucht viel Strom."

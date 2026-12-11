@@ -111,6 +111,15 @@ static partial class Components
         Motored(id, name, EngineTier.Heavy, kw, kg, idle, top, kind, value, louder);
 
     /// <summary>
+    /// The electricity the generator an engine of <paramref name="kw"/> kW comes with makes at the most, in the game's units (whole
+    /// ones, as its buildings'): by the root of its power, so that a buggy's single lights its lamps (2), a truck's V8 runs a harpoon
+    /// gun beside them (7) and a barge's V20 several (22), still well under the game's small generator building (40).
+    /// </summary>
+    public static float Generated(float kw) => MathF.Floor(GeneratedAtOneKw * MathF.Sqrt(kw));
+
+    const float GeneratedAtOneKw = 0.7f;
+
+    /// <summary>
     /// An engine of <paramref name="kw"/> kW and <paramref name="kg"/> kg, idling at <paramref name="idle"/> rpm and running up to
     /// <paramref name="top"/>, <paramref name="louder"/> dB over what its vehicle makes of an engine's sound (how loud and how far a
     /// chassis carries it is the chassis'), with its tier's upgrade slots and what they make of it (<see cref="EngineUpgrades.Tuned"/>).
@@ -123,6 +132,7 @@ static partial class Components
         return new($"madbeep-engine-{id}")
         {
             Name = name, Kind = Engine, Width = width, Height = height, Weight = kg, Value = value, Mesh = $"madbeep_engine_{id}.mesh", Watts = kw * 1000,
+            Generates = Generated(kw),
             Sound = new EngineSoundDefinition(idle, top) { Kind = kind, VolumeDb = louder },
             Slots = [.. UpgradeSlotNames.Take(UpgradeSlots(tier)).Select((n, i) => new SlotDefinition($"upgrade-{i + 1}")
             {

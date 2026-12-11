@@ -12,8 +12,8 @@ msgstr "クランクで駆動し空気を押し込むブロワー：出力は上
 msgid "A coarse pitch: faster, but the boat turns slower."
 msgstr "粗いピッチ。速くなるが、船の旋回は遅くなる。"
 
-msgid "A dynamo run off the engine. It costs power and weight and does nothing yet."
-msgstr "エンジンで回す発電機。出力と重量を食うが、今のところ何の役にも立たない。"
+msgid "A second dynamo run off the engine: it makes as much electricity again as the engine's own. An engine takes several. What they make takes engine power."
+msgstr "エンジンで回す二つ目の発電機。エンジン自身の発電機と同じだけの電力を追加する。一つのエンジンに複数取り付けられる。発電した分だけエンジンの出力を使う。"
 
 msgid "A mild block tread: a little better on all loose ground, a little worse on roads, a little slower."
 msgstr "穏やかなブロックトレッド。緩い地面ではどこでも少し良く、道路では少し悪く、少し遅い。"
@@ -1004,3 +1004,54 @@ msgstr "ホイールトラベル"
 
 msgid "Wheels"
 msgstr "車輪"
+
+msgid "Mounted crossbow"
+msgstr "据え付けクロスボウ"
+
+msgid "Mounted crossbow mkII"
+msgstr "据え付けクロスボウ mkII"
+
+msgid "Harpoon turret"
+msgstr "ハープーンタレット"
+
+msgid "Harpoon turret mkII"
+msgstr "ハープーンタレット mkII"
+
+msgid "Double-barrel harpoon turret"
+msgstr "二連装ハープーンタレット"
+
+msgid "Multi-barrel harpoon turret"
+msgstr "多連装ハープーンタレット"
+
+msgid "Turret mount 1"
+msgstr "タレットマウント 1"
+
+msgid "Turret mount 2"
+msgstr "タレットマウント 2"
+
+msgid "Turret mount 3"
+msgstr "タレットマウント 3"
+
+msgid "Turrets"
+msgstr "タレット"
+
+msgid "Generator output"
+msgstr "発電量"
+
+msgid "A heavy crossbow on a swivel. It needs no electricity."
+msgstr "旋回台に載せた重いクロスボウ。電力は不要。"
+
+msgid "A stronger crossbow on a swivel that shoots farther. It needs no electricity."
+msgstr "旋回台に載せた、より強力で射程の長いクロスボウ。電力は不要。"
+
+msgid "A harpoon gun, easy to handle and quick to reload. It needs electricity."
+msgstr "扱いやすく装填の速いハープーン砲。電力が必要。"
+
+msgid "A harpoon gun with more power. It needs more electricity."
+msgstr "より威力の高いハープーン砲。より多くの電力が必要。"
+
+msgid "Two barrels for two shots, each a little weaker. It needs electricity."
+msgstr "二本の砲身で二発撃てるが、一発ごとの威力はやや低い。電力が必要。"
+
+msgid "Six barrels fired one after another, at a shorter range. It needs a lot of electricity."
+msgstr "六本の砲身を次々に撃つが、射程は短い。多くの電力が必要。"

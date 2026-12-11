@@ -7,10 +7,10 @@ namespace MadBeep;
 /// What an engine upgrade does, as shares of its engine's own power and weight (added up over everything fitted to it, not compounded):
 /// <paramref name="Power"/> and <paramref name="Weight"/>; whether it is a boost (forced induction, which an intercooler makes
 /// stronger), whether an engine takes only one, the vehicle's health it leaves (an overbored block cracks sooner), whether it is the
-/// intercooler, and the item's weight (kg) and value at the light tier.
+/// intercooler, how many times the engine's own generator's output it adds, and the item's weight (kg) and value at the light tier.
 /// </summary>
 sealed record UpgradeEffect(float Power, float Weight, bool Boost = false, bool Unique = true, float Health = 1, bool Cooler = false, float Kg = 5,
-    int Value = 1000);
+    int Value = 1000, float Generates = 0);
 
 /// <summary>
 /// The engines' upgrades: items fitted into an engine's own slots (the framework's <see cref="ComponentDefinition.Slots"/>), each in
@@ -35,7 +35,7 @@ static class EngineUpgrades
     {
         [Supercharger] = new(0.15f, 0.20f, Boost: true, Kg: 12, Value: 1500),
         [Injection] = new(0.10f, 0, Kg: 3, Value: 1000),
-        [Generator] = new(-0.10f, 0.10f, Unique: false, Kg: 10, Value: 600),
+        [Generator] = new(0, 0.10f, Unique: false, Kg: 10, Value: 600, Generates: 1),
         [Overbore] = new(0.15f, -0.05f, Health: 0.9f, Kg: 4, Value: 1200),
         [Intercooler] = new(0, 0.05f, Cooler: true, Kg: 6, Value: 900),
         [Turbo] = new(0.20f, 0.10f, Boost: true, Kg: 8, Value: 1800),
@@ -49,7 +49,7 @@ static class EngineUpgrades
     {
         [Supercharger] = "A blower driven off the crank that forces more air in: more power, but it is heavy. An engine takes one.",
         [Injection] = "Reworked injection or carburettors that meter the fuel better: more power for nothing. An engine takes one.",
-        [Generator] = "A dynamo run off the engine. It costs power and weight and does nothing yet.",
+        [Generator] = "A second dynamo run off the engine: it makes as much electricity again as the engine's own. An engine takes several. What they make takes engine power.",
         [Overbore] = "Cylinders bored out with bigger pistons: more power and a lighter block, but the vehicle has less health. An engine takes one.",
         [Intercooler] = "Cools what a turbo or a supercharger forces in: each of them gives half again as much. An engine takes one.",
         [Turbo] = "A turbine in the exhaust that forces more air in: more power for little weight. An engine takes one.",
@@ -110,6 +110,7 @@ static class EngineUpgrades
     {
         if (e.Power != 0) yield return new("Engine power", Change(e.Power));
         if (e.Weight != 0) yield return new("Engine weight", Change(e.Weight));
+        if (e.Generates != 0) yield return new("Generator output", Change(e.Generates));
         if (e.Cooler) yield return new("Boosts", Change(Cooled - 1));
         if (e.Health != 1) yield return new("Vehicle health", Change(e.Health - 1));
     }
@@ -127,7 +128,7 @@ static class EngineUpgrades
 
     /// <summary>
     /// An engine as its upgrades make it (the engines' <see cref="ComponentDefinition.Tune"/>): their power and weight added up as
-    /// shares of its own, the boosts' half again with an intercooler, and with any boost its sound whines and is louder.
+    /// shares of its own, the boosts' half again with an intercooler, each generator's output added to its own generator's, and with any boost its sound whines and is louder.
     /// </summary>
     public static ComponentDefinition Tuned(ComponentDefinition engine, IReadOnlyList<ComponentDefinition> fitted)
     {
@@ -141,6 +142,7 @@ static class EngineUpgrades
         {
             Watts = engine.Watts * power,
             Weight = engine.Weight * weight,
+            Generates = engine.Generates * (1 + effects.Sum(e => e.Generates)),
             Sound = engine.Sound is { } sound && boosts > 0 ? sound with { Turbo = true, VolumeDb = sound.VolumeDb + boosts } : engine.Sound,
         };
     }

@@ -56,7 +56,7 @@ public sealed partial class MadBeepMod
         ],
         Inventory = new InventoryDefinition(5, 5) { Stacks = false },
         // The lamp under the nose, looking ahead and down (art/build_firefly.py).
-        Lights = [new VehicleLight(new Vector3(0, -10.6f, 25.6f), new Vector3(0, -0.35f, 1)) { Radius = 500 }],
+        Lights = [new VehicleLight(new Vector3(0, -10.6f, 25.6f), new Vector3(0, -0.35f, 1)) { Radius = 500, Draw = 2 * LampDraw }],
         Flight = new FlightDefinition
         {
             RotorRadius = FireflyRotor,
@@ -124,7 +124,7 @@ public sealed partial class MadBeepMod
                 new SeatDefinition(new Vector3(side * 9, -8, 1.5f))
                 {
                     Name = gunner, Side = side, Secured = false,
-                    Turret = new TurretSeat(CrossbowTurret, new Vector3(side * 19, -8, 3), side * MathF.PI / 2),
+                    Turret = Mount(new Vector3(side * 19, -8, 3), side * MathF.PI / 2),
                 },
             ])),
         };

@@ -114,7 +114,7 @@ public sealed partial class MadBeepMod
                     .. turrets.Select((t, i) => new SeatDefinition(place.At(5.5f, -8, seats[i]))
                     {
                         Name = gunners[i], Yaw = place.Yaw(0), Side = place.At(1, 0, seats[i]).X < 0 ? -1 : 1,
-                        Turret = new TurretSeat(CrossbowTurret, place.At(t.U, t.V, t.W), place.Yaw(t.Turn)),
+                        Turret = Mount(place.At(t.U, t.V, t.W), place.Yaw(t.Turn)),
                     }),
                 ]),
                 (Components.Mwp1CargoPod, [new($"madbeep_mwp1_cargo_{id}.mesh")], null))(pod) with { Inventory = null },

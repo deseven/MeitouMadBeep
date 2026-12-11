@@ -11,7 +11,7 @@ msgstr ""
 msgid "A coarse pitch: faster, but the boat turns slower."
 msgstr ""
 
-msgid "A dynamo run off the engine. It costs power and weight and does nothing yet."
+msgid "A second dynamo run off the engine: it makes as much electricity again as the engine's own. An engine takes several. What they make takes engine power."
 msgstr ""
 
 msgid "A mild block tread: a little better on all loose ground, a little worse on roads, a little slower."
@@ -1002,4 +1002,55 @@ msgid "Wheel travel"
 msgstr ""
 
 msgid "Wheels"
+msgstr ""
+
+msgid "Mounted crossbow"
+msgstr ""
+
+msgid "Mounted crossbow mkII"
+msgstr ""
+
+msgid "Harpoon turret"
+msgstr ""
+
+msgid "Harpoon turret mkII"
+msgstr ""
+
+msgid "Double-barrel harpoon turret"
+msgstr ""
+
+msgid "Multi-barrel harpoon turret"
+msgstr ""
+
+msgid "Turret mount 1"
+msgstr ""
+
+msgid "Turret mount 2"
+msgstr ""
+
+msgid "Turret mount 3"
+msgstr ""
+
+msgid "Turrets"
+msgstr ""
+
+msgid "Generator output"
+msgstr ""
+
+msgid "A heavy crossbow on a swivel. It needs no electricity."
+msgstr ""
+
+msgid "A stronger crossbow on a swivel that shoots farther. It needs no electricity."
+msgstr ""
+
+msgid "A harpoon gun, easy to handle and quick to reload. It needs electricity."
+msgstr ""
+
+msgid "A harpoon gun with more power. It needs more electricity."
+msgstr ""
+
+msgid "Two barrels for two shots, each a little weaker. It needs electricity."
+msgstr ""
+
+msgid "Six barrels fired one after another, at a shorter range. It needs a lot of electricity."
 msgstr ""

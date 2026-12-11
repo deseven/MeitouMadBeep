@@ -121,7 +121,7 @@ public sealed partial class MadBeepMod
                         .. gunners.Select((g, i) => new SeatDefinition(new Vector3(0, g.Floor, g.Z - 1.5f))
                         {
                             Name = gunnerNames[i],
-                            Turret = new TurretSeat(CrossbowTurret, new Vector3(0, g.Floor + 8.3f, g.Z - 5), 0),
+                            Turret = Mount(new Vector3(0, g.Floor + 8.3f, g.Z - 5), 0),
                         }),
                     ])),
             },

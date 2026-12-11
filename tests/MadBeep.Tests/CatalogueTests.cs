@@ -65,6 +65,7 @@ public class CatalogueTests
         ["Engine components: medium"] = s_upgradeSlots, ["Engine components: heavy"] = s_upgradeSlots, ["Wheels"] = ["Wheels"],
         ["Suspension"] = ["Suspension"], ["Optional upgrades"] = ["AWD"], ["Propellers"] = ["Propeller"], ["Armor"] = ["Armor"],
         ["Gearboxes: light"] = ["Gearbox"], ["Gearboxes: medium"] = ["Gearbox"], ["Gearboxes: heavy"] = ["Gearbox"],
+        ["Turrets"] = ["Turret mount 1", "Turret mount 2", "Turret mount 3"],
     };
 
     /// <summary>
@@ -415,7 +416,11 @@ public class CatalogueTests
         Assert.Equal(new InventoryDefinition(20, 20) { Count = 6 }, boxes.Inventory);
         Assert.Equal(stock.Boxes.Count + 2, boxes.Boxes.Count);
 
-        var armed = stock.With("left", Components.Mwp1TurretPod).With("right", Components.Mwp1TurretPod).With("back", Components.Mwp1TurretPod);
+        var mounted = stock.With("left", Components.Mwp1TurretPod).With("right", Components.Mwp1TurretPod).With("back", Components.Mwp1TurretPod);
+        Assert.Null(mounted.Problem());
+        Assert.All(mounted.Seats, seat => Assert.Null(seat.Turret));
+        var armed = pods.SelectMany(p => Components.Mwp1TurretPod.Slots.Select(mount => SlotDefinition.FittedId(p, mount.Id)))
+            .Aggregate(mounted, (d, mount) => d.With(mount, Components.MountedCrossbowMk2));
         Assert.Null(armed.Problem());
         Assert.Null(armed.Inventory);
         Assert.Equal(1 + 9, armed.Seats.Count);
@@ -429,8 +434,69 @@ public class CatalogueTests
             && MathF.Abs(p.First.Turret.Yaw + p.Second.Turret.Yaw) < 1e-4f));
         Assert.All(left, g => Assert.True(g.Turret!.Position.X > 19));
         Assert.All(gunners[6..], g => Assert.True(g.Turret!.Position.Z < -15.5f));
-        Assert.True(armed.Mass > stock.Mass);
+        Assert.True(armed.Mass > mounted.Mass && mounted.Mass > stock.Mass);
         Assert.True(armed.TopSpeed <= stock.TopSpeed);
+    }
+
+    /// <summary>
+    /// Every gunner's seat is a mount: an ordinary seat until a turret is installed in its component's slot, and then that
+    /// turret's, with the electricity the game's building of it draws. Any mount takes any turret.
+    /// </summary>
+    [Fact]
+    public void EveryGunnersSeatIsAMountThatTakesAnyTurret()
+    {
+        ComponentDefinition[] turrets = [.. s_components.Where(c => c.Turret is not null)];
+        Assert.Equal(6, turrets.Length);
+        Assert.Equal([0, 0, 3, 5, 5, 10], turrets.Select(t => t.Turret!.Draw));
+        ComponentDefinition[] kits = [.. s_components.Where(c => c.Slots.Any(s => s.Kind == Components.Turret))];
+        Assert.Equal(11, kits.Length);
+        foreach (var vehicle in s_vehicles)
+        {
+            Assert.All(vehicle.Stocked.Seats, seat => Assert.Null(seat.Turret));
+            foreach (var slot in vehicle.Slots)
+            {
+                foreach (var kit in kits.Where(slot.Takes))
+                {
+                    var bare = vehicle.Stocked.With(slot.Id, kit);
+                    var (first, count) = bare.SeatsOf(slot.Id);
+                    Assert.All(bare.Seats, seat => Assert.Null(seat.Turret));
+                    foreach (var turret in turrets)
+                    {
+                        var armed = kit.Slots.Aggregate(bare, (d, mount) => d.With(SlotDefinition.FittedId(slot.Id, mount.Id), turret));
+                        Assert.Null(armed.Problem());
+                        var guns = armed.Seats.Skip(first).Take(count).Where(seat => seat.Turret is not null).ToArray();
+                        Assert.Equal(kit.Slots.Count, guns.Length);
+                        Assert.All(guns, seat => Assert.Equal((turret.Turret!.Building, turret.Turret.Draw), (seat.Turret!.Building, seat.Turret.Draw)));
+                        Assert.Equal(bare.Mass + kit.Slots.Count * turret.Weight, armed.Mass, 0.01f);
+                    }
+                }
+            }
+        }
+    }
+
+    /// <summary>
+    /// Every engine makes electricity, a stronger one more, each auxiliary generator as much again as the engine's own, without
+    /// taking power by being fitted; and the lamps that are electric draw some.
+    /// </summary>
+    [Fact]
+    public void EnginesMakeElectricityAndAGeneratorAddsTheEnginesOwnAgain()
+    {
+        ComponentDefinition[] engines = [.. s_components.Where(c => c.Kind == Components.Engine)];
+        Assert.All(engines, e => Assert.True(e.Generates >= 2 && e.Generates == MathF.Floor(e.Generates) && e.Generates < 40, $"{e.Id} makes {e.Generates}"));
+        Assert.All(engines.SelectMany(a => engines.Select(b => (a, b))), p => Assert.True(p.a.Watts < p.b.Watts || p.a.Generates >= p.b.Generates));
+        foreach (var engine in engines)
+        {
+            var generator = s_components.Single(c => c.Kind == Components.EngineUpgrade && c.Id.Contains("generator") && engine.Slots[0].Takes(c));
+            var twice = engine.Tune!(engine, [generator, generator]);
+            Assert.Equal(3 * engine.Generates, twice.Generates);
+            Assert.Equal(engine.Watts, twice.Watts);
+            Assert.True(twice.Weight > engine.Weight);
+        }
+
+        var rat = s_vehicles.Single(v => v.Id == MadBeepMod.RatId).Stocked;
+        Assert.Equal(2, rat.Lights.Sum(l => l.Draw));
+        Assert.True(rat.Power.Generates >= rat.Lights.Sum(l => l.Draw));
+        Assert.Equal(0, s_vehicles.Single(v => v.Id == MadBeepMod.CodId).Stocked.Lights.Sum(l => l.Draw));
     }
 
     [Fact]

@@ -12,8 +12,8 @@ msgstr "Um soprador movido pelo virabrequim que força mais ar: mais potência, 
 msgid "A coarse pitch: faster, but the boat turns slower."
 msgstr "Um passo longo: mais rápida, mas o barco vira mais devagar."
 
-msgid "A dynamo run off the engine. It costs power and weight and does nothing yet."
-msgstr "Um dínamo movido pelo motor. Custa potência e peso e ainda não serve para nada."
+msgid "A second dynamo run off the engine: it makes as much electricity again as the engine's own. An engine takes several. What they make takes engine power."
+msgstr "Um segundo dínamo acionado pelo motor: produz tanta eletricidade quanto o do próprio motor. Um motor aceita vários. O que eles geram consome potência do motor."
 
 msgid "A mild block tread: a little better on all loose ground, a little worse on roads, a little slower."
 msgstr "Uma banda de blocos suave: um pouco melhor em todo terreno solto, um pouco pior em estrada, um pouco mais lento."
@@ -1004,3 +1004,54 @@ msgstr "Curso da suspensão"
 
 msgid "Wheels"
 msgstr "Rodas"
+
+msgid "Mounted crossbow"
+msgstr "Besta montada"
+
+msgid "Mounted crossbow mkII"
+msgstr "Besta montada mkII"
+
+msgid "Harpoon turret"
+msgstr "Torre de arpões"
+
+msgid "Harpoon turret mkII"
+msgstr "Torre de arpões mkII"
+
+msgid "Double-barrel harpoon turret"
+msgstr "Torre de arpões de cano duplo"
+
+msgid "Multi-barrel harpoon turret"
+msgstr "Torre de arpões de vários canos"
+
+msgid "Turret mount 1"
+msgstr "Suporte de torre 1"
+
+msgid "Turret mount 2"
+msgstr "Suporte de torre 2"
+
+msgid "Turret mount 3"
+msgstr "Suporte de torre 3"
+
+msgid "Turrets"
+msgstr "Torres"
+
+msgid "Generator output"
+msgstr "Saída do gerador"
+
+msgid "A heavy crossbow on a swivel. It needs no electricity."
+msgstr "Uma besta pesada sobre um pivô. Não precisa de eletricidade."
+
+msgid "A stronger crossbow on a swivel that shoots farther. It needs no electricity."
+msgstr "Uma besta mais forte sobre um pivô, que atira mais longe. Não precisa de eletricidade."
+
+msgid "A harpoon gun, easy to handle and quick to reload. It needs electricity."
+msgstr "Um canhão de arpões, fácil de manejar e rápido de recarregar. Precisa de eletricidade."
+
+msgid "A harpoon gun with more power. It needs more electricity."
+msgstr "Um canhão de arpões mais potente. Precisa de mais eletricidade."
+
+msgid "Two barrels for two shots, each a little weaker. It needs electricity."
+msgstr "Dois canos para dois tiros, cada um um pouco mais fraco. Precisa de eletricidade."
+
+msgid "Six barrels fired one after another, at a shorter range. It needs a lot of electricity."
+msgstr "Seis canos disparados um após o outro, com alcance menor. Precisa de muita eletricidade."

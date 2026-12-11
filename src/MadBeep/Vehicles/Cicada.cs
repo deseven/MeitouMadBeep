@@ -56,7 +56,7 @@ public sealed partial class MadBeepMod
         // The cabin's lockers.
         Inventory = new InventoryDefinition(10, 8),
         // The lamp on the cabin's front under its windows, looking ahead and down (art/build_cicada.py).
-        Lights = [new VehicleLight(new Vector3(0, 6, 81.6f), new Vector3(0, -0.35f, 1)) { Radius = 600 }],
+        Lights = [new VehicleLight(new Vector3(0, 6, 81.6f), new Vector3(0, -0.35f, 1)) { Radius = 600, Draw = 2 * LampDraw }],
         Flight = new FlightDefinition
         {
             Gas = new GasLift(6500) { Spare = 1500, Radius = 250, PropellerRadius = 14, LeakSink = 35 },

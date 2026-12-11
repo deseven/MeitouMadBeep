@@ -12,8 +12,8 @@ msgstr "由曲轴驱动、压入更多空气的增压器：功率更高，但很
 msgid "A coarse pitch: faster, but the boat turns slower."
 msgstr "大螺距：更快，但船转向更慢。"
 
-msgid "A dynamo run off the engine. It costs power and weight and does nothing yet."
-msgstr "由发动机带动的发电机。消耗功率、增加重量，目前还没有任何用处。"
+msgid "A second dynamo run off the engine: it makes as much electricity again as the engine's own. An engine takes several. What they make takes engine power."
+msgstr "由发动机带动的第二台发电机：发电量与发动机自带的相同。一台发动机可装多台。发出的电会消耗发动机功率。"
 
 msgid "A mild block tread: a little better on all loose ground, a little worse on roads, a little slower."
 msgstr "温和的块状花纹：在所有松软地面上略好，在公路上略差，速度略慢。"
@@ -1004,3 +1004,54 @@ msgstr "悬挂行程"
 
 msgid "Wheels"
 msgstr "车轮"
+
+msgid "Mounted crossbow"
+msgstr "架设弩"
+
+msgid "Mounted crossbow mkII"
+msgstr "架设弩 mkII"
+
+msgid "Harpoon turret"
+msgstr "鱼叉炮塔"
+
+msgid "Harpoon turret mkII"
+msgstr "鱼叉炮塔 mkII"
+
+msgid "Double-barrel harpoon turret"
+msgstr "双管鱼叉炮塔"
+
+msgid "Multi-barrel harpoon turret"
+msgstr "多管鱼叉炮塔"
+
+msgid "Turret mount 1"
+msgstr "炮塔座 1"
+
+msgid "Turret mount 2"
+msgstr "炮塔座 2"
+
+msgid "Turret mount 3"
+msgstr "炮塔座 3"
+
+msgid "Turrets"
+msgstr "炮塔"
+
+msgid "Generator output"
+msgstr "发电量"
+
+msgid "A heavy crossbow on a swivel. It needs no electricity."
+msgstr "装在转座上的重弩。不需要电力。"
+
+msgid "A stronger crossbow on a swivel that shoots farther. It needs no electricity."
+msgstr "装在转座上的更强的弩，射程更远。不需要电力。"
+
+msgid "A harpoon gun, easy to handle and quick to reload. It needs electricity."
+msgstr "鱼叉炮，易于操作，装填迅速。需要电力。"
+
+msgid "A harpoon gun with more power. It needs more electricity."
+msgstr "威力更大的鱼叉炮。需要更多电力。"
+
+msgid "Two barrels for two shots, each a little weaker. It needs electricity."
+msgstr "两根炮管可射两发，每发威力略弱。需要电力。"
+
+msgid "Six barrels fired one after another, at a shorter range. It needs a lot of electricity."
+msgstr "六根炮管依次发射，射程较短。需要大量电力。"

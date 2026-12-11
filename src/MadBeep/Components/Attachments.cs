@@ -4,12 +4,15 @@ using VehicleFramework.Vehicles;
 namespace MadBeep;
 
 /// <summary>
-/// What goes into a vehicle's bay, on its frame or its deck: seats, storage and turrets. The item says what it is (its weight, how
-/// many seats and turrets, its storage); where its seats and turrets are on a vehicle, what they are called and what it looks like
+/// What goes into a vehicle's bay, on its frame or its deck: seats, storage and turret mounts. The item says what it is (its weight, how
+/// many seats and mounts, its storage); where its seats and turrets are on a vehicle, what they are called and what it looks like
 /// there are that vehicle's slot's. The seats given here are only places round the mount for a slot that says nothing.
 /// </summary>
 static partial class Components
 {
+    // Before the kits below, which are made with them (the fields of the type are set in this order).
+    static readonly string[] MountNames = ["Turret mount 1", "Turret mount 2", "Turret mount 3"];
+
     // Storage: a vehicle's own is a 5 by 5 glovebox where every item takes a cell; a storage component replaces it with what its body
     // would really hold, in grids of at most 20 by 20 (a bigger one fills the screen), several where it holds more.
 
@@ -106,14 +109,16 @@ static partial class Components
     ];
 
     /// <summary>
-    /// An attachment of <paramref name="kind"/> with <paramref name="seats"/> seats and then <paramref name="turrets"/> crossbow
-    /// turrets with their gunners' seats (<paramref name="held"/>: their riders held in), in two files back from the mount.
+    /// An attachment of <paramref name="kind"/> with <paramref name="seats"/> seats and then <paramref name="turrets"/> turret
+    /// mounts (its own slots, empty until a turret is installed) with their gunners' seats (<paramref name="held"/>: their riders
+    /// held in), in two files back from the mount.
     /// </summary>
     static ComponentDefinition Kit(string kind, string id, string name, int width, int height, float kg, int value, string mesh, int seats = 0,
         int turrets = 0, bool held = false, InventoryDefinition? storage = null) => new($"madbeep-{kind}-{id}")
     {
         Name = name, Kind = kind, Width = width, Height = height, Weight = kg, Value = value, Mesh = mesh, Inventory = storage,
         Details = held ? [Detail("Riders out of reach")] : [],
+        Slots = Mounts(turrets),
         Seats =
         [
             .. Enumerable.Range(0, seats + turrets).Select(i =>
@@ -122,7 +127,7 @@ static partial class Components
                 return new SeatDefinition(at)
                 {
                     Secured = held, Side = at.X < 0 ? -1 : 1,
-                    Turret = i < seats ? null : new TurretSeat(MadBeepMod.CrossbowTurret, at + new Vector3(0, 8.3f, -3.5f), 0),
+                    Turret = i < seats ? null : TurretSeat.Mount(MountId(i - seats), at + new Vector3(0, 8.3f, -3.5f), 0),
                 };
             }),
         ],

@@ -98,7 +98,7 @@ public sealed partial class MadBeepMod
                     [
                         new SeatDefinition(new Vector3(0, -4.5f, -9.5f))
                         {
-                            Name = "Gunner", Secured = false, Turret = new TurretSeat(CrossbowTurret, new Vector3(0, 8.2f, -17.2f), 0),
+                            Name = "Gunner", Secured = false, Turret = Mount(new Vector3(0, 8.2f, -17.2f), 0),
                         },
                     ])),
             },

@@ -23,11 +23,6 @@ public sealed partial class MadBeepMod : IMod, IModDataPhase
         FoxhoundId = "madbeep-foxhound", Mwp1Id = "madbeep-mwp1";
 
     /// <summary>
-    /// The Mounted Crossbow mkII (the game's BUILDING; it needs no power).
-    /// </summary>
-    internal const string CrossbowTurret = "2887-gamedata.base";
-
-    /// <summary>
     /// How the Rat and the Geep hit characters: for 1000 kg at 10 m/s, 120 blunt and 15 cut (the frame's scrap edges), over two body parts;
     /// the Rat's 820 kg at 15 m/s gives about the same.
     /// </summary>
@@ -136,13 +131,19 @@ public sealed partial class MadBeepMod : IMod, IModDataPhase
     static Vector2 OnTop(string vehicle, float x, float z) => VehicleDefinition.OnPicture(Tops[vehicle], x, z);
 
     /// <summary>
+    /// The electricity an electric lamp draws from its vehicle's generator (the game's units: its torch post's). An oil lantern
+    /// draws none.
+    /// </summary>
+    const float LampDraw = 1;
+
+    /// <summary>
     /// A pair of headlamps at (+-<paramref name="x"/>, <paramref name="y"/>, <paramref name="z"/>), dipped a little ahead (the framework's
     /// default headlamp).
     /// </summary>
     static VehicleLight[] HeadLights(float x, float y, float z) =>
     [
-        new VehicleLight(new Vector3(-x, y, z), new Vector3(0, -0.1f, 1)),
-        new VehicleLight(new Vector3(x, y, z), new Vector3(0, -0.1f, 1)),
+        new VehicleLight(new Vector3(-x, y, z), new Vector3(0, -0.1f, 1)) { Draw = LampDraw },
+        new VehicleLight(new Vector3(x, y, z), new Vector3(0, -0.1f, 1)) { Draw = LampDraw },
     ];
 
     /// <summary>
@@ -156,13 +157,19 @@ public sealed partial class MadBeepMod : IMod, IModDataPhase
     ];
 
     /// <summary>
-    /// A turret seat on a deck at <paramref name="floor"/>: its gunner's feet 8.3 under the turret's foot <paramref name="foot"/> and 3.5
+    /// A turret mount at <paramref name="at"/> of the vehicle's space facing <paramref name="yaw"/>, for a gunner's seat a slot
+    /// gives a component (<see cref="Fitted"/> names its slot: the component's mounts in its gunners' order).
+    /// </summary>
+    static TurretSeat Mount(Vector3 at, float yaw) => TurretSeat.Mount("", at, yaw);
+
+    /// <summary>
+    /// A gunner's seat on a deck at <paramref name="floor"/>: its feet 8.3 under its mount's foot <paramref name="foot"/> and 3.5
     /// ahead of it the way it faces (<paramref name="yaw"/>: 0 ahead, pi/2 toward +x), as the Puma's.
     /// </summary>
     static SeatDefinition Gunner(string name, Vector3 foot, float floor, float yaw) =>
         new(new Vector3(foot.X + 3.5f * MathF.Sin(yaw), floor, foot.Z + 3.5f * MathF.Cos(yaw)))
         {
-            Name = name, Turret = new TurretSeat(CrossbowTurret, foot, yaw),
+            Name = name, Turret = Mount(foot, yaw),
         };
 
     /// <summary>
@@ -198,12 +205,19 @@ public sealed partial class MadBeepMod : IMod, IModDataPhase
     /// <summary>
     /// What a slot's components are on a chassis (a slot's <see cref="SlotDefinition.Adapt"/>, its mount at the vehicle's origin):
     /// each of <paramref name="fits"/> drawn as its parts (none: nothing is drawn) with its seats where this vehicle has them (null:
-    /// it has none to place). A component not named stays as it is.
+    /// it has none to place), its gunners' mounts the component's own in their order (<see cref="Components.MountId"/>). A component
+    /// not named stays as it is.
     /// </summary>
     static Func<ComponentDefinition, ComponentDefinition> Fitted(params (ComponentDefinition Item, VehiclePart[] Parts, SeatDefinition[]? Seats)[] fits) =>
         component => fits.FirstOrDefault(f => f.Item.Id == component.Id) is { Item: not null } fit
-            ? component with { Parts = fit.Parts, Seats = fit.Seats ?? component.Seats }
+            ? component with { Parts = fit.Parts, Seats = fit.Seats is { } seats ? Mounted(seats) : component.Seats }
             : component;
+
+    static SeatDefinition[] Mounted(SeatDefinition[] seats)
+    {
+        int mount = 0;
+        return [.. seats.Select(seat => seat.Turret is { } turret ? seat with { Turret = turret with { Slot = Components.MountId(mount++) } } : seat)];
+    }
 
     /// <summary>
     /// Why a slot refuses a part of its kind and size that is not for this vehicle.

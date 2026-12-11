@@ -40,7 +40,7 @@ public sealed partial class MadBeepMod
         // tilted forward to the bars (a stand-in for a riding pose). Mounted from the left, away from the sidecar.
         Seats = [new SeatDefinition(new Vector3(0, -2.8f, -4)) { Name = "Rider", Driver = true, Side = 1, Secured = false, Pitch = 0.3f }],
         // The headlamp on the fork, its glass at z 8 (art/build_foxhound.py).
-        Lights = [new VehicleLight(new Vector3(0, 3.4f, 8.4f), new Vector3(0, -0.1f, 1))],
+        Lights = [new VehicleLight(new Vector3(0, 3.4f, 8.4f), new Vector3(0, -0.1f, 1)) { Draw = LampDraw }],
         // A motorcycle's small horn.
         Horn = new HornDefinition { Pitch = 560, Interval = 1.2f, Harmonics = 5 },
         // The two low pipes' ends behind the rear axle (art/build_foxhound.py).
