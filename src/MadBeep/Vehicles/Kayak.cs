@@ -24,6 +24,6 @@ public sealed partial class MadBeepMod
         // Back-paddling.
         Braking = 10,
         Parts = [new VehiclePart("madbeep_kayak.mesh")],
-        Seats = [new SeatDefinition(new Vector3(0, -0.9f, 1)) { Name = "Paddler", Driver = true, Clip = "sitting idle" }],
+        Seats = [new SeatDefinition(new Vector3(0, -0.9f, 1)) { Name = "Paddler", Driver = true, Clip = "sitting idle", Sheltered = false }],
     };
 }

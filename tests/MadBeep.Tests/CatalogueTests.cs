@@ -380,6 +380,23 @@ public class CatalogueTests
     }
 
     /// <summary>
+    /// No storage grid is bigger than 20 by 20 (a bigger one fills the screen): a big storage is several grids. The Mule's covered bed and
+    /// the Dogfish's deck cargo hold four, and a vehicle's own storage is a 5 by 5 glovebox where every item takes a cell.
+    /// </summary>
+    [Fact]
+    public void AStorageIsGridsOfAtMostTwentyByTwenty()
+    {
+        var bed = s_vehicles.Single(v => v.Id == MadBeepMod.MuleId).Stocked.With("body", Components.CoveredBed).Inventory;
+
+        Assert.Equal(new InventoryDefinition(20, 20) { Count = 4 }, bed);
+        Assert.Equal(new InventoryDefinition(20, 20) { Count = 4 }, s_vehicles.Single(v => v.Id == MadBeepMod.DogfishId).Stocked.With("aft", Components.DeckCargo).Inventory);
+        Assert.All(s_components.Where(c => c.Inventory is not null), c => Assert.True(c.Inventory is { Width: <= 20, Height: <= 20 }, c.Id));
+        Assert.All(s_vehicles.Where(v => v.Inventory is not null), v => Assert.True(v.Inventory is { Width: <= 20, Height: <= 20 }, v.Id));
+        string[] gloveboxes = [MadBeepMod.RatId, MadBeepMod.PumaId, MadBeepMod.MuleId, MadBeepMod.GeepId, MadBeepMod.HogId, MadBeepMod.GobyId, MadBeepMod.CodId, MadBeepMod.DogfishId, MadBeepMod.FireflyId];
+        Assert.All(gloveboxes, id => Assert.Equal(new InventoryDefinition(5, 5) { Stacks = false }, s_vehicles.Single(v => v.Id == id).Inventory));
+    }
+
+    /// <summary>
     /// The MWP1 hangs a pod on each shoulder and on its back, a cargo box on the back as it comes: its storage is what its cargo
     /// boxes hold together, none without one. A turret pod's three gunners sit held in inside it, each manning a turret of its own
     /// out on its roof; the right pod is the left one mirrored, the back one turned. Each pod brings a box of its own.
@@ -395,7 +412,7 @@ public class CatalogueTests
         Assert.Null(stock.With("back", null).Inventory);
 
         var boxes = stock.With("left", Components.Mwp1CargoPod).With("right", Components.Mwp1CargoPod);
-        Assert.Equal(new InventoryDefinition(20, 60), boxes.Inventory);
+        Assert.Equal(new InventoryDefinition(20, 20) { Count = 6 }, boxes.Inventory);
         Assert.Equal(stock.Boxes.Count + 2, boxes.Boxes.Count);
 
         var armed = stock.With("left", Components.Mwp1TurretPod).With("right", Components.Mwp1TurretPod).With("back", Components.Mwp1TurretPod);

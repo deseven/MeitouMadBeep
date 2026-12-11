@@ -35,7 +35,7 @@ public sealed partial class MadBeepMod
             new SeatDefinition(new Vector3(-4.5f, 0.6f, -13.5f)) { Name = "Thwart right", Side = -1, Secured = false },
             new SeatDefinition(new Vector3(4.5f, 0.6f, -13.5f)) { Name = "Thwart left", Side = 1, Secured = false },
         ],
-        Inventory = new InventoryDefinition(10, 10) { Stacks = false },
+        Inventory = new InventoryDefinition(5, 5) { Stacks = false },
         // The lantern on the bow pole (art/build_cod.py).
         Lights = [Lantern(new Vector3(0, 13.4f, 43.2f))],
         // A work boat's horn: one low note.

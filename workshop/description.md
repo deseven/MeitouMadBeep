@@ -11,7 +11,7 @@
 - **Foxhound**: a motorcycle that leans, falls and gets up again, with a sidecar for a passenger, a turret or cargo
 - **Geep**: a scout car that takes the most parts, up to a hardtop and armour
 - **Puma**: a muscle pickup with a bed for four seats, cargo or a turret
-- **Mule**: a medium truck that takes a covered bed, a passenger box or a gun platform with three turrets
+- **Mule**: a medium truck that takes a covered bed (four cargo grids), a passenger box or a gun platform with three turrets
 - **Hog**: an armoured assault half-track for a troop cabin or a gun deck with two turrets; on full tracks it steers like a tank and turns on the spot
 - **Dromedary**: a land barge with a deck for people, vehicles and buildings and a stern ramp
 - **MWP1**: a two-legged walker for one pilot (experimental), with a pod on each shoulder and on its back: a closed turret pod with three gunners inside and three turrets on its roof, or a cargo box; it strides over rough ground, wades through water up to its hips, turns on the spot, staggers from a blow, falls over when hit too hard or losing its footing and gets up again with its pilot aboard; its legs are a part, with knees bending forward (stock: 40 km/h, steady) or backward (reverse-joint: 65 km/h), or a set of four: six spider legs splayed wide (25 km/h, very hard to knock over, slopes up to 45 degrees) or quadruped legs that pace by sides (the fastest, 90 km/h); without legs it is a cabin lying on the ground

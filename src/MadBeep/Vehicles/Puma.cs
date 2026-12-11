@@ -37,7 +37,7 @@ public sealed partial class MadBeepMod
             new SeatDefinition(new Vector3(-3.8f, -6.2f, 1.35f)) { Name = "Driver", Driver = true, Side = -1 },
             new SeatDefinition(new Vector3(3.8f, -6.2f, 1.35f)) { Name = "Passenger", Side = 1 },
         ],
-        Inventory = new InventoryDefinition(5, 5),
+        Inventory = new InventoryDefinition(5, 5) { Stacks = false },
         // The headlamps in the grille's ends, their glass at z 22.8 (art/build_puma.py).
         Lights = HeadLights(6.9f, 0.9f, 23.25f),
         // A car's twin horn (the framework's).

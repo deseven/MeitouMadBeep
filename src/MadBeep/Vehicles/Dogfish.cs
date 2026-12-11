@@ -44,7 +44,7 @@ public sealed partial class MadBeepMod
             new SeatDefinition(new Vector3(-19.5f, 18.6f, 27)) { Name = "Lookout right", Side = -1 },
             new SeatDefinition(new Vector3(19.5f, 18.6f, 27)) { Name = "Lookout left", Side = 1 },
         ],
-        Inventory = new InventoryDefinition(10, 10) { Stacks = false },
+        Inventory = new InventoryDefinition(5, 5) { Stacks = false },
         // The searchlight on the bridge's roof, reaching far ahead, and the lamps either side of the bow (art/build_dogfish.py).
         Lights =
         [

@@ -31,7 +31,7 @@ public sealed partial class MadBeepMod
         Drivetrain = Drivetrain with { Height = -3 },
         // An open seat without a hardtop. The cushion's top at y 0, its middle at z -3: the sitting clip's hips 4.5 above and 1.5 ahead of the feet.
         Seats = [new SeatDefinition(new Vector3(0, -4.5f, -4.5f)) { Name = "Driver", Driver = true, Side = -1, Secured = false }],
-        Inventory = new InventoryDefinition(10, 10) { Stacks = false },
+        Inventory = new InventoryDefinition(5, 5) { Stacks = false },
         // The headlamps in the grille's upper corners, their glass at z 10.5 (art/build_geep.py).
         Lights = HeadLights(3.65f, 2.5f, 11),
         // A scout's thin, high beep.

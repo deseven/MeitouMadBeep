@@ -10,16 +10,19 @@ namespace MadBeep;
 /// </summary>
 static partial class Components
 {
+    // Storage: a vehicle's own is a 5 by 5 glovebox where every item takes a cell; a storage component replaces it with what its body
+    // would really hold, in grids of at most 20 by 20 (a bigger one fills the screen), several where it holds more.
+
     /// <summary>
     /// The Rat's bay behind its seats and the Goby's ahead of its console, 8 by 6 cells: a bench, a trunk or a turret, each the
     /// vehicle's own.
     /// </summary>
     public static readonly ComponentDefinition
         RatBench = Kit(Bay, "bench", "Rat bench seat", 8, 6, 40, 400, Materials, seats: 2),
-        RatTrunk = Kit(Bay, "trunk", "Rat trunk", 8, 6, 40, 500, Chest, storage: new InventoryDefinition(20, 20) { Stacks = false }),
+        RatTrunk = Kit(Bay, "trunk", "Rat trunk", 8, 6, 40, 500, Chest, storage: new InventoryDefinition(15, 15) { Stacks = false }),
         RatTurret = Kit(Bay, "turret", "Rat turret mount", 8, 6, 50, 2500, Bars, turrets: 1),
         GobyBench = Kit(Bay, "goby-bench", "Goby bench seat", 8, 6, 40, 400, Materials, seats: 2),
-        GobyTrunk = Kit(Bay, "goby-trunk", "Goby cargo crates", 8, 6, 40, 500, Chest, storage: new InventoryDefinition(20, 20) { Stacks = false }),
+        GobyTrunk = Kit(Bay, "goby-trunk", "Goby cargo crates", 8, 6, 40, 500, Chest, storage: new InventoryDefinition(15, 15) { Stacks = false }),
         GobyTurret = Kit(Bay, "goby-turret", "Goby turret mount", 8, 6, 50, 2500, Bars, turrets: 1);
 
     /// <summary>
@@ -47,13 +50,13 @@ static partial class Components
     /// </summary>
     public static readonly ComponentDefinition
         PassengerSeat = Kit(Carriage, "seat", "Rickshaw passenger seat", 8, 8, 25, 300, Materials, seats: 1),
-        CargoBox = Kit(Carriage, "cargo", "Rickshaw cargo box", 8, 8, 40, 400, Chest, storage: new InventoryDefinition(35, 35));
+        CargoBox = Kit(Carriage, "cargo", "Rickshaw cargo box", 8, 8, 40, 400, Chest, storage: new InventoryDefinition(12, 12));
 
     /// <summary>
-    /// A truck's bodies, 12 by 20 cells.
+    /// A truck's bodies, 12 by 20 cells. The covered bed's storage is four grids.
     /// </summary>
     public static readonly ComponentDefinition
-        CoveredBed = Kit(Body, "bed", "Mule covered bed", 12, 20, 1200, 3000, Materials, storage: new InventoryDefinition(45, 45)),
+        CoveredBed = Kit(Body, "bed", "Mule covered bed", 12, 20, 1200, 3000, Materials, storage: new InventoryDefinition(20, 20) { Count = 4 }),
         PassengerBox = Kit(Body, "bus", "Mule passenger box", 12, 20, 1400, 4000, Materials, seats: 10, held: true),
         GunPlatform = Kit(Body, "guns", "Mule gun platform", 12, 20, 2200, 9000, Plating, turrets: 3, held: true);
 
@@ -69,7 +72,7 @@ static partial class Components
     /// </summary>
     public static readonly ComponentDefinition
         CrewCabin = Kit(Deck, "cabin", "Dogfish crew cabin", 12, 20, 2500, 8000, Materials, seats: 10, held: true),
-        DeckCargo = Kit(Deck, "cargo", "Dogfish deck cargo", 12, 20, 1500, 4000, Chest, storage: new InventoryDefinition(30, 30)),
+        DeckCargo = Kit(Deck, "cargo", "Dogfish deck cargo", 12, 20, 1500, 4000, Chest, storage: new InventoryDefinition(20, 20) { Count = 4 }),
         TripleGunDeck = Kit(Deck, "guns3", "Dogfish triple gun deck", 12, 20, 1200, 10000, Plating, turrets: 3, held: true);
 
     /// <summary>
@@ -92,7 +95,7 @@ static partial class Components
     /// </summary>
     public static readonly ComponentDefinition
         Mwp1TurretPod = Kit(Pod, "turrets", "MWP1 turret pod", 10, 10, 1400, 9000, "madbeep_mwp1_turrets.mesh", turrets: 3, held: true),
-        Mwp1CargoPod = Kit(Pod, "cargo", "MWP1 cargo box", 10, 10, 300, 1500, "madbeep_mwp1_cargo.mesh", storage: new InventoryDefinition(20, 20));
+        Mwp1CargoPod = Kit(Pod, "cargo", "MWP1 cargo box", 10, 10, 300, 1500, "madbeep_mwp1_cargo.mesh", storage: new InventoryDefinition(20, 20) { Count = 2 });
 
     static ComponentDefinition[] Attachments =>
     [

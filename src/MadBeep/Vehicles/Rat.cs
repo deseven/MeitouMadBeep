@@ -31,7 +31,7 @@ public sealed partial class MadBeepMod
             new SeatDefinition(new Vector3(-3.4f, -4.5f, 2.4f)) { Name = "Driver", Driver = true, Side = -1, Secured = false },
             new SeatDefinition(new Vector3(3.4f, -4.5f, 2.4f)) { Name = "Passenger", Side = 1, Secured = false },
         ],
-        Inventory = new InventoryDefinition(5, 5),
+        Inventory = new InventoryDefinition(5, 5) { Stacks = false },
         // The bucket headlamps on stalks on the bonnet, their glass at z 17 (art/build_rat.py).
         Lights = HeadLights(5, 2.6f, 17.5f),
         // A small car's horn, a little under the Geep's.

@@ -43,7 +43,7 @@ public sealed partial class MadBeepMod
             new SeatDefinition(new Vector3(0, 4, 4.5f)) { Name = "Middle", Side = 1 },
             new SeatDefinition(new Vector3(6, 4, 4.5f)) { Name = "Passenger", Side = 1 },
         ],
-        Inventory = new InventoryDefinition(5, 5),
+        Inventory = new InventoryDefinition(5, 5) { Stacks = false },
         // The headlamps on their brackets by the grille, their glass at z 35.6 (art/build_mule.py).
         Lights = HeadLights(8.9f, 6, 36.1f),
         // A truck's air horn: two low, brassy notes a major third apart, heard far.
@@ -60,7 +60,8 @@ public sealed partial class MadBeepMod
     /// The Mule's slots: its engine (the medium bay; the V8s and the V10s show through its bonnet and breathe out of a stack up the cab's back
     /// right corner), its suspension (the off-road one on its lifted axles, the body 15 cm higher) and its tyres (twins behind),
     /// all three needed, a place for an AWD kit (without one only the rear wheels are driven), and the frame behind the cab
-    /// (each body with its own floor, its top at y 5.5 from z 0.6 to -38.8; art/build_mule.py): a covered bed, a passenger box (ten
+    /// (each body with its own floor, its top at y 5.5 from z 0.6 to -38.8; art/build_mule.py): a covered bed (two stacking grids of 32 by
+    /// 32), a passenger box (ten
     /// seats facing ahead in five rows either side of an aisle, held in), or a gun platform (three crossbow turrets down its middle
     /// on tiers stepping up toward the back, each gunner on a stool in front of theirs behind armour, held in), all heavy: the
     /// truck's springs are set for its chassis with a body on; and armour up to plates.

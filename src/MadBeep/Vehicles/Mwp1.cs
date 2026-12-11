@@ -97,7 +97,7 @@ public sealed partial class MadBeepMod
     /// A pod slot of the MWP1 at <paramref name="place"/> (<paramref name="id"/> names its meshes, art/build_mwp1.py), taking a turret pod
     /// or a cargo box; empty, it shows the bare joint. The turret pod's three gunners sit inside it facing out, held in, each manning a
     /// turret on its roof (<paramref name="gunners"/>: the one on the cupola by the body, at the +w corner, at the -w corner). A cargo
-    /// box's grid is added under what the other boxes already give (the framework takes one component's storage only). Each pod brings
+    /// box's grids are added to those the other boxes already give (the framework takes one component's storage only). Each pod brings
     /// a box of its own.
     /// </summary>
     static SlotDefinition Mwp1Pod(string id, Mwp1PodPlace place, string[] gunners, Vector2 point, Vector2 box)
@@ -130,7 +130,7 @@ public sealed partial class MadBeepMod
                     ],
                 };
                 return cargo && Components.Mwp1CargoPod.Inventory is { } grid
-                    ? made with { Inventory = d.Inventory is { } held ? held with { Height = held.Height + grid.Height } : grid }
+                    ? made with { Inventory = d.Inventory is { } held && held with { Count = grid.Count } == grid ? held with { Count = held.Count + grid.Count } : grid }
                     : made;
             },
         };

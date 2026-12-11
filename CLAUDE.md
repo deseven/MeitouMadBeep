@@ -54,6 +54,7 @@ This file is a map plus what is easy to break. The general approach (balance, fi
 
 **Seats and poses**
 - A seat's pose is its `Clip`, the name of one of the game's ANIMATION clips (default `sitting chair`); a walking seat plays none. Almost every seat here uses the default: stand-ins until proper poses exist.
+- A held seat (`Secured`, the default: a cabin, a tub, a closed pod) is the protected one in every sense, by the framework's defaults: its rider is out of attackers' reach, out of the weather and stays in it when down, and it takes no animal; an open seat (`Secured = false`) is the opposite in all four. Decided by the user: don't set `Animals` or `Sheltered` apart from it without a reason the seat itself gives (the Kayak's cockpit holds its paddler but keeps no rain off).
 - The `sitting idle` clip sits its body about half a metre behind the seat's point (the Kayak's seat is ahead of its cockpit's middle for it). A new clip needs its seat's point checked in the game.
 
 **Texts**
