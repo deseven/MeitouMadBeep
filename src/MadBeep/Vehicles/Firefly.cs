@@ -11,8 +11,8 @@ public sealed partial class MadBeepMod
     /// (art/build_firefly.py makes its meshes). Its physics box is the cabin's (24 by 18 by 60, its floor's top at y -8); the tail boom,
     /// the fin and the rotor's sweep are boxes of their own, so one walks under the boom. Two seats in front (the pilot's on the right,
     /// -x) and a bench of three across the cabin's back, all held in; no glass and no doors. It stands on two skids: four legs without
-    /// wheels at the skids' ends. A 5 by 5 inventory without stacking and a lamp under its nose. A 1670 kg airframe of 1100 health
-    /// that needs an engine and a rotor (<see cref="FireflySlots"/>: its stock V12 and Firefly rotor blades make it 2450 kg,
+    /// wheels at the skids' ends. A 5 by 5 inventory without stacking and a lamp under its nose. A 1460 kg airframe of 1100 health
+    /// that needs an engine and a rotor (<see cref="FireflySlots"/>: its stock V12, Firefly rotor blades and two medium tanks make it 2290 kg, 2450 kg with full tanks,
     /// 660 kW, 140 km/h, taking off with 3760 kg at most: its five seats filled as it comes; both door guns with its cargo, or heavy
     /// plating, are more than it lifts with its crew: the first needs a twin turbo on the engine, the second the intercooler and the
     /// supercharger as well).
@@ -22,13 +22,15 @@ public sealed partial class MadBeepMod
         Name = name,
         Medium = VehicleMedium.Air,
         Size = new Vector3(24, 18, 60),
-        Mass = 1670,
+        Mass = 1460,
         // A crew of five with their gear.
         DesignLoad = 500,
         Health = 1100,
         // Under the mast, between the skids' ends, so it stands level.
         CentreOfMass = new Vector3(0, -2, -4),
         Power = VehiclePower.Engine(0),
+        // A rotor that holds it up burns more than wheels that roll it.
+        FuelUse = 1.25f,
         // What hovering leaves of the V12's power gives it 140 km/h with its crew.
         Resistance = 0.2407f,
         // A blunt open cabin's drag: it leans about 9 degrees at its stock top speed.
@@ -118,7 +120,7 @@ public sealed partial class MadBeepMod
     {
         static SlotDefinition Pylon(string id, string name, int side, string mesh, string gunner) => new(id)
         {
-            Name = name, Kind = Components.Pylon, Width = 6, Height = 8, Point = OnTop("firefly", side * 12, 3), Box = Beside("firefly", side, side > 0 ? -10.8f : 0.6f),
+            Name = name, Kind = Components.Pylon, Width = 6, Height = 8, Point = OnTop("firefly", side * 12, 3), Box = Beside("firefly", side, side > 0 ? -15 : -6),
             Adapt = Fitted((Components.DoorGun, [new(mesh)],
             [
                 new SeatDefinition(new Vector3(side * 9, -8, 1.5f))
@@ -134,25 +136,28 @@ public sealed partial class MadBeepMod
             Components.EngineBay("engine", "Engine", EngineTier.Heavy) with
             {
                 Required = true, Stock = Components.V12,
-                Mount = new Vector3(0, 10, -18), Point = OnTop("firefly", 0, -26), Box = Beside("firefly", 1, -40.5f), Draws = false,
+                Mount = new Vector3(0, 10, -18), Point = OnTop("firefly", 0, -26), Box = Beside("firefly", 1, -43), Draws = false,
                 Fit = (d, _) => Voiced(d, 3, 2500),
             },
             new SlotDefinition("rotor")
             {
                 Name = "Rotor", Kind = Components.Rotor, Width = 12, Height = 2, Required = true, Stock = Components.BroadScrapBlades,
-                Mount = FireflyHub, Point = OnTop("firefly", FireflyHub.X, FireflyHub.Z - 6), Box = Beside("firefly", -1, -29.2f), Draws = false,
+                Mount = FireflyHub, Point = OnTop("firefly", FireflyHub.X, FireflyHub.Z - 6), Box = Beside("firefly", -1, -36), Draws = false,
                 Fit = (d, blades) => d.Flight is not { } flight || blades.Mesh is not { } mesh ? d : d with
                 {
                     Boxes = [.. d.Boxes, FireflySweep(flight.RotorRadius)],
                     Flight = flight with { Rotors = [new RotorDefinition(mesh, FireflyHub, Vector3.UnitY) { Rpm = 324, Blades = 2 }, .. flight.Rotors] },
                 },
             },
-            Armoured("firefly", OnTop("firefly", 0, 24), Beside("firefly", -1, 30.3f), 150, 350, 850),
+            Armoured("firefly", OnTop("firefly", 0, 24), Beside("firefly", -1, 54), 150, 350, 850),
+            // Under the cabin's floor, beneath the front seats.
+            .. Tanked(EngineTier.Medium, (new Vector3(-7, -11, 14), OnTop("firefly", -7, 14), Beside("firefly", -1, 22)),
+                (new Vector3(7, -11, 14), OnTop("firefly", 7, 14), Beside("firefly", 1, 55))),
             Pylon("left", "Left side", 1, "madbeep_firefly_turret_left.mesh", "Left gunner"),
             Pylon("right", "Right side", -1, "madbeep_firefly_turret_right.mesh", "Right gunner"),
             new SlotDefinition("bay")
             {
-                Name = "Cargo bay", Kind = Components.Hold, Width = 8, Height = 8, Point = OnTop("firefly", 0, 6), Box = Beside("firefly", 1, 18.9f),
+                Name = "Cargo bay", Kind = Components.Hold, Width = 8, Height = 8, Point = OnTop("firefly", 0, 6), Box = Beside("firefly", 1, 13),
                 Adapt = Fitted((Components.LashedCargo, [new("madbeep_firefly_cargo.mesh")], null)),
             },
         ];

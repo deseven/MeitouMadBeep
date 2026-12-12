@@ -1055,3 +1055,93 @@ msgstr "Dos cañones para dos disparos, cada uno algo más débil. Necesita elec
 
 msgid "Six barrels fired one after another, at a shorter range. It needs a lot of electricity."
 msgstr "Seis cañones que disparan uno tras otro, con menor alcance. Necesita mucha electricidad."
+
+msgid "Light fuel tank"
+msgstr "Depósito de combustible ligero"
+
+msgid "Medium fuel tank"
+msgstr "Depósito de combustible mediano"
+
+msgid "Heavy fuel tank"
+msgstr "Depósito de combustible pesado"
+
+msgid "Enlarged light fuel tank"
+msgstr "Depósito de combustible ligero ampliado"
+
+msgid "Enlarged medium fuel tank"
+msgstr "Depósito de combustible mediano ampliado"
+
+msgid "Enlarged heavy fuel tank"
+msgstr "Depósito de combustible pesado ampliado"
+
+msgid "Long-range light fuel tank"
+msgstr "Depósito de largo alcance ligero"
+
+msgid "Long-range medium fuel tank"
+msgstr "Depósito de largo alcance mediano"
+
+msgid "Long-range heavy fuel tank"
+msgstr "Depósito de largo alcance pesado"
+
+msgid "Fuel tank"
+msgstr "Depósito de combustible"
+
+msgid "Fuel tank 2"
+msgstr "Depósito de combustible 2"
+
+msgid "Fuel tank 3"
+msgstr "Depósito de combustible 3"
+
+msgid "Fuel tank 4"
+msgstr "Depósito de combustible 4"
+
+msgid "Fuel tanks: light"
+msgstr "Depósitos de combustible: ligeros"
+
+msgid "Fuel tanks: medium"
+msgstr "Depósitos de combustible: medianos"
+
+msgid "Fuel tanks: heavy"
+msgstr "Depósitos de combustible: pesados"
+
+msgid "Light fuel injection"
+msgstr "Inyección de combustible ligera"
+
+msgid "Medium fuel injection"
+msgstr "Inyección de combustible mediana"
+
+msgid "Heavy fuel injection"
+msgstr "Inyección de combustible pesada"
+
+msgid "Light lean-burn kit"
+msgstr "Kit de mezcla pobre ligero"
+
+msgid "Medium lean-burn kit"
+msgstr "Kit de mezcla pobre mediano"
+
+msgid "Heavy lean-burn kit"
+msgstr "Kit de mezcla pobre pesado"
+
+msgid "Mule fuel tank"
+msgstr "Depósito de combustible del Mule"
+
+msgid "Fuel consumption"
+msgstr "Consumo de combustible"
+
+msgid "The fuel tank a vehicle comes with: a plain welded drum."
+msgstr "El depósito con el que viene un vehículo: un bidón soldado sin más."
+
+msgid "A longer tank strapped in place: more fuel for some more weight."
+msgstr "Un depósito más largo sujeto con correas: más combustible a cambio de algo más de peso."
+
+msgid "A twin saddle tank for long trips: the most fuel, and the heaviest. Full tanks make a vehicle slower."
+msgstr "Un depósito doble de alforja para viajes largos: el que más combustible lleva y el más pesado. Los depósitos llenos hacen más lento un vehículo."
+
+msgid "Injection set up to waste nothing: the same power on less fuel. An engine takes one."
+msgstr "Una inyección ajustada para no desperdiciar nada: la misma potencia con menos combustible. Un motor admite una."
+
+msgid "Jets and timing set for a lean mixture: much less fuel, a little less power. An engine takes one."
+msgstr "Chiclés y avance ajustados para una mezcla pobre: mucho menos combustible, algo menos de potencia. Un motor admite uno."
+
+msgid "A tank on the bed that carries 2,000 l of fuel: workers draw from it to refuel other vehicles and pour spare fuel back into it."
+msgstr "Un depósito en la caja que lleva 2.000 l de combustible: los trabajadores sacan de él para repostar otros vehículos y vierten en él el combustible sobrante."

@@ -1055,3 +1055,93 @@ msgstr "Due canne per due colpi, ciascuno un po' più debole. Ha bisogno di elet
 
 msgid "Six barrels fired one after another, at a shorter range. It needs a lot of electricity."
 msgstr "Sei canne che sparano una dopo l'altra, a gittata più corta. Ha bisogno di molta elettricità."
+
+msgid "Light fuel tank"
+msgstr "Serbatoio leggero"
+
+msgid "Medium fuel tank"
+msgstr "Serbatoio medio"
+
+msgid "Heavy fuel tank"
+msgstr "Serbatoio pesante"
+
+msgid "Enlarged light fuel tank"
+msgstr "Serbatoio leggero maggiorato"
+
+msgid "Enlarged medium fuel tank"
+msgstr "Serbatoio medio maggiorato"
+
+msgid "Enlarged heavy fuel tank"
+msgstr "Serbatoio pesante maggiorato"
+
+msgid "Long-range light fuel tank"
+msgstr "Serbatoio a lungo raggio leggero"
+
+msgid "Long-range medium fuel tank"
+msgstr "Serbatoio a lungo raggio medio"
+
+msgid "Long-range heavy fuel tank"
+msgstr "Serbatoio a lungo raggio pesante"
+
+msgid "Fuel tank"
+msgstr "Serbatoio"
+
+msgid "Fuel tank 2"
+msgstr "Serbatoio 2"
+
+msgid "Fuel tank 3"
+msgstr "Serbatoio 3"
+
+msgid "Fuel tank 4"
+msgstr "Serbatoio 4"
+
+msgid "Fuel tanks: light"
+msgstr "Serbatoi: leggeri"
+
+msgid "Fuel tanks: medium"
+msgstr "Serbatoi: medi"
+
+msgid "Fuel tanks: heavy"
+msgstr "Serbatoi: pesanti"
+
+msgid "Light fuel injection"
+msgstr "Iniezione a risparmio leggera"
+
+msgid "Medium fuel injection"
+msgstr "Iniezione a risparmio media"
+
+msgid "Heavy fuel injection"
+msgstr "Iniezione a risparmio pesante"
+
+msgid "Light lean-burn kit"
+msgstr "Kit a miscela magra leggero"
+
+msgid "Medium lean-burn kit"
+msgstr "Kit a miscela magra medio"
+
+msgid "Heavy lean-burn kit"
+msgstr "Kit a miscela magra pesante"
+
+msgid "Mule fuel tank"
+msgstr "Cisterna del Mule"
+
+msgid "Fuel consumption"
+msgstr "Consumo di carburante"
+
+msgid "The fuel tank a vehicle comes with: a plain welded drum."
+msgstr "Il serbatoio con cui nasce un veicolo: un semplice fusto saldato."
+
+msgid "A longer tank strapped in place: more fuel for some more weight."
+msgstr "Un serbatoio più lungo fissato con cinghie: più carburante per un po' di peso in più."
+
+msgid "A twin saddle tank for long trips: the most fuel, and the heaviest. Full tanks make a vehicle slower."
+msgstr "Un doppio serbatoio a sella per i lunghi viaggi: il più capiente e il più pesante. I serbatoi pieni rendono un veicolo più lento."
+
+msgid "Injection set up to waste nothing: the same power on less fuel. An engine takes one."
+msgstr "Un'iniezione regolata per non sprecare nulla: la stessa potenza con meno carburante. Un motore ne monta una."
+
+msgid "Jets and timing set for a lean mixture: much less fuel, a little less power. An engine takes one."
+msgstr "Getti e anticipo regolati per una miscela magra: molto meno carburante, un po' meno potenza. Un motore ne monta uno."
+
+msgid "A tank on the bed that carries 2,000 l of fuel: workers draw from it to refuel other vehicles and pour spare fuel back into it."
+msgstr "Un serbatoio sul cassone che trasporta 2.000 l di carburante: i lavoratori ne prelevano per rifornire altri veicoli e vi riversano il carburante in avanzo."

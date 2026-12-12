@@ -100,7 +100,7 @@ public sealed partial class MadBeepMod : IMod, IModDataPhase
     /// What each vehicle's picture from above (<c>madbeep_&lt;vehicle&gt;_top.png</c>) covers of its space, centred on its origin: its
     /// width and length in units, as its build script prints them (art/build_&lt;vehicle&gt;.py, <c>--picture</c>).
     /// </summary>
-    static readonly Dictionary<string, Vector2> Tops = new()
+    internal static readonly Dictionary<string, Vector2> Tops = new()
     {
         ["rat"] = new(24, 50), ["goby"] = new(20, 67), ["fly"] = new(77, 115), ["cart"] = new(13, 29), ["cicada"] = new(95, 526),
         ["cod"] = new(28, 136), ["dogfish"] = new(53, 230), ["dromedary"] = new(139, 332), ["dugong"] = new(146, 434),
@@ -297,6 +297,20 @@ public sealed partial class MadBeepMod : IMod, IModDataPhase
         var ids = parts.Select(p => p.Id).ToHashSet(StringComparer.Ordinal);
         return part => ids.Contains(part.Id) ? Refused : null;
     }
+
+    /// <summary>
+    /// A vehicle's fuel tanks of <paramref name="size"/> (<see cref="Components.TankBays"/>), one at each of <paramref name="places"/>:
+    /// where the tank is in the vehicle (what a blast throws it from), its point and its box in the window. The chassis' mass is
+    /// without the stock tanks and its constant is fitted with them full.
+    /// </summary>
+    static IEnumerable<SlotDefinition> Tanked(EngineTier size, params (Vector3 Mount, Vector2 Point, Vector2 Box)[] places) =>
+        Components.TankBays(size, places.Length).Zip(places, (bay, place) => bay with { Mount = place.Mount, Point = place.Point, Box = place.Box });
+
+    /// <summary>
+    /// The fuel use of a hull with an engine (<see cref="VehicleDefinition.FuelUse"/>): it pushes no wheels through the ground and climbs
+    /// no hill, its engine works at an easy pace.
+    /// </summary>
+    const float HullFuelUse = 0.6f;
 
     /// <summary>
     /// A vehicle's armour slot, taking the tiers of armour up to the one <paramref name="kg"/> gives a weight for (scrap plates, armor

@@ -9,14 +9,14 @@ public sealed partial class MadBeepMod
     /// The Puma: a muscle car's front on a pickup's back, cobbled from scrap, 4.7 m long (its physics box 19 by 8 by 48); its rear wheels of
     /// 0.36 m radius driven (or all four), the front ones steering, 2.8 m apart. A bonnet with a scoop, two round headlamps in the grille's ends, a two-seat
     /// cab and a pickup bed behind it that takes a bay's kit; a 5 by 5 inventory of its own (art/build_puma.py makes its meshes). It
-    /// hits the characters it runs into. A 1020 kg chassis that needs an engine, springs and tyres (<see cref="PumaSlots"/>: its stock
+    /// hits the characters it runs into. A 995 kg chassis that needs an engine, springs and tyres (<see cref="PumaSlots"/>: its stock
     /// V6, springs and road tyres make it 1320 kg, 80 kW, 70 km/h).
     /// </summary>
     static VehicleDefinition Puma(string id, string name) => new(id)
     {
         Name = name,
         Size = new Vector3(19, 8, 48),
-        Mass = 930,
+        Mass = 905,
         DesignLoad = OneRider,
         Health = 900,
         // The engine's weight up front.
@@ -24,7 +24,7 @@ public sealed partial class MadBeepMod
         Power = VehiclePower.Engine(0),
         // A closed pickup's drag, more than the Geep's open body; geared low for its bed's load, 70 km/h on the V6.
         Drag = 0.12f,
-        Resistance = 0.9399f,
+        Resistance = 0.9316f,
         Impacts = Impacts,
         Parts = [new VehiclePart("madbeep_puma_body.mesh")],
         Wheels = PumaWheels(),
@@ -71,7 +71,9 @@ public sealed partial class MadBeepMod
                     (Components.V10Diesel, "madbeep_puma_engine_diesel.mesh")),
                 Fit = (d, _) => Voiced(d, 0, 1500),
             },
-            Components.GearboxBay(EngineTier.Medium, Components.StockGearbox(EngineTier.Medium)) with { Point = OnTop("puma", 0, 9), Box = Beside("puma", 1, 9) },
+            Components.GearboxBay(EngineTier.Medium, Components.StockGearbox(EngineTier.Medium)) with { Point = OnTop("puma", 0, 9), Box = Beside("puma", 1, 10.4f) },
+            // Under the bed, behind the cab.
+            .. Tanked(EngineTier.Medium, (new Vector3(4, -3, -5), OnTop("puma", 4, -5), Beside("puma", 1, -7.2f))),
             // The lifted suspension on the off-road one's axles, set 8 cm lower under longer springs.
             Sprung(new SlotDefinition("suspension") { Point = OnTop("puma", -4.9f, 15.2f), Box = Beside("puma", -1, 11.5f) },
                 [new(Components.StockSprings, 40), new(Components.OffRoadSprings, 55, 1), new(Components.LongSprings, 70, 1.8f, 1.2f)], PumaRest,
@@ -81,7 +83,7 @@ public sealed partial class MadBeepMod
             new SlotDefinition("tyres")
             {
                 Name = "Wheels", Kind = Components.Tyres, Width = 6, Height = 6, Required = true, Stock = Components.RoadTyres,
-                Mount = new Vector3(8.7f, -3, -12.75f), Point = OnTop("puma", 8.7f, -12.8f), Box = Beside("puma", 1, -13.9f), Draws = false, Empty = SlotDefinition.NoWheels,
+                Mount = new Vector3(8.7f, -3, -12.75f), Point = OnTop("puma", 8.7f, -12.8f), Box = Beside("puma", 1, -16), Draws = false, Empty = SlotDefinition.NoWheels,
                 Fit = (d, tyres) => Shod(d, tyres),
             },
             new SlotDefinition("drive")
@@ -110,7 +112,7 @@ public sealed partial class MadBeepMod
                         },
                     ])),
             },
-            Armoured("puma", OnTop("puma", 0, 1), Beside("puma", 1, -0.5f), 150, 350),
+            Armoured("puma", OnTop("puma", 0, 1), Beside("puma", 1, 1.6f), 150, 350),
         ];
     }
 

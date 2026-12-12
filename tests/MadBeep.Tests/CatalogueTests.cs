@@ -54,6 +54,8 @@ public class CatalogueTests
 
     static readonly string[] s_upgradeSlots = ["Upgrade 1", "Upgrade 2", "Upgrade 3", "Upgrade 4"];
 
+    static readonly string[] s_tankSlots = ["Fuel tank", "Fuel tank 2", "Fuel tank 3", "Fuel tank 4"];
+
     /// <summary>
     /// The picker's shared groups, each named after the slots its parts go into (the engines and their upgrades by tier); every
     /// other part is in its vehicle's own group.
@@ -66,6 +68,7 @@ public class CatalogueTests
         ["Suspension"] = ["Suspension"], ["Optional upgrades"] = ["AWD"], ["Propellers"] = ["Propeller"], ["Armor"] = ["Armor"],
         ["Gearboxes: light"] = ["Gearbox"], ["Gearboxes: medium"] = ["Gearbox"], ["Gearboxes: heavy"] = ["Gearbox"],
         ["Turrets"] = ["Turret mount 1", "Turret mount 2", "Turret mount 3"],
+        ["Fuel tanks: light"] = s_tankSlots, ["Fuel tanks: medium"] = s_tankSlots, ["Fuel tanks: heavy"] = s_tankSlots,
     };
 
     /// <summary>
@@ -323,7 +326,7 @@ public class CatalogueTests
     public void TheMwp1WalksOnEitherLegsAndNotWithoutThem()
     {
         var stock = s_vehicles.Single(v => v.Id == MadBeepMod.Mwp1Id).Stocked;
-        Assert.Equal(20000, stock.Mass);
+        Assert.Equal(20000, stock.DesignMass - stock.DesignLoad);
         Assert.All(stock.Walker!.Legs, l => Assert.Equal(KneeBend.Forward, l.Knee));
 
         var reverse = stock.With("legs", Components.ReverseLegs);
@@ -497,6 +500,193 @@ public class CatalogueTests
         Assert.Equal(2, rat.Lights.Sum(l => l.Draw));
         Assert.True(rat.Power.Generates >= rat.Lights.Sum(l => l.Draw));
         Assert.Equal(0, s_vehicles.Single(v => v.Id == MadBeepMod.CodId).Stocked.Lights.Sum(l => l.Draw));
+    }
+
+    /// <summary>
+    /// The tank bays each vehicle with an engine has (their size and how many), each with the stock tank of its size, the first
+    /// required; the stock capacity is theirs.
+    /// </summary>
+    static readonly Dictionary<string, (EngineTier Size, int Count)> s_tankBays = new()
+    {
+        [MadBeepMod.RatId] = (EngineTier.Light, 1), [MadBeepMod.FoxhoundId] = (EngineTier.Light, 1), [MadBeepMod.GeepId] = (EngineTier.Light, 1),
+        [MadBeepMod.PumaId] = (EngineTier.Medium, 1), [MadBeepMod.MuleId] = (EngineTier.Medium, 2), [MadBeepMod.HogId] = (EngineTier.Medium, 2),
+        [MadBeepMod.DromedaryId] = (EngineTier.Heavy, 3), [MadBeepMod.Mwp1Id] = (EngineTier.Heavy, 1), [MadBeepMod.FlyId] = (EngineTier.Light, 2),
+        [MadBeepMod.FireflyId] = (EngineTier.Medium, 2), [MadBeepMod.CicadaId] = (EngineTier.Medium, 2), [MadBeepMod.GobyId] = (EngineTier.Light, 2),
+        [MadBeepMod.CodId] = (EngineTier.Medium, 1), [MadBeepMod.PelicanId] = (EngineTier.Heavy, 1), [MadBeepMod.DogfishId] = (EngineTier.Heavy, 2),
+        [MadBeepMod.DugongId] = (EngineTier.Heavy, 4),
+    };
+
+    /// <summary>
+    /// Every vehicle with an engine needs fuel and comes with its tanks: as many of its size as its chassis has, each taking that
+    /// size's tanks and the smaller sizes', the first needed; a vehicle without an engine has no tank and needs none.
+    /// </summary>
+    [Fact]
+    public void EveryVehicleWithAnEngineHasItsTanks()
+    {
+        ComponentDefinition[] tanks = [.. s_components.Where(c => c.Fuel > 0)];
+        foreach (var v in s_vehicles)
+        {
+            var stock = v.Stocked;
+            SlotDefinition[] bays = [.. v.Slots.Where(s => s.Kind == Components.TankKind)];
+            if (v.Power.Source != PowerSource.Engine)
+            {
+                Assert.Empty(bays);
+                Assert.False(stock.Fuelled, v.Id);
+                continue;
+            }
+
+            var (size, count) = s_tankBays[v.Id];
+            Assert.True(stock.Fuelled, v.Id);
+            Assert.Equal(count, bays.Length);
+            Assert.Equal(count * Components.StockTankOf(size).Fuel, stock.FuelCapacity);
+            Assert.Equal([true, .. Enumerable.Repeat(false, count - 1)], bays.Select(b => b.Required));
+            foreach (var bay in bays)
+            {
+                Assert.Equal(Components.StockTankOf(size).Id, bay.Stock!.Id);
+                Assert.All(tanks, t => Assert.Equal(Components.TankTier(t) <= size, bay.Takes(t)));
+            }
+        }
+
+        Assert.Equal(s_vehicles.Count(v => v.Power.Source == PowerSource.Engine), s_tankBays.Count);
+    }
+
+    /// <summary>
+    /// Of each size the enlarged tank holds more than the stock one and the long-range one the most, each heavier than the one before;
+    /// a bigger size holds more than a smaller one of the same type.
+    /// </summary>
+    [Fact]
+    public void TanksHoldMoreAndWeighMoreByType()
+    {
+        ComponentDefinition[][] sizes =
+        [
+            [Components.LightTank, Components.LightEnlargedTank, Components.LightLongRangeTank],
+            [Components.MediumTank, Components.MediumEnlargedTank, Components.MediumLongRangeTank],
+            [Components.HeavyTank, Components.HeavyEnlargedTank, Components.HeavyLongRangeTank],
+        ];
+        foreach (var types in sizes)
+            for (int i = 1; i < types.Length; i++)
+                Assert.True(types[i].Fuel > types[i - 1].Fuel && types[i].Weight > types[i - 1].Weight, types[i].Id);
+        for (int i = 1; i < sizes.Length; i++)
+            Assert.All(Enumerable.Range(0, 3), t => Assert.True(sizes[i][t].Fuel > sizes[i - 1][t].Fuel));
+        Assert.Equal(9, s_components.Count(c => c.Fuel > 0));
+    }
+
+    /// <summary>
+    /// Every engine burns fuel, a stronger one more of the same type and a diesel less than a petrol engine of its power; the fuel
+    /// injection and the lean-burn kit lower its burn (the lean-burn kit more, and its power with it), a boost raises it.
+    /// </summary>
+    [Fact]
+    public void EnginesBurnByTheirPowerAndTheirUpgradesChangeIt()
+    {
+        ComponentDefinition[] engines = [.. s_components.Where(c => c.Kind == Components.Engine)];
+        Assert.All(engines, e => Assert.True(e.Burn > 0, e.Id));
+        Assert.True(Components.V6Diesel.Burn < Components.V6Diesel.Watts / Components.V6.Watts * Components.V6.Burn);
+        Assert.True(Components.V12.Burn < Components.V16.Burn && Components.V16.Burn < Components.V20.Burn);
+        foreach (var engine in engines)
+        {
+            ComponentDefinition Upgrade(string kind) =>
+                s_components.Single(c => c.Kind == Components.EngineUpgrade && c.Id.Split('-')[2] == kind && engine.Slots[0].Takes(c));
+            var injected = engine.Tune!(engine, [Upgrade(EngineUpgrades.FuelInjection)]);
+            var lean = engine.Tune!(engine, [Upgrade(EngineUpgrades.LeanBurn)]);
+            var boosted = engine.Tune!(engine, [Upgrade(engine.Slots.Count == 2 ? EngineUpgrades.Turbo : EngineUpgrades.TwinTurbo)]);
+            Assert.True(injected.Burn < engine.Burn && injected.Watts == engine.Watts, engine.Id);
+            Assert.True(lean.Burn < injected.Burn && lean.Watts < engine.Watts, engine.Id);
+            Assert.True(boosted.Burn > engine.Burn && boosted.Watts > engine.Watts, engine.Id);
+            Assert.True(engine.Tune!(engine, [Upgrade(EngineUpgrades.Supercharger)]).Burn > engine.Burn);
+        }
+    }
+
+    /// <summary>
+    /// The Mule's fuel tank carries 2,000 l of fuel as cargo, giving and taking fuel and any number of workers at it, and brings no storage of its own
+    /// (the Mule keeps its cab's); the Mule's own tanks are as with any other body.
+    /// </summary>
+    [Fact]
+    public void TheMulesFuelTankCarriesTransportFuelAndNoStorage()
+    {
+        var mule = s_vehicles.Single(v => v.Id == MadBeepMod.MuleId).Stocked;
+        Assert.Null(mule.Refusal("body", Components.MuleTanker));
+        var tanker = mule.With("body", Components.MuleTanker);
+        var bed = mule.With("body", Components.CoveredBed);
+
+        Assert.Equal((2000f, 0f), (tanker.FuelCargoCapacity, bed.FuelCargoCapacity));
+        Assert.Null(Components.MuleTanker.Inventory);
+        Assert.Equal(mule.Bare.Inventory, tanker.Inventory);
+        Assert.Equal(bed.FuelCapacity, tanker.FuelCapacity);
+        Assert.True(tanker.FuelCargoShared);
+        Assert.False(tanker.FuelShared);
+        Assert.Contains(tanker.FuelSlots, s => s.Slot == "body" && s.Cargo == 2000 && s.Default == new FuelTap(Use: false, Gives: true, Takes: true));
+        // Nothing else carries fuel as cargo, starts with other than the usual switches or takes several workers.
+        Assert.All(Components.All.Where(c => c.Id != Components.MuleTanker.Id), c => Assert.False(c.FuelCargo > 0 || c.FuelGives || !c.FuelTakes || !c.FuelUsed || c.FuelShared, c.Id));
+    }
+
+    /// <summary>
+    /// Each vehicle's doll is laid out by hand for the framework's room (460 by 440 with a margin of 10) so that the framework moves
+    /// nothing: its slots' boxes (140 by 48) stand 6 apart and inside with the picture, every install point lies on the picture, and
+    /// no leader line (from the point toward its box's middle, up to the box's edge) crosses another or runs through another box.
+    /// </summary>
+    [Theory]
+    [MemberData(nameof(Vehicles))]
+    public void AVehiclesDollFitsItsRoomWithItsLinesApart(string id)
+    {
+        var vehicle = s_vehicles.Single(v => v.Id == id);
+        if (vehicle.Picture is null) return;
+
+        var top = MadBeepMod.Tops[id["madbeep-".Length..]];
+        var image = new Vector2(vehicle.PictureSize * top.X / top.Y, vehicle.PictureSize);
+        var slots = vehicle.Slots.Select(s => (s.Name, Point: s.Point!.Value * image, Middle: (s.Box ?? s.Point!.Value) * image)).ToArray();
+        var boxes = slots.Select(s => (Min: s.Middle - new Vector2(70, 24), Max: s.Middle + new Vector2(70, 24))).ToArray();
+        Assert.All(vehicle.Slots, s => Assert.True(s.Point is { X: >= 0 and <= 1, Y: >= 0 and <= 1 }, $"{id}: {s.Name}'s point is off the picture"));
+
+        var min = boxes.Aggregate(Vector2.Zero, (m, b) => Vector2.Min(m, b.Min));
+        var max = boxes.Aggregate(image, (m, b) => Vector2.Max(m, b.Max));
+        Assert.True(max.X - min.X <= 440.01f && max.Y - min.Y <= 420.01f, $"{id}: the doll is {max - min}");
+
+        var lines = slots.Select((s, i) => Edge(s.Point, boxes[i], s.Middle) is { } to ? (From: s.Point, To: to) : ((Vector2 From, Vector2 To)?)null).ToArray();
+        for (int i = 0; i < slots.Length; i++)
+            for (int j = 0; j < slots.Length; j++)
+            {
+                if (i == j) continue;
+                var (a, b) = (boxes[i], boxes[j]);
+                if (i < j) Assert.False(a.Min.X < b.Max.X + Apart && b.Min.X < a.Max.X + Apart && a.Min.Y < b.Max.Y + Apart && b.Min.Y < a.Max.Y + Apart, $"{id}: {slots[i].Name} and {slots[j].Name} meet");
+                if (lines[i] is not { } line) continue;
+                Assert.False(Through(line.From, line.To, b), $"{id}: {slots[i].Name}'s line runs through {slots[j].Name}'s box");
+                if (i < j && lines[j] is { } other)
+                    Assert.False(Cross(line.From, line.To, other.From, other.To), $"{id}: the lines of {slots[i].Name} and {slots[j].Name} cross");
+            }
+    }
+
+    /// <summary>
+    /// The gap kept between two boxes, less what rounding leaves of boxes set exactly a block apart.
+    /// </summary>
+    const float Apart = 5.99f;
+
+    /// <summary>
+    /// Where the leader from <paramref name="point"/> toward <paramref name="aim"/> enters <paramref name="box"/> (the framework's), or
+    /// null when the box covers the point.
+    /// </summary>
+    static Vector2? Edge(Vector2 point, (Vector2 Min, Vector2 Max) box, Vector2 aim)
+    {
+        if (point.X >= box.Min.X && point.X <= box.Max.X && point.Y >= box.Min.Y && point.Y <= box.Max.Y) return null;
+        var way = aim - point;
+        float enter = 0;
+        if (way.X != 0) enter = MathF.Max(enter, ((way.X > 0 ? box.Min.X : box.Max.X) - point.X) / way.X);
+        if (way.Y != 0) enter = MathF.Max(enter, ((way.Y > 0 ? box.Min.Y : box.Max.Y) - point.Y) / way.Y);
+        return point + way * Math.Clamp(enter, 0, 1);
+    }
+
+    static float Side(Vector2 a, Vector2 b, Vector2 c) => (b.X - a.X) * (c.Y - a.Y) - (b.Y - a.Y) * (c.X - a.X);
+
+    static bool Cross(Vector2 a, Vector2 b, Vector2 c, Vector2 d) =>
+        Side(a, b, c) * Side(a, b, d) < 0 && Side(c, d, a) * Side(c, d, b) < 0;
+
+    static bool Through(Vector2 a, Vector2 b, (Vector2 Min, Vector2 Max) box)
+    {
+        for (int k = 1; k < 64; k++)
+        {
+            var p = Vector2.Lerp(a, b, k / 64f);
+            if (p.X > box.Min.X && p.X < box.Max.X && p.Y > box.Min.Y && p.Y < box.Max.Y) return true;
+        }
+        return false;
     }
 
     [Fact]

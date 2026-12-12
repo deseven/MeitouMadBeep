@@ -11,7 +11,7 @@ public sealed partial class MadBeepMod
     /// deck, a turret node in each facing out and one at each bow corner facing ahead; the helmsman sits alone in the wheelhouse on a tall
     /// tower at the stern (a body box), a stack up each of its back corners. A 9 by 14 m ramp across the bow is stowed under the deck behind
     /// a gate: it slides out and tilts down to the shore the barge has run onto, or to 1 m under the water afloat
-    /// (art/build_dugong.py makes the meshes). No lamps yet. A 121.7 t hull that needs an engine and a screw
+    /// (art/build_dugong.py makes the meshes). No lamps yet. A 121.3 t hull that needs an engine and a screw
     /// (<see cref="DugongSlots"/>: its two stock V12 diesels and its screw make it 126 t, 1400 kW, 10 km/h).
     /// </summary>
     static VehicleDefinition Dugong(string id, string name) => new(id)
@@ -19,12 +19,13 @@ public sealed partial class MadBeepMod
         Name = name,
         Medium = VehicleMedium.Water,
         Size = new Vector3(120, 32, 400),
-        Mass = 122700,
+        Mass = 122260,
         // A crew and a few vehicles; a full deck sits it deeper.
         DesignLoad = 8000,
         Health = 6000,
         CentreOfMass = new Vector3(0, -10, 0),
         Power = VehiclePower.Engine(0),
+        FuelUse = HullFuelUse,
         // A pontoon pushed through the water: two V12 diesels make 10 km/h.
         Hull = new WaterHull { Draft = 16, Drag = 6492, SideDrag = 30, TurnRate = 0.15f, Beaches = true, Class = HullClass.Carrier },
         // Its screws astern: slow to stop.
@@ -75,6 +76,11 @@ public sealed partial class MadBeepMod
             Name = "Propeller", Kind = Components.Propeller, Width = 8, Height = 8, Required = true, Stock = Components.LargeStockScrew,
             Mount = new Vector3(0, -12, -200), Point = OnTop("dugong", 0, -200), Box = Beside("dugong", 1, -200), Draws = false,
         },
+        // In the pontoon, either side fore and aft.
+        .. Tanked(EngineTier.Heavy, (new Vector3(-30, -6, 50), OnTop("dugong", -30, 50), Beside("dugong", -1, 55)),
+            (new Vector3(30, -6, 50), OnTop("dugong", 30, 50), Beside("dugong", 1, 50)),
+            (new Vector3(-30, -6, -100), OnTop("dugong", -30, -100), Beside("dugong", -1, -85)),
+            (new Vector3(30, -6, -100), OnTop("dugong", 30, -100), Beside("dugong", 1, -77))),
         Armoured("dugong", OnTop("dugong", 0, 0), Beside("dugong", -1, -10.3f), 6000, 15000),
     ];
 

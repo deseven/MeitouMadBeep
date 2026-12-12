@@ -1055,3 +1055,93 @@ msgstr "Два ствола — два выстрела, каждый чуть �
 
 msgid "Six barrels fired one after another, at a shorter range. It needs a lot of electricity."
 msgstr "Шесть стволов стреляют один за другим, но бьют ближе. Нужно много электричества."
+
+msgid "Light fuel tank"
+msgstr "Топливный бак (лёгкий)"
+
+msgid "Medium fuel tank"
+msgstr "Топливный бак (средний)"
+
+msgid "Heavy fuel tank"
+msgstr "Топливный бак (тяжёлый)"
+
+msgid "Enlarged light fuel tank"
+msgstr "Увеличенный топливный бак (лёгкий)"
+
+msgid "Enlarged medium fuel tank"
+msgstr "Увеличенный топливный бак (средний)"
+
+msgid "Enlarged heavy fuel tank"
+msgstr "Увеличенный топливный бак (тяжёлый)"
+
+msgid "Long-range light fuel tank"
+msgstr "Бак дальнего хода (лёгкий)"
+
+msgid "Long-range medium fuel tank"
+msgstr "Бак дальнего хода (средний)"
+
+msgid "Long-range heavy fuel tank"
+msgstr "Бак дальнего хода (тяжёлый)"
+
+msgid "Fuel tank"
+msgstr "Топливный бак"
+
+msgid "Fuel tank 2"
+msgstr "Топливный бак 2"
+
+msgid "Fuel tank 3"
+msgstr "Топливный бак 3"
+
+msgid "Fuel tank 4"
+msgstr "Топливный бак 4"
+
+msgid "Fuel tanks: light"
+msgstr "Топливные баки: лёгкие"
+
+msgid "Fuel tanks: medium"
+msgstr "Топливные баки: средние"
+
+msgid "Fuel tanks: heavy"
+msgstr "Топливные баки: тяжёлые"
+
+msgid "Light fuel injection"
+msgstr "Экономичный впрыск (лёгкий)"
+
+msgid "Medium fuel injection"
+msgstr "Экономичный впрыск (средний)"
+
+msgid "Heavy fuel injection"
+msgstr "Экономичный впрыск (тяжёлый)"
+
+msgid "Light lean-burn kit"
+msgstr "Комплект бедной смеси (лёгкий)"
+
+msgid "Medium lean-burn kit"
+msgstr "Комплект бедной смеси (средний)"
+
+msgid "Heavy lean-burn kit"
+msgstr "Комплект бедной смеси (тяжёлый)"
+
+msgid "Mule fuel tank"
+msgstr "Топливная цистерна Мьюла"
+
+msgid "Fuel consumption"
+msgstr "Расход топлива"
+
+msgid "The fuel tank a vehicle comes with: a plain welded drum."
+msgstr "Топливный бак, с которым машина выходит: простая сварная бочка."
+
+msgid "A longer tank strapped in place: more fuel for some more weight."
+msgstr "Удлинённый бак на стяжках: больше топлива ценой некоторого веса."
+
+msgid "A twin saddle tank for long trips: the most fuel, and the heaviest. Full tanks make a vehicle slower."
+msgstr "Сдвоенный седельный бак для дальних поездок: больше всего топлива, и тяжелее всех. Полные баки замедляют машину."
+
+msgid "Injection set up to waste nothing: the same power on less fuel. An engine takes one."
+msgstr "Впрыск, настроенный ничего не тратить зря: та же мощность на меньшем топливе. Двигатель берёт один."
+
+msgid "Jets and timing set for a lean mixture: much less fuel, a little less power. An engine takes one."
+msgstr "Жиклёры и зажигание под бедную смесь: гораздо меньше топлива, чуть меньше мощности. Двигатель берёт один."
+
+msgid "A tank on the bed that carries 2,000 l of fuel: workers draw from it to refuel other vehicles and pour spare fuel back into it."
+msgstr "Цистерна на раме на 2000 л топлива: рабочие берут из неё топливо для заправки других машин и сливают в неё лишнее."

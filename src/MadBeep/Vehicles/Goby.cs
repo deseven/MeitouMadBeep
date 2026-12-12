@@ -9,7 +9,7 @@ public sealed partial class MadBeepMod
     /// The Goby: a 5.5 m flat-bottomed plank skiff patched with steel, a fast scout (its physics box 18 by 6 by 55), floating 15 cm deep. A
     /// bench for two behind a console on the driver's side, a 5 by 5 inventory without stacking, a lantern on a post on its foredeck, a scrap
     /// engine clamped on its transom; the space ahead of the console takes a bay's kit (art/build_goby.py makes its meshes). A
-    /// 339 kg hull that needs an engine and a screw (<see cref="GobySlots"/>: its stock twin 2-stroke and screw make it 395 kg, 16 kW,
+    /// 323 kg hull that needs an engine and a screw (<see cref="GobySlots"/>: its stock twin 2-stroke and screw make it 395 kg, 16 kW,
     /// 30 km/h; a second engine fits beside the first); without either it only floats.
     /// </summary>
     static VehicleDefinition Goby(string id, string name) => new(id)
@@ -17,12 +17,13 @@ public sealed partial class MadBeepMod
         Name = name,
         Medium = VehicleMedium.Water,
         Size = new Vector3(18, 6, 55),
-        Mass = 339,
+        Mass = 323,
         // Two aboard with their gear: a light hull sinks fast under more, and its floor (y 0) has to stay over the water.
         DesignLoad = 300,
         Health = 350,
         CentreOfMass = new Vector3(0, -1.5f, -3),
         Power = VehiclePower.Engine(0),
+        FuelUse = HullFuelUse,
         // A planing skiff: the twin 2-stroke just reaches its 30 km/h.
         Hull = new WaterHull { Draft = 1.5f, Drag = 2.759f, SideDrag = 25, TurnRate = 0.9f },
         // Its screw astern.
@@ -57,17 +58,17 @@ public sealed partial class MadBeepMod
         Components.EngineBay("engine", "Engine", EngineTier.Light) with
         {
             Required = true, Stock = Components.TwoStrokeTwin,
-            Mount = new Vector3(0, 6, -29), Point = OnTop("goby", -4, -27), Box = Beside("goby", -1, -17), Draws = false,
+            Mount = new Vector3(0, 6, -29), Point = OnTop("goby", -4, -27), Box = Beside("goby", -1, -21.9f), Draws = false,
             Fit = (d, _) => Voiced(d, 0, 1200),
         },
         Components.EngineBay("engine2", "Second engine", EngineTier.Light) with
         {
-            Mount = new Vector3(4, 6, -29), Point = OnTop("goby", 4, -27), Box = Beside("goby", 1, -28.6f), Draws = false,
+            Mount = new Vector3(4, 6, -29), Point = OnTop("goby", 4, -27), Box = Beside("goby", 1, -27.7f), Draws = false,
         },
         new SlotDefinition("screw")
         {
             Name = "Propeller", Kind = Components.Propeller, Width = 4, Height = 4, Required = true, Stock = Components.StockScrew,
-            Mount = new Vector3(0, -3, -30), Point = OnTop("goby", 0, -30), Box = Beside("goby", -1, -26.5f), Draws = false,
+            Mount = new Vector3(0, -3, -30), Point = OnTop("goby", 0, -30), Box = Beside("goby", -1, -31), Draws = false,
         },
         new SlotDefinition("foredeck")
         {
@@ -83,6 +84,9 @@ public sealed partial class MadBeepMod
                 // No mount of its own yet: the turret stands over the floor ahead of the console, its gunner behind it.
                 (Components.GobyTurret, [], [Gunner("Gunner", new Vector3(0, 8.3f, 4.5f), 0, 0) with { Secured = false }])),
         },
-        Armoured("goby", OnTop("goby", 0, -10), Beside("goby", 1, -11.6f), 40),
+        // Under the bench, either side.
+        .. Tanked(EngineTier.Light, (new Vector3(-5, 1, -18), OnTop("goby", -5, -18), Beside("goby", -1, -12.8f)),
+            (new Vector3(5, 1, -18), OnTop("goby", 5, -18), Beside("goby", 1, -18.6f))),
+        Armoured("goby", OnTop("goby", 0, -10), Beside("goby", 1, -9.5f), 40),
     ];
 }

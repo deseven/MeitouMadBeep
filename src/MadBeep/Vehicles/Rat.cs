@@ -8,18 +8,18 @@ public sealed partial class MadBeepMod
     /// <summary>
     /// The Rat: a 4.4 m buggy frame (its physics box 18 by 6 by 44) under a roll cage, a short bonnet, four wheels 3.2 m
     /// apart (a narrow front pair of 0.33 m radius, a wider rear one of 0.42 m on fat tyres), the rear ones driven (an AWD kit drives all), the front ones steering, two headlamps on the bonnet, two bucket seats side by side (the driver's on its -x side) and behind them an empty bay for one of its
-    /// kits, a 5 by 5 inventory of its own (art/build_rat.py makes its meshes); it hits the characters it runs into. A 685 kg chassis
+    /// kits, a 5 by 5 inventory of its own (art/build_rat.py makes its meshes); it hits the characters it runs into. A 677 kg chassis
     /// that needs an engine, a suspension and tyres (<see cref="RatSlots"/>: its stock Rattler single, springs and road tyres make it
     /// 820 kg, 11 kW, 71 km/h); without tyres or suspension it lies on its frame.
     /// </summary>
     static VehicleDefinition Rat(string id, string name) => Frame(id, name, VehiclePower.Engine(0)) with
     {
         Size = new Vector3(18, 6, 44),
-        Mass = 655,
+        Mass = 647,
         DesignLoad = OneRider,
         // A car's air drag for its frame, and all that holds it back: flat out 71 km/h on dirt with the Rattler single.
         Drag = 0.051f,
-        Resistance = 0.0505f,
+        Resistance = 0.04808f,
         Parts = [new VehiclePart("madbeep_rat_body.mesh")],
         Wheels = RatWheels(),
         Drivetrain = Drivetrain with { Height = -3.9f },
@@ -67,6 +67,8 @@ public sealed partial class MadBeepMod
                 Fit = (d, _) => Voiced(d, 0, 1200),
             },
             Components.GearboxBay(EngineTier.Light, Components.StockGearbox(EngineTier.Light)) with { Point = OnTop("rat", 0, -12), Box = Beside("rat", 1, -9) },
+            // Under the bonnet, ahead of the dash.
+            .. Tanked(EngineTier.Light, (new Vector3(4, 0, 14), OnTop("rat", 4, 14), Beside("rat", 1, 14))),
             Sprung(new SlotDefinition("suspension") { Mount = new Vector3(0, -3.9f, 16), Point = OnTop("rat", -4.8f, 16), Box = Beside("rat", -1, 19), Draws = false },
                 [new(Components.StockSprings, 40), new(Components.OffRoadSprings, 55)]),
             new SlotDefinition("tyres")

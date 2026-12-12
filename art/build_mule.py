@@ -7,7 +7,7 @@ bumper; a three-seat cab with a split windshield (empty frames, no glass); behin
 Drawn as the Puma is (blendkit's tiled export: the game's building textures tiled over the parts, ambient occlusion and grime in the vertex
 colours; the tyres and the seats are the mod's own rubber and leather). Writes madbeep_mule_body.mesh, the suspensions' madbeep_mule_axles.mesh and madbeep_mule_axles_lifted.mesh, the bigger engines' madbeep_mule_engine_v8.mesh, the attachments'
 madbeep_mule_cargo.mesh (a covered bed), madbeep_mule_bus.mesh (a windowed box of seats) and madbeep_mule_turrets.mesh (a fortified,
-stepped platform of three turret pedestals), the armour's madbeep_mule_armour_scrap.mesh and madbeep_mule_armour_plates.mesh (armourkit's
+stepped platform of three turret pedestals), madbeep_mule_tanker.mesh (a fuel tank in a cage) and its loose item's madbeep_mule_tanker_item.mesh, the armour's madbeep_mule_armour_scrap.mesh and madbeep_mule_armour_plates.mesh (armourkit's
 tiers), and madbeep_mule.material. The game draws the tyres with build_tyres.py's shared models: the stock wheels (the front ones and
 the rear twins) are built here only for the picture and the preview.
 
@@ -22,6 +22,7 @@ import os
 import sys
 
 import bpy
+from mathutils import Matrix, Vector
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import armourkit as ak  # noqa: E402
@@ -459,6 +460,86 @@ def build_turrets(m):
     return parts
 
 
+def oval(name, centre, a, b, depth, mat, segments=32, bevel=0.2):
+    """An elliptical cylinder along game z: a across, b up (half widths)."""
+    ob = cylinder(name, centre, b, depth, mat, axis="z", segments=segments, bevel=bevel)
+    ob.scale = (a / b, 1.0, 1.0)
+    return ob
+
+
+def build_tanker(m):
+    """The fuel tank: a long painted vessel of oval section, nearly as wide as the cab, lying along the bed on three saddles, held in a cage
+    of welded scrap tube with straps over it; a manhole with its lid and a catwalk on top, a ladder at the back, the outlet's valve and a hose
+    coiled on a reel under the tail."""
+    parts = []
+    add = parts.append
+    bed_floor(m, add, m["plate"])
+    # The vessel's half width and half height, its middle's height; it fills the bed from just behind the cab to the tail.
+    a, b = 8.8, 5.8
+    cy = BED_TOP + 0.9 + b
+    z0, z1 = BED_BACK + 1.2, BED_FRONT - 1.4
+    top = cy + b
+
+    def on(t, grow=0.0):
+        """The point of the vessel's section at angle t (0 at the bottom, up the right side positive), grown outward by grow."""
+        return (math.sin(t) * (a + grow), cy - math.cos(t) * (b + grow))
+
+    add(oval("drum", (0, cy, (z0 + z1) / 2), a, b, z1 - z0, m["paint"], segments=40, bevel=0.6))
+    for i, z in enumerate((z0 - 0.06, z1 + 0.06)):
+        add(oval(f"end{i}", (0, cy, z), a - 1.2, b - 1.0, 0.3, m["salvage"], segments=32, bevel=0.08))
+    # Scrap patches welded over the shell: curved plates following its side (their chord's fill lies inside the vessel).
+    for name, mat, t0, t1, za, zb in (("patch", m["rust"], 1.25, 1.85, -27.0, -20.0), ("patch2", m["patch"], -1.95, -1.35, -10.0, -4.5),
+                                      ("patch3", m["salvage"], 2.3, 2.75, -33.0, -29.0)):
+        steps = [t0 + (t1 - t0) * k / 4 for k in range(5)]
+        add(hull(name, [(*on(t, g), z) for t in steps for g in (0.08, -0.3) for z in (za, zb)], mat, 0.04))
+        for k, t in enumerate((t0 + 0.05, t1 - 0.05)):
+            x, y = on(t, 0.1)
+            for j, z in enumerate((za + 0.4, zb - 0.4)):
+                add(cylinder(f"{name}_rivet{k}{j}", (x, y, z), 0.13, 0.12, mat, axis="x", segments=8, bevel=0.0))
+    saddles = (z0 + 3.5, (z0 + z1) / 2, z1 - 3.5)
+    for i, z in enumerate(saddles):
+        # A saddle cut to the vessel's curve, and a strap over the top bolted down to it either side.
+        low = [(x, BED_TOP - 0.05, zz) for x in (-a + 0.6, a - 0.6) for zz in (z - 0.8, z + 0.8)]
+        cradle = [(*on(t, -0.25), zz) for t in (-1.1, -0.55, 0.0, 0.55, 1.1) for zz in (z - 0.8, z + 0.8)]
+        add(hull(f"saddle{i}", low + cradle, m["dark"], 0.05))
+        strap = [(*on(t, 0.14), z) for t in [1.1 + k * (2 * math.pi - 2.2) / 16 for k in range(17)]]
+        add(tube(f"strap{i}", strap, 0.16, m["steel"], sides=4))
+    # The cage: posts at the bed's corners and between, rails along the sides at the vessel's middle and over it.
+    posts = (BED_FRONT - 0.8, -12.6, -25.6, BED_BACK + 0.6)
+    rail_y, rail_x = top + 1.0, 4.6
+    for side in (-1, 1):
+        x = side * (BED_X - 0.6)
+        for i, z in enumerate(posts):
+            add(tube(f"post{side}{i}", [(x, BED_TOP - 0.1, z), (x, cy + 1.5, z), (side * rail_x, rail_y, z)], 0.28,
+                     m["salvage" if i % 2 else "steel"], sides=6))
+        add(tube(f"rail{side}", [(x, cy, posts[0]), (x, cy, posts[-1])], 0.24, m["steel"], sides=6))
+        add(tube(f"top_rail{side}", [(side * rail_x, rail_y, posts[0]), (side * rail_x, rail_y, posts[-1])], 0.22, m["dark"], sides=6))
+    # The catwalk over the vessel and the manhole through it.
+    add(box("catwalk", (-2.0, top + 0.15, BED_BACK + 2.0), (2.0, top + 0.4, -14.0), m["plate"], 0.04))
+    for i, z in enumerate((BED_BACK + 2.6, -25.0, -14.6)):
+        add(box(f"catwalk_foot{i}", (-1.6, top - 0.4, z - 0.3), (1.6, top + 0.16, z + 0.3), m["dark"], 0.03))
+    add(cylinder("manhole", (0, top - 0.1, -8.0), 2.0, 1.2, m["steel"], axis="y", segments=18, bevel=0.1))
+    add(cylinder("lid", (0, top + 0.6, -8.0), 2.25, 0.3, m["dark"], axis="y", segments=18, bevel=0.08))
+    add(box("lid_handle", (-1.2, top + 0.75, -8.25), (1.2, top + 1.05, -7.75), m["steel"], 0.04))
+    add(cylinder("vent", (2.4, top - 0.1, -3.5), 0.3, 1.4, m["dark"], axis="y", segments=8, bevel=0.03))
+    # The ladder up the back, the outlet low on the back end with its valve, the hose reel under the tail.
+    foot = BED_TOP - 6.0
+    for side in (-1, 1):
+        add(tube(f"ladder{side}", [(side * 1.2 + 4.5, top + 0.3, BED_BACK + 0.4), (side * 1.2 + 4.5, foot, BED_BACK - 1.0)], 0.18, m["dark"]))
+    for i in range(8):
+        t = (i + 0.5) / 8
+        y = top + 0.3 + (foot - top - 0.3) * t
+        add(tube(f"rung{i}", [(3.3, y, BED_BACK + 0.4 - 1.4 * t), (5.7, y, BED_BACK + 0.4 - 1.4 * t)], 0.12, m["steel"]))
+    low = cy - b + 1.4
+    add(tube("outlet", [(-2.0, low, z0 - 0.1), (-2.0, low, BED_BACK - 0.8), (-2.0, BED_TOP - 2.0, BED_BACK - 1.0)], 0.35, m["dark"]))
+    add(cylinder("valve", (-2.0, low, BED_BACK - 0.3), 0.6, 0.6, m["patch"], axis="z", segments=10, bevel=0.06))
+    add(torus("valve_wheel", (-2.0, low + 1.0, BED_BACK - 0.3), 0.6, 0.1, m["chrome"], axis="y", segments=12))
+    add(cylinder("reel", (-2.0, BED_TOP - 3.4, BED_BACK + 1.6), 1.5, 4.2, m["dark"], axis="x", segments=16, bevel=0.1))
+    add(cylinder("hose", (-2.0, BED_TOP - 3.4, BED_BACK + 1.6), 1.2, 3.6, m["rubber"], axis="x", segments=16, bevel=0.2))
+    add(cylinder("nozzle", (0.4, BED_TOP - 3.4, BED_BACK - 0.05), 0.25, 1.6, m["chrome"], axis="z", segments=8, bevel=0.03))
+    return parts
+
+
 def build_engine(m):
     """What shows of a bigger engine (a V8 or a V10, petrol or diesel): an exhaust stack up the cab's back corner in a perforated heat
     shield, its tip cut on a slant, and an oil-bath air cleaner on the bonnet's right side piped into it."""
@@ -703,6 +784,7 @@ def main():
     extras = {}
     for name, build in (("madbeep_mule_axles", lambda m: build_axles(m, False)), ("madbeep_mule_axles_lifted", lambda m: build_axles(m, True)),
                         ("madbeep_mule_cargo", build_cargo), ("madbeep_mule_bus", build_bus), ("madbeep_mule_turrets", build_turrets),
+                        ("madbeep_mule_tanker", build_tanker),
                         ("madbeep_mule_engine_v8", build_engine),
                         ("madbeep_mule_armour_scrap", lambda m: build_armour(m, "scrap")),
                         ("madbeep_mule_armour_plates", lambda m: build_armour(m, "plates"))):
@@ -710,6 +792,16 @@ def main():
         bake_vertex_ao(extra)
         used += export_tiled(extra, prefix, os.path.join(OUT_DIR, name + ".mesh"), grime)
         extras[name] = extra
+    # The tank lying loose: the same mesh, the middle of its underside at the origin.
+    item = extras["madbeep_mule_tanker"].copy()
+    item.data = item.data.copy()
+    bpy.context.collection.objects.link(item)
+    co = [v.co for v in item.data.vertices]
+    lo = Vector((min(c.x for c in co), min(c.y for c in co), min(c.z for c in co)))
+    hi = Vector((max(c.x for c in co), max(c.y for c in co), max(c.z for c in co)))
+    item.data.transform(Matrix.Translation(-Vector(((lo.x + hi.x) / 2, (lo.y + hi.y) / 2, lo.z))))
+    used += export_tiled(item, prefix, os.path.join(OUT_DIR, "madbeep_mule_tanker_item.mesh"), grime)
+    item.hide_render = True
     write_tiled_materials(os.path.join(OUT_DIR, "madbeep_mule.material"), prefix, used, OUT_DIR)
 
     if PICTURE:
@@ -719,12 +811,13 @@ def main():
                 beneath=[suspension_frame([(FRONT_Z, WHEEL_X - WHEEL_WIDTH / 2, -3.0), (REAR_Z, REAR_X - TWIN_WIDTH - TWIN_GAP / 2, -3.0)])])
 
     if PREVIEW:
-        # One preview per attachment (none, cargo, passengers, turrets), the bare one lifted with a V8, and one per armour tier (the scrap
+        # One preview per attachment (none, cargo, passengers, turrets, tank), the bare one lifted with a V8, and one per armour tier (the scrap
         # plates with the covered bed, the armour plates with the turrets and a V8).
         show_tints(m)
         render_setup()
         for label, shown, lifted in (("", None, False), ("-cargo", "madbeep_mule_cargo", False), ("-bus", "madbeep_mule_bus", False),
-                                     ("-turrets", "madbeep_mule_turrets", False), ("-lifted", "madbeep_mule_engine_v8", True),
+                                     ("-turrets", "madbeep_mule_turrets", False), ("-tanker", "madbeep_mule_tanker", False),
+                                     ("-lifted", "madbeep_mule_engine_v8", True),
                                      ("-scrap", ("madbeep_mule_armour_scrap", "madbeep_mule_cargo"), False),
                                      ("-plates", ("madbeep_mule_armour_plates", "madbeep_mule_turrets", "madbeep_mule_engine_v8"), False)):
             for ob in [wheel, twin, *extras.values()]:

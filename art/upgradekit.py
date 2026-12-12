@@ -17,6 +17,9 @@ The kinds (local space as an engine's: x across, y up, z forward; units of 10 cm
     turbo           a turbocharger some 22 cm across: the cast turbine's snail on its inlet flange, the alloy compressor's opposite on
                     the centre housing with its oil line.
     twinturbo       two of those side by side on a shared plate, their outlets joined in one pipe.
+    fuelinjection   a throttle body on its plenum stub, a fuel rail with an injector per cylinder (4, 6 or 8 by tier) standing in their
+                    bosses, the pressure regulator and the fuel filter's canister on the rail's end.
+    leanburn        a carburettor on a tray beside its set of brass jets standing in a block, a spare needle and the timing's dial.
 
 Each tier's scale is about the cube root of its weight's (1, 3, 8 times): 1, 1.45 and 2.
 """
@@ -25,9 +28,9 @@ import math
 from enginekit import bolts, ring, spin
 
 TIERS = {
-    "light": (["supercharger", "injection", "generator", "overbore", "intercooler", "turbo"], 1.0),
-    "medium": (["supercharger", "injection", "generator", "overbore", "intercooler", "twinturbo"], 1.45),
-    "heavy": (["supercharger", "injection", "generator", "overbore", "intercooler", "twinturbo"], 2.0),
+    "light": (["supercharger", "injection", "generator", "overbore", "intercooler", "turbo", "fuelinjection", "leanburn"], 1.0),
+    "medium": (["supercharger", "injection", "generator", "overbore", "intercooler", "twinturbo", "fuelinjection", "leanburn"], 1.45),
+    "heavy": (["supercharger", "injection", "generator", "overbore", "intercooler", "twinturbo", "fuelinjection", "leanburn"], 2.0),
 }
 BIG = {"light": 0, "medium": 1, "heavy": 2}
 
@@ -230,6 +233,55 @@ def twin_turbo(P, tier):
     P.cyl("out_lip", (a[0], y + 0.25, 1.4), 0.21, 0.08, "ek_dark", axis="z", segments=12, bevel=0.01)
 
 
+def fuel_injection(P, tier):
+    """A fuel rail along z with its injectors standing in bosses on a strip of the manifold, the throttle body ahead, the regulator and
+    the filter behind."""
+    n = (4, 6, 8)[BIG[tier]]
+    pitch = 0.36
+    half = n * pitch / 2 + 0.2
+    zs = [pitch * (i - (n - 1) / 2) for i in range(n)]
+    P.box("strip", (-0.55, 0.0, -half), (0.55, 0.3, half), "ek_alloy", 0.06)
+    for i, z in enumerate(zs):
+        P.cyl(f"boss{i}", (0.0, 0.38, z), 0.15, 0.2, "ek_alloy", segments=8, bevel=0.02)
+        P.cyl(f"injector{i}", (0.0, 0.62, z), 0.1, 0.42, "ek_dark", segments=8, bevel=0.02)
+        P.box(f"plug{i}", (0.1, 0.62, z - 0.07), (0.32, 0.78, z + 0.07), "ek_hose", 0.02)
+    P.box("rail", (-0.14, 0.82, -half + 0.05), (0.14, 1.04, half - 0.05), "ek_chrome", 0.04)
+    bolts(P, "strip_bolt", [(sx * 0.42, 0.32, z) for sx in (-1, 1) for z in (-half + 0.15, half - 0.15)], "y", 0.06, 0.08)
+    # The throttle body ahead on its stub, its butterfly's lever on the side.
+    P.cyl("stub", (0.0, 0.45, half + 0.25), 0.36, 0.5, "ek_alloy", axis="z", segments=12, bevel=0.04)
+    P.cyl("throttle", (0.0, 0.45, half + 0.65), 0.42, 0.36, "ek_steel", axis="z", segments=14, bevel=0.05)
+    ring(P, "throttle_lip", (0.0, 0.45, half + 0.87), 0.3, 0.42, 0.08, "z", "ek_dark", 14)
+    P.box("lever", (0.42, 0.5, half + 0.55), (0.5, 0.95, half + 0.75), "ek_dark", 0.02)
+    # The regulator and the filter behind, the feed in.
+    P.cyl("regulator", (0.0, 0.93, -half - 0.2), 0.2, 0.3, "ek_alloy", axis="z", segments=10, bevel=0.03)
+    P.cyl("filter", (0.0, 0.42, -half - 0.55), 0.3, 0.75, "ek_red", axis="z", segments=12, bevel=0.06)
+    P.tube("feed", [(0.0, 0.93, -half - 0.35), (0.0, 0.93, -half - 0.55), (0.0, 0.74, -half - 0.6)], 0.05, "ek_hose", sides=6)
+
+
+def lean_burn(P, tier):
+    """A tray with a carburettor on it, a block of brass jets beside it, a spare needle and the timing's degree dial."""
+    P.box("tray", (-1.0, 0.0, -0.9), (1.0, 0.1, 0.9), "ek_dark", 0.03)
+    P.box("tray_lip_l", (-1.0, 0.1, -0.9), (-0.92, 0.22, 0.9), "ek_dark", 0.01)
+    P.box("tray_lip_r", (0.92, 0.1, -0.9), (1.0, 0.22, 0.9), "ek_dark", 0.01)
+    # The carburettor: body, float bowl, choke tube and the mixture screw.
+    P.box("carb", (-0.75, 0.1, -0.45), (-0.05, 0.8, 0.35), "ek_alloy", 0.06)
+    P.cyl("bowl", (-0.4, 0.38, -0.5), 0.28, 0.4, "ek_rust", segments=10, bevel=0.04)
+    P.cyl("venturi", (-0.4, 0.55, 0.35), 0.24, 0.3, "ek_alloy", axis="z", segments=12, bevel=0.03)
+    ring(P, "venturi_lip", (-0.4, 0.55, 0.52), 0.15, 0.25, 0.06, "z", "ek_dark", 12)
+    P.cyl("screw", (-0.82, 0.55, -0.15), 0.06, 0.25, "ek_copper", axis="x", segments=6, bevel=0.0)
+    P.cyl("screw_head", (-0.97, 0.55, -0.15), 0.1, 0.06, "ek_chrome", axis="x", segments=8, bevel=0.0)
+    # The jets in their block.
+    P.box("block", (0.15, 0.1, -0.7), (0.8, 0.32, 0.05), "ek_green", 0.03)
+    for i in range(3):
+        for j in range(2):
+            x, z = 0.27 + 0.2 * i, -0.55 + 0.38 * j
+            P.cyl(f"jet{i}_{j}", (x, 0.38, z), 0.05, 0.16 + 0.03 * i, "ek_copper", segments=6, bevel=0.0)
+    # The needle and the degree dial.
+    P.tube("needle", [(0.2, 0.14, 0.35), (0.75, 0.14, 0.45)], 0.03, "ek_chrome", sides=4)
+    P.cyl("dial", (0.5, 0.14, 0.62), 0.24, 0.06, "ek_chrome", segments=16, bevel=0.0)
+    P.box("dial_mark", (0.48, 0.17, 0.42), (0.52, 0.19, 0.8), "ek_dark", 0.0)
+
+
 KINDS = {
     "supercharger": supercharger,
     "injection": injection,
@@ -238,6 +290,8 @@ KINDS = {
     "intercooler": intercooler,
     "turbo": single_turbo,
     "twinturbo": twin_turbo,
+    "fuelinjection": fuel_injection,
+    "leanburn": lean_burn,
 }
 
 

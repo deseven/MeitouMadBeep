@@ -21,7 +21,7 @@ public sealed partial class MadBeepMod
     /// unit a side under the bed, each on two sprung bogies (two wheels on the ground a side, its belt drawn over them), which drive it.
     /// A covered three-seat cab (held in) with a 5 by 5 inventory without stacking, and behind it a flat bed that takes a body
     /// (art/build_hog.py makes its meshes). Heavier, tougher and slower than the trucks, and it runs over the characters it
-    /// hits. A 3480 kg chassis that needs an engine, running gear and springs (<see cref="HogSlots"/>: its stock V6 diesel,
+    /// hits. A 3430 kg chassis that needs an engine, running gear and springs (<see cref="HogSlots"/>: its stock V6 diesel,
     /// Hog half-track and stock suspension make it 5.3 t, 110 kW, 40 km/h; the full track takes the front wheels off and steers by
     /// its sides' drive), and takes armour.
     /// </summary>
@@ -29,7 +29,7 @@ public sealed partial class MadBeepMod
     {
         Name = name,
         Size = new Vector3(24, 10, 62),
-        Mass = 3390,
+        Mass = 3340,
         // Its crew and an attachment's riders.
         DesignLoad = 700,
         Health = 3500,
@@ -39,7 +39,7 @@ public sealed partial class MadBeepMod
         MaxSteer = 0.5f,
         // The Mule's frontal area; its tracks and its low gearing hold it to 40 km/h on the V6 diesel.
         Drag = 0.35f,
-        Resistance = 4.672f,
+        Resistance = 4.583f,
         Impacts = Impacts,
         Ground = Components.Tracked,
         Parts = [new VehiclePart("madbeep_hog_body.mesh")],
@@ -101,16 +101,19 @@ public sealed partial class MadBeepMod
                         : d.Exhausts,
                 },
             },
-            Components.GearboxBay(EngineTier.Medium, Components.StockGearbox(EngineTier.Medium)) with { Point = OnTop("hog", 0, 17), Box = Beside("hog", 1, 17) },
+            Components.GearboxBay(EngineTier.Medium, Components.StockGearbox(EngineTier.Medium)) with { Point = OnTop("hog", 0, 17), Box = Beside("hog", 1, 20) },
+            // Either side behind the cab.
+            .. Tanked(EngineTier.Medium, (new Vector3(-8, 0, -3), OnTop("hog", -8, -3), Beside("hog", -1, 0)),
+                (new Vector3(8, 0, -3), OnTop("hog", 8, -3), Beside("hog", 1, -4))),
             new SlotDefinition("gear")
             {
                 Name = "Wheels", Kind = Components.Gear, Width = 12, Height = 20, Required = true, Stock = Components.HalfTrackBogies,
-                Point = OnTop("hog", 11, -15), Box = Beside("hog", 1, -16.7f), Empty = SlotDefinition.NoWheels,
+                Point = OnTop("hog", 11, -15), Box = Beside("hog", 1, -16), Empty = SlotDefinition.NoWheels,
                 Fit = (d, gear) => gear.Id == Components.FullTrack.Id ? d with { Wheels = HogFullTrack() } : d,
             },
             Sprung(new SlotDefinition("suspension") { Mount = new Vector3(0, HogFrontY, 23), Point = OnTop("hog", -7.4f, 23), Box = Beside("hog", -1, 17), Draws = false },
                 [new(Components.StockSprings, 200), new(Components.OffRoadSprings, 280, Frequency: 1.3f), new(Components.LongSprings, 360, Frequency: 1.1f)]),
-            Armoured("hog", OnTop("hog", 0, 6), Beside("hog", 1, 4), 150, 350, 850),
+            Armoured("hog", OnTop("hog", 0, 6), Beside("hog", 1, 8), 150, 350, 850),
             new SlotDefinition("bed")
             {
                 Name = "Bay", Kind = Components.Body, Width = 12, Height = 16, Point = OnTop("hog", 0, -17), Box = Beside("hog", -1, -18.7f),

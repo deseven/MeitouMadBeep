@@ -29,7 +29,7 @@ static partial class Components
     /// </summary>
     public static readonly ComponentDefinition
         RattlerSingle = Light("rattler", "Rattler single", 11, 35, 2400, 9000, EngineKind.TwoStrokeTwin, 900),
-        TwoStrokeTwin = Light("twin2", "Twin 2-stroke", 16, 48, 2200, 9500, EngineKind.TwoStrokeTwin, 1600),
+        TwoStrokeTwin = Light("twin2", "Twin 2-stroke", 16, 48, 2200, 9500, EngineKind.TwoStrokeTwin, 1600, twoStroke: true),
         FlatTwin = Light("flattwin", "Flat twin", 14, 55, 800, 5600, EngineKind.ParallelTwin, 2000),
         ThumperSingle = Light("thumper", "Thumper single", 15, 150, 450, 1900, EngineKind.Diesel, 1100),
         InlineFour = Light("four", "Inline-four", 30, 110, 750, 6000, EngineKind.Inline4, 1800),
@@ -101,8 +101,9 @@ static partial class Components
         };
     }
 
-    static ComponentDefinition Light(string id, string name, float kw, float kg, float idle, float top, EngineKind kind, int value, float louder = 0) =>
-        Motored(id, name, EngineTier.Light, kw, kg, idle, top, kind, value, louder);
+    static ComponentDefinition Light(string id, string name, float kw, float kg, float idle, float top, EngineKind kind, int value, float louder = 0,
+        bool twoStroke = false) =>
+        Motored(id, name, EngineTier.Light, kw, kg, idle, top, kind, value, louder, twoStroke);
 
     static ComponentDefinition Medium(string id, string name, float kw, float kg, float idle, float top, EngineKind kind, int value, float louder = 0) =>
         Motored(id, name, EngineTier.Medium, kw, kg, idle, top, kind, value, louder);
@@ -120,12 +121,22 @@ static partial class Components
     const float GeneratedAtOneKw = 0.7f;
 
     /// <summary>
+    /// The litres an engine of <paramref name="kw"/> kW burns an in-game hour at full power (the framework's
+    /// <see cref="ComponentDefinition.Burn"/>), to a tenth: 0.53 l by the power to the three quarters (a big engine burns less for its
+    /// power), a diesel (its <paramref name="kind"/>) 0.8 of that and a two-stroke 1.2: the Rattler 3.2, a V6 14.2, the V12 diesel 57.7.
+    /// </summary>
+    public static float Burned(float kw, EngineKind kind, bool twoStroke = false) =>
+        MathF.Round(BurnAtOneKw * MathF.Pow(kw, 0.75f) * (twoStroke ? TwoStrokeBurn : kind.ToString().StartsWith("Diesel", StringComparison.Ordinal) ? DieselBurn : 1), 1);
+
+    const float BurnAtOneKw = 0.53f, DieselBurn = 0.8f, TwoStrokeBurn = 1.2f;
+
+    /// <summary>
     /// An engine of <paramref name="kw"/> kW and <paramref name="kg"/> kg, idling at <paramref name="idle"/> rpm and running up to
     /// <paramref name="top"/>, <paramref name="louder"/> dB over what its vehicle makes of an engine's sound (how loud and how far a
     /// chassis carries it is the chassis'), with its tier's upgrade slots and what they make of it (<see cref="EngineUpgrades.Tuned"/>).
     /// </summary>
     static ComponentDefinition Motored(string id, string name, EngineTier tier, float kw, float kg, float idle, float top, EngineKind kind, int value,
-        float louder)
+        float louder, bool twoStroke = false)
     {
         var (width, height) = EngineSize(tier);
         int side = UpgradeSide(tier);
@@ -133,6 +144,7 @@ static partial class Components
         {
             Name = name, Kind = Engine, Width = width, Height = height, Weight = kg, Value = value, Mesh = $"madbeep_engine_{id}.mesh", Watts = kw * 1000,
             Generates = Generated(kw),
+            Burn = Burned(kw, kind, twoStroke),
             Sound = new EngineSoundDefinition(idle, top) { Kind = kind, VolumeDb = louder },
             Slots = [.. UpgradeSlotNames.Take(UpgradeSlots(tier)).Select((n, i) => new SlotDefinition($"upgrade-{i + 1}")
             {

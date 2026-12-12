@@ -11,7 +11,7 @@ public sealed partial class MadBeepMod
     /// clear all round), standing on two skids. Its belly is faired and its bow round under the pilot's cabin (three body
     /// boxes; three chairs: the pilot's, the co-pilot's and the navigator's, the last two for show); a 3 by 2.2 m ramp closes the stern; a fenced
     /// pocket with a turret node at each of the deck's four corners. Its gas lifts 6.5 t whatever its engine does: 4 t of it is the
-    /// ship with its stock engine (a 3.6 t chassis and the V6 diesel), so it takes a deck of people and four turrets, and climbs slower
+    /// ship with its stock engine and tanks (a 3.5 t chassis, the V6 diesel and two medium tanks) and 160 kg more its fuel, so it takes a deck of people and four turrets, and climbs slower
     /// the more it carries (1 m/s with a ton and a half to spare). A propeller in a ring under the bag's stern pushes it, forward and back, and a smaller one across
     /// under its bow turns it: each runs only while it is needed, and it makes no way sideways. Slow (30 km/h with the stock engine),
     /// level and steady; broken it sinks to the ground, and only destroyed it falls (art/build_cicada.py makes the meshes). Its
@@ -23,12 +23,14 @@ public sealed partial class MadBeepMod
         Name = name,
         Medium = VehicleMedium.Air,
         Size = new Vector3(50, 6, 160),
-        Mass = 3580,
+        Mass = 3530,
         // A deck of people with their gear and a turret or two.
         DesignLoad = 1500,
         Health = 1500,
         CentreOfMass = new Vector3(0, -1, 0),
         Power = VehiclePower.Engine(0),
+        // Its gas holds it up: the engine only pushes it along.
+        FuelUse = 0.8f,
         // The bag's drag: its propeller's push on the V6 diesel meets it at 30 km/h.
         Drag = 5.89f,
         Parts = [new VehiclePart("madbeep_cicada_body.mesh")],
@@ -125,6 +127,9 @@ public sealed partial class MadBeepMod
                 Name = "Gas cells", Kind = Components.Gas, Width = 12, Height = 20, Point = OnTop("cicada", -36, 60), Box = Beside("cicada", -1, 58.9f),
                 Adapt = Fitted((Components.SideCells, [new("madbeep_cicada_cells.mesh")], null)),
             },
+            // In the engine pod's frame ahead of the engines.
+            .. Tanked(EngineTier.Medium, (new Vector3(-9, 21, -140), OnTop("cicada", -9, -140), Beside("cicada", -1, -100)),
+                (new Vector3(9, 21, -140), OnTop("cicada", 9, -140), Beside("cicada", 1, -100))),
             Armoured("cicada", OnTop("cicada", 0, 10), Beside("cicada", -1, -13.9f), 150, 350),
             new SlotDefinition("steering")
             {

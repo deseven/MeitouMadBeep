@@ -1055,3 +1055,93 @@ msgstr "포신 두 개로 두 발을 쏘지만 한 발의 위력은 조금 약�
 
 msgid "Six barrels fired one after another, at a shorter range. It needs a lot of electricity."
 msgstr "포신 여섯 개를 차례로 쏘지만 사거리는 짧다. 전력이 많이 필요하다."
+
+msgid "Light fuel tank"
+msgstr "경량 연료 탱크"
+
+msgid "Medium fuel tank"
+msgstr "중형 연료 탱크"
+
+msgid "Heavy fuel tank"
+msgstr "대형 연료 탱크"
+
+msgid "Enlarged light fuel tank"
+msgstr "경량 증량 연료 탱크"
+
+msgid "Enlarged medium fuel tank"
+msgstr "중형 증량 연료 탱크"
+
+msgid "Enlarged heavy fuel tank"
+msgstr "대형 증량 연료 탱크"
+
+msgid "Long-range light fuel tank"
+msgstr "경량 장거리 연료 탱크"
+
+msgid "Long-range medium fuel tank"
+msgstr "중형 장거리 연료 탱크"
+
+msgid "Long-range heavy fuel tank"
+msgstr "대형 장거리 연료 탱크"
+
+msgid "Fuel tank"
+msgstr "연료 탱크"
+
+msgid "Fuel tank 2"
+msgstr "연료 탱크 2"
+
+msgid "Fuel tank 3"
+msgstr "연료 탱크 3"
+
+msgid "Fuel tank 4"
+msgstr "연료 탱크 4"
+
+msgid "Fuel tanks: light"
+msgstr "연료 탱크: 경량"
+
+msgid "Fuel tanks: medium"
+msgstr "연료 탱크: 중형"
+
+msgid "Fuel tanks: heavy"
+msgstr "연료 탱크: 대형"
+
+msgid "Light fuel injection"
+msgstr "경량 연료 분사 장치"
+
+msgid "Medium fuel injection"
+msgstr "중형 연료 분사 장치"
+
+msgid "Heavy fuel injection"
+msgstr "대형 연료 분사 장치"
+
+msgid "Light lean-burn kit"
+msgstr "경량 희박 연소 키트"
+
+msgid "Medium lean-burn kit"
+msgstr "중형 희박 연소 키트"
+
+msgid "Heavy lean-burn kit"
+msgstr "대형 희박 연소 키트"
+
+msgid "Mule fuel tank"
+msgstr "뮬 연료 탱크"
+
+msgid "Fuel consumption"
+msgstr "연료 소비"
+
+msgid "The fuel tank a vehicle comes with: a plain welded drum."
+msgstr "차량에 기본으로 달린 연료 탱크. 용접만 한 단순한 드럼."
+
+msgid "A longer tank strapped in place: more fuel for some more weight."
+msgstr "끈으로 고정한 더 긴 탱크. 무게가 조금 늘지만 연료가 더 들어간다."
+
+msgid "A twin saddle tank for long trips: the most fuel, and the heaviest. Full tanks make a vehicle slower."
+msgstr "장거리용 이중 새들 탱크. 가장 많이 들어가고 가장 무겁다. 가득 찬 탱크는 차량을 느리게 한다."
+
+msgid "Injection set up to waste nothing: the same power on less fuel. An engine takes one."
+msgstr "낭비가 없도록 맞춘 분사 장치. 같은 출력에 연료는 덜 든다. 엔진 하나에 하나."
+
+msgid "Jets and timing set for a lean mixture: much less fuel, a little less power. An engine takes one."
+msgstr "제트와 점화 시기를 희박 혼합기에 맞춘 것. 연료는 훨씬 덜 들고 출력은 조금 준다. 엔진 하나에 하나."
+
+msgid "A tank on the bed that carries 2,000 l of fuel: workers draw from it to refuel other vehicles and pour spare fuel back into it."
+msgstr "적재함에 실린 2,000 L 연료 탱크: 일꾼이 여기서 연료를 받아 다른 차량에 주유하고, 남은 연료를 다시 붓는다."

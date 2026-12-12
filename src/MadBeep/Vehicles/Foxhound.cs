@@ -11,7 +11,7 @@ public sealed partial class MadBeepMod
     /// saddle for its rider and nothing else: no inventory. It stands on two wheels only while it is ridden or left on its stand
     /// (the framework's balance): it leans into its turns, and struck or thrown off its line it goes down with its rider and lies
     /// there until somebody takes the saddle. Its right side (-x) takes a sidecar, which makes it a three-wheeler that stands by
-    /// itself (art/build_foxhound.py makes its meshes). A 113 kg chassis that needs an engine, forks and tyres
+    /// itself (art/build_foxhound.py makes its meshes). A 105 kg chassis that needs an engine, forks and tyres
     /// (<see cref="FoxhoundSlots"/>: its stock flat twin, forks and road tyres make it 195 kg, 14 kW, 90 km/h: the quickest
     /// thing on wheels for its power).
     /// </summary>
@@ -19,14 +19,14 @@ public sealed partial class MadBeepMod
     {
         Name = name,
         Size = new Vector3(6, 7, 20),
-        Mass = 83,
+        Mass = 75,
         DesignLoad = OneRider,
         Health = 220,
         CentreOfMass = new Vector3(0, -1.5f, -0.5f),
         Power = VehiclePower.Engine(0),
         // A rider's drag on a bare frame (about 0.6 m²); geared for 90 km/h on the flat twin.
         Drag = 0.03f,
-        Resistance = 0.07102f,
+        Resistance = 0.06951f,
         Balance = new BalanceDefinition(),
         Impacts = Impacts,
         Parts =
@@ -108,6 +108,8 @@ public sealed partial class MadBeepMod
                 Fit = (d, _) => Voiced(d, 0, 1100),
             },
             Components.GearboxBay(EngineTier.Light, Components.StockGearbox(EngineTier.Light)) with { Point = OnTop("foxhound", 1.5f, -3), Box = Beside("foxhound", 1, -2) },
+            // On the frame between the saddle and the steering head.
+            .. Tanked(EngineTier.Light, (new Vector3(0, 2.5f, 2.5f), OnTop("foxhound", 0.5f, 2.5f), Beside("foxhound", 1, 1.6f))),
             new SlotDefinition("suspension")
             {
                 Name = "Suspension", Kind = Components.Suspension, Width = 4, Height = 3, Required = true, Stock = Components.StockForks,
@@ -135,7 +137,7 @@ public sealed partial class MadBeepMod
                 Fit = (d, _) => Sidecar(d),
             },
             // The scrap armour's guard over the headlamp turns with the fork.
-            Armoured("foxhound", OnTop("foxhound", 0, 4), Beside("foxhound", 1, 3.5f), 25) is var armour ? armour with
+            Armoured("foxhound", OnTop("foxhound", 0, 4), Beside("foxhound", 1, 5.2f), 25) is var armour ? armour with
             {
                 Adapt = kit => armour.Adapt!(kit) is { Parts: { Count: > 0 } parts } fitted
                     ? fitted with { Parts = [.. parts, new VehiclePart("madbeep_foxhound_armour_scrap_fork.mesh") { Motion = FoxhoundSteer }] }

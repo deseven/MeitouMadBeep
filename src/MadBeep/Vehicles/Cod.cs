@@ -9,7 +9,7 @@ public sealed partial class MadBeepMod
     /// The Cod: a 9 m plank sampan, a common workhorse (its physics box 24 by 8 by 90), floating 35 cm deep. The helmsman sits on the stern
     /// deck's edge by the tiller of a scrap engine on a pivot (a long shaft over the transom), two more on a thwart under an arched straw-mat
     /// canopy; a 10 by 10 inventory without stacking, a lantern on a bamboo pole at the bow; the floor between the canopy and the bow deck
-    /// takes a bay's kit (art/build_cod.py makes its meshes). A 1492 kg hull that needs an engine and a screw
+    /// takes a bay's kit (art/build_cod.py makes its meshes). A 1467 kg hull that needs an engine and a screw
     /// (<see cref="CodSlots"/>: its stock thumper single and screw make it 1650 kg, 15 kW, 16 km/h).
     /// </summary>
     static VehicleDefinition Cod(string id, string name) => new(id)
@@ -17,12 +17,13 @@ public sealed partial class MadBeepMod
         Name = name,
         Medium = VehicleMedium.Water,
         Size = new Vector3(24, 8, 90),
-        Mass = 1492,
+        Mass = 1467,
         // Its crew and a load of goods: the floor (y 0.6) stays over the water with a full boat.
         DesignLoad = 800,
         Health = 900,
         CentreOfMass = new Vector3(0, -2, -3),
         Power = VehiclePower.Engine(0),
+        FuelUse = HullFuelUse,
         // A full, heavy hull: the thumper single pushes it to 16 km/h.
         Hull = new WaterHull { Draft = 3.5f, Drag = 17.02f, SideDrag = 30, TurnRate = 0.55f },
         Braking = 14,
@@ -88,6 +89,8 @@ public sealed partial class MadBeepMod
                     },
                 ])),
         },
+        // Under the stern deck.
+        .. Tanked(EngineTier.Medium, (new Vector3(-6, 2, -28), OnTop("cod", -6, -28), Beside("cod", -1, -23.5f))),
         Armoured("cod", OnTop("cod", 0, -15), Beside("cod", 1, -18.2f), 120, 250),
     ];
 }

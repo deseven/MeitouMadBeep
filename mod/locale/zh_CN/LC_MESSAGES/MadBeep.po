@@ -1055,3 +1055,93 @@ msgstr "两根炮管可射两发，每发威力略弱。需要电力。"
 
 msgid "Six barrels fired one after another, at a shorter range. It needs a lot of electricity."
 msgstr "六根炮管依次发射，射程较短。需要大量电力。"
+
+msgid "Light fuel tank"
+msgstr "轻型油箱"
+
+msgid "Medium fuel tank"
+msgstr "中型油箱"
+
+msgid "Heavy fuel tank"
+msgstr "重型油箱"
+
+msgid "Enlarged light fuel tank"
+msgstr "轻型加大油箱"
+
+msgid "Enlarged medium fuel tank"
+msgstr "中型加大油箱"
+
+msgid "Enlarged heavy fuel tank"
+msgstr "重型加大油箱"
+
+msgid "Long-range light fuel tank"
+msgstr "轻型远程油箱"
+
+msgid "Long-range medium fuel tank"
+msgstr "中型远程油箱"
+
+msgid "Long-range heavy fuel tank"
+msgstr "重型远程油箱"
+
+msgid "Fuel tank"
+msgstr "油箱"
+
+msgid "Fuel tank 2"
+msgstr "油箱 2"
+
+msgid "Fuel tank 3"
+msgstr "油箱 3"
+
+msgid "Fuel tank 4"
+msgstr "油箱 4"
+
+msgid "Fuel tanks: light"
+msgstr "油箱：轻型"
+
+msgid "Fuel tanks: medium"
+msgstr "油箱：中型"
+
+msgid "Fuel tanks: heavy"
+msgstr "油箱：重型"
+
+msgid "Light fuel injection"
+msgstr "轻型燃油喷射"
+
+msgid "Medium fuel injection"
+msgstr "中型燃油喷射"
+
+msgid "Heavy fuel injection"
+msgstr "重型燃油喷射"
+
+msgid "Light lean-burn kit"
+msgstr "轻型稀薄燃烧套件"
+
+msgid "Medium lean-burn kit"
+msgstr "中型稀薄燃烧套件"
+
+msgid "Heavy lean-burn kit"
+msgstr "重型稀薄燃烧套件"
+
+msgid "Mule fuel tank"
+msgstr "缪尔油罐"
+
+msgid "Fuel consumption"
+msgstr "油耗"
+
+msgid "The fuel tank a vehicle comes with: a plain welded drum."
+msgstr "车辆原装的油箱：一只简单焊成的油桶。"
+
+msgid "A longer tank strapped in place: more fuel for some more weight."
+msgstr "用绑带固定的加长油箱：多一些重量，换来更多燃料。"
+
+msgid "A twin saddle tank for long trips: the most fuel, and the heaviest. Full tanks make a vehicle slower."
+msgstr "用于长途的双联鞍式油箱：装得最多，也最重。加满的油箱会让车辆变慢。"
+
+msgid "Injection set up to waste nothing: the same power on less fuel. An engine takes one."
+msgstr "调校到毫不浪费的喷射系统：同样的功率，更少的燃料。每台发动机装一个。"
+
+msgid "Jets and timing set for a lean mixture: much less fuel, a little less power. An engine takes one."
+msgstr "为稀薄混合气调校的量孔和点火正时：省下大量燃料，功率略降。每台发动机装一个。"
+
+msgid "A tank on the bed that carries 2,000 l of fuel: workers draw from it to refuel other vehicles and pour spare fuel back into it."
+msgstr "车斗上的 2000 升油箱：工人从中取油为其他载具加油，并把多余的燃料倒回去。"

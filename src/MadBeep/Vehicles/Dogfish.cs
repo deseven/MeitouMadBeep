@@ -10,7 +10,7 @@ public sealed partial class MadBeepMod
     /// 1.4 m deep: a fighter, or a trader and a boarding vessel, by what its two decks take (the main deck aft, the forecastle).
     /// The bridge at the forecastle's break seats the helmsman and two more on a bench, a lookout sits on each wing; a 10 by 10 inventory
     /// without stacking; a searchlight on the bridge's roof and a lamp either side of the bow; a raked funnel (art/build_dogfish.py makes its
-    /// meshes). A 35.7 t hull that needs an engine and a screw (<see cref="DogfishSlots"/>: its stock V12 diesel and screw make it
+    /// meshes). A 35.5 t hull that needs an engine and a screw (<see cref="DogfishSlots"/>: its stock V12 diesel and screw make it
     /// 37.5 t, 700 kW, 23 km/h).
     /// </summary>
     static VehicleDefinition Dogfish(string id, string name) => new(id)
@@ -18,12 +18,13 @@ public sealed partial class MadBeepMod
         Name = name,
         Medium = VehicleMedium.Water,
         Size = new Vector3(50, 24, 220),
-        Mass = 35700,
+        Mass = 35480,
         // Its crew, their gear and some stores.
         DesignLoad = 2000,
         Health = 3500,
         CentreOfMass = new Vector3(0, -6, 0),
         Power = VehiclePower.Engine(0),
+        FuelUse = HullFuelUse,
         // A fine hull for its size: the V12 diesel drives it at 23 km/h.
         Hull = new WaterHull { Draft = 14, Drag = 267.7f, SideDrag = 30, TurnRate = 0.3f, Class = HullClass.Medium },
         Braking = 8,
@@ -126,6 +127,9 @@ public sealed partial class MadBeepMod
                         Gunner("Bow gunner", new Vector3(0, fore + 8.3f, 86), fore, 0),
                     ])),
             },
+            // In the hull either side of the engine room's after end.
+            .. Tanked(EngineTier.Heavy, (new Vector3(-12, -4, -35), OnTop("dogfish", -12, -35), Beside("dogfish", -1, -55)),
+                (new Vector3(12, -4, -35), OnTop("dogfish", 12, -35), Beside("dogfish", 1, -25))),
             Armoured("dogfish", OnTop("dogfish", 0, 20), Beside("dogfish", 1, 14.5f), 2000, 5000),
         ];
     }

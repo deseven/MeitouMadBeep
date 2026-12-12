@@ -1055,3 +1055,93 @@ msgstr "Dois canos para dois tiros, cada um um pouco mais fraco. Precisa de elet
 
 msgid "Six barrels fired one after another, at a shorter range. It needs a lot of electricity."
 msgstr "Seis canos disparados um após o outro, com alcance menor. Precisa de muita eletricidade."
+
+msgid "Light fuel tank"
+msgstr "Tanque de combustível leve"
+
+msgid "Medium fuel tank"
+msgstr "Tanque de combustível médio"
+
+msgid "Heavy fuel tank"
+msgstr "Tanque de combustível pesado"
+
+msgid "Enlarged light fuel tank"
+msgstr "Tanque de combustível leve ampliado"
+
+msgid "Enlarged medium fuel tank"
+msgstr "Tanque de combustível médio ampliado"
+
+msgid "Enlarged heavy fuel tank"
+msgstr "Tanque de combustível pesado ampliado"
+
+msgid "Long-range light fuel tank"
+msgstr "Tanque de longo alcance leve"
+
+msgid "Long-range medium fuel tank"
+msgstr "Tanque de longo alcance médio"
+
+msgid "Long-range heavy fuel tank"
+msgstr "Tanque de longo alcance pesado"
+
+msgid "Fuel tank"
+msgstr "Tanque de combustível"
+
+msgid "Fuel tank 2"
+msgstr "Tanque de combustível 2"
+
+msgid "Fuel tank 3"
+msgstr "Tanque de combustível 3"
+
+msgid "Fuel tank 4"
+msgstr "Tanque de combustível 4"
+
+msgid "Fuel tanks: light"
+msgstr "Tanques de combustível: leves"
+
+msgid "Fuel tanks: medium"
+msgstr "Tanques de combustível: médios"
+
+msgid "Fuel tanks: heavy"
+msgstr "Tanques de combustível: pesados"
+
+msgid "Light fuel injection"
+msgstr "Injeção econômica leve"
+
+msgid "Medium fuel injection"
+msgstr "Injeção econômica média"
+
+msgid "Heavy fuel injection"
+msgstr "Injeção econômica pesada"
+
+msgid "Light lean-burn kit"
+msgstr "Kit de mistura pobre leve"
+
+msgid "Medium lean-burn kit"
+msgstr "Kit de mistura pobre médio"
+
+msgid "Heavy lean-burn kit"
+msgstr "Kit de mistura pobre pesado"
+
+msgid "Mule fuel tank"
+msgstr "Tanque de combustível do Mule"
+
+msgid "Fuel consumption"
+msgstr "Consumo de combustível"
+
+msgid "The fuel tank a vehicle comes with: a plain welded drum."
+msgstr "O tanque com que um veículo vem: um tambor soldado simples."
+
+msgid "A longer tank strapped in place: more fuel for some more weight."
+msgstr "Um tanque mais longo preso com cintas: mais combustível por um pouco mais de peso."
+
+msgid "A twin saddle tank for long trips: the most fuel, and the heaviest. Full tanks make a vehicle slower."
+msgstr "Um tanque duplo de sela para viagens longas: o que mais leva combustível, e o mais pesado. Tanques cheios deixam um veículo mais lento."
+
+msgid "Injection set up to waste nothing: the same power on less fuel. An engine takes one."
+msgstr "Injeção ajustada para não desperdiçar nada: a mesma potência com menos combustível. Um motor aceita uma."
+
+msgid "Jets and timing set for a lean mixture: much less fuel, a little less power. An engine takes one."
+msgstr "Giclês e ponto ajustados para mistura pobre: muito menos combustível, um pouco menos de potência. Um motor aceita um."
+
+msgid "A tank on the bed that carries 2,000 l of fuel: workers draw from it to refuel other vehicles and pour spare fuel back into it."
+msgstr "Um tanque na carroceria que leva 2.000 l de combustível: trabalhadores tiram dele para abastecer outros veículos e despejam nele o combustível que sobra."
