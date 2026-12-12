@@ -49,9 +49,9 @@ public sealed partial class MadBeepMod
         // the cabin's back (art/build_cicada.py).
         Seats =
         [
-            new SeatDefinition(new Vector3(0, 3, 66)) { Name = "Pilot", Driver = true, Side = -1, Exit = new Vector3(0, 3, 44) },
-            new SeatDefinition(new Vector3(-13, 3, 55)) { Name = "Co-pilot", Side = -1, Exit = new Vector3(-8, 3, 44) },
-            new SeatDefinition(new Vector3(13, 3, 55)) { Name = "Navigator", Side = 1, Exit = new Vector3(8, 3, 44) },
+            new SeatDefinition(new Vector3(0, 3, 66)) { Clip = Poses.Sit, Name = "Pilot", Driver = true, Side = -1, Exit = new Vector3(0, 3, 44) },
+            new SeatDefinition(new Vector3(-13, 3, 55)) { Clip = Poses.SitTucked, Name = "Co-pilot", Side = -1, Exit = new Vector3(-8, 3, 44) },
+            new SeatDefinition(new Vector3(13, 3, 55)) { Clip = Poses.Sit, Name = "Navigator", Side = 1, Exit = new Vector3(8, 3, 44) },
         ],
         // The cabin's lockers.
         Inventory = new InventoryDefinition(10, 8),

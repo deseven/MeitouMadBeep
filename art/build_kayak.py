@@ -9,7 +9,8 @@ Drawn as the other boats are (the game's textures tiled, ambient occlusion and g
 madbeep_kayak.material.
 
 Game vehicle space (units of 10 cm, x across, y up, z forward): the physics box is 7 by 4 by 40, its bottom 1.5 under the water at rest, so
-the water line is at y -0.5. The rider sits on the floor at SEAT (MadBeepMod's seat), under the cover.
+the water line is at y -0.5. The rider sits on the floor at SEAT (MadBeepMod's seat point, the hips 0.74 behind it in the kayak pose: build_poses.py), the legs under
+the foredeck.
 """
 import math
 import os
@@ -24,7 +25,7 @@ from blendkit import (OUT_DIR, PICTURE, PREVIEW, B, bake_vertex_ao, box, cylinde
 from boatkit import render, render_setup, show_tints
 
 WATER = -0.5
-SEAT = (0.0, -0.9, 1.0)
+SEAT = (0.0, -1.0, -2.3)
 # The frame's stations run from Z0 to Z1; the rake carries the stems past them, to about -19 and 20.
 Z0, Z1, STATIONS = -17.6, 17.0, 41
 HALF_BEAM, KEEL, SHEER = 3.7, -1.7, 0.9

@@ -27,7 +27,7 @@ import bpy
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import armourkit as ak  # noqa: E402
-from blendkit import (suspension_frame, OUT_DIR, PICTURE, PREVIEW, B, bake_vertex_ao, box, cylinder, export_tiled, hull, join, strip, picture, reset, tiled_material,
+from blendkit import (steering_wheel, suspension_frame, OUT_DIR, PICTURE, PREVIEW, B, bake_vertex_ao, box, cylinder, export_tiled, hull, join, strip, picture, reset, tiled_material,
                       torus, tube, write_tiled_materials)
 
 WHEEL_RADIUS, WHEEL_WIDTH = 3.6, 2.6
@@ -50,7 +50,7 @@ LAMP = (6.9, 0.9, NOSE_Z + 0.55)
 # The exhaust tips under the back (+-x, y, z), pointing back: MadBeepMod's exhaust outlets.
 EXHAUST_END = (5.4, -3.6, BED_BACK - 1.6)
 # The attachments: the bed seats' rows (cushions' middles), the gunner's cushion and the turret's foot (y the pedestal's top, z).
-BED_SEAT_ZS = (-9.6, -18.2)
+BED_SEAT_ZS = (-10.4, -19.6)
 GUNNER_Z = -10.4
 TURRET_FOOT = (6.8, REAR_Z)
 
@@ -206,11 +206,8 @@ def cab(m, parts):
     dx = SEATS[0]
     for i, x in enumerate((dx - 0.8, dx + 0.8)):
         add(cylinder(f"gauge{i}", (x, 2.6, COWL_Z - 2.25), 0.55, 0.15, m["chrome"], axis="z", segments=14, bevel=0.03))
-    hub = (dx, 2.4, COWL_Z - 3.3)
-    add(tube("column", [(dx, 1.8, COWL_Z - 2.0), hub], 0.22, m["dark"]))
-    steer = torus("steer", hub, 1.7, 0.17, m["dark"], axis="z")
-    steer.rotation_euler = (math.radians(-60), 0, 0)
-    add(steer)
+    # The wheel where the driving pose holds it (MadBeepMod's driver's seat point).
+    steering_wheel(add, (dx, -6.2, 1.35), 1.7, 0.17, m["dark"], m["dark"], COWL_Z - 2.0)
     add(box("shifter", (-0.3, FLOOR_Y, 0.6), (0.3, 1.4, 1.2), m["dark"], 0.05))
     add(cylinder("knob", (0, 1.6, 0.9), 0.3, 0.4, m["chrome"], axis="y", segments=10, bevel=0.1))
     for i, x in enumerate(SEATS):

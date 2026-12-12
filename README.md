@@ -46,7 +46,7 @@ Every vehicle on tires takes five types of its size (small, medium or large; the
 In the game's console `vehicle-spawn` lists them and `vehicle-spawn <name>` puts one in front of the camera.
 
 ## State of things
-The vehicles drive, float, fly, carry, fight and blow up, but much of how they look is a stand-in: riders sit in the game's stock sitting poses whatever the seat, whoever pushes a cart doesn't hold its bar, and most surfaces are the game's own textures tiled. Models, textures and animations are where help is most welcome, see [CONTRIBUTING.md](CONTRIBUTING.md).
+The vehicles drive, float, fly, carry, fight and blow up, but much of how they look is a stand-in: riders sit in a few shared poses (drivers hold their wheels and the Foxhound's rider its bars, but nobody holds a tiller or a stick), whoever pushes a cart doesn't hold its bar, and most surfaces are the game's own textures tiled. Models, textures and animations are where help is most welcome, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Building
 You'll need the [.NET 11 SDK](https://dotnet.microsoft.com/download), checkouts of [MeitouClient](https://github.com/VlcekM/MeitouClient) (built in Release, `dotnet build -c Release`) and [VehicleFramework](https://github.com/deseven/MeitouVehicleFramework) next to this folder, and a Kenshi install.

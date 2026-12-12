@@ -37,7 +37,7 @@ public sealed partial class MadBeepMod
             // No legs of its own: what stands in the legs' slot makes it a walker, and without that it lies on its pelvis.
             // The pelvis under the torso, the hips' housings at its sides.
             Boxes = [new BodyBox(new Vector3(0, -15, -1), new Vector3(24, 8, 14))],
-            Seats = [new SeatDefinition(new Vector3(0, -4, 7)) { Name = "Pilot", Driver = true }],
+            Seats = [new SeatDefinition(new Vector3(0, -4, 7)) { Clip = Poses.Sit, Name = "Pilot", Driver = true }],
             Lights = HeadLights(9.2f, 3, 15.5f),
             Horn = new HornDefinition { Pitch = 120, Interval = 1.3f, Harmonics = 16, VolumeDb = 4, Reach = 2500 },
             Exhausts = [Mwp1Stack(-1), Mwp1Stack(1)],

@@ -24,7 +24,7 @@ import bpy
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import armourkit as ak  # noqa: E402
-from blendkit import (suspension_frame, OUT_DIR, PICTURE, PREVIEW, B, bake_vertex_ao, box, cylinder, export_tiled, hull, join, picture, reset, tiled_material, torus,
+from blendkit import (steering_wheel, suspension_frame, OUT_DIR, PICTURE, PREVIEW, B, bake_vertex_ao, box, cylinder, export_tiled, hull, join, picture, reset, tiled_material, torus,
                       tube, write_tiled_materials)
 
 GROUND = -9.0
@@ -52,7 +52,7 @@ BONNET_X, BONNET_Y, GRILLE_Z, COWL_Z = 6.5, 11.0, 31.0, 14.0
 # The cab: its half width, its back, its floor's top, the beltline (the windows' sills), the roof's top.
 CAB_X, CAB_BACK, CAB_FLOOR, BELT_Y, ROOF_Y = 11.5, -2.0, 2.0, 9.5, 20.5
 # The bench: the three riders across (the driver at -x), their hips along z, the cushions' top.
-SEATS, SEAT_Z, SEAT_TOP = (-7.0, 0.0, 7.0), 5.0, 6.5
+SEATS, SEAT_Z, SEAT_TOP = (-7.0, 0.0, 7.0), 6.6, 6.5
 # The bed: its top, front and back, its half width.
 BED_TOP, BED_FRONT, BED_BACK, BED_X = 2.0, -2.5, -30.5, 11.6
 # The headlamps' glass (+-x, y, z): MadBeepMod's lights stand just ahead of it.
@@ -264,11 +264,8 @@ def cab(m, add):
     dx = SEATS[0]
     for i, x in enumerate((dx - 0.9, dx + 0.9)):
         add(cylinder(f"gauge{i}", (x, BELT_Y - 1.0, COWL_Z - 2.25), 0.6, 0.15, m["chrome"], axis="z", segments=14, bevel=0.03))
-    hub = (dx, BELT_Y + 0.4, COWL_Z - 4.6)
-    add(tube("column", [(dx, BELT_Y - 1.8, COWL_Z - 1.8), hub], 0.25, m["dark"]))
-    steer = torus("steer", hub, 2.1, 0.2, m["dark"], axis="z")
-    steer.rotation_euler = (math.radians(-40), 0, 0)
-    add(steer)
+    # The wheel where the driving pose holds it (MadBeepMod's driver's seat point).
+    steering_wheel(add, (dx, CAB_FLOOR, SEAT_Z - 1.5), 2.1, 0.2, m["dark"], m["dark"], COWL_Z - 1.8, column_radius=0.25)
     for i, x in enumerate((-3.6, -2.6)):
         add(tube(f"lever{i}", [(x, CAB_FLOOR, 11.5), (x, CAB_FLOOR + 5.6, 10.6 - i * 0.6)], 0.14, m["dark"]))
         add(cylinder(f"lever_knob{i}", (x, CAB_FLOOR + 5.9, 10.6 - i * 0.6), 0.35, 0.6, m["dark"], axis="y", segments=10, bevel=0.12))
@@ -276,9 +273,9 @@ def cab(m, add):
     for i, x in enumerate(SEATS):
         add(box(f"cushion{i}", (x - 3.2, SEAT_TOP - 1.2, SEAT_Z - 2.4), (x + 3.2, SEAT_TOP, SEAT_Z + 2.4), m["leather"], 0.35))
     add(hull("bench_back", [(x, y, z) for x in (-CAB_X + 0.6, CAB_X - 0.6) for (y, z) in ((SEAT_TOP - 0.3, SEAT_Z - 2.8),
-                                                                                          (SEAT_TOP + 6.0, CAB_BACK + 0.6),
+                                                                                          (SEAT_TOP + 6.0, SEAT_Z - 6.4),
                                                                                           (SEAT_TOP - 0.3, SEAT_Z - 1.8),
-                                                                                          (SEAT_TOP + 6.0, CAB_BACK + 1.6))],
+                                                                                          (SEAT_TOP + 6.0, SEAT_Z - 5.4))],
              m["leather"], 0.35))
 
 

@@ -14,7 +14,7 @@ madbeep_dogfish_armour_scrap.mesh and madbeep_dogfish_armour_plates.mesh (armour
 Geometry is in the game's vehicle space (units of 10 cm; x across, y up, z forward, origin at the physics box's middle): the box is 50 by
 24 by 220, floating 14 deep, so the water is at y 2. The main deck's top is at DECK, the forecastle's and the bridge's floor at FC, from
 BREAK forward. Whoever sits has their seat's top 4.5 over their floor: MadBeepMod's seats are their feet, 1.5 behind the seats' middles
-given here (HELM, BRIDGE_BENCH, WING, CABIN_ROWS, FORE_ROWS); a turret's foot is 8.3 over its gunner's feet and 3.5 behind them the way
+given here (HELM, BRIDGE_BENCH, WING, CABIN_ROWS, FORE_ROWS; 1.2 in the cabin, whose backs stand upright); a turret's foot is 8.3 over its gunner's feet and 3.5 behind them the way
 it faces (AFT_TURRETS, FORE_TURRETS: the foot, the gunner's floor, the yaw).
 """
 import math
@@ -37,7 +37,7 @@ SILL, HEAD, BRIDGE_TOP = FC + 8.4, FC + 15.4, FC + 18.5
 # Seats' middles (x, z): the helm, the bench at the bridge's back, the wings' lookouts (+-x).
 HELM, BRIDGE_BENCH, WING = (0.0, 29.5), ((-7.0, 13.5), (7.0, 13.5)), (19.5, 28.5)
 # The aft cabin: its walls, its rows' middles along z, its seats' x (+-).
-CABIN, CABIN_ROWS, CABIN_X = (-13.0, 13.0, -86.0, -30.0), (-36.0, -46.0, -56.0, -66.0, -76.0), 7.0
+CABIN, CABIN_ROWS, CABIN_X = (-13.0, 13.0, -86.0, -30.0), (-36.8, -46.0, -56.0, -66.0, -76.0), 7.0
 # The forecastle benches' middles along z and their seats across.
 FORE_ROWS, FORE_X = (56.0, 66.0), (-6.0, 0.0, 6.0)
 # The turrets: the foot (x, y, z), the gunner's floor, the yaw (0 ahead, pi/2 toward +x).

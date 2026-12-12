@@ -66,9 +66,18 @@ public sealed partial class MadBeepMod : IMod, IModDataPhase
     }
 
     /// <summary>
-    /// The components' items: a record for each, made from its definition (the framework's).
+    /// The components' items: a record for each, made from its definition (the framework's); the riders' poses.
     /// </summary>
-    public void EditData(ModDataContext context) => VehicleComponents.AddRecords(context, Catalogue.Value.Components);
+    public void EditData(ModDataContext context)
+    {
+        VehicleComponents.AddRecords(context, Catalogue.Value.Components);
+        Poses.AddRecords(context);
+    }
+
+    /// <summary>
+    /// The poses linked to every race of people, the ones mods below add in their data phase too.
+    /// </summary>
+    public void EditLateData(ModDataContext context) => Poses.LinkRaces(context);
 
     /// <summary>
     /// Every vehicle and every component, made once: the data phase makes the components' records of them and

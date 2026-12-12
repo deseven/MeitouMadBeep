@@ -300,7 +300,7 @@ def build_cabin(m):
     add(box("table", (8.0, DECK + 7.0, 61.5), (18.0, DECK + 7.6, 66.0), m["crate"], 0.15))
     for i, (x, z) in enumerate(((9.0, 62.5), (17.0, 62.5), (9.0, 65.0), (17.0, 65.0))):
         add(tube(f"table_leg{i}", [(x, DECK, z), (x, DECK + 7.0, z)], 0.3, m["dark"], sides=6))
-    add(box("locker", (-18.0, DECK, 62.0), (-9.0, DECK + 5.0, 66.0), m["galv"], 0.2))
+    add(box("locker", (-18.0, DECK, 63.0), (-9.0, DECK + 5.0, 66.5), m["galv"], 0.2))
     lx, ly, lz = LAMP
     add(box("lamp_bracket", (lx - 0.5, ly - 0.4, HALF_Z - 0.2), (lx + 0.5, ly + 0.4, lz - 1.6), m["dark"], 0.1))
     headlamp(add, "lamp", LAMP, m, radius=1.6)

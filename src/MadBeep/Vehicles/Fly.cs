@@ -32,7 +32,7 @@ public sealed partial class MadBeepMod
         Parts = [new VehiclePart("madbeep_fly_body.mesh")],
         Wheels = FlyWheels(),
         // The cushion's top at y -3, its middle at z 23: the sitting clip's hips 4.5 above and 1.5 ahead of the feet.
-        Seats = [new SeatDefinition(new Vector3(0, -7.5f, 21.5f)) { Name = "Pilot", Driver = true, Side = -1, Secured = false }],
+        Seats = [new SeatDefinition(new Vector3(0, -7.5f, 21.5f)) { Clip = Poses.SitTucked, Name = "Pilot", Driver = true, Side = -1, Secured = false }],
         Flight = new FlightDefinition
         {
             RotorRadius = FlyRotor,

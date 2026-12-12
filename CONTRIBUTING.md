@@ -8,7 +8,7 @@ MadBeep is a set of vehicles, so most of what matters here is whether a vehicle 
 - **What a vehicle needs from the framework** and doesn't get belongs in [VehicleFramework](https://github.com/deseven/MeitouVehicleFramework) as a general feature, not as a workaround here.
 
 ## Art
-Modelling, texturing and animation work is very welcome. Many of the vehicles still use stand-ins: the game's stock sitting poses for every seat, nobody's hands on a wheel, a tiller or a push bar, the game's own textures tiled over most surfaces.
+Modelling, texturing and animation work is very welcome. Many of the vehicles still use stand-ins: a few shared still poses for the seats (nobody's hands on a tiller, a stick or a push bar yet), the game's own textures tiled over most surfaces.
 - **Models** are made by the Blender scripts in `art/` (`build_<vehicle>.py`, with shared helpers in `blendkit.py` and `boatkit.py`), and what they write to `mod/` is committed. Changing a script is the easy way in. A model made by hand is just as welcome: add its source (the `.blend`) to `art/`.
 - **Look at it before you send it.** The scripts render previews (`--preview`); check them and check the model in the game, with riders in its seats.
 - **The vehicle's picture** in its window (`mod/pictures/madbeep_<vehicle>_top.png`) is drawn by the same script with `--picture <png>`: make it again when the model's outline or stock parts change, and put the size in units the script prints into `MadBeepMod.Tops` (a slot's place on the picture is given through it).
@@ -17,7 +17,7 @@ Modelling, texturing and animation work is very welcome. Many of the vehicles st
 - **Components show on the model** where they can: a new engine, tyre set or other component should come with its mesh.
 - **A component's icon** (`mod/icons/<component id>.png`) is drawn by the script that models it, run with `--icons mod/icons`: add the component to `art/icons.py` with its footprint and its meshes, and look at the picture in an inventory.
 - **Textures** of your own go to `art/textures/` with their source or the prompt they were generated from. Don't add anything you have no right to share.
-- **Animations and poses** for seats are named per seat (`SeatDefinition.Clip`), so a seat can have a clip of its own.
+- **Animations and poses** for seats are named per seat (`SeatDefinition.Clip`), so a seat can have a clip of its own. The mod's poses are made by `art/build_poses.py` from the game's own sitting clip, fitted to one seat shape with the game's body; a new one is added there and to `src/MadBeep/Poses.cs`, and `art/seatcheck.py` shows how riders sit in it.
 
 ## Translations
 The mod's texts are translated in `mod/locale/` (gettext `.po` files, one per language). Corrections from native speakers are very welcome: most of the current translations were not read by one. A new text needs an entry in `MadBeep.pot` and in every language's file; leave the translation empty if you don't know it.

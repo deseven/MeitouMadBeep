@@ -48,11 +48,11 @@ public sealed partial class MadBeepMod
         // The cushions' tops 4.5 over the floor: the sitting clip's hips 4.5 above and 1.5 ahead of the feet.
         Seats =
         [
-            new SeatDefinition(new Vector3(-6, -8, 12.5f)) { Name = "Pilot", Driver = true, Side = -1 },
-            new SeatDefinition(new Vector3(6, -8, 12.5f)) { Name = "Co-pilot", Side = 1 },
-            new SeatDefinition(new Vector3(-7, -8, -9.5f)) { Name = "Bench right", Side = -1 },
-            new SeatDefinition(new Vector3(0, -8, -9.5f)) { Name = "Bench middle", Side = -1 },
-            new SeatDefinition(new Vector3(7, -8, -9.5f)) { Name = "Bench left", Side = 1 },
+            new SeatDefinition(new Vector3(-6, -8, 12.5f)) { Clip = Poses.Sit, Name = "Pilot", Driver = true, Side = -1 },
+            new SeatDefinition(new Vector3(6, -8, 12.5f)) { Clip = Poses.Sit, Name = "Co-pilot", Side = 1 },
+            new SeatDefinition(new Vector3(-7, -8, -9.5f)) { Clip = Poses.Sit, Name = "Bench right", Side = -1 },
+            new SeatDefinition(new Vector3(0, -8, -9.5f)) { Clip = Poses.Sit, Name = "Bench middle", Side = -1 },
+            new SeatDefinition(new Vector3(7, -8, -9.5f)) { Clip = Poses.Sit, Name = "Bench left", Side = 1 },
         ],
         Inventory = new InventoryDefinition(5, 5) { Stacks = false },
         // The lamp under the nose, looking ahead and down (art/build_firefly.py).

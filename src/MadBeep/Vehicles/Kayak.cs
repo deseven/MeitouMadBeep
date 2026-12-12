@@ -24,6 +24,7 @@ public sealed partial class MadBeepMod
         // Back-paddling.
         Braking = 10,
         Parts = [new VehiclePart("madbeep_kayak.mesh")],
-        Seats = [new SeatDefinition(new Vector3(0, -0.9f, 1)) { Name = "Paddler", Driver = true, Clip = "sitting idle", Sheltered = false }],
+        // The paddler's hips at z -3, toward the cockpit's back, the legs under the foredeck.
+        Seats = [new SeatDefinition(new Vector3(0, -1, -2.3f)) { Name = "Paddler", Driver = true, Clip = Poses.Kayak, Sheltered = false }],
     };
 }

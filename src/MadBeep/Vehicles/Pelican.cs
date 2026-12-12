@@ -44,7 +44,7 @@ public sealed partial class MadBeepMod
         // well deck in front of it.
         Seats =
         [
-            new SeatDefinition(new Vector3(0, 7, -56)) { Name = "Coxswain", Driver = true, Side = -1, Exit = new Vector3(0, 7, -38) },
+            new SeatDefinition(new Vector3(0, 7, -56)) { Clip = Poses.SitTucked, Name = "Coxswain", Driver = true, Side = -1, Exit = new Vector3(0, 7, -38) },
         ],
         Slots = PelicanSlots(),
     };

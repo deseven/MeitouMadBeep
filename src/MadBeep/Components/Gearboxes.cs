@@ -56,12 +56,16 @@ static partial class Components
         Enum.GetValues<EngineTier>().First(t => GearboxSize(t) == (gearbox.Width, gearbox.Height));
 
     /// <summary>
-    /// A vehicle's gearbox bay of <paramref name="tier"/>, required: it takes that tier's gearboxes only.
+    /// A vehicle's gearbox bay of <paramref name="tier"/>, required: it takes that tier's gearboxes only. A gearbox isn't drawn on the
+    /// vehicle (its mesh is the loose item's).
     /// </summary>
     public static SlotDefinition GearboxBay(EngineTier tier, ComponentDefinition stock)
     {
         var (width, height) = GearboxSize(tier);
-        return new SlotDefinition("gearbox") { Name = "Gearbox", Kind = GearboxKind, Width = width, Height = height, Required = true, Stock = stock };
+        return new SlotDefinition("gearbox")
+        {
+            Name = "Gearbox", Kind = GearboxKind, Width = width, Height = height, Required = true, Stock = stock, Draws = false,
+        };
     }
 
     /// <summary>

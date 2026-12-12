@@ -34,8 +34,8 @@ public sealed partial class MadBeepMod
         // sitting clip's hips 4.5 above and 1.5 ahead of the feet. In the cab, so held in.
         Seats =
         [
-            new SeatDefinition(new Vector3(-3.8f, -6.2f, 1.35f)) { Name = "Driver", Driver = true, Side = -1 },
-            new SeatDefinition(new Vector3(3.8f, -6.2f, 1.35f)) { Name = "Passenger", Side = 1 },
+            new SeatDefinition(new Vector3(-3.8f, -6.2f, 1.35f)) { Clip = Poses.DriveLow, Name = "Driver", Driver = true, Side = -1 },
+            new SeatDefinition(new Vector3(3.8f, -6.2f, 1.35f)) { Clip = Poses.SitLow, Name = "Passenger", Side = 1 },
         ],
         Inventory = new InventoryDefinition(5, 5) { Stacks = false },
         // The headlamps in the grille's ends, their glass at z 22.8 (art/build_puma.py).
@@ -95,10 +95,10 @@ public sealed partial class MadBeepMod
                 Adapt = Fitted(
                     (Components.PumaBenches, [new("madbeep_puma_seats.mesh")],
                     [
-                        new SeatDefinition(new Vector3(-3.2f, -2.5f, -7.85f)) { Name = "Bed front right", Side = -1, Secured = false },
-                        new SeatDefinition(new Vector3(3.2f, -2.5f, -7.85f)) { Name = "Bed front left", Side = 1, Secured = false },
-                        new SeatDefinition(new Vector3(-3.2f, -2.5f, -16.45f)) { Name = "Bed rear right", Side = -1, Secured = false },
-                        new SeatDefinition(new Vector3(3.2f, -2.5f, -16.45f)) { Name = "Bed rear left", Side = 1, Secured = false },
+                        new SeatDefinition(new Vector3(-3.2f, -2.5f, -8.65f)) { Clip = Poses.SitLowTucked, Name = "Bed front right", Side = -1, Secured = false },
+                        new SeatDefinition(new Vector3(3.2f, -2.5f, -8.65f)) { Clip = Poses.SitLowTucked, Name = "Bed front left", Side = 1, Secured = false },
+                        new SeatDefinition(new Vector3(-3.2f, -2.5f, -17.85f)) { Clip = Poses.SitLowTucked, Name = "Bed rear right", Side = -1, Secured = false },
+                        new SeatDefinition(new Vector3(3.2f, -2.5f, -17.85f)) { Clip = Poses.SitLowTucked, Name = "Bed rear left", Side = 1, Secured = false },
                     ]),
                     (Components.PumaRacks, [new("madbeep_puma_cargo.mesh")], null),
                     // The turret's foot on the pedestal's ring; the gunner's stool's top at y 1.

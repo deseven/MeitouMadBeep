@@ -71,7 +71,7 @@ public sealed partial class MadBeepMod
                     Point = OnTop("rickshaw", 0, -18), Box = Beside("rickshaw", 1, -19.3f),
                     Adapt = Fitted(
                         (Components.PassengerSeat, [new("madbeep_rickshaw_seat.mesh")],
-                            [new SeatDefinition(new Vector3(0, floor, -21)) { Name = "Passenger", Secured = false }]),
+                            [new SeatDefinition(new Vector3(0, floor, -21)) { Clip = Poses.Sit, Name = "Passenger", Secured = false }]),
                         (Components.CargoBox, [new("madbeep_rickshaw_cargo.mesh")], null)),
                 },
             ],

@@ -31,7 +31,7 @@ import bmesh
 import bpy
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from blendkit import (suspension_frame, ARGS, OUT_DIR, PICTURE, PREVIEW, B, bake_vertex_ao, box, vary, cylinder, export_tiled, hull, join, mesh_object, picture,
+from blendkit import (steering_wheel, suspension_frame, ARGS, OUT_DIR, PICTURE, PREVIEW, B, bake_vertex_ao, box, vary, cylinder, export_tiled, hull, join, mesh_object, picture,
                       placed, reset, tiled_material, torus, tube, write_tiled_materials)
 from boatkit import headlamp, house, rails, render, render_setup, show_tints
 import armourkit as ak  # noqa: E402
@@ -52,7 +52,7 @@ GATE_H, GATE_T = 11.8, 2.0
 STACK_Z = 113.0
 EXHAUST_END = (18.5, 58.5, STACK_Z - 1.4)
 # The driver's chair: its cushion's top and middle (the seat point's hips).
-SEAT_Y, SEAT_Z = DECK + 4.5, 131.5
+SEAT_Y, SEAT_Z = DECK + 4.5, 134.0
 # The bow lamps' glass (+-x) on the ram beam's brackets, and the searchlights' on the wheelhouse roof.
 BOW_LAMP = (40.0, 3.5, 153.6)
 ROOF_LAMP = (11.0, 40.6, 147.2)
@@ -489,15 +489,8 @@ def build_cabin(m):
                                                                          (y0, 145.1))], m["steel"], 0.15))
     for i, x in enumerate((-9.5, -6.8, 6.8, 9.5)):
         add(cylinder(f"gauge{i}", (x, y0 + 9.5, 141.55), 0.9, 0.3, m["engine"], axis="z", segments=12, bevel=0.05))
-    hub = (0, y0 + 10.6, 138.6)
-    add(tube("column", [(0, y0 + 8.4, 141.0), hub], 0.3, m["engine"], sides=8))
-    wheel = torus("helm", hub, 2.4, 0.22, m["engine"], axis="z", segments=20)
-    wheel.rotation_euler = (math.radians(-60), 0, 0)
-    add(wheel)
-    for i in range(4):
-        a = math.radians(45 + 90 * i)
-        dx, dy = math.cos(a) * 2.3, math.sin(a) * 2.3
-        add(tube(f"helm_spoke{i}", [hub, (dx, hub[1] + dy * 0.87, hub[2] - dy * 0.5)], 0.12, m["engine"], sides=6))
+    # The wheel where the driving pose holds it (MadBeepMod's driver's seat point).
+    steering_wheel(add, (0, y0, SEAT_Z - 1.5), 2.2, 0.22, m["engine"], m["engine"], 141.0, column_radius=0.3, spokes=4, spoke_angle=45)
     for i, x in enumerate((4.2, 5.4)):
         add(tube(f"lever{i}", [(x, y0 + 8.6, 140.8), (x, y0 + 12.2 - i, 139.6)], 0.14, m["steel"], sides=6))
         add(cylinder(f"knob{i}", (x, y0 + 12.3 - i, 139.55), 0.35, 0.5, m["tail"], axis="y", segments=8, bevel=0.1))

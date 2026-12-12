@@ -27,7 +27,7 @@ import bmesh
 import bpy
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from blendkit import (suspension_frame, OUT_DIR, PICTURE, PREVIEW, B, bake_vertex_ao, box, cylinder, export_tiled, hull, join, mesh_object, picture, reset,
+from blendkit import (steering_wheel, suspension_frame, OUT_DIR, PICTURE, PREVIEW, B, bake_vertex_ao, box, cylinder, export_tiled, hull, join, mesh_object, picture, reset,
                       tiled_material, torus, tube, write_tiled_materials)
 import armourkit as ak  # noqa: E402
 import enginekit as ek  # noqa: E402
@@ -397,18 +397,8 @@ def cockpit(m, add):
     for i in range(3):
         add(tube(f"switch{i}", [(0.75 + 0.55 * i, 2.6, DASH_Z - 1.0), (0.75 + 0.55 * i, 2.85, DASH_Z - 1.35)], 0.07, m["steel"], sides=4))
     add(tube("grab", [(3.6, 2.6, DASH_Z - 0.9), (3.6, 2.6, DASH_Z - 1.5), (6.0, 2.6, DASH_Z - 1.5), (6.0, 2.6, DASH_Z - 0.9)], 0.13, m["steel"], sides=6))
-    # The wheel's rim leans its top toward the nose (its plane's normal is (0, 0.57, -0.82): up and back to the driver); the column comes
-    # up to its hub along that normal from under the dash.
-    hub = (DRIVER_X, 3.8, 9.2)
-    add(tube("column", [(DRIVER_X, hub[1] - 2.6 * 0.57, hub[2] + 2.6 * 0.82), hub], 0.22, m["dark"], sides=6))
-    steer = torus("steer", hub, 1.7, 0.2, m["leather_dark"], axis="z", segments=20)
-    steer.rotation_euler = (math.radians(55), 0, 0)
-    add(steer)
-    for i in range(3):
-        a = math.radians(90 + 120 * i)
-        dx, dy = math.cos(a) * 1.6, math.sin(a) * 1.6
-        add(tube(f"spoke{i}", [hub, (DRIVER_X + dx, hub[1] + dy * 0.82, hub[2] + dy * 0.57)], 0.09, m["steel"], sides=4))
-    add(cylinder("steer_boss", hub, 0.4, 0.3, m["steel"], axis="z", segments=8, bevel=0.05))
+    # The wheel where the driving pose holds it (MadBeepMod's driver's seat point), the column from under the dash.
+    steering_wheel(add, (DRIVER_X, -4.5, 2.4), 1.7, 0.2, m["leather_dark"], m["dark"], DASH_Z - 0.7, spoke_mat=m["steel"], boss_mat=m["steel"])
     for i, x in enumerate((-4.6, -3.4, -2.0)):
         add(tube(f"pedal_arm{i}", [(DRIVER_X + (x - DRIVER_X), 1.6, DASH_Z - 0.3), (x, -2.9, DASH_Z - 0.7)], 0.08, m["dark"], sides=4))
         add(box(f"pedal{i}", (x - 0.4, -3.6, DASH_Z - 0.95), (x + 0.4, -2.6, DASH_Z - 0.75), m["plate"], 0.03))

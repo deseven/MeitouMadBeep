@@ -49,9 +49,9 @@ public sealed partial class MadBeepMod
         // The bench's cushions' tops at y 6.5, their middles at z 5: the sitting clip's hips 4.5 above and 1.5 ahead of the feet.
         Seats =
         [
-            new SeatDefinition(new Vector3(-7, 2, 3.5f)) { Name = "Driver", Driver = true, Side = -1 },
-            new SeatDefinition(new Vector3(0, 2, 3.5f)) { Name = "Middle", Side = 1 },
-            new SeatDefinition(new Vector3(7, 2, 3.5f)) { Name = "Passenger", Side = 1 },
+            new SeatDefinition(new Vector3(-7, 2, 5.1f)) { Clip = Poses.Drive, Name = "Driver", Driver = true, Side = -1 },
+            new SeatDefinition(new Vector3(0, 2, 5.1f)) { Clip = Poses.Sit, Name = "Middle", Side = 1 },
+            new SeatDefinition(new Vector3(7, 2, 5.1f)) { Clip = Poses.Sit, Name = "Passenger", Side = 1 },
         ],
         Inventory = new InventoryDefinition(5, 5) { Stacks = false },
         // The headlamps on their brackets by the grille, their glass at z 30.5 (art/build_hog.py).
@@ -120,8 +120,8 @@ public sealed partial class MadBeepMod
                     [
                         .. rows.SelectMany((z, i) => new[]
                         {
-                            new SeatDefinition(new Vector3(-9, floor, z)) { Name = cabinNames[2 * i], Side = -1, Yaw = MathF.PI / 2 },
-                            new SeatDefinition(new Vector3(9, floor, z)) { Name = cabinNames[2 * i + 1], Side = 1, Yaw = -MathF.PI / 2 },
+                            new SeatDefinition(new Vector3(-9, floor, z)) { Clip = Poses.Sit, Name = cabinNames[2 * i], Side = -1, Yaw = MathF.PI / 2 },
+                            new SeatDefinition(new Vector3(9, floor, z)) { Clip = Poses.Sit, Name = cabinNames[2 * i + 1], Side = 1, Yaw = -MathF.PI / 2 },
                         }),
                     ]),
                     (Components.GunDeck, [new("madbeep_hog_guns.mesh")],
@@ -129,7 +129,7 @@ public sealed partial class MadBeepMod
                         // Facing back: the hips at z -6, 1.5 behind the feet's point.
                         .. new[] { -7f, 0, 7 }.Select((x, i) => new SeatDefinition(new Vector3(x, floor, -4.5f))
                         {
-                            Name = benchNames[i], Side = x < 0 ? -1 : 1, Secured = false, Yaw = MathF.PI,
+                            Clip = Poses.Sit, Name = benchNames[i], Side = x < 0 ? -1 : 1, Secured = false, Yaw = MathF.PI,
                         }),
                         Gunner("Right gunner", new Vector3(-4.5f, floor + 8.3f, -25.5f), floor, -MathF.PI / 2) with { Yaw = -MathF.PI / 2, Side = -1 },
                         Gunner("Left gunner", new Vector3(4.5f, floor + 8.3f, -25.5f), floor, MathF.PI / 2) with { Yaw = MathF.PI / 2, Side = 1 },

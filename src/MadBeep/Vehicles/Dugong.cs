@@ -49,7 +49,7 @@ public sealed partial class MadBeepMod
         WreckFireSize = 45,
         // The helmsman's chair in the wheelhouse (its floor at y 40, the chair's middle at z -183.5); he gets out onto the deck before the
         // tower's door.
-        Seats = [new SeatDefinition(new Vector3(0, 40, -185)) { Name = "Helmsman", Driver = true, Side = -1, Exit = new Vector3(0, 16, -160) }],
+        Seats = [new SeatDefinition(new Vector3(0, 40, -185)) { Clip = Poses.Sit, Name = "Helmsman", Driver = true, Side = -1, Exit = new Vector3(0, 16, -160) }],
         Slots = DugongSlots(),
     };
 

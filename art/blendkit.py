@@ -189,6 +189,29 @@ def torus(name, centre, major, minor, mat, axis="x", segments=24):
     return ob
 
 
+def steering_wheel(add, seat, radius, minor, mat, column_mat, dash_z, column_radius=0.22, spokes=3, spoke_mat=None, spoke_angle=90,
+                   boss_mat=None):
+    """A steering wheel where the driving pose holds it for the driver on `seat` (the seat's point: build_poses.wheel), its top leaning
+    toward the nose, on a column along its axis from the dash (at `dash_z`, ahead of it); `spokes` spokes from `spoke_angle` (degrees, 90 the
+    top) round, a boss on the hub if `boss_mat`."""
+    from build_poses import WHEEL_TILT, wheel
+    hub, normal, up = wheel(seat, radius)
+    reach = (dash_z - hub[2]) / -normal[2]
+    add(tube("column", [tuple(h - reach * n for h, n in zip(hub, normal)), hub], column_radius, column_mat, sides=6))
+    steer = torus("steer", hub, radius, minor, mat, axis="z", segments=20)
+    steer.rotation_euler = (math.radians(90 - WHEEL_TILT), 0, 0)
+    add(steer)
+    for i in range(spokes):
+        a = math.radians(spoke_angle + 360 / spokes * i)
+        r = radius - minor
+        end = (hub[0] + math.cos(a) * r, hub[1] + math.sin(a) * r * up[1], hub[2] + math.sin(a) * r * up[2])
+        add(tube(f"spoke{i}", [hub, end], minor * 0.5, spoke_mat or mat, sides=4))
+    if boss_mat is not None:
+        boss = cylinder("steer_boss", hub, 0.4, 0.3, boss_mat, axis="z", segments=8, bevel=0.05)
+        boss.rotation_euler = steer.rotation_euler
+        add(boss)
+
+
 def placed(ob, at, rotation=(0, 0, 0)):
     """A copy of ob (sharing its mesh) at a game point: a wheel or a rotor where the game puts it, for the previews and the picture."""
     copy = ob.copy()

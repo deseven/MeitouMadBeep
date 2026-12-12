@@ -36,9 +36,9 @@ public sealed partial class MadBeepMod
             new VehiclePart("madbeep_foxhound_fork.mesh") { Motion = FoxhoundSteer },
         ],
         Wheels = FoxhoundWheels(),
-        // The saddle's top at y 1.7, its middle at z -2.5: the sitting clip's hips 4.5 above and 1.5 ahead of the feet, the whole pose
-        // tilted forward to the bars (a stand-in for a riding pose). Mounted from the left, away from the sidecar.
-        Seats = [new SeatDefinition(new Vector3(0, -2.8f, -4)) { Name = "Rider", Driver = true, Side = 1, Secured = false, Pitch = 0.3f }],
+        // The saddle's top at y 1.7, its middle at z -2.5: the riding pose's hips at y 3.3, z -2.7, its hands on the grips and feet on the
+        // pegs (art/build_poses.py, FOXHOUND_SEAT). Mounted from the left, away from the sidecar.
+        Seats = [new SeatDefinition(new Vector3(0, -3.03f, -1.96f)) { Clip = Poses.Handlebars, Name = "Rider", Driver = true, Side = 1, Secured = false }],
         // The headlamp on the fork, its glass at z 8 (art/build_foxhound.py).
         Lights = [new VehicleLight(new Vector3(0, 3.4f, 8.4f), new Vector3(0, -0.1f, 1)) { Draw = LampDraw }],
         // A motorcycle's small horn.
@@ -127,7 +127,7 @@ public sealed partial class MadBeepMod
                     // ahead of the feet, the shins down through the floor inside the hull. The floor-sitting clip sprawled its body over
                     // the rim.
                     (Components.PassengerSidecar, [chassis, new("madbeep_foxhound_tub.mesh")],
-                        [new SeatDefinition(new Vector3(-7, -5.4f, -6)) { Name = "Passenger", Side = -1, Secured = false, Exit = exit }]),
+                        [new SeatDefinition(new Vector3(-7, -5.4f, -6)) { Clip = Poses.SitLow, Name = "Passenger", Side = -1, Secured = false, Exit = exit }]),
                     // The turret's foot on the pedestal's ring behind the bench, its gunner's feet on the tub's floor (y -3.4).
                     (Components.GunSidecar, [chassis, new("madbeep_foxhound_gun.mesh")],
                         [Gunner("Gunner", new Vector3(-7, 4.9f, -5.5f), -3.4f, 0) with { Side = -1, Secured = false, Exit = exit }]),

@@ -39,9 +39,9 @@ public sealed partial class MadBeepMod
         // held in.
         Seats =
         [
-            new SeatDefinition(new Vector3(-6, 4, 4.5f)) { Name = "Driver", Driver = true, Side = -1 },
-            new SeatDefinition(new Vector3(0, 4, 4.5f)) { Name = "Middle", Side = 1 },
-            new SeatDefinition(new Vector3(6, 4, 4.5f)) { Name = "Passenger", Side = 1 },
+            new SeatDefinition(new Vector3(-6, 4, 8)) { Clip = Poses.Drive, Name = "Driver", Driver = true, Side = -1 },
+            new SeatDefinition(new Vector3(0, 4, 8)) { Clip = Poses.Sit, Name = "Middle", Side = 1 },
+            new SeatDefinition(new Vector3(6, 4, 8)) { Clip = Poses.Sit, Name = "Passenger", Side = 1 },
         ],
         Inventory = new InventoryDefinition(5, 5) { Stacks = false },
         // The headlamps on their brackets by the grille, their glass at z 35.6 (art/build_mule.py).
@@ -107,13 +107,13 @@ public sealed partial class MadBeepMod
                 Name = "Bay", Kind = Components.Body, Width = 12, Height = 20, Point = OnTop("mule", 0, -19), Box = Beside("mule", -1, -21),
                 Adapt = Fitted(
                     (Components.CoveredBed, [new("madbeep_mule_cargo.mesh")], null),
-                    // The cushions' tops at y 9.5, 4 over the floor.
+                    // The cushions' tops at y 10, 4.5 over the floor.
                     (Components.PassengerBox, [new("madbeep_mule_bus.mesh")],
                     [
                         .. rows.SelectMany((z, i) => new[]
                         {
-                            new SeatDefinition(new Vector3(-7.4f, 5, z - 1.5f)) { Name = rowNames[2 * i], Side = -1 },
-                            new SeatDefinition(new Vector3(7.4f, 5, z - 1.5f)) { Name = rowNames[2 * i + 1], Side = 1 },
+                            new SeatDefinition(new Vector3(-7.4f, 5.5f, z - 1.5f)) { Clip = Poses.SitTucked, Name = rowNames[2 * i], Side = -1 },
+                            new SeatDefinition(new Vector3(7.4f, 5.5f, z - 1.5f)) { Clip = Poses.SitTucked, Name = rowNames[2 * i + 1], Side = 1 },
                         }),
                     ]),
                     (Components.GunPlatform, [new("madbeep_mule_turrets.mesh")],

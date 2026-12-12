@@ -31,9 +31,9 @@ public sealed partial class MadBeepMod
         // under the canopy (z -12); the sitting clip's hips are 1.5 ahead of the feet.
         Seats =
         [
-            new SeatDefinition(new Vector3(0, 0.6f, -31)) { Name = "Helmsman", Driver = true, Side = -1, Secured = false },
-            new SeatDefinition(new Vector3(-4.5f, 0.6f, -13.5f)) { Name = "Thwart right", Side = -1, Secured = false },
-            new SeatDefinition(new Vector3(4.5f, 0.6f, -13.5f)) { Name = "Thwart left", Side = 1, Secured = false },
+            new SeatDefinition(new Vector3(0, 0.6f, -31)) { Clip = Poses.Sit, Name = "Helmsman", Driver = true, Side = -1, Secured = false },
+            new SeatDefinition(new Vector3(-4.5f, 0.6f, -13.5f)) { Clip = Poses.Sit, Name = "Thwart right", Side = -1, Secured = false },
+            new SeatDefinition(new Vector3(4.5f, 0.6f, -13.5f)) { Clip = Poses.Sit, Name = "Thwart left", Side = 1, Secured = false },
         ],
         Inventory = new InventoryDefinition(5, 5) { Stacks = false },
         // The lantern on the bow pole (art/build_cod.py).
@@ -73,10 +73,10 @@ public sealed partial class MadBeepMod
             Adapt = Fitted(
                 (Components.CodBenches, [new("madbeep_cod_seats.mesh")],
                 [
-                    new SeatDefinition(new Vector3(-4, 0.6f, 13.5f)) { Name = "Row 1 right", Side = -1, Secured = false },
-                    new SeatDefinition(new Vector3(4, 0.6f, 13.5f)) { Name = "Row 1 left", Side = 1, Secured = false },
-                    new SeatDefinition(new Vector3(-4, 0.6f, 21.5f)) { Name = "Row 2 right", Side = -1, Secured = false },
-                    new SeatDefinition(new Vector3(4, 0.6f, 21.5f)) { Name = "Row 2 left", Side = 1, Secured = false },
+                    new SeatDefinition(new Vector3(-4, 0.6f, 13.5f)) { Clip = Poses.Sit, Name = "Row 1 right", Side = -1, Secured = false },
+                    new SeatDefinition(new Vector3(4, 0.6f, 13.5f)) { Clip = Poses.Sit, Name = "Row 1 left", Side = 1, Secured = false },
+                    new SeatDefinition(new Vector3(-4, 0.6f, 21.5f)) { Clip = Poses.SitTucked, Name = "Row 2 right", Side = -1, Secured = false },
+                    new SeatDefinition(new Vector3(4, 0.6f, 21.5f)) { Clip = Poses.SitTucked, Name = "Row 2 left", Side = 1, Secured = false },
                 ]),
                 (Components.CodRacks, [new("madbeep_cod_cargo.mesh")], null),
                 // The turret's foot on the pedestal's ring, 3.5 behind and 8.3 over the gunner's feet (as the Puma's); the stool's middle at z 21.5.

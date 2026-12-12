@@ -24,7 +24,7 @@ import sys
 import bpy
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from blendkit import (suspension_frame, OUT_DIR, PICTURE, PREVIEW, B, bake_vertex_ao, box, cylinder, export_tiled, hull, join, strip, picture, reset,
+from blendkit import (steering_wheel, suspension_frame, OUT_DIR, PICTURE, PREVIEW, B, bake_vertex_ao, box, cylinder, export_tiled, hull, join, strip, picture, reset,
                       tiled_material, torus, tube, write_tiled_materials)
 import armourkit as ak  # noqa: E402
 
@@ -196,17 +196,8 @@ def cockpit(m, add):
     add(box("dash", (-SIDE_X + 0.3, 1.4, 2.6), (SIDE_X - 0.3, 3.46, 3.4), m["steel"], 0.15))
     for i, x in enumerate((-1.6, 1.6, 3.2)):
         add(cylinder(f"gauge{i}", (x, 2.5, 2.55), 0.5, 0.15, m["dark"], axis="z", segments=14, bevel=0.03))
-    # The wheel's rim leans its top back toward the driver (its plane's normal is (0, 0.57, 0.82): up and forward); the column comes up to its
-    # hub along that normal.
-    hub = (0, 3.8, 1.2)
-    add(tube("column", [(0, hub[1] - 2.0 * 0.57, hub[2] + 2.0 * 0.82), hub], 0.22, m["dark"]))
-    wheel = torus("steer", hub, 1.6, 0.17, m["dark"], axis="z")
-    wheel.rotation_euler = (math.radians(-55), 0, 0)
-    add(wheel)
-    for i in range(3):
-        a = math.radians(90 + 120 * i)
-        dx, dy = math.cos(a) * 1.5, math.sin(a) * 1.5
-        add(tube(f"spoke{i}", [hub, (dx, hub[1] + dy * 0.82, hub[2] - dy * 0.57)], 0.08, m["dark"]))
+    # The wheel where the driving pose holds it (MadBeepMod's driver's seat point).
+    steering_wheel(add, (0, -4.5, -4.5), 1.6, 0.17, m["dark"], m["dark"], 2.6)
     add(box("pedals", (-1.2, -1.9, 3.4), (1.2, -1.2, 3.8), m["dark"], 0.05))
 
     # The seat: a leather cushion and an upright back on a steel box (the fuel tank under it).

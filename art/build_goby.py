@@ -24,7 +24,7 @@ from boatkit import Hull, bench, crate, ease, lantern, materials, propeller, ren
 
 STERN, BOW, HALF, BOTTOM, WATER = -27.5, 27.5, 9.0, -3.0, -1.5
 FLOOR, FOREDECK, FOREDECK_Z = 0.0, 2.6, 14.0
-SEAT_TOP, BENCH_Z, FRONT_BENCH_Z, SEAT_X = 4.5, -12.0, 8.0, 3.6
+SEAT_TOP, BENCH_Z, FRONT_BENCH_Z, SEAT_X = 4.5, -12.0, 7.6, 3.6
 # The console's middle across (the driver's side) and its faces along z.
 CONSOLE_X, CONSOLE_BACK, CONSOLE_FRONT, CONSOLE_TOP = -3.6, -5.2, -2.2, 6.6
 # The lantern's middle, on the bow post: MadBeepMod's light.

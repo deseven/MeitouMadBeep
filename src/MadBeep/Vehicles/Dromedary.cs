@@ -56,7 +56,7 @@ public sealed partial class MadBeepMod
         WreckFire = new Vector3(0, 42, 116),
         WreckFireSize = 40,
         // The driver's chair in the cabin, its door at the back; the clip puts the hips 4.5 above and 1.5 ahead of the feet.
-        Seats = [new SeatDefinition(new Vector3(0, 10, 130)) { Name = "Driver", Driver = true, Side = -1, Exit = new Vector3(0, 10, 100) }],
+        Seats = [new SeatDefinition(new Vector3(0, 10, 132.5f)) { Clip = Poses.Drive, Name = "Driver", Driver = true, Side = -1, Exit = new Vector3(0, 10, 100) }],
         Slots = DromedarySlots(),
     };
 

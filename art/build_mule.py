@@ -25,7 +25,7 @@ import bpy
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import armourkit as ak  # noqa: E402
-from blendkit import (suspension_frame, OUT_DIR, PICTURE, PREVIEW, B, bake_vertex_ao, box, cylinder, export_tiled, hull, join, picture, reset, tiled_material, torus,
+from blendkit import (steering_wheel, suspension_frame, OUT_DIR, PICTURE, PREVIEW, B, bake_vertex_ao, box, cylinder, export_tiled, hull, join, picture, reset, tiled_material, torus,
                       tube, write_tiled_materials)
 
 WHEEL_RADIUS, WHEEL_WIDTH = 5.0, 3.2
@@ -43,7 +43,7 @@ BONNET_X, BONNET_Y, GRILLE_Z, COWL_Z = 6.2, 11.0, 36.0, 18.0
 # The cab: its half width, its back, its floor's top, the beltline (the windows' sills), the roof.
 CAB_X, CAB_BACK, CAB_FLOOR, BELT_Y, ROOF_Y = 10.4, 2.0, 4.0, 11.5, 19.5
 # The bench: the three riders across (the driver at -x), the cushions' middle along z, their top.
-SEATS, SEAT_Z, SEAT_TOP = (-6.0, 0.0, 6.0), 6.0, 8.5
+SEATS, SEAT_Z, SEAT_TOP = (-6.0, 0.0, 6.0), 9.5, 8.5
 # The attachments' floor: its top, front and back; their sides' half width.
 BED_TOP, BED_FRONT, BED_BACK, BED_X = 5.5, 0.6, TAIL_Z, 11.6
 # How much lower the lifted suspension holds the wheels at rest (MadBeepMod's lift).
@@ -232,20 +232,17 @@ def cab(m, add):
     dx = SEATS[0]
     for i, x in enumerate((dx - 0.9, dx + 0.9)):
         add(cylinder(f"gauge{i}", (x, BELT_Y - 0.6, COWL_Z - 2.45), 0.6, 0.15, m["chrome"], axis="z", segments=14, bevel=0.03))
-    hub = (dx, BELT_Y + 0.2, COWL_Z - 4.4)
-    add(tube("column", [(dx, BELT_Y - 1.6, COWL_Z - 1.8), hub], 0.25, m["dark"]))
-    steer = torus("steer", hub, 2.2, 0.2, m["dark"], axis="z")
-    steer.rotation_euler = (math.radians(-35), 0, 0)
-    add(steer)
+    # The wheel where the driving pose holds it (MadBeepMod's driver's seat point).
+    steering_wheel(add, (dx, CAB_FLOOR, SEAT_Z - 1.5), 2.2, 0.2, m["dark"], m["dark"], COWL_Z - 1.8, column_radius=0.25)
     add(tube("gear", [(-2.6, CAB_FLOOR, 12.5), (-2.8, CAB_FLOOR + 5.5, 11.6)], 0.15, m["dark"]))
     add(cylinder("knob", (-2.8, CAB_FLOOR + 5.8, 11.6), 0.4, 0.6, m["dark"], axis="y", segments=10, bevel=0.15))
     add(box("bench_base", (-CAB_X + 0.6, CAB_FLOOR, SEAT_Z - 2.0), (CAB_X - 0.6, SEAT_TOP - 1.2, SEAT_Z + 1.8), m["dark"], 0.1))
     for i, x in enumerate(SEATS):
         add(box(f"cushion{i}", (x - 2.9, SEAT_TOP - 1.2, SEAT_Z - 2.4), (x + 2.9, SEAT_TOP, SEAT_Z + 2.4), m["leather"], 0.35))
     add(hull("bench_back", [(x, y, z) for x in (-CAB_X + 0.6, CAB_X - 0.6) for (y, z) in ((SEAT_TOP - 0.3, SEAT_Z - 2.8),
-                                                                                          (SEAT_TOP + 6.2, CAB_BACK + 0.6),
+                                                                                          (SEAT_TOP + 6.2, SEAT_Z - 3.4),
                                                                                           (SEAT_TOP - 0.3, SEAT_Z - 1.8),
-                                                                                          (SEAT_TOP + 6.2, CAB_BACK + 1.6))],
+                                                                                          (SEAT_TOP + 6.2, SEAT_Z - 2.4))],
                m["leather"], 0.35))
 
 
@@ -341,17 +338,17 @@ def build_cargo(m):
 
 
 def bus_seat(add, name, x, z, m):
-    """A forward-facing seat: a tube frame on the floor, its cushion's middle at (x, z) and top 4 over the floor, a thin back leaning
+    """A forward-facing seat: a tube frame on the floor, its cushion's middle at (x, z) and top 4.5 over the floor, a thin back leaning
     behind it."""
-    top = BED_TOP + 4.0
+    top = BED_TOP + 4.5
     for dx in (-1.9, 1.9):
-        add(tube(f"{name}_leg{dx}", [(x + dx, BED_TOP, z + 1.2), (x + dx, top - 0.98, z + 0.6), (x + dx, top - 0.98, z - 1.8),
+        add(tube(f"{name}_leg{dx}", [(x + dx, BED_TOP, z - 0.2), (x + dx, top - 0.98, z + 0.6), (x + dx, top - 0.98, z - 1.8),
                                      (x + dx, BED_TOP, z - 1.8)], 0.15, m["dark"]))
     add(box(f"{name}_cushion", (x - 2.4, top - 0.9, z - 2.2), (x + 2.4, top, z + 2.2), m["leather"], 0.3))
-    back = [(x + dx, y, zz) for dx in (-2.4, 2.4) for (y, zz) in ((top - 0.2, z - 2.5), (top + 5.6, z - 3.2), (top - 0.2, z - 1.8),
+    back = [(x + dx, y, zz) for dx in (-2.4, 2.4) for (y, zz) in ((top - 0.2, z - 2.2), (top + 5.6, z - 2.9), (top - 0.2, z - 1.8),
                                                                   (top + 5.6, z - 2.5))]
     add(hull(f"{name}_back", back, m["leather"], 0.25))
-    add(tube(f"{name}_grip", [(x - 2.0, top + 5.7, z - 2.85), (x + 2.0, top + 5.7, z - 2.85)], 0.12, m["chrome"]))
+    add(tube(f"{name}_grip", [(x - 2.0, top + 5.7, z - 2.7), (x + 2.0, top + 5.7, z - 2.7)], 0.12, m["chrome"]))
 
 
 def build_bus(m):

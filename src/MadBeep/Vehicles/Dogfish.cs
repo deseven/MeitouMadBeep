@@ -38,11 +38,11 @@ public sealed partial class MadBeepMod
         // the bridge's back (z 13.5) and a lookout's chair on each wing (z 28.5); the sitting clip's hips are 1.5 ahead of the feet.
         Seats =
         [
-            new SeatDefinition(new Vector3(0, 18.6f, 28)) { Name = "Helmsman", Driver = true, Side = -1 },
-            new SeatDefinition(new Vector3(-7, 18.6f, 12)) { Name = "Bridge right", Side = -1 },
-            new SeatDefinition(new Vector3(7, 18.6f, 12)) { Name = "Bridge left", Side = 1 },
-            new SeatDefinition(new Vector3(-19.5f, 18.6f, 27)) { Name = "Lookout right", Side = -1 },
-            new SeatDefinition(new Vector3(19.5f, 18.6f, 27)) { Name = "Lookout left", Side = 1 },
+            new SeatDefinition(new Vector3(0, 18.6f, 28)) { Clip = Poses.SitTucked, Name = "Helmsman", Driver = true, Side = -1 },
+            new SeatDefinition(new Vector3(-7, 18.6f, 12)) { Clip = Poses.Sit, Name = "Bridge right", Side = -1 },
+            new SeatDefinition(new Vector3(7, 18.6f, 12)) { Clip = Poses.Sit, Name = "Bridge left", Side = 1 },
+            new SeatDefinition(new Vector3(-19.5f, 18.6f, 27)) { Clip = Poses.Sit, Name = "Lookout right", Side = -1 },
+            new SeatDefinition(new Vector3(19.5f, 18.6f, 27)) { Clip = Poses.Sit, Name = "Lookout left", Side = 1 },
         ],
         Inventory = new InventoryDefinition(5, 5) { Stacks = false },
         // The searchlight on the bridge's roof, reaching far ahead, and the lamps either side of the bow (art/build_dogfish.py).
@@ -71,7 +71,7 @@ public sealed partial class MadBeepMod
     static SlotDefinition[] DogfishSlots()
     {
         const float aft = 11.5f, fore = 18.6f, bandstand = fore + 5;
-        float[] cabinRows = [-36, -46, -56, -66, -76], benchRows = [56, 66], across = [-6, 0, 6];
+        float[] cabinRows = [-36.8f, -46, -56, -66, -76], benchRows = [56, 66], across = [-6, 0, 6];
         string[] cabinNames =
         [
             "Cabin 1 right", "Cabin 1 left", "Cabin 2 right", "Cabin 2 left", "Cabin 3 right", "Cabin 3 left",
@@ -99,8 +99,8 @@ public sealed partial class MadBeepMod
                     [
                         .. cabinRows.SelectMany((z, i) => new[]
                         {
-                            new SeatDefinition(new Vector3(-7, aft, z - 1.5f)) { Name = cabinNames[2 * i], Side = -1 },
-                            new SeatDefinition(new Vector3(7, aft, z - 1.5f)) { Name = cabinNames[2 * i + 1], Side = 1 },
+                            new SeatDefinition(new Vector3(-7, aft, z - 1.2f)) { Clip = i == 0 ? Poses.SitTucked : Poses.Sit, Name = cabinNames[2 * i], Side = -1 },
+                            new SeatDefinition(new Vector3(7, aft, z - 1.2f)) { Clip = i == 0 ? Poses.SitTucked : Poses.Sit, Name = cabinNames[2 * i + 1], Side = 1 },
                         }),
                     ]),
                     (Components.DeckCargo, [new("madbeep_dogfish_aft_cargo.mesh")], null),
@@ -118,7 +118,7 @@ public sealed partial class MadBeepMod
                     (Components.DeckBenches, [new("madbeep_dogfish_fore_seats.mesh")],
                     [
                         .. benchRows.SelectMany((z, r) => across.Select((x, i) =>
-                            new SeatDefinition(new Vector3(x, fore, z - 1.5f)) { Name = benchNames[r * across.Length + i], Side = x > 0 ? 1 : -1, Secured = false })),
+                            new SeatDefinition(new Vector3(x, fore, z - 1.5f)) { Clip = Poses.Sit, Name = benchNames[r * across.Length + i], Side = x > 0 ? 1 : -1, Secured = false })),
                     ]),
                     (Components.TwinGunDeck, [new("madbeep_dogfish_fore_turrets.mesh")],
                     [

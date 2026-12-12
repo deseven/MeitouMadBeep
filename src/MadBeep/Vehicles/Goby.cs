@@ -31,8 +31,8 @@ public sealed partial class MadBeepMod
         // The bench's cushion's top at y 4.5, its middle at z -12: the sitting clip's hips 4.5 above and 1.5 ahead of the feet.
         Seats =
         [
-            new SeatDefinition(new Vector3(-3.6f, 0, -13.5f)) { Name = "Driver", Driver = true, Side = -1, Secured = false },
-            new SeatDefinition(new Vector3(3.6f, 0, -13.5f)) { Name = "Passenger", Side = 1, Secured = false },
+            new SeatDefinition(new Vector3(-3.6f, 0, -13.5f)) { Clip = Poses.SitTucked, Name = "Driver", Driver = true, Side = -1, Secured = false },
+            new SeatDefinition(new Vector3(3.6f, 0, -13.5f)) { Clip = Poses.Sit, Name = "Passenger", Side = 1, Secured = false },
         ],
         Inventory = new InventoryDefinition(5, 5) { Stacks = false },
         // The lantern on the bow post (art/build_goby.py), lighting the water ahead.
@@ -76,8 +76,8 @@ public sealed partial class MadBeepMod
             Adapt = Fitted(
                 (Components.GobyBench, [new("madbeep_goby_seats.mesh")],
                 [
-                    new SeatDefinition(new Vector3(-3.6f, 0, 6.5f)) { Name = "Front right", Side = -1, Secured = false },
-                    new SeatDefinition(new Vector3(3.6f, 0, 6.5f)) { Name = "Front left", Side = 1, Secured = false },
+                    new SeatDefinition(new Vector3(-3.6f, 0, 6.1f)) { Clip = Poses.SitTucked, Name = "Front right", Side = -1, Secured = false },
+                    new SeatDefinition(new Vector3(3.6f, 0, 6.1f)) { Clip = Poses.SitTucked, Name = "Front left", Side = 1, Secured = false },
                 ]),
                 (Components.GobyTrunk, [new("madbeep_goby_cargo.mesh")], null),
                 // No mount of its own yet: the turret stands over the floor ahead of the console, its gunner behind it.

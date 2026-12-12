@@ -28,8 +28,8 @@ public sealed partial class MadBeepMod
         // 3.9), the head under the roof bars; the legs, bent as the clip has them, reach into the foot wells sunk in the floor.
         Seats =
         [
-            new SeatDefinition(new Vector3(-3.4f, -4.5f, 2.4f)) { Name = "Driver", Driver = true, Side = -1, Secured = false },
-            new SeatDefinition(new Vector3(3.4f, -4.5f, 2.4f)) { Name = "Passenger", Side = 1, Secured = false },
+            new SeatDefinition(new Vector3(-3.4f, -4.5f, 2.4f)) { Clip = Poses.DriveLow, Name = "Driver", Driver = true, Side = -1, Secured = false },
+            new SeatDefinition(new Vector3(3.4f, -4.5f, 2.4f)) { Clip = Poses.SitLow, Name = "Passenger", Side = 1, Secured = false },
         ],
         Inventory = new InventoryDefinition(5, 5) { Stacks = false },
         // The bucket headlamps on stalks on the bonnet, their glass at z 17 (art/build_rat.py).
@@ -87,8 +87,8 @@ public sealed partial class MadBeepMod
                 Adapt = Fitted(
                     (Components.RatBench, [new("madbeep_rat_seats.mesh")],
                     [
-                        new SeatDefinition(new Vector3(-3.4f, -4.5f, -9.5f)) { Name = "Rear right", Side = -1, Secured = false },
-                        new SeatDefinition(new Vector3(3.4f, -4.5f, -9.5f)) { Name = "Rear left", Side = 1, Secured = false },
+                        new SeatDefinition(new Vector3(-3.4f, -4.5f, -9.5f)) { Clip = Poses.SitLow, Name = "Rear right", Side = -1, Secured = false },
+                        new SeatDefinition(new Vector3(3.4f, -4.5f, -9.5f)) { Clip = Poses.SitLow, Name = "Rear left", Side = 1, Secured = false },
                     ]),
                     (Components.RatTrunk,
                         [new("chest.mesh") { Offset = new Vector3(0, -1.7f, -8), Rotation = Quaternion.CreateFromAxisAngle(Vector3.UnitY, MathF.PI / 2) }],

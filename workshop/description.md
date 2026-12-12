@@ -36,7 +36,7 @@ Most of them are built from parts that are real items, each with a weight and a 
 Vehicles are not part of the world yet. Open the console and type `vehicle-spawn` for the list, then `vehicle-spawn rat` (or any other) to put one in front of the camera. The debug menu (F10) has the same under Mods.
 
 ## State of things
-Everything drives, floats, flies, carries, fights and blows up, but much of the look is a stand-in: riders sit in the game's stock poses and most surfaces use the game's own textures. Models, textures and animations are where help is most welcome.
+Everything drives, floats, flies, carries, fights and blows up, but much of the look is a stand-in: riders sit in a few shared poses and most surfaces use the game's own textures. Models, textures and animations are where help is most welcome.
 
 ## Feedback
 Feedback is very welcome: in the comments here, in the repository's issues or on the MeitouClient Discord.

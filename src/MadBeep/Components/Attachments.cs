@@ -124,11 +124,12 @@ static partial class Components
             .. Enumerable.Range(0, seats + turrets).Select(i =>
             {
                 var at = new Vector3(i % 2 == 0 ? -4 : 4, 0, -8 * (i / 2));
-                return new SeatDefinition(at)
+                var seat = new SeatDefinition(at)
                 {
                     Secured = held, Side = at.X < 0 ? -1 : 1,
                     Turret = i < seats ? null : TurretSeat.Mount(MountId(i - seats), at + new Vector3(0, 8.3f, -3.5f), 0),
                 };
+                return i < seats ? seat with { Clip = Poses.Sit } : seat;
             }),
         ],
     };
