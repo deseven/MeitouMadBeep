@@ -116,12 +116,12 @@ public sealed partial class MadBeepMod : IMod, IModDataPhase
         vehicle.Medium == VehicleMedium.Ground && vehicle.Power.Source == PowerSource.Engine ? vehicle with { LeastClimb = LeastGroundClimb } : vehicle;
 
     /// <summary>
-    /// <paramref name="vehicle"/> with its picture from above (the file's name: <see cref="Initialize"/> knows the mod's folder).
+    /// <paramref name="vehicle"/> with its picture from above (the file's path in the mod's folder: <see cref="Initialize"/> knows the folder).
     /// </summary>
     static VehicleDefinition Pictured(VehicleDefinition vehicle)
     {
         string name = vehicle.Id[IdPrefix.Length..];
-        return Tops.ContainsKey(name) ? vehicle with { Picture = $"madbeep_{name}_top.png", PictureSize = Heights[name] } : vehicle;
+        return Tops.ContainsKey(name) ? vehicle with { Picture = $"pictures/madbeep_{name}_top.png", PictureSize = Heights[name] } : vehicle;
     }
 
     /// <summary>

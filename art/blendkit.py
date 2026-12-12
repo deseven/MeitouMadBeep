@@ -275,7 +275,22 @@ def bake(ob, size, kind, samples):
     return np.array(image.pixels[:], dtype=np.float32).reshape(size, size, 4)
 
 
+# The subfolder of the mod folder (OUT_DIR) each kind of file the scripts write goes into: the game finds them by bare name in any of them.
+MOD_SUBFOLDERS = {".mesh": "meshes", ".material": "materials", ".png": "textures"}
+
+
+def mod_file(path):
+    """path moved into its kind's subfolder (MOD_SUBFOLDERS) when it names a file directly in the mod folder, the folder made; else path."""
+    folder, name = os.path.split(os.path.abspath(path))
+    sub = MOD_SUBFOLDERS.get(os.path.splitext(name)[1].lower())
+    if not OUT_DIR or sub is None or folder != os.path.abspath(OUT_DIR):
+        return path
+    os.makedirs(os.path.join(folder, sub), exist_ok=True)
+    return os.path.join(folder, sub, name)
+
+
 def write_png(path, rgba):
+    path = mod_file(path)
     height, width = rgba.shape[:2]
     image = bpy.data.images.new(os.path.basename(path), width, height, alpha=True)
     image.pixels[:] = np.clip(rgba, 0, 1).ravel()
@@ -316,6 +331,7 @@ def export(ob, material_name, path):
             indices.append(index[key])
     if len(vertices) > 65535:
         raise SystemExit(f"{path}: {len(vertices)} vertices, more than 16-bit indices hold")
+    path = mod_file(path)
     with open(path, "wb") as f:
         f.write(mesh_file(material_name, vertices, indices))
     print(f"wrote {path}: {len(vertices)} vertices, {len(indices) // 3} triangles")
@@ -437,6 +453,7 @@ def export_tiled(ob, prefix, path, grime=None):
             raise SystemExit(f"{path}: {name} has {len(verts)} vertices, more than 16-bit indices hold")
         submeshes.append((prefix + name, tangents(verts, idx), idx))
         used.append(bpy.data.materials[name])
+    path = mod_file(path)
     with open(path, "wb") as f:
         f.write(mesh_file_multi(submeshes))
     print(f"wrote {path}: {sum(len(v) for _, v, _ in submeshes)} vertices in {len(submeshes)} submeshes")
@@ -488,6 +505,7 @@ def write_tiled_materials(path, prefix, materials, out_dir):
             units += f"            texture_unit normal\n            {{\n                texture {normal}\n            }}\n"
         pass_body = "            diffuse vertexcolour\n" + units
         blocks.append(f"material {prefix}{m.name}\n{{\n    technique\n    {{\n        pass\n        {{\n{pass_body}        }}\n    }}\n}}\n")
+    path = mod_file(path)
     with open(path, "w") as f:
         f.write("\n".join(blocks))
     print(f"wrote {path}: {len(blocks)} materials")
@@ -724,6 +742,7 @@ def icon(objects, path, width, height):
 
 def write_material(path, entries):
     """The material script naming each material's atlas."""
+    path = mod_file(path)
     with open(path, "w") as f:
         for name, texture in entries:
             f.write(f"material {name}\n{{\n    technique\n    {{\n        pass\n        {{\n            texture_unit diffuse\n            {{\n"
@@ -735,7 +754,7 @@ def show_baked(ob, texture):
     show = bpy.data.materials.new(ob.name + "_show")
     show.use_nodes = True
     node = show.node_tree.nodes.new("ShaderNodeTexImage")
-    node.image = bpy.data.images.load(os.path.join(OUT_DIR, texture))
+    node.image = bpy.data.images.load(mod_file(os.path.join(OUT_DIR, texture)))
     show.node_tree.links.new(node.outputs["Color"], show.node_tree.nodes["Principled BSDF"].inputs["Base Color"])
     ob.data.materials.clear()
     ob.data.materials.append(show)

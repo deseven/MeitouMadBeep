@@ -1,4 +1,4 @@
-"""Writes the drivetrain's rod into mod/ (an Ogre binary mesh, [MeshSerializer_v1.8]), its flat-coloured PNG texture and the material script
+"""Writes the drivetrain's rod into mod/meshes/ (an Ogre binary mesh, [MeshSerializer_v1.8]), its flat-coloured PNG texture (textures/) and the material script (materials/)
 naming it; also the mesh writer the Blender scripts use. Units are the game's (10 a metre); x right, y up, z forward.
 
     python3 art/make_assets.py
@@ -8,7 +8,7 @@ import os
 import struct
 import zlib
 
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), os.pardir, "mod")
+MOD = os.path.join(os.path.dirname(os.path.abspath(__file__)), os.pardir, "mod")
 
 
 def chunk(cid, payload):
@@ -114,16 +114,21 @@ def png(path, width, height, pixel, gloss=40):
         f.write(b"\x89PNG\r\n\x1a\n" + part(b"IHDR", head) + part(b"IDAT", zlib.compress(rows)) + part(b"IEND", b""))
 
 
-def write(name, data):
-    with open(os.path.join(OUT, name), "wb") as f:
+def out(folder, name):
+    """A file's path in the mod folder's subfolder (blendkit.MOD_SUBFOLDERS), the folder made."""
+    os.makedirs(os.path.join(MOD, folder), exist_ok=True)
+    return os.path.join(MOD, folder, name)
+
+
+def write(folder, name, data):
+    with open(out(folder, name), "wb") as f:
         f.write(data)
 
 
 def main():
-    os.makedirs(OUT, exist_ok=True)
-    write("madbeep_drivetrain_rod.mesh", mesh_file("MadBeepDrivetrain", *rod()))
-    png(os.path.join(OUT, "madbeep_drivetrain.png"), 8, 8, lambda x, y: (18, 18, 18), gloss=60)
-    write("madbeep_drivetrain.material", (
+    write("meshes", "madbeep_drivetrain_rod.mesh", mesh_file("MadBeepDrivetrain", *rod()))
+    png(out("textures", "madbeep_drivetrain.png"), 8, 8, lambda x, y: (18, 18, 18), gloss=60)
+    write("materials", "madbeep_drivetrain.material", (
         "material MadBeepDrivetrain\n{\n    technique\n    {\n        pass\n        {\n            texture_unit diffuse\n            {\n"
         "                texture madbeep_drivetrain.png\n            }\n        }\n    }\n}\n").encode())
 
