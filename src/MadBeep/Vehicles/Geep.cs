@@ -59,30 +59,30 @@ public sealed partial class MadBeepMod
             Components.EngineBay("engine", "Engine", EngineTier.Light) with
             {
                 Required = true, Stock = Components.InlineFour,
-                Mount = engine, Point = OnTop("geep", 0, 9), Box = OnTop("geep", 14.7f, 9.6f),
+                Mount = engine, Point = OnTop("geep", 0, 9), Box = Over("geep", 0),
                 Adapt = Shown(engine, (Components.Six, six), (Components.FlatFour, flat)),
                 Fit = (d, fitted) => Voiced(d, 0, 1000) with
                 {
                     Exhausts = fitted.Parts is [{ Mesh: six }] ? GeepPipes : fitted.Parts is [{ Mesh: flat }] ? GeepFlatPipes : d.Exhausts,
                 },
             },
-            Components.GearboxBay(EngineTier.Light, Components.StockGearbox(EngineTier.Light)) with { Point = OnTop("geep", 0, 3), Box = OnTop("geep", -14.7f, 2.3f) },
-            Sprung(new SlotDefinition("suspension") { Mount = new Vector3(0, -3, -7.6f), Point = OnTop("geep", -3.7f, -7.6f), Box = OnTop("geep", -14.7f, -8.3f), Draws = false },
+            Components.GearboxBay(EngineTier.Light, Components.StockGearbox(EngineTier.Light)) with { Point = OnTop("geep", 0, 3), Box = Over("geep", -1) },
+            Sprung(new SlotDefinition("suspension") { Mount = new Vector3(0, -3, -7.6f), Point = OnTop("geep", -3.7f, -7.6f), Box = Under("geep", 0), Draws = false },
                 [new(Components.StockSprings, 40), new(Components.OffRoadSprings, 55)]),
             new SlotDefinition("tyres")
             {
                 Name = "Wheels", Kind = Components.Tyres, Width = 6, Height = 6, Required = true, Stock = Components.RoadTyres,
-                Mount = new Vector3(6.3f, -3, 7.6f), Point = OnTop("geep", 6.3f, 7.6f), Box = OnTop("geep", 14.7f, 5.7f), Draws = false, Empty = SlotDefinition.NoWheels,
+                Mount = new Vector3(6.3f, -3, 7.6f), Point = OnTop("geep", 6.3f, 7.6f), Box = Over("geep", 1), Draws = false, Empty = SlotDefinition.NoWheels,
                 Fit = (d, tyres) => Shod(d, tyres),
             },
             new SlotDefinition("cover")
             {
-                Name = "Roof", Kind = Components.Cover, Width = 6, Height = 6, Point = OnTop("geep", 0, -3), Box = OnTop("geep", 14.7f, -3.7f),
+                Name = "Roof", Kind = Components.Cover, Width = 6, Height = 6, Point = OnTop("geep", 0, -3), Box = Under("geep", 1),
                 Adapt = Fitted((Components.Hardtop, [new("madbeep_geep_cabin.mesh")], null)),
                 Fit = (d, _) => d with { Seats = [.. d.Seats.Select(s => s with { Secured = true })] },
                 Empty = d => d with { Parts = [.. d.Parts, new VehiclePart("madbeep_geep_screen.mesh")] },
             },
-            Armoured("geep", OnTop("geep", -6, -1), OnTop("geep", -14.7f, -1.7f), 130),
+            Armoured("geep", OnTop("geep", -6, -1), Under("geep", -1), 130),
         ];
     }
 

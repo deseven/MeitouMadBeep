@@ -58,18 +58,18 @@ public sealed partial class MadBeepMod
         Components.EngineBay("engine", "Engine", EngineTier.Medium) with
         {
             Required = true, Stock = Components.V6Diesel,
-            Mount = new Vector3(13, 10, -55), Point = OnTop("pelican", 13, -50), Box = OnTop("pelican", 57.1f, -49.6f), Draws = false,
+            Mount = new Vector3(13, 10, -55), Point = OnTop("pelican", 13, -50), Box = Beside("pelican", 1, -47), Draws = false,
             Fit = (d, _) => Voiced(d, 4, 2500),
         },
         Components.EngineBay("engine2", "Second engine", EngineTier.Medium) with
         {
-            Mount = new Vector3(-13, 10, -55), Point = OnTop("pelican", -13, -50), Box = OnTop("pelican", -57.1f, -53.3f), Draws = false,
+            Mount = new Vector3(-13, 10, -55), Point = OnTop("pelican", -13, -50), Box = Beside("pelican", -1, -53.3f), Draws = false,
         },
         new SlotDefinition("screw")
         {
             Name = "Propeller", Kind = Components.Propeller, Width = 8, Height = 8, Required = true, Stock = Components.LargeStockScrew,
-            Mount = new Vector3(0, -6, -64), Point = OnTop("pelican", 0, -62), Box = OnTop("pelican", 57.1f, -69.1f), Draws = false,
+            Mount = new Vector3(0, -6, -64), Point = OnTop("pelican", 0, -62), Box = Beside("pelican", 1, -69.1f), Draws = false,
         },
-        Armoured("pelican", OnTop("pelican", 0, 0), OnTop("pelican", -57.1f, -3.3f), 600, 1500),
+        Armoured("pelican", OnTop("pelican", 0, 0), Beside("pelican", -1, -3.3f), 600, 1500),
     ];
 }

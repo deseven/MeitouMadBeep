@@ -68,7 +68,7 @@ public sealed partial class MadBeepMod
                 new SlotDefinition("carriage")
                 {
                     Name = "Bay", Kind = Components.Carriage, Width = 8, Height = 8, Stock = Components.PassengerSeat,
-                    Point = OnTop("rickshaw", 0, -18), Box = OnTop("rickshaw", 21.3f, -19.3f),
+                    Point = OnTop("rickshaw", 0, -18), Box = Beside("rickshaw", 1, -19.3f),
                     Adapt = Fitted(
                         (Components.PassengerSeat, [new("madbeep_rickshaw_seat.mesh")],
                             [new SeatDefinition(new Vector3(0, floor, -21)) { Name = "Passenger", Secured = false }]),

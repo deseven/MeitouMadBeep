@@ -121,7 +121,54 @@ public sealed partial class MadBeepMod : IMod, IModDataPhase
     static VehicleDefinition Pictured(VehicleDefinition vehicle)
     {
         string name = vehicle.Id[IdPrefix.Length..];
-        return Tops.ContainsKey(name) ? vehicle with { Picture = $"madbeep_{name}_top.png" } : vehicle;
+        return Tops.ContainsKey(name) ? vehicle with { Picture = $"madbeep_{name}_top.png", PictureSize = Heights[name] } : vehicle;
+    }
+
+    /// <summary>
+    /// How tall each vehicle's picture is drawn in its window (layout pixels, <see cref="VehicleDefinition.PictureSize"/>: the pictures are all
+    /// taller than wide). Each is as large as its slots' boxes leave of the doll's room (460 x 440 with a margin of 10): a long vehicle's in a
+    /// column either side, the picture at most 136 wide; a nearly square one's in rows over and under it, the picture at most 304 high.
+    /// </summary>
+    static readonly Dictionary<string, float> Heights = new()
+    {
+        ["rat"] = 283, ["goby"] = 400, ["fly"] = 304, ["cart"] = 420, ["cicada"] = 420, ["cod"] = 420, ["dogfish"] = 420, ["dromedary"] = 324,
+        ["dugong"] = 390, ["firefly"] = 420, ["foxhound"] = 347, ["geep"] = 304, ["hog"] = 320, ["kayak"] = 420, ["mule"] = 417,
+        ["pelican"] = 368, ["puma"] = 309, ["rickshaw"] = 420, ["mwp1"] = 304,
+    };
+
+    /// <summary>
+    /// The framework's slot block in the vehicle window: its least width and its height, the gap it keeps from another block, and the gaps
+    /// kept between the picture and a column of blocks beside it or a row over or under it (layout pixels).
+    /// </summary>
+    const float BlockWidth = 140, BlockHeight = 48, BlockGap = 6, ColumnGap = 12, RowGap = 10;
+
+    /// <summary>
+    /// A slot's box in the column on <paramref name="side"/> of <paramref name="vehicle"/>'s picture (-1 left, 1 right), its middle (where
+    /// its leader line points) level with the point <paramref name="z"/> forward.
+    /// </summary>
+    static Vector2 Beside(string vehicle, int side, float z)
+    {
+        var top = Tops[vehicle];
+        float unit = top.Y / Heights[vehicle];
+        return OnTop(vehicle, side * (top.X / 2 + (ColumnGap + BlockWidth / 2) * unit), z);
+    }
+
+    /// <summary>
+    /// A slot's box in the row over <paramref name="vehicle"/>'s picture, <paramref name="column"/> blocks from its middle (-1 the left one of
+    /// three, 0 the middle, -0.5 and 0.5 a pair).
+    /// </summary>
+    static Vector2 Over(string vehicle, float column) => InRow(vehicle, column, -(RowGap + BlockHeight / 2));
+
+    /// <summary>
+    /// A slot's box in the row under <paramref name="vehicle"/>'s picture, as <see cref="Over"/>.
+    /// </summary>
+    static Vector2 Under(string vehicle, float column) => InRow(vehicle, column, Heights[vehicle] + RowGap + BlockHeight / 2);
+
+    static Vector2 InRow(string vehicle, float column, float y)
+    {
+        var top = Tops[vehicle];
+        float height = Heights[vehicle], width = height * top.X / top.Y;
+        return new(0.5f + column * (BlockWidth + BlockGap) / width, y / height);
     }
 
     /// <summary>

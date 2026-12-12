@@ -81,30 +81,30 @@ public sealed partial class MadBeepMod
             Components.EngineBay("engine", "Engine", EngineTier.Medium) with
             {
                 Required = true, Stock = Components.V6Diesel,
-                Mount = engine, Point = OnTop("mule", 0, 27), Box = OnTop("mule", -32.9f, 31.8f),
+                Mount = engine, Point = OnTop("mule", 0, 27), Box = Beside("mule", -1, 31.8f),
                 Adapt = Shown(engine, (Components.V8, "madbeep_mule_engine_v8.mesh"), (Components.V10, "madbeep_mule_engine_v8.mesh"),
                     (Components.V8Diesel, "madbeep_mule_engine_v8.mesh"), (Components.V10Diesel, "madbeep_mule_engine_v8.mesh")),
                 Fit = (d, fitted) => Voiced(d, 2, 2000) with { Exhausts = fitted.Parts is { Count: > 0 } ? stack : d.Exhausts },
             },
-            Components.GearboxBay(EngineTier.Medium, Components.StockGearbox(EngineTier.Medium)) with { Point = OnTop("mule", 0, 20), Box = OnTop("mule", 32.9f, 18.4f) },
-            Sprung(new SlotDefinition("suspension") { Point = OnTop("mule", -6.8f, 25), Box = OnTop("mule", -32.9f, 20) },
+            Components.GearboxBay(EngineTier.Medium, Components.StockGearbox(EngineTier.Medium)) with { Point = OnTop("mule", 0, 20), Box = Beside("mule", 1, 18.4f) },
+            Sprung(new SlotDefinition("suspension") { Point = OnTop("mule", -6.8f, 25), Box = Beside("mule", -1, 20) },
                 [new(Components.StockSprings, 200), new(Components.OffRoadSprings, 280, 1.5f, 1.3f)], MuleRest,
                 kit => [new(kit.Id == Components.StockSprings.Id ? "madbeep_mule_axles.mesh" : "madbeep_mule_axles_lifted.mesh")]),
             new SlotDefinition("tyres")
             {
                 Name = "Wheels", Kind = Components.Tyres, Width = 8, Height = 8, Required = true, Stock = Components.MediumRoadTyres,
-                Mount = new Vector3(8.9f, -3, -18), Point = OnTop("mule", 8.9f, -18), Box = OnTop("mule", 32.9f, -20), Draws = false, Empty = SlotDefinition.NoWheels,
+                Mount = new Vector3(8.9f, -3, -18), Point = OnTop("mule", 8.9f, -18), Box = Beside("mule", 1, -20), Draws = false, Empty = SlotDefinition.NoWheels,
                 Fit = (d, tyres) => Shod(d, tyres, twin: w => !w.Steers),
             },
             new SlotDefinition("drive")
             {
-                Name = "AWD", Kind = Components.Drive, Width = 6, Height = 4, Mount = new Vector3(0, -3, 4), Point = OnTop("mule", 0, 9), Box = OnTop("mule", 32.9f, 6.5f), Draws = false,
+                Name = "AWD", Kind = Components.Drive, Width = 6, Height = 4, Mount = new Vector3(0, -3, 4), Point = OnTop("mule", 0, 9), Box = Beside("mule", 1, 6.5f), Draws = false,
                 // A truck's heavier transfer case and shafts.
                 Adapt = kit => kit with { Weight = 90 },
             },
             new SlotDefinition("body")
             {
-                Name = "Bay", Kind = Components.Body, Width = 12, Height = 20, Point = OnTop("mule", 0, -19), Box = OnTop("mule", -32.9f, -21),
+                Name = "Bay", Kind = Components.Body, Width = 12, Height = 20, Point = OnTop("mule", 0, -19), Box = Beside("mule", -1, -21),
                 Adapt = Fitted(
                     (Components.CoveredBed, [new("madbeep_mule_cargo.mesh")], null),
                     // The cushions' tops at y 9.5, 4 over the floor.
@@ -125,7 +125,7 @@ public sealed partial class MadBeepMod
                         }),
                     ])),
             },
-            Armoured("mule", OnTop("mule", 0, 14), OnTop("mule", -32.9f, 8.1f), 250, 600),
+            Armoured("mule", OnTop("mule", 0, 14), Beside("mule", -1, 8.1f), 250, 600),
         ];
     }
 

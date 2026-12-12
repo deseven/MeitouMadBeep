@@ -155,22 +155,22 @@ public sealed partial class MadBeepMod
             {
                 Required = true, Stock = Components.V12Diesel,
                 Mount = engine, Rotation = Quaternion.CreateFromAxisAngle(Vector3.UnitY, MathF.PI / 2),
-                Point = OnTop("mwp1", 0, -7), Box = OnTop("mwp1", -32.6f, -9),
+                Point = OnTop("mwp1", 0, -7), Box = Under("mwp1", -1),
                 Fit = (d, _) => Voiced(d, 4, 2500),
             },
             new SlotDefinition("legs")
             {
                 Name = "Legs", Kind = Components.Legs, Width = 12, Height = 14, Required = true, Stock = Components.ForwardLegs, Draws = false,
-                Mount = new Vector3(0, -16, -1), Point = OnTop("mwp1", 11, -1), Box = OnTop("mwp1", 32.6f, -10),
+                Mount = new Vector3(0, -16, -1), Point = OnTop("mwp1", 11, -1), Box = Under("mwp1", 1),
                 Fit = Mwp1OnLegs,
             },
-            Mwp1Pod("left", new(new Vector3(19, 4, -1), Vector3.UnitX, Vector3.UnitZ), leftGunnerNames, OnTop("mwp1", 17.5f, -1), OnTop("mwp1", 32.6f, 0))
+            Mwp1Pod("left", new(new Vector3(19, 4, -1), Vector3.UnitX, Vector3.UnitZ), leftGunnerNames, OnTop("mwp1", 17.5f, -1), Over("mwp1", 1))
                 with { Name = "Left side" },
-            Mwp1Pod("right", new(new Vector3(-19, 4, -1), -Vector3.UnitX, Vector3.UnitZ), rightGunnerNames, OnTop("mwp1", -17.5f, -1), OnTop("mwp1", -32.6f, 0))
+            Mwp1Pod("right", new(new Vector3(-19, 4, -1), -Vector3.UnitX, Vector3.UnitZ), rightGunnerNames, OnTop("mwp1", -17.5f, -1), Over("mwp1", -1))
                 with { Name = "Right side" },
-            Mwp1Pod("back", new(new Vector3(0, 4, -15.5f), -Vector3.UnitZ, Vector3.UnitX), backGunnerNames, OnTop("mwp1", 0, -15.5f), OnTop("mwp1", -32.6f, -18))
+            Mwp1Pod("back", new(new Vector3(0, 4, -15.5f), -Vector3.UnitZ, Vector3.UnitX), backGunnerNames, OnTop("mwp1", 0, -15.5f), Under("mwp1", 0))
                 with { Name = "Back", Stock = Components.Mwp1CargoPod },
-            Armoured("mwp1", OnTop("mwp1", 0, 8), OnTop("mwp1", 32.6f, 10), 600, 1500, 3500),
+            Armoured("mwp1", OnTop("mwp1", 0, 8), Over("mwp1", 0), 600, 1500, 3500),
         ];
     }
 

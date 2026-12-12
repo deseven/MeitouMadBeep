@@ -59,30 +59,30 @@ public sealed partial class MadBeepMod
             Components.EngineBay("engine", "Engine", EngineTier.Light) with
             {
                 Required = true, Stock = Components.RattlerSingle,
-                Mount = engine, Point = OnTop("rat", 0, -19), Box = OnTop("rat", -23, -20.2f),
+                Mount = engine, Point = OnTop("rat", 0, -19), Box = Beside("rat", -1, -20.2f),
                 Adapt = Shown(engine, (Components.RattlerSingle, "madbeep_rat_engine_rattler.mesh"), (Components.TwoStrokeTwin, "madbeep_rat_engine_twin2.mesh"),
                     (Components.FlatTwin, "madbeep_rat_engine_flattwin.mesh"), (Components.ThumperSingle, "madbeep_rat_engine_thumper.mesh"),
                     (Components.InlineFour, "madbeep_rat_engine_four.mesh"), (Components.FlatFour, "madbeep_rat_engine_flat4.mesh"),
                     (Components.Six, "madbeep_rat_engine_six.mesh")),
                 Fit = (d, _) => Voiced(d, 0, 1200),
             },
-            Components.GearboxBay(EngineTier.Light, Components.StockGearbox(EngineTier.Light)) with { Point = OnTop("rat", 0, -12), Box = OnTop("rat", 23, -11.7f) },
-            Sprung(new SlotDefinition("suspension") { Mount = new Vector3(0, -3.9f, 16), Point = OnTop("rat", -4.8f, 16), Box = OnTop("rat", -23, 16.3f), Draws = false },
+            Components.GearboxBay(EngineTier.Light, Components.StockGearbox(EngineTier.Light)) with { Point = OnTop("rat", 0, -12), Box = Beside("rat", 1, -9) },
+            Sprung(new SlotDefinition("suspension") { Mount = new Vector3(0, -3.9f, 16), Point = OnTop("rat", -4.8f, 16), Box = Beside("rat", -1, 19), Draws = false },
                 [new(Components.StockSprings, 40), new(Components.OffRoadSprings, 55)]),
             new SlotDefinition("tyres")
             {
                 Name = "Wheels", Kind = Components.Tyres, Width = 6, Height = 6, Required = true, Stock = Components.RoadTyres,
-                Mount = new Vector3(9.4f, -2.8f, -16), Point = OnTop("rat", 9.4f, -16), Box = OnTop("rat", 23, -18.6f), Draws = false, Empty = SlotDefinition.NoWheels,
+                Mount = new Vector3(9.4f, -2.8f, -16), Point = OnTop("rat", 9.4f, -16), Box = Beside("rat", 1, -19), Draws = false, Empty = SlotDefinition.NoWheels,
                 Refuses = Not(Components.TrackUnits),
                 Fit = (d, tyres) => Shod(d, tyres),
             },
             new SlotDefinition("drive")
             {
-                Name = "AWD", Kind = Components.Drive, Width = 6, Height = 4, Mount = new Vector3(0, -3.9f, 0), Point = OnTop("rat", 0, 5), Box = OnTop("rat", 23, 3.8f), Draws = false,
+                Name = "AWD", Kind = Components.Drive, Width = 6, Height = 4, Mount = new Vector3(0, -3.9f, 0), Point = OnTop("rat", 0, 5), Box = Beside("rat", 1, 3.8f), Draws = false,
             },
             new SlotDefinition("bay")
             {
-                Name = "Bay", Kind = Components.Bay, Width = 8, Height = 6, Point = OnTop("rat", 0, -8), Box = OnTop("rat", -23, -9.2f),
+                Name = "Bay", Kind = Components.Bay, Width = 8, Height = 6, Point = OnTop("rat", 0, -8), Box = Beside("rat", -1, -9.2f),
                 Refuses = Only(Components.RatBench, Components.RatTrunk, Components.RatTurret),
                 Adapt = Fitted(
                     (Components.RatBench, [new("madbeep_rat_seats.mesh")],
@@ -102,7 +102,7 @@ public sealed partial class MadBeepMod
                         },
                     ])),
             },
-            Armoured("rat", OnTop("rat", 0, 12), OnTop("rat", -23, 9.4f), 90),
+            Armoured("rat", OnTop("rat", 0, 12), Beside("rat", -1, 9), 90),
         ];
     }
 
