@@ -141,8 +141,9 @@ public sealed partial class MadBeepMod
     }
 
     /// <summary>
-    /// The Puma's templates: a V8 for the upgraded fit, the V10 fully tuned on track units for the top one; its bed's three kits (the
-    /// gun pedestal on the upgraded fit with a harpoon its V8 powers), and an off-road fit: a V8 diesel on low gears, lifted.
+    /// The Puma's templates: a V8 for the upgraded fit, the V10 fully tuned on track units for the top one; its benches and racks on the
+    /// upgraded fit, an off-road fit (a V8 diesel on low gears, lifted), and a gun truck: a double-barrel harpoon on the pedestal over armor
+    /// plates, the V10 with a twin turbo and a generator for the harpoon's electricity, on off-road tires.
     /// </summary>
     static VehicleTemplate[] PumaTemplates(VehicleDefinition puma) =>
     [
@@ -152,9 +153,14 @@ public sealed partial class MadBeepMod
             .. Engine("engine", Components.V10, FullTune(EngineTier.Medium)), .. Tanks(puma, true), ("suspension", Components.LongSprings),
             ("tyres", Components.TrackUnits), ("drive", Components.TransferCase), ("armour", Components.ArmourPlates),
         ]),
-        Template(puma, "transport", [("bed", Components.PumaBenches)]),
-        Template(puma, "cargo", [("bed", Components.PumaRacks)]),
-        Template(puma, "attack", [.. PumaUpgraded(puma), ("bed", Components.PumaGunTub), .. Armed("bed", Components.HarpoonTurret)]),
+        Template(puma, "transport", [.. PumaUpgraded(puma), ("bed", Components.PumaBenches)]),
+        Template(puma, "cargo", [.. PumaUpgraded(puma), .. Tanks(puma, true), ("bed", Components.PumaRacks)]),
+        Template(puma, "attack",
+        [
+            .. PumaUpgraded(puma), .. Engine("engine", Components.V10, EngineUpgrades.MediumTwinTurbo, EngineUpgrades.MediumIntercooler, EngineUpgrades.MediumGenerator),
+            ("tyres", Components.OffRoadTyres), ("armour", Components.ArmourPlates),
+            ("bed", Components.PumaGunTub), .. Armed("bed", Components.DoubleHarpoonTurret),
+        ]),
         Template(puma, "off-road",
         [
             .. Engine("engine", Components.V8Diesel, LightTune(EngineTier.Medium)), ("gearbox", Components.MediumLowGearbox), .. Tanks(puma, false),

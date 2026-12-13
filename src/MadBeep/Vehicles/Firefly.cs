@@ -164,8 +164,9 @@ public sealed partial class MadBeepMod
     }
 
     /// <summary>
-    /// The Firefly's templates: its V12 with a twin turbo for the upgraded fit; fully tuned on the long blades under heavy plating for the top
-    /// one; the cargo net, and both door guns under armour plates (harpoons its generator powers), each with the tune that lifts it.
+    /// The Firefly's templates: its V12 with a twin turbo for the upgraded fit; fully tuned on the long blades under heavy plating for the
+    /// top one; the cargo net on the V12 with a cooled twin turbo; and a gunship: a harpoon mkII in each door for their range (its
+    /// generator powers both), under armor plates, on the V12 with a cooled twin turbo and the long blades for the lift.
     /// </summary>
     static VehicleTemplate[] FireflyTemplates(VehicleDefinition firefly) =>
     [
@@ -175,10 +176,10 @@ public sealed partial class MadBeepMod
             .. Engine("engine", Components.V12, FullTune(EngineTier.Heavy)), ("rotor", Components.BroadLongBlades), .. Tanks(firefly, true),
             ("armour", Components.HeavyPlating),
         ]),
-        Template(firefly, "cargo", [.. FireflyUpgraded(firefly), ("bay", Components.LashedCargo)]),
+        Template(firefly, "cargo", [.. FireflyUpgraded(firefly), .. FireflyLifter, ("bay", Components.LashedCargo)]),
         Template(firefly, "attack",
         [
-            .. FireflyUpgraded(firefly), ("armour", Components.ArmourPlates),
+            .. FireflyUpgraded(firefly), .. FireflyLifter, ("rotor", Components.BroadLongBlades), ("armour", Components.ArmourPlates),
             ("left", Components.DoorGun), .. Armed("left", Components.HarpoonTurretMk2), ("right", Components.DoorGun), .. Armed("right", Components.HarpoonTurretMk2),
         ]),
     ];
@@ -188,4 +189,10 @@ public sealed partial class MadBeepMod
         .. Engine("engine", Components.V12, EngineUpgrades.HeavyTwinTurbo, EngineUpgrades.HeavyInjection), .. Tanks(firefly, false),
         ("armour", Components.ScrapPlates),
     ];
+
+    /// <summary>
+    /// The V12 with a cooled twin turbo: what lifts a load.
+    /// </summary>
+    static IEnumerable<(string, ComponentDefinition?)> FireflyLifter =>
+        Engine("engine", Components.V12, EngineUpgrades.HeavyTwinTurbo, EngineUpgrades.HeavyIntercooler, EngineUpgrades.HeavyInjection);
 }

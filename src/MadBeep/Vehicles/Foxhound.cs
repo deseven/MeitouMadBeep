@@ -170,23 +170,30 @@ public sealed partial class MadBeepMod
     };
 
     /// <summary>
-    /// The Foxhound's templates: the four for the upgraded fit (its off-road tires' drag wants the power), the aero flat-four on an overdrive box for the top one; and its
-    /// three sidecars on the stock bike (the gun sidecar's crossbow needs no electricity).
+    /// The Foxhound's templates: the four for the upgraded fit (its off-road tires' drag wants the power), the aero flat-four on an
+    /// overdrive box for the top one; its passenger and cargo sidecars on the upgraded fit, and the gun sidecar with a crossbow mkII (no
+    /// electricity) on the four fully tuned for its weight, under the scrap plates.
     /// </summary>
     static VehicleTemplate[] FoxhoundTemplates(VehicleDefinition foxhound) =>
     [
-        Template(foxhound, Upgraded,
-        [
-            .. Engine("engine", Components.InlineFour, LightTune(EngineTier.Light)), .. Tanks(foxhound, false), ("suspension", Components.OffRoadForks),
-            ("tyres", Components.BikeOffRoadTyres),
-        ]),
+        Template(foxhound, Upgraded, FoxhoundUpgraded(foxhound)),
         Template(foxhound, Max,
         [
             .. Engine("engine", Components.FlatFour, FullTune(EngineTier.Light)), ("gearbox", Components.LightOverdriveGearbox), .. Tanks(foxhound, true),
             ("suspension", Components.LongForks), ("tyres", Components.BikeOffRoadTyres), ("armour", Components.ScrapPlates),
         ]),
-        Template(foxhound, "sidecar", [("sidecar", Components.PassengerSidecar)]),
-        Template(foxhound, "cargo", [("sidecar", Components.CargoSidecar)]),
-        Template(foxhound, "attack", [("sidecar", Components.GunSidecar), .. Armed("sidecar", Components.MountedCrossbowMk2)]),
+        Template(foxhound, "sidecar", [.. FoxhoundUpgraded(foxhound), ("sidecar", Components.PassengerSidecar)]),
+        Template(foxhound, "cargo", [.. FoxhoundUpgraded(foxhound), ("sidecar", Components.CargoSidecar)]),
+        Template(foxhound, "attack",
+        [
+            .. FoxhoundUpgraded(foxhound), .. Engine("engine", Components.InlineFour, FullTune(EngineTier.Light)), ("armour", Components.ScrapPlates),
+            ("sidecar", Components.GunSidecar), .. Armed("sidecar", Components.MountedCrossbowMk2),
+        ]),
+    ];
+
+    static IEnumerable<(string, ComponentDefinition?)> FoxhoundUpgraded(VehicleDefinition foxhound) =>
+    [
+        .. Engine("engine", Components.InlineFour, LightTune(EngineTier.Light)), .. Tanks(foxhound, false), ("suspension", Components.OffRoadForks),
+        ("tyres", Components.BikeOffRoadTyres),
     ];
 }

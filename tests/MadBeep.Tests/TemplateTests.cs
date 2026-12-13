@@ -4,7 +4,7 @@ namespace MadBeep.Tests;
 
 /// <summary>
 /// The templates: every vehicle with an engine has the common line, every template works as fitted (it moves and its turrets have their
-/// electricity), and the upgraded fit is no slower than stock.
+/// electricity), the upgraded fit is no slower than stock, and a fit for a fight is armoured and armed.
 /// </summary>
 public class TemplateTests
 {
@@ -25,6 +25,24 @@ public class TemplateTests
             float draw = d.Lights.Sum(l => l.Draw) + d.Seats.Sum(s => s.Turret?.Draw ?? 0);
             Assert.True(draw <= d.Power.Generates, $"{vehicle.Name}:{name} draws {draw} of {d.Power.Generates}");
         }
+    }
+
+    /// <summary>
+    /// A fit for a fight is armoured where the vehicle takes armour, and a gun is in every gunner's mount it has.
+    /// </summary>
+    [Fact]
+    public void EveryAttackFitIsArmouredAndArmedAtEveryMount()
+    {
+        string[] fights = ["attack", "assault"];
+        foreach (var vehicle in s_vehicles)
+            foreach (string name in vehicle.TemplateNames.Where(fights.Contains))
+            {
+                var d = vehicle.WithInstalled(vehicle.Template(name)!);
+                if (vehicle.Slots.Any(s => s.Kind == Components.Armour))
+                    Assert.True(d.Installed.Values.Any(c => c.Kind == Components.Armour), $"{vehicle.Name}:{name} has no armour");
+                Assert.Contains(d.Seats, s => s.Turret is not null);
+                Assert.DoesNotContain(d.AllSlots, s => s.Kind == Components.Turret && !d.Installed.ContainsKey(s.Id));
+            }
     }
 
     [Fact]

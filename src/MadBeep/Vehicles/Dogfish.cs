@@ -136,8 +136,9 @@ public sealed partial class MadBeepMod
 
     /// <summary>
     /// The Dogfish's templates: a V16 diesel for the upgraded fit, the V20 diesel fully tuned on the fast propeller for the top one; and
-    /// its decks for a role: the crew cabin with the deck benches, the deck cargo with them, and both gun decks armed (five harpoons on a
-    /// generator, under armour plates), and balanced: the deck cargo aft and the twin gun deck forward (two double harpoons its V16 powers).
+    /// its decks for a role, each under armor plates: the crew cabin with the deck benches, the deck cargo with them on the long-range tanks,
+    /// both gun decks armed (three harpoon mkII's and two double-barrel ones on the V20 diesel with a generator), and balanced: the deck cargo
+    /// aft and the twin gun deck forward (two double-barrel harpoons its V16 powers).
     /// </summary>
     static VehicleTemplate[] DogfishTemplates(VehicleDefinition dogfish) =>
     [
@@ -147,18 +148,19 @@ public sealed partial class MadBeepMod
             .. Engine("engine", Components.V20Diesel, FullTune(EngineTier.Heavy)), ("screw", Components.LargeFastScrew), .. Tanks(dogfish, true),
             ("armour", Components.ArmourPlates),
         ]),
-        Template(dogfish, "transport", [.. DogfishUpgraded(dogfish), ("aft", Components.CrewCabin), ("fore", Components.DeckBenches)]),
-        Template(dogfish, "cargo", [.. DogfishUpgraded(dogfish), ("aft", Components.DeckCargo), ("fore", Components.DeckBenches)]),
+        Template(dogfish, "transport", [.. DogfishUpgraded(dogfish), ("armour", Components.ArmourPlates), ("aft", Components.CrewCabin), ("fore", Components.DeckBenches)]),
+        Template(dogfish, "cargo",
+            [.. DogfishUpgraded(dogfish), .. Tanks(dogfish, true), ("armour", Components.ArmourPlates), ("aft", Components.DeckCargo), ("fore", Components.DeckBenches)]),
         Template(dogfish, "attack",
         [
-            .. DogfishUpgraded(dogfish), .. Engine("engine", Components.V16Diesel, EngineUpgrades.HeavyInjection, EngineUpgrades.HeavyGenerator),
-            ("armour", Components.ArmourPlates),
+            .. DogfishUpgraded(dogfish), .. Tanks(dogfish, true), ("armour", Components.ArmourPlates),
+            .. Engine("engine", Components.V20Diesel, EngineUpgrades.HeavyTwinTurbo, EngineUpgrades.HeavyIntercooler, EngineUpgrades.HeavyInjection, EngineUpgrades.HeavyGenerator),
             ("aft", Components.TripleGunDeck), .. Armed("aft", Components.HarpoonTurretMk2, Components.HarpoonTurretMk2, Components.HarpoonTurretMk2),
             ("fore", Components.TwinGunDeck), .. Armed("fore", Components.DoubleHarpoonTurret, Components.DoubleHarpoonTurret),
         ]),
         Template(dogfish, "balanced",
         [
-            .. DogfishUpgraded(dogfish), ("aft", Components.DeckCargo),
+            .. DogfishUpgraded(dogfish), .. Tanks(dogfish, true), ("armour", Components.ArmourPlates), ("aft", Components.DeckCargo),
             ("fore", Components.TwinGunDeck), .. Armed("fore", Components.DoubleHarpoonTurret, Components.DoubleHarpoonTurret),
         ]),
     ];

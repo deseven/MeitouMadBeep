@@ -130,7 +130,9 @@ public sealed partial class MadBeepMod
 
     /// <summary>
     /// The Rat's templates: a four for the upgraded fit and the aero six on an overdrive box for the top one (a buggy with a
-    /// helicopter's engine outruns everything, on purpose); its bay as a two-seater, a runabout with a trunk or a crossbow buggy.
+    /// helicopter's engine outruns everything, on purpose); its bay as a two-seater or a runabout with a trunk on the upgraded fit, and
+    /// a crossbow buggy: the four fully tuned for the turret's weight, off-road tires and the scrap plates (a crossbow needs no
+    /// electricity, which the four hardly has beside the lamps).
     /// </summary>
     static VehicleTemplate[] RatTemplates(VehicleDefinition rat) =>
     [
@@ -140,10 +142,13 @@ public sealed partial class MadBeepMod
             .. Engine("engine", Components.Six, FullTune(EngineTier.Light)), ("gearbox", Components.LightOverdriveGearbox), .. Tanks(rat, true),
             ("suspension", Components.OffRoadSprings), ("tyres", Components.OffRoadTyres), ("drive", Components.TransferCase), ("armour", Components.ScrapPlates),
         ]),
-        Template(rat, "transport", [("bay", Components.RatBench)]),
-        Template(rat, "cargo", [("bay", Components.RatTrunk)]),
-        // A crossbow: the four's generator has nothing to spare for a harpoon beside the lamps.
-        Template(rat, "attack", [.. RatUpgraded(rat), ("bay", Components.RatTurret), .. Armed("bay", Components.MountedCrossbowMk2)]),
+        Template(rat, "transport", [.. RatUpgraded(rat), ("bay", Components.RatBench)]),
+        Template(rat, "cargo", [.. RatUpgraded(rat), ("bay", Components.RatTrunk)]),
+        Template(rat, "attack",
+        [
+            .. RatUpgraded(rat), .. Engine("engine", Components.InlineFour, FullTune(EngineTier.Light)), ("tyres", Components.OffRoadTyres),
+            ("bay", Components.RatTurret), .. Armed("bay", Components.MountedCrossbowMk2),
+        ]),
     ];
 
     static IEnumerable<(string, ComponentDefinition?)> RatUpgraded(VehicleDefinition rat) =>

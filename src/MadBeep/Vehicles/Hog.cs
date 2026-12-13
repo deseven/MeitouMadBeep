@@ -218,19 +218,24 @@ public sealed partial class MadBeepMod
 
     /// <summary>
     /// The Hog's templates: a V8 diesel for the upgraded fit, the V10 diesel fully tuned under heavy plating for the top one; the troop
-    /// cabin, the gun deck (two harpoons on a generator) and the full track, each with the engine to carry it.
+    /// cabin under armor plates on the V10 diesel with a twin turbo; the assault fit: the gun deck with two multi-barrel harpoons under heavy
+    /// plating, the V10 diesel with a twin turbo and two generators for their electricity; and the full track on the top fit.
     /// </summary>
     static VehicleTemplate[] HogTemplates(VehicleDefinition hog) =>
     [
         Template(hog, Upgraded, HogUpgraded(hog)),
         Template(hog, Max, HogMax(hog)),
-        Template(hog, "transport", [.. HogUpgraded(hog), ("bed", Components.TroopCabin), ("armour", Components.ArmourPlates)]),
+        Template(hog, "transport",
+        [
+            .. HogUpgraded(hog), .. Engine("engine", Components.V10Diesel, EngineUpgrades.MediumTwinTurbo, EngineUpgrades.MediumIntercooler, EngineUpgrades.MediumInjection),
+            .. Tanks(hog, true), ("bed", Components.TroopCabin), ("armour", Components.ArmourPlates),
+        ]),
         Template(hog, "attack",
         [
-            .. HogMax(hog), .. Engine("engine", Components.V10Diesel, EngineUpgrades.MediumTwinTurbo, EngineUpgrades.MediumIntercooler, EngineUpgrades.MediumGenerator),
-            ("bed", Components.GunDeck), .. Armed("bed", Components.HarpoonTurretMk2, Components.HarpoonTurretMk2),
+            .. HogMax(hog), .. Engine("engine", Components.V10Diesel, EngineUpgrades.MediumTwinTurbo, EngineUpgrades.MediumGenerator, EngineUpgrades.MediumGenerator),
+            ("bed", Components.GunDeck), .. Armed("bed", Components.MultiHarpoonTurret, Components.MultiHarpoonTurret),
         ]),
-        Template(hog, "tracked", [.. HogMax(hog), ("gear", Components.FullTrack), ("armour", Components.ArmourPlates)]),
+        Template(hog, "tracked", [.. HogMax(hog), ("gear", Components.FullTrack)]),
     ];
 
     static IEnumerable<(string, ComponentDefinition?)> HogUpgraded(VehicleDefinition hog) =>

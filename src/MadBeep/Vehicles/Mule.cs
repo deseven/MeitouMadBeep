@@ -159,22 +159,28 @@ public sealed partial class MadBeepMod
     }
 
     /// <summary>
-    /// The Mule's templates: a V8 diesel for the upgraded fit, the V10 diesel fully tuned for the top one; and a body each with the
-    /// engine to carry it: the covered bed, the passenger box, the gun platform (three harpoons on a generator, under armour plates)
-    /// and the fuel tank.
+    /// The Mule's templates: a V8 diesel for the upgraded fit, the V10 diesel fully tuned for the top one; and a body each with what carries
+    /// it: the covered bed and the passenger box on the V10 diesel with a twin turbo (the box's passengers under armor plates), the gun
+    /// platform with a double-barrel harpoon and two mkII's on the V10 diesel with a generator for them, under armor plates on off-road
+    /// tires, and the fuel tank on the V8 diesel set up to save fuel.
     /// </summary>
     static VehicleTemplate[] MuleTemplates(VehicleDefinition mule) =>
     [
         Template(mule, Upgraded, MuleUpgraded(mule)),
         Template(mule, Max, MuleMax(mule)),
-        Template(mule, "cargo", [.. MuleUpgraded(mule), ("body", Components.CoveredBed)]),
-        Template(mule, "transport", [.. MuleUpgraded(mule), ("body", Components.PassengerBox)]),
+        Template(mule, "cargo", [.. MuleUpgraded(mule), .. MuleHauler(mule), ("body", Components.CoveredBed)]),
+        Template(mule, "transport", [.. MuleUpgraded(mule), .. MuleHauler(mule), ("armour", Components.ArmourPlates), ("body", Components.PassengerBox)]),
         Template(mule, "attack",
         [
             .. MuleMax(mule), .. Engine("engine", Components.V10Diesel, EngineUpgrades.MediumTwinTurbo, EngineUpgrades.MediumIntercooler, EngineUpgrades.MediumGenerator),
-            ("body", Components.GunPlatform), .. Armed("body", Components.HarpoonTurret, Components.HarpoonTurret, Components.HarpoonTurret),
+            ("body", Components.GunPlatform),
+            .. Armed("body", Components.HarpoonTurretMk2, Components.DoubleHarpoonTurret, Components.HarpoonTurretMk2),
         ]),
-        Template(mule, "tanker", [.. MuleUpgraded(mule), ("body", Components.MuleTanker)]),
+        Template(mule, "tanker",
+        [
+            .. MuleUpgraded(mule), .. Engine("engine", Components.V8Diesel, EngineUpgrades.MediumInjection, EngineUpgrades.MediumFuelInjection),
+            ("body", Components.MuleTanker),
+        ]),
     ];
 
     static IEnumerable<(string, ComponentDefinition?)> MuleUpgraded(VehicleDefinition mule) =>
@@ -182,6 +188,12 @@ public sealed partial class MadBeepMod
         .. Engine("engine", Components.V8Diesel, LightTune(EngineTier.Medium)), .. Tanks(mule, false), ("suspension", Components.OffRoadSprings),
         ("tyres", Components.MediumAllTerrainTyres), ("drive", Components.TransferCase), ("armour", Components.ScrapPlates),
     ];
+
+    /// <summary>
+    /// What a loaded body wants: the V10 diesel with a twin turbo, and the long-range tanks.
+    /// </summary>
+    static IEnumerable<(string, ComponentDefinition?)> MuleHauler(VehicleDefinition mule) =>
+        [.. Engine("engine", Components.V10Diesel, EngineUpgrades.MediumTwinTurbo, EngineUpgrades.MediumInjection), .. Tanks(mule, true)];
 
     static IEnumerable<(string, ComponentDefinition?)> MuleMax(VehicleDefinition mule) =>
     [

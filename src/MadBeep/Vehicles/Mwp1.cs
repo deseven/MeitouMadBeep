@@ -272,10 +272,11 @@ public sealed partial class MadBeepMod
 
     /// <summary>
     /// The MWP1's templates: a V16 diesel for the upgraded fit, the V20 diesel fully tuned on the quadruped legs under heavy plating for the
-    /// top one; and a fit per role: cargo (three cargo boxes on the quadruped legs), assault (three turret pods, harpoons on its shoulders
-    /// on a generator and crossbows on its back, on the spider legs under heavy plating) and balanced (a turret pod and two cargo boxes on
-    /// its stock legs) and scout (nothing on it, its back's cargo box off too, on the reverse-joint legs: every heavy engine reaches their
-    /// pace on the flat, so a tuned V16 diesel for power to spare on slopes and fuel injection with the long-range tank for its range).
+    /// top one; and a fit per role: cargo (three cargo boxes on the quadruped legs, the long-range tank, armor plates), assault (three turret
+    /// pods of harpoon mkII's and double-barrel ones on the spider legs under heavy plating, the V20 diesel with a twin turbo and two
+    /// generators for them), balanced (a turret pod of the same mix and two cargo boxes on its stock legs under armor plates, the V16 diesel
+    /// with a twin turbo) and scout (nothing on it, its back's cargo box off too, on the reverse-joint legs: every heavy engine reaches
+    /// their pace on the flat, so a tuned V16 diesel for power to spare on slopes and fuel injection with the long-range tank for its range).
     /// </summary>
     static VehicleTemplate[] Mwp1Templates(VehicleDefinition mwp1) =>
     [
@@ -287,22 +288,22 @@ public sealed partial class MadBeepMod
         ]),
         Template(mwp1, "cargo",
         [
-            .. Mwp1Upgraded(mwp1), .. Tanks(mwp1, true), ("legs", Components.QuadLegs),
+            .. Mwp1Upgraded(mwp1), .. Tanks(mwp1, true), ("legs", Components.QuadLegs), ("armour", Components.ArmourPlates),
             ("left", Components.Mwp1CargoPod), ("right", Components.Mwp1CargoPod), ("back", Components.Mwp1CargoPod),
         ]),
         Template(mwp1, "assault",
         [
-            .. Engine("engine", Components.V20Diesel, EngineUpgrades.HeavyTwinTurbo, EngineUpgrades.HeavyIntercooler, EngineUpgrades.HeavyInjection, EngineUpgrades.HeavyGenerator),
+            .. Engine("engine", Components.V20Diesel, EngineUpgrades.HeavyTwinTurbo, EngineUpgrades.HeavyIntercooler, EngineUpgrades.HeavyGenerator, EngineUpgrades.HeavyGenerator),
             .. Tanks(mwp1, true), ("legs", Components.SpiderLegs), ("armour", Components.HeavyPlating),
-            ("left", Components.Mwp1TurretPod), .. Armed("left", Components.HarpoonTurret, Components.HarpoonTurret, Components.HarpoonTurret),
-            ("right", Components.Mwp1TurretPod), .. Armed("right", Components.HarpoonTurret, Components.HarpoonTurret, Components.HarpoonTurret),
-            ("back", Components.Mwp1TurretPod), .. Armed("back", Components.MountedCrossbowMk2, Components.MountedCrossbowMk2, Components.MountedCrossbowMk2),
+            ("left", Components.Mwp1TurretPod), .. Armed("left", Mwp1Guns),
+            ("right", Components.Mwp1TurretPod), .. Armed("right", Mwp1Guns),
+            ("back", Components.Mwp1TurretPod), .. Armed("back", Mwp1Guns),
         ]),
         Template(mwp1, "balanced",
         [
-            .. Mwp1Upgraded(mwp1), ("armour", Components.ArmourPlates),
-            ("left", Components.Mwp1TurretPod), .. Armed("left", Components.HarpoonTurret, Components.HarpoonTurret, Components.HarpoonTurret),
-            ("right", Components.Mwp1CargoPod),
+            .. Mwp1Upgraded(mwp1), .. Engine("engine", Components.V16Diesel, EngineUpgrades.HeavyTwinTurbo, EngineUpgrades.HeavyInjection),
+            .. Tanks(mwp1, true), ("armour", Components.ArmourPlates),
+            ("left", Components.Mwp1TurretPod), .. Armed("left", Mwp1Guns), ("right", Components.Mwp1CargoPod),
         ]),
         Template(mwp1, "scout",
         [
@@ -310,6 +311,11 @@ public sealed partial class MadBeepMod
             .. Tanks(mwp1, true), ("legs", Components.ReverseLegs), ("back", null),
         ]),
     ];
+
+    /// <summary>
+    /// A turret pod's guns: two harpoon mkII's for range and a double-barrel one between them.
+    /// </summary>
+    static readonly ComponentDefinition[] Mwp1Guns = [Components.HarpoonTurretMk2, Components.DoubleHarpoonTurret, Components.HarpoonTurretMk2];
 
     static IEnumerable<(string, ComponentDefinition?)> Mwp1Upgraded(VehicleDefinition mwp1) =>
         [.. Engine("engine", Components.V16Diesel, LightTune(EngineTier.Heavy)), .. Tanks(mwp1, false), ("armour", Components.ScrapPlates)];

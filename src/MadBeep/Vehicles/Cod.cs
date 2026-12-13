@@ -95,8 +95,9 @@ public sealed partial class MadBeepMod
     ];
 
     /// <summary>
-    /// The Cod's templates: a four for the upgraded fit, the six fully tuned on the fast propeller for the top one; and its bow's three
-    /// kits (the gun pedestal with a crossbow, on the upgraded fit).
+    /// The Cod's templates: a four for the upgraded fit, the six fully tuned on the fast propeller for the top one; its thwarts and cargo
+    /// net on the upgraded fit (the net with the long-range tank and the tug propeller, which turns a laden hull better), and a gunboat: a
+    /// double-barrel harpoon on the pedestal, the six fully tuned (its generator powers the harpoon), under armor plates.
     /// </summary>
     static VehicleTemplate[] CodTemplates(VehicleDefinition cod) =>
     [
@@ -106,9 +107,13 @@ public sealed partial class MadBeepMod
             .. Engine("engine", Components.Six, FullTune(EngineTier.Light)), ("screw", Components.FastScrew), .. Tanks(cod, true),
             ("armour", Components.ArmourPlates),
         ]),
-        Template(cod, "transport", [("bow", Components.CodBenches)]),
-        Template(cod, "cargo", [("bow", Components.CodRacks)]),
-        Template(cod, "attack", [.. CodUpgraded(cod), ("bow", Components.CodGunTub), .. Armed("bow", Components.MountedCrossbowMk2)]),
+        Template(cod, "transport", [.. CodUpgraded(cod), ("bow", Components.CodBenches)]),
+        Template(cod, "cargo", [.. CodUpgraded(cod), .. Tanks(cod, true), ("screw", Components.TugScrew), ("bow", Components.CodRacks)]),
+        Template(cod, "attack",
+        [
+            .. CodUpgraded(cod), .. Engine("engine", Components.Six, FullTune(EngineTier.Light)), ("armour", Components.ArmourPlates),
+            ("bow", Components.CodGunTub), .. Armed("bow", Components.DoubleHarpoonTurret),
+        ]),
     ];
 
     static IEnumerable<(string, ComponentDefinition?)> CodUpgraded(VehicleDefinition cod) =>
