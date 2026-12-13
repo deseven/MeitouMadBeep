@@ -127,4 +127,27 @@ public sealed partial class MadBeepMod
             new WheelDefinition(new Vector3(-x, y, -z), radius) { Driven = true, Mesh = mesh, MeshSize = Vector2.One, Mirrored = true },
         ];
     }
+
+    /// <summary>
+    /// The Geep's templates: the flat-four for the upgraded fit, the six on track units for the top one, and a scout: its four tuned
+    /// for economy under the hardtop, with the longest range.
+    /// </summary>
+    static VehicleTemplate[] GeepTemplates(VehicleDefinition geep) =>
+    [
+        Template(geep, Upgraded,
+        [
+            .. Engine("engine", Components.FlatFour, LightTune(EngineTier.Light)), .. Tanks(geep, false), ("suspension", Components.OffRoadSprings),
+            ("tyres", Components.AllTerrainTyres), ("armour", Components.ScrapPlates),
+        ]),
+        Template(geep, Max,
+        [
+            .. Engine("engine", Components.Six, FullTune(EngineTier.Light)), .. Tanks(geep, true), ("suspension", Components.OffRoadSprings),
+            ("tyres", Components.TrackUnits), ("armour", Components.ScrapPlates),
+        ]),
+        Template(geep, "scout",
+        [
+            .. Engine("engine", Components.InlineFour, EngineUpgrades.LightTurbo, EngineUpgrades.LightFuelInjection), .. Tanks(geep, true),
+            ("suspension", Components.OffRoadSprings), ("tyres", Components.AllTerrainTyres), ("cover", Components.Hardtop),
+        ]),
+    ];
 }

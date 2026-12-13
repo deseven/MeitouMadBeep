@@ -93,7 +93,7 @@ public sealed partial class MadBeepMod : IMod, IModDataPhase
             Dogfish(DogfishId, "Dogfish"), Dugong(DugongId, "Dugong"), Fly(FlyId, "Fly"), Firefly(FireflyId, "Firefly"),
             Cicada(CicadaId, "Cicada"), Mwp1(Mwp1Id, "MWP1"),
         ];
-        return ([.. vehicles.Select(Pictured).Select(Powered)], Components.All);
+        return ([.. vehicles.Select(Pictured).Select(Powered).Select(Templated)], Components.All);
     });
 
     /// <summary>

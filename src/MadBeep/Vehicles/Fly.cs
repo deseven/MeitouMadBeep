@@ -104,4 +104,15 @@ public sealed partial class MadBeepMod
 
         return [Leg(11, -8, 11, 2, main), Leg(-11, -8, 11, 2, main), Leg(0, -8.8f, 35, 1.2f, small), Leg(0, -8.8f, -22, 1.2f, small)];
     }
+
+    /// <summary>
+    /// The Fly's templates: its flat-four tuned for the upgraded fit, the six fully tuned on the long blades for the top one. It barely
+    /// lifts its pilot, so neither takes more fuel or armour than its lift leaves.
+    /// </summary>
+    static VehicleTemplate[] FlyTemplates(VehicleDefinition fly) =>
+    [
+        Template(fly, Upgraded, [.. Engine("engine", Components.FlatFour, FullTune(EngineTier.Light))]),
+        Template(fly, Max,
+            [.. Engine("engine", Components.Six, FullTune(EngineTier.Light)), ("rotor", Components.LongBlades), .. Tanks(fly, false), ("armour", Components.ScrapPlates)]),
+    ];
 }

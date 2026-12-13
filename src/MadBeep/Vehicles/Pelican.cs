@@ -75,4 +75,18 @@ public sealed partial class MadBeepMod
         .. Tanked(EngineTier.Heavy, (new Vector3(-8, 2, -35), OnTop("pelican", -8, -35), Beside("pelican", -1, -28))),
         Armoured("pelican", OnTop("pelican", 0, 0), Beside("pelican", -1, -3.3f), 600, 1500),
     ];
+
+    /// <summary>
+    /// The Pelican's templates: a V8 diesel for the upgraded fit; two V10 diesels fully tuned on the fast propeller for the top one.
+    /// </summary>
+    static VehicleTemplate[] PelicanTemplates(VehicleDefinition pelican) =>
+    [
+        Template(pelican, Upgraded,
+            [.. Engine("engine", Components.V8Diesel, LightTune(EngineTier.Medium)), .. Tanks(pelican, false), ("armour", Components.ScrapPlates)]),
+        Template(pelican, Max,
+        [
+            .. Engine("engine", Components.V10Diesel, FullTune(EngineTier.Medium)), .. Engine("engine2", Components.V10Diesel, FullTune(EngineTier.Medium)),
+            ("screw", Components.LargeFastScrew), .. Tanks(pelican, true), ("armour", Components.ArmourPlates),
+        ]),
+    ];
 }

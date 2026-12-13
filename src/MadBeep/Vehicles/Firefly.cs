@@ -162,4 +162,30 @@ public sealed partial class MadBeepMod
             },
         ];
     }
+
+    /// <summary>
+    /// The Firefly's templates: its V12 with a twin turbo for the upgraded fit; fully tuned on the long blades under heavy plating for the top
+    /// one; the cargo net, and both door guns under armour plates (harpoons its generator powers), each with the tune that lifts it.
+    /// </summary>
+    static VehicleTemplate[] FireflyTemplates(VehicleDefinition firefly) =>
+    [
+        Template(firefly, Upgraded, FireflyUpgraded(firefly)),
+        Template(firefly, Max,
+        [
+            .. Engine("engine", Components.V12, FullTune(EngineTier.Heavy)), ("rotor", Components.BroadLongBlades), .. Tanks(firefly, true),
+            ("armour", Components.HeavyPlating),
+        ]),
+        Template(firefly, "cargo", [.. FireflyUpgraded(firefly), ("bay", Components.LashedCargo)]),
+        Template(firefly, "attack",
+        [
+            .. FireflyUpgraded(firefly), ("armour", Components.ArmourPlates),
+            ("left", Components.DoorGun), .. Armed("left", Components.HarpoonTurretMk2), ("right", Components.DoorGun), .. Armed("right", Components.HarpoonTurretMk2),
+        ]),
+    ];
+
+    static IEnumerable<(string, ComponentDefinition?)> FireflyUpgraded(VehicleDefinition firefly) =>
+    [
+        .. Engine("engine", Components.V12, EngineUpgrades.HeavyTwinTurbo, EngineUpgrades.HeavyInjection), .. Tanks(firefly, false),
+        ("armour", Components.ScrapPlates),
+    ];
 }

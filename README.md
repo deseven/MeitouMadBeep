@@ -45,7 +45,25 @@ Every vehicle on tires takes five types of its size (small, medium or large; the
 | **Firefly** | 5–7 | Left and right side (door guns), cargo bay (cargo net), engine, 2 fuel tanks, rotor, armor up to heavy plating | A utility helicopter, a troop carrier that lifts its five as it comes. Door guns at its open sides, a cargo bay and armor are for a stronger engine: the stock one carries the guns or the cargo, all of it needs a twin turbo, and with heavy plating the intercooler and the supercharger too. |
 | **Cicada** | 3 + deck | 2 engines, 2 fuel tanks, gas cells, armor up to plates, tail (tail fins) | An airship: an open deck under a 50 m gas bag, a stern ramp and four places for turrets at its corners. Slow, steady and hard to miss. Its gas lifts a fixed weight, so every heavier part comes out of what its deck carries; broken, it sinks to the ground. |
 
-In the game's console `vehicle-spawn` lists them and `vehicle-spawn <name>` puts one in front of the camera.
+In the game's console `vehicle-spawn` lists them and `vehicle-spawn <name>` puts one in front of the camera, with its stock parts.
+
+**Templates.** `vehicle-spawn <name>:<template>` spawns a vehicle with a set of parts instead (`vehicle-spawn <name>:` lists its templates), `vehicle-template <template>` refits the selected one to it and `vehicle-clone` copies the selected one as it is. Every vehicle with parts has `bare` (nothing installed) and `stock`; every one with an engine adds `upgraded` (a bigger engine with a light tune, enlarged tanks, all-terrain tires, off-road suspension, AWD, the lightest armour) and `max` (the biggest engine its bay takes, fully tuned, long-range tanks, the best running gear and armour: off-road tires, the Geep and the Puma on track units, the MWP1 on its quadruped legs), neither with attachments beyond the stock ones. Some add fits for a role around an attachment, with the engine to carry it:
+
+| Vehicle | Its own templates |
+|---|---|
+| Rat | `transport`, `cargo`, `attack` |
+| Geep | `scout` |
+| Puma | `transport`, `cargo`, `attack`, `off-road` |
+| Mule | `cargo`, `transport`, `attack`, `tanker` |
+| Hog | `transport`, `attack`, `tracked` |
+| Foxhound | `sidecar`, `cargo`, `attack` |
+| Rickshaw | `cargo` (no `upgraded` or `max`) |
+| Goby, Cod | `transport`, `cargo`, `attack` |
+| Dogfish | `transport`, `cargo`, `attack`, `balanced` |
+| Firefly | `cargo`, `attack` |
+| MWP1 | `cargo`, `assault`, `balanced`, `scout` |
+
+The Cart and the Kayak have only `stock`.
 
 ## State of things
 The vehicles drive, float, fly, carry, fight and blow up, but much of how they look is a stand-in: riders sit in a few shared poses (drivers hold their wheels and the Foxhound's rider its bars, but nobody holds a tiller or a stick), whoever pushes a cart doesn't hold its bar, and most surfaces are the game's own textures tiled. Models, textures and animations are where help is most welcome, see [CONTRIBUTING.md](CONTRIBUTING.md).

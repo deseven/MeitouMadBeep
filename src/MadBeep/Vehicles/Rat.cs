@@ -127,4 +127,28 @@ public sealed partial class MadBeepMod
             rear with { Mount = new Vector3(-rearX, ground + rear.Radius, -z), Mirrored = true },
         ];
     }
+
+    /// <summary>
+    /// The Rat's templates: a four for the upgraded fit and the aero six on an overdrive box for the top one (a buggy with a
+    /// helicopter's engine outruns everything, on purpose); its bay as a two-seater, a runabout with a trunk or a crossbow buggy.
+    /// </summary>
+    static VehicleTemplate[] RatTemplates(VehicleDefinition rat) =>
+    [
+        Template(rat, Upgraded, RatUpgraded(rat)),
+        Template(rat, Max,
+        [
+            .. Engine("engine", Components.Six, FullTune(EngineTier.Light)), ("gearbox", Components.LightOverdriveGearbox), .. Tanks(rat, true),
+            ("suspension", Components.OffRoadSprings), ("tyres", Components.OffRoadTyres), ("drive", Components.TransferCase), ("armour", Components.ScrapPlates),
+        ]),
+        Template(rat, "transport", [("bay", Components.RatBench)]),
+        Template(rat, "cargo", [("bay", Components.RatTrunk)]),
+        // A crossbow: the four's generator has nothing to spare for a harpoon beside the lamps.
+        Template(rat, "attack", [.. RatUpgraded(rat), ("bay", Components.RatTurret), .. Armed("bay", Components.MountedCrossbowMk2)]),
+    ];
+
+    static IEnumerable<(string, ComponentDefinition?)> RatUpgraded(VehicleDefinition rat) =>
+    [
+        .. Engine("engine", Components.InlineFour, LightTune(EngineTier.Light)), .. Tanks(rat, false), ("suspension", Components.OffRoadSprings),
+        ("tyres", Components.AllTerrainTyres), ("drive", Components.TransferCase), ("armour", Components.ScrapPlates),
+    ];
 }

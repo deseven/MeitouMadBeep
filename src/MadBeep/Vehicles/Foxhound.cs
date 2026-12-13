@@ -168,4 +168,25 @@ public sealed partial class MadBeepMod
             d.Wheels[1] with { Mount = d.Wheels[1].Mount with { X = SidecarX, Z = SidecarZ } },
         ],
     };
+
+    /// <summary>
+    /// The Foxhound's templates: the four for the upgraded fit (its off-road tires' drag wants the power), the aero flat-four on an overdrive box for the top one; and its
+    /// three sidecars on the stock bike (the gun sidecar's crossbow needs no electricity).
+    /// </summary>
+    static VehicleTemplate[] FoxhoundTemplates(VehicleDefinition foxhound) =>
+    [
+        Template(foxhound, Upgraded,
+        [
+            .. Engine("engine", Components.InlineFour, LightTune(EngineTier.Light)), .. Tanks(foxhound, false), ("suspension", Components.OffRoadForks),
+            ("tyres", Components.BikeOffRoadTyres),
+        ]),
+        Template(foxhound, Max,
+        [
+            .. Engine("engine", Components.FlatFour, FullTune(EngineTier.Light)), ("gearbox", Components.LightOverdriveGearbox), .. Tanks(foxhound, true),
+            ("suspension", Components.LongForks), ("tyres", Components.BikeOffRoadTyres), ("armour", Components.ScrapPlates),
+        ]),
+        Template(foxhound, "sidecar", [("sidecar", Components.PassengerSidecar)]),
+        Template(foxhound, "cargo", [("sidecar", Components.CargoSidecar)]),
+        Template(foxhound, "attack", [("sidecar", Components.GunSidecar), .. Armed("sidecar", Components.MountedCrossbowMk2)]),
+    ];
 }

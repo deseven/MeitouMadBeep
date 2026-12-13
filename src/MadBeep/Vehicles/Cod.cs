@@ -93,4 +93,24 @@ public sealed partial class MadBeepMod
         .. Tanked(EngineTier.Medium, (new Vector3(-6, 2, -28), OnTop("cod", -6, -28), Beside("cod", -1, -23.5f))),
         Armoured("cod", OnTop("cod", 0, -15), Beside("cod", 1, -18.2f), 120, 250),
     ];
+
+    /// <summary>
+    /// The Cod's templates: a four for the upgraded fit, the six fully tuned on the fast propeller for the top one; and its bow's three
+    /// kits (the gun pedestal with a crossbow, on the upgraded fit).
+    /// </summary>
+    static VehicleTemplate[] CodTemplates(VehicleDefinition cod) =>
+    [
+        Template(cod, Upgraded, CodUpgraded(cod)),
+        Template(cod, Max,
+        [
+            .. Engine("engine", Components.Six, FullTune(EngineTier.Light)), ("screw", Components.FastScrew), .. Tanks(cod, true),
+            ("armour", Components.ArmourPlates),
+        ]),
+        Template(cod, "transport", [("bow", Components.CodBenches)]),
+        Template(cod, "cargo", [("bow", Components.CodRacks)]),
+        Template(cod, "attack", [.. CodUpgraded(cod), ("bow", Components.CodGunTub), .. Armed("bow", Components.MountedCrossbowMk2)]),
+    ];
+
+    static IEnumerable<(string, ComponentDefinition?)> CodUpgraded(VehicleDefinition cod) =>
+        [.. Engine("engine", Components.InlineFour, LightTune(EngineTier.Light)), .. Tanks(cod, false), ("armour", Components.ScrapPlates)];
 }

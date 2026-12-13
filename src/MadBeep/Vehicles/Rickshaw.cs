@@ -77,4 +77,9 @@ public sealed partial class MadBeepMod
             ],
         };
     }
+
+    /// <summary>
+    /// The Rickshaw's templates: nothing to upgrade, only its carriage as a cargo box.
+    /// </summary>
+    static VehicleTemplate[] RickshawTemplates(VehicleDefinition rickshaw) => [Template(rickshaw, "cargo", [("carriage", Components.CargoBox)])];
 }

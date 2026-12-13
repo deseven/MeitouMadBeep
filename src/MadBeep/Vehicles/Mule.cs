@@ -157,4 +157,35 @@ public sealed partial class MadBeepMod
             wheel with { Mount = new Vector3(-rearX, y, rear), Driven = true, Mirrored = true, Width = 6.1f, Mesh = Twin(RoadTyre) },
         ];
     }
+
+    /// <summary>
+    /// The Mule's templates: a V8 diesel for the upgraded fit, the V10 diesel fully tuned for the top one; and a body each with the
+    /// engine to carry it: the covered bed, the passenger box, the gun platform (three harpoons on a generator, under armour plates)
+    /// and the fuel tank.
+    /// </summary>
+    static VehicleTemplate[] MuleTemplates(VehicleDefinition mule) =>
+    [
+        Template(mule, Upgraded, MuleUpgraded(mule)),
+        Template(mule, Max, MuleMax(mule)),
+        Template(mule, "cargo", [.. MuleUpgraded(mule), ("body", Components.CoveredBed)]),
+        Template(mule, "transport", [.. MuleUpgraded(mule), ("body", Components.PassengerBox)]),
+        Template(mule, "attack",
+        [
+            .. MuleMax(mule), .. Engine("engine", Components.V10Diesel, EngineUpgrades.MediumTwinTurbo, EngineUpgrades.MediumIntercooler, EngineUpgrades.MediumGenerator),
+            ("body", Components.GunPlatform), .. Armed("body", Components.HarpoonTurret, Components.HarpoonTurret, Components.HarpoonTurret),
+        ]),
+        Template(mule, "tanker", [.. MuleUpgraded(mule), ("body", Components.MuleTanker)]),
+    ];
+
+    static IEnumerable<(string, ComponentDefinition?)> MuleUpgraded(VehicleDefinition mule) =>
+    [
+        .. Engine("engine", Components.V8Diesel, LightTune(EngineTier.Medium)), .. Tanks(mule, false), ("suspension", Components.OffRoadSprings),
+        ("tyres", Components.MediumAllTerrainTyres), ("drive", Components.TransferCase), ("armour", Components.ScrapPlates),
+    ];
+
+    static IEnumerable<(string, ComponentDefinition?)> MuleMax(VehicleDefinition mule) =>
+    [
+        .. Engine("engine", Components.V10Diesel, FullTune(EngineTier.Medium)), .. Tanks(mule, true), ("suspension", Components.OffRoadSprings),
+        ("tyres", Components.MediumOffRoadTyres), ("drive", Components.TransferCase), ("armour", Components.ArmourPlates),
+    ];
 }

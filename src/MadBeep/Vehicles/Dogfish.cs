@@ -133,4 +133,36 @@ public sealed partial class MadBeepMod
             Armoured("dogfish", OnTop("dogfish", 0, 20), Beside("dogfish", 1, 14.5f), 2000, 5000),
         ];
     }
+
+    /// <summary>
+    /// The Dogfish's templates: a V16 diesel for the upgraded fit, the V20 diesel fully tuned on the fast propeller for the top one; and
+    /// its decks for a role: the crew cabin with the deck benches, the deck cargo with them, and both gun decks armed (five harpoons on a
+    /// generator, under armour plates), and balanced: the deck cargo aft and the twin gun deck forward (two double harpoons its V16 powers).
+    /// </summary>
+    static VehicleTemplate[] DogfishTemplates(VehicleDefinition dogfish) =>
+    [
+        Template(dogfish, Upgraded, DogfishUpgraded(dogfish)),
+        Template(dogfish, Max,
+        [
+            .. Engine("engine", Components.V20Diesel, FullTune(EngineTier.Heavy)), ("screw", Components.LargeFastScrew), .. Tanks(dogfish, true),
+            ("armour", Components.ArmourPlates),
+        ]),
+        Template(dogfish, "transport", [.. DogfishUpgraded(dogfish), ("aft", Components.CrewCabin), ("fore", Components.DeckBenches)]),
+        Template(dogfish, "cargo", [.. DogfishUpgraded(dogfish), ("aft", Components.DeckCargo), ("fore", Components.DeckBenches)]),
+        Template(dogfish, "attack",
+        [
+            .. DogfishUpgraded(dogfish), .. Engine("engine", Components.V16Diesel, EngineUpgrades.HeavyInjection, EngineUpgrades.HeavyGenerator),
+            ("armour", Components.ArmourPlates),
+            ("aft", Components.TripleGunDeck), .. Armed("aft", Components.HarpoonTurretMk2, Components.HarpoonTurretMk2, Components.HarpoonTurretMk2),
+            ("fore", Components.TwinGunDeck), .. Armed("fore", Components.DoubleHarpoonTurret, Components.DoubleHarpoonTurret),
+        ]),
+        Template(dogfish, "balanced",
+        [
+            .. DogfishUpgraded(dogfish), ("aft", Components.DeckCargo),
+            ("fore", Components.TwinGunDeck), .. Armed("fore", Components.DoubleHarpoonTurret, Components.DoubleHarpoonTurret),
+        ]),
+    ];
+
+    static IEnumerable<(string, ComponentDefinition?)> DogfishUpgraded(VehicleDefinition dogfish) =>
+        [.. Engine("engine", Components.V16Diesel, LightTune(EngineTier.Heavy)), .. Tanks(dogfish, false), ("armour", Components.ScrapPlates)];
 }

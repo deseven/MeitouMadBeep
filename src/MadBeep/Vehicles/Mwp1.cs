@@ -269,4 +269,48 @@ public sealed partial class MadBeepMod
         LegDefinition Right(LegDefinition leg) => leg with { Hip = leg.Hip with { X = -leg.Hip.X } };
         return [fore with { Group = 0 }, Right(hind) with { Group = 1 }, Right(fore) with { Group = 1 }, hind with { Group = 0 }];
     }
+
+    /// <summary>
+    /// The MWP1's templates: a V16 diesel for the upgraded fit, the V20 diesel fully tuned on the quadruped legs under heavy plating for the
+    /// top one; and a fit per role: cargo (three cargo boxes on the quadruped legs), assault (three turret pods, harpoons on its shoulders
+    /// on a generator and crossbows on its back, on the spider legs under heavy plating) and balanced (a turret pod and two cargo boxes on
+    /// its stock legs) and scout (nothing on it, its back's cargo box off too, on the reverse-joint legs: every heavy engine reaches their
+    /// pace on the flat, so a tuned V16 diesel for power to spare on slopes and fuel injection with the long-range tank for its range).
+    /// </summary>
+    static VehicleTemplate[] Mwp1Templates(VehicleDefinition mwp1) =>
+    [
+        Template(mwp1, Upgraded, Mwp1Upgraded(mwp1)),
+        Template(mwp1, Max,
+        [
+            .. Engine("engine", Components.V20Diesel, FullTune(EngineTier.Heavy)), .. Tanks(mwp1, true), ("legs", Components.QuadLegs),
+            ("armour", Components.HeavyPlating),
+        ]),
+        Template(mwp1, "cargo",
+        [
+            .. Mwp1Upgraded(mwp1), .. Tanks(mwp1, true), ("legs", Components.QuadLegs),
+            ("left", Components.Mwp1CargoPod), ("right", Components.Mwp1CargoPod), ("back", Components.Mwp1CargoPod),
+        ]),
+        Template(mwp1, "assault",
+        [
+            .. Engine("engine", Components.V20Diesel, EngineUpgrades.HeavyTwinTurbo, EngineUpgrades.HeavyIntercooler, EngineUpgrades.HeavyInjection, EngineUpgrades.HeavyGenerator),
+            .. Tanks(mwp1, true), ("legs", Components.SpiderLegs), ("armour", Components.HeavyPlating),
+            ("left", Components.Mwp1TurretPod), .. Armed("left", Components.HarpoonTurret, Components.HarpoonTurret, Components.HarpoonTurret),
+            ("right", Components.Mwp1TurretPod), .. Armed("right", Components.HarpoonTurret, Components.HarpoonTurret, Components.HarpoonTurret),
+            ("back", Components.Mwp1TurretPod), .. Armed("back", Components.MountedCrossbowMk2, Components.MountedCrossbowMk2, Components.MountedCrossbowMk2),
+        ]),
+        Template(mwp1, "balanced",
+        [
+            .. Mwp1Upgraded(mwp1), ("armour", Components.ArmourPlates),
+            ("left", Components.Mwp1TurretPod), .. Armed("left", Components.HarpoonTurret, Components.HarpoonTurret, Components.HarpoonTurret),
+            ("right", Components.Mwp1CargoPod),
+        ]),
+        Template(mwp1, "scout",
+        [
+            .. Engine("engine", Components.V16Diesel, EngineUpgrades.HeavyTwinTurbo, EngineUpgrades.HeavyInjection, EngineUpgrades.HeavyFuelInjection),
+            .. Tanks(mwp1, true), ("legs", Components.ReverseLegs), ("back", null),
+        ]),
+    ];
+
+    static IEnumerable<(string, ComponentDefinition?)> Mwp1Upgraded(VehicleDefinition mwp1) =>
+        [.. Engine("engine", Components.V16Diesel, LightTune(EngineTier.Heavy)), .. Tanks(mwp1, false), ("armour", Components.ScrapPlates)];
 }

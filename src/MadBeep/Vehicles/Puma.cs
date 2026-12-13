@@ -139,4 +139,33 @@ public sealed partial class MadBeepMod
             wheel with { Mount = new Vector3(-rearX, y, rear), Driven = true, Mirrored = true },
         ];
     }
+
+    /// <summary>
+    /// The Puma's templates: a V8 for the upgraded fit, the V10 fully tuned on track units for the top one; its bed's three kits (the
+    /// gun pedestal on the upgraded fit with a harpoon its V8 powers), and an off-road fit: a V8 diesel on low gears, lifted.
+    /// </summary>
+    static VehicleTemplate[] PumaTemplates(VehicleDefinition puma) =>
+    [
+        Template(puma, Upgraded, PumaUpgraded(puma)),
+        Template(puma, Max,
+        [
+            .. Engine("engine", Components.V10, FullTune(EngineTier.Medium)), .. Tanks(puma, true), ("suspension", Components.LongSprings),
+            ("tyres", Components.TrackUnits), ("drive", Components.TransferCase), ("armour", Components.ArmourPlates),
+        ]),
+        Template(puma, "transport", [("bed", Components.PumaBenches)]),
+        Template(puma, "cargo", [("bed", Components.PumaRacks)]),
+        Template(puma, "attack", [.. PumaUpgraded(puma), ("bed", Components.PumaGunTub), .. Armed("bed", Components.HarpoonTurret)]),
+        Template(puma, "off-road",
+        [
+            .. Engine("engine", Components.V8Diesel, LightTune(EngineTier.Medium)), ("gearbox", Components.MediumLowGearbox), .. Tanks(puma, false),
+            ("suspension", Components.LongSprings), ("tyres", Components.OffRoadTyres), ("drive", Components.TransferCase),
+            ("armour", Components.ScrapPlates),
+        ]),
+    ];
+
+    static IEnumerable<(string, ComponentDefinition?)> PumaUpgraded(VehicleDefinition puma) =>
+    [
+        .. Engine("engine", Components.V8, LightTune(EngineTier.Medium)), .. Tanks(puma, false), ("suspension", Components.OffRoadSprings),
+        ("tyres", Components.AllTerrainTyres), ("drive", Components.TransferCase), ("armour", Components.ScrapPlates),
+    ];
 }

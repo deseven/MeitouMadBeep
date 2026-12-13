@@ -215,4 +215,33 @@ public sealed partial class MadBeepMod
             }),
         ];
     }
+
+    /// <summary>
+    /// The Hog's templates: a V8 diesel for the upgraded fit, the V10 diesel fully tuned under heavy plating for the top one; the troop
+    /// cabin, the gun deck (two harpoons on a generator) and the full track, each with the engine to carry it.
+    /// </summary>
+    static VehicleTemplate[] HogTemplates(VehicleDefinition hog) =>
+    [
+        Template(hog, Upgraded, HogUpgraded(hog)),
+        Template(hog, Max, HogMax(hog)),
+        Template(hog, "transport", [.. HogUpgraded(hog), ("bed", Components.TroopCabin), ("armour", Components.ArmourPlates)]),
+        Template(hog, "attack",
+        [
+            .. HogMax(hog), .. Engine("engine", Components.V10Diesel, EngineUpgrades.MediumTwinTurbo, EngineUpgrades.MediumIntercooler, EngineUpgrades.MediumGenerator),
+            ("bed", Components.GunDeck), .. Armed("bed", Components.HarpoonTurretMk2, Components.HarpoonTurretMk2),
+        ]),
+        Template(hog, "tracked", [.. HogMax(hog), ("gear", Components.FullTrack), ("armour", Components.ArmourPlates)]),
+    ];
+
+    static IEnumerable<(string, ComponentDefinition?)> HogUpgraded(VehicleDefinition hog) =>
+    [
+        .. Engine("engine", Components.V8Diesel, LightTune(EngineTier.Medium)), .. Tanks(hog, false), ("suspension", Components.OffRoadSprings),
+        ("armour", Components.ScrapPlates),
+    ];
+
+    static IEnumerable<(string, ComponentDefinition?)> HogMax(VehicleDefinition hog) =>
+    [
+        .. Engine("engine", Components.V10Diesel, FullTune(EngineTier.Medium)), .. Tanks(hog, true), ("suspension", Components.LongSprings),
+        ("armour", Components.HeavyPlating),
+    ];
 }

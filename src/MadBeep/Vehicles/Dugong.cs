@@ -111,4 +111,21 @@ public sealed partial class MadBeepMod
         new VehicleMount(new Vector3(50, 16, 188), 0),
         new VehicleMount(new Vector3(-50, 16, 188), 0),
     ];
+
+    /// <summary>
+    /// The Dugong's templates: two V16 diesels for the upgraded fit, two V20 diesels fully tuned on the fast propeller for the top one.
+    /// </summary>
+    static VehicleTemplate[] DugongTemplates(VehicleDefinition dugong) =>
+    [
+        Template(dugong, Upgraded,
+        [
+            .. Engine("engine", Components.V16Diesel, LightTune(EngineTier.Heavy)), .. Engine("engine2", Components.V16Diesel, LightTune(EngineTier.Heavy)),
+            .. Tanks(dugong, false), ("armour", Components.ScrapPlates),
+        ]),
+        Template(dugong, Max,
+        [
+            .. Engine("engine", Components.V20Diesel, FullTune(EngineTier.Heavy)), .. Engine("engine2", Components.V20Diesel, FullTune(EngineTier.Heavy)),
+            ("screw", Components.LargeFastScrew), .. Tanks(dugong, true), ("armour", Components.ArmourPlates),
+        ]),
+    ];
 }

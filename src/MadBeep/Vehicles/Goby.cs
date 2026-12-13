@@ -89,4 +89,24 @@ public sealed partial class MadBeepMod
             (new Vector3(5, 1, -18), OnTop("goby", 5, -18), Beside("goby", 1, -18.6f))),
         Armoured("goby", OnTop("goby", 0, -10), Beside("goby", 1, -9.5f), 40),
     ];
+
+    /// <summary>
+    /// The Goby's templates: a four for the upgraded fit, two sixes fully tuned on the fast propeller for the top one; and its foredeck's
+    /// three kits (the turret mount with a crossbow, on the upgraded fit).
+    /// </summary>
+    static VehicleTemplate[] GobyTemplates(VehicleDefinition goby) =>
+    [
+        Template(goby, Upgraded, GobyUpgraded(goby)),
+        Template(goby, Max,
+        [
+            .. Engine("engine", Components.Six, FullTune(EngineTier.Light)), .. Engine("engine2", Components.Six, FullTune(EngineTier.Light)),
+            ("screw", Components.FastScrew), .. Tanks(goby, true), ("armour", Components.ScrapPlates),
+        ]),
+        Template(goby, "transport", [("foredeck", Components.GobyBench)]),
+        Template(goby, "cargo", [("foredeck", Components.GobyTrunk)]),
+        Template(goby, "attack", [.. GobyUpgraded(goby), ("foredeck", Components.GobyTurret), .. Armed("foredeck", Components.MountedCrossbowMk2)]),
+    ];
+
+    static IEnumerable<(string, ComponentDefinition?)> GobyUpgraded(VehicleDefinition goby) =>
+        [.. Engine("engine", Components.InlineFour, LightTune(EngineTier.Light)), .. Tanks(goby, false), ("armour", Components.ScrapPlates)];
 }

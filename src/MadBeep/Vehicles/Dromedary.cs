@@ -143,4 +143,21 @@ public sealed partial class MadBeepMod
 
         return [.. wheels];
     }
+
+    /// <summary>
+    /// The Dromedary's templates: a V16 diesel for the upgraded fit, the V20 diesel fully tuned for the top one.
+    /// </summary>
+    static VehicleTemplate[] DromedaryTemplates(VehicleDefinition dromedary) =>
+    [
+        Template(dromedary, Upgraded,
+        [
+            .. Engine("engine", Components.V16Diesel, LightTune(EngineTier.Heavy)), .. Tanks(dromedary, false), ("suspension", Components.OffRoadSprings),
+            ("tyres", Components.LargeAllTerrainTyres), ("armour", Components.ScrapPlates),
+        ]),
+        Template(dromedary, Max,
+        [
+            .. Engine("engine", Components.V20Diesel, FullTune(EngineTier.Heavy)), .. Tanks(dromedary, true), ("suspension", Components.LongSprings),
+            ("tyres", Components.LargeOffRoadTyres), ("armour", Components.ArmourPlates),
+        ]),
+    ];
 }

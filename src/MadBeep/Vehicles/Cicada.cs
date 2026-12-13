@@ -187,4 +187,22 @@ public sealed partial class MadBeepMod
             new VehicleMount(new Vector3(-34, 3, z), -MathF.PI / 2),
         }),
     ];
+
+    /// <summary>
+    /// The Cicada's templates: a V8 diesel and the tail fins for the upgraded fit; two V10 diesels fully tuned, the side cells and the fins
+    /// for the top one. Its gas lifts a fixed mass: what these weigh comes out of what its deck carries.
+    /// </summary>
+    static VehicleTemplate[] CicadaTemplates(VehicleDefinition cicada) =>
+    [
+        Template(cicada, Upgraded,
+        [
+            .. Engine("engine", Components.V8Diesel, LightTune(EngineTier.Medium)), .. Tanks(cicada, false), ("steering", Components.TailFins),
+            ("armour", Components.ScrapPlates),
+        ]),
+        Template(cicada, Max,
+        [
+            .. Engine("engine", Components.V10Diesel, FullTune(EngineTier.Medium)), .. Engine("engine2", Components.V10Diesel, FullTune(EngineTier.Medium)),
+            .. Tanks(cicada, true), ("gas", Components.SideCells), ("steering", Components.TailFins), ("armour", Components.ArmourPlates),
+        ]),
+    ];
 }

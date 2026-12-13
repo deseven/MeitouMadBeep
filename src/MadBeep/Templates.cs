@@ -1,0 +1,111 @@
+using VehicleFramework.Vehicles;
+
+namespace MadBeep;
+
+/// <summary>
+/// The vehicles' templates (the framework's <see cref="VehicleTemplate"/>: the dev tools spawn a vehicle with one or refit one to it). Every
+/// vehicle with slots has the framework's <c>bare</c> and <c>stock</c>; the line every vehicle with an engine adds is the same by name,
+/// each better than the one before: <see cref="Upgraded"/> (a decent fit: a bigger engine with a light tune, bigger tanks, the rough-ground
+/// running gear, the lightest armour) and <see cref="Max"/> (the base vehicle at its best: the biggest engine its bay takes, fully tuned,
+/// the longest-range tanks and the best running gear and armour). Neither adds an attachment (a bay's kit, a turret): the stock ones stay.
+/// A vehicle's own templates (in its file) are fits for a role, mostly around an attachment with what it needs to carry it.
+/// </summary>
+public sealed partial class MadBeepMod
+{
+    public const string Upgraded = "upgraded", Max = "max";
+
+    /// <summary>
+    /// <paramref name="vehicle"/> with its templates, made of its stock fit.
+    /// </summary>
+    static VehicleDefinition Templated(VehicleDefinition vehicle) => vehicle with
+    {
+        Templates = vehicle.Id switch
+        {
+            RatId => RatTemplates(vehicle),
+            GeepId => GeepTemplates(vehicle),
+            PumaId => PumaTemplates(vehicle),
+            MuleId => MuleTemplates(vehicle),
+            HogId => HogTemplates(vehicle),
+            FoxhoundId => FoxhoundTemplates(vehicle),
+            RickshawId => RickshawTemplates(vehicle),
+            DromedaryId => DromedaryTemplates(vehicle),
+            PelicanId => PelicanTemplates(vehicle),
+            GobyId => GobyTemplates(vehicle),
+            CodId => CodTemplates(vehicle),
+            DogfishId => DogfishTemplates(vehicle),
+            DugongId => DugongTemplates(vehicle),
+            FlyId => FlyTemplates(vehicle),
+            FireflyId => FireflyTemplates(vehicle),
+            CicadaId => CicadaTemplates(vehicle),
+            Mwp1Id => Mwp1Templates(vehicle),
+            _ => [],
+        },
+    };
+
+    /// <summary>
+    /// A template named <paramref name="name"/>: <paramref name="vehicle"/>'s stock fit with <paramref name="changes"/> made in their order,
+    /// each a component in a slot (by its id; a component's own slot by <see cref="SlotDefinition.FittedId"/>), or the slot emptied (null).
+    /// </summary>
+    static VehicleTemplate Template(VehicleDefinition vehicle, string name, IEnumerable<(string Slot, ComponentDefinition? Component)> changes)
+    {
+        var fit = new Dictionary<string, ComponentDefinition>(vehicle.Stocked.Installed);
+        foreach (var (slot, component) in changes)
+        {
+            if (component is not null) fit[slot] = component;
+            else fit.Remove(slot);
+        }
+
+        return new VehicleTemplate(name) { Components = fit };
+    }
+
+    /// <summary>
+    /// <paramref name="engine"/> in <paramref name="slot"/> with <paramref name="upgrades"/> in its own slots, in their order.
+    /// </summary>
+    static IEnumerable<(string, ComponentDefinition?)> Engine(string slot, ComponentDefinition engine, params ComponentDefinition[] upgrades) =>
+        [(slot, engine), .. upgrades.Select((u, i) => (SlotDefinition.FittedId(slot, engine.Slots[i].Id), (ComponentDefinition?)u))];
+
+    /// <summary>
+    /// The light tune of an engine of <paramref name="tier"/> (<see cref="Upgraded"/>'s): better injection, power for nothing.
+    /// </summary>
+    static ComponentDefinition[] LightTune(EngineTier tier) => tier switch
+    {
+        EngineTier.Light => [EngineUpgrades.LightInjection],
+        EngineTier.Medium => [EngineUpgrades.MediumInjection],
+        _ => [EngineUpgrades.HeavyInjection],
+    };
+
+    /// <summary>
+    /// The full tune of an engine of <paramref name="tier"/> (<see cref="Max"/>'s): the most power its slots give with no loss of health (an
+    /// overbore costs some), every boost cooled where it has the room.
+    /// </summary>
+    static ComponentDefinition[] FullTune(EngineTier tier) => tier switch
+    {
+        EngineTier.Light => [EngineUpgrades.LightTurbo, EngineUpgrades.LightInjection],
+        EngineTier.Medium => [EngineUpgrades.MediumTwinTurbo, EngineUpgrades.MediumIntercooler, EngineUpgrades.MediumInjection],
+        _ => [EngineUpgrades.HeavyTwinTurbo, EngineUpgrades.HeavySupercharger, EngineUpgrades.HeavyIntercooler, EngineUpgrades.HeavyInjection],
+    };
+
+    /// <summary>
+    /// Every tank bay of <paramref name="vehicle"/> with its own size's enlarged tank, or long-range one (<paramref name="longRange"/>).
+    /// </summary>
+    static IEnumerable<(string, ComponentDefinition?)> Tanks(VehicleDefinition vehicle, bool longRange) =>
+        vehicle.Slots.Where(s => s.Kind == Components.TankKind).Select(s =>
+        {
+            var size = Enum.GetValues<EngineTier>().First(t => Components.TankSize(t) == (s.Width, s.Height));
+            return (s.Id, (ComponentDefinition?)((size, longRange) switch
+            {
+                (EngineTier.Light, false) => Components.LightEnlargedTank,
+                (EngineTier.Light, true) => Components.LightLongRangeTank,
+                (EngineTier.Medium, false) => Components.MediumEnlargedTank,
+                (EngineTier.Medium, true) => Components.MediumLongRangeTank,
+                (_, false) => Components.HeavyEnlargedTank,
+                _ => Components.HeavyLongRangeTank,
+            }));
+        });
+
+    /// <summary>
+    /// <paramref name="turrets"/> in the mounts of the kit in <paramref name="slot"/>, in their order.
+    /// </summary>
+    static IEnumerable<(string, ComponentDefinition?)> Armed(string slot, params ComponentDefinition[] turrets) =>
+        turrets.Select((t, i) => (SlotDefinition.FittedId(slot, Components.MountId(i)), (ComponentDefinition?)t));
+}
