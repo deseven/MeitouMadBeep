@@ -120,7 +120,7 @@ static partial class Components
     /// </summary>
     static ComponentDefinition Plates(string id, string name, int size, float kg, float share, int value, float harder) => new($"madbeep-armour-{id}")
     {
-        Name = name, Kind = Armour, Width = size, Height = size, Weight = kg, Value = value, Mesh = Plating,
+        Name = name, Kind = Armour, Armour = true, Width = size, Height = size, Weight = kg, Value = value, Mesh = Plating,
         Details = [Detail("Health", Change(1 + share)), .. harder > 0 ? [Detail("Crash tolerance", $"+{harder * 3.6f:0} km/h")] : Array.Empty<ComponentDetail>()],
         Apply = d => d with { Health = d.Health * (1 + share), Crashes = d.Crashes with { BreakSpeed = d.Crashes.BreakSpeed + harder } },
     };
