@@ -1,0 +1,162 @@
+material MadBeepGunsEngineDark
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture basicGate.dds
+            }
+            texture_unit normal
+            {
+                texture basicGate_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepGunsEngineSteel
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture basicGate.dds
+            }
+            texture_unit normal
+            {
+                texture basicGate_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepGunsEngineHose
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture basicGate.dds
+            }
+            texture_unit normal
+            {
+                texture basicGate_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepGunsEngineGreen
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Severe_C_01.dds
+            }
+        }
+    }
+}
+
+material MadBeepGunsEngineChrome
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture basicGate.dds
+            }
+            texture_unit normal
+            {
+                texture basicGate_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepGunsWood
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture ConcretePlates0097_23_M.dds
+            }
+            texture_unit normal
+            {
+                texture ConcretePlates0097_23_M_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepGunsEngineCopper
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture basicGate.dds
+            }
+            texture_unit normal
+            {
+                texture basicGate_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepGunsEnginePlug
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_engine_g64.png
+            }
+        }
+    }
+}
+
+material MadBeepGunsEngineRed
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture redpaintrust.dds
+            }
+            texture_unit normal
+            {
+                texture redpaintrust_n.dds
+            }
+        }
+    }
+}

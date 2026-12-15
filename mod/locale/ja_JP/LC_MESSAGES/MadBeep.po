@@ -51,15 +51,6 @@ msgstr "装甲板キット"
 msgid "Back"
 msgstr "背部"
 
-msgid "Back left gunner"
-msgstr "銃手 背部左"
-
-msgid "Back right gunner"
-msgstr "銃手 背部右"
-
-msgid "Back top gunner"
-msgstr "銃手 背部上"
-
 msgid "Balance recovery"
 msgstr "バランスの回復"
 
@@ -510,20 +501,14 @@ msgstr "大型標準スクリュー"
 msgid "Large tug propeller"
 msgstr "大型タグ用スクリュー"
 
-msgid "Left front gunner"
-msgstr "銃手 左前"
-
 msgid "Left gunner"
 msgstr "銃手 左"
-
-msgid "Left rear gunner"
-msgstr "銃手 左後ろ"
 
 msgid "Left side"
 msgstr "左舷"
 
-msgid "Left top gunner"
-msgstr "銃手 左上"
+msgid "Left arm"
+msgstr "左腕"
 
 msgid "Legs"
 msgstr "脚部"
@@ -747,20 +732,14 @@ msgstr "ライダー"
 msgid "Riders out of reach"
 msgstr "乗員は攻撃されない"
 
-msgid "Right front gunner"
-msgstr "銃手 右前"
-
 msgid "Right gunner"
 msgstr "銃手 右"
-
-msgid "Right rear gunner"
-msgstr "銃手 右後ろ"
 
 msgid "Right side"
 msgstr "右舷"
 
-msgid "Right top gunner"
-msgstr "銃手 右上"
+msgid "Right arm"
+msgstr "右腕"
 
 msgid "Rolling in water"
 msgstr "水中での転がり抵抗"
@@ -936,8 +915,8 @@ msgstr "MWP1用蜘蛛型脚部"
 msgid "MWP1 cargo box"
 msgstr "MWP1用貨物箱"
 
-msgid "MWP1 turret pod"
-msgstr "MWP1用銃塔ポッド"
+msgid "MWP1 weapon arm"
+msgstr "MWP1用武装アーム"
 
 msgid "MWP1: components"
 msgstr "MWP1：部品"
@@ -1145,3 +1124,63 @@ msgstr "ジェットと点火時期を希薄混合気向けに調整したもの
 
 msgid "A tank on the bed that carries 2,000 l of fuel: workers draw from it to refuel other vehicles and pour spare fuel back into it."
 msgstr "荷台に載せた 2,000 L の燃料タンク：作業員はここから燃料を汲んで他の車両に給油し、余った燃料をここへ戻す。"
+
+msgid "Inner gun"
+msgstr "内側武装"
+
+msgid "Outer gun"
+msgstr "外側武装"
+
+msgid "Heavy machine gun"
+msgstr "重機関銃"
+
+msgid "A heavy machine gun: two shots a second for as long as it has rounds, never stopping to reload. Each shot uses a 12.7mm round from the vehicle's ammo store, a can's before a crate's. It needs no electricity."
+msgstr "重機関銃。弾がある限り毎秒二発を撃ち続け、装填で止まることはない。一発ごとに乗り物の弾薬庫から12.7mm弾を一発使う（缶を先に、次に木箱）。電力は不要。"
+
+msgid "Ammo can [12.7mm]"
+msgstr "弾薬缶 [12.7mm]"
+
+msgid "A steel can of 100 heavy machine gun cartridges on a belt, scavenged and hand-loaded. Kept in a vehicle's ammo store, its machine guns use one a shot."
+msgstr "ベルトにつながった重機関銃の弾薬100発入りの鋼鉄の缶。拾い集めて手で詰め直したもの。乗り物の弾薬庫に入れておけば、その機関銃が一発ごとに一つ使う。"
+
+msgid "Ammo crate [12.7mm]"
+msgstr "弾薬箱 [12.7mm]"
+
+msgid "A wooden crate of 1000 heavy machine gun cartridges, scavenged and hand-loaded: ten cans' worth, too heavy to carry far. Kept in a vehicle's ammo store, its machine guns use one a shot."
+msgstr "重機関銃の弾薬1000発入りの木箱。拾い集めて手で詰め直したもの。缶十個分で、遠くまで運ぶには重すぎる。乗り物の弾薬庫に入れておけば、その機関銃が一発ごとに一つ使う。"
+
+msgid "A turret needs a mount of its own: only a gun fits on the arm."
+msgstr "タレットには専用のマウントが必要。腕に載せられるのは銃だけ。"
+
+msgid "Gatling gun"
+msgstr "ガトリング砲"
+
+msgid "A Gatling gun: six barrels an electric drive spins, twenty shots a second once they are up to speed, which takes a moment. Its rifle rounds go through little armor and spray wide: poor against one man, murderous against a crowd. Each shot uses a 7.62mm round from the vehicle's ammo store. It needs electricity."
+msgstr "ガトリング砲。電動機で回す六本の銃身を持ち、回転が上がれば毎秒二十発を撃つが、そこまで少し時間がかかる。小銃弾なので装甲はほとんど貫けず、ばらつきも大きい。一人相手には頼りないが、群れには壊滅的。一発ごとに乗り物の弾薬庫から7.62mm弾を一発使う。電力が必要。"
+
+msgid "Ammo can [7.62mm]"
+msgstr "弾薬缶 [7.62mm]"
+
+msgid "A steel can of 500 rifle cartridges linked into a belt, scavenged and hand-loaded. Kept in a vehicle's ammo store, its Gatling guns use one a shot: a can lasts one of them 25 seconds of fire."
+msgstr "ベルトにつながった小銃弾500発入りの鋼鉄の缶。拾い集めて手で詰め直したもの。乗り物の弾薬庫に入れておけば、そのガトリング砲が一発ごとに一つ使う。缶一つでガトリング砲一門が25秒撃ち続けられる。"
+
+msgid "Ammo crate [7.62mm]"
+msgstr "弾薬箱 [7.62mm]"
+
+msgid "A wooden crate of 3000 rifle cartridges in linked belts, scavenged and hand-loaded: six cans' worth, too heavy to carry far. Kept in a vehicle's ammo store, its Gatling guns use one a shot."
+msgstr "ベルトにつながった小銃弾3000発入りの木箱。拾い集めて手で詰め直したもの。缶六個分で、遠くまで運ぶには重すぎる。乗り物の弾薬庫に入れておけば、そのガトリング砲が一発ごとに一つ使う。"
+
+msgid "MWP1 rocket launcher"
+msgstr "MWP1用ロケットランチャー"
+
+msgid "A turntable on the back with a box of twenty rocket tubes, worked by the pilot: it lobs its rockets into crowds 30 to 150 m off, all twenty in a ripple, and only at three enemies or more with no friends near them. Then it reloads a tube every 2 seconds from the 80mm rockets in the vehicle's ammo store. It needs a little electricity."
+msgstr "背中に載せた旋回台と二十本のロケット発射筒の箱で、操縦士が扱う。30〜150m先の群れに向けてロケットを山なりに二十発続けて撃ち込むが、撃つのは敵が三人以上いて、近くに味方がいないときだけ。その後は乗り物の弾薬庫の80mmロケットで2秒に一本ずつ発射筒を装填し直す。少し電力が必要。"
+
+msgid "Rocket launcher"
+msgstr "ロケットランチャー"
+
+msgid "Rocket crate [80mm]"
+msgstr "ロケット箱 [80mm]"
+
+msgid "A long wooden crate of ten short-range 80mm rockets in racks, scavenged and refilled by hand: too heavy to carry far. Kept in a vehicle's ammo store, its rocket launcher loads one a tube."
+msgstr "短射程の80mmロケット十発を架台に収めた細長い木箱。拾い集めて手で詰め直したもの。遠くまで運ぶには重すぎる。乗り物の弾薬庫に入れておけば、そのロケットランチャーが発射筒一本ごとに一発装填する。"

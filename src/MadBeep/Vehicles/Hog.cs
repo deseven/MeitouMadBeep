@@ -134,8 +134,8 @@ public sealed partial class MadBeepMod
                         {
                             Clip = Poses.Sit, Name = benchNames[i], Side = x < 0 ? -1 : 1, Secured = false, Yaw = MathF.PI,
                         }),
-                        Gunner("Right gunner", new Vector3(-4.5f, floor + 8.3f, -25.5f), floor, -MathF.PI / 2) with { Yaw = -MathF.PI / 2, Side = -1 },
-                        Gunner("Left gunner", new Vector3(4.5f, floor + 8.3f, -25.5f), floor, MathF.PI / 2) with { Yaw = MathF.PI / 2, Side = 1 },
+                        Gunner("Right gunner", new Vector3(-4.5f, floor + 8.3f, -25.5f), floor, -MathF.PI / 2, s => s with { Yaw = -MathF.PI / 2, Side = -1 }),
+                        Gunner("Left gunner", new Vector3(4.5f, floor + 8.3f, -25.5f), floor, MathF.PI / 2, s => s with { Yaw = MathF.PI / 2, Side = 1 }),
                     ])),
             },
         ];

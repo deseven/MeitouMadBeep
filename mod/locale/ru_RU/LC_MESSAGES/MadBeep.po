@@ -51,15 +51,6 @@ msgstr "Комплект бронелистов"
 msgid "Back"
 msgstr "Спина"
 
-msgid "Back left gunner"
-msgstr "Стрелок на спине слева"
-
-msgid "Back right gunner"
-msgstr "Стрелок на спине справа"
-
-msgid "Back top gunner"
-msgstr "Стрелок на спине сверху"
-
 msgid "Balance recovery"
 msgstr "Восстановление равновесия"
 
@@ -510,20 +501,14 @@ msgstr "Большой штатный винт"
 msgid "Large tug propeller"
 msgstr "Большой буксирный винт"
 
-msgid "Left front gunner"
-msgstr "Стрелок слева спереди"
-
 msgid "Left gunner"
 msgstr "Стрелок слева"
-
-msgid "Left rear gunner"
-msgstr "Стрелок слева сзади"
 
 msgid "Left side"
 msgstr "Левый борт"
 
-msgid "Left top gunner"
-msgstr "Стрелок слева сверху"
+msgid "Left arm"
+msgstr "Левая рука"
 
 msgid "Legs"
 msgstr "Ноги"
@@ -747,20 +732,14 @@ msgstr "Ездок"
 msgid "Riders out of reach"
 msgstr "Седоки недосягаемы"
 
-msgid "Right front gunner"
-msgstr "Стрелок справа спереди"
-
 msgid "Right gunner"
 msgstr "Стрелок справа"
-
-msgid "Right rear gunner"
-msgstr "Стрелок справа сзади"
 
 msgid "Right side"
 msgstr "Правый борт"
 
-msgid "Right top gunner"
-msgstr "Стрелок справа сверху"
+msgid "Right arm"
+msgstr "Правая рука"
 
 msgid "Rolling in water"
 msgstr "Качение в воде"
@@ -936,8 +915,8 @@ msgstr "Паучьи ноги MWP1"
 msgid "MWP1 cargo box"
 msgstr "Грузовой ящик MWP1"
 
-msgid "MWP1 turret pod"
-msgstr "Орудийная капсула MWP1"
+msgid "MWP1 weapon arm"
+msgstr "Оружейная рука MWP1"
 
 msgid "MWP1: components"
 msgstr "MWP1: детали"
@@ -1145,3 +1124,63 @@ msgstr "Жиклёры и зажигание под бедную смесь: г�
 
 msgid "A tank on the bed that carries 2,000 l of fuel: workers draw from it to refuel other vehicles and pour spare fuel back into it."
 msgstr "Цистерна на раме на 2000 л топлива: рабочие берут из неё топливо для заправки других машин и сливают в неё лишнее."
+
+msgid "Inner gun"
+msgstr "Внутреннее оружие"
+
+msgid "Outer gun"
+msgstr "Внешнее оружие"
+
+msgid "Heavy machine gun"
+msgstr "Крупнокалиберный пулемёт"
+
+msgid "A heavy machine gun: two shots a second for as long as it has rounds, never stopping to reload. Each shot uses a 12.7mm round from the vehicle's ammo store, a can's before a crate's. It needs no electricity."
+msgstr "Крупнокалиберный пулемёт: два выстрела в секунду, пока есть патроны, без остановок на перезарядку. Каждый выстрел тратит патрон 12,7 мм из боеукладки машины, сначала из цинков, потом из ящиков. Электричество не нужно."
+
+msgid "Ammo can [12.7mm]"
+msgstr "Цинк патронов [12,7мм]"
+
+msgid "A steel can of 100 heavy machine gun cartridges on a belt, scavenged and hand-loaded. Kept in a vehicle's ammo store, its machine guns use one a shot."
+msgstr "Стальной цинк на 100 патронов для крупнокалиберного пулемёта в ленте, собранных где придётся и снаряжённых вручную. Если он лежит в боеукладке машины, её пулемёты тратят по одному на выстрел."
+
+msgid "Ammo crate [12.7mm]"
+msgstr "Ящик патронов [12,7мм]"
+
+msgid "A wooden crate of 1000 heavy machine gun cartridges, scavenged and hand-loaded: ten cans' worth, too heavy to carry far. Kept in a vehicle's ammo store, its machine guns use one a shot."
+msgstr "Деревянный ящик на 1000 патронов для крупнокалиберного пулемёта, собранных где придётся и снаряжённых вручную: десять цинков, слишком тяжёл, чтобы нести его далеко. Если он лежит в боеукладке машины, её пулемёты тратят по одному на выстрел."
+
+msgid "A turret needs a mount of its own: only a gun fits on the arm."
+msgstr "Турели нужно своё крепление: на руку ставится только огнестрельное оружие."
+
+msgid "Gatling gun"
+msgstr "Пулемёт Гатлинга"
+
+msgid "A Gatling gun: six barrels an electric drive spins, twenty shots a second once they are up to speed, which takes a moment. Its rifle rounds go through little armor and spray wide: poor against one man, murderous against a crowd. Each shot uses a 7.62mm round from the vehicle's ammo store. It needs electricity."
+msgstr "Пулемёт Гатлинга: шесть стволов, которые вращает электромотор, двадцать выстрелов в секунду, когда они раскрутятся, а на это нужно время. Винтовочные патроны почти не пробивают броню и сильно разлетаются: слаб против одного, сокрушителен против толпы. Каждый выстрел тратит патрон 7,62 мм из боеукладки машины. Нужно электричество."
+
+msgid "Ammo can [7.62mm]"
+msgstr "Цинк патронов [7,62мм]"
+
+msgid "A steel can of 500 rifle cartridges linked into a belt, scavenged and hand-loaded. Kept in a vehicle's ammo store, its Gatling guns use one a shot: a can lasts one of them 25 seconds of fire."
+msgstr "Стальной цинк на 500 винтовочных патронов в звеньевой ленте, собранных где придётся и снаряжённых вручную. Если он лежит в боеукладке машины, её пулемёты Гатлинга тратят по одному на выстрел: одному из них цинка хватает на 25 секунд огня."
+
+msgid "Ammo crate [7.62mm]"
+msgstr "Ящик патронов [7,62мм]"
+
+msgid "A wooden crate of 3000 rifle cartridges in linked belts, scavenged and hand-loaded: six cans' worth, too heavy to carry far. Kept in a vehicle's ammo store, its Gatling guns use one a shot."
+msgstr "Деревянный ящик на 3000 винтовочных патронов в звеньевых лентах, собранных где придётся и снаряжённых вручную: шесть цинков, слишком тяжёл, чтобы нести его далеко. Если он лежит в боеукладке машины, её пулемёты Гатлинга тратят по одному на выстрел."
+
+msgid "MWP1 rocket launcher"
+msgstr "Ракетная установка MWP1"
+
+msgid "A turntable on the back with a box of twenty rocket tubes, worked by the pilot: it lobs its rockets into crowds 30 to 150 m off, all twenty in a ripple, and only at three enemies or more with no friends near them. Then it reloads a tube every 2 seconds from the 80mm rockets in the vehicle's ammo store. It needs a little electricity."
+msgstr "Поворотный стол на спине с пакетом из двадцати ракетных труб, им управляет пилот: забрасывает ракеты по дуге в толпу в 30–150 м, все двадцать подряд, и только если врагов трое или больше, а своих рядом нет. Потом каждые 2 секунды перезаряжает по трубе 80-мм ракетами из боеукладки машины. Нужно немного электричества."
+
+msgid "Rocket launcher"
+msgstr "Ракетная установка"
+
+msgid "Rocket crate [80mm]"
+msgstr "Ящик ракет [80мм]"
+
+msgid "A long wooden crate of ten short-range 80mm rockets in racks, scavenged and refilled by hand: too heavy to carry far. Kept in a vehicle's ammo store, its rocket launcher loads one a tube."
+msgstr "Длинный деревянный ящик с десятью 80-мм ракетами малой дальности на ложементах, собранными где придётся и снаряжёнными вручную: слишком тяжёл, чтобы нести его далеко. Если он лежит в боеукладке машины, её ракетная установка заряжает по одной в трубу."

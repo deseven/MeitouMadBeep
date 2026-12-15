@@ -28,10 +28,11 @@ public class SeatDump
             foreach (var (name, installed) in variants)
             {
                 var d = v.WithInstalled(installed);
-                var seats = d.Seats.Where(s => !s.Walks).Select(s => new
+                var seats = d.Seats.Index().Where(s => !s.Item.Walks).Select(p => p.Item is var s ? new
                 {
-                    s.Name, x = s.Position.X, y = s.Position.Y, z = s.Position.Z, s.Clip, yaw = s.Yaw, pitch = s.Pitch, turret = s.Turret is not null,
-                }).ToList();
+                    s.Name, x = s.Position.X, y = s.Position.Y, z = s.Position.Z, s.Clip, yaw = s.Yaw, pitch = s.Pitch,
+                    turret = d.Stations.Any(st => st.Seat == p.Index && st.Weapons.Count > 0),
+                } : null).ToList();
                 if (seats.Count == 0 || !seen.Add(v.Id + JsonSerializer.Serialize(seats)))
                     continue;
                 layouts.Add(new

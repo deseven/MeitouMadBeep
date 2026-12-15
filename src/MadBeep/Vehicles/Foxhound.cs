@@ -132,7 +132,7 @@ public sealed partial class MadBeepMod
                         [new SeatDefinition(new Vector3(-7, -5.4f, -6)) { Clip = Poses.SitLow, Name = "Passenger", Side = -1, Secured = false, Exit = exit }]),
                     // The turret's foot on the pedestal's ring behind the bench, its gunner's feet on the tub's floor (y -3.4).
                     (Components.GunSidecar, [chassis, new("madbeep_foxhound_gun.mesh")],
-                        [Gunner("Gunner", new Vector3(-7, 4.9f, -5.5f), -3.4f, 0) with { Side = -1, Secured = false, Exit = exit }]),
+                        [Gunner("Gunner", new Vector3(-7, 4.9f, -5.5f), -3.4f, 0, s => s with { Side = -1, Secured = false, Exit = exit })]),
                     (Components.CargoSidecar, [chassis, new("madbeep_foxhound_cargo.mesh")], null)),
                 Fit = (d, _) => Sidecar(d),
             },

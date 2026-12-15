@@ -51,15 +51,6 @@ msgstr "Kit di piastre corazzate"
 msgid "Back"
 msgstr "Schiena"
 
-msgid "Back left gunner"
-msgstr "Artigliere schiena sinistra"
-
-msgid "Back right gunner"
-msgstr "Artigliere schiena destra"
-
-msgid "Back top gunner"
-msgstr "Artigliere schiena alto"
-
 msgid "Balance recovery"
 msgstr "Recupero dell'equilibrio"
 
@@ -510,20 +501,14 @@ msgstr "Elica di serie grande"
 msgid "Large tug propeller"
 msgstr "Elica da rimorchiatore grande"
 
-msgid "Left front gunner"
-msgstr "Artigliere sinistra davanti"
-
 msgid "Left gunner"
 msgstr "Artigliere sinistra"
-
-msgid "Left rear gunner"
-msgstr "Artigliere sinistra dietro"
 
 msgid "Left side"
 msgstr "Lato sinistro"
 
-msgid "Left top gunner"
-msgstr "Artigliere sinistra alto"
+msgid "Left arm"
+msgstr "Braccio sinistro"
 
 msgid "Legs"
 msgstr "Gambe"
@@ -747,20 +732,14 @@ msgstr "Pilota"
 msgid "Riders out of reach"
 msgstr "Passeggeri protetti"
 
-msgid "Right front gunner"
-msgstr "Artigliere destra davanti"
-
 msgid "Right gunner"
 msgstr "Artigliere destra"
-
-msgid "Right rear gunner"
-msgstr "Artigliere destra dietro"
 
 msgid "Right side"
 msgstr "Lato destro"
 
-msgid "Right top gunner"
-msgstr "Artigliere destra alto"
+msgid "Right arm"
+msgstr "Braccio destro"
 
 msgid "Rolling in water"
 msgstr "Rotolamento in acqua"
@@ -936,8 +915,8 @@ msgstr "Zampe da ragno dell'MWP1"
 msgid "MWP1 cargo box"
 msgstr "Cassa da carico dell'MWP1"
 
-msgid "MWP1 turret pod"
-msgstr "Capsula di torrette dell'MWP1"
+msgid "MWP1 weapon arm"
+msgstr "Braccio armato dell'MWP1"
 
 msgid "MWP1: components"
 msgstr "MWP1: componenti"
@@ -1145,3 +1124,63 @@ msgstr "Getti e anticipo regolati per una miscela magra: molto meno carburante, 
 
 msgid "A tank on the bed that carries 2,000 l of fuel: workers draw from it to refuel other vehicles and pour spare fuel back into it."
 msgstr "Un serbatoio sul cassone che trasporta 2.000 l di carburante: i lavoratori ne prelevano per rifornire altri veicoli e vi riversano il carburante in avanzo."
+
+msgid "Inner gun"
+msgstr "Arma interna"
+
+msgid "Outer gun"
+msgstr "Arma esterna"
+
+msgid "Heavy machine gun"
+msgstr "Mitragliatrice pesante"
+
+msgid "A heavy machine gun: two shots a second for as long as it has rounds, never stopping to reload. Each shot uses a 12.7mm round from the vehicle's ammo store, a can's before a crate's. It needs no electricity."
+msgstr "Una mitragliatrice pesante: due colpi al secondo finché ha munizioni, senza mai fermarsi a ricaricare. Ogni colpo consuma una cartuccia da 12,7 mm dal deposito munizioni del veicolo, prima dalle scatole e poi dalle casse. Non ha bisogno di elettricità."
+
+msgid "Ammo can [12.7mm]"
+msgstr "Scatola di munizioni [12,7mm]"
+
+msgid "A steel can of 100 heavy machine gun cartridges on a belt, scavenged and hand-loaded. Kept in a vehicle's ammo store, its machine guns use one a shot."
+msgstr "Una scatola d'acciaio con 100 cartucce per mitragliatrice pesante in nastro, recuperate e ricaricate a mano. Tenuta nel deposito munizioni di un veicolo, le sue mitragliatrici ne consumano una per colpo."
+
+msgid "Ammo crate [12.7mm]"
+msgstr "Cassa di munizioni [12,7mm]"
+
+msgid "A wooden crate of 1000 heavy machine gun cartridges, scavenged and hand-loaded: ten cans' worth, too heavy to carry far. Kept in a vehicle's ammo store, its machine guns use one a shot."
+msgstr "Una cassa di legno con 1000 cartucce per mitragliatrice pesante, recuperate e ricaricate a mano: quanto dieci scatole, troppo pesante da portare lontano. Tenuta nel deposito munizioni di un veicolo, le sue mitragliatrici ne consumano una per colpo."
+
+msgid "A turret needs a mount of its own: only a gun fits on the arm."
+msgstr "Una torretta ha bisogno di un supporto tutto suo: sul braccio va solo un'arma da fuoco."
+
+msgid "Gatling gun"
+msgstr "Mitragliatrice Gatling"
+
+msgid "A Gatling gun: six barrels an electric drive spins, twenty shots a second once they are up to speed, which takes a moment. Its rifle rounds go through little armor and spray wide: poor against one man, murderous against a crowd. Each shot uses a 7.62mm round from the vehicle's ammo store. It needs electricity."
+msgstr "Una mitragliatrice Gatling: sei canne fatte girare da un motore elettrico, venti colpi al secondo una volta a regime, il che richiede un momento. Le sue cartucce da fucile passano poca armatura e si disperdono molto: debole contro un uomo solo, micidiale contro una folla. Ogni colpo consuma una cartuccia da 7,62 mm dal deposito munizioni del veicolo. Ha bisogno di elettricità."
+
+msgid "Ammo can [7.62mm]"
+msgstr "Scatola di munizioni [7,62mm]"
+
+msgid "A steel can of 500 rifle cartridges linked into a belt, scavenged and hand-loaded. Kept in a vehicle's ammo store, its Gatling guns use one a shot: a can lasts one of them 25 seconds of fire."
+msgstr "Una scatola d'acciaio con 500 cartucce da fucile in nastro a maglie, recuperate e ricaricate a mano. Tenuta nel deposito munizioni di un veicolo, le sue mitragliatrici Gatling ne consumano una per colpo: una scatola dura a una di esse 25 secondi di fuoco."
+
+msgid "Ammo crate [7.62mm]"
+msgstr "Cassa di munizioni [7,62mm]"
+
+msgid "A wooden crate of 3000 rifle cartridges in linked belts, scavenged and hand-loaded: six cans' worth, too heavy to carry far. Kept in a vehicle's ammo store, its Gatling guns use one a shot."
+msgstr "Una cassa di legno con 3000 cartucce da fucile in nastri a maglie, recuperate e ricaricate a mano: quanto sei scatole, troppo pesante da portare lontano. Tenuta nel deposito munizioni di un veicolo, le sue mitragliatrici Gatling ne consumano una per colpo."
+
+msgid "MWP1 rocket launcher"
+msgstr "Lanciarazzi dell'MWP1"
+
+msgid "A turntable on the back with a box of twenty rocket tubes, worked by the pilot: it lobs its rockets into crowds 30 to 150 m off, all twenty in a ripple, and only at three enemies or more with no friends near them. Then it reloads a tube every 2 seconds from the 80mm rockets in the vehicle's ammo store. It needs a little electricity."
+msgstr "Una piattaforma girevole sulla schiena con un blocco di venti tubi lanciarazzi, manovrata dal pilota: lancia i suoi razzi a parabola contro folle tra 30 e 150 m, tutti e venti di fila, e solo contro tre nemici o più senza amici vicino. Poi ricarica un tubo ogni 2 secondi con i razzi da 80 mm del deposito munizioni del veicolo. Ha bisogno di un po' di elettricità."
+
+msgid "Rocket launcher"
+msgstr "Lanciarazzi"
+
+msgid "Rocket crate [80mm]"
+msgstr "Cassa di razzi [80mm]"
+
+msgid "A long wooden crate of ten short-range 80mm rockets in racks, scavenged and refilled by hand: too heavy to carry far. Kept in a vehicle's ammo store, its rocket launcher loads one a tube."
+msgstr "Una lunga cassa di legno con dieci razzi da 80 mm a corto raggio nei loro supporti, recuperati e ricaricati a mano: troppo pesante da portare lontano. Tenuta nel deposito munizioni di un veicolo, il suo lanciarazzi ne carica uno per tubo."

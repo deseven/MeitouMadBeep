@@ -261,6 +261,16 @@ static partial class Components
         };
 
     /// <summary>
+    /// How a set of legs has the MWP1's weapon arms (<see cref="Mwp1Arm"/>) held (<see cref="ArmHold"/>), by its id: a narrow set lets
+    /// them hang close to the body, a wide one holds them out over its knees. Each the least that keeps the arm clear of that set's legs
+    /// standing and stepping over its whole arc (Mwp1ArmTests holds it, and that every set of legs is here).
+    /// </summary>
+    internal static readonly Dictionary<string, ArmHold> Mwp1ArmHeld = new()
+    {
+        [ForwardLegs.Id] = new(15, 15), [ReverseLegs.Id] = new(15, 15), [QuadLegs.Id] = new(15, 15), [SpiderLegs.Id] = new(90, 18, Out: 35, In: 10),
+    };
+
+    /// <summary>
     /// What a set of legs makes of the walker its chassis has on it (the chassis' slot calls this once it has put the legs on:
     /// a component's own function runs before its slot's, when there is no walker yet).
     /// </summary>
@@ -398,3 +408,10 @@ static partial class Components
             Apply = d => d with { Wheels = [.. d.Wheels.Select(w => w with { Travel = w.Travel * travel, Frequency = frequency ?? w.Frequency })] },
         };
 }
+
+/// <summary>
+/// How a set of legs holds the MWP1's weapon arms: how far out from the body the upper arm is raised at the shoulder (degrees from hanging
+/// straight down), how long it is from the shoulder to the elbow (units), and how far the forearm then points down, out to its own side
+/// and in across the front at most (degrees).
+/// </summary>
+internal readonly record struct ArmHold(float Raise, float Length, float Down = 75, float Out = 85, float In = 28);

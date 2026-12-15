@@ -123,11 +123,8 @@ public sealed partial class MadBeepMod
             Name = name, Kind = Components.Pylon, Width = 6, Height = 8, Point = OnTop("firefly", side * 12, 3), Box = Beside("firefly", side, side > 0 ? -15 : -6),
             Adapt = Fitted((Components.DoorGun, [new(mesh)],
             [
-                new SeatDefinition(new Vector3(side * 9, -8, 1.5f))
-                {
-                    Name = gunner, Side = side, Secured = false,
-                    Turret = Mount(new Vector3(side * 19, -8, 3), side * MathF.PI / 2),
-                },
+                Manning(new SeatDefinition(new Vector3(side * 9, -8, 1.5f)) { Name = gunner, Side = side, Secured = false },
+                    new Vector3(side * 19, -8, 3), side * MathF.PI / 2),
             ])),
         };
 

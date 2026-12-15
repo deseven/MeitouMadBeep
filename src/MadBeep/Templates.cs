@@ -104,7 +104,7 @@ public sealed partial class MadBeepMod
         });
 
     /// <summary>
-    /// <paramref name="turrets"/> in the mounts of the kit in <paramref name="slot"/>, in their order.
+    /// <paramref name="turrets"/> in the mounts of the kit (or the MWP1's arm) in <paramref name="slot"/>, in their order.
     /// </summary>
     static IEnumerable<(string, ComponentDefinition?)> Armed(string slot, params ComponentDefinition[] turrets) =>
         turrets.Select((t, i) => (SlotDefinition.FittedId(slot, Components.MountId(i)), (ComponentDefinition?)t));

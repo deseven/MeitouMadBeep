@@ -7,12 +7,28 @@ namespace MadBeep;
 /// <summary>
 /// What goes into a vehicle's bay, on its frame or its deck: seats, storage and turret mounts. The item says what it is (its weight, how
 /// many seats and mounts, its storage); where its seats and turrets are on a vehicle, what they are called and what it looks like
-/// there are that vehicle's slot's. The seats given here are only places round the mount for a slot that says nothing.
+/// there are that vehicle's slot's. The seats given here are only places round the mount for a slot that says nothing. A turret mount is
+/// a slot of the kit's own (<see cref="Mounts"/>) and a station of its own (<see cref="Mount"/>), worked by its gunner's seat. Whatever has
+/// mounts brings room to the vehicle's ammo store (the framework's <see cref="ComponentDefinition.AmmoStore"/>), where its guns take their
+/// rounds from: room for a crate of rounds (4 by 4) at least, more where it has more guns or more room (<see cref="AmmoFor"/>).
 /// </summary>
 static partial class Components
 {
     // Before the kits below, which are made with them (the fields of the type are set in this order).
     static readonly string[] MountNames = ["Turret mount 1", "Turret mount 2", "Turret mount 3"];
+
+    /// <summary>
+    /// The ammo store a kit with <paramref name="turrets"/> mounts brings (none without): a crate's room (4 by 4) for one, a crate and four
+    /// cans (8 by 4) for one on a truck's bed or a boat's bow (<paramref name="roomy"/>), two crates and four cans (8 by 6) for two, four
+    /// crates (8 by 8) for three. A crate of 1000 rounds lasts a gun some 8 minutes of fire.
+    /// </summary>
+    static AmmoStoreDefinition? AmmoFor(int turrets, bool roomy = false) => turrets switch
+    {
+        0 => null,
+        1 => roomy ? new AmmoStoreDefinition(8, 4) : new AmmoStoreDefinition(4, 4),
+        2 => new AmmoStoreDefinition(8, 6),
+        _ => new AmmoStoreDefinition(8, 8),
+    };
 
     // Storage: a vehicle's own is a 5 by 5 glovebox where every item takes a cell; a storage component replaces it with what its body
     // would really hold, in grids of at most 20 by 20 (a bigger one fills the screen), several where it holds more.
@@ -35,10 +51,10 @@ static partial class Components
     public static readonly ComponentDefinition
         PumaBenches = Kit(Bay, "benches", "Puma bench seats", 10, 8, 80, 800, Materials, seats: 4),
         PumaRacks = Kit(Bay, "racks", "Puma cargo racks", 10, 8, 100, 900, Bars, storage: new InventoryDefinition(20, 20)),
-        PumaGunTub = Kit(Bay, "guntub", "Puma gun pedestal", 10, 8, 90, 3000, Plating, turrets: 1),
+        PumaGunTub = Kit(Bay, "guntub", "Puma gun pedestal", 10, 8, 90, 3000, Plating, turrets: 1, roomy: true),
         CodBenches = Kit(Bay, "cod-benches", "Cod thwarts", 10, 8, 80, 800, Materials, seats: 4),
         CodRacks = Kit(Bay, "cod-racks", "Cod cargo net", 10, 8, 100, 900, Bars, storage: new InventoryDefinition(20, 20)),
-        CodGunTub = Kit(Bay, "cod-guntub", "Cod gun pedestal", 10, 8, 90, 3000, Plating, turrets: 1);
+        CodGunTub = Kit(Bay, "cod-guntub", "Cod gun pedestal", 10, 8, 90, 3000, Plating, turrets: 1, roomy: true);
 
     /// <summary>
     /// A motorcycle's sidecars, 8 by 6 cells, each on a chassis with a third wheel: a tub for a passenger, an armoured tub with a
@@ -105,43 +121,97 @@ static partial class Components
         LashedCargo = Kit(Hold, "cargo", "Firefly cargo net", 8, 8, 450, 1200, Chest, storage: new InventoryDefinition(15, 15));
 
     /// <summary>
-    /// What hangs on a walker's shoulder or back, 10 by 10 cells: a closed turret pod, its three gunners inside, or a cargo box.
+    /// What hangs on a walker's shoulder or back, 10 by 10 cells: a cargo box, or on a shoulder a weapon arm (<see cref="Mwp1Arm"/>).
     /// </summary>
     public static readonly ComponentDefinition
-        Mwp1TurretPod = Kit(Pod, "turrets", "MWP1 turret pod", 10, 10, 1400, 9000, "madbeep_mwp1_turrets.mesh", turrets: 3, held: true),
         Mwp1CargoPod = Kit(Pod, "cargo", "MWP1 cargo box", 10, 10, 300, 1500, "madbeep_mwp1_cargo.mesh", storage: new InventoryDefinition(20, 20) { Count = 2 });
+
+    static readonly string[] ArmGunNames = ["Inner gun", "Outer gun"];
+
+    const string ArmRefusesText = "A turret needs a mount of its own: only a gun fits on the arm.";
+
+    /// <summary>
+    /// The MWP1 arm's shoulder (its hinge's middle, the hinge along the body) from its slot's mount, its upper arm's length from there to
+    /// the elbow as the stock legs hold it, and how far under the elbow the pod's trunnions stand (units): before the arm, which is made of
+    /// them.
+    /// </summary>
+    internal static readonly Vector3 Mwp1ArmShoulder = new(4.5f, 8, 3);
+    internal const float Mwp1ArmLength = 15, Mwp1ArmTrunnion = 9;
+
+    /// <summary>
+    /// The MWP1's weapon arm (art/build_mwp1.py's ARM_* has these numbers), as it hangs on the left shoulder (the slot mirrors it on the
+    /// right and holds it out as far as the legs fitted ask, <see cref="Mwp1ArmHeld"/>). A bulky armoured shoulder on the torso's upper flank
+    /// with a hinge along the body, a thick upper arm from it down to the elbow that does not move as it aims (held out as the legs ask),
+    /// and at the elbow a plain turret (the framework's carriage): the forearm turns under the elbow on its ring and tilts in a yoke's
+    /// trunnions under it, a level gun pod 0.97 m wide, 1.1 m tall and 2.6 m long out beside them, carried near its back, with its two
+    /// guns side by side in its front, their barrels out through it, and their magazine along its outer side: its own two slots, each taking
+    /// a gun (not one of the game's turrets, which stand only on a mount of their own). The pilot aims it (the driver's station) and its
+    /// guns take their rounds from the vehicle's ammo store, to which the arm brings four crates' room (8 by 8, the most of any part); with
+    /// no gun in it, it does nothing. It points from 75 degrees down to 60 up, 85 out to its own side and 28 across the front (the two arms'
+    /// arcs overlap ahead), never behind it, as far as the legs let it. Its limits keep it clear of the torso, its armour, the other pods
+    /// and the legs standing and stepping, and the pod of its own upper arm and elbow (Mwp1ArmTests). Brisk as an arm, 2 rad/s. Weighed as
+    /// 1.2 t: the pod's welded plate round its guns and ammunition, the armoured upper arm and the shoulder.
+    /// </summary>
+    public static readonly ComponentDefinition Mwp1Arm = Kit(Pod, "arm", "MWP1 weapon arm", 10, 10, 1200, 6000, "madbeep_mwp1_arm.mesh") with
+    {
+        AmmoStore = new AmmoStoreDefinition(8, 8),
+        Slots =
+        [
+            .. ArmGunNames.Select((name, i) => new SlotDefinition(MountId(i))
+            {
+                Name = name, Kind = Turret, Width = TurretWidth, Height = TurretHeight,
+                Refuses = gun => gun.Weapon is { Building: not null } ? ArmRefusesText : null,
+            }),
+        ],
+        Weapons =
+        [
+            new WeaponStationDefinition("arm", Vector3.Zero, 0)
+            {
+                Operator = WeaponOperator.Driver,
+                Carriage = new CarriageDefinition
+                {
+                    Pivot = Mwp1ArmShoulder - new Vector3(0, Mwp1ArmLength, 0), Elbow = new Vector3(0, -Mwp1ArmTrunnion, 0),
+                    Left = 28 * MathF.PI / 180, Right = 85 * MathF.PI / 180, Down = 75 * MathF.PI / 180, Up = 60 * MathF.PI / 180, TurnRate = 2,
+                    Turning = [new VehiclePart("madbeep_mwp1_yoke_left.mesh")],
+                    Tilting = [new VehiclePart("madbeep_mwp1_forearm_left.mesh")],
+                },
+                // The guns side by side in the pod's front half, their trunnions 1.3 m ahead of the pod's: the receivers inside, the
+                // barrels out through its front.
+                Places = [new WeaponPlace(new Vector3(7.3f, 0, 13)) { Slot = MountId(0) }, new WeaponPlace(new Vector3(12, 0, 13)) { Slot = MountId(1) }],
+            },
+        ],
+    };
 
     static ComponentDefinition[] Attachments =>
     [
         RatBench, RatTrunk, RatTurret, GobyBench, GobyTrunk, GobyTurret, PumaBenches, PumaRacks, PumaGunTub, CodBenches, CodRacks, CodGunTub,
         PassengerSidecar, GunSidecar, CargoSidecar, PassengerSeat, CargoBox,
         CoveredBed, PassengerBox, GunPlatform, MuleTanker, TroopCabin, GunDeck, CrewCabin, DeckCargo, TripleGunDeck, DeckBenches, TwinGunDeck, DoorGun,
-        LashedCargo, Mwp1TurretPod, Mwp1CargoPod,
+        LashedCargo, Mwp1CargoPod, Mwp1Arm,
     ];
 
     /// <summary>
     /// An attachment of <paramref name="kind"/> with <paramref name="seats"/> seats and then <paramref name="turrets"/> turret
     /// mounts (its own slots, empty until a turret is installed) with their gunners' seats (<paramref name="held"/>: their riders
-    /// held in), in two files back from the mount.
+    /// held in), in two files back from the mount, and their ammo store (<see cref="AmmoFor"/>, <paramref name="roomy"/>).
     /// </summary>
     static ComponentDefinition Kit(string kind, string id, string name, int width, int height, float kg, int value, string mesh, int seats = 0,
-        int turrets = 0, bool held = false, InventoryDefinition? storage = null) => new($"madbeep-{kind}-{id}")
+        int turrets = 0, bool held = false, InventoryDefinition? storage = null, bool roomy = false) => new($"madbeep-{kind}-{id}")
     {
         Name = name, Kind = kind, Width = width, Height = height, Weight = kg, Value = value, Mesh = mesh, Inventory = storage,
+        AmmoStore = AmmoFor(turrets, roomy),
         Details = held ? [Detail("Riders out of reach")] : [],
         Slots = Mounts(turrets),
         Seats =
         [
             .. Enumerable.Range(0, seats + turrets).Select(i =>
             {
-                var at = new Vector3(i % 2 == 0 ? -4 : 4, 0, -8 * (i / 2));
-                var seat = new SeatDefinition(at)
-                {
-                    Secured = held, Side = at.X < 0 ? -1 : 1,
-                    Turret = i < seats ? null : TurretSeat.Mount(MountId(i - seats), at + new Vector3(0, 8.3f, -3.5f), 0),
-                };
+                var seat = new SeatDefinition(KitSeat(i)) { Secured = held, Side = KitSeat(i).X < 0 ? -1 : 1 };
                 return i < seats ? seat with { Clip = Poses.Sit } : seat;
             }),
         ],
+        Weapons = [.. Enumerable.Range(0, turrets).Select(k => Mount(k, KitSeat(seats + k) + new Vector3(0, 8.3f, -3.5f), 0, seats + k))],
     };
+
+    static Vector3 KitSeat(int i) => new(i % 2 == 0 ? -4 : 4, 0, -8 * (i / 2));
 }

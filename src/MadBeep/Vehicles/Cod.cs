@@ -83,10 +83,7 @@ public sealed partial class MadBeepMod
                 // The turret's foot on the pedestal's ring, 3.5 behind and 8.3 over the gunner's feet (as the Puma's); the stool's middle at z 21.5.
                 (Components.CodGunTub, [new("madbeep_cod_turret.mesh")],
                 [
-                    new SeatDefinition(new Vector3(0, 0.6f, 20))
-                    {
-                        Name = "Gunner", Secured = false, Turret = Mount(new Vector3(0, 8.9f, 16.5f), 0),
-                    },
+                    Manning(new SeatDefinition(new Vector3(0, 0.6f, 20)) { Name = "Gunner", Secured = false }, new Vector3(0, 8.9f, 16.5f), 0),
                 ])),
         },
         // Under the stern deck.

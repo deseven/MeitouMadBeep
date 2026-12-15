@@ -1,3 +1,5 @@
+using Meitou.Game.Ui;
+using Meitou.Localisation;
 using Meitou.Modding;
 using System.Numerics;
 using VehicleFramework.Vehicles;
@@ -61,16 +63,19 @@ public sealed partial class MadBeepMod : IMod, IModDataPhase
         ];
         foreach (var component in listed) vehicles.AddComponent(component);
         VehicleComponents.AddPickerCategories(c, listed);
+        Components.AddAmmoPicker(c);
+        c.AddUi(new AmmoUi(c));
         foreach (var definition in definitions)
             vehicles.AddVehicle(definition with { Translate = c.Tr, Picture = definition.Picture is { } file ? Path.Combine(c.Folder, file) : null });
     }
 
     /// <summary>
-    /// The components' items: a record for each, made from its definition (the framework's); the riders' poses.
+    /// The components' items: a record for each, made from its definition (the framework's); the machine gun's rounds; the riders' poses.
     /// </summary>
     public void EditData(ModDataContext context)
     {
         VehicleComponents.AddRecords(context, Catalogue.Value.Components);
+        Components.AddAmmoRecords(context);
         Poses.AddRecords(context);
     }
 
@@ -78,6 +83,17 @@ public sealed partial class MadBeepMod : IMod, IModDataPhase
     /// The poses linked to every race of people, the ones mods below add in their data phase too.
     /// </summary>
     public void EditLateData(ModDataContext context) => Poses.LinkRaces(context);
+
+    /// <summary>
+    /// The machine gun's rounds' name and description, as the mod's catalogues have them (<see cref="Components.AmmoTexts"/>).
+    /// </summary>
+    sealed class AmmoUi(ModContext mod) : IUiExtension
+    {
+        public string Id => "madbeep-ammo";
+
+        public void Register(UiRegistration registration) =>
+            registration.AddText(t => t.Kind == ShownTextKind.Record ? Components.AmmoTexts(t.Key, t.Field, mod.Tr) : null);
+    }
 
     /// <summary>
     /// Every vehicle and every component, made once: the data phase makes the components' records of them and
@@ -213,20 +229,29 @@ public sealed partial class MadBeepMod : IMod, IModDataPhase
     ];
 
     /// <summary>
-    /// A turret mount at <paramref name="at"/> of the vehicle's space facing <paramref name="yaw"/>, for a gunner's seat a slot
-    /// gives a component (<see cref="Fitted"/> names its slot: the component's mounts in its gunners' order).
+    /// A seat a slot gives a component (<see cref="Fitted"/>), and the turret mount its rider works: where the gun's foot stands (the
+    /// vehicle's space) and the way it faces (null: an ordinary seat).
     /// </summary>
-    static TurretSeat Mount(Vector3 at, float yaw) => TurretSeat.Mount("", at, yaw);
+    readonly record struct Seated(SeatDefinition Seat, (Vector3 At, float Yaw)? Mount = null)
+    {
+        public static implicit operator Seated(SeatDefinition seat) => new(seat);
+    }
+
+    /// <summary>
+    /// <paramref name="seat"/> as a gunner's, working the mount at <paramref name="at"/> facing <paramref name="yaw"/>.
+    /// </summary>
+    static Seated Manning(SeatDefinition seat, Vector3 at, float yaw) => new(seat, (at, yaw));
 
     /// <summary>
     /// A gunner's seat on a deck at <paramref name="floor"/>: its feet 8.3 under its mount's foot <paramref name="foot"/> and 3.5
-    /// ahead of it the way it faces (<paramref name="yaw"/>: 0 ahead, pi/2 toward +x), as the Puma's.
+    /// ahead of it the way it faces (<paramref name="yaw"/>: 0 ahead, pi/2 toward +x), as the Puma's; <paramref name="seat"/> changes
+    /// the seat further.
     /// </summary>
-    static SeatDefinition Gunner(string name, Vector3 foot, float floor, float yaw) =>
-        new(new Vector3(foot.X + 3.5f * MathF.Sin(yaw), floor, foot.Z + 3.5f * MathF.Cos(yaw)))
-        {
-            Name = name, Turret = Mount(foot, yaw),
-        };
+    static Seated Gunner(string name, Vector3 foot, float floor, float yaw, Func<SeatDefinition, SeatDefinition>? seat = null)
+    {
+        var made = new SeatDefinition(new Vector3(foot.X + 3.5f * MathF.Sin(yaw), floor, foot.Z + 3.5f * MathF.Cos(yaw))) { Name = name };
+        return Manning(seat?.Invoke(made) ?? made, foot, yaw);
+    }
 
     /// <summary>
     /// A boat's lantern at <paramref name="at"/>: a warm, soft lamp lighting the water ahead and round the bow, not a headlamp's beam.
@@ -261,18 +286,26 @@ public sealed partial class MadBeepMod : IMod, IModDataPhase
     /// <summary>
     /// What a slot's components are on a chassis (a slot's <see cref="SlotDefinition.Adapt"/>, its mount at the vehicle's origin):
     /// each of <paramref name="fits"/> drawn as its parts (none: nothing is drawn) with its seats where this vehicle has them (null:
-    /// it has none to place), its gunners' mounts the component's own in their order (<see cref="Components.MountId"/>). A component
-    /// not named stays as it is.
+    /// it has none to place) and their gunners' mounts, the component's own in their order (<see cref="Components.MountId"/>). A
+    /// component not named stays as it is.
     /// </summary>
-    static Func<ComponentDefinition, ComponentDefinition> Fitted(params (ComponentDefinition Item, VehiclePart[] Parts, SeatDefinition[]? Seats)[] fits) =>
+    static Func<ComponentDefinition, ComponentDefinition> Fitted(params (ComponentDefinition Item, VehiclePart[] Parts, Seated[]? Seats)[] fits) =>
         component => fits.FirstOrDefault(f => f.Item.Id == component.Id) is { Item: not null } fit
-            ? component with { Parts = fit.Parts, Seats = fit.Seats is { } seats ? Mounted(seats) : component.Seats }
+            ? fit.Seats is { } seats ? Manned(component, seats) with { Parts = fit.Parts } : component with { Parts = fit.Parts }
             : component;
 
-    static SeatDefinition[] Mounted(SeatDefinition[] seats)
+    /// <summary>
+    /// <paramref name="component"/> with <paramref name="seats"/>, and a station for each gunner's mount among them: the gun in the
+    /// component's mount of its number (<see cref="Components.Mount"/>), counted in the gunners' order.
+    /// </summary>
+    static ComponentDefinition Manned(ComponentDefinition component, Seated[] seats)
     {
-        int mount = 0;
-        return [.. seats.Select(seat => seat.Turret is { } turret ? seat with { Turret = turret with { Slot = Components.MountId(mount++) } } : seat)];
+        var gunners = seats.Index().Where(s => s.Item.Mount is not null).ToArray();
+        return component with
+        {
+            Seats = [.. seats.Select(s => s.Seat)],
+            Weapons = [.. gunners.Select((g, k) => Components.Mount(k, g.Item.Mount!.Value.At, g.Item.Mount.Value.Yaw, g.Index))],
+        };
     }
 
     /// <summary>

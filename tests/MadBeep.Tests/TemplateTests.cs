@@ -22,7 +22,7 @@ public class TemplateTests
         {
             var d = vehicle.WithInstalled(vehicle.Template(name)!);
             Assert.True(d.Operable && !d.Powerless, $"{vehicle.Name}:{name} does not move as fitted");
-            float draw = d.Lights.Sum(l => l.Draw) + d.Seats.Sum(s => s.Turret?.Draw ?? 0);
+            float draw = d.Lights.Sum(l => l.Draw) + d.Stations.Sum(s => s.Draw);
             Assert.True(draw <= d.Power.Generates, $"{vehicle.Name}:{name} draws {draw} of {d.Power.Generates}");
         }
     }
@@ -40,7 +40,7 @@ public class TemplateTests
                 var d = vehicle.WithInstalled(vehicle.Template(name)!);
                 if (vehicle.Slots.Any(s => s.Kind == Components.Armour))
                     Assert.True(d.Installed.Values.Any(c => c.Kind == Components.Armour), $"{vehicle.Name}:{name} has no armour");
-                Assert.Contains(d.Seats, s => s.Turret is not null);
+                Assert.Contains(d.Stations, s => s.Weapons.Count > 0);
                 Assert.DoesNotContain(d.AllSlots, s => s.Kind == Components.Turret && !d.Installed.ContainsKey(s.Id));
             }
     }

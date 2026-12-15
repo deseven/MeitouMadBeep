@@ -51,15 +51,6 @@ msgstr "Panzerplatten-Kit"
 msgid "Back"
 msgstr "Rücken"
 
-msgid "Back left gunner"
-msgstr "Schütze hinten links"
-
-msgid "Back right gunner"
-msgstr "Schütze hinten rechts"
-
-msgid "Back top gunner"
-msgstr "Schütze hinten oben"
-
 msgid "Balance recovery"
 msgstr "Erholung des Gleichgewichts"
 
@@ -510,20 +501,14 @@ msgstr "Großer Serienpropeller"
 msgid "Large tug propeller"
 msgstr "Großer Schlepperpropeller"
 
-msgid "Left front gunner"
-msgstr "Schütze links vorn"
-
 msgid "Left gunner"
 msgstr "Schütze links"
-
-msgid "Left rear gunner"
-msgstr "Schütze links hinten"
 
 msgid "Left side"
 msgstr "Linke Seite"
 
-msgid "Left top gunner"
-msgstr "Schütze links oben"
+msgid "Left arm"
+msgstr "Linker Arm"
 
 msgid "Legs"
 msgstr "Beine"
@@ -747,20 +732,14 @@ msgstr "Fahrer"
 msgid "Riders out of reach"
 msgstr "Insassen geschützt"
 
-msgid "Right front gunner"
-msgstr "Schütze rechts vorn"
-
 msgid "Right gunner"
 msgstr "Schütze rechts"
-
-msgid "Right rear gunner"
-msgstr "Schütze rechts hinten"
 
 msgid "Right side"
 msgstr "Rechte Seite"
 
-msgid "Right top gunner"
-msgstr "Schütze rechts oben"
+msgid "Right arm"
+msgstr "Rechter Arm"
 
 msgid "Rolling in water"
 msgstr "Rollwiderstand im Wasser"
@@ -936,8 +915,8 @@ msgstr "MWP1-Spinnenbeine"
 msgid "MWP1 cargo box"
 msgstr "MWP1-Frachtkiste"
 
-msgid "MWP1 turret pod"
-msgstr "MWP1-Geschützkapsel"
+msgid "MWP1 weapon arm"
+msgstr "MWP1-Waffenarm"
 
 msgid "MWP1: components"
 msgstr "MWP1: Teile"
@@ -1145,3 +1124,63 @@ msgstr "Düsen und Zündzeitpunkt auf mageres Gemisch eingestellt: viel weniger 
 
 msgid "A tank on the bed that carries 2,000 l of fuel: workers draw from it to refuel other vehicles and pour spare fuel back into it."
 msgstr "Ein Tank auf der Ladefläche mit 2.000 l Kraftstoff: Arbeiter zapfen daraus, um andere Fahrzeuge zu betanken, und füllen übrigen Kraftstoff wieder hinein."
+
+msgid "Inner gun"
+msgstr "Innere Waffe"
+
+msgid "Outer gun"
+msgstr "Äußere Waffe"
+
+msgid "Heavy machine gun"
+msgstr "Schweres Maschinengewehr"
+
+msgid "A heavy machine gun: two shots a second for as long as it has rounds, never stopping to reload. Each shot uses a 12.7mm round from the vehicle's ammo store, a can's before a crate's. It needs no electricity."
+msgstr "Ein schweres Maschinengewehr: zwei Schüsse pro Sekunde, solange es Munition hat, ohne je zum Nachladen anzuhalten. Jeder Schuss verbraucht eine 12,7-mm-Patrone aus dem Munitionslager des Fahrzeugs, erst aus Dosen, dann aus Kisten. Es braucht keinen Strom."
+
+msgid "Ammo can [12.7mm]"
+msgstr "Munitionsdose [12,7mm]"
+
+msgid "A steel can of 100 heavy machine gun cartridges on a belt, scavenged and hand-loaded. Kept in a vehicle's ammo store, its machine guns use one a shot."
+msgstr "Eine Stahldose mit 100 gegurteten Patronen für schwere Maschinengewehre, zusammengesucht und von Hand geladen. Im Munitionslager eines Fahrzeugs verbrauchen seine Maschinengewehre eine pro Schuss."
+
+msgid "Ammo crate [12.7mm]"
+msgstr "Munitionskiste [12,7mm]"
+
+msgid "A wooden crate of 1000 heavy machine gun cartridges, scavenged and hand-loaded: ten cans' worth, too heavy to carry far. Kept in a vehicle's ammo store, its machine guns use one a shot."
+msgstr "Eine Holzkiste mit 1000 Patronen für schwere Maschinengewehre, zusammengesucht und von Hand geladen: so viel wie zehn Dosen, zu schwer, um sie weit zu tragen. Im Munitionslager eines Fahrzeugs verbrauchen seine Maschinengewehre eine pro Schuss."
+
+msgid "A turret needs a mount of its own: only a gun fits on the arm."
+msgstr "Ein Geschütz braucht eine eigene Lafette: Auf den Arm passt nur ein Gewehr."
+
+msgid "Gatling gun"
+msgstr "Gatling-MG"
+
+msgid "A Gatling gun: six barrels an electric drive spins, twenty shots a second once they are up to speed, which takes a moment. Its rifle rounds go through little armor and spray wide: poor against one man, murderous against a crowd. Each shot uses a 7.62mm round from the vehicle's ammo store. It needs electricity."
+msgstr "Ein Gatling-MG: sechs Läufe, die ein Elektromotor dreht, zwanzig Schüsse pro Sekunde, sobald sie auf Touren sind, was einen Moment dauert. Seine Gewehrpatronen durchschlagen wenig Rüstung und streuen weit: schwach gegen einen Einzelnen, verheerend gegen eine Menge. Jeder Schuss verbraucht eine 7,62-mm-Patrone aus dem Munitionslager des Fahrzeugs. Es braucht Strom."
+
+msgid "Ammo can [7.62mm]"
+msgstr "Munitionsdose [7,62mm]"
+
+msgid "A steel can of 500 rifle cartridges linked into a belt, scavenged and hand-loaded. Kept in a vehicle's ammo store, its Gatling guns use one a shot: a can lasts one of them 25 seconds of fire."
+msgstr "Eine Stahldose mit 500 Gewehrpatronen in einem Zerfallgurt, zusammengesucht und von Hand geladen. Im Munitionslager eines Fahrzeugs verbrauchen seine Gatling-MGs eine pro Schuss: eine Dose reicht einem von ihnen für 25 Sekunden Feuer."
+
+msgid "Ammo crate [7.62mm]"
+msgstr "Munitionskiste [7,62mm]"
+
+msgid "A wooden crate of 3000 rifle cartridges in linked belts, scavenged and hand-loaded: six cans' worth, too heavy to carry far. Kept in a vehicle's ammo store, its Gatling guns use one a shot."
+msgstr "Eine Holzkiste mit 3000 Gewehrpatronen in Zerfallgurten, zusammengesucht und von Hand geladen: so viel wie sechs Dosen, zu schwer, um sie weit zu tragen. Im Munitionslager eines Fahrzeugs verbrauchen seine Gatling-MGs eine pro Schuss."
+
+msgid "MWP1 rocket launcher"
+msgstr "MWP1-Raketenwerfer"
+
+msgid "A turntable on the back with a box of twenty rocket tubes, worked by the pilot: it lobs its rockets into crowds 30 to 150 m off, all twenty in a ripple, and only at three enemies or more with no friends near them. Then it reloads a tube every 2 seconds from the 80mm rockets in the vehicle's ammo store. It needs a little electricity."
+msgstr "Ein Drehkranz auf dem Rücken mit einem Kasten aus zwanzig Raketenrohren, vom Piloten bedient: Er wirft seine Raketen im Bogen in Menschenmengen 30 bis 150 m entfernt, alle zwanzig kurz nacheinander, und nur auf drei Feinde oder mehr ohne Freunde in ihrer Nähe. Danach lädt er alle 2 Sekunden ein Rohr mit den 80-mm-Raketen aus dem Munitionslager des Fahrzeugs nach. Er braucht etwas Strom."
+
+msgid "Rocket launcher"
+msgstr "Raketenwerfer"
+
+msgid "Rocket crate [80mm]"
+msgstr "Raketenkiste [80mm]"
+
+msgid "A long wooden crate of ten short-range 80mm rockets in racks, scavenged and refilled by hand: too heavy to carry far. Kept in a vehicle's ammo store, its rocket launcher loads one a tube."
+msgstr "Eine lange Holzkiste mit zehn 80-mm-Kurzstreckenraketen in Gestellen, zusammengesucht und von Hand neu befüllt: zu schwer, um sie weit zu tragen. Im Munitionslager eines Fahrzeugs lädt sein Raketenwerfer eine pro Rohr."

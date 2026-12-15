@@ -51,15 +51,6 @@ msgstr "Kit de plaques de blindage"
 msgid "Back"
 msgstr "Dos"
 
-msgid "Back left gunner"
-msgstr "Tireur dos gauche"
-
-msgid "Back right gunner"
-msgstr "Tireur dos droit"
-
-msgid "Back top gunner"
-msgstr "Tireur dos haut"
-
 msgid "Balance recovery"
 msgstr "Récupération de l'équilibre"
 
@@ -510,20 +501,14 @@ msgstr "Grande hélice d'origine"
 msgid "Large tug propeller"
 msgstr "Grande hélice de remorqueur"
 
-msgid "Left front gunner"
-msgstr "Tireur gauche avant"
-
 msgid "Left gunner"
 msgstr "Tireur gauche"
-
-msgid "Left rear gunner"
-msgstr "Tireur gauche arrière"
 
 msgid "Left side"
 msgstr "Côté gauche"
 
-msgid "Left top gunner"
-msgstr "Tireur gauche haut"
+msgid "Left arm"
+msgstr "Bras gauche"
 
 msgid "Legs"
 msgstr "Jambes"
@@ -747,20 +732,14 @@ msgstr "Pilote"
 msgid "Riders out of reach"
 msgstr "Passagers à l'abri"
 
-msgid "Right front gunner"
-msgstr "Tireur droit avant"
-
 msgid "Right gunner"
 msgstr "Tireur droite"
-
-msgid "Right rear gunner"
-msgstr "Tireur droit arrière"
 
 msgid "Right side"
 msgstr "Côté droit"
 
-msgid "Right top gunner"
-msgstr "Tireur droit haut"
+msgid "Right arm"
+msgstr "Bras droit"
 
 msgid "Rolling in water"
 msgstr "Roulement dans l'eau"
@@ -936,8 +915,8 @@ msgstr "Pattes d'araignée de l'MWP1"
 msgid "MWP1 cargo box"
 msgstr "Caisse de fret de l'MWP1"
 
-msgid "MWP1 turret pod"
-msgstr "Nacelle de tourelles de l'MWP1"
+msgid "MWP1 weapon arm"
+msgstr "Bras armé de l'MWP1"
 
 msgid "MWP1: components"
 msgstr "MWP1 : composants"
@@ -1145,3 +1124,63 @@ msgstr "Gicleurs et avance réglés pour un mélange pauvre : beaucoup moins de 
 
 msgid "A tank on the bed that carries 2,000 l of fuel: workers draw from it to refuel other vehicles and pour spare fuel back into it."
 msgstr "Une citerne sur le plateau qui transporte 2 000 l de carburant : les ouvriers y puisent pour ravitailler d'autres véhicules et y reversent le carburant en trop."
+
+msgid "Inner gun"
+msgstr "Arme intérieure"
+
+msgid "Outer gun"
+msgstr "Arme extérieure"
+
+msgid "Heavy machine gun"
+msgstr "Mitrailleuse lourde"
+
+msgid "A heavy machine gun: two shots a second for as long as it has rounds, never stopping to reload. Each shot uses a 12.7mm round from the vehicle's ammo store, a can's before a crate's. It needs no electricity."
+msgstr "Une mitrailleuse lourde: deux tirs par seconde tant qu'elle a des munitions, sans jamais s'arrêter pour recharger. Chaque tir consomme une cartouche de 12,7 mm de la soute à munitions du véhicule, d'abord celles des boîtes, puis celles des caisses. Elle n'a pas besoin d'électricité."
+
+msgid "Ammo can [12.7mm]"
+msgstr "Boîte de munitions [12,7mm]"
+
+msgid "A steel can of 100 heavy machine gun cartridges on a belt, scavenged and hand-loaded. Kept in a vehicle's ammo store, its machine guns use one a shot."
+msgstr "Une boîte en acier de 100 cartouches de mitrailleuse lourde en bande, récupérées et rechargées à la main. Rangée dans la soute à munitions d'un véhicule, ses mitrailleuses en consomment une par tir."
+
+msgid "Ammo crate [12.7mm]"
+msgstr "Caisse de munitions [12,7mm]"
+
+msgid "A wooden crate of 1000 heavy machine gun cartridges, scavenged and hand-loaded: ten cans' worth, too heavy to carry far. Kept in a vehicle's ammo store, its machine guns use one a shot."
+msgstr "Une caisse en bois de 1000 cartouches de mitrailleuse lourde, récupérées et rechargées à la main: autant que dix boîtes, trop lourde pour être portée loin. Rangée dans la soute à munitions d'un véhicule, ses mitrailleuses en consomment une par tir."
+
+msgid "A turret needs a mount of its own: only a gun fits on the arm."
+msgstr "Une tourelle a besoin de son propre affût: seule une arme à feu tient sur le bras."
+
+msgid "Gatling gun"
+msgstr "Mitrailleuse Gatling"
+
+msgid "A Gatling gun: six barrels an electric drive spins, twenty shots a second once they are up to speed, which takes a moment. Its rifle rounds go through little armor and spray wide: poor against one man, murderous against a crowd. Each shot uses a 7.62mm round from the vehicle's ammo store. It needs electricity."
+msgstr "Une mitrailleuse Gatling: six canons qu'un moteur électrique fait tourner, vingt tirs par seconde une fois lancés, ce qui prend un instant. Ses cartouches de fusil percent peu d'armure et s'éparpillent beaucoup: faible contre un homme seul, dévastatrice contre une foule. Chaque tir consomme une cartouche de 7,62 mm de la soute à munitions du véhicule. Elle a besoin d'électricité."
+
+msgid "Ammo can [7.62mm]"
+msgstr "Boîte de munitions [7,62mm]"
+
+msgid "A steel can of 500 rifle cartridges linked into a belt, scavenged and hand-loaded. Kept in a vehicle's ammo store, its Gatling guns use one a shot: a can lasts one of them 25 seconds of fire."
+msgstr "Une boîte en acier de 500 cartouches de fusil en bande à maillons, récupérées et rechargées à la main. Rangée dans la soute à munitions d'un véhicule, ses mitrailleuses Gatling en consomment une par tir: une boîte dure 25 secondes de feu à l'une d'elles."
+
+msgid "Ammo crate [7.62mm]"
+msgstr "Caisse de munitions [7,62mm]"
+
+msgid "A wooden crate of 3000 rifle cartridges in linked belts, scavenged and hand-loaded: six cans' worth, too heavy to carry far. Kept in a vehicle's ammo store, its Gatling guns use one a shot."
+msgstr "Une caisse en bois de 3000 cartouches de fusil en bandes à maillons, récupérées et rechargées à la main: autant que six boîtes, trop lourde pour être portée loin. Rangée dans la soute à munitions d'un véhicule, ses mitrailleuses Gatling en consomment une par tir."
+
+msgid "MWP1 rocket launcher"
+msgstr "Lance-roquettes de l'MWP1"
+
+msgid "A turntable on the back with a box of twenty rocket tubes, worked by the pilot: it lobs its rockets into crowds 30 to 150 m off, all twenty in a ripple, and only at three enemies or more with no friends near them. Then it reloads a tube every 2 seconds from the 80mm rockets in the vehicle's ammo store. It needs a little electricity."
+msgstr "Une tourelle tournante sur le dos avec un bloc de vingt tubes lance-roquettes, servie par le pilote: elle envoie ses roquettes en cloche sur des foules entre 30 et 150 m, les vingt d'affilée, et seulement sur trois ennemis ou plus sans alliés à côté. Elle recharge ensuite un tube toutes les 2 secondes avec les roquettes de 80 mm de la soute à munitions du véhicule. Elle a besoin d'un peu d'électricité."
+
+msgid "Rocket launcher"
+msgstr "Lance-roquettes"
+
+msgid "Rocket crate [80mm]"
+msgstr "Caisse de roquettes [80mm]"
+
+msgid "A long wooden crate of ten short-range 80mm rockets in racks, scavenged and refilled by hand: too heavy to carry far. Kept in a vehicle's ammo store, its rocket launcher loads one a tube."
+msgstr "Une longue caisse en bois de dix roquettes de 80 mm à courte portée sur leurs supports, récupérées et rechargées à la main: trop lourde pour être portée loin. Rangée dans la soute à munitions d'un véhicule, son lance-roquettes en charge une par tube."

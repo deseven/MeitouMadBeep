@@ -98,10 +98,7 @@ public sealed partial class MadBeepMod
                     // The turret's foot on the housing's top (y 8.2), its stem below the foot buried in it as in a wall, facing ahead.
                     (Components.RatTurret, [new("madbeep_rat_gunmount.mesh")],
                     [
-                        new SeatDefinition(new Vector3(0, -4.5f, -9.5f))
-                        {
-                            Name = "Gunner", Secured = false, Turret = Mount(new Vector3(0, 8.2f, -17.2f), 0),
-                        },
+                        Manning(new SeatDefinition(new Vector3(0, -4.5f, -9.5f)) { Name = "Gunner", Secured = false }, new Vector3(0, 8.2f, -17.2f), 0),
                     ])),
             },
             Armoured("rat", OnTop("rat", 0, 12), Beside("rat", -1, 9), 90),

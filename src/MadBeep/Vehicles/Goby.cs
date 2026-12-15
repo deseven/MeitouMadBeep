@@ -82,7 +82,7 @@ public sealed partial class MadBeepMod
                 ]),
                 (Components.GobyTrunk, [new("madbeep_goby_cargo.mesh")], null),
                 // No mount of its own yet: the turret stands over the floor ahead of the console, its gunner behind it.
-                (Components.GobyTurret, [], [Gunner("Gunner", new Vector3(0, 8.3f, 4.5f), 0, 0) with { Secured = false }])),
+                (Components.GobyTurret, [], [Gunner("Gunner", new Vector3(0, 8.3f, 4.5f), 0, 0, s => s with { Secured = false })])),
         },
         // Under the bench, either side.
         .. Tanked(EngineTier.Light, (new Vector3(-5, 1, -18), OnTop("goby", -5, -18), Beside("goby", -1, -12.8f)),

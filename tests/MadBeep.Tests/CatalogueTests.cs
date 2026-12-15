@@ -67,7 +67,7 @@ public class CatalogueTests
         ["Engine components: medium"] = s_upgradeSlots, ["Engine components: heavy"] = s_upgradeSlots, ["Wheels"] = ["Wheels"],
         ["Suspension"] = ["Suspension"], ["Optional upgrades"] = ["AWD"], ["Propellers"] = ["Propeller"], ["Armor"] = ["Armor"],
         ["Gearboxes: light"] = ["Gearbox"], ["Gearboxes: medium"] = ["Gearbox"], ["Gearboxes: heavy"] = ["Gearbox"],
-        ["Turrets"] = ["Turret mount 1", "Turret mount 2", "Turret mount 3"],
+        ["Turrets"] = ["Turret mount 1", "Turret mount 2", "Turret mount 3", "Inner gun", "Outer gun"],
         ["Fuel tanks: light"] = s_tankSlots, ["Fuel tanks: medium"] = s_tankSlots, ["Fuel tanks: heavy"] = s_tankSlots,
     };
 
@@ -402,15 +402,16 @@ public class CatalogueTests
 
     /// <summary>
     /// The MWP1 hangs a pod on each shoulder and on its back, a cargo box on the back as it comes: its storage is what its cargo
-    /// boxes hold together, none without one. A turret pod's three gunners sit held in inside it, each manning a turret of its own
-    /// out on its roof; the right pod is the left one mirrored, the back one turned. Each pod brings a box of its own.
+    /// boxes hold together, none without. Each pod brings boxes of its own: a cargo box one, a weapon arm two (its shoulder and its pod). A
+    /// weapon arm goes on a shoulder only.
     /// </summary>
     [Fact]
     public void TheMwp1CarriesPodsOnItsShouldersAndItsBack()
     {
         var stock = s_vehicles.Single(v => v.Id == MadBeepMod.Mwp1Id).Stocked;
         string[] pods = ["left", "right", "back"];
-        Assert.All(pods, p => Assert.True(stock.Slots.Single(s => s.Id == p).Takes(Components.Mwp1TurretPod) && stock.Slots.Single(s => s.Id == p).Takes(Components.Mwp1CargoPod)));
+        Assert.All(pods, p => Assert.True(stock.Slots.Single(s => s.Id == p).Takes(Components.Mwp1CargoPod)));
+        Assert.Equal([true, true, false], pods.Select(p => stock.Slots.Single(s => s.Id == p).Takes(Components.Mwp1Arm)));
         Assert.Equal(Components.Mwp1CargoPod.Inventory, stock.Inventory);
         Assert.True(stock.Inventory!.Stacks);
         Assert.Null(stock.With("back", null).Inventory);
@@ -418,63 +419,241 @@ public class CatalogueTests
         var boxes = stock.With("left", Components.Mwp1CargoPod).With("right", Components.Mwp1CargoPod);
         Assert.Equal(new InventoryDefinition(20, 20) { Count = 6 }, boxes.Inventory);
         Assert.Equal(stock.Boxes.Count + 2, boxes.Boxes.Count);
-
-        var mounted = stock.With("left", Components.Mwp1TurretPod).With("right", Components.Mwp1TurretPod).With("back", Components.Mwp1TurretPod);
-        Assert.Null(mounted.Problem());
-        Assert.All(mounted.Seats, seat => Assert.Null(seat.Turret));
-        var armed = pods.SelectMany(p => Components.Mwp1TurretPod.Slots.Select(mount => SlotDefinition.FittedId(p, mount.Id)))
-            .Aggregate(mounted, (d, mount) => d.With(mount, Components.MountedCrossbowMk2));
-        Assert.Null(armed.Problem());
-        Assert.Null(armed.Inventory);
-        Assert.Equal(1 + 9, armed.Seats.Count);
-        var gunners = armed.Seats.Skip(1).ToArray();
-        Assert.All(gunners, g => Assert.True(g.Secured && g.Turret is not null && g.Turret.Position.Y > g.Position.Y + 10));
-        Assert.Equal(9, gunners.Select(g => g.Name).Distinct().Count());
-        Assert.Equal(9, gunners.Select(g => g.Turret!.Position).Distinct().Count());
-        var left = gunners[..3];
-        var right = gunners[3..6];
-        Assert.All(left.Zip(right), p => Assert.True(Vector3.Distance(p.First.Turret!.Position with { X = -p.First.Turret.Position.X }, p.Second.Turret!.Position) < 1e-4f
-            && MathF.Abs(p.First.Turret.Yaw + p.Second.Turret.Yaw) < 1e-4f));
-        Assert.All(left, g => Assert.True(g.Turret!.Position.X > 19));
-        Assert.All(gunners[6..], g => Assert.True(g.Turret!.Position.Z < -15.5f));
-        Assert.True(armed.Mass > mounted.Mass && mounted.Mass > stock.Mass);
-        Assert.True(armed.TopSpeed <= stock.TopSpeed);
+        var arms = stock.With("left", Components.Mwp1Arm).With("right", Components.Mwp1Arm);
+        Assert.Equal(stock.Boxes.Count + 4, arms.Boxes.Count);
+        Assert.Equal(stock.Inventory, arms.Inventory);
+        Assert.True(arms.Mass > stock.Mass && arms.TopSpeed <= stock.TopSpeed);
     }
 
     /// <summary>
-    /// Every gunner's seat is a mount: an ordinary seat until a turret is installed in its component's slot, and then that
-    /// turret's, with the electricity the game's building of it draws. Any mount takes any turret.
+    /// Every gunner's seat works a mount: an ordinary seat until a gun is installed in its component's slot, and then that gun's station,
+    /// with the electricity the game's building of it draws. Any mount takes any gun; the MWP1's arm takes the machine gun only, which its
+    /// pilot works.
     /// </summary>
     [Fact]
     public void EveryGunnersSeatIsAMountThatTakesAnyTurret()
     {
-        ComponentDefinition[] turrets = [.. s_components.Where(c => c.Turret is not null)];
-        Assert.Equal(6, turrets.Length);
-        Assert.Equal([0, 0, 3, 5, 5, 10], turrets.Select(t => t.Turret!.Draw));
+        ComponentDefinition[] guns = [.. s_components.Where(c => c.Weapon is not null)];
+        Assert.Equal(8, guns.Length);
+        Assert.Equal([0, 0, 3, 5, 5, 10, 0, 3], guns.Select(t => t.Weapon!.Draw));
         ComponentDefinition[] kits = [.. s_components.Where(c => c.Slots.Any(s => s.Kind == Components.Turret))];
         Assert.Equal(11, kits.Length);
         foreach (var vehicle in s_vehicles)
         {
-            Assert.All(vehicle.Stocked.Seats, seat => Assert.Null(seat.Turret));
+            Assert.All(vehicle.Stocked.Stations, station => Assert.Empty(station.Weapons));
             foreach (var slot in vehicle.Slots)
             {
                 foreach (var kit in kits.Where(slot.Takes))
                 {
                     var bare = vehicle.Stocked.With(slot.Id, kit);
                     var (first, count) = bare.SeatsOf(slot.Id);
-                    Assert.All(bare.Seats, seat => Assert.Null(seat.Turret));
-                    foreach (var turret in turrets)
+                    WeaponStation[] Own(VehicleDefinition d) => [.. d.Stations.Where(s => s.Id.StartsWith(slot.Id + "/", StringComparison.Ordinal))];
+                    Assert.Equal(kit.Weapons.Count, Own(bare).Length);
+                    Assert.All(bare.Stations, station => Assert.Empty(station.Weapons));
+                    foreach (var gun in guns.Where(g => kit.Slots.All(s => s.Takes(g))))
                     {
-                        var armed = kit.Slots.Aggregate(bare, (d, mount) => d.With(SlotDefinition.FittedId(slot.Id, mount.Id), turret));
+                        var armed = kit.Slots.Aggregate(bare, (d, mount) => d.With(SlotDefinition.FittedId(slot.Id, mount.Id), gun));
                         Assert.Null(armed.Problem());
-                        var guns = armed.Seats.Skip(first).Take(count).Where(seat => seat.Turret is not null).ToArray();
-                        Assert.Equal(kit.Slots.Count, guns.Length);
-                        Assert.All(guns, seat => Assert.Equal((turret.Turret!.Building, turret.Turret.Draw), (seat.Turret!.Building, seat.Turret.Draw)));
-                        Assert.Equal(bare.Mass + kit.Slots.Count * turret.Weight, armed.Mass, 0.01f);
+                        var stations = Own(armed);
+                        Assert.Equal(kit.Slots.Count, stations.Sum(s => s.Weapons.Count));
+                        Assert.All(stations.SelectMany(s => s.Weapons), w => Assert.Same(gun.Weapon, w.Weapon));
+                        Assert.All(stations, s => Assert.True(kit.Id == Components.Mwp1Arm.Id ? s.Seat == -1 : s.Seat >= first && s.Seat < first + count, $"{vehicle.Id} {kit.Id}"));
+                        Assert.Equal(kit.Slots.Count * gun.Weapon!.Draw, stations.Sum(s => s.Draw), 0.01f);
+                        Assert.Equal(bare.Mass + kit.Slots.Count * gun.Weight, armed.Mass, 0.01f);
                     }
                 }
             }
         }
+    }
+
+    /// <summary>
+    /// The machine gun stands on any turret mount on a pintle of its own and on the MWP1's weapon arm, whose slots refuse the game's
+    /// turrets (they stand only on a mount of their own). On a mount its gunner works it, on the arm the pilot; either way with the rounds
+    /// of the vehicle's ammo store, cans before crates.
+    /// </summary>
+    [Fact]
+    public void TheMachineGunFitsTheMountsAndTheArm()
+    {
+        var gun = Components.MachineGun;
+        Assert.Equal([Components.CanId, Components.CrateId], gun.Weapon!.Ammo);
+        Assert.Equal(gun.Weapon.Ammo, Assert.IsType<GunWeapon>(gun.Weapon.Behaviour).Gun.Ammo);
+        // Two shots a second.
+        Assert.Equal(0.5f, Assert.IsType<GunWeapon>(gun.Weapon.Behaviour).Gun.Interval);
+        Assert.All(Components.Mwp1Arm.Slots, s => Assert.True(s.Takes(gun)));
+        Assert.All(s_components.Where(c => c.Weapon is { Building: not null }), turret => Assert.All(Components.Mwp1Arm.Slots, s => Assert.False(s.Takes(turret))));
+        Assert.All(s_components.Where(c => c.Slots.Any(s => s.Kind == Components.Turret)), kit => Assert.All(kit.Slots, s => Assert.True(s.Takes(gun), kit.Id)));
+
+        var puma = s_vehicles.Single(v => v.Id == MadBeepMod.PumaId);
+        var armed = puma.WithInstalled(puma.Template("machinegun")!);
+        Assert.Null(armed.Problem());
+        var station = Assert.Single(armed.Stations, s => s.Weapons.Count > 0);
+        Assert.Equal("Gunner", armed.Seats[station.Seat].Name);
+        Assert.Null(station.Building);
+        Assert.Same(gun.Weapon.Carriage, station.Carriage);
+        Assert.True(station.Carriage!.Left >= MathF.PI && station.Carriage.Right >= MathF.PI);
+    }
+
+    /// <summary>
+    /// The machine gun's rounds: a can of 100 (2 by 2 cells, 15 kg) and a crate of 1000 (4 by 4, 130 kg, the old box's id), each round
+    /// the same price in either, their texts in the catalogues.
+    /// </summary>
+    [Fact]
+    public void TheRoundsComeInCansAndCrates()
+    {
+        var items = Components.AmmoItems.ToDictionary(a => a.Id);
+        var (can, crate) = (items[Components.CanId], items[Components.CrateId]);
+        Assert.Equal((100, 2, 2, 15f), (can.Rounds, can.Width, can.Height, can.Kg));
+        Assert.Equal((1000, 4, 4, 130f), (crate.Rounds, crate.Width, crate.Height, crate.Kg));
+        Assert.Equal("madbeep-ammo-hmg", Components.CrateId);
+        Assert.Equal(can.Value / (float)can.Rounds, crate.Value / (float)crate.Rounds);
+        Assert.NotEqual(can.Mesh, crate.Mesh);
+        Assert.Equal(can.Name, Components.AmmoTexts(can.Id, "name", t => t));
+        Assert.Equal(crate.Text, Components.AmmoTexts(crate.Id, "description", t => t));
+        Assert.Null(Components.AmmoTexts("other", "name", t => t));
+    }
+
+    /// <summary>
+    /// Every part with weapon mounts brings room to the ammo store, for a crate at least; parts without mounts bring none. Of the parts for
+    /// guns the MWP1's arm brings the most, more than a truck's gun pedestal, which brings more than a buggy's turret mount; the rocket
+    /// launcher, whose crates are long and whose reload takes two, brings more still.
+    /// </summary>
+    [Fact]
+    public void EveryPartWithMountsBringsAnAmmoStoreACrateFitsIn()
+    {
+        var crate = Components.AmmoItems.Single(a => a.Id == Components.CrateId);
+        foreach (var c in s_components)
+        {
+            if (c.Weapons.Count == 0)
+            {
+                Assert.Null(c.AmmoRoom);
+                continue;
+            }
+
+            var room = Assert.IsType<AmmoStoreDefinition>(c.AmmoStore);
+            Assert.True(room.Width >= crate.Width && room.Height >= crate.Height, c.Id);
+        }
+
+        static int Area(ComponentDefinition c) => c.AmmoRoom!.Width * c.AmmoRoom.Height;
+        Assert.True(Area(Components.Mwp1Arm) > Area(Components.PumaGunTub));
+        Assert.True(Area(Components.PumaGunTub) > Area(Components.RatTurret));
+        Assert.True(s_components.Where(c => c.Weapons.Count > 0 && c.Id != Components.Mwp1Launcher.Id).All(c => Area(c) <= Area(Components.Mwp1Arm)));
+        Assert.True(Area(Components.Mwp1Launcher) > Area(Components.Mwp1Arm));
+    }
+
+    /// <summary>
+    /// What a template is spawned with is ammunition only, and it all fits its ammo store as the framework puts it there: the items by their
+    /// record ids in ordinal order, each into the first free cells row by row (the engine's auto-add).
+    /// </summary>
+    [Fact]
+    public void ATemplatesAmmunitionFitsItsAmmoStore()
+    {
+        var items = Components.AmmoItems.ToDictionary(a => a.Id);
+        int loaded = 0;
+        foreach (var v in s_vehicles)
+            foreach (var name in v.TemplateNames)
+            {
+                var template = v.Templates.FirstOrDefault(t => t.Name == name);
+                if (template is not { Cargo.Count: > 0 }) continue;
+
+                var grid = Assert.IsType<AmmoStoreDefinition>(v.WithInstalled(v.Template(name)!).AmmoGrid);
+                Assert.All(template.Cargo.Keys, id => Assert.Contains(id, items.Keys));
+                var pieces = template.Cargo.OrderBy(c => c.Key, StringComparer.Ordinal)
+                    .SelectMany(c => Enumerable.Repeat((items[c.Key].Width, items[c.Key].Height), c.Value));
+                Assert.True(Packs(grid, pieces), $"{v.Id}:{name}");
+                loaded++;
+            }
+
+        Assert.Equal(4, loaded);
+        var mwp1 = s_vehicles.Single(v => v.Id == MadBeepMod.Mwp1Id);
+        Assert.Equal(new AmmoStoreDefinition(8, 28), mwp1.WithInstalled(mwp1.Template("assault")!).AmmoGrid);
+        Assert.Equal(4, mwp1.Templates.Single(t => t.Name == "assault").Cargo![Components.RocketCrateId]);
+        Assert.Equal(new AmmoStoreDefinition(8, 8), mwp1.WithInstalled(mwp1.Template("balanced")!).AmmoGrid);
+        Assert.Null(mwp1.Stocked.AmmoGrid);
+    }
+
+    /// <summary>
+    /// Whether <paramref name="pieces"/> (cells across and down) all go into <paramref name="grid"/> one after another, each into the first
+    /// free cells row by row from the top, left to right.
+    /// </summary>
+    internal static bool Packs(AmmoStoreDefinition grid, IEnumerable<(int Width, int Height)> pieces)
+    {
+        var taken = new bool[grid.Width, grid.Height];
+        bool Free(int x, int y, int w, int h)
+        {
+            for (int i = x; i < x + w; i++)
+                for (int j = y; j < y + h; j++)
+                    if (taken[i, j]) return false;
+            return true;
+        }
+
+        foreach (var (w, h) in pieces)
+        {
+            var spot = Enumerable.Range(0, grid.Height - h + 1).SelectMany(y => Enumerable.Range(0, grid.Width - w + 1).Select(x => (x, y)))
+                .Where(p => Free(p.x, p.y, w, h)).Select(p => ((int x, int y)?)p).FirstOrDefault();
+            if (spot is not { } at) return false;
+
+            for (int i = at.x; i < at.x + w; i++)
+                for (int j = at.y; j < at.y + h; j++)
+                    taken[i, j] = true;
+        }
+
+        return true;
+    }
+
+    /// <summary>
+    /// An MWP1 with an arm on each shoulder and two guns on each (a machine gun inside, a Gatling gun outside) has two stations its pilot
+    /// works with the ammo store's rounds, beside its rocket launcher's, each carrying both its guns on an arm that turns and tilts at its elbow: the right one the left mirrored. On the stock
+    /// legs each bears ahead, where their arcs overlap, out to its own side, up and at the ground by its feet, never behind it, across to
+    /// the other side or straight up (how far each set of legs lets it turn and its clearance in every pose: <see cref="Mwp1ArmTests"/>). Without guns an arm has nothing to work.
+    /// </summary>
+    [Fact]
+    public void TheMwp1sArmsAreTwoDriverStationsWithTwoGunsEach()
+    {
+        var mwp1 = s_vehicles.Single(v => v.Id == MadBeepMod.Mwp1Id);
+        var d = mwp1.WithInstalled(mwp1.Template("assault")!);
+        Assert.Null(d.Problem());
+        var stations = d.Stations.Where(s => s.Weapons.Count > 0).ToArray();
+        Assert.Equal(["left/arm", "right/arm", "back/launcher"], stations.Select(s => s.Id));
+        Assert.All(stations, s => Assert.True(s.Seat == -1 && s.Building is null));
+        Assert.All(stations.SkipLast(1), s => Assert.Equal(
+            [Components.MachineGun.Weapon, Components.GatlingGun.Weapon], s.Weapons.Select(w => w.Weapon)));
+        Assert.All(stations.SkipLast(1), s => Assert.Equal(Components.GatlingGun.Weapon!.Draw, s.Draw));
+        Assert.Null(d.Inventory);
+        stations = [.. d.With("legs", Components.ForwardLegs).Stations.Where(s => s.Definition.Id == "arm")];
+
+        var (left, right) = (stations[0], stations[1]);
+        static Vector3 Mirror(Vector3 v) => v with { X = -v.X };
+        Assert.Equal(Mirror(left.Definition.Position), right.Definition.Position);
+        Assert.Equal(Mirror(left.Carriage!.Pivot), right.Carriage!.Pivot);
+        Assert.Equal(Mirror(left.Carriage.Elbow), right.Carriage.Elbow);
+        Assert.Equal((left.Carriage.Left, left.Carriage.Right), (right.Carriage.Right, right.Carriage.Left));
+        Assert.Equal((left.Carriage.Down, left.Carriage.Up), (right.Carriage.Down, right.Carriage.Up));
+        Assert.Equal(left.Weapons.Select(w => Mirror(w.Place.Position)), right.Weapons.Select(w => w.Place.Position));
+        Assert.True(left.Definition.Position.X > 0 && left.Carriage.Right > left.Carriage.Left, "the left arm turns further out (+x) than across");
+        Assert.True(left.Carriage.TurnRate >= 2, "as brisk as an arm");
+
+        foreach (var station in stations)
+        {
+            var carriage = station.Carriage!;
+            Vector3 Local(Vector3 point) => point - station.Definition.Position;
+            bool Bears(Vector3 point) => WeaponAiming.Bears(carriage, Local(point), 1);
+
+            float side = MathF.Sign(station.Definition.Position.X);
+            Assert.True(Bears(new Vector3(0, 0, 500)), $"{station.Id} ahead");
+            Assert.True(Bears(new Vector3(side * 500, 0, 100)), $"{station.Id} out");
+            Assert.True(Bears(new Vector3(side * 300, 100, 300)), $"{station.Id} up and out");
+            Assert.True(Bears(new Vector3(side * 30, -60, 35)), $"{station.Id} at the ground by its feet");
+            Assert.True(Bears(new Vector3(-side * 150, 0, 500)), $"{station.Id} a little across the front");
+            Assert.False(Bears(new Vector3(0, 0, -500)), $"{station.Id} behind");
+            Assert.False(Bears(new Vector3(-side * 500, 0, 0)), $"{station.Id} across");
+            Assert.False(Bears(new Vector3(0, 800, 10)), $"{station.Id} up");
+        }
+
+        var balanced = mwp1.WithInstalled(mwp1.Template("balanced")!);
+        Assert.Equal(["left/arm"], balanced.Stations.Where(s => s.Weapons.Count > 0).Select(s => s.Id));
+        var unarmed = mwp1.Stocked.With("left", Components.Mwp1Arm);
+        Assert.Single(unarmed.Stations);
+        Assert.Empty(unarmed.Stations[0].Weapons);
     }
 
     /// <summary>

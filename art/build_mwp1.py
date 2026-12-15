@@ -7,11 +7,13 @@ its ram ahead, a spurred hock, a lighter shin plated in front with a tendon ram 
 frame that carries their hips, bolted under the torso over the two-legged ones' hip housings: the spider legs stand splayed round the
 body from turrets at the corners of a cradle (a short arm out to a knee as high as the hip, a long shin down to a round clawed foot),
 the quadruped legs stand under a spine that reaches out fore and aft of the torso, the fore pair's knees bending forward and the hind
-pair's backward (the stock and the reverse-joint legs made smaller, on hooves). The pods: a turret pod (closed, its three gunners
-inside, a turret on a cupola by the body and one at each outer corner) and a cargo box; and the armour's three tiers.
+pair's backward (the stock and the reverse-joint legs made smaller, on hooves). The pods: a cargo box and the weapon arm (a bulky shoulder on
+the joint, its hinge along the body under a pauldron, a thick armoured upper arm from it down to the elbow, held out as far as the legs
+need, a round elbow and under it a yoke that turns, and in its trunnions the forearm: a big boxy gun pod tilting up and down, its two guns
+side by side in its front, their magazine along its outer side); and the armour's three tiers.
 
     KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python build_mwp1.py -- <textures dir> <out dir> [--preview <png>] [--reverse|--spider|--quad]
-        [--pods <left>,<right>,<back>] [--armour scrap|plates|heavy] [--engine <engine id>] [--picture <png>] [--icons <dir>]
+        [--pods <left>,<right>,<back>] [--armour scrap|plates|heavy] [--engine <engine id>] [--closeup] [--picture <png>] [--icons <dir>]
 
 Writes madbeep_mwp1_body.mesh, madbeep_mwp1_thigh.mesh (its origin at the hip, hanging down its -y to the knee, THIGH long),
 madbeep_mwp1_shin.mesh (its origin at the knee, down to the ankle, SHIN long), madbeep_mwp1_foot.mesh (its origin at the ankle,
@@ -23,17 +25,24 @@ serves both sides. The many-legged sets: madbeep_mwp1_thigh_spider.mesh, _shin_s
 outward: the bones' fronts, +z, are the thigh's top and the shin's outside), madbeep_mwp1_thigh_quad.mesh and _shin_quad (the fore
 legs), _thigh_quad_hind and _shin_quad_hind, _foot_quad, each set's frame (madbeep_mwp1_frame_spider.mesh, _frame_quad: the origin
 at the legs' slot's mount) and the set standing with its frame for its item and icon (madbeep_mwp1_legs_spider.mesh, _legs_quad).
-Each pod at each of its slots (madbeep_mwp1_turrets_<left|right|back>.mesh, madbeep_mwp1_cargo_<...>: the origin at the slot's mount,
-POD_MOUNTS), each standing alone for its item and icon (madbeep_mwp1_turrets.mesh, madbeep_mwp1_cargo.mesh: the origin under its
-middle), and madbeep_mwp1_armour_<scrap|plates|heavy>.mesh.
+The cargo box at each of its slots (madbeep_mwp1_cargo_<left|right|back>.mesh: the origin at the slot's mount, POD_MOUNTS) and standing
+alone for its item and icon (madbeep_mwp1_cargo.mesh: the origin under its middle); the weapon arm's shoulder on each shoulder
+(madbeep_mwp1_arm_<left|right>.mesh, the origin at the slot's mount), its upper arm for each length (madbeep_mwp1_upperarm_<length>.mesh,
+hanging down -y from the shoulder's hinge), its elbow (madbeep_mwp1_elbow.mesh, the origin at the elbow), its yoke
+(madbeep_mwp1_yoke_<left|right>.mesh, the origin at the elbow, turning about y) and its forearm (madbeep_mwp1_forearm_<left|right>.mesh,
+the origin on the trunnions' axis, +z along it, tilting about x), and the whole left arm at rest as the stock legs hold it for its item
+and icon
+(madbeep_mwp1_arm.mesh); and madbeep_mwp1_armour_<scrap|plates|heavy>.mesh.
 --preview shows the stock legs, with --reverse the reverse-joint ones, with --spider or --quad those; the stock pods (a cargo box on the
-back), or with --pods those named for the three slots (turrets, cargo or none: --pods turrets,turrets,cargo); with --armour that tier;
+back), or with --pods those named for the three slots (arm, cargo or none; the arm only on a shoulder, with build_guns' machine gun on
+each place in the pod: --pods arm,arm,cargo; with --arm-pose <turn>,<tilt> both arms posed so, in degrees, the turn out to its own side and
+the tilt up positive; with --closeup a near view of the left arm's shoulder and elbow only); with --armour that tier;
 with --engine that engine of enginekit's as its slot has it in the body (ENGINE_MOUNT, turned across: its front toward +x).
 
 Geometry is in the game's vehicle space (units of 10 cm; x across, y up, z forward, origin at the physics box's middle): the box is 36 by 24
 by 30. MadBeepMod has the hips at (+-HIP_X, HIP_Y, HIP_Z), the legs' THIGH, SHIN, ANKLE, SOLE and SOLE_AHEAD and its stand (STAND: the
 ground GROUND under the origin when it stands; on the reverse-joint legs STAND_REVERSE, lower), and the many-legged sets' hips, lengths,
-soles, splay and stands (SPIDER_*, QUAD_*), the pods' mounts (POD_MOUNTS), their gunners' and turrets' places (POD_GUNNERS, POD_TURRETS),
+soles, splay and stands (SPIDER_*, QUAD_*), the pods' mounts (POD_MOUNTS), the weapon arm's joints, drum, pod and guns (ARM_*),
 the engine's mount (ENGINE_MOUNT) and the stacks' tips (STACK_X, STACK_TIP).
 """
 import math
@@ -49,6 +58,7 @@ from blendkit import (ARGS, OUT_DIR, PICTURE, PREVIEW, bake_vertex_ao, box, cyli
 from boatkit import headlamp, materials, render, render_setup, show_tints
 import armourkit as ak  # noqa: E402
 import enginekit as ek  # noqa: E402
+import build_guns as gk  # noqa: E402
 
 HIP_X, HIP_Y, HIP_Z = 11.0, -16.0, -1.0
 THIGH, SHIN, ANKLE = 24.0, 26.0, 4.0
@@ -82,10 +92,24 @@ STACK_X, STACK_TIP = 7.0, (20.0, -12.7)
 # Where a pod is hung (the outer face of its joint) and how its own frame lies there: u out from the body, v up, w along the body (ahead on
 # the shoulders, toward +x on the back); "item" stands it alone on the ground.
 POD_MOUNTS = {"left": (19.0, 4.0, -1.0), "right": (-19.0, 4.0, -1.0), "back": (0.0, 4.0, -15.5)}
-# The turret pod: its gunners' feet (u, v, w; each facing out) and its turrets' feet (u, v, w, the way each faces at rest: radians from out
-# toward +w).
-POD_GUNNERS = ((5.5, -8.0, -6.0), (5.5, -8.0, 0.0), (5.5, -8.0, 6.0))
-POD_TURRETS = ((3.9, 12.0, 0.0, 0.0), (8.3, 7.2, 6.6, math.pi / 4), (8.3, 7.2, -6.6, -math.pi / 4))
+# The weapon arm (Components.Mwp1Arm; its parts' bounds are MadBeepMod's Mwp1ArmShoulderBox, Mwp1UpperArmHalf, Mwp1ArmElbowHousing,
+# Mwp1ArmYoke and Mwp1ArmPod, which Mwp1ArmTests checks), on the left shoulder (out +x; the right one mirrored): the shoulder's hinge from
+# the mount (its axis along the body) and the shoulder's bounds in the slot's frame (out, up, along: low, high); the upper arm's half
+# thickness (across, along the body); the elbow's round housing about the turn's axis (radius, bottom and top from the elbow); the yoke
+# turning under it from the elbow (low, high: out, up, ahead) and its trunnions under the elbow; the gun pod's bounds from the trunnions
+# (inner and outer side, top, bottom, back, front) and the guns' trunnions in it (the inner one first). How each set of legs holds the arm
+# (Components.Mwp1ArmHeld: raised out so many degrees from hanging down, the upper arm so long): a beam is made for each length.
+ARM_SHOULDER = (4.5, 8.0, 3.0)
+ARM_SHOULDER_BOX = ((-0.5, 0.0, -5.0), (9.0, 12.0, 10.0))
+ARM_UPPER_HALF = (3.0, 3.0)
+ARM_ELBOW_HOUSING = (3.6, -4.0, 3.0)
+ARM_YOKE = ((-3.4, -12.0, -3.4), (4.3, -4.0, 3.4))
+ARM_TRUNNION = 9.0
+ARM_POD = (4.8, 14.5, 5.5, -5.5, -6.0, 20.0)
+ARM_GUNS = ((7.3, 0.0, 13.0), (12.0, 0.0, 13.0))
+ARM_HOLDS = {"forward": (15.0, 15.0), "reverse": (15.0, 15.0), "quad": (15.0, 15.0), "spider": (90.0, 18.0)}
+ARM_LENGTHS = sorted({length for _, length in ARM_HOLDS.values()})
+ARM_POSE = tuple(map(float, ARGS[ARGS.index("--arm-pose") + 1].split(","))) if "--arm-pose" in ARGS else (0.0, 0.0)
 PODS = (ARGS[ARGS.index("--pods") + 1].split(",") if "--pods" in ARGS else ["none", "none", "cargo"])
 ARMOUR = ARGS[ARGS.index("--armour") + 1] if "--armour" in ARGS else None
 ENGINE = ARGS[ARGS.index("--engine") + 1] if "--engine" in ARGS else None
@@ -187,35 +211,190 @@ def pod_coupling(f, m, add):
     add(f.cylinder("coupling_hub", (1.0, 0, 0), 1.8, 0.8, m["steel"], axis="u", bevel=0.1))
 
 
-def build_turret_pod(m, place):
-    """The turret pod: a closed box of plates hung on its joint, a cupola on its inner half with a turret on its top, a lower deck outside
-    it with a turret at each outer corner; vision slits round it, a door at its +w end; its three gunners sit inside facing out."""
+class ArmFrame:
+    """A moving part of the arm in its own frame (x out to its side, y up, z ahead; origin at its joint), mirrored on the right (side -1),
+    at for a copy elsewhere."""
+
+    def __init__(self, side, at=(0.0, 0.0, 0.0)):
+        self.side, self.at = side, at
+
+    def p(self, x, y, z):
+        return (self.at[0] + self.side * x, self.at[1] + y, self.at[2] + z)
+
+    def box(self, name, lo, hi, mat, bevel=0.1):
+        a, b = self.p(*lo), self.p(*hi)
+        return box(name, tuple(map(min, a, b)), tuple(map(max, a, b)), mat, bevel)
+
+    def hull(self, name, points, mat, bevel=0.1):
+        return hull(name, [self.p(*q) for q in points], mat, bevel)
+
+    def cylinder(self, name, centre, radius, depth, mat, axis="y", segments=16, bevel=0.1):
+        return cylinder(name, self.p(*centre), radius, depth, mat, axis=axis, segments=segments, bevel=bevel)
+
+    def tube(self, name, points, radius, mat, sides=8):
+        return tube(name, [self.p(*q) for q in points], radius, mat, sides=sides)
+
+
+def bolt_ring(add, f, name, centre, radius, count, axis, mat, size=0.2):
+    """count bolt heads round centre on the face across axis (f's frame)."""
+    for i in range(count):
+        a = 2 * math.pi * i / count
+        c, s = radius * math.cos(a), radius * math.sin(a)
+        at = {"x": (centre[0], centre[1] + c, centre[2] + s), "u": (centre[0], centre[1] + c, centre[2] + s),
+              "y": (centre[0] + c, centre[1], centre[2] + s), "v": (centre[0] + c, centre[1], centre[2] + s),
+              "z": (centre[0] + c, centre[1] + s, centre[2]), "w": (centre[0] + c, centre[1] + s, centre[2])}[axis]
+        add(f.cylinder(f"{name}{i}", at, size, 0.25, mat, axis=axis, segments=6, bevel=0.0))
+
+
+def build_arm_shoulder(m, place):
+    """The weapon arm's shoulder on a shoulder's joint (fixed, the origin at the slot's mount), within ARM_SHOULDER_BOX: a heavy plate
+    bolted up the torso's flank, the hinge's drum along the body through ARM_SHOULDER between two armoured cheeks, a pauldron over it all
+    sloping down outward and at its ends, and a ram from the plate to the drum that sets the upper arm's angle."""
     f = PodFrame(place)
     parts = []
     add = parts.append
-    pod_coupling(f, m, add)
-    add(f.hull("shell", [(u, v, w * s) for s in (-1, 1) for u, v, w in
-                         ((0.8, -8.5, 9.5), (0.8, 5.5, 9.5), (10.5, 5.5, 9.0), (10.5, -7.0, 9.0), (9.4, -8.5, 9.0))], m["olive"], 0.3))
-    add(f.box("cupola", (1.3, 5.3, -5.5), (6.5, 10.5, 5.5), m["khaki"], 0.3))
-    add(f.box("band", (0.7, -1.5, -9.7), (10.7, -0.7, 9.7), m["dark"], 0.05))
-    add(f.box("deck_edge", (6.6, 5.4, -9.2), (10.7, 5.8, 9.2), m["plate"], 0.05))
-    # Vision slits: three in the outer face, one in the cupola's.
-    for i, w in enumerate((-6.0, 0.0, 6.0)):
-        add(f.box(f"slit{i}", (10.4, 1.0, w - 1.8), (10.65, 2.2, w + 1.8), m["dark"], 0.05))
-    add(f.box("cupola_slit", (6.4, 7.8, -2.5), (6.65, 8.6, 2.5), m["dark"], 0.05))
-    # The door at the +w end, its hinges and handle.
-    add(f.box("door", (3.0, -7.6, 9.45), (8.6, 3.6, 9.75), m["rust"], 0.06))
-    add(f.box("door_handle", (7.4, -2.6, 9.7), (7.8, -1.0, 10.1), m["steel"], 0.04))
-    for i, v in enumerate((-5.8, 1.8)):
-        add(f.cylinder(f"hinge{i}", (2.8, v, 9.75), 0.35, 1.6, m["steel"], axis="v", segments=8, bevel=0.05))
-    # A pedestal and ring under each turret (its foot at the ring's top).
-    for i, (u, v, w, _) in enumerate(POD_TURRETS):
-        floor = 10.5 if i == 0 else 5.8
-        add(f.cylinder(f"column{i}", (u, (floor + v - 0.6) / 2, w), 1.3, v - 0.6 - floor + 0.2, m["dark"], bevel=0.05))
-        add(f.cylinder(f"ring{i}", (u, v - 0.3, w), 2.0, 0.6, m["steel"], bevel=0.12))
-    # Grab handles up the cupola for the gunners' way up to the turrets.
-    for i, v in enumerate((6.4, 8.4)):
-        add(f.tube(f"grab{i}", [(6.5, v, -4.4), (7.1, v, -4.4), (7.1, v, -3.0), (6.5, v, -3.0)], 0.15, m["steel"], sides=6))
+    (u0, v0, w0), (u1, v1, w1) = ARM_SHOULDER_BOX
+    su, sv, sw = ARM_SHOULDER
+    r = 3.4
+    # The plate on the flank and the joint's flange.
+    add(f.box("plate", (-0.3, v0 + 0.3, w0 + 0.6), (1.6, v1 - 1.2, w1 - 0.6), m["olive"], 0.25))
+    add(f.cylinder("flange", (1.8, 4.0, sw), 3.2, 0.5, m["dark"], axis="u", segments=20, bevel=0.06))
+    bolt_ring(add, f, "flange_bolt", (2.1, 4.0, sw), 2.6, 8, "u", m["steel"], 0.2)
+    # The hinge's drum along the body and the cheeks it turns in, their hubs bolted.
+    add(f.cylinder("drum", (su, sv, sw), r, 12.4, m["steel"], axis="w", segments=24, bevel=0.15))
+    for i, w in enumerate((w0, w1 - 1.4)):
+        add(f.hull(f"cheek{i}", [(u, v, ww) for ww in (w, w + 1.4) for u, v in ((0.0, v0 + 0.5), (u1 - 1.5, v0 + 2.0), (u1, sv - 1.0), (u1, v1 - 1.5),
+                                                                            (u1 - 1.5, v1 - 0.3), (0.0, v1 - 0.3))], m["olive"], 0.25))
+        wh = w - 0.2 if i == 0 else w + 1.6
+        add(f.cylinder(f"hub{i}", (su, sv, wh), 2.2, 0.4, m["dark"], axis="w", segments=16, bevel=0.05))
+        bolt_ring(add, f, f"hub_bolt{i}", (su, sv, wh - 0.15 if i == 0 else wh + 0.15), 1.6, 6, "w", m["steel"], 0.18)
+    # The pauldron: over the drum, sloping down outward and over the cheeks' ends.
+    add(f.hull("pauldron", [(0.0, v1 - 1.2, w0 - 0.2), (0.0, v1 - 1.2, w1 + 0.2), (0.0, v1, w0 + 1.5), (0.0, v1, w1 - 1.5),
+                            (u1 - 1.0, v1, w0 + 1.5), (u1 - 1.0, v1, w1 - 1.5), (u1 + 0.4, v1 - 1.4, w0 + 0.5), (u1 + 0.4, v1 - 1.4, w1 - 0.5),
+                            (u1 + 0.4, v1 - 2.2, w0 - 0.2), (u1 + 0.4, v1 - 2.2, w1 + 0.2)], m["khaki"], 0.3))
+    add(f.hull("pauldron_rim", [(u, v, w) for u in (u1 + 0.1, u1 + 0.5) for v in (v1 - 2.4, v1 - 1.3) for w in (w0 - 0.1, w1 + 0.1)], m["rust"], 0.08))
+    for i, w in enumerate((w0 + 1.5, sw, w1 - 1.5)):
+        add(f.cylinder(f"pauldron_bolt{i}", (u1 - 1.6, v1 + 0.05, w), 0.25, 0.2, m["steel"], axis="v", segments=6, bevel=0.0))
+    # The ram from the plate's foot up to the drum's back: it sets the arm's angle.
+    add(f.tube("ram", [(1.4, v0 + 1.2, w0 + 2.2), (su - 1.0, sv - 2.2, w0 + 2.2)], 0.8, m["grey"], sides=10))
+    add(f.tube("ram_rod", [(su - 1.6, sv - 2.6, w0 + 2.2), (su, sv, w0 + 2.2)], 0.45, m["steel"], sides=8))
+    return parts
+
+
+def build_upper_arm(m, length):
+    """The upper arm hanging from the shoulder's hinge (the origin) straight down, length to the elbow (the framework turns it out as the
+    legs hold the arm): an armoured box girder chamfered at its edges, thickest under the shoulder, its sides plated and riveted, a ram down
+    its front, a knuckle at its foot let into the elbow's housing."""
+    hx, hz = ARM_UPPER_HALF
+    top, foot = 1.0, -length + 2.0
+    c = 0.7
+
+    def ring(y, sx, sz):
+        return [(x, y, z) for x, z in ((sx, sz - c), (sx - c, sz), (-sx + c, sz), (-sx, sz - c), (-sx, -sz + c), (-sx + c, -sz), (sx - c, -sz), (sx, -sz + c))]
+
+    parts = [hull("girder", ring(top, hx - 0.2, hz - 0.2) + ring(-3.0, hx, hz) + ring(foot + 2.0, hx - 0.5, hz - 0.4) + ring(foot, hx - 0.8, hz - 0.8),
+                  m["olive"], 0.25)]
+    add = parts.append
+    for side in (-1, 1):
+        x0, x1 = side * (hx - 0.15), side * (hx + 0.05)
+        add(box(f"side_plate{side}", (min(x0, x1), foot + 2.6, -hz + 0.9), (max(x0, x1), -3.4, hz - 0.9), m["khaki"], 0.08))
+        for j, y in enumerate((-4.2, (foot - 3.6) / 2 - 0.5, foot + 3.4)):
+            for k, z in enumerate((-hz + 1.5, hz - 1.5)):
+                add(cylinder(f"rivet{side}{j}{k}", (side * (hx + 0.07), y, z), 0.22, 0.18, m["steel"], axis="x", segments=6, bevel=0.0))
+    add(box("back_plate", (-hx + 1.0, foot + 2.5, -hz - 0.05), (hx - 1.0, -2.5, -hz + 0.2), m["rust"], 0.08))
+    add(cylinder("ram", (0, (-3.0 + foot) / 2 + 1.0, hz + 0.2), 0.75, (-3.0 - foot) * 0.6, m["grey"], axis="y", segments=12, bevel=0.06))
+    add(cylinder("ram_rod", (0, foot + (-3.0 - foot) * 0.22, hz + 0.2), 0.38, (-3.0 - foot) * 0.4, m["steel"], axis="y", segments=10, bevel=0.03))
+    return parts
+
+
+def build_elbow(m):
+    """The elbow's round housing at the upper arm's foot (its origin the elbow, the turret's axis up through it): a drum banded and
+    bolted, capped over, a steel race round its foot that the yoke turns under."""
+    r, y0, y1 = ARM_ELBOW_HOUSING
+    parts = [cylinder("housing", (0, (y0 + 1.0 + y1) / 2, 0), r, y1 - y0 - 1.0, m["olive"], axis="y", segments=24, bevel=0.3),
+             cylinder("cap", (0, y1 - 0.3, 0), r - 0.6, 0.8, m["dark"], axis="y", segments=24, bevel=0.15),
+             cylinder("band", (0, 0.2, 0), r + 0.05, 1.2, m["khaki"], axis="y", segments=24, bevel=0.05),
+             cylinder("race", (0, y0 + 0.5, 0), r, 1.0, m["steel"], axis="y", segments=24, bevel=0.08)]
+    for i in range(8):
+        a = 2 * math.pi * i / 8
+        parts.append(cylinder(f"band_bolt{i}", (r * math.cos(a), 0.2, r * math.sin(a)), 0.2, 0.3, m["steel"], axis="y", segments=6, bevel=0.0))
+    return parts
+
+
+def build_yoke(m, side):
+    """The yoke turning under the elbow with the forearm (its origin the elbow; mirrored on the right): a ring under the housing, a heavy
+    block down from it on the arm's side of the turn's axis, and the trunnion's drum out of it to the pod's inner face, ARM_TRUNNION under
+    the elbow."""
+    f = ArmFrame(side)
+    (x0, y0, z0), (x1, y1, z1) = ARM_YOKE
+    t = -ARM_TRUNNION
+    parts = [f.cylinder("ring", (0, y1 - 0.5, 0), 3.3, 1.0, m["dark"], axis="y", segments=24, bevel=0.08)]
+    add = parts.append
+    bolt_ring(add, f, "ring_bolt", (0, y1 - 1.05, 0), 2.7, 10, "y", m["steel"], 0.18)
+    add(f.hull("block", [(x, y, z) for z in (z0 + 0.2, z1 - 0.2) for x, y in ((x0 + 0.2, y1 - 1.0), (1.5, y1 - 1.0), (2.6, t + 1.5),
+                                                                            (2.6, y0 + 0.6), (x0 + 1.6, y0 + 0.4), (x0 + 0.2, t + 1.0))],
+               m["olive"], 0.3))
+    add(f.cylinder("trunnion", (x1 / 2 + 1.0, t, 0), 3.0, x1 - 2.0, m["steel"], axis="x", segments=24, bevel=0.12))
+    add(f.cylinder("trunnion_cap", (x0 + 0.15, t, 0), 2.2, 0.3, m["dark"], axis="x", segments=16, bevel=0.05))
+    return parts
+
+
+def build_forearm(m, side, at=(0.0, 0.0, 0.0)):
+    """The forearm tilting in the yoke's trunnions (its origin on their axis, near the pod's back): a big boxy gun pod (ARM_POD), chamfered
+    under its inner side and round its front, the guns side by side in it (ARM_GUNS) and their barrels out through ports in its front
+    plate, an ammunition magazine along its outer side feeding forward to them, armour plates on its inner side round the trunnion's hub,
+    a hatch and a grille on its roof, a door at its back, a sight over the ports."""
+    f = ArmFrame(side, at)
+    parts = []
+    add = parts.append
+    xi, xo, top, bot, back, front = ARM_POD
+    hi, roof, side_out, belly = xi + 0.3, top - 0.4, xo - 1.0, bot + 0.3
+
+    def section(z, cut=0.0, lower=0.0, upper=0.0):
+        return [(x, y, z) for x, y in ((hi, roof - upper), (side_out, roof - upper), (side_out, belly + 1.3 + lower), (side_out - 1.3, belly + lower),
+                                       (hi + cut, belly + lower), (hi, belly + cut + lower))]
+
+    add(f.hull("housing", section(back + 0.4) + section(6.0) + section(front - 3.4, 2.4) + section(front - 0.4, 2.4, 1.6, 2.2), m["olive"], 0.35))
+    # The trunnion's hub on the pod's inner side.
+    add(f.cylinder("hub", (xi - 0.1, 0, 0), 3.2, 0.5, m["steel"], axis="x", segments=24, bevel=0.08))
+    bolt_ring(add, f, "hub_bolt", (xi - 0.4, 0, 0), 2.6, 8, "x", m["steel"], 0.18)
+    # The front plate with the guns' ports, and a sight over them.
+    gy = ARM_GUNS[0][1]
+    add(f.hull("mantlet", [(x, y, z) for x in (hi + 1.0, side_out - 1.0) for y in (gy - 3.0, gy + 2.4) for z in (front - 0.7, front - 0.15)],
+               m["khaki"], 0.15))
+    for i, (x, y, _) in enumerate(ARM_GUNS):
+        add(f.cylinder(f"port{i}", (x, y, front - 0.25), 1.1, 0.3, m["dark"], axis="z", segments=18, bevel=0.06))
+        add(f.cylinder(f"port_lip{i}", (x, y, front - 0.06), 0.72, 0.1, m["steel"], axis="z", segments=16, bevel=0.0))
+    cx = (ARM_GUNS[0][0] + ARM_GUNS[1][0]) / 2
+    add(f.box("sight", (cx - 1.0, gy + 2.6, front - 2.6), (cx + 1.0, gy + 3.9, front - 0.6), m["dark"], 0.1))
+    add(f.cylinder("sight_lens", (cx, gy + 3.25, front - 0.55), 0.45, 0.1, m["glass"], axis="z", segments=14, bevel=0.0))
+    # The magazine along the outer side, ribbed, its lid and the feed forward along it to the guns.
+    add(f.box("magazine", (side_out - 0.3, belly + 1.6, back + 1.2), (xo - 0.05, roof - 1.1, front - 6.0), m["khaki"], 0.2))
+    for i in range(5):
+        z = back + 3.0 + 4.0 * i
+        add(f.box(f"magazine_rib{i}", (xo - 0.4, belly + 2.0, z - 0.3), (xo, roof - 1.5, z + 0.3), m["dark"], 0.04))
+    add(f.box("magazine_lid", (side_out - 0.2, roof - 1.3, back + 1.0), (xo - 0.15, roof - 0.85, front - 5.8), m["dark"], 0.08))
+    add(f.hull("feed", [(x, y, z) for x in (side_out - 0.2, xo - 0.3) for y, z in ((gy + 1.2, front - 6.2), (gy - 1.2, front - 6.2),
+                                                                                   (gy + 0.8, front - 3.8), (gy - 0.8, front - 3.8))],
+               m["dark"], 0.08))
+    add(f.box("handle", (xo - 0.25, roof - 3.0, front - 5.0), (xo, roof - 2.7, front - 2.0), m["steel"], 0.04))
+    # The inner side's armour plates, bolted on either side of the hub.
+    for i, (z0, z1) in enumerate(((back + 1.2, -3.6), (3.6, front - 3.6))):
+        add(f.box(f"plate{i}", (xi - 0.05, belly + 3.4, z0), (hi + 0.05, roof - 0.7, z1), m["rust" if i else "khaki"], 0.1))
+        for j, (y, z) in enumerate(((belly + 4.0, z0 + 0.6), (belly + 4.0, z1 - 0.6), (roof - 1.3, z0 + 0.6), (roof - 1.3, z1 - 0.6))):
+            add(f.cylinder(f"plate_bolt{i}{j}", (xi - 0.08, y, z), 0.2, 0.2, m["steel"], axis="x", segments=6, bevel=0.0))
+    # The roof: a hatch hinged at its back, a grille ahead of it; the door at the back with its hinges; a skid under its belly.
+    add(f.box("hatch", (xi + 2.6, roof - 0.1, 3.5), (xi + 7.0, roof + 0.3, 10.5), m["khaki"], 0.1))
+    for i, x in enumerate((xi + 3.4, xi + 6.2)):
+        add(f.cylinder(f"hatch_hinge{i}", (x, roof + 0.15, 3.3), 0.22, 0.8, m["steel"], axis="x", segments=8, bevel=0.02))
+    add(f.box("hatch_grip", (xi + 4.4, roof + 0.3, 10.0), (xi + 5.2, roof + 0.5, 10.3), m["steel"], 0.02))
+    for i in range(4):
+        z = 13.0 + 1.1 * i
+        add(f.box(f"grille{i}", (xi + 1.2, roof - 0.1, z), (xi + 7.4, roof + 0.35, z + 0.5), m["dark"], 0.04))
+    add(f.box("door", (hi + 1.6, belly + 2.6, back + 0.1), (side_out - 1.6, roof - 1.4, back + 0.5), m["khaki"], 0.1))
+    for i, y in enumerate((belly + 3.8, roof - 2.6)):
+        add(f.cylinder(f"door_hinge{i}", (hi + 1.2, y, back + 0.35), 0.25, 1.2, m["steel"], axis="y", segments=8, bevel=0.02))
+    add(f.box("skid", (hi + 3.0, bot, 4.0), (side_out - 1.8, belly + 0.1, front - 4.0), m["dark"], 0.1))
     return parts
 
 
@@ -562,6 +741,24 @@ def finish(ob, alone=False):
         other.hide_render = False
 
 
+FLIP = Matrix(((-1, 0, 0, 0), (0, 0, 1, 0), (0, 1, 0, 0), (0, 0, 0, 1)))
+
+
+def arm_frames(side, mount, pose, raise_, length, m=None):
+    """The arm's parts on a shoulder at pose (the turn out to its side and the tilt up, in degrees), held raised and long so (as
+    MadBeepMod.Mwp1Armed has it): each as the game space's matrix (column vectors) that takes its origin, in order upper arm, elbow,
+    yoke, forearm; with m, each with its parts built."""
+    turn, tilt, r = (math.radians(a) for a in (*pose, raise_))
+    shoulder = Vector((mount[0] + side * ARM_SHOULDER[0], mount[1] + ARM_SHOULDER[1], mount[2] + ARM_SHOULDER[2]))
+    elbow = Matrix.Translation(shoulder + Vector((side * math.sin(r), -math.cos(r), 0)) * length)
+    turned = elbow @ Matrix.Rotation(side * turn, 4, "Y")
+    frames = [Matrix.Translation(shoulder) @ Matrix.Rotation(side * r, 4, "Z"), elbow, turned,
+              turned @ Matrix.Translation((0, -ARM_TRUNNION, 0)) @ Matrix.Rotation(-tilt, 4, "X")]
+    if m is None:
+        return [(None, f) for f in frames]
+    return list(zip([build_upper_arm(m, length), build_elbow(m), build_yoke(m, side), build_forearm(m, side)], frames))
+
+
 def main():
     reset()
     os.makedirs(OUT_DIR, exist_ok=True)
@@ -630,22 +827,68 @@ def main():
 
     # Each pod at each of its places (the origin at that place's mount) and standing alone (its item and icon); the armour's tiers.
     extras = {}
-    for kind, build in (("turrets", build_turret_pod), ("cargo", build_cargo_pod)):
-        for place in ("left", "right", "back", "item"):
-            name = kind if place == "item" else f"{kind}_{place}"
-            ob = extras[name] = join(name, build(m, place))
-            finish(ob, alone=True)
-            used += export_tiled(ob, prefix, os.path.join(OUT_DIR, f"madbeep_mwp1_{name}.mesh"))
-            ob.hide_render = True
+
+    def extra(name, parts):
+        ob = extras[name] = join(name, parts)
+        finish(ob, alone=True)
+        used.extend(export_tiled(ob, prefix, os.path.join(OUT_DIR, f"madbeep_mwp1_{name}.mesh")))
+        ob.hide_render = True
+
+    for place in ("left", "right", "back", "item"):
+        extra("cargo" if place == "item" else f"cargo_{place}", build_cargo_pod(m, place))
+    # The arm: its shoulder, yoke and forearm on each side, its elbow, a beam for each length; and the left arm whole as the stock legs hold
+    # it at rest, standing on the ground.
+    for place in ("left", "right"):
+        side = 1 if place == "left" else -1
+        extra(f"arm_{place}", build_arm_shoulder(m, place))
+        extra(f"yoke_{place}", build_yoke(m, side))
+        extra(f"forearm_{place}", build_forearm(m, side))
+    extra("elbow", build_elbow(m))
+    for length in ARM_LENGTHS:
+        extra(f"upperarm_{length:.0f}", build_upper_arm(m, length))
+    raise_, length = ARM_HOLDS["forward"]
+    pieces = [join("arm_shoulder", build_arm_shoulder(m, "left"))]
+    for parts, game in arm_frames(1, (0.0, 0.0, 0.0), (0.0, 0.0), raise_, length, m):
+        pieces.append(join("arm_piece", parts))
+        pieces[-1].data.transform(FLIP @ game @ FLIP)
+    arm = join("arm", pieces)
+    xs, ys, zs = ([v.co[k] for v in arm.data.vertices] for k in range(3))
+    arm.data.transform(Matrix.Translation(-Vector(((min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2, min(zs)))))
+    extras["arm"] = arm
+    finish(arm, alone=True)
+    used += export_tiled(arm, prefix, os.path.join(OUT_DIR, "madbeep_mwp1_arm.mesh"))
+    arm.hide_render = True
     for tier in ak.TIERS:
         ob = extras["armour_" + tier] = join("armour_" + tier, build_armour(m, tier))
         finish(ob, alone=True)
         used += export_tiled(ob, prefix, os.path.join(OUT_DIR, f"madbeep_mwp1_armour_{tier}.mesh"), grime)
         ob.hide_render = True
 
+    def posed(ob, game):
+        """ob (its origin at its joint) put as the game space's 4x4 matrix game (column vectors) takes its joint."""
+        ob.matrix_world = FLIP @ game @ FLIP
+        return ob
+
     def pods(kinds):
-        """The pods named for the left, right and back slots (turrets, cargo or none) at their mounts."""
-        copies = [placed(extras[f"{kind}_{place}"], POD_MOUNTS[place]) for kind, place in zip(kinds, ("left", "right", "back")) if kind != "none"]
+        """The pods named for the left, right and back slots (arm, cargo or none) at their mounts, each arm held as the legs shown hold it
+        and at ARM_POSE, with a machine gun in each of its places."""
+        copies = []
+        raise_, length = ARM_HOLDS[SET or ("reverse" if REVERSE else "forward")]
+        for kind, place in zip(kinds, ("left", "right", "back")):
+            if kind == "none":
+                continue
+            mount = POD_MOUNTS[place]
+            copies.append(placed(extras[f"{kind}_{place}"], mount))
+            if kind != "arm":
+                continue
+            side = 1 if place == "left" else -1
+            names = [f"upperarm_{length:.0f}", "elbow", f"yoke_{place}", f"forearm_{place}"]
+            frames = [game for _, game in arm_frames(side, mount, ARM_POSE, raise_, length)]
+            copies += [posed(placed(extras[name], (0, 0, 0)), game) for name, game in zip(names, frames)]
+            for i, (u, v, w) in enumerate(ARM_GUNS):
+                guns = []
+                gk.gun(ek.Place(guns.append, ek.materials(), at=(side * u, v, w), tag=f"gun_{place}{i}"))
+                copies.append(posed(join(f"gun_{place}{i}", guns), frames[-1]))
         for copy in copies:
             copy.hide_render = False
         return copies
@@ -673,6 +916,9 @@ def main():
             ek.build(ek.Place(engine.append, ek.materials(), at=ENGINE_MOUNT, turn=90, tag=ENGINE), ENGINE)
             join("engine", engine)
         cam.data.lens = 40
+        if "--closeup" in ARGS:
+            render(cam, PREVIEW, [("-closeup", (-80, 15, 70))], target=(-28, -4, 4))
+            return
         render(cam, PREVIEW, [("", (120, 20, 150)), ("-rear", (-110, 40, -140)), ("-side", (-190, -20, 0)), ("-front", (0, -10, 190))],
                target=(0, -24, 0))
 

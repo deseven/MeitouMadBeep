@@ -123,11 +123,8 @@ public sealed partial class MadBeepMod
                     ]),
                     (Components.GunPlatform, [new("madbeep_mule_turrets.mesh")],
                     [
-                        .. gunners.Select((g, i) => new SeatDefinition(new Vector3(0, g.Floor, g.Z - 1.5f))
-                        {
-                            Name = gunnerNames[i],
-                            Turret = Mount(new Vector3(0, g.Floor + 8.3f, g.Z - 5), 0),
-                        }),
+                        .. gunners.Select((g, i) =>
+                            Manning(new SeatDefinition(new Vector3(0, g.Floor, g.Z - 1.5f)) { Name = gunnerNames[i] }, new Vector3(0, g.Floor + 8.3f, g.Z - 5), 0)),
                     ])),
             },
             Armoured("mule", OnTop("mule", 0, 14), Beside("mule", -1, 8.1f), 250, 600),

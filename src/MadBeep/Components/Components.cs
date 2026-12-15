@@ -68,7 +68,7 @@ static partial class Components
         .. Own("Fly", ScrapBlades, LongBlades),
         .. Own("Firefly", BroadScrapBlades, BroadLongBlades, DoorGun, LashedCargo),
         .. Own("Cicada", SideCells, TailFins),
-        .. Own("MWP1", ForwardLegs, ReverseLegs, SpiderLegs, QuadLegs, Mwp1TurretPod, Mwp1CargoPod),
+        .. Own("MWP1", ForwardLegs, ReverseLegs, SpiderLegs, QuadLegs, Mwp1CargoPod, Mwp1Arm, Mwp1Launcher),
     ]);
 
     static IEnumerable<KeyValuePair<string, string>> Own(string vehicle, params ComponentDefinition[] parts) =>
@@ -106,7 +106,7 @@ static partial class Components
     /// Every shared component.
     /// </summary>
     public static ComponentDefinition[] All =>
-        [.. new[] { Engines, EngineUpgrades.All, Gearboxes, Tanks, Running, Fittings, Attachments, Turrets }.SelectMany(c => c).Select(c => c with { Description = Description(c) })];
+        [.. new[] { Engines, EngineUpgrades.All, Gearboxes, Tanks, Running, Fittings, Attachments, Turrets, Launchers }.SelectMany(c => c).Select(c => c with { Description = Description(c) })];
 
     /// <summary>
     /// What the shared parts do, as their items' descriptions say (the vehicles that take one are in its tooltip: the framework's).
@@ -141,6 +141,9 @@ static partial class Components
         (HarpoonTurretMk2, "A harpoon gun with more power. It needs more electricity."),
         (DoubleHarpoonTurret, "Two barrels for two shots, each a little weaker. It needs electricity."),
         (MultiHarpoonTurret, "Six barrels fired one after another, at a shorter range. It needs a lot of electricity."),
+        (MachineGun, "A heavy machine gun: two shots a second for as long as it has rounds, never stopping to reload. Each shot uses a 12.7mm round from the vehicle's ammo store, a can's before a crate's. It needs no electricity."),
+        (GatlingGun, "A Gatling gun: six barrels an electric drive spins, twenty shots a second once they are up to speed, which takes a moment. Its rifle rounds go through little armor and spray wide: poor against one man, murderous against a crowd. Each shot uses a 7.62mm round from the vehicle's ammo store. It needs electricity."),
+        (Mwp1Launcher, "A turntable on the back with a box of twenty rocket tubes, worked by the pilot: it lobs its rockets into crowds 30 to 150 m off, all twenty in a ripple, and only at three enemies or more with no friends near them. Then it reloads a tube every 2 seconds from the 80mm rockets in the vehicle's ammo store. It needs a little electricity."),
     ];
 
     const string RoadTyresText = "Plain tires for roads and hard ground.",

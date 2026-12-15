@@ -106,10 +106,7 @@ public sealed partial class MadBeepMod
                     // The turret's foot on the pedestal's ring; the gunner's stool's top at y 1.
                     (Components.PumaGunTub, [new("madbeep_puma_turret.mesh")],
                     [
-                        new SeatDefinition(new Vector3(0, -3.5f, -8.65f))
-                        {
-                            Name = "Gunner", Secured = false, Turret = Mount(new Vector3(0, 6.8f, -12.75f), 0),
-                        },
+                        Manning(new SeatDefinition(new Vector3(0, -3.5f, -8.65f)) { Name = "Gunner", Secured = false }, new Vector3(0, 6.8f, -12.75f), 0),
                     ])),
             },
             Armoured("puma", OnTop("puma", 0, 1), Beside("puma", 1, 1.6f), 150, 350),
@@ -142,8 +139,11 @@ public sealed partial class MadBeepMod
 
     /// <summary>
     /// The Puma's templates: a V8 for the upgraded fit, the V10 fully tuned on track units for the top one; its benches and racks on the
-    /// upgraded fit, an off-road fit (a V8 diesel on low gears, lifted), and a gun truck: a double-barrel harpoon on the pedestal over armor
-    /// plates, the V10 with a twin turbo and a generator for the harpoon's electricity, on off-road tires.
+    /// upgraded fit, an off-road fit (a V8 diesel on low gears, lifted), and two gun trucks: a double-barrel harpoon on the pedestal over armor
+    /// plates, the V10 with a twin turbo and a generator for the harpoon's electricity, on off-road tires; and the heavy machine gun on the
+    /// pedestal of the upgraded fit with scrap plates, needing no electricity but rounds: it is spawned with the pedestal's ammo store full, a
+    /// crate and four cans (1400 rounds); and the Gatling gun on the same fit, its drive's electricity the V8's own, spawned with a crate
+    /// and four cans of its rounds (5000: over 4 minutes of fire).
     /// </summary>
     static VehicleTemplate[] PumaTemplates(VehicleDefinition puma) =>
     [
@@ -161,6 +161,10 @@ public sealed partial class MadBeepMod
             ("tyres", Components.OffRoadTyres), ("armour", Components.ArmourPlates),
             ("bed", Components.PumaGunTub), .. Armed("bed", Components.DoubleHarpoonTurret),
         ]),
+        Template(puma, "machinegun", [.. PumaUpgraded(puma), ("bed", Components.PumaGunTub), .. Armed("bed", Components.MachineGun)])
+            with { Cargo = new Dictionary<string, int> { [Components.CrateId] = 1, [Components.CanId] = 4 } },
+        Template(puma, "gatling", [.. PumaUpgraded(puma), ("bed", Components.PumaGunTub), .. Armed("bed", Components.GatlingGun)])
+            with { Cargo = new Dictionary<string, int> { [Components.GatlingCrateId] = 1, [Components.GatlingCanId] = 4 } },
         Template(puma, "off-road",
         [
             .. Engine("engine", Components.V8Diesel, LightTune(EngineTier.Medium)), ("gearbox", Components.MediumLowGearbox), .. Tanks(puma, false),

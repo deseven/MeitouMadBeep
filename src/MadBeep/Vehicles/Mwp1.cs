@@ -13,8 +13,8 @@ public sealed partial class MadBeepMod
     /// pace of its size, running from 17 km/h and fully at 33; its engine sets its top speed (64 km/h stock, under the 69 its run allows),
     /// it turns on the spot, and it falls over when shoved too hard, on steep or broken ground or by stepping off an edge, after which only
     /// Recover stands it up.
-    /// A pod hangs on each shoulder and on its back (a turret pod or a cargo box, <see cref="Mwp1Pod"/>): its cargo is in the boxes it carries,
-    /// none without. No gearbox: its legs are its gears. An 11.7 t chassis: its stock V12 diesel, legs, cargo box on its back and fuel tank make it 19.6 t, 20 t with the tank full.
+    /// A pod hangs on each shoulder and on its back (a cargo box, or on a shoulder a weapon arm its pilot aims, <see cref="Mwp1Pod"/>): its
+    /// cargo is in the boxes it carries, none without. No gearbox: its legs are its gears. An 11.7 t chassis: its stock V12 diesel, legs, cargo box on its back and fuel tank make it 19.6 t, 20 t with the tank full.
     /// </summary>
     static VehicleDefinition Mwp1(string id, string name)
     {
@@ -94,39 +94,39 @@ public sealed partial class MadBeepMod
     }
 
     /// <summary>
-    /// A pod slot of the MWP1 at <paramref name="place"/> (<paramref name="id"/> names its meshes, art/build_mwp1.py), taking a turret pod
-    /// or a cargo box; empty, it shows the bare joint. The turret pod's three gunners sit inside it facing out, held in, each manning a
-    /// turret on its roof (<paramref name="gunners"/>: the one on the cupola by the body, at the +w corner, at the -w corner). A cargo
-    /// box's grids are added to those the other boxes already give (the framework takes one component's storage only). Each pod brings
-    /// a box of its own.
+    /// A pod slot of the MWP1 at <paramref name="place"/> (<paramref name="id"/> names its meshes, art/build_mwp1.py), taking a cargo box
+    /// and, on a shoulder (<paramref name="arm"/>: the station's name there), a weapon arm, on the back a rocket launcher
+    /// (<see cref="Components.Mwp1Launcher"/>, drawn as it is); empty, it shows the bare joint. A cargo box's
+    /// grids are added to those the other boxes already give (the framework takes one component's storage only). Each brings a box of its
+    /// own, the cargo box's, or the arm its two as it stands at rest, held as the legs installed beside it ask (<see cref="Mwp1Armed"/>): its
+    /// shoulder with the upper arm out to the elbow, and its gun pod with the yoke under the elbow.
     /// </summary>
-    static SlotDefinition Mwp1Pod(string id, Mwp1PodPlace place, string[] gunners, Vector2 point, Vector2 box)
+    static SlotDefinition Mwp1Pod(string id, Mwp1PodPlace place, string? arm, Vector2 point, Vector2 box)
     {
-        (float U, float V, float W, float Turn)[] turrets = [(3.9f, 12, 0, 0), (8.3f, 7.2f, 6.6f, MathF.PI / 4), (8.3f, 7.2f, -6.6f, -MathF.PI / 4)];
-        float[] seats = [0, 6, -6];
         Vector3 Sized(Vector3 size) => Vector3.Abs(place.At(size.X, size.Y, size.Z));
         return new SlotDefinition(id)
         {
             Kind = Components.Pod, Width = 10, Height = 10, Mount = place.Mount, Point = point, Box = box,
-            Adapt = pod => Fitted(
-                (Components.Mwp1TurretPod, [new($"madbeep_mwp1_turrets_{id}.mesh")],
-                [
-                    .. turrets.Select((t, i) => new SeatDefinition(place.At(5.5f, -8, seats[i]))
-                    {
-                        Name = gunners[i], Yaw = place.Yaw(0), Side = place.At(1, 0, seats[i]).X < 0 ? -1 : 1,
-                        Turret = Mount(place.At(t.U, t.V, t.W), place.Yaw(t.Turn)),
-                    }),
-                ]),
-                (Components.Mwp1CargoPod, [new($"madbeep_mwp1_cargo_{id}.mesh")], null))(pod) with { Inventory = null },
+            Refuses = arm is null ? Not(Components.Mwp1Arm) : Not(Components.Mwp1Launcher),
+            Adapt = pod => arm is not null && pod.Id == Components.Mwp1Arm.Id
+                ? pod
+                : Fitted((Components.Mwp1CargoPod, [new($"madbeep_mwp1_cargo_{id}.mesh")], null))(pod) with { Inventory = null },
+            AdaptBeside = arm is null ? null : (pod, installed) => pod.Id == Components.Mwp1Arm.Id
+                ? Mwp1Armed(pod, id, place, arm, Mwp1ArmHeld(installed.GetValueOrDefault("legs")))
+                : pod,
             Fit = (d, pod) =>
             {
                 bool cargo = pod.Id == Components.Mwp1CargoPod.Id;
+                BodyBox Box(Vector3 centre, Vector3 size) => new(place.Mount + place.At(centre.X, centre.Y, centre.Z), Sized(size));
                 var made = d with
                 {
                     Boxes =
                     [
                         .. d.Boxes,
-                        new BodyBox(place.Mount + place.At(cargo ? 5.4f : 5.6f, cargo ? -0.2f : 1, 0), Sized(cargo ? new(9.8f, 14.2f, 19) : new(10, 19, 19))),
+                        .. cargo
+                            ? [Box(new(5.4f, -0.2f, 0), new(9.8f, 14.2f, 19))]
+                            : pod.Id == Components.Mwp1Launcher.Id ? [Box(Components.LauncherBox.Centre, Components.LauncherBox.Size)]
+                            : (BodyBox[])[.. Mwp1ArmBoxes(pod).Select(b => Box((b.Low + b.High) / 2, b.High - b.Low))],
                     ],
                 };
                 return cargo && Components.Mwp1CargoPod.Inventory is { } grid
@@ -135,6 +135,99 @@ public sealed partial class MadBeepMod
             },
         };
     }
+
+    /// <summary>
+    /// How the legs in the legs' slot hold the weapon arms (<see cref="Components.Mwp1ArmHeld"/>; with no legs, as the stock ones).
+    /// </summary>
+    static ArmHold Mwp1ArmHeld(ComponentDefinition? legs) =>
+        Components.Mwp1ArmHeld.GetValueOrDefault((legs ?? Components.ForwardLegs).Id, Components.Mwp1ArmHeld[Components.ForwardLegs.Id]);
+
+    /// <summary>
+    /// The weapon arm on a shoulder (<see cref="Components.Mwp1Arm"/>, made for the left one) as the legs hold it (<paramref name="held"/>):
+    /// its shoulder with the upper arm raised out from hanging straight down by that angle and as long as they have it, both fixed (the
+    /// upper arm's mesh, one a length, turned out to it), the elbow at its end and the turret there (its pivot the elbow), pointing as far
+    /// as they let it. On the right everything mirrored across, so that both turn out to their own side and across the front alike.
+    /// </summary>
+    static ComponentDefinition Mwp1Armed(ComponentDefinition arm, string id, Mwp1PodPlace place, string name, ArmHold held)
+    {
+        float side = place.Out.X, raise = held.Raise * MathF.PI / 180;
+        Vector3 Across(Vector3 v) => v with { X = side * v.X };
+        const float degrees = MathF.PI / 180;
+        var station = arm.Weapons[0];
+        var carriage = station.Carriage!;
+        var elbow = Mwp1ArmElbow(held);
+        float outward = MathF.Min(carriage.Right, held.Out * degrees), inward = MathF.Min(carriage.Left, held.In * degrees);
+        return arm with
+        {
+            Parts =
+            [
+                new VehiclePart($"madbeep_mwp1_arm_{id}.mesh"),
+                new VehiclePart(Mwp1UpperArm(held.Length)) { Offset = Across(Components.Mwp1ArmShoulder), Rotation = Quaternion.CreateFromAxisAngle(Vector3.UnitZ, side * raise) },
+                new VehiclePart("madbeep_mwp1_elbow.mesh") { Offset = Across(elbow) },
+            ],
+            Weapons =
+            [
+                station with
+                {
+                    Name = name,
+                    Carriage = carriage with
+                    {
+                        Pivot = Across(elbow), Down = MathF.Min(carriage.Down, held.Down * degrees),
+                        Left = side > 0 ? inward : outward, Right = side > 0 ? outward : inward,
+                        Turning = [new VehiclePart($"madbeep_mwp1_yoke_{id}.mesh")],
+                        Tilting = [new VehiclePart($"madbeep_mwp1_forearm_{id}.mesh")],
+                    },
+                    Places = [.. station.Places.Select(p => p with { Position = Across(p.Position) })],
+                },
+            ],
+        };
+    }
+
+    /// <summary>
+    /// The elbow of the left arm held as <paramref name="held"/> has it, from the slot's mount.
+    /// </summary>
+    internal static Vector3 Mwp1ArmElbow(ArmHold held)
+    {
+        float raise = held.Raise * MathF.PI / 180;
+        return Components.Mwp1ArmShoulder + new Vector3(MathF.Sin(raise), -MathF.Cos(raise), 0) * held.Length;
+    }
+
+    /// <summary>
+    /// The upper arm from the shoulder down to the elbow, <paramref name="length"/> units long: a mesh for each length the legs hold the
+    /// arm at (art/build_mwp1.py's ARM_HOLDS).
+    /// </summary>
+    internal static string Mwp1UpperArm(float length) => $"madbeep_mwp1_upperarm_{(int)MathF.Round(length)}.mesh";
+
+    /// <summary>
+    /// The weapon arm's boxes as it stands at rest, in its slot's frame (out, up, along; art/build_mwp1.py's ARM_*): its shoulder with the
+    /// upper arm out to the elbow, and its gun pod with the yoke under the elbow.
+    /// </summary>
+    static (Vector3 Low, Vector3 High)[] Mwp1ArmBoxes(ComponentDefinition arm)
+    {
+        var carriage = arm.Weapons[0].Carriage!;
+        var shoulder = Components.Mwp1ArmShoulder;
+        var elbow = carriage.Pivot with { X = MathF.Abs(carriage.Pivot.X) };
+        var reach = new Vector3(Mwp1UpperArmHalf.X, Mwp1UpperArmHalf.X, Mwp1UpperArmHalf.Y);
+        var trunnion = elbow + carriage.Elbow;
+        return
+        [
+            (Vector3.Min(Mwp1ArmShoulderBox.Low, Vector3.Min(shoulder, elbow) - reach), Vector3.Max(Mwp1ArmShoulderBox.High, Vector3.Max(shoulder, elbow) + reach)),
+            (Vector3.Min(trunnion + Mwp1ArmPod.Low, elbow + Mwp1ArmYoke.Low), Vector3.Max(trunnion + Mwp1ArmPod.High, elbow + Mwp1ArmYoke.High)),
+        ];
+    }
+
+    /// <summary>
+    /// The weapon arm's parts as boxes (art/build_mwp1.py's ARM_*; Mwp1ArmTests checks the arm with them): the shoulder in its slot's
+    /// frame (out, up, along), the upper arm's half thickness across and along the body, the elbow's housing round its axis (its radius,
+    /// how far down and up from the elbow), the yoke turning under it from the elbow (out, up, ahead), and the gun pod from its trunnions.
+    /// </summary>
+    internal static readonly (Vector3 Low, Vector3 High) Mwp1ArmShoulderBox = (new(-0.5f, 0, -5), new(9, 12, 10)),
+        Mwp1ArmYoke = (new(-3.4f, -12, -3.4f), new(4.3f, -4, 3.4f)),
+        Mwp1ArmPod = (new(4.8f, -5.5f, -6), new(14.5f, 5.5f, 20));
+
+    internal static readonly Vector2 Mwp1UpperArmHalf = new(3, 3);
+
+    internal static readonly Vector3 Mwp1ArmElbowHousing = new(3.6f, -4, 3);
 
     /// <summary>
     /// Where the rows of boxes over and under the MWP1's picture stand (columns from its middle): moved toward the tank's box beside it
@@ -152,9 +245,7 @@ public sealed partial class MadBeepMod
     static SlotDefinition[] Mwp1Slots()
     {
         var engine = new Vector3(0, -9.5f, -7);
-        string[] leftGunnerNames = ["Left top gunner", "Left front gunner", "Left rear gunner"];
-        string[] rightGunnerNames = ["Right top gunner", "Right front gunner", "Right rear gunner"];
-        string[] backGunnerNames = ["Back top gunner", "Back left gunner", "Back right gunner"];
+        string[] armNames = ["Left arm", "Right arm"];
         return
         [
             Components.EngineBay("engine", "Engine", EngineTier.Heavy) with
@@ -172,11 +263,11 @@ public sealed partial class MadBeepMod
                 Mount = new Vector3(0, -16, -1), Point = OnTop("mwp1", 11, -1), Box = Under("mwp1", Mwp1Rows + 1),
                 Fit = Mwp1OnLegs,
             },
-            Mwp1Pod("left", new(new Vector3(19, 4, -1), Vector3.UnitX, Vector3.UnitZ), leftGunnerNames, OnTop("mwp1", 17.5f, -1), Over("mwp1", Mwp1Rows + 1))
+            Mwp1Pod("left", new(new Vector3(19, 4, -1), Vector3.UnitX, Vector3.UnitZ), armNames[0], OnTop("mwp1", 17.5f, -1), Over("mwp1", Mwp1Rows + 1))
                 with { Name = "Left side" },
-            Mwp1Pod("right", new(new Vector3(-19, 4, -1), -Vector3.UnitX, Vector3.UnitZ), rightGunnerNames, OnTop("mwp1", -17.5f, -1), Over("mwp1", Mwp1Rows - 1))
+            Mwp1Pod("right", new(new Vector3(-19, 4, -1), -Vector3.UnitX, Vector3.UnitZ), armNames[1], OnTop("mwp1", -17.5f, -1), Over("mwp1", Mwp1Rows - 1))
                 with { Name = "Right side" },
-            Mwp1Pod("back", new(new Vector3(0, 4, -15.5f), -Vector3.UnitZ, Vector3.UnitX), backGunnerNames, OnTop("mwp1", 0, -15.5f), Under("mwp1", Mwp1Rows))
+            Mwp1Pod("back", new(new Vector3(0, 4, -15.5f), -Vector3.UnitZ, Vector3.UnitX), null, OnTop("mwp1", 0, -15.5f), Under("mwp1", Mwp1Rows))
                 with { Name = "Back", Stock = Components.Mwp1CargoPod },
             Armoured("mwp1", OnTop("mwp1", 0, 8), Over("mwp1", Mwp1Rows), 600, 1500, 3500),
         ];
@@ -272,11 +363,14 @@ public sealed partial class MadBeepMod
 
     /// <summary>
     /// The MWP1's templates: a V16 diesel for the upgraded fit, the V20 diesel fully tuned on the quadruped legs under heavy plating for the
-    /// top one; and a fit per role: cargo (three cargo boxes on the quadruped legs, the long-range tank, armor plates), assault (three turret
-    /// pods of harpoon mkII's and double-barrel ones on the spider legs under heavy plating, the V20 diesel with a twin turbo and two
-    /// generators for them), balanced (a turret pod of the same mix and two cargo boxes on its stock legs under armor plates, the V16 diesel
-    /// with a twin turbo) and scout (nothing on it, its back's cargo box off too, on the reverse-joint legs: every heavy engine reaches
-    /// their pace on the flat, so a tuned V16 diesel for power to spare on slopes and fuel injection with the long-range tank for its range).
+    /// top one; and a fit per role: cargo (three cargo boxes on the quadruped legs, the long-range tank, armor plates), assault (a weapon arm
+    /// on each shoulder with a machine gun inside and a Gatling gun outside, by the arm's magazine, and the rocket launcher on its back, on
+    /// the spider legs under heavy plating, the V20 diesel with a twin turbo, an intercooler and injection), balanced (one such arm and a
+    /// second cargo box on its stock legs under armor plates, the V16 diesel with a twin turbo) and scout (nothing on it, its back's cargo
+    /// box off too, on the reverse-joint legs: every heavy engine reaches their pace on the flat, so a tuned V16 diesel for power to spare on
+    /// slopes and fuel injection with the long-range tank for its range). The rounds and rockets are no component: each arm and the
+    /// launcher bring room for them in the ammo store, and the fits with them are spawned with what their guns use, as much as fits
+    /// (<see cref="Mwp1AssaultLoad"/>, <see cref="Mwp1BalancedLoad"/>); any other is loaded by hand.
     /// </summary>
     static VehicleTemplate[] Mwp1Templates(VehicleDefinition mwp1) =>
     [
@@ -293,18 +387,17 @@ public sealed partial class MadBeepMod
         ]),
         Template(mwp1, "assault",
         [
-            .. Engine("engine", Components.V20Diesel, EngineUpgrades.HeavyTwinTurbo, EngineUpgrades.HeavyIntercooler, EngineUpgrades.HeavyGenerator, EngineUpgrades.HeavyGenerator),
+            .. Engine("engine", Components.V20Diesel, EngineUpgrades.HeavyTwinTurbo, EngineUpgrades.HeavyIntercooler, EngineUpgrades.HeavyInjection),
             .. Tanks(mwp1, true), ("legs", Components.SpiderLegs), ("armour", Components.HeavyPlating),
-            ("left", Components.Mwp1TurretPod), .. Armed("left", Mwp1Guns),
-            ("right", Components.Mwp1TurretPod), .. Armed("right", Mwp1Guns),
-            ("back", Components.Mwp1TurretPod), .. Armed("back", Mwp1Guns),
-        ]),
+            ("left", Components.Mwp1Arm), .. Armed("left", Mwp1Guns), ("right", Components.Mwp1Arm), .. Armed("right", Mwp1Guns),
+            ("back", Components.Mwp1Launcher),
+        ]) with { Cargo = Mwp1AssaultLoad },
         Template(mwp1, "balanced",
         [
             .. Mwp1Upgraded(mwp1), .. Engine("engine", Components.V16Diesel, EngineUpgrades.HeavyTwinTurbo, EngineUpgrades.HeavyInjection),
             .. Tanks(mwp1, true), ("armour", Components.ArmourPlates),
-            ("left", Components.Mwp1TurretPod), .. Armed("left", Mwp1Guns), ("right", Components.Mwp1CargoPod),
-        ]),
+            ("left", Components.Mwp1Arm), .. Armed("left", Mwp1Guns), ("right", Components.Mwp1CargoPod),
+        ]) with { Cargo = Mwp1BalancedLoad },
         Template(mwp1, "scout",
         [
             .. Engine("engine", Components.V16Diesel, EngineUpgrades.HeavyTwinTurbo, EngineUpgrades.HeavyInjection, EngineUpgrades.HeavyFuelInjection),
@@ -313,9 +406,28 @@ public sealed partial class MadBeepMod
     ];
 
     /// <summary>
-    /// A turret pod's guns: two harpoon mkII's for range and a double-barrel one between them.
+    /// A weapon arm's guns: the machine gun inside, the Gatling gun outside, nearer the arm's magazine.
     /// </summary>
-    static readonly ComponentDefinition[] Mwp1Guns = [Components.HarpoonTurretMk2, Components.DoubleHarpoonTurret, Components.HarpoonTurretMk2];
+    static readonly ComponentDefinition[] Mwp1Guns = [Components.MachineGun, Components.GatlingGun];
+
+    /// <summary>
+    /// What the assault fit is spawned with, filling its ammo store (two arms' and the launcher's, 8 by 28) but two rows: two crates of
+    /// 12.7 mm (2000 rounds: over 8 minutes of fire for its two machine guns), two crates and four cans of 7.62 mm (8000 rounds: over
+    /// 3 minutes for its two Gatling guns) and four crates of rockets (two salvoes, beside the tubes it loads first).
+    /// </summary>
+    static readonly Dictionary<string, int> Mwp1AssaultLoad = new()
+    {
+        [Components.CrateId] = 2, [Components.GatlingCrateId] = 2, [Components.GatlingCanId] = 4, [Components.RocketCrateId] = 4,
+    };
+
+    /// <summary>
+    /// What the balanced fit is spawned with in its one arm's ammo store (8 by 8): a crate of 12.7 mm (over 8 minutes of fire for its machine
+    /// gun), a crate and four cans of 7.62 mm (5000 rounds: over 4 minutes for its Gatling gun).
+    /// </summary>
+    static readonly Dictionary<string, int> Mwp1BalancedLoad = new()
+    {
+        [Components.CrateId] = 1, [Components.GatlingCrateId] = 1, [Components.GatlingCanId] = 4,
+    };
 
     static IEnumerable<(string, ComponentDefinition?)> Mwp1Upgraded(VehicleDefinition mwp1) =>
         [.. Engine("engine", Components.V16Diesel, LightTune(EngineTier.Heavy)), .. Tanks(mwp1, false), ("armour", Components.ScrapPlates)];
