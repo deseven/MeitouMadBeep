@@ -79,7 +79,7 @@ public class WeaponTests
 
     /// <summary>
     /// The launcher on the back: one station the pilot works, its one launcher with the owner's figures (twenty tubes, 2 s a tube, 30 to
-    /// 150 m, three hostiles at least), its carriage turning all round and tilting past the rocket's launch, twenty mouths at the tubes'
+    /// 150 m, six hostiles at least), its carriage turning all round and tilting past the rocket's launch, twenty mouths at the tubes'
     /// fronts, each followed in the ripple by the one diagonally opposite it, the stock warhead; it brings a box of its own and room for a
     /// full reload and a spare crate of rockets, and its sweep stays within a metre of its turntable, which stands behind the torso, a
     /// little over the roof's rear.
@@ -88,7 +88,7 @@ public class WeaponTests
     public void TheLauncherRipplesTwentyRocketsIntoACrowd()
     {
         var launcher = Launcher;
-        Assert.Equal((20, 2f, 1500f, 300f, 3), (launcher.Tubes, launcher.ReloadSeconds, launcher.Range, launcher.MinRange, launcher.MinTargets));
+        Assert.Equal((20, 2f, 1500f, 300f, 6), (launcher.Tubes, launcher.ReloadSeconds, launcher.Range, launcher.MinRange, launcher.MinTargets));
         Assert.Same(ShellDefinition.Warhead, launcher.Shell.Blast);
         Assert.Equal(20, launcher.Mouths.Count);
         Assert.Equal(20, launcher.Mouths.Distinct().Count());

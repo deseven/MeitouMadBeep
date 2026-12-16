@@ -61,7 +61,7 @@ static partial class Components
     /// turntable's motor, the lift and the loader draw 2 units of electricity.
     /// </summary>
     public static readonly WeaponDefinition RocketLauncher =
-        SalvoLauncher.Of(new SalvoDefinition(Rocket) { Tubes = 20, Ammo = [RocketCrateId], Mouths = TubeMouths, StowSeconds = StowSeconds, StowIdle = StowIdle }) with
+        SalvoLauncher.Of(new SalvoDefinition(Rocket) { Tubes = 20, MinTargets = 6, Ammo = [RocketCrateId], Mouths = TubeMouths, StowSeconds = StowSeconds, StowIdle = StowIdle }) with
         {
             Draw = 2,
             Parts = [new VehiclePart("madbeep_launcher_tubes.mesh")],
@@ -76,6 +76,9 @@ static partial class Components
             Sound = new ShotSoundDefinition { Kind = ShotKind.Rocket, Calibre = 0.8f },
             Flash = "madbeep_rocket_launch", FlashSeconds = 1,
             Mechanism = new MechanismSoundDefinition(),
+            // Drawn only: each rocket jolts the box and pushes the vehicle's body down and back a little, a full ripple a bump of some
+            // 10 cm and 1.5 degrees.
+            Recoil = new RecoilDefinition { Kick = 0.01f, KickSeconds = 0.05f, Push = 0.35f, Tip = 0.008f, BodySeconds = 0.15f },
             Pose = new LauncherStow
             {
                 Depth = StowDepth,

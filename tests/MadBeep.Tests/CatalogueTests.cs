@@ -630,7 +630,7 @@ public class CatalogueTests
         Assert.Equal((left.Carriage.Down, left.Carriage.Up), (right.Carriage.Down, right.Carriage.Up));
         Assert.Equal(left.Weapons.Select(w => Mirror(w.Place.Position)), right.Weapons.Select(w => w.Place.Position));
         Assert.True(left.Definition.Position.X > 0 && left.Carriage.Right > left.Carriage.Left, "the left arm turns further out (+x) than across");
-        Assert.True(left.Carriage.TurnRate >= 2, "as brisk as an arm");
+        Assert.InRange(left.Carriage.TurnRate, 1, 1.5f); // brisk, but seen to swing between targets
 
         foreach (var station in stations)
         {

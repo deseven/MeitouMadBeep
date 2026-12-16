@@ -19,6 +19,11 @@ static partial class Components
     const int TurretWidth = 4, TurretHeight = 6;
 
     /// <summary>
+    /// The guns' tracer (units): a short streak, the bullet in flight, not the game's line of 0.2 s of a bolt's flight (40 m at their speed).
+    /// </summary>
+    const float BulletTracer = 20;
+
+    /// <summary>
     /// The game's turrets: each its BUILDING record, the electricity that building draws, and its gun's mesh for the item.
     /// </summary>
     public static readonly ComponentDefinition
@@ -86,7 +91,7 @@ static partial class Components
         Weapon = GunWeapon.Of(new GunDefinition
         {
             Range = 1200, ShotSpeed = 2000, Interval = 0.5f, DamageMin = 100, DamageMax = 135, Spread = 0.35f, Deviation = 6,
-            Mesh = "madbeep_mg_round.mesh", Ammo = [CanId, CrateId],
+            Mesh = "madbeep_mg_round.mesh", TracerLength = BulletTracer, Ammo = [CanId, CrateId],
         }) with
         {
             Parts = [new VehiclePart("madbeep_mg.mesh")],
@@ -94,6 +99,8 @@ static partial class Components
             Carriage = Pintle([new VehiclePart("madbeep_mg_shield.mesh")], 2),
             Sound = new ShotSoundDefinition { Calibre = 1 },
             Flash = "madbeep_mg_flash", FlashSeconds = 0.8f,
+            // Drawn only: each heavy round jerks its muzzle up and a little aside.
+            Recoil = new RecoilDefinition { Kick = 0.015f, Shake = 0.6f, KickSeconds = 0.05f },
         },
     };
 
@@ -115,7 +122,7 @@ static partial class Components
         Weapon = GunWeapon.Of(new GunDefinition
         {
             Range = 800, ShotSpeed = 2000, Interval = 0.05f, DamageMin = 40, DamageMax = 60, Spread = 2.5f, Deviation = 4, SpinUp = 1.2f, SpinDown = 3,
-            Mesh = "madbeep_gatling_round.mesh", Ammo = [GatlingCanId, GatlingCrateId],
+            Mesh = "madbeep_gatling_round.mesh", TracerLength = BulletTracer, Ammo = [GatlingCanId, GatlingCrateId],
         }) with
         {
             Draw = 3,
@@ -126,6 +133,8 @@ static partial class Components
             Carriage = Pintle([new VehiclePart("madbeep_gatling_feed.mesh")], 2.5f),
             SpinSound = new SpinSoundDefinition { MotorHz = 150, Calibre = 0.5f },
             Flash = "madbeep_gatling_flash", FlashSeconds = 0.3f, FlashGap = 0.1f,
+            // Drawn only: its stream of small kicks makes what carries it shudder while it fires.
+            Recoil = new RecoilDefinition { Kick = 0.008f, Shake = 2, KickSeconds = 0.03f },
         },
     };
 

@@ -149,7 +149,8 @@ static partial class Components
     /// guns take their rounds from the vehicle's ammo store, to which the arm brings four crates' room (8 by 8, the most of any part); with
     /// no gun in it, it does nothing. It points from 75 degrees down to 60 up, 85 out to its own side and 28 across the front (the two arms'
     /// arcs overlap ahead), never behind it, as far as the legs let it. Its limits keep it clear of the torso, its armour, the other pods
-    /// and the legs standing and stepping, and the pod of its own upper arm and elbow (Mwp1ArmTests). Brisk as an arm, 2 rad/s. Weighed as
+    /// and the legs standing and stepping, and the pod of its own upper arm and elbow (Mwp1ArmTests). It turns and tilts at 1.2 rad/s: brisk, but
+    /// seen to swing from one target to the next (at 2 it looked instant). Weighed as
     /// 1.2 t: the pod's welded plate round its guns and ammunition, the armoured upper arm and the shoulder.
     /// </summary>
     public static readonly ComponentDefinition Mwp1Arm = Kit(Pod, "arm", "MWP1 weapon arm", 10, 10, 1200, 6000, "madbeep_mwp1_arm.mesh") with
@@ -171,7 +172,7 @@ static partial class Components
                 Carriage = new CarriageDefinition
                 {
                     Pivot = Mwp1ArmShoulder - new Vector3(0, Mwp1ArmLength, 0), Elbow = new Vector3(0, -Mwp1ArmTrunnion, 0),
-                    Left = 28 * MathF.PI / 180, Right = 85 * MathF.PI / 180, Down = 75 * MathF.PI / 180, Up = 60 * MathF.PI / 180, TurnRate = 2,
+                    Left = 28 * MathF.PI / 180, Right = 85 * MathF.PI / 180, Down = 75 * MathF.PI / 180, Up = 60 * MathF.PI / 180, TurnRate = 1.2f,
                     Turning = [new VehiclePart("madbeep_mwp1_yoke_left.mesh")],
                     Tilting = [new VehiclePart("madbeep_mwp1_forearm_left.mesh")],
                 },
