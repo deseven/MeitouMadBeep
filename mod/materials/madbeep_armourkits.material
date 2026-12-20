@@ -1,0 +1,227 @@
+material MadBeepArmourKitArmourGrey
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Corrosion_C_12.dds
+            }
+            texture_unit normal
+            {
+                texture Corrosion_C_12_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepArmourKitArmourSlit
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture basicGate.dds
+            }
+            texture_unit normal
+            {
+                texture basicGate_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepArmourKitArmourRust
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture metal14.dds
+            }
+            texture_unit normal
+            {
+                texture metal14_NML.dds
+            }
+        }
+    }
+}
+
+material MadBeepArmourKitArmourRed
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture redpaintrust.dds
+            }
+            texture_unit normal
+            {
+                texture redpaintrust_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepArmourKitArmourSalvage
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture MetalFloorsRusted0045_L.dds
+            }
+            texture_unit normal
+            {
+                texture MetalFloorsRusted0045_L_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepArmourKitArmourWeld
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture basicGate.dds
+            }
+            texture_unit normal
+            {
+                texture basicGate_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepArmourKitArmourBolt
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture basicGate.dds
+            }
+            texture_unit normal
+            {
+                texture basicGate_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepArmourKitKitPlates
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Corrosion_C_12.dds
+            }
+            texture_unit normal
+            {
+                texture Corrosion_C_12_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepArmourKitKitSteel
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture basicGate.dds
+            }
+            texture_unit normal
+            {
+                texture basicGate_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepArmourKitTimber
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_wood_g16.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_wood_g16_n.png
+            }
+        }
+    }
+}
+
+material MadBeepArmourKitArmourHeavy
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Corrosion_C_12.dds
+            }
+            texture_unit normal
+            {
+                texture Corrosion_C_12_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepArmourKitArmourRivet
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture basicGate.dds
+            }
+            texture_unit normal
+            {
+                texture basicGate_n.dds
+            }
+        }
+    }
+}

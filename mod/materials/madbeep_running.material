@@ -1,0 +1,185 @@
+material MadBeepRunningEngineDark
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture basicGate.dds
+            }
+            texture_unit normal
+            {
+                texture basicGate_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepRunningEngineChrome
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture basicGate.dds
+            }
+            texture_unit normal
+            {
+                texture basicGate_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepRunningEngineSteel
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture basicGate.dds
+            }
+            texture_unit normal
+            {
+                texture basicGate_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepRunningEngineHose
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture basicGate.dds
+            }
+            texture_unit normal
+            {
+                texture basicGate_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepRunningEngineAlloy
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture basicGate.dds
+            }
+            texture_unit normal
+            {
+                texture basicGate_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepRunningRunningBlack
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture basicGate.dds
+            }
+            texture_unit normal
+            {
+                texture basicGate_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepRunningEngineRed
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture redpaintrust.dds
+            }
+            texture_unit normal
+            {
+                texture redpaintrust_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepRunningRunningYellow
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture basicGate.dds
+            }
+            texture_unit normal
+            {
+                texture basicGate_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepRunningRunningGold
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture basicGate.dds
+            }
+            texture_unit normal
+            {
+                texture basicGate_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepRunningEngineGreen
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Severe_C_01.dds
+            }
+        }
+    }
+}

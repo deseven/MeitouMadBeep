@@ -66,6 +66,13 @@ COMPONENT_ICONS = {
     "madbeep-tank-stock-heavy": (8, 6, ["madbeep_tank_stock_heavy.mesh"]),
     "madbeep-tank-enlarged-heavy": (8, 6, ["madbeep_tank_enlarged_heavy.mesh"]),
     "madbeep-tank-longrange-heavy": (8, 6, ["madbeep_tank_longrange_heavy.mesh"]),
+    "madbeep-suspension-stock": (8, 5, ["madbeep_suspension_stock.mesh"]),
+    "madbeep-suspension-offroad": (8, 5, ["madbeep_suspension_offroad.mesh"]),
+    "madbeep-suspension-lifted": (8, 5, ["madbeep_suspension_lifted.mesh"]),
+    "madbeep-suspension-forks-stock": (4, 3, ["madbeep_suspension_forks_stock.mesh"]),
+    "madbeep-suspension-forks-offroad": (4, 3, ["madbeep_suspension_forks_offroad.mesh"]),
+    "madbeep-suspension-forks-long": (4, 3, ["madbeep_suspension_forks_long.mesh"]),
+    "madbeep-drive-transfer": (6, 4, ["madbeep_drive_transfer.mesh"]),
     "madbeep-gear-halftrack": (12, 20, ["madbeep_hog_halftrack.mesh"]),
     "madbeep-gear-fulltrack": (12, 20, ["madbeep_hog_fulltrack.mesh"]),
     "madbeep-legs-forward": (12, 14, ["madbeep_mwp1_legs.mesh"]),
@@ -82,13 +89,19 @@ COMPONENT_ICONS = {
     "madbeep-ammo-762": (4, 4, ["madbeep_ammo_762_crate.mesh"]),
     "madbeep-pod-launcher": (10, 10, ["madbeep_pod_launcher.mesh"]),
     "madbeep-ammo-rockets": (8, 4, ["madbeep_ammo_rockets.mesh"]),
+    "madbeep-propeller-stock": (4, 4, ["madbeep_propeller_stock.mesh"]),
+    "madbeep-propeller-fast": (4, 4, ["madbeep_propeller_fast.mesh"]),
+    "madbeep-propeller-tug": (4, 4, ["madbeep_propeller_tug.mesh"]),
+    "madbeep-propeller-large-stock": (8, 8, ["madbeep_propeller_large_stock.mesh"]),
+    "madbeep-propeller-large-fast": (8, 8, ["madbeep_propeller_large_fast.mesh"]),
+    "madbeep-propeller-large-tug": (8, 8, ["madbeep_propeller_large_tug.mesh"]),
     "madbeep-rotor-scrap": (8, 2, ["madbeep_fly_rotor.mesh"]),
     "madbeep-rotor-long": (8, 2, ["madbeep_fly_rotor_long.mesh"]),
     "madbeep-rotor-broad-scrap": (12, 2, ["madbeep_firefly_rotor.mesh"]),
     "madbeep-rotor-broad-long": (12, 2, ["madbeep_firefly_rotor_long.mesh"]),
-    "madbeep-armour-scrap": (5, 5, ["madbeep_geep_armour_scrap.mesh"]),
-    "madbeep-armour-plates": (6, 6, ["madbeep_puma_armour_plates.mesh"]),
-    "madbeep-armour-heavy": (8, 8, ["madbeep_hog_armour_heavy.mesh"]),
+    "madbeep-armour-scrap": (5, 5, ["madbeep_armour_scrap.mesh"]),
+    "madbeep-armour-plates": (6, 6, ["madbeep_armour_plates.mesh"]),
+    "madbeep-armour-heavy": (8, 8, ["madbeep_armour_heavy.mesh"]),
     "madbeep-cover-hardtop": (6, 6, ["madbeep_geep_cabin.mesh"]),
     "madbeep-gas-cells": (12, 20, ["madbeep_cicada_cells.mesh"]),
     "madbeep-steering-fins": (8, 8, ["madbeep_cicada_fins.mesh"]),
@@ -120,4 +133,25 @@ COMPONENT_ICONS = {
     "madbeep-deck-guns2": (12, 12, ["madbeep_dogfish_fore_turrets.mesh"]),
     "madbeep-pylon-gun": (6, 8, ["madbeep_firefly_turret_left.mesh"]),
     "madbeep-hold-cargo": (8, 8, ["madbeep_firefly_cargo.mesh"]),
+}
+
+# The guns are seen as the heavy machine gun is, from ahead and to one side, well above, whatever their outline.
+GUN_VIEW = ((125, 55, 0),)
+COMPONENT_VIEWS = {"madbeep-turret-mg": GUN_VIEW, "madbeep-turret-gatling": GUN_VIEW}
+# The screws lie flat and are seen steeply from above, so their blades read.
+COMPONENT_VIEWS.update({f"madbeep-propeller-{s}{t}": ((20, 62, 0),) for s in ("", "large-") for t in ("stock", "fast", "tug")})
+# The armour kits are seen from a front corner well above, so that the top of the stack and what lies on it read.
+COMPONENT_VIEWS.update({f"madbeep-armour-{t}": ((35, 45, 0),) for t in ("scrap", "plates", "heavy")})
+# The AWD kit from the shafts' side, well above, so the case doesn't hide them.
+COMPONENT_VIEWS["madbeep-drive-transfer"] = ((70, 45, 0),)
+
+# The game's own turrets offered as items (src/MadBeep/Components/Turrets.cs), which have no model of their own: their footprint, the game's
+# mesh of the gun (the item's) and its diffuse texture, which build_stock_turrets.py draws them from. Only the picture goes into the mod.
+GAME_TURRET_ICONS = {
+    "madbeep-turret-crossbow": (4, 6, "crossturret_main01.mesh", "Crossbow Turret_Diff_HI.dds"),
+    "madbeep-turret-crossbow2": (4, 6, "crossturret_main.mesh", "Crossbow Turret_Diff_HI.dds"),
+    "madbeep-turret-harpoon": (4, 6, "turret00.mesh", "Turret_Diff.dds"),
+    "madbeep-turret-harpoon2": (4, 6, "turret01.mesh", "Turret_Diff.dds"),
+    "madbeep-turret-harpoon-double": (4, 6, "turret01_double.mesh", "Turret_Diff.dds"),
+    "madbeep-turret-harpoon-multi": (4, 6, "turret02.mesh", "Turret_Diff.dds"),
 }

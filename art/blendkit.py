@@ -14,7 +14,7 @@ from mathutils import Matrix, Vector
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from icons import COMPONENT_ICONS  # noqa: E402
+from icons import COMPONENT_ICONS, COMPONENT_VIEWS  # noqa: E402
 from make_assets import mesh_file, mesh_file_multi  # noqa: E402
 
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
@@ -678,7 +678,8 @@ def icons_due(ob, path):
         if component not in _DRAWN and os.path.basename(path) in meshes and all(m in _EXPORTED for m in meshes):
             _DRAWN.add(component)
             os.makedirs(ICON_DIR, exist_ok=True)
-            icon([_EXPORTED[m] for m in meshes], os.path.join(ICON_DIR, component + ".png"), width, height)
+            icon([_EXPORTED[m] for m in meshes], os.path.join(ICON_DIR, component + ".png"), width, height,
+                 COMPONENT_VIEWS.get(component, ICON_VIEWS))
 
 
 def tint_for_render(m):
@@ -699,10 +700,10 @@ def tint_for_render(m):
     links.new(times.outputs["Vector"], base)
 
 
-def icon(objects, path, width, height):
+def icon(objects, path, width, height, views=ICON_VIEWS):
     """A component's icon for the inventory: objects alone, wherever they stand in the vehicle's space, with their materials on a
     transparent ground, upright, lit from the camera as the game lights its own item icons. The picture is width by height cells and the
-    item fills it: of the views ICON_VIEWS gives, the one whose outline is nearest the footprint's proportion is taken."""
+    item fills it: of the views given (ICON_VIEWS), the one whose outline is nearest the footprint's proportion is taken."""
     scene = bpy.data.scenes.new("icon")
     points = []
     for ob in objects:
@@ -715,7 +716,7 @@ def icon(objects, path, width, height):
     points = np.concatenate(points)
 
     best = None
-    for turn, up, worse in ICON_VIEWS:
+    for turn, up, worse in views:
         a, e = math.radians(turn), math.radians(up)
         toward = np.array((math.cos(e) * math.cos(a), math.cos(e) * math.sin(a), math.sin(e)))
         across = np.cross((0, 0, 1), toward)

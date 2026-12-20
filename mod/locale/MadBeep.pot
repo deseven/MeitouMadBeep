@@ -1010,7 +1010,10 @@ msgstr ""
 msgid "Turret mount 3"
 msgstr ""
 
-msgid "Turrets"
+msgid "Weapons"
+msgstr ""
+
+msgid "Ammo"
 msgstr ""
 
 msgid "Generator output"

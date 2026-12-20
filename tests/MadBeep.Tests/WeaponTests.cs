@@ -223,8 +223,8 @@ public class WeaponTests
     }
 
     /// <summary>
-    /// Every weapon of the mod's takes its ammunition only as items of the mod's own, and each fits the ammo store of the part that carries
-    /// the weapon: the guns' cans and crates the smallest mount's, the rockets' crate the launcher's.
+    /// Every weapon of the mod's takes its ammunition only as items of the mod's own, the game's turrets the game's bolts, and each fits the ammo
+    /// store of the part that carries the weapon: the guns' cans and crates and the bolts the smallest mount's, the rockets' crate the launcher's.
     /// </summary>
     [Fact]
     public void EachWeaponsAmmunitionFitsItsStore()
@@ -239,6 +239,14 @@ public class WeaponTests
                 Assert.True(CatalogueTests.Packs(kit.AmmoStore!, [(items[id].Width, items[id].Height)]), $"{kit.Id} {id}");
         Assert.True(CatalogueTests.Packs(Components.Mwp1Launcher.AmmoStore!, Enumerable.Repeat((8, 4), 3)));
         Assert.Equal(Components.CrateRockets, items[Components.RocketCrateId].Rounds);
+
+        // The game's turrets fire the game's bolts, one grade each: regulars from the crossbows, heavies from the harpoon guns.
+        Assert.All(new[] { Components.MountedCrossbow, Components.MountedCrossbowMk2 }, t => Assert.Equal([TurretWeapon.RegularBolts], t.Weapon!.Ammo));
+        Assert.All(new[] { Components.HarpoonTurret, Components.HarpoonTurretMk2, Components.DoubleHarpoonTurret, Components.MultiHarpoonTurret },
+            t => Assert.Equal([TurretWeapon.HeavyBolts], t.Weapon!.Ammo));
+        foreach (var kit in s_components.Where(c => c.Slots.Any(s => s.Kind == Components.Turret)))
+            foreach (var bolts in Components.GameBolts)
+                Assert.True(CatalogueTests.Packs(kit.AmmoStore!, [(bolts.Width, bolts.Height)]), $"{kit.Id} {bolts.Id}");
         Assert.All(Components.AmmoItems, a => Assert.Equal(a.Name, Components.AmmoTexts(a.Id, "name", t => t)));
         Assert.All(Components.AmmoItems, a => Assert.Equal(a.Text, Components.AmmoTexts(a.Id, "description", t => t)));
     }

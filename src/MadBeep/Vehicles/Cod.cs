@@ -110,7 +110,7 @@ public sealed partial class MadBeepMod
         [
             .. CodUpgraded(cod), .. Engine("engine", Components.Six, FullTune(EngineTier.Light)), ("armour", Components.ArmourPlates),
             ("bow", Components.CodGunTub), .. Armed("bow", Components.DoubleHarpoonTurret),
-        ]),
+        ]) with { Cargo = Heavies(4) },
     ];
 
     static IEnumerable<(string, ComponentDefinition?)> CodUpgraded(VehicleDefinition cod) =>

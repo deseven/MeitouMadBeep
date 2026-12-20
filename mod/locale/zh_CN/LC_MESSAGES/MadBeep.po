@@ -1011,8 +1011,11 @@ msgstr "炮塔座 2"
 msgid "Turret mount 3"
 msgstr "炮塔座 3"
 
-msgid "Turrets"
-msgstr "炮塔"
+msgid "Weapons"
+msgstr "武器"
+
+msgid "Ammo"
+msgstr "弹药"
 
 msgid "Generator output"
 msgstr "发电量"

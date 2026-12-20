@@ -1011,8 +1011,11 @@ msgstr "Geschützlafette 2"
 msgid "Turret mount 3"
 msgstr "Geschützlafette 3"
 
-msgid "Turrets"
-msgstr "Geschütze"
+msgid "Weapons"
+msgstr "Waffen"
+
+msgid "Ammo"
+msgstr "Munition"
 
 msgid "Generator output"
 msgstr "Generatorleistung"

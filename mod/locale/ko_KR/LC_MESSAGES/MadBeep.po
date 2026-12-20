@@ -1011,8 +1011,11 @@ msgstr "포탑 거치대 2"
 msgid "Turret mount 3"
 msgstr "포탑 거치대 3"
 
-msgid "Turrets"
-msgstr "포탑"
+msgid "Weapons"
+msgstr "무기"
+
+msgid "Ammo"
+msgstr "탄약"
 
 msgid "Generator output"
 msgstr "발전량"

@@ -1011,8 +1011,11 @@ msgstr "Affût de tourelle 2"
 msgid "Turret mount 3"
 msgstr "Affût de tourelle 3"
 
-msgid "Turrets"
-msgstr "Tourelles"
+msgid "Weapons"
+msgstr "Armes"
+
+msgid "Ammo"
+msgstr "Munitions"
 
 msgid "Generator output"
 msgstr "Production du générateur"

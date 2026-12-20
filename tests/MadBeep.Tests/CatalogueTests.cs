@@ -67,7 +67,7 @@ public class CatalogueTests
         ["Engine components: medium"] = s_upgradeSlots, ["Engine components: heavy"] = s_upgradeSlots, ["Wheels"] = ["Wheels"],
         ["Suspension"] = ["Suspension"], ["Optional upgrades"] = ["AWD"], ["Propellers"] = ["Propeller"], ["Armor"] = ["Armor"],
         ["Gearboxes: light"] = ["Gearbox"], ["Gearboxes: medium"] = ["Gearbox"], ["Gearboxes: heavy"] = ["Gearbox"],
-        ["Turrets"] = ["Turret mount 1", "Turret mount 2", "Turret mount 3", "Inner gun", "Outer gun"],
+        ["Weapons"] = ["Turret mount 1", "Turret mount 2", "Turret mount 3", "Inner gun", "Outer gun"],
         ["Fuel tanks: light"] = s_tankSlots, ["Fuel tanks: medium"] = s_tankSlots, ["Fuel tanks: heavy"] = s_tankSlots,
     };
 
@@ -541,13 +541,15 @@ public class CatalogueTests
     }
 
     /// <summary>
-    /// What a template is spawned with is ammunition only, and it all fits its ammo store as the framework puts it there: the items by their
-    /// record ids in ordinal order, each into the first free cells row by row (the engine's auto-add).
+    /// What a template is spawned with is ammunition only (the mod's own or the game's bolts), and it all fits its ammo store as the framework
+    /// puts it there: the items by their record ids in ordinal order, each into the first free cells row by row (the engine's auto-add). A fit
+    /// with the game's turrets brings their bolts, and only those its turrets fire.
     /// </summary>
     [Fact]
     public void ATemplatesAmmunitionFitsItsAmmoStore()
     {
-        var items = Components.AmmoItems.ToDictionary(a => a.Id);
+        var items = Components.AmmoItems.Select(a => (a.Id, a.Width, a.Height)).Concat(Components.GameBolts.Select(b => (b.Id, b.Width, b.Height)))
+            .ToDictionary(a => a.Id);
         int loaded = 0;
         foreach (var v in s_vehicles)
             foreach (var name in v.TemplateNames)
@@ -563,7 +565,15 @@ public class CatalogueTests
                 loaded++;
             }
 
-        Assert.Equal(4, loaded);
+        Assert.Equal(14, loaded);
+        foreach (var v in s_vehicles)
+            foreach (var template in v.Templates)
+            {
+                var fitted = v.WithInstalled(v.Template(template.Name)!);
+                string[] fired = [.. fitted.Stations.SelectMany(s => s.Weapons).SelectMany(w => w.Weapon.Ammo).Distinct()];
+                string[] bolts = [.. fired.Where(id => Components.GameBolts.Any(b => b.Id == id))];
+                Assert.Equal(bolts.Order(StringComparer.Ordinal), template.Cargo.Keys.Where(id => Components.GameBolts.Any(b => b.Id == id)).Order(StringComparer.Ordinal));
+            }
         var mwp1 = s_vehicles.Single(v => v.Id == MadBeepMod.Mwp1Id);
         Assert.Equal(new AmmoStoreDefinition(8, 28), mwp1.WithInstalled(mwp1.Template("assault")!).AmmoGrid);
         Assert.Equal(4, mwp1.Templates.Single(t => t.Name == "assault").Cargo![Components.RocketCrateId]);

@@ -160,7 +160,7 @@ public sealed partial class MadBeepMod
             .. PumaUpgraded(puma), .. Engine("engine", Components.V10, EngineUpgrades.MediumTwinTurbo, EngineUpgrades.MediumIntercooler, EngineUpgrades.MediumGenerator),
             ("tyres", Components.OffRoadTyres), ("armour", Components.ArmourPlates),
             ("bed", Components.PumaGunTub), .. Armed("bed", Components.DoubleHarpoonTurret),
-        ]),
+        ]) with { Cargo = Heavies(4) },
         Template(puma, "machinegun", [.. PumaUpgraded(puma), ("bed", Components.PumaGunTub), .. Armed("bed", Components.MachineGun)])
             with { Cargo = new Dictionary<string, int> { [Components.CrateId] = 1, [Components.CanId] = 4 } },
         Template(puma, "gatling", [.. PumaUpgraded(puma), ("bed", Components.PumaGunTub), .. Armed("bed", Components.GatlingGun)])

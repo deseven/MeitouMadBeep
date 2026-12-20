@@ -178,7 +178,7 @@ public sealed partial class MadBeepMod
         [
             .. FireflyUpgraded(firefly), .. FireflyLifter, ("rotor", Components.BroadLongBlades), ("armour", Components.ArmourPlates),
             ("left", Components.DoorGun), .. Armed("left", Components.HarpoonTurretMk2), ("right", Components.DoorGun), .. Armed("right", Components.HarpoonTurretMk2),
-        ]),
+        ]) with { Cargo = Heavies(4) },
     ];
 
     static IEnumerable<(string, ComponentDefinition?)> FireflyUpgraded(VehicleDefinition firefly) =>

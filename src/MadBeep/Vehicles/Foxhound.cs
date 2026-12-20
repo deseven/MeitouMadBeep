@@ -188,7 +188,7 @@ public sealed partial class MadBeepMod
         [
             .. FoxhoundUpgraded(foxhound), .. Engine("engine", Components.InlineFour, FullTune(EngineTier.Light)), ("armour", Components.ScrapPlates),
             ("sidecar", Components.GunSidecar), .. Armed("sidecar", Components.MountedCrossbowMk2),
-        ]),
+        ]) with { Cargo = Regulars(4) },
     ];
 
     static IEnumerable<(string, ComponentDefinition?)> FoxhoundUpgraded(VehicleDefinition foxhound) =>

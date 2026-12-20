@@ -195,7 +195,7 @@ static partial class Components
     /// </summary>
     public static readonly ComponentDefinition TransferCase = new("madbeep-drive-transfer")
     {
-        Name = "AWD kit", Kind = Drive, Width = 6, Height = 4, Weight = 45, Value = 1500, Mesh = Cogs,
+        Name = "AWD kit", Kind = Drive, Width = 6, Height = 4, Weight = 45, Value = 1500, Mesh = "madbeep_drive_transfer.mesh",
         Details = [Detail("All wheels driven")],
         Apply = d => d with { Wheels = [.. d.Wheels.Select(w => w with { Driven = true })] },
     };
@@ -402,7 +402,7 @@ static partial class Components
     static ComponentDefinition Springs(string id, string name, int width, int height, float kg, int value, float travel, float? frequency = null) =>
         new($"madbeep-suspension-{id}")
         {
-            Name = name, Kind = Suspension, Width = width, Height = height, Weight = kg, Value = value, Mesh = Hydraulics,
+            Name = name, Kind = Suspension, Width = width, Height = height, Weight = kg, Value = value, Mesh = $"madbeep_suspension_{id.Replace('-', '_')}.mesh",
             // Against the stock one's.
             Details = [.. Changed("Wheel travel", travel / 0.6f)],
             Apply = d => d with { Wheels = [.. d.Wheels.Select(w => w with { Travel = w.Travel * travel, Frequency = frequency ?? w.Frequency })] },

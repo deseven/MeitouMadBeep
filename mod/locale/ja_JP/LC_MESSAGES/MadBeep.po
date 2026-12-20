@@ -1011,8 +1011,11 @@ msgstr "タレットマウント 2"
 msgid "Turret mount 3"
 msgstr "タレットマウント 3"
 
-msgid "Turrets"
-msgstr "タレット"
+msgid "Weapons"
+msgstr "武器"
+
+msgid "Ammo"
+msgstr "弾薬"
 
 msgid "Generator output"
 msgstr "発電量"

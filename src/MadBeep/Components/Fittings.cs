@@ -41,7 +41,7 @@ static partial class Components
     /// plates kit (5 by 5 cells) most vehicles take, an armor plates kit (6 by 6) all but the light ones take, and heavy plating
     /// (8 by 8) for the vehicles built for it; a bigger slot takes the smaller kits too. The weight given is the item's: what it
     /// weighs covering a vehicle and what it looks like there are that vehicle's (its armour slot's, <see cref="MadBeepMod"/>'s
-    /// <c>Armoured</c>).
+    /// <c>Armoured</c>); its own mesh is the kit as an item, the same for every vehicle.
     /// </summary>
     public static readonly ComponentDefinition
         ScrapPlates = Plates("scrap", "Scrap plates kit", 5, 80, 0.2f, 2000, 0),
@@ -97,7 +97,8 @@ static partial class Components
     /// </summary>
     static ComponentDefinition Screw(string id, string name, int size, float kg, int value, float drag = 1, float turn = 1) => new($"madbeep-propeller-{id}")
     {
-        Name = name, Kind = Propeller, Width = size, Height = size, Weight = kg, Value = value, Mesh = Cogs,
+        Name = name, Kind = Propeller, Width = size, Height = size, Weight = kg, Value = value,
+        Mesh = $"madbeep_propeller_{id.Replace('-', '_')}.mesh",
         Details = [.. Changed("Water drag", drag), .. Changed("Turning", turn)],
         Apply = d => d.Hull is not { } hull ? d : d with { Hull = hull with { Drag = hull.Drag * drag, TurnRate = hull.TurnRate * turn } },
     };
@@ -120,7 +121,7 @@ static partial class Components
     /// </summary>
     static ComponentDefinition Plates(string id, string name, int size, float kg, float share, int value, float harder) => new($"madbeep-armour-{id}")
     {
-        Name = name, Kind = Armour, Armour = true, Width = size, Height = size, Weight = kg, Value = value, Mesh = Plating,
+        Name = name, Kind = Armour, Armour = true, Width = size, Height = size, Weight = kg, Value = value, Mesh = $"madbeep_armour_{id}.mesh",
         Details = [Detail("Health", Change(1 + share)), .. harder > 0 ? [Detail("Crash tolerance", $"+{harder * 3.6f:0} km/h")] : Array.Empty<ComponentDetail>()],
         Apply = d => d with { Health = d.Health * (1 + share), Crashes = d.Crashes with { BreakSpeed = d.Crashes.BreakSpeed + harder } },
     };

@@ -26,7 +26,7 @@ public sealed partial class MadBeepMod
         FuelUse = HullFuelUse,
         // A planing skiff: the twin 2-stroke just reaches its 30 km/h.
         Hull = new WaterHull { Draft = 1.5f, Drag = 2.759f, SideDrag = 25, TurnRate = 0.9f },
-        // Its screw astern.
+        // The least it brakes with, engine off; under power its screw astern does more.
         Braking = 30,
         Parts = [new VehiclePart("madbeep_goby_body.mesh")],
         // The bench's cushion's top at y 4.5, its middle at z -12: the sitting clip's hips 4.5 above and 1.5 ahead of the feet.
@@ -109,7 +109,7 @@ public sealed partial class MadBeepMod
         [
             .. GobyUpgraded(goby), .. Engine("engine", Components.Six, FullTune(EngineTier.Light)), ("screw", Components.FastScrew),
             ("foredeck", Components.GobyTurret), .. Armed("foredeck", Components.HarpoonTurretMk2),
-        ]),
+        ]) with { Cargo = Heavies(2) },
     ];
 
     static IEnumerable<(string, ComponentDefinition?)> GobyUpgraded(VehicleDefinition goby) =>

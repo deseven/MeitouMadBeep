@@ -1,16 +1,17 @@
-"""Reads the geometry of Ogre binary meshes (.mesh, v1.4x to v1.100) as the game's and the mod's are: each submesh's positions, triangles
-and bone weights. Plain Python, no Blender; for the seat check (seatcheck.py), not a full reader (no shared vertices, normals, poses or
-LOD)."""
+"""Reads the geometry of Ogre binary meshes (.mesh, v1.4x to v1.100) as the game's and the mod's are: each submesh's positions, triangles,
+normals, first texture coordinates and bone weights. Plain Python, no Blender; for the seat check (seatcheck.py) and the game turrets'
+icons (build_stock_turrets.py), not a full reader (no shared vertices, poses or LOD)."""
 import struct
 
 HEADER, MESH, SUBMESH, SUBMESH_OP, SUBMESH_BONE, SUBMESH_ALIAS, GEOMETRY, DECLARATION, ELEMENT, BUFFER, BUFFER_DATA = (
     0x1000, 0x3000, 0x4000, 0x4010, 0x4100, 0x4200, 0x5000, 0x5100, 0x5110, 0x5200, 0x5210)
-POSITION, FLOAT3 = 1, 2
+POSITION, NORMAL, TEXCOORD, FLOAT2, FLOAT3 = 1, 4, 7, 1, 2
 
 
 class Submesh:
     def __init__(self, material):
         self.material, self.positions, self.triangles, self.weights = material, [], [], {}
+        self.normals, self.uvs = [], []
 
 
 class _Reader:
@@ -52,10 +53,16 @@ def _geometry(r, end, sub):
             continue
         else:
             r.pos = start + length
-    for source, kind, semantic, offset, _ in elements:
-        if semantic == POSITION and kind == FLOAT3:
-            size, data = buffers[source]
-            sub.positions = [struct.unpack_from("<3f", data, i * size + offset) for i in range(count)]
+    for source, kind, semantic, offset, index in elements:
+        size, data = buffers.get(source, (0, b""))
+        if semantic in (POSITION, NORMAL) and kind == FLOAT3:
+            values = [struct.unpack_from("<3f", data, i * size + offset) for i in range(count)]
+            if semantic == POSITION:
+                sub.positions = values
+            else:
+                sub.normals = values
+        elif semantic == TEXCOORD and kind == FLOAT2 and index == 0:
+            sub.uvs = [struct.unpack_from("<2f", data, i * size + offset) for i in range(count)]
 
 
 def read(path):

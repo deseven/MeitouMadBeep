@@ -24,15 +24,25 @@ static partial class Components
     const float BulletTracer = 20;
 
     /// <summary>
-    /// The game's turrets: each its BUILDING record, the electricity that building draws, and its gun's mesh for the item.
+    /// The game's turrets: each its BUILDING record, the electricity that building draws, its gun's mesh for the item, and the game's bolts it
+    /// fires, one a shot from the vehicle's ammo store: Bolts [Regulars] for the crossbows, Bolts [Heavies] for the harpoon guns, no other grade.
     /// </summary>
     public static readonly ComponentDefinition
-        MountedCrossbow = Gun("crossbow", "Mounted crossbow", "2881-gamedata.base", 0, 35, 1500, "crossturret_main01.mesh"),
-        MountedCrossbowMk2 = Gun("crossbow2", "Mounted crossbow mkII", "2887-gamedata.base", 0, 45, 3000, "crossturret_main.mesh"),
-        HarpoonTurret = Gun("harpoon", "Harpoon turret", "2870-gamedata.base", 3, 70, 3500, "turret00.mesh"),
-        HarpoonTurretMk2 = Gun("harpoon2", "Harpoon turret mkII", "2069-gamedata.base", 5, 80, 5000, "turret01.mesh"),
-        DoubleHarpoonTurret = Gun("harpoon-double", "Double-barrel harpoon turret", "2869-gamedata.base", 5, 110, 6000, "turret01_double.mesh"),
-        MultiHarpoonTurret = Gun("harpoon-multi", "Multi-barrel harpoon turret", "2874-gamedata.base", 10, 150, 9000, "turret02.mesh");
+        MountedCrossbow = Gun("crossbow", "Mounted crossbow", "2881-gamedata.base", 0, 35, 1500, "crossturret_main01.mesh", TurretWeapon.RegularBolts),
+        MountedCrossbowMk2 = Gun("crossbow2", "Mounted crossbow mkII", "2887-gamedata.base", 0, 45, 3000, "crossturret_main.mesh", TurretWeapon.RegularBolts),
+        HarpoonTurret = Gun("harpoon", "Harpoon turret", "2870-gamedata.base", 3, 70, 3500, "turret00.mesh", TurretWeapon.HeavyBolts),
+        HarpoonTurretMk2 = Gun("harpoon2", "Harpoon turret mkII", "2069-gamedata.base", 5, 80, 5000, "turret01.mesh", TurretWeapon.HeavyBolts),
+        DoubleHarpoonTurret = Gun("harpoon-double", "Double-barrel harpoon turret", "2869-gamedata.base", 5, 110, 6000, "turret01_double.mesh", TurretWeapon.HeavyBolts),
+        MultiHarpoonTurret = Gun("harpoon-multi", "Multi-barrel harpoon turret", "2874-gamedata.base", 10, 150, 9000, "turret02.mesh", TurretWeapon.HeavyBolts);
+
+    /// <summary>
+    /// Those bolts as the game's data has them: footprint (cells across and down) and shots (charges) of a quiver of regulars and a bundle of heavies.
+    /// </summary>
+    internal static readonly (string Id, int Width, int Height, int Shots)[] GameBolts =
+    [
+        (TurretWeapon.RegularBolts, 4, 1, 30),
+        (TurretWeapon.HeavyBolts, 3, 2, 20),
+    ];
 
     /// <summary>
     /// The heavy machine gun's rounds, items of the mod's own (<see cref="AddAmmoRecords"/>), a round used a shot: a can of 100 and a crate of
@@ -174,12 +184,12 @@ static partial class Components
 
     /// <summary>
     /// The turret <paramref name="building"/> of the game as an item of <paramref name="kg"/> kg, drawing <paramref name="draw"/>
-    /// units of electricity while it is worked.
+    /// units of electricity while it is worked and firing <paramref name="bolts"/>.
     /// </summary>
-    static ComponentDefinition Gun(string id, string name, string building, float draw, float kg, int value, string mesh) => new($"madbeep-turret-{id}")
+    static ComponentDefinition Gun(string id, string name, string building, float draw, float kg, int value, string mesh, string bolts) => new($"madbeep-turret-{id}")
     {
         Name = name, Kind = Turret, Width = TurretWidth, Height = TurretHeight, Weight = kg, Value = value, Mesh = mesh,
-        Weapon = TurretWeapon.Of(building, draw),
+        Weapon = TurretWeapon.Of(building, draw) with { Ammo = [bolts] },
     };
 
     /// <summary>
@@ -208,11 +218,11 @@ static partial class Components
     }
 
     /// <summary>
-    /// The ammunition in the debug menu's item picker, beside the guns.
+    /// The ammunition in the debug menu's item picker, in a group of its own.
     /// </summary>
     public static void AddAmmoPicker(ModContext c)
     {
-        foreach (var ammo in AmmoItems) c.AddItemPickerCategory(ammo.Id, PickerCategory, c.Tr(KindGroups[Turret]));
+        foreach (var ammo in AmmoItems) c.AddItemPickerCategory(ammo.Id, PickerCategory, c.Tr(AmmoGroupName));
     }
 
     /// <summary>

@@ -157,12 +157,12 @@ public sealed partial class MadBeepMod
             .. Engine("engine", Components.V20Diesel, EngineUpgrades.HeavyTwinTurbo, EngineUpgrades.HeavyIntercooler, EngineUpgrades.HeavyInjection, EngineUpgrades.HeavyGenerator),
             ("aft", Components.TripleGunDeck), .. Armed("aft", Components.HarpoonTurretMk2, Components.HarpoonTurretMk2, Components.HarpoonTurretMk2),
             ("fore", Components.TwinGunDeck), .. Armed("fore", Components.DoubleHarpoonTurret, Components.DoubleHarpoonTurret),
-        ]),
+        ]) with { Cargo = Heavies(14) },
         Template(dogfish, "balanced",
         [
             .. DogfishUpgraded(dogfish), .. Tanks(dogfish, true), ("armour", Components.ArmourPlates), ("aft", Components.DeckCargo),
             ("fore", Components.TwinGunDeck), .. Armed("fore", Components.DoubleHarpoonTurret, Components.DoubleHarpoonTurret),
-        ]),
+        ]) with { Cargo = Heavies(6) },
     ];
 
     static IEnumerable<(string, ComponentDefinition?)> DogfishUpgraded(VehicleDefinition dogfish) =>

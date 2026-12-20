@@ -172,7 +172,7 @@ public sealed partial class MadBeepMod
             .. MuleMax(mule), .. Engine("engine", Components.V10Diesel, EngineUpgrades.MediumTwinTurbo, EngineUpgrades.MediumIntercooler, EngineUpgrades.MediumGenerator),
             ("body", Components.GunPlatform),
             .. Armed("body", Components.HarpoonTurretMk2, Components.DoubleHarpoonTurret, Components.HarpoonTurretMk2),
-        ]),
+        ]) with { Cargo = Heavies(8) },
         Template(mule, "tanker",
         [
             .. MuleUpgraded(mule), .. Engine("engine", Components.V8Diesel, EngineUpgrades.MediumInjection, EngineUpgrades.MediumFuelInjection),

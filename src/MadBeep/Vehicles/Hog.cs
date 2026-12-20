@@ -234,7 +234,7 @@ public sealed partial class MadBeepMod
         [
             .. HogMax(hog), .. Engine("engine", Components.V10Diesel, EngineUpgrades.MediumTwinTurbo, EngineUpgrades.MediumGenerator, EngineUpgrades.MediumGenerator),
             ("bed", Components.GunDeck), .. Armed("bed", Components.MultiHarpoonTurret, Components.MultiHarpoonTurret),
-        ]),
+        ]) with { Cargo = Heavies(6) },
         Template(hog, "tracked", [.. HogMax(hog), ("gear", Components.FullTrack)]),
     ];
 

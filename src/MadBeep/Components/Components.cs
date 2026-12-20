@@ -28,8 +28,13 @@ static partial class Components
     static readonly Dictionary<string, string> KindGroups = new()
     {
         [Tyres] = "Wheels", [Suspension] = "Suspension", [Drive] = "Optional upgrades", [Propeller] = "Propellers", [Armour] = "Armor",
-        [Turret] = "Turrets",
+        [Turret] = "Weapons",
     };
+
+    /// <summary>
+    /// The group the weapons' ammunition is listed in (<see cref="AddAmmoPicker"/>).
+    /// </summary>
+    const string AmmoGroupName = "Ammo";
 
     static readonly Dictionary<(string Kind, EngineTier Tier), string> TierGroups = new()
     {
@@ -99,7 +104,7 @@ static partial class Components
     /// <summary>
     /// The game's meshes the components lie on the ground as (and are drawn in their icons from) until they have meshes of their own.
     /// </summary>
-    const string Cogs = "Item_Cogs.mesh", Hydraulics = "Item_Hydralic.mesh", Plating = "Item_Armor_Plating.mesh",
+    const string Plating = "Item_Armor_Plating.mesh",
         Bars = "Item_Steel_Bars.mesh", Cloth = "Item_Fabric.mesh", Materials = "Item_Building_Materials.mesh", Chest = "chest.mesh";
 
     /// <summary>

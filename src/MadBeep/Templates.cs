@@ -108,4 +108,12 @@ public sealed partial class MadBeepMod
     /// </summary>
     static IEnumerable<(string, ComponentDefinition?)> Armed(string slot, params ComponentDefinition[] turrets) =>
         turrets.Select((t, i) => (SlotDefinition.FittedId(slot, Components.MountId(i)), (ComponentDefinition?)t));
+
+    /// <summary>
+    /// <paramref name="count"/> of the game's bolts for a fit with the game's turrets, put into its ammo store (a template's
+    /// <see cref="VehicleTemplate.Cargo"/>) as the guns' fits get their rounds: as many as fill the store as the framework packs them,
+    /// Bolts [Regulars] for crossbows (4 by 1 cells, 30 shots), Bolts [Heavies] for harpoon guns (3 by 2, 20 shots).
+    /// </summary>
+    static Dictionary<string, int> Regulars(int count) => new() { [TurretWeapon.RegularBolts] = count };
+    static Dictionary<string, int> Heavies(int count) => new() { [TurretWeapon.HeavyBolts] = count };
 }

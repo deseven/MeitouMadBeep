@@ -26,7 +26,7 @@ public sealed partial class MadBeepMod
         FuelUse = HullFuelUse,
         // A blunt box of a hull: the V6 diesel pushes it to 14 km/h.
         Hull = new WaterHull { Draft = 9, Drag = 186.2f, SideDrag = 30, TurnRate = 0.35f, Beaches = true, Class = HullClass.Carrier },
-        // Its screw astern.
+        // The least it brakes with, engine off; under power its screw astern does more.
         Braking = 12,
         Parts = [new VehiclePart("madbeep_pelican_body.mesh")],
         Boxes = [new BodyBox(new Vector3(0, 17, -55), new Vector3(40, 20, 16))],

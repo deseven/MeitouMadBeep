@@ -1011,8 +1011,11 @@ msgstr "Supporto torretta 2"
 msgid "Turret mount 3"
 msgstr "Supporto torretta 3"
 
-msgid "Turrets"
-msgstr "Torrette"
+msgid "Weapons"
+msgstr "Armi"
+
+msgid "Ammo"
+msgstr "Munizioni"
 
 msgid "Generator output"
 msgstr "Produzione del generatore"

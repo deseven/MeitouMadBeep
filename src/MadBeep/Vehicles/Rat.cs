@@ -145,7 +145,7 @@ public sealed partial class MadBeepMod
         [
             .. RatUpgraded(rat), .. Engine("engine", Components.InlineFour, FullTune(EngineTier.Light)), ("tyres", Components.OffRoadTyres),
             ("bay", Components.RatTurret), .. Armed("bay", Components.MountedCrossbowMk2),
-        ]),
+        ]) with { Cargo = Regulars(4) },
     ];
 
     static IEnumerable<(string, ComponentDefinition?)> RatUpgraded(VehicleDefinition rat) =>

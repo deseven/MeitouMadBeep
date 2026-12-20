@@ -1011,8 +1011,11 @@ msgstr "Крепление турели 2"
 msgid "Turret mount 3"
 msgstr "Крепление турели 3"
 
-msgid "Turrets"
-msgstr "Турели"
+msgid "Weapons"
+msgstr "Оружие"
+
+msgid "Ammo"
+msgstr "Боеприпасы"
 
 msgid "Generator output"
 msgstr "Выработка генератора"

@@ -18,8 +18,9 @@ build_geep.py's madbeep_track_*.mesh. Its model here (the same wheels and belt; 
 and of the belt's width) is only drawn at that size, for the tracks' loose item (madbeep_tyre_track_item.mesh: frame, wheels and belt in
 one) and icons.
 
---icons draws the catalogue's icons (each set as a pair of its wheels at their usual proportions, in three sizes; the Foxhound's pairs as two
-narrow wheels) into <dir>/<component id>.png; they are drawn here, not through icons.py, since an icon shows several placed wheels.
+--icons draws the catalogue's icons (each set as one of its wheels at its usual proportion, or one track unit, in three sizes; the Foxhound's
+pairs as one narrow wheel lying down) into <dir>/<component id>.png; they are drawn here, not through icons.py, since an icon shows a wheel
+scaled and placed as the framework does.
 
 Modelled at five times the unit (MODEL; numbers below are in that scale, game units for a wheel of radius 5) so the bevels, the ambient
 occlusion and art/zcheck.py's tolerances work as for the vehicles' wheels, then scaled down before export. The textures tile in the unit
@@ -34,7 +35,6 @@ import bmesh
 import bpy
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import blendkit  # noqa: E402
 from blendkit import (ICON_DIR, OUT_DIR, PREVIEW, B, bake_vertex_ao, box, cylinder, export_tiled, hull, icon, join, mesh_object, reset,
                       tiled_material, tint_for_render, torus, vary, write_tiled_materials)
 
@@ -347,6 +347,9 @@ ITEMS = {"road": (4, 3), "allterrain": (4, 3), "offroad": (4, 3), "paddle": (4, 
 SIZES = (("small", 6), ("medium", 8), ("large", 12))
 ICON_TYPES = {"road": "road", "allterrain": "allterrain", "offroad": "offroad", "paddle": "paddle", "balloon": "balloon", "tracks": "track"}
 BIKE = {"road": "road", "offroad": "offroad", "paddle": "paddle"}
+# The icons' views (as blendkit.ICON_VIEWS: degrees round from the axle, degrees up, no penalty).
+ICON_VIEW = ((50, 25, 0),)
+BIKE_VIEW = ((50, 24, 0),)
 
 
 def unit(ob):
@@ -493,26 +496,23 @@ def main():
     if ICON_DIR:
         os.makedirs(ICON_DIR, exist_ok=True)
 
-        def draw(obs, component, w, h):
-            icon(obs, os.path.join(ICON_DIR, component + ".png"), w, h)
+        def draw(obs, component, w, h, views):
+            icon(obs, os.path.join(ICON_DIR, component + ".png"), w, h, views)
             for ob in obs:
                 bpy.data.objects.remove(ob)
 
-        # The wheels turned as a left one is, so that the icon's camera (on the -x side) sees their outer faces. A set is seen in three
-        # quarters only: a pair of fat tyres fits the square end on as well, which hides what they are.
-        views = blendkit.ICON_VIEWS
-        blendkit.ICON_VIEWS = tuple(v for v in views if v[0] in (35, 125))
+        # One wheel of the set, turned as a left one is so that the icon's camera (on the -x side) sees its outer face, from a three
+        # quarter view a little above that shows the rim and the tread; the sizes are told apart by their footprints.
         for type_id, kind in ICON_TYPES.items():
             for size, cells in SIZES:
                 if type_id == "tracks" and size != "small":
                     continue
-                # A pair of the set's wheels, the second behind the first and a little to its side.
-                width = SHAPE[kind]
-                obs = shown(kind, (0, 0, 0), width, turn=math.pi) + shown(kind, (width + 0.25, 0, -1.35), width, turn=math.pi)
-                draw(obs, f"madbeep-tyres-{type_id}-{size}", cells, cells)
-        blendkit.ICON_VIEWS = views
+                draw(shown(kind, (0, 0, 0), SHAPE[kind], turn=math.pi), f"madbeep-tyres-{type_id}-{size}", cells, cells, ICON_VIEW)
+        # The Foxhound's pairs: one narrow wheel lying on its inner face, the outer one up, seen from low enough to fill the wide footprint.
         for type_id, kind in BIKE.items():
-            draw(shown(kind, (0, 0, 1.08), 0.35, turn=math.pi) + shown(kind, (0, 0, -1.08), 0.35, turn=math.pi), f"madbeep-tyres-bike-{type_id}", 4, 2)
+            obs = shown(kind, (0, 0, 0), 0.35, turn=math.pi)
+            obs[0].rotation_euler = (0, math.pi / 2, 0)
+            draw(obs, f"madbeep-tyres-bike-{type_id}", 4, 2, BIKE_VIEW)
 
     def placed_item(ob, where):
         ob.location = B(where)
