@@ -3,20 +3,20 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: ja_JP\n"
 
-msgid "A big, slow propeller: the boat turns faster but is slower."
-msgstr "大きく低速なスクリュー。船の旋回は速くなるが、速度は落ちる。"
+msgid "A big propeller of fine pitch: it pulls hard from rest and the boat turns faster, but its push runs out early, so a fast boat is slower on it."
+msgstr "ピッチの細かい大型スクリュー。停止から強く引き、船の旋回も速くなるが、推力が早く尽きるため速い船ではかえって遅くなる。"
 
 msgid "A blower driven off the crank that forces more air in: more power, but it is heavy. An engine takes one."
 msgstr "クランクで駆動し空気を押し込むブロワー：出力は上がるが重い。エンジン1基に1つまで。"
 
-msgid "A coarse pitch: faster, but the boat turns slower."
-msgstr "粗いピッチ。速くなるが、船の旋回は遅くなる。"
+msgid "A smaller propeller of coarse pitch: it pulls less from rest but keeps pushing at speed, so it is faster only with power to spare; the boat turns slower."
+msgstr "ピッチの粗い小型スクリュー。停止からの引きは弱いが高速でも押し続けるため、出力に余裕がある時だけ速くなる。船の旋回は遅くなる。"
 
 msgid "A second dynamo run off the engine: it makes as much electricity again as the engine's own. An engine takes several. What they make takes engine power."
 msgstr "エンジンで回す二つ目の発電機。エンジン自身の発電機と同じだけの電力を追加する。一つのエンジンに複数取り付けられる。発電した分だけエンジンの出力を使う。"
 
-msgid "A mild block tread: a little better on all loose ground, a little worse on roads, a little slower."
-msgstr "穏やかなブロックトレッド。緩い地面ではどこでも少し良く、道路では少し悪く、少し遅い。"
+msgid "The tires a vehicle comes with: a mild block tread, fair on roads and on loose ground alike."
+msgstr "車両に標準で付くタイヤ：穏やかなブロックトレッドで、道路でも緩い地面でもそこそこ。"
 
 msgid "A plain propeller."
 msgstr "ごく普通のスクリュー。"
@@ -195,8 +195,8 @@ msgstr "衝突耐性"
 msgid "Cylinders bored out with bigger pistons: more power and a lighter block, but the vehicle has less health. An engine takes one."
 msgstr "シリンダーを削り広げて大きなピストンを入れる：出力が上がりブロックも軽くなるが、車両の耐久力が下がる。エンジン1基に1つまで。"
 
-msgid "Deep lugs: far better on sand, ash and dirt, worse on roads, slower and turning wider."
-msgstr "深いラグ。砂、灰、土では格段に良いが、道路では劣り、遅く、旋回が大回りになる。"
+msgid "Deep lugs: far better on sand and ash, worse on roads, slower and turning wider."
+msgstr "深いラグ。砂と灰では格段に良いが、道路では劣り、遅く、旋回が大回りになる。"
 
 msgid "Dogfish"
 msgstr "ドッグフィッシュ"
@@ -221,9 +221,6 @@ msgstr "ドッグフィッシュ：部品"
 
 msgid "AWD"
 msgstr "全輪駆動"
-
-msgid "Drag at speed"
-msgstr "高速時の抵抗"
 
 msgid "Driver"
 msgstr "運転手"
@@ -312,6 +309,12 @@ msgstr "前部荷室"
 msgid "Four legs under the body, pacing by sides"
 msgstr "胴体下の四本脚、左右二本ずつの側対歩"
 
+msgid "Pitched for"
+msgstr "ピッチ設計速度"
+
+msgid "Screw diameter"
+msgstr "スクリュー直径"
+
 msgid "Six splayed legs, stepping in threes"
 msgstr "開いた六本脚、三本ずつ踏み出す"
 
@@ -330,11 +333,11 @@ msgstr "フォックスハウンド用ロングトラベルフォーク"
 msgid "Foxhound off-road forks"
 msgstr "フォックスハウンド用オフロードフォーク"
 
+msgid "Foxhound all-terrain tires"
+msgstr "フォックスハウンド用オールテレーンタイヤ"
+
 msgid "Foxhound off-road tires"
 msgstr "フォックスハウンド用オフロードタイヤ"
-
-msgid "Foxhound road tires"
-msgstr "フォックスハウンド用ロードタイヤ"
 
 msgid "Foxhound sand paddles"
 msgstr "フォックスハウンド用サンドパドル"
@@ -489,9 +492,6 @@ msgstr "大型高速スクリュー"
 msgid "Large off-road tires"
 msgstr "大型オフロードタイヤ"
 
-msgid "Large road tires"
-msgstr "大型ロードタイヤ"
-
 msgid "Large sand paddles"
 msgstr "大型サンドパドル"
 
@@ -591,9 +591,6 @@ msgstr "中型オーバードライブ変速機"
 msgid "Medium performance injection"
 msgstr "中型高性能インジェクション"
 
-msgid "Medium road tires"
-msgstr "中型ロードタイヤ"
-
 msgid "Medium sand paddles"
 msgstr "中型サンドパドル"
 
@@ -644,9 +641,6 @@ msgstr "ペリカン"
 
 msgid "Pilot"
 msgstr "パイロット"
-
-msgid "Plain tires for roads and hard ground."
-msgstr "道路や固い地面向けの普通のタイヤ。"
 
 msgid "Propeller"
 msgstr "プロペラ"
@@ -741,6 +735,9 @@ msgstr "右舷"
 msgid "Right arm"
 msgstr "右腕"
 
+msgid "Rolling on dirt"
+msgstr "土での転がり抵抗"
+
 msgid "Rolling in water"
 msgstr "水中での転がり抵抗"
 
@@ -818,9 +815,6 @@ msgstr "小型高速スクリュー"
 
 msgid "Small off-road tires"
 msgstr "小型オフロードタイヤ"
-
-msgid "Small road tires"
-msgstr "小型ロードタイヤ"
 
 msgid "Small sand paddles"
 msgstr "小型サンドパドル"
@@ -974,9 +968,6 @@ msgstr ""
 
 msgid "Vehicle health"
 msgstr "車両耐久力"
-
-msgid "Water drag"
-msgstr "水の抵抗"
 
 msgid "Wheel travel"
 msgstr "ホイールトラベル"

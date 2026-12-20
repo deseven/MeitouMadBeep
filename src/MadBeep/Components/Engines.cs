@@ -33,7 +33,7 @@ static partial class Components
         FlatTwin = Light("flattwin", "Flat twin", 14, 55, 800, 5600, EngineKind.ParallelTwin, 2000),
         ThumperSingle = Light("thumper", "Thumper single", 15, 150, 450, 1900, EngineKind.Diesel, 1100),
         InlineFour = Light("four", "Inline-four", 30, 110, 750, 6000, EngineKind.Inline4, 1800),
-        FlatFour = Light("flat4", "Flat-four", 70, 90, 900, 2700, EngineKind.Inline4, 6500),
+        FlatFour = Light("flat4", "Flat-four", 67.1f, 90, 900, 2700, EngineKind.Inline4, 6500),
         Six = Light("six", "Six", 95, 125, 900, 2900, EngineKind.Inline6, 8000);
 
     /// <summary>

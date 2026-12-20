@@ -8,7 +8,7 @@ public sealed partial class MadBeepMod
     /// <summary>
     /// The Pelican, a landing craft after the D-day LCVP: a 4.4 by 13 m flat-bottomed hull (its physics box 44 by 14 by 130), 12 t, floating
     /// 0.9 m deep; an 11 t hull that needs an engine and a screw (<see cref="PelicanSlots"/>: its stock V6 diesel and screw make it
-    /// 11.8 t, 110 kW, 14 km/h; a second engine fits beside the first); a well deck at y 7 between high sides, the coxswain's open armoured station across the stern under an awning (a body box),
+    /// 11.8 t, 110 kW, about 15 km/h; a second engine fits beside the first); a well deck at y 7 between high sides, the coxswain's open armoured station across the stern under an awning (a body box),
     /// a lamp on each bow post and a 3 by 2.2 m bow ramp, lowered at the shore or in the water (to 1 m under it, for swimmers); it runs onto
     /// the beach and stops there (art/build_pelican.py makes the meshes).
     /// </summary>
@@ -24,10 +24,14 @@ public sealed partial class MadBeepMod
         CentreOfMass = new Vector3(0, -4, 0),
         Power = VehiclePower.Engine(0),
         FuelUse = HullFuelUse,
-        // A blunt box of a hull: the V6 diesel pushes it to 14 km/h.
-        Hull = new WaterHull { Draft = 9, Drag = 186.2f, SideDrag = 30, TurnRate = 0.35f, Beaches = true, Class = HullClass.Carrier },
-        // The least it brakes with, engine off; under power its screw astern does more.
-        Braking = 12,
+        // A blunt box of a hull: the V6 diesel pushes it to about 15 km/h, nearly its hull speed.
+        Hull = new WaterHull
+        {
+            Draft = 9, SideDrag = 30, TurnRate = 0.35f, Beaches = true, Class = HullClass.Carrier,
+            Form = new HullForm { Deadrise = 0, Entrance = 0, BowRise = 0.4f, Transom = 1 },
+        },
+        // The least it brakes with, engine off (it drifts down); under power its screw astern does more.
+        Braking = 2,
         Parts = [new VehiclePart("madbeep_pelican_body.mesh")],
         Boxes = [new BodyBox(new Vector3(0, 17, -55), new Vector3(40, 20, 16))],
         // The engine's hatch in the station.

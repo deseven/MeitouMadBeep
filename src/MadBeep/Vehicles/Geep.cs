@@ -10,8 +10,8 @@ public sealed partial class MadBeepMod
     /// (its physics box 15 by 6 by 24), four wheels of 0.3 m radius 1.52 m apart, all driven, the front ones steering. Its seat is on the
     /// centreline behind the cowl, open unless it has a hardtop; two headlamps in its grille; behind it the load bed, a 10 by 10
     /// inventory without stacking (art/build_geep.py makes its meshes). It hits the characters it runs into. A 367 kg chassis that
-    /// needs an engine, springs and tyres (<see cref="GeepSlots"/>: its stock inline-four, springs and road tyres make it
-    /// 585 kg, 30 kW, 85 km/h), and takes a hardtop and armour.
+    /// needs an engine, springs and tyres (<see cref="GeepSlots"/>: its stock inline-four, springs and all-terrain tyres make it
+    /// 585 kg, 30 kW, 100 km/h), and takes a hardtop and armour.
     /// </summary>
     static VehicleDefinition Geep(string id, string name) => new(id)
     {
@@ -22,9 +22,9 @@ public sealed partial class MadBeepMod
         Health = 400,
         CentreOfMass = new Vector3(0, -2, 0),
         Power = VehiclePower.Engine(0),
-        // An open body's drag (about 1 m² at 0.8); its gearing holds it to 85 km/h on the inline-four.
-        Drag = 0.1f,
-        Resistance = 0.1778f,
+        // A small open 4x4's air drag (about 1.4 m², a jeep's): flat out it runs to its gearbox's redline, 100 km/h on the inline-four.
+        Drag = 0.084f,
+        Resistance = 0.084f,
         Impacts = Impacts,
         Parts = [new VehiclePart("madbeep_geep_body.mesh")],
         Wheels = GeepWheels(),
@@ -73,7 +73,7 @@ public sealed partial class MadBeepMod
                 [new(Components.StockSprings, 40), new(Components.OffRoadSprings, 55)]),
             new SlotDefinition("tyres")
             {
-                Name = "Wheels", Kind = Components.Tyres, Width = 6, Height = 6, Required = true, Stock = Components.RoadTyres,
+                Name = "Wheels", Kind = Components.Tyres, Width = 6, Height = 6, Required = true, Stock = Components.AllTerrainTyres,
                 Mount = new Vector3(6.3f, -3, 7.6f), Point = OnTop("geep", 6.3f, 7.6f), Box = Over("geep", GeepRows + 1), Draws = false, Empty = SlotDefinition.NoWheels,
                 Fit = (d, tyres) => Shod(d, tyres),
             },
@@ -118,7 +118,7 @@ public sealed partial class MadBeepMod
     static WheelDefinition[] GeepWheels()
     {
         const float x = 6.3f, y = -3, z = 7.6f, radius = 3;
-        const string mesh = RoadTyre;
+        const string mesh = StockTyre;
         return
         [
             new WheelDefinition(new Vector3(x, y, z), radius) { Steers = true, Driven = true, Mesh = mesh, MeshSize = Vector2.One },

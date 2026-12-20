@@ -9,15 +9,15 @@ public sealed partial class MadBeepMod
     /// The Rat: a 4.4 m buggy frame (its physics box 18 by 6 by 44) under a roll cage, a short bonnet, four wheels 3.2 m
     /// apart (a narrow front pair of 0.33 m radius, a wider rear one of 0.42 m on fat tyres), the rear ones driven (an AWD kit drives all), the front ones steering, two headlamps on the bonnet, two bucket seats side by side (the driver's on its -x side) and behind them an empty bay for one of its
     /// kits, a 5 by 5 inventory of its own (art/build_rat.py makes its meshes); it hits the characters it runs into. A 677 kg chassis
-    /// that needs an engine, a suspension and tyres (<see cref="RatSlots"/>: its stock Rattler single, springs and road tyres make it
-    /// 820 kg, 11 kW, 71 km/h); without tyres or suspension it lies on its frame.
+    /// that needs an engine, a suspension and tyres (<see cref="RatSlots"/>: its stock Rattler single, springs and all-terrain tyres make it
+    /// 820 kg, 11 kW, 66 km/h); without tyres or suspension it lies on its frame.
     /// </summary>
     static VehicleDefinition Rat(string id, string name) => Frame(id, name, VehiclePower.Engine(0)) with
     {
         Size = new Vector3(18, 6, 44),
         Mass = 647,
         DesignLoad = OneRider,
-        // A car's air drag for its frame, and all that holds it back: flat out 71 km/h on dirt with the Rattler single.
+        // A car's air drag for its frame, over its Resistance and so what holds it back: flat out 66 km/h on dirt with the Rattler single.
         Drag = 0.051f,
         Resistance = 0.04808f,
         Parts = [new VehiclePart("madbeep_rat_body.mesh")],
@@ -73,7 +73,7 @@ public sealed partial class MadBeepMod
                 [new(Components.StockSprings, 40), new(Components.OffRoadSprings, 55)]),
             new SlotDefinition("tyres")
             {
-                Name = "Wheels", Kind = Components.Tyres, Width = 6, Height = 6, Required = true, Stock = Components.RoadTyres,
+                Name = "Wheels", Kind = Components.Tyres, Width = 6, Height = 6, Required = true, Stock = Components.AllTerrainTyres,
                 Mount = new Vector3(9.4f, -2.8f, -16), Point = OnTop("rat", 9.4f, -16), Box = Beside("rat", 1, -19), Draws = false, Empty = SlotDefinition.NoWheels,
                 Refuses = Not(Components.TrackUnits),
                 Fit = (d, tyres) => Shod(d, tyres),
@@ -114,8 +114,8 @@ public sealed partial class MadBeepMod
     {
         // The mounts a radius over the same line, so the frame sits level on wheels of two sizes.
         const float frontX = 7.6f, rearX = 9.4f, z = 16, ground = -7;
-        var front = new WheelDefinition(Vector3.Zero, 3.3f) { Width = 2.4f, Steers = true, Mesh = RoadTyre, MeshSize = Vector2.One };
-        var rear = new WheelDefinition(Vector3.Zero, 4.2f) { Width = 3.4f, Driven = true, Mesh = RoadTyre, MeshSize = Vector2.One };
+        var front = new WheelDefinition(Vector3.Zero, 3.3f) { Width = 2.4f, Steers = true, Mesh = StockTyre, MeshSize = Vector2.One };
+        var rear = new WheelDefinition(Vector3.Zero, 4.2f) { Width = 3.4f, Driven = true, Mesh = StockTyre, MeshSize = Vector2.One };
         return
         [
             front with { Mount = new Vector3(frontX, ground + front.Radius, z) },

@@ -4,7 +4,7 @@ using VehicleFramework.Vehicles;
 namespace MadBeep;
 
 /// <summary>
-/// What a ground vehicle runs on: sets of tyres (one item is the whole set) of six types in three sizes and the Foxhound's pairs,
+/// What a ground vehicle runs on: sets of tyres (one item is the whole set) of five types in three sizes and the Foxhound's pairs,
 /// suspensions, the AWD kit, and the Foxhound's and the Hog's own running gear and the MWP1's legs. A set of tyres brings its ground response, its
 /// steering lock and its drag at speed; a suspension scales the travel a chassis gives its wheels (which is the off-road one's).
 /// Every type shares one model, drawn at each vehicle's size (<see cref="MadBeepMod"/>'s <c>Shod</c>); the axles' meshes, the
@@ -13,16 +13,16 @@ namespace MadBeep;
 static partial class Components
 {
     /// <summary>
-    /// A type of tyre: its ground response, its drag at speed (times the chassis' <c>Resistance</c>: the one thing it changes of the
-    /// top speed, every type rolling on dirt as road tyres do), its steering lock, its weight and price against road tyres of its
-    /// size, its wheel's radius and width against the vehicle's road wheel and its model (null: a track unit). Each is tuned
-    /// against road tyres, which are the stock ones.
+    /// A type of tyre: its ground response (its rolling on dirt is what it changes of the top speed: a tyre rolls, it doesn't change the
+    /// body's air drag), its steering lock, its weight and price against all-terrain tyres of its size, its wheel's radius and
+    /// width against the chassis' own wheel (the bare wheel its body is drawn round, no tyre's) and its model (null: a track unit).
+    /// Each is tuned against all-terrain tyres, the stock and the plainest ones.
     /// </summary>
-    internal sealed record Tread(string Id, GroundResponse Ground, float Drag, float Steer, float Weight, float Price, float Grow,
+    internal sealed record Tread(string Id, GroundResponse Ground, float Steer, float Weight, float Price, float Grow,
         float Widen, string? Mesh);
 
     /// <summary>
-    /// A size of set: its footprint and what road tyres of it weigh and cost.
+    /// A size of set: its footprint and what all-terrain tyres of it weigh and cost.
     /// </summary>
     internal sealed record TyreSize(string Id, int Width, int Height, float Weight, int Price);
 
@@ -38,7 +38,7 @@ static partial class Components
     const float TrackLoss = 30;
 
     /// <summary>
-    /// All-terrain tyres: a mild block tread, a little better on all loose ground and a little worse on roads.
+    /// All-terrain tyres: a mild block tread, fair on roads and loose ground alike; the stock tyres, which the others are tuned against.
     /// </summary>
     static readonly GroundResponse AllTerrain = new(
     [
@@ -50,7 +50,7 @@ static partial class Components
         new(0.14f, 0.44f),   // Water
         new(0.07f, 0.75f),   // Mud
         new(0.07f, 0.58f),   // Snow (ash)
-        new(0.04f, 0.88f),   // Dirt
+        new(0.046f, 0.88f),   // Dirt
     ]);
 
     /// <summary>
@@ -66,7 +66,7 @@ static partial class Components
         new(0.14f, 0.46f),   // Water
         new(0.065f, 0.78f),  // Mud
         new(0.06f, 0.72f),   // Snow (ash)
-        new(0.04f, 0.92f),   // Dirt
+        new(0.052f, 0.92f),   // Dirt
     ]);
 
     /// <summary>
@@ -82,7 +82,7 @@ static partial class Components
         new(0.13f, 0.48f),   // Water
         new(0.08f, 0.68f),   // Mud
         new(0.075f, 0.55f),  // Snow (ash)
-        new(0.04f, 0.82f),   // Dirt
+        new(0.056f, 0.82f),   // Dirt
     ]);
 
     /// <summary>
@@ -99,7 +99,7 @@ static partial class Components
         new(0.075f, 0.64f),  // Water
         new(0.07f, 0.68f),   // Mud
         new(0.05f, 0.8f),    // Snow (ash)
-        new(0.04f, 0.78f),   // Dirt
+        new(0.05f, 0.78f),   // Dirt
     ]);
 
     /// <summary>
@@ -115,7 +115,7 @@ static partial class Components
         new(0.12f, 0.66f),   // Water
         new(0.07f, 1.0f),    // Mud
         new(0.07f, 0.95f),   // Snow (ash)
-        new(0.04f, 1.05f),   // Dirt
+        new(0.06f, 1.05f),   // Dirt
     ]);
 
     /// <summary>
@@ -134,31 +134,27 @@ static partial class Components
         new(0.07f, 1.15f),   // Dirt
     ]);
 
-    internal static readonly Tread RoadTread = new("road", GroundResponse.Default, 1, 1, 1, 1, 1, 1, "madbeep_tyre_road.mesh"),
-        AllTerrainTread = new("allterrain", AllTerrain, 1.4f, 1, 1.3f, 1.5f, 1.03f, 1.05f, "madbeep_tyre_allterrain.mesh"),
-        OffRoadTread = new("offroad", OffRoad, 2.4f, 0.9f, 1.6f, 2, 1.08f, 1.15f, "madbeep_tyre_offroad.mesh"),
-        PaddleTread = new("paddle", Paddles, 1.4f, 1, 1.5f, 2, 1, 1.25f, "madbeep_tyre_paddle.mesh"),
-        BalloonTread = new("balloon", Balloon, 2.4f, 0.8f, 2, 3, 1.25f, 1.7f, "madbeep_tyre_balloon.mesh"),
-        TrackTread = new("tracks", TrackSoles, 3.6f, 0.8f, 5, 8, 1, 1, null);
+    internal static readonly Tread AllTerrainTread = new("allterrain", AllTerrain, 1, 1, 1, 1.03f, 1.05f, "madbeep_tyre_allterrain.mesh"),
+        OffRoadTread = new("offroad", OffRoad, 0.9f, 1.6f, 2, 1.08f, 1.15f, "madbeep_tyre_offroad.mesh"),
+        PaddleTread = new("paddle", Paddles, 1, 1.5f, 2, 1, 1.25f, "madbeep_tyre_paddle.mesh"),
+        BalloonTread = new("balloon", Balloon, 0.8f, 2, 3, 1.25f, 1.7f, "madbeep_tyre_balloon.mesh"),
+        TrackTread = new("tracks", TrackSoles, 0.8f, 5, 8, 1, 1, null);
 
     public static readonly ComponentDefinition
-        RoadTyres = Set(RoadTread, SmallSet, "Small road tires"),
         AllTerrainTyres = Set(AllTerrainTread, SmallSet, "Small all-terrain tires"),
         OffRoadTyres = Set(OffRoadTread, SmallSet, "Small off-road tires"),
         PaddleTyres = Set(PaddleTread, SmallSet, "Small sand paddles"),
         BalloonTyres = Set(BalloonTread, SmallSet, "Small balloon tires"),
         TrackUnits = Set(TrackTread, SmallSet, "Small track units"),
-        MediumRoadTyres = Set(RoadTread, MediumSet, "Medium road tires"),
         MediumAllTerrainTyres = Set(AllTerrainTread, MediumSet, "Medium all-terrain tires"),
         MediumOffRoadTyres = Set(OffRoadTread, MediumSet, "Medium off-road tires"),
         MediumPaddleTyres = Set(PaddleTread, MediumSet, "Medium sand paddles"),
         MediumBalloonTyres = Set(BalloonTread, MediumSet, "Medium balloon tires"),
-        LargeRoadTyres = Set(RoadTread, LargeSet, "Large road tires"),
         LargeAllTerrainTyres = Set(AllTerrainTread, LargeSet, "Large all-terrain tires"),
         LargeOffRoadTyres = Set(OffRoadTread, LargeSet, "Large off-road tires"),
         LargePaddleTyres = Set(PaddleTread, LargeSet, "Large sand paddles"),
         LargeBalloonTyres = Set(BalloonTread, LargeSet, "Large balloon tires"),
-        BikeRoadTyres = Set(RoadTread, BikeSet, "Foxhound road tires"),
+        BikeAllTerrainTyres = Set(AllTerrainTread, BikeSet, "Foxhound all-terrain tires"),
         BikeOffRoadTyres = Set(OffRoadTread, BikeSet, "Foxhound off-road tires"),
         BikePaddleTyres = Set(PaddleTread, BikeSet, "Foxhound sand paddles");
 
@@ -203,7 +199,7 @@ static partial class Components
     /// <summary>
     /// A half-track's running gear, 12 by 20 cells: bogies under the bed behind steering front wheels, or a full track, which steers
     /// by its sides' drive and turns on the spot, holds and climbs with its whole length, and is heavier and slower for it (the long
-    /// belts' drag, and a gearing that leaves the engine enough to turn it): a side-grade on purpose. The wheels and the belts
+    /// belts' rolling, and a gearing that leaves the engine enough to turn it): a side-grade on purpose. The wheels and the belts
     /// of each are the chassis'.
     /// </summary>
     public static readonly ComponentDefinition
@@ -214,11 +210,20 @@ static partial class Components
         FullTrack = new("madbeep-gear-fulltrack")
         {
             Name = "Hog full track", Kind = Gear, Width = 12, Height = 20, Weight = 1600, Value = 9000, Mesh = "madbeep_hog_fulltrack.mesh",
-            Details = [Detail("Turns on the spot"), Detail("Drag at speed", Change(FullTrackResistance))],
-            Apply = d => d with { Skid = new SkidSteering { TurnRate = 0.7f }, Resistance = d.Resistance * FullTrackResistance },
+            Details = [Detail("Turns on the spot"), Detail("Rolling on dirt", Change(FullTrackRolling))],
+            Apply = d => d with { Skid = new SkidSteering { TurnRate = 0.7f }, Ground = Rolled(d.Ground ?? GroundResponse.Default, FullTrackRolling) },
         };
 
-    const float FullTrackResistance = 1.8f;
+    /// <summary>
+    /// What the full track's long belts roll against, over the half-track's.
+    /// </summary>
+    const float FullTrackRolling = 1.3f;
+
+    /// <summary>
+    /// <paramref name="ground"/> rolling <paramref name="factor"/> times as hard on every ground.
+    /// </summary>
+    static GroundResponse Rolled(GroundResponse ground, float factor) =>
+        new([.. Enumerable.Range(0, GroundResponse.Count).Select(t => ground[(GroundType)t] with { Rolling = ground[(GroundType)t].Rolling * factor })]);
 
     /// <summary>
     /// The MWP1's legs, 12 by 14 cells, the pair of them one part: the stock ones, which bend forward at the knee, and
@@ -334,17 +339,16 @@ static partial class Components
 
     static ComponentDefinition[] Running =>
     [
-        RoadTyres, AllTerrainTyres, OffRoadTyres, PaddleTyres, BalloonTyres, TrackUnits,
-        MediumRoadTyres, MediumAllTerrainTyres, MediumOffRoadTyres, MediumPaddleTyres, MediumBalloonTyres,
-        LargeRoadTyres, LargeAllTerrainTyres, LargeOffRoadTyres, LargePaddleTyres, LargeBalloonTyres,
-        BikeRoadTyres, BikeOffRoadTyres, BikePaddleTyres, StockForks, OffRoadForks, LongForks, StockSprings, OffRoadSprings, LongSprings,
+        AllTerrainTyres, OffRoadTyres, PaddleTyres, BalloonTyres, TrackUnits,
+        MediumAllTerrainTyres, MediumOffRoadTyres, MediumPaddleTyres, MediumBalloonTyres,
+        LargeAllTerrainTyres, LargeOffRoadTyres, LargePaddleTyres, LargeBalloonTyres,
+        BikeAllTerrainTyres, BikeOffRoadTyres, BikePaddleTyres, StockForks, OffRoadForks, LongForks, StockSprings, OffRoadSprings, LongSprings,
         TransferCase, HalfTrackBogies, FullTrack, ForwardLegs, ReverseLegs, SpiderLegs, QuadLegs,
     ];
 
     /// <summary>
-    /// A set of tyres of a type and a size: the type's ground response, the steering lock and the chassis' resistance times its
-    /// own, and track units' running gear taking its share of the engine's power (<see cref="TrackLoss"/>). Its tooltip gives what differs from road
-    /// tyres.
+    /// A set of tyres of a type and a size: the type's ground response, the steering lock times its own, and track units' running gear taking its share of the engine's power (<see cref="TrackLoss"/>). Its tooltip gives what differs from
+    /// all-terrain tyres.
     /// </summary>
     static ComponentDefinition Set(Tread tread, TyreSize size, string name)
     {
@@ -358,33 +362,32 @@ static partial class Components
             Details =
             [
                 .. tread.Mesh is null ? [Detail("Better grip on all terrain")] : Versus(tread.Ground).ToArray(),
-                .. Changed("Drag at speed", tread.Drag), .. Changed("Steering lock", tread.Steer),
+                .. Changed("Steering lock", tread.Steer),
                 .. loss > 0 ? [Detail("Engine power cost", watts: loss * 1000)] : Array.Empty<ComponentDetail>(),
             ],
             Apply = d => d with
             {
                 Ground = tread.Ground,
                 MaxSteer = d.MaxSteer * tread.Steer,
-                Resistance = d.Resistance * tread.Drag,
                 Power = loss > 0 && d.Power.Source == PowerSource.Engine ? d.Power with { Watts = MathF.Max(1, d.Power.Watts - loss * 1000) } : d.Power,
             },
         };
     }
 
     /// <summary>
-    /// A ground response's rows against road tyres': grip and rolling where they differ by 5% or more, the ground types in the
+    /// A ground response's rows against all-terrain tyres': grip and rolling where they differ by 5% or more, the ground types in the
     /// groups a player tells apart (roads for concrete, wood and metal floors; dirt for dirt, grass and the flats; ash; shallow water).
     /// </summary>
     static IEnumerable<ComponentDetail> Versus(GroundResponse ground)
     {
-        var road = GroundResponse.Default;
-        float Grip(GroundType type) => ground[type].Grip / road[type].Grip;
-        float Rolling(GroundType type) => ground[type].Rolling / road[type].Rolling;
+        float Grip(GroundType type) => ground[type].Grip / AllTerrain[type].Grip;
+        float Rolling(GroundType type) => ground[type].Rolling / AllTerrain[type].Rolling;
         return
         [
             .. Noted("Grip on roads", Grip(GroundType.Concrete)), .. Noted("Grip on dirt", Grip(GroundType.Dirt)),
             .. Noted("Grip on sand", Grip(GroundType.Sand)), .. Noted("Grip on ash", Grip(GroundType.Snow)),
-            .. Noted("Grip in water", Grip(GroundType.Water)), .. Noted("Rolling on roads", Rolling(GroundType.Concrete)),
+            .. Noted("Grip in water", Grip(GroundType.Water)), .. Noted("Rolling on dirt", Rolling(GroundType.Dirt)),
+            .. Noted("Rolling on roads", Rolling(GroundType.Concrete)),
             .. Noted("Rolling on sand", Rolling(GroundType.Sand)), .. Noted("Rolling on ash", Rolling(GroundType.Snow)),
             .. Noted("Rolling in water", Rolling(GroundType.Water)),
         ];

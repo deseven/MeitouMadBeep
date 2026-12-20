@@ -413,9 +413,10 @@ public sealed partial class MadBeepMod : IMod, IModDataPhase
     };
 
     /// <summary>
-    /// The road tyres' model (unit radius and width), which the chassis' own wheels are drawn with.
+    /// The stock (all-terrain) tyres' model (unit radius and width), which the chassis' own wheels carry; never drawn on them, since a
+    /// chassis without its tyres has no wheels.
     /// </summary>
-    const string RoadTyre = "madbeep_tyre_road.mesh";
+    const string StockTyre = "madbeep_tyre_allterrain.mesh";
 
     /// <summary>
     /// A tyre model's twin: two of it side by side in the same unit, a truck's dual wheels.
@@ -429,7 +430,7 @@ public sealed partial class MadBeepMod : IMod, IModDataPhase
 
     /// <summary>
     /// A chassis' wheels for a set of tyres (a tyres slot's <see cref="SlotDefinition.Fit"/>, the chassis' own wheels being the
-    /// road ones): each drawn with its type's model, as much bigger as the type is, and moved out by half of what it gains in
+    /// bare ones its body is drawn round): each drawn with its type's model, as much bigger as the type is, and moved out by half of what it gains in
     /// width so that it clears the body. Track units (one size, the frame as modelled) stand in the wheels' places, on one line (the lowest
     /// mounts'), moved out as far as they are wider than the wheels; the framework lifts the body by what a bigger wheel adds. The
     /// wheels <paramref name="twin"/> picks are dual wheels on one hub, drawn with the type's twin model.

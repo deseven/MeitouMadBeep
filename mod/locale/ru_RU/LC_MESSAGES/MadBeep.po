@@ -3,20 +3,20 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: ru_RU\n"
 
-msgid "A big, slow propeller: the boat turns faster but is slower."
-msgstr "Большой медленный винт: лодка поворачивает быстрее, но идёт медленнее."
+msgid "A big propeller of fine pitch: it pulls hard from rest and the boat turns faster, but its push runs out early, so a fast boat is slower on it."
+msgstr "Большой винт с мелким шагом: сильно тянет с места, и лодка поворачивает быстрее, но его тяга рано кончается, поэтому быстрая лодка с ним медленнее."
 
 msgid "A blower driven off the crank that forces more air in: more power, but it is heavy. An engine takes one."
 msgstr "Нагнетатель с приводом от коленвала, вгоняющий больше воздуха: больше мощности, но он тяжёлый. На двигатель — один."
 
-msgid "A coarse pitch: faster, but the boat turns slower."
-msgstr "Крупный шаг: быстрее, но лодка поворачивает медленнее."
+msgid "A smaller propeller of coarse pitch: it pulls less from rest but keeps pushing at speed, so it is faster only with power to spare; the boat turns slower."
+msgstr "Меньший винт с крупным шагом: с места тянет слабее, но продолжает толкать на скорости, поэтому быстрее только при запасе мощности; лодка поворачивает медленнее."
 
 msgid "A second dynamo run off the engine: it makes as much electricity again as the engine's own. An engine takes several. What they make takes engine power."
 msgstr "Вторая динамо-машина с приводом от двигателя: даёт столько же электричества, сколько собственная у двигателя. На двигатель ставится несколько. Выработка отнимает мощность двигателя."
 
-msgid "A mild block tread: a little better on all loose ground, a little worse on roads, a little slower."
-msgstr "Мягкий блочный протектор: чуть лучше на любом рыхлом грунте, чуть хуже на дорогах, чуть медленнее."
+msgid "The tires a vehicle comes with: a mild block tread, fair on roads and on loose ground alike."
+msgstr "Шины, с которыми машина выходит с завода: мягкий блочный протектор, сносный и на дорогах, и на рыхлом грунте."
 
 msgid "A plain propeller."
 msgstr "Обычный винт."
@@ -195,8 +195,8 @@ msgstr "Стойкость к столкновениям"
 msgid "Cylinders bored out with bigger pistons: more power and a lighter block, but the vehicle has less health. An engine takes one."
 msgstr "Расточенные цилиндры с поршнями побольше: больше мощности и легче блок, но у машины меньше прочности. На двигатель — один."
 
-msgid "Deep lugs: far better on sand, ash and dirt, worse on roads, slower and turning wider."
-msgstr "Глубокие грунтозацепы: намного лучше на песке, пепле и грунте, хуже на дорогах, медленнее и шире повороты."
+msgid "Deep lugs: far better on sand and ash, worse on roads, slower and turning wider."
+msgstr "Глубокие грунтозацепы: намного лучше на песке и пепле, хуже на дорогах, медленнее и шире повороты."
 
 msgid "Dogfish"
 msgstr "Догфиш"
@@ -221,9 +221,6 @@ msgstr "Догфиш: детали"
 
 msgid "AWD"
 msgstr "Полный привод"
-
-msgid "Drag at speed"
-msgstr "Сопротивление на скорости"
 
 msgid "Driver"
 msgstr "Водитель"
@@ -312,6 +309,12 @@ msgstr "Носовой отсек"
 msgid "Four legs under the body, pacing by sides"
 msgstr "Четыре ноги под корпусом, иноходь по сторонам"
 
+msgid "Pitched for"
+msgstr "Шаг рассчитан на"
+
+msgid "Screw diameter"
+msgstr "Диаметр винта"
+
 msgid "Six splayed legs, stepping in threes"
 msgstr "Шесть расставленных ног, шагают тройками"
 
@@ -330,11 +333,11 @@ msgstr "Длинноходная вилка Фоксхаунда"
 msgid "Foxhound off-road forks"
 msgstr "Внедорожная вилка Фоксхаунда"
 
+msgid "Foxhound all-terrain tires"
+msgstr "Универсальные шины Фоксхаунда"
+
 msgid "Foxhound off-road tires"
 msgstr "Внедорожные шины Фоксхаунда"
-
-msgid "Foxhound road tires"
-msgstr "Дорожные шины Фоксхаунда"
 
 msgid "Foxhound sand paddles"
 msgstr "Лопастные шины Фоксхаунда"
@@ -489,9 +492,6 @@ msgstr "Большой быстрый винт"
 msgid "Large off-road tires"
 msgstr "Большие внедорожные шины"
 
-msgid "Large road tires"
-msgstr "Большие дорожные шины"
-
 msgid "Large sand paddles"
 msgstr "Большие лопастные шины"
 
@@ -591,9 +591,6 @@ msgstr "Средняя коробка с овердрайвом"
 msgid "Medium performance injection"
 msgstr "Форсированный впрыск (средний)"
 
-msgid "Medium road tires"
-msgstr "Средние дорожные шины"
-
 msgid "Medium sand paddles"
 msgstr "Средние лопастные шины"
 
@@ -644,9 +641,6 @@ msgstr "Пеликан"
 
 msgid "Pilot"
 msgstr "Пилот"
-
-msgid "Plain tires for roads and hard ground."
-msgstr "Обычные шины для дорог и твёрдого грунта."
 
 msgid "Propeller"
 msgstr "Гребной винт"
@@ -741,6 +735,9 @@ msgstr "Правый борт"
 msgid "Right arm"
 msgstr "Правая рука"
 
+msgid "Rolling on dirt"
+msgstr "Качение по грунту"
+
 msgid "Rolling in water"
 msgstr "Качение в воде"
 
@@ -818,9 +815,6 @@ msgstr "Малый быстрый винт"
 
 msgid "Small off-road tires"
 msgstr "Малые внедорожные шины"
-
-msgid "Small road tires"
-msgstr "Малые дорожные шины"
 
 msgid "Small sand paddles"
 msgstr "Малые лопастные шины"
@@ -974,9 +968,6 @@ msgstr ""
 
 msgid "Vehicle health"
 msgstr "Прочность машины"
-
-msgid "Water drag"
-msgstr "Сопротивление воды"
 
 msgid "Wheel travel"
 msgstr "Ход подвески"

@@ -3,20 +3,20 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: zh_CN\n"
 
-msgid "A big, slow propeller: the boat turns faster but is slower."
-msgstr "大而慢的螺旋桨：船转向更快，但航速更慢。"
+msgid "A big propeller of fine pitch: it pulls hard from rest and the boat turns faster, but its push runs out early, so a fast boat is slower on it."
+msgstr "较大的小螺距螺旋桨：起步拉力强，船转向更快，但推力很早耗尽，快船装上它反而更慢。"
 
 msgid "A blower driven off the crank that forces more air in: more power, but it is heavy. An engine takes one."
 msgstr "由曲轴驱动、压入更多空气的增压器：功率更高，但很重。每台发动机限装一个。"
 
-msgid "A coarse pitch: faster, but the boat turns slower."
-msgstr "大螺距：更快，但船转向更慢。"
+msgid "A smaller propeller of coarse pitch: it pulls less from rest but keeps pushing at speed, so it is faster only with power to spare; the boat turns slower."
+msgstr "较小的大螺距螺旋桨：起步拉力较弱，但高速时仍能持续推进，只有功率富余时才更快；船转向更慢。"
 
 msgid "A second dynamo run off the engine: it makes as much electricity again as the engine's own. An engine takes several. What they make takes engine power."
 msgstr "由发动机带动的第二台发电机：发电量与发动机自带的相同。一台发动机可装多台。发出的电会消耗发动机功率。"
 
-msgid "A mild block tread: a little better on all loose ground, a little worse on roads, a little slower."
-msgstr "温和的块状花纹：在所有松软地面上略好，在公路上略差，速度略慢。"
+msgid "The tires a vehicle comes with: a mild block tread, fair on roads and on loose ground alike."
+msgstr "车辆自带的轮胎：温和的块状花纹，在公路和松软地面上都还过得去。"
 
 msgid "A plain propeller."
 msgstr "普通的螺旋桨。"
@@ -195,8 +195,8 @@ msgstr "碰撞耐受"
 msgid "Cylinders bored out with bigger pistons: more power and a lighter block, but the vehicle has less health. An engine takes one."
 msgstr "扩大缸径并换上更大的活塞：功率更高、缸体更轻，但载具耐久度降低。每台发动机限装一个。"
 
-msgid "Deep lugs: far better on sand, ash and dirt, worse on roads, slower and turning wider."
-msgstr "深齿花纹：在沙地、灰烬和土地上好得多，在公路上较差，速度更慢，转弯半径更大。"
+msgid "Deep lugs: far better on sand and ash, worse on roads, slower and turning wider."
+msgstr "深齿花纹：在沙地和灰烬上好得多，在公路上较差，速度更慢，转弯半径更大。"
 
 msgid "Dogfish"
 msgstr "多格菲什"
@@ -221,9 +221,6 @@ msgstr "多格菲什：部件"
 
 msgid "AWD"
 msgstr "全轮驱动"
-
-msgid "Drag at speed"
-msgstr "高速阻力"
 
 msgid "Driver"
 msgstr "驾驶员"
@@ -312,6 +309,12 @@ msgstr "前货舱"
 msgid "Four legs under the body, pacing by sides"
 msgstr "机身下四条腿，同侧成对溜蹄"
 
+msgid "Pitched for"
+msgstr "螺距设计航速"
+
+msgid "Screw diameter"
+msgstr "螺旋桨直径"
+
 msgid "Six splayed legs, stepping in threes"
 msgstr "六条外展的腿，三条一组迈步"
 
@@ -330,11 +333,11 @@ msgstr "猎狐犬长行程前叉"
 msgid "Foxhound off-road forks"
 msgstr "猎狐犬越野前叉"
 
+msgid "Foxhound all-terrain tires"
+msgstr "猎狐犬全地形轮胎"
+
 msgid "Foxhound off-road tires"
 msgstr "猎狐犬越野轮胎"
-
-msgid "Foxhound road tires"
-msgstr "猎狐犬公路轮胎"
 
 msgid "Foxhound sand paddles"
 msgstr "猎狐犬沙地桨叶胎"
@@ -489,9 +492,6 @@ msgstr "大型高速螺旋桨"
 msgid "Large off-road tires"
 msgstr "大型越野轮胎"
 
-msgid "Large road tires"
-msgstr "大型公路轮胎"
-
 msgid "Large sand paddles"
 msgstr "大型沙地桨叶胎"
 
@@ -591,9 +591,6 @@ msgstr "中型超速挡变速箱"
 msgid "Medium performance injection"
 msgstr "中型高性能喷射"
 
-msgid "Medium road tires"
-msgstr "中型公路轮胎"
-
 msgid "Medium sand paddles"
 msgstr "中型沙地桨叶胎"
 
@@ -644,9 +641,6 @@ msgstr "佩利坎"
 
 msgid "Pilot"
 msgstr "飞行员"
-
-msgid "Plain tires for roads and hard ground."
-msgstr "适合公路和硬地的普通轮胎。"
 
 msgid "Propeller"
 msgstr "螺旋桨"
@@ -741,6 +735,9 @@ msgstr "右侧"
 msgid "Right arm"
 msgstr "右臂"
 
+msgid "Rolling on dirt"
+msgstr "土路滚动阻力"
+
 msgid "Rolling in water"
 msgstr "水中滚动阻力"
 
@@ -818,9 +815,6 @@ msgstr "小型高速螺旋桨"
 
 msgid "Small off-road tires"
 msgstr "小型越野轮胎"
-
-msgid "Small road tires"
-msgstr "小型公路轮胎"
 
 msgid "Small sand paddles"
 msgstr "小型沙地桨叶胎"
@@ -974,9 +968,6 @@ msgstr ""
 
 msgid "Vehicle health"
 msgstr "载具耐久度"
-
-msgid "Water drag"
-msgstr "水阻力"
 
 msgid "Wheel travel"
 msgstr "悬挂行程"

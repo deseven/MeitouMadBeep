@@ -11,7 +11,7 @@ public sealed partial class MadBeepMod
     /// steering. A tall bonnet between round fenders, a headlamp on a bracket either side of the grille, a three-seat cab (the bench's riders
     /// held in) with a 5 by 5 inventory, and behind it a bare frame that takes a body (art/build_mule.py makes its meshes). It
     /// runs over the characters it hits (past the impacts' heavy mass). A 3230 kg chassis that needs an engine, springs and tyres
-    /// (<see cref="MuleSlots"/>: its stock V6 diesel, stock suspension and medium road tires make it 4.2 t, 110 kW, 65 km/h).
+    /// (<see cref="MuleSlots"/>: its stock V6 diesel, stock suspension and medium all-terrain tires make it 4.2 t, 110 kW, 85 km/h).
     /// </summary>
     static VehicleDefinition Mule(string id, string name) => new(id)
     {
@@ -25,9 +25,9 @@ public sealed partial class MadBeepMod
         CentreOfMass = new Vector3(0, -1, 6),
         Power = VehiclePower.Engine(0),
         MaxSteer = 0.5f,
-        // A truck's frontal area, about three times the Puma's; geared for its load, 65 km/h on the V6 diesel.
+        // A boxy medium truck's air drag (about 5.8 m²): flat out it runs to its gearbox's redline, 85 km/h on the V6 diesel.
         Drag = 0.35f,
-        Resistance = 1.269f,
+        Resistance = 0.35f,
         Impacts = Impacts,
         Parts = [new VehiclePart("madbeep_mule_body.mesh")],
         Wheels = MuleWheels(),
@@ -96,7 +96,7 @@ public sealed partial class MadBeepMod
                 kit => [new(kit.Id == Components.StockSprings.Id ? "madbeep_mule_axles.mesh" : "madbeep_mule_axles_lifted.mesh")]),
             new SlotDefinition("tyres")
             {
-                Name = "Wheels", Kind = Components.Tyres, Width = 8, Height = 8, Required = true, Stock = Components.MediumRoadTyres,
+                Name = "Wheels", Kind = Components.Tyres, Width = 8, Height = 8, Required = true, Stock = Components.MediumAllTerrainTyres,
                 Mount = new Vector3(8.9f, -3, -18), Point = OnTop("mule", 8.9f, -18), Box = Beside("mule", 1, -20), Draws = false, Empty = SlotDefinition.NoWheels,
                 Fit = (d, tyres) => Shod(d, tyres, twin: w => !w.Steers),
             },
@@ -144,14 +144,14 @@ public sealed partial class MadBeepMod
     static WheelDefinition[] MuleWheels()
     {
         const float x = 10, rearX = 8.9f, front = 25, rear = -18, radius = 5, travel = 2.5f / 0.6f;
-        var wheel = new WheelDefinition(Vector3.Zero, radius) { Travel = travel, Width = 3.2f, Mesh = RoadTyre, MeshSize = Vector2.One };
+        var wheel = new WheelDefinition(Vector3.Zero, radius) { Travel = travel, Width = 3.2f, Mesh = StockTyre, MeshSize = Vector2.One };
         float y = MuleRest + (1 - wheel.Rest) * travel;
         return
         [
             wheel with { Mount = new Vector3(x, y, front), Steers = true },
             wheel with { Mount = new Vector3(-x, y, front), Steers = true, Mirrored = true },
-            wheel with { Mount = new Vector3(rearX, y, rear), Driven = true, Width = 6.1f, Mesh = Twin(RoadTyre) },
-            wheel with { Mount = new Vector3(-rearX, y, rear), Driven = true, Mirrored = true, Width = 6.1f, Mesh = Twin(RoadTyre) },
+            wheel with { Mount = new Vector3(rearX, y, rear), Driven = true, Width = 6.1f, Mesh = Twin(StockTyre) },
+            wheel with { Mount = new Vector3(-rearX, y, rear), Driven = true, Mirrored = true, Width = 6.1f, Mesh = Twin(StockTyre) },
         ];
     }
 

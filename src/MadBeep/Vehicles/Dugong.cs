@@ -11,25 +11,30 @@ public sealed partial class MadBeepMod
     /// deck, a turret node in each facing out and one at each bow corner facing ahead; the helmsman sits alone in the wheelhouse on a tall
     /// tower at the stern (a body box), a stack up each of its back corners. A 9 by 14 m ramp across the bow is stowed under the deck behind
     /// a gate: it slides out and tilts down to the shore the barge has run onto, or to 1 m under the water afloat
-    /// (art/build_dugong.py makes the meshes). No lamps yet. A 121.3 t hull that needs an engine and a screw
-    /// (<see cref="DugongSlots"/>: its two stock V12 diesels and its screw make it 126 t, 1400 kW, 10 km/h).
+    /// (art/build_dugong.py makes the meshes). No lamps yet. A 586.7 t hull, what its pontoon displaces at its
+    /// draft, that needs an engine and a screw (<see cref="DugongSlots"/>: its two stock V12 diesels and its screw make it 592 t, 1400 kW,
+    /// about 22 km/h).
     /// </summary>
     static VehicleDefinition Dugong(string id, string name) => new(id)
     {
         Name = name,
         Medium = VehicleMedium.Water,
         Size = new Vector3(120, 32, 400),
-        Mass = 122260,
+        Mass = 586660,
         // A crew and a few vehicles; a full deck sits it deeper.
         DesignLoad = 8000,
         Health = 6000,
         CentreOfMass = new Vector3(0, -10, 0),
         Power = VehiclePower.Engine(0),
         FuelUse = HullFuelUse,
-        // A pontoon pushed through the water: two V12 diesels make 10 km/h.
-        Hull = new WaterHull { Draft = 16, Drag = 6492, SideDrag = 30, TurnRate = 0.15f, Beaches = true, Class = HullClass.Carrier },
-        // Its screws astern: slow to stop.
-        Braking = 5,
+        // A long pontoon pushed through the water: two V12 diesels make about 22 km/h, under its hull speed.
+        Hull = new WaterHull
+        {
+            Draft = 16, SideDrag = 30, TurnRate = 0.15f, Beaches = true, Class = HullClass.Carrier, ScrewDiameter = 20,
+            Form = new HullForm { Deadrise = 0, Entrance = 0, BowRise = 0.3f, Transom = 1 },
+        },
+        // Engine off it drifts on for a long way.
+        Braking = 0.5f,
         Parts = [new VehiclePart("madbeep_dugong_body.mesh")],
         Boxes = [new BodyBox(new Vector3(0, 38, -185), new Vector3(30, 44, 26))],
         // A 14 m plate stowed under the planks (its hinge 0.8 under them), sliding out of the bow and tilting down: about 13 degrees to a bed

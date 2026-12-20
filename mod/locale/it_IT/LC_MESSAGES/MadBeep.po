@@ -3,20 +3,20 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: it_IT\n"
 
-msgid "A big, slow propeller: the boat turns faster but is slower."
-msgstr "Un'elica grande e lenta: la barca vira più in fretta ma è più lenta."
+msgid "A big propeller of fine pitch: it pulls hard from rest and the boat turns faster, but its push runs out early, so a fast boat is slower on it."
+msgstr "Una grande elica a passo corto: tira forte da ferma e la barca vira più in fretta, ma la sua spinta finisce presto, quindi una barca veloce con essa è più lenta."
 
 msgid "A blower driven off the crank that forces more air in: more power, but it is heavy. An engine takes one."
 msgstr "Un compressore mosso dall'albero motore che spinge dentro più aria: più potenza, ma è pesante. Un motore ne monta uno."
 
-msgid "A coarse pitch: faster, but the boat turns slower."
-msgstr "Un passo lungo: più veloce, ma la barca vira più lentamente."
+msgid "A smaller propeller of coarse pitch: it pulls less from rest but keeps pushing at speed, so it is faster only with power to spare; the boat turns slower."
+msgstr "Un'elica più piccola a passo lungo: tira meno da ferma ma continua a spingere in velocità, quindi è più veloce solo con potenza in eccesso; la barca vira più lentamente."
 
 msgid "A second dynamo run off the engine: it makes as much electricity again as the engine's own. An engine takes several. What they make takes engine power."
 msgstr "Una seconda dinamo azionata dal motore: produce tanta elettricità quanta quella propria del motore. Un motore ne accetta più d'una. Ciò che producono toglie potenza al motore."
 
-msgid "A mild block tread: a little better on all loose ground, a little worse on roads, a little slower."
-msgstr "Un battistrada a blocchi leggero: un po' meglio su ogni terreno sciolto, un po' peggio su strada, un po' più lento."
+msgid "The tires a vehicle comes with: a mild block tread, fair on roads and on loose ground alike."
+msgstr "Gli pneumatici di serie del veicolo: un battistrada a blocchi leggero, discreto su strada come su terreno sciolto."
 
 msgid "A plain propeller."
 msgstr "Un'elica semplice."
@@ -195,8 +195,8 @@ msgstr "Tolleranza agli urti"
 msgid "Cylinders bored out with bigger pistons: more power and a lighter block, but the vehicle has less health. An engine takes one."
 msgstr "Cilindri alesati con pistoni più grandi: più potenza e un blocco più leggero, ma il veicolo ha meno salute. Un motore ne monta uno."
 
-msgid "Deep lugs: far better on sand, ash and dirt, worse on roads, slower and turning wider."
-msgstr "Tasselli profondi: molto meglio su sabbia, cenere e sterrato, peggio su strada, più lenti e con curve più larghe."
+msgid "Deep lugs: far better on sand and ash, worse on roads, slower and turning wider."
+msgstr "Tasselli profondi: molto meglio su sabbia e cenere, peggio su strada, più lenti e con curve più larghe."
 
 msgid "Dogfish"
 msgstr ""
@@ -221,9 +221,6 @@ msgstr "Dogfish: componenti"
 
 msgid "AWD"
 msgstr "Trazione integrale"
-
-msgid "Drag at speed"
-msgstr "Resistenza ad alta velocità"
 
 msgid "Driver"
 msgstr "Autista"
@@ -312,6 +309,12 @@ msgstr "Vano di prua"
 msgid "Four legs under the body, pacing by sides"
 msgstr "Quattro zampe sotto il corpo, ambio lato per lato"
 
+msgid "Pitched for"
+msgstr "Passo per"
+
+msgid "Screw diameter"
+msgstr "Diametro dell'elica"
+
 msgid "Six splayed legs, stepping in threes"
 msgstr "Sei zampe divaricate, avanzano a tre a tre"
 
@@ -330,11 +333,11 @@ msgstr "Forcella a lunga escursione del Foxhound"
 msgid "Foxhound off-road forks"
 msgstr "Forcella fuoristrada del Foxhound"
 
+msgid "Foxhound all-terrain tires"
+msgstr "Pneumatici misti del Foxhound"
+
 msgid "Foxhound off-road tires"
 msgstr "Pneumatici fuoristrada del Foxhound"
-
-msgid "Foxhound road tires"
-msgstr "Pneumatici stradali del Foxhound"
 
 msgid "Foxhound sand paddles"
 msgstr "Pale da sabbia del Foxhound"
@@ -489,9 +492,6 @@ msgstr "Elica veloce grande"
 msgid "Large off-road tires"
 msgstr "Pneumatici fuoristrada grandi"
 
-msgid "Large road tires"
-msgstr "Pneumatici stradali grandi"
-
 msgid "Large sand paddles"
 msgstr "Pale da sabbia grandi"
 
@@ -591,9 +591,6 @@ msgstr "Cambio con overdrive medio"
 msgid "Medium performance injection"
 msgstr "Iniezione ad alte prestazioni media"
 
-msgid "Medium road tires"
-msgstr "Pneumatici stradali medi"
-
 msgid "Medium sand paddles"
 msgstr "Pale da sabbia medie"
 
@@ -644,9 +641,6 @@ msgstr ""
 
 msgid "Pilot"
 msgstr "Pilota"
-
-msgid "Plain tires for roads and hard ground."
-msgstr "Pneumatici semplici per strade e fondo duro."
 
 msgid "Propeller"
 msgstr "Elica"
@@ -741,6 +735,9 @@ msgstr "Lato destro"
 msgid "Right arm"
 msgstr "Braccio destro"
 
+msgid "Rolling on dirt"
+msgstr "Rotolamento su terra"
+
 msgid "Rolling in water"
 msgstr "Rotolamento in acqua"
 
@@ -818,9 +815,6 @@ msgstr "Elica veloce piccola"
 
 msgid "Small off-road tires"
 msgstr "Pneumatici fuoristrada piccoli"
-
-msgid "Small road tires"
-msgstr "Pneumatici stradali piccoli"
 
 msgid "Small sand paddles"
 msgstr "Pale da sabbia piccole"
@@ -974,9 +968,6 @@ msgstr ""
 
 msgid "Vehicle health"
 msgstr "Salute del veicolo"
-
-msgid "Water drag"
-msgstr "Resistenza idrodinamica"
 
 msgid "Wheel travel"
 msgstr "Escursione"

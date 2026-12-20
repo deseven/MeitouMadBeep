@@ -10,24 +10,28 @@ public sealed partial class MadBeepMod
     /// 1.4 m deep: a fighter, or a trader and a boarding vessel, by what its two decks take (the main deck aft, the forecastle).
     /// The bridge at the forecastle's break seats the helmsman and two more on a bench, a lookout sits on each wing; a 10 by 10 inventory
     /// without stacking; a searchlight on the bridge's roof and a lamp either side of the bow; a raked funnel (art/build_dogfish.py makes its
-    /// meshes). A 35.5 t hull that needs an engine and a screw (<see cref="DogfishSlots"/>: its stock V12 diesel and screw make it
-    /// 37.5 t, 700 kW, 23 km/h).
+    /// meshes). A 69.2 t hull, what its lines displace at its draft, that needs an engine and a screw (<see cref="DogfishSlots"/>: its
+    /// stock V12 diesel and screw make it 72 t, 700 kW, about 21 km/h).
     /// </summary>
     static VehicleDefinition Dogfish(string id, string name) => new(id)
     {
         Name = name,
         Medium = VehicleMedium.Water,
         Size = new Vector3(50, 24, 220),
-        Mass = 35480,
+        Mass = 69180,
         // Its crew, their gear and some stores.
         DesignLoad = 2000,
         Health = 3500,
         CentreOfMass = new Vector3(0, -6, 0),
         Power = VehiclePower.Engine(0),
         FuelUse = HullFuelUse,
-        // A fine hull for its size: the V12 diesel drives it at 23 km/h.
-        Hull = new WaterHull { Draft = 14, Drag = 267.7f, SideDrag = 30, TurnRate = 0.3f, Class = HullClass.Medium },
-        Braking = 8,
+        // A fine hull for its size: the V12 diesel drives it at about 21 km/h, about its hull speed.
+        Hull = new WaterHull
+        {
+            Draft = 14, SideDrag = 30, TurnRate = 0.3f, Class = HullClass.Medium, ScrewDiameter = 12,
+            Form = new HullForm { Deadrise = 0.2f, Entrance = 0.45f, BowRise = 0.15f, Transom = 0.6f },
+        },
+        Braking = 1,
         Parts = [new VehiclePart("madbeep_dogfish_body.mesh")],
         // The bridge on the forecastle's level, and the casing with the funnel behind it.
         Boxes =

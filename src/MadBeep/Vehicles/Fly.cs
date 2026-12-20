@@ -10,16 +10,16 @@ public sealed partial class MadBeepMod
     /// physics box 16 by 16 by 78, and its rotor's sweep as a thin box) under a three-bladed rotor of 4.2 m radius whose hub stands at
     /// (0, 14, 13), a small rotor at the end of its tail boom; the pilot sits in the open at the front, the engine behind under the mast.
     /// It stands on four small wheels: two main ones beside the engine, one at the nose and one under the boom (art/build_fly.py makes its
-    /// meshes). Light and fragile: a 279 kg frame of 250 health that a hard knock breaks, and its pilot is not held in. It needs an
-    /// engine and a rotor (<see cref="FlySlots"/>: its stock flat-four and Fly rotor blades make it 420 kg, 70 kW, 80 km/h, climbing about
-    /// 1.3 m/s with its pilot and full tanks), and takes a frame's bracing. No inventory.
+    /// meshes). Light and fragile: a 233 kg frame of 250 health that a hard knock breaks, and its pilot is not held in. It needs an
+    /// engine and a rotor (<see cref="FlySlots"/>: its stock flat-four and Fly rotor blades make it 374 kg, 67 kW, 80 km/h, climbing about
+    /// 2.4 m/s with its pilot and full tanks), and takes a frame's bracing. No inventory.
     /// </summary>
     static VehicleDefinition Fly(string id, string name) => new(id)
     {
         Name = name,
         Medium = VehicleMedium.Air,
         Size = new Vector3(16, 16, 78),
-        Mass = 279,
+        Mass = 233,
         DesignLoad = OneRider,
         Health = 250,
         // Where its four wheels carry alike, so it stands level.
@@ -27,10 +27,10 @@ public sealed partial class MadBeepMod
         Power = VehiclePower.Engine(0),
         // A rotor that holds it up burns more than wheels that roll it.
         FuelUse = 1.25f,
-        // What hovering leaves of the flat-four's power gives it 80 km/h with its pilot.
-        Resistance = 0.06677f,
-        // An open lattice's drag: it leans about 10 degrees at its stock top speed.
-        Drag = 0.18f,
+        // Its model's, Sikorsky's VS-300: with that machine's 522 kg (its design mass), 67 kW and 9.1 m rotor what resists its way (its
+        // lattice's, its pilot's and its rotor's drag, some 1.9 m2) holds it at the 80 km/h it made.
+        Resistance = 0.1129f,
+        Drag = 0.1129f,
         Parts = [new VehiclePart("madbeep_fly_body.mesh")],
         Wheels = FlyWheels(),
         // The cushion's top at y -3, its middle at z 23: the sitting clip's hips 4.5 above and 1.5 ahead of the feet.
@@ -84,7 +84,7 @@ public sealed partial class MadBeepMod
 
     internal static readonly Vector3 FlyHub = new(0, 14, 13);
 
-    internal const float FlyRotor = 42;
+    internal const float FlyRotor = 45.7f;
 
     /// <summary>
     /// The Fly's rotor's sweep as a solid box (the square inside its circle, a hand thick): what its blades strike.

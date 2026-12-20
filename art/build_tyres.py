@@ -7,10 +7,10 @@ The unit: every mesh is centred on the origin (the hub), its axle along game x, 
 by pi about y). A wheel's tyre reaches exactly 1 from the axle and its whole width along the axle (tyre, rim, hub and nuts) is exactly 1, from
 x -0.5 to 0.5: scaled by its Radius across y and z and by its Width along x it fits that wheel. Details on the faces (nuts, holes) lie in the
 y-z plane, so they stay round under any width; the tread is made to read under a width of about 0.3 (a motorcycle's) to 2 (a balloon tyre).
-Writes madbeep_tyre_road.mesh (smooth ribs, slotted shoulders, a plain steel wheel), madbeep_tyre_allterrain.mesh (staggered blocks),
+Writes madbeep_tyre_allterrain.mesh (staggered blocks; the stock tyre),
 madbeep_tyre_offroad.mesh (deep mud lugs wrapping down the sidewalls, a beadlock rim), madbeep_tyre_paddle.mesh (a smooth sand carcass
 with tall paddles across it), madbeep_tyre_balloon.mesh (a fat low-pressure tyre with bulging sidewalls, shallow bars, a small rim deep
-inside), each one's twin for a truck's dual wheels (madbeep_tyre_<type>_twin.mesh: two of it in the same unit); the loose items' madbeep_tyre_<type>_item.mesh (road, allterrain, offroad, paddle, balloon, track), each a single wheel at a real
+inside), each one's twin for a truck's dual wheels (madbeep_tyre_<type>_twin.mesh: two of it in the same unit); the loose items' madbeep_tyre_<type>_item.mesh (allterrain, offroad, paddle, balloon, track), each a single wheel at a real
 size (ITEMS), since an item's mesh lies on the ground unscaled; and madbeep_tyres.material.
 
 The track unit has no unit mesh: it comes in the light cars' size only (for the Geep and the Puma), so its meshes stay
@@ -112,26 +112,6 @@ def carcass(rim, top, shoulder=0.6, bead=0.35, h=H):
 
 
 # --- the wheels ---------------------------------------------------------------------------------------------------------------------------
-
-def build_road(m):
-    """Road tyre: two smooth ribs round the crown either side of a groove, the shoulders cut into short blocks by slots; a plain steel
-    wheel."""
-    parts = []
-    add = parts.append
-    rim = 3.1
-    # The crown's ribs at R between the slotted shoulders, sunk 0.25 under them.
-    half = [(rim - 0.2, -H + 0.35), (rim + 0.1, -H), (R - 0.85, -H), (R - 0.45, -H + 0.12), (R - 0.27, -H + 0.5), (R - 0.25, -1.3),
-            (R, -1.25), (R, -0.22), (R - 0.22, -0.15)]
-    add(lathe("tyre", mirrored(half), m["smooth"], 36))
-    count = 30
-    for i in range(count):
-        for side in (-1, 1):
-            a = 2 * math.pi * (i + (0.5 if side > 0 else 0)) / count
-            section = [(side * 1.4, R), (side * (H - 0.55), R), (side * (H - 0.1), R - 0.5), (side * (H - 0.1), R - 0.9)]
-            add(lug(f"shoulder{i}_{side}", m["smooth"], a, section, 0.36, base=R - 0.6))
-    steel_wheel(add, m, rim, H - 0.3, 0.5, m["rim"])
-    return parts
-
 
 def build_allterrain(m):
     """All-terrain tyre: three rows of square blocks staggered round the crown, the outer ones running over the shoulders, moderate gaps; a
@@ -338,15 +318,15 @@ def belt_points(count):
 
 # --- output -------------------------------------------------------------------------------------------------------------------------------
 
-WHEELS = ("road", "allterrain", "offroad", "paddle", "balloon")
+WHEELS = ("allterrain", "offroad", "paddle", "balloon")
 # The icons' and the preview's proportions (width over radius) of each type as the vehicles mostly fit it.
-SHAPE = {"road": 0.6, "allterrain": 0.65, "offroad": 0.75, "paddle": 0.75, "balloon": 1.15, "track": 0.6}
+SHAPE = {"allterrain": 0.65, "offroad": 0.75, "paddle": 0.75, "balloon": 1.15, "track": 0.6}
 # The loose items' sizes (radius, width; game units): a light car's wheel, a balloon tyre, the light cars' track unit.
-ITEMS = {"road": (4, 3), "allterrain": (4, 3), "offroad": (4, 3), "paddle": (4, 3), "balloon": (5, 5), "track": (5.2, 3)}
+ITEMS = {"allterrain": (4, 3), "offroad": (4, 3), "paddle": (4, 3), "balloon": (5, 5), "track": (5.2, 3)}
 # The sets' icons: the catalogue's sizes and their footprints (cells); the Foxhound's pairs, narrow.
 SIZES = (("small", 6), ("medium", 8), ("large", 12))
-ICON_TYPES = {"road": "road", "allterrain": "allterrain", "offroad": "offroad", "paddle": "paddle", "balloon": "balloon", "tracks": "track"}
-BIKE = {"road": "road", "offroad": "offroad", "paddle": "paddle"}
+ICON_TYPES = {"allterrain": "allterrain", "offroad": "offroad", "paddle": "paddle", "balloon": "balloon", "tracks": "track"}
+BIKE = {"allterrain": "allterrain", "offroad": "offroad", "paddle": "paddle"}
 # The icons' views (as blendkit.ICON_VIEWS: degrees round from the axle, degrees up, no penalty).
 ICON_VIEW = ((50, 25, 0),)
 BIKE_VIEW = ((50, 24, 0),)
@@ -448,7 +428,7 @@ def main():
         "patch": tiled_material("Patch", "redpaintrust.dds", 2.5, "redpaintrust_n.dds", rough=0.7, tint=(0.78, 0.5, 0.42)),
         "paint": tiled_material("Paint", "horange1-cropped.dds", 3.0, "horange1-cropped_n.dds", rough=0.7, tint=(0.85, 0.75, 0.7)),
     }
-    builds = {"road": build_road, "allterrain": build_allterrain, "offroad": build_offroad, "paddle": build_paddle, "balloon": build_balloon,
+    builds = {"allterrain": build_allterrain, "offroad": build_offroad, "paddle": build_paddle, "balloon": build_balloon,
               "track": build_track_frame, "track_sprocket": lambda m: track_disc(m, "sprocket", TRACK_WHEELS[0][2] * MODEL, 6, 1.3, 0.3),
               "track_idler": lambda m: track_disc(m, "idler", TRACK_WHEELS[1][2] * MODEL, 4, 0.62, 0.2), "track_link": build_track_link}
     used, models = [], {}

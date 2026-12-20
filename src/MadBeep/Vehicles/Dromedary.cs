@@ -8,7 +8,7 @@ public sealed partial class MadBeepMod
     /// <summary>
     /// The Dromedary, a land barge: a 10 by 30 m flat-bed hull (its physics box 100 by 20 by 300), a 33 t chassis on five pairs of 1.3 m wheels,
     /// all driven, the front two pairs steering; slow to get going and to stop. It needs an engine, springs and tyres
-    /// (<see cref="DromedarySlots"/>: its stock V12 diesel, stock suspension and large road tires make it 39 t, 700 kW, 25 km/h). A fenced deck at y 10 with a fenced pocket over each wheel, the driver's cabin at the
+    /// (<see cref="DromedarySlots"/>: its stock V12 diesel, stock suspension and large all-terrain tires make it 39 t, 700 kW, 25 km/h). A fenced deck at y 10 with a fenced pocket over each wheel, the driver's cabin at the
     /// front in the middle (a body box of its own) and a 9.2 by 13.8 m ramp across the whole stern, stowed under the deck: it slides out and tilts to the ground (about 15
     /// degrees on flat ground, the hull kneeling) behind a gate that closes the stern while it is stowed
     /// (art/build_dromedary.py makes the meshes). Twelve turret nodes: one in each wheel's pocket near its outer edge facing out, and one either side
@@ -28,8 +28,10 @@ public sealed partial class MadBeepMod
         Braking = 40,
         Impacts = Impacts,
         Power = VehiclePower.Engine(0),
-        // A 40 t hull on ten wheels, geared very low: 25 km/h on the V12 diesel.
-        Resistance = 174.2f,
+        // A blunt land barge's air drag (about 45 m²: 10 m wide, some 5 m tall in front): its low-range gearbox holds it to 25 km/h on the
+        // V12 diesel.
+        Drag = 2.7f,
+        Resistance = 2.7f,
         MaxSteer = 0.35f,
         Parts = [new VehiclePart("madbeep_dromedary_body.mesh")],
         Wheels = DromedaryWheels(),
@@ -78,7 +80,7 @@ public sealed partial class MadBeepMod
                 Adapt = Shown(engine, (Components.V16, v16), (Components.V16Diesel, v16), (Components.V20, v20), (Components.V20Diesel, v20)),
                 Fit = (d, _) => Voiced(d, 6, 3000),
             },
-            Components.GearboxBay(EngineTier.Heavy, Components.StockGearbox(EngineTier.Heavy)) with { Point = OnTop("dromedary", 0, 80), Box = Beside("dromedary", -1, 76) },
+            Components.GearboxBay(EngineTier.Heavy, Components.HeavyLowGearbox) with { Point = OnTop("dromedary", 0, 80), Box = Beside("dromedary", -1, 76) },
             // In the hull under the deck: either side ahead, and one aft on the left.
             .. Tanked(EngineTier.Heavy, (new Vector3(-30, -5, 40), OnTop("dromedary", -30, 40), Beside("dromedary", -1, 20)),
                 (new Vector3(30, -5, 40), OnTop("dromedary", 30, 40), Beside("dromedary", 1, 46)),
@@ -87,7 +89,7 @@ public sealed partial class MadBeepMod
                 [new(Components.StockSprings, 1500), new(Components.OffRoadSprings, 2000), new(Components.LongSprings, 2600)]),
             new SlotDefinition("tyres")
             {
-                Name = "Wheels", Kind = Components.Tyres, Width = 12, Height = 12, Required = true, Stock = Components.LargeRoadTyres,
+                Name = "Wheels", Kind = Components.Tyres, Width = 12, Height = 12, Required = true, Stock = Components.LargeAllTerrainTyres,
                 Mount = new Vector3(56, -10, -60), Point = OnTop("dromedary", 56, -60), Box = Beside("dromedary", 1, -66), Draws = false, Empty = SlotDefinition.NoWheels,
                 Fit = (d, tyres) => Shod(d, tyres),
             },
@@ -135,7 +137,7 @@ public sealed partial class MadBeepMod
         {
             var wheel = new WheelDefinition(new Vector3(x, y, z), radius)
             {
-                Travel = 14, Rest = 0.5f, Width = 10, Steers = z > 30, Driven = true, Mesh = RoadTyre, MeshSize = Vector2.One,
+                Travel = 14, Rest = 0.5f, Width = 10, Steers = z > 30, Driven = true, Mesh = StockTyre, MeshSize = Vector2.One,
             };
             wheels.Add(wheel);
             wheels.Add(wheel with { Mount = new Vector3(-x, y, z), Mirrored = true });
@@ -145,19 +147,19 @@ public sealed partial class MadBeepMod
     }
 
     /// <summary>
-    /// The Dromedary's templates: a V16 diesel for the upgraded fit, the V20 diesel fully tuned for the top one.
+    /// The Dromedary's templates, both on the standard gearbox: a V16 diesel for the upgraded fit, the V20 diesel fully tuned for the top one.
     /// </summary>
     static VehicleTemplate[] DromedaryTemplates(VehicleDefinition dromedary) =>
     [
         Template(dromedary, Upgraded,
         [
             .. Engine("engine", Components.V16Diesel, LightTune(EngineTier.Heavy)), .. Tanks(dromedary, false), ("suspension", Components.OffRoadSprings),
-            ("tyres", Components.LargeAllTerrainTyres), ("armour", Components.ScrapPlates),
+            ("tyres", Components.LargeAllTerrainTyres), ("armour", Components.ScrapPlates), ("gearbox", Components.HeavyGearbox),
         ]),
         Template(dromedary, Max,
         [
             .. Engine("engine", Components.V20Diesel, FullTune(EngineTier.Heavy)), .. Tanks(dromedary, true), ("suspension", Components.LongSprings),
-            ("tyres", Components.LargeOffRoadTyres), ("armour", Components.ArmourPlates),
+            ("tyres", Components.LargeOffRoadTyres), ("armour", Components.ArmourPlates), ("gearbox", Components.HeavyGearbox),
         ]),
     ];
 }

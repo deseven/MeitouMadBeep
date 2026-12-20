@@ -10,7 +10,7 @@ public sealed partial class MadBeepMod
     /// bench for two behind a console on the driver's side, a 5 by 5 inventory without stacking, a lantern on a post on its foredeck, a scrap
     /// engine clamped on its transom; the space ahead of the console takes a bay's kit (art/build_goby.py makes its meshes). A
     /// 323 kg hull that needs an engine and a screw (<see cref="GobySlots"/>: its stock twin 2-stroke and screw make it 395 kg, 16 kW,
-    /// 30 km/h; a second engine fits beside the first); without either it only floats.
+    /// about 30 km/h; a second engine fits beside the first); without either it only floats.
     /// </summary>
     static VehicleDefinition Goby(string id, string name) => new(id)
     {
@@ -24,10 +24,14 @@ public sealed partial class MadBeepMod
         CentreOfMass = new Vector3(0, -1.5f, -3),
         Power = VehiclePower.Engine(0),
         FuelUse = HullFuelUse,
-        // A planing skiff: the twin 2-stroke just reaches its 30 km/h.
-        Hull = new WaterHull { Draft = 1.5f, Drag = 2.759f, SideDrag = 25, TurnRate = 0.9f },
-        // The least it brakes with, engine off; under power its screw astern does more.
-        Braking = 30,
+        // A light skiff: the twin 2-stroke pushes it to about 30 km/h, over the hump toward planing (its mass, length and form give it).
+        Hull = new WaterHull
+        {
+            Draft = 1.5f, SideDrag = 25, TurnRate = 0.9f,
+            Form = new HullForm { Deadrise = 0.05f, Entrance = 0.3f, BowRise = 0.5f, Transom = 1 },
+        },
+        // The least it brakes with, engine off (it drifts down); under power its screw astern does more.
+        Braking = 5,
         Parts = [new VehiclePart("madbeep_goby_body.mesh")],
         // The bench's cushion's top at y 4.5, its middle at z -12: the sitting clip's hips 4.5 above and 1.5 ahead of the feet.
         Seats =

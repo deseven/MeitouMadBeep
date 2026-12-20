@@ -13,7 +13,7 @@ public sealed partial class MadBeepMod
     /// -x) and a bench of three across the cabin's back, all held in; no glass and no doors. It stands on two skids: four legs without
     /// wheels at the skids' ends. A 5 by 5 inventory without stacking and a lamp under its nose. A 1460 kg airframe of 1100 health
     /// that needs an engine and a rotor (<see cref="FireflySlots"/>: its stock V12, Firefly rotor blades and two medium tanks make it 2290 kg, 2450 kg with full tanks,
-    /// 660 kW, 140 km/h, taking off with 3760 kg at most: its five seats filled as it comes; both door guns with its cargo, or heavy
+    /// 660 kW, 130 km/h, taking off with 3760 kg at most: its five seats filled as it comes; both door guns with its cargo, or heavy
     /// plating, are more than it lifts with its crew: the first needs a twin turbo on the engine, the second the intercooler and the
     /// supercharger as well).
     /// </summary>
@@ -31,9 +31,10 @@ public sealed partial class MadBeepMod
         Power = VehiclePower.Engine(0),
         // A rotor that holds it up burns more than wheels that roll it.
         FuelUse = 1.25f,
-        // What hovering leaves of the V12's power gives it 140 km/h with its crew.
+        // The rotor's own drag along its way, under its cabin's: what hovering leaves of the V12's power meets the larger, 130 km/h with
+        // its crew.
         Resistance = 0.2407f,
-        // A blunt open cabin's drag: it leans about 9 degrees at its stock top speed.
+        // A blunt open cabin's drag: it leans about 8 degrees at its stock top speed.
         Drag = 0.3f,
         Parts = [new VehiclePart("madbeep_firefly_body.mesh")],
         Wheels = FireflySkids(),

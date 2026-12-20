@@ -10,7 +10,7 @@ public sealed partial class MadBeepMod
     /// 0.36 m radius driven (or all four), the front ones steering, 2.8 m apart. A bonnet with a scoop, two round headlamps in the grille's ends, a two-seat
     /// cab and a pickup bed behind it that takes a bay's kit; a 5 by 5 inventory of its own (art/build_puma.py makes its meshes). It
     /// hits the characters it runs into. A 995 kg chassis that needs an engine, springs and tyres (<see cref="PumaSlots"/>: its stock
-    /// V6, springs and road tyres make it 1320 kg, 80 kW, 70 km/h).
+    /// V6, springs and all-terrain tyres make it 1320 kg, 80 kW, 85 km/h).
     /// </summary>
     static VehicleDefinition Puma(string id, string name) => new(id)
     {
@@ -22,9 +22,9 @@ public sealed partial class MadBeepMod
         // The engine's weight up front.
         CentreOfMass = new Vector3(0, -2.5f, 2),
         Power = VehiclePower.Engine(0),
-        // A closed pickup's drag, more than the Geep's open body; geared low for its bed's load, 70 km/h on the V6.
+        // A boxy armoured pickup's air drag (about 2 m²): flat out it runs to its gearbox's redline, 85 km/h on the V6.
         Drag = 0.12f,
-        Resistance = 0.9316f,
+        Resistance = 0.12f,
         Impacts = Impacts,
         Parts = [new VehiclePart("madbeep_puma_body.mesh")],
         Wheels = PumaWheels(),
@@ -82,7 +82,7 @@ public sealed partial class MadBeepMod
                     : [new("madbeep_puma_axles_lifted.mesh")]),
             new SlotDefinition("tyres")
             {
-                Name = "Wheels", Kind = Components.Tyres, Width = 6, Height = 6, Required = true, Stock = Components.RoadTyres,
+                Name = "Wheels", Kind = Components.Tyres, Width = 6, Height = 6, Required = true, Stock = Components.AllTerrainTyres,
                 Mount = new Vector3(8.7f, -3, -12.75f), Point = OnTop("puma", 8.7f, -12.8f), Box = Beside("puma", 1, -16), Draws = false, Empty = SlotDefinition.NoWheels,
                 Fit = (d, tyres) => Shod(d, tyres),
             },
@@ -126,7 +126,7 @@ public sealed partial class MadBeepMod
     static WheelDefinition[] PumaWheels()
     {
         const float frontX = 7.8f, rearX = 8.7f, front = 15.25f, rear = -12.75f, radius = 3.6f, travel = 2 / 0.6f;
-        var wheel = new WheelDefinition(Vector3.Zero, radius) { Travel = travel, Width = 2.6f, Mesh = RoadTyre, MeshSize = Vector2.One };
+        var wheel = new WheelDefinition(Vector3.Zero, radius) { Travel = travel, Width = 2.6f, Mesh = StockTyre, MeshSize = Vector2.One };
         float y = PumaRest + (1 - wheel.Rest) * travel;
         return
         [

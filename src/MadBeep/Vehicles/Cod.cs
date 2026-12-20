@@ -10,7 +10,7 @@ public sealed partial class MadBeepMod
     /// deck's edge by the tiller of a scrap engine on a pivot (a long shaft over the transom), two more on a thwart under an arched straw-mat
     /// canopy; a 10 by 10 inventory without stacking, a lantern on a bamboo pole at the bow; the floor between the canopy and the bow deck
     /// takes a bay's kit (art/build_cod.py makes its meshes). A 1467 kg hull that needs an engine and a screw
-    /// (<see cref="CodSlots"/>: its stock thumper single and screw make it 1650 kg, 15 kW, 16 km/h).
+    /// (<see cref="CodSlots"/>: its stock thumper single and screw make it 1650 kg, 15 kW, about 15 km/h).
     /// </summary>
     static VehicleDefinition Cod(string id, string name) => new(id)
     {
@@ -24,9 +24,13 @@ public sealed partial class MadBeepMod
         CentreOfMass = new Vector3(0, -2, -3),
         Power = VehiclePower.Engine(0),
         FuelUse = HullFuelUse,
-        // A full, heavy hull: the thumper single pushes it to 16 km/h.
-        Hull = new WaterHull { Draft = 3.5f, Drag = 17.02f, SideDrag = 30, TurnRate = 0.55f },
-        Braking = 14,
+        // A full, heavy hull: the thumper single pushes it to about 15 km/h, a little past its hull speed.
+        Hull = new WaterHull
+        {
+            Draft = 3.5f, SideDrag = 30, TurnRate = 0.55f,
+            Form = new HullForm { Deadrise = 0.1f, Entrance = 0.35f, BowRise = 0.5f, Transom = 0.8f },
+        },
+        Braking = 3,
         Parts = [new VehiclePart("madbeep_cod_body.mesh")],
         // Everyone's feet on the floor (y 0.6), the seats' tops 4.5 over it: the stern deck's edge (its middle at z -29.5) and the thwart
         // under the canopy (z -12); the sitting clip's hips are 1.5 ahead of the feet.

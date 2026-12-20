@@ -22,7 +22,7 @@ public sealed partial class MadBeepMod
     /// A covered three-seat cab (held in) with a 5 by 5 inventory without stacking, and behind it a flat bed that takes a body
     /// (art/build_hog.py makes its meshes). Heavier, tougher and slower than the trucks, and it runs over the characters it
     /// hits. A 3430 kg chassis that needs an engine, running gear and springs (<see cref="HogSlots"/>: its stock V6 diesel,
-    /// Hog half-track and stock suspension make it 5.3 t, 110 kW, 40 km/h; the full track takes the front wheels off and steers by
+    /// Hog half-track and stock suspension make it 5.3 t, 110 kW, 45 km/h; the full track takes the front wheels off and steers by
     /// its sides' drive), and takes armour.
     /// </summary>
     static VehicleDefinition Hog(string id, string name) => new(id)
@@ -37,9 +37,9 @@ public sealed partial class MadBeepMod
         CentreOfMass = new Vector3(0, -1.5f, -2.7f),
         Power = VehiclePower.Engine(0),
         MaxSteer = 0.5f,
-        // The Mule's frontal area; its tracks and its low gearing hold it to 40 km/h on the V6 diesel.
+        // A half-track's air drag, open at the back (about 5.8 m², the Mule's): its low-range gearbox holds it to 45 km/h on the V6 diesel.
         Drag = 0.35f,
-        Resistance = 4.583f,
+        Resistance = 0.35f,
         Impacts = Impacts,
         Ground = Components.Tracked,
         Parts = [new VehiclePart("madbeep_hog_body.mesh")],
@@ -101,7 +101,7 @@ public sealed partial class MadBeepMod
                         : d.Exhausts,
                 },
             },
-            Components.GearboxBay(EngineTier.Medium, Components.StockGearbox(EngineTier.Medium)) with { Point = OnTop("hog", 0, 17), Box = Beside("hog", 1, 20) },
+            Components.GearboxBay(EngineTier.Medium, Components.MediumLowGearbox) with { Point = OnTop("hog", 0, 17), Box = Beside("hog", 1, 20) },
             // Either side behind the cab.
             .. Tanked(EngineTier.Medium, (new Vector3(-8, 0, -3), OnTop("hog", -8, -3), Beside("hog", -1, 0)),
                 (new Vector3(8, 0, -3), OnTop("hog", 8, -3), Beside("hog", 1, -4))),
@@ -217,7 +217,7 @@ public sealed partial class MadBeepMod
     }
 
     /// <summary>
-    /// The Hog's templates: a V8 diesel for the upgraded fit, the V10 diesel fully tuned under heavy plating for the top one; the troop
+    /// The Hog's templates, each on the standard gearbox: a V8 diesel for the upgraded fit, the V10 diesel fully tuned under heavy plating for the top one; the troop
     /// cabin under armor plates on the V10 diesel with a twin turbo; the assault fit: the gun deck with two multi-barrel harpoons under heavy
     /// plating, the V10 diesel with a twin turbo and two generators for their electricity; and the full track on the top fit.
     /// </summary>
@@ -241,12 +241,12 @@ public sealed partial class MadBeepMod
     static IEnumerable<(string, ComponentDefinition?)> HogUpgraded(VehicleDefinition hog) =>
     [
         .. Engine("engine", Components.V8Diesel, LightTune(EngineTier.Medium)), .. Tanks(hog, false), ("suspension", Components.OffRoadSprings),
-        ("armour", Components.ScrapPlates),
+        ("armour", Components.ScrapPlates), ("gearbox", Components.MediumGearbox),
     ];
 
     static IEnumerable<(string, ComponentDefinition?)> HogMax(VehicleDefinition hog) =>
     [
         .. Engine("engine", Components.V10Diesel, FullTune(EngineTier.Medium)), .. Tanks(hog, true), ("suspension", Components.LongSprings),
-        ("armour", Components.HeavyPlating),
+        ("armour", Components.HeavyPlating), ("gearbox", Components.MediumGearbox),
     ];
 }

@@ -3,20 +3,20 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: ko_KR\n"
 
-msgid "A big, slow propeller: the boat turns faster but is slower."
-msgstr "크고 느린 스크루: 배가 더 빨리 선회하지만 속도는 느려진다."
+msgid "A big propeller of fine pitch: it pulls hard from rest and the boat turns faster, but its push runs out early, so a fast boat is slower on it."
+msgstr "피치가 작은 큰 프로펠러: 정지 상태에서 강하게 당기고 배가 더 빨리 선회하지만, 추력이 일찍 다해 빠른 배는 오히려 느려집니다."
 
 msgid "A blower driven off the crank that forces more air in: more power, but it is heavy. An engine takes one."
 msgstr "크랭크로 구동되어 공기를 더 밀어 넣는 블로어: 출력이 오르지만 무겁다. 엔진당 하나."
 
-msgid "A coarse pitch: faster, but the boat turns slower."
-msgstr "피치가 큰 스크루: 더 빠르지만 배의 선회가 느려진다."
+msgid "A smaller propeller of coarse pitch: it pulls less from rest but keeps pushing at speed, so it is faster only with power to spare; the boat turns slower."
+msgstr "피치가 큰 작은 프로펠러: 정지 상태에서 당기는 힘은 약하지만 고속에서도 계속 밀어 주어, 출력에 여유가 있을 때만 더 빠릅니다. 배의 선회는 느려집니다."
 
 msgid "A second dynamo run off the engine: it makes as much electricity again as the engine's own. An engine takes several. What they make takes engine power."
 msgstr "엔진으로 돌리는 두 번째 발전기. 엔진 자체 발전기만큼의 전력을 더 만든다. 엔진 하나에 여러 개를 달 수 있다. 만든 전력만큼 엔진 출력을 쓴다."
 
-msgid "A mild block tread: a little better on all loose ground, a little worse on roads, a little slower."
-msgstr "순한 블록 트레드: 모든 무른 땅에서 조금 낫고, 도로에서는 조금 못하며, 조금 느리다."
+msgid "The tires a vehicle comes with: a mild block tread, fair on roads and on loose ground alike."
+msgstr "차량에 기본으로 달린 타이어: 순한 블록 트레드로, 도로에서도 무른 땅에서도 무난하다."
 
 msgid "A plain propeller."
 msgstr "평범한 스크루."
@@ -195,8 +195,8 @@ msgstr "충돌 내성"
 msgid "Cylinders bored out with bigger pistons: more power and a lighter block, but the vehicle has less health. An engine takes one."
 msgstr "실린더를 넓히고 더 큰 피스톤을 넣는다: 출력이 오르고 블록이 가벼워지지만 차량의 체력이 줄어든다. 엔진당 하나."
 
-msgid "Deep lugs: far better on sand, ash and dirt, worse on roads, slower and turning wider."
-msgstr "깊은 러그: 모래, 재, 흙에서 훨씬 낫지만 도로에서는 못하고, 느리며 회전 반경이 커진다."
+msgid "Deep lugs: far better on sand and ash, worse on roads, slower and turning wider."
+msgstr "깊은 러그: 모래와 재에서 훨씬 낫지만 도로에서는 못하고, 느리며 회전 반경이 커진다."
 
 msgid "Dogfish"
 msgstr "도그피시"
@@ -221,9 +221,6 @@ msgstr "도그피시: 부품"
 
 msgid "AWD"
 msgstr "AWD"
-
-msgid "Drag at speed"
-msgstr "고속 저항"
 
 msgid "Driver"
 msgstr "운전사"
@@ -312,6 +309,12 @@ msgstr "전방 적재칸"
 msgid "Four legs under the body, pacing by sides"
 msgstr "몸체 아래 네 다리, 같은 쪽 두 개씩 측대보"
 
+msgid "Pitched for"
+msgstr "피치 설계 속도"
+
+msgid "Screw diameter"
+msgstr "프로펠러 직경"
+
 msgid "Six splayed legs, stepping in threes"
 msgstr "넓게 벌린 여섯 다리, 세 개씩 디딤"
 
@@ -330,11 +333,11 @@ msgstr "폭스하운드 롱 트래블 포크"
 msgid "Foxhound off-road forks"
 msgstr "폭스하운드 오프로드 포크"
 
+msgid "Foxhound all-terrain tires"
+msgstr "폭스하운드 올터레인 타이어"
+
 msgid "Foxhound off-road tires"
 msgstr "폭스하운드 오프로드 타이어"
-
-msgid "Foxhound road tires"
-msgstr "폭스하운드 도로용 타이어"
 
 msgid "Foxhound sand paddles"
 msgstr "폭스하운드 샌드 패들"
@@ -489,9 +492,6 @@ msgstr "대형 고속 스크루"
 msgid "Large off-road tires"
 msgstr "대형 오프로드 타이어"
 
-msgid "Large road tires"
-msgstr "대형 도로용 타이어"
-
 msgid "Large sand paddles"
 msgstr "대형 샌드 패들"
 
@@ -591,9 +591,6 @@ msgstr "중형 오버드라이브 변속기"
 msgid "Medium performance injection"
 msgstr "중형 고성능 인젝션"
 
-msgid "Medium road tires"
-msgstr "중형 도로용 타이어"
-
 msgid "Medium sand paddles"
 msgstr "중형 샌드 패들"
 
@@ -644,9 +641,6 @@ msgstr "펠리컨"
 
 msgid "Pilot"
 msgstr "조종사"
-
-msgid "Plain tires for roads and hard ground."
-msgstr "도로와 단단한 땅을 위한 평범한 타이어."
 
 msgid "Propeller"
 msgstr "프로펠러"
@@ -741,6 +735,9 @@ msgstr "오른쪽 측면"
 msgid "Right arm"
 msgstr "오른팔"
 
+msgid "Rolling on dirt"
+msgstr "흙길 구름 저항"
+
 msgid "Rolling in water"
 msgstr "물속 구름 저항"
 
@@ -818,9 +815,6 @@ msgstr "소형 고속 스크루"
 
 msgid "Small off-road tires"
 msgstr "소형 오프로드 타이어"
-
-msgid "Small road tires"
-msgstr "소형 도로용 타이어"
 
 msgid "Small sand paddles"
 msgstr "소형 샌드 패들"
@@ -974,9 +968,6 @@ msgstr ""
 
 msgid "Vehicle health"
 msgstr "차량 체력"
-
-msgid "Water drag"
-msgstr "수중 저항"
 
 msgid "Wheel travel"
 msgstr "휠 트래블"

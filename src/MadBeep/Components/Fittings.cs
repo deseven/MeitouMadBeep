@@ -9,32 +9,32 @@ namespace MadBeep;
 static partial class Components
 {
     /// <summary>
-    /// A small boat's screws, 4 by 4 cells: the stock one; a fast one of coarse pitch (a fifth less drag at speed, turning slower);
-    /// a tug's big slow one (turning a third faster, slower, heavier).
+    /// A small boat's screws, 4 by 4 cells: the stock one, pitched for 72 km/h; a fast one, a fifth smaller and pitched for 162 km/h
+    /// (less pull from rest, it keeps pushing at speed; turning slower); a tug's, two fifths larger and pitched for 43 km/h (it pulls
+    /// hard and runs out early; turning a third faster, heavier).
     /// </summary>
     public static readonly ComponentDefinition
-        StockScrew = Screw("stock", "Small stock propeller", 4, 8, 300),
-        FastScrew = Screw("fast", "Small fast propeller", 4, 6, 800, drag: 0.8f, turn: 0.85f),
-        TugScrew = Screw("tug", "Small tug propeller", 4, 20, 800, drag: 1.37f, turn: 1.3f);
+        StockScrew = Screw("stock", "Small stock propeller", 4, 8, 300, pitch: 200),
+        FastScrew = Screw("fast", "Small fast propeller", 4, 6, 800, size: 0.8f, pitch: 450, turn: 0.85f),
+        TugScrew = Screw("tug", "Small tug propeller", 4, 20, 800, size: 1.4f, pitch: 120, turn: 1.3f);
 
     /// <summary>
-    /// A ship's screws, 8 by 8 cells: the same three.
+    /// A ship's screws, 8 by 8 cells: the same three, pitched for 50, 108 and 32 km/h.
     /// </summary>
     public static readonly ComponentDefinition
-        LargeStockScrew = Screw("large-stock", "Large stock propeller", 8, 300, 2500),
-        LargeFastScrew = Screw("large-fast", "Large fast propeller", 8, 250, 5000, drag: 0.8f, turn: 0.85f),
-        LargeTugScrew = Screw("large-tug", "Large tug propeller", 8, 600, 5000, drag: 1.37f, turn: 1.3f);
+        LargeStockScrew = Screw("large-stock", "Large stock propeller", 8, 300, 2500, pitch: 140),
+        LargeFastScrew = Screw("large-fast", "Large fast propeller", 8, 250, 5000, size: 0.8f, pitch: 300, turn: 0.85f),
+        LargeTugScrew = Screw("large-tug", "Large tug propeller", 8, 600, 5000, size: 1.4f, pitch: 90, turn: 1.3f);
 
     /// <summary>
     /// A light helicopter's three blades, 8 by 2 cells, and a utility helicopter's two broad ones, 12 by 2: a larger disc lifts
-    /// more with the same power, so it climbs faster and carries more; heavier, a wider sweep to keep clear, and what the longer
-    /// blades take at speed is more than the hovering they save, so it is a little slower on its stock engine.
+    /// more with the same power, so it climbs faster and carries more; heavier and with a wider sweep to keep clear.
     /// </summary>
     public static readonly ComponentDefinition
-        ScrapBlades = Blades("scrap", "Fly rotor blades", 8, 42, 35, 1500, "madbeep_fly_rotor.mesh"),
-        LongBlades = Blades("long", "Fly long blades", 8, 48, 60, 3000, "madbeep_fly_rotor_long.mesh", resistance: 1.36f),
+        ScrapBlades = Blades("scrap", "Fly rotor blades", 8, 45.7f, 35, 1500, "madbeep_fly_rotor.mesh"),
+        LongBlades = Blades("long", "Fly long blades", 8, 48, 60, 3000, "madbeep_fly_rotor_long.mesh"),
         BroadScrapBlades = Blades("broad-scrap", "Firefly rotor blades", 12, 67, 180, 6000, "madbeep_firefly_rotor.mesh"),
-        BroadLongBlades = Blades("broad-long", "Firefly long blades", 12, 73, 240, 10000, "madbeep_firefly_rotor_long.mesh", resistance: 1.25f);
+        BroadLongBlades = Blades("broad-long", "Firefly long blades", 12, 73, 240, 10000, "madbeep_firefly_rotor_long.mesh");
 
     /// <summary>
     /// Armour in three tiers, each a share more of the vehicle's health and a crash harder before it breaks the vehicle: a scrap
@@ -92,27 +92,30 @@ static partial class Components
     ];
 
     /// <summary>
-    /// A screw: the hull's drag times <paramref name="drag"/> (so its speed, which is its power against that drag) and its turn rate
-    /// times <paramref name="turn"/>.
+    /// A screw <paramref name="size"/> times the hull's own in diameter, pitched for <paramref name="pitch"/> units a second (its push runs
+    /// out there, <see cref="WaterHull.ScrewPitch"/>), the hull's turn rate times <paramref name="turn"/>. It changes the screw, never the
+    /// hull's drag.
     /// </summary>
-    static ComponentDefinition Screw(string id, string name, int size, float kg, int value, float drag = 1, float turn = 1) => new($"madbeep-propeller-{id}")
-    {
-        Name = name, Kind = Propeller, Width = size, Height = size, Weight = kg, Value = value,
-        Mesh = $"madbeep_propeller_{id.Replace('-', '_')}.mesh",
-        Details = [.. Changed("Water drag", drag), .. Changed("Turning", turn)],
-        Apply = d => d.Hull is not { } hull ? d : d with { Hull = hull with { Drag = hull.Drag * drag, TurnRate = hull.TurnRate * turn } },
-    };
+    static ComponentDefinition Screw(string id, string name, int cells, float kg, int value, float pitch, float size = 1, float turn = 1) =>
+        new($"madbeep-propeller-{id}")
+        {
+            Name = name, Kind = Propeller, Width = cells, Height = cells, Weight = kg, Value = value,
+            Mesh = $"madbeep_propeller_{id.Replace('-', '_')}.mesh",
+            Details = [.. Changed("Screw diameter", size), Detail("Pitched for", $"{pitch * 0.36f:0} km/h"), .. Changed("Turning", turn)],
+            Apply = d => d.Hull is not { } hull ? d
+                : d with { Hull = hull with { ScrewDiameter = HullScrew.Diameter(d) * size, ScrewPitch = pitch, TurnRate = hull.TurnRate * turn } },
+        };
 
     /// <summary>
     /// A lifting rotor of <paramref name="radius"/>, its own mesh the one it is drawn turning with; the chassis' resistance times
     /// <paramref name="resistance"/>.
     /// </summary>
-    static ComponentDefinition Blades(string id, string name, int width, float radius, float kg, int value, string mesh, float resistance = 1) =>
+    static ComponentDefinition Blades(string id, string name, int width, float radius, float kg, int value, string mesh) =>
         new($"madbeep-rotor-{id}")
         {
             Name = name, Kind = Rotor, Width = width, Height = 2, Weight = kg, Value = value, Mesh = mesh,
-            Details = [Detail("Rotor diameter", $"{2 * radius / 10:0.0} m"), .. Changed("Air drag", resistance)],
-            Apply = d => d.Flight is not { } flight ? d : d with { Resistance = d.Resistance * resistance, Flight = flight with { RotorRadius = radius } },
+            Details = [Detail("Rotor diameter", $"{2 * radius / 10:0.0} m")],
+            Apply = d => d.Flight is not { } flight ? d : d with { Flight = flight with { RotorRadius = radius } },
         };
 
     /// <summary>
