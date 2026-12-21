@@ -147,11 +147,17 @@ msgstr "Каюта 5 слева"
 msgid "Cabin 5 right"
 msgstr "Каюта 5 справа"
 
+msgid "Captain"
+msgstr "Капитан"
+
 msgid "Cargo bay"
 msgstr "Грузовой отсек"
 
 msgid "Cart"
 msgstr "Карт"
+
+msgid "Cetus"
+msgstr "Цетус"
 
 msgid "Cicada"
 msgstr "Цикада"
@@ -285,6 +291,9 @@ msgstr "Лопасти винта Файрфлая"
 msgid "Firefly: components"
 msgstr "Файрфлай: детали"
 
+msgid "First mate"
+msgstr "Старпом"
+
 msgid "Flat twin"
 msgstr ""
 
@@ -311,6 +320,9 @@ msgstr "Четыре ноги под корпусом, иноходь по ст�
 
 msgid "Pitched for"
 msgstr "Шаг рассчитан на"
+
+msgid "Port ramp"
+msgstr "Аппарель левого борта"
 
 msgid "Screw diameter"
 msgstr "Диаметр винта"
@@ -545,6 +557,9 @@ msgstr "Лёгкий нагнетатель"
 
 msgid "Light turbo"
 msgstr "Турбонаддув (лёгкий)"
+
+msgid "Lookout"
+msgstr "Впередсмотрящий"
 
 msgid "Longer travel for rough ground: the vehicle rides higher and keeps its wheels down."
 msgstr "Больший ход для бездорожья: машина сидит выше и не отрывает колёс от земли."
@@ -798,8 +813,35 @@ msgstr "Комплект листов из лома"
 msgid "Second engine"
 msgstr "Второй двигатель"
 
+msgid "Fwd port engine"
+msgstr "Передний левый двигатель"
+
+msgid "Fwd stbd engine"
+msgstr "Передний правый двигатель"
+
+msgid "Aft port engine"
+msgstr "Задний левый двигатель"
+
+msgid "Aft stbd engine"
+msgstr "Задний правый двигатель"
+
+msgid "Port propeller"
+msgstr "Левый гребной винт"
+
+msgid "Stbd propeller"
+msgstr "Правый гребной винт"
+
+msgid "Port engine"
+msgstr "Левый двигатель"
+
+msgid "Stbd engine"
+msgstr "Правый двигатель"
+
 msgid "Side"
 msgstr "Борт"
+
+msgid "Signalman"
+msgstr "Сигнальщик"
 
 msgid "Six"
 msgstr ""
@@ -827,6 +869,9 @@ msgstr "Малые гусеничные модули"
 
 msgid "Small tug propeller"
 msgstr "Малый буксирный винт"
+
+msgid "Starboard ramp"
+msgstr "Аппарель правого борта"
 
 msgid "Steadiness under blows"
 msgstr "Устойчивость к ударам"
@@ -1062,11 +1107,29 @@ msgstr "Топливный бак"
 msgid "Fuel tank 2"
 msgstr "Топливный бак 2"
 
-msgid "Fuel tank 3"
-msgstr "Топливный бак 3"
+msgid "Forward port"
+msgstr "Нос лев."
 
-msgid "Fuel tank 4"
-msgstr "Топливный бак 4"
+msgid "Forward stbd"
+msgstr "Нос пр."
+
+msgid "Midship port"
+msgstr "Ср. лев."
+
+msgid "Midship stbd"
+msgstr "Ср. пр."
+
+msgid "Aft port"
+msgstr "Корм. лев."
+
+msgid "Aft stbd"
+msgstr "Корм. пр."
+
+msgid "Main tank"
+msgstr "Основной"
+
+msgid "Reserve tank"
+msgstr "Резервный"
 
 msgid "Fuel tanks: light"
 msgstr "Топливные баки: лёгкие"
@@ -1116,8 +1179,8 @@ msgstr "Впрыск, настроенный ничего не тратить з
 msgid "Jets and timing set for a lean mixture: much less fuel, a little less power. An engine takes one."
 msgstr "Жиклёры и зажигание под бедную смесь: гораздо меньше топлива, чуть меньше мощности. Двигатель берёт один."
 
-msgid "A tank on the bed that carries 2,000 l of fuel: workers draw from it to refuel other vehicles and pour spare fuel back into it."
-msgstr "Цистерна на раме на 2000 л топлива: рабочие берут из неё топливо для заправки других машин и сливают в неё лишнее."
+msgid "A tank on the bed that carries 4,000 l of fuel: workers draw from it to refuel other vehicles and pour spare fuel back into it."
+msgstr "Цистерна на раме на 4000 л топлива: рабочие берут из неё топливо для заправки других машин и сливают в неё лишнее."
 
 msgid "Inner gun"
 msgstr "Внутреннее оружие"
@@ -1178,3 +1241,24 @@ msgstr "Ящик ракет [80мм]"
 
 msgid "A long wooden crate of ten short-range 80mm rockets in racks, scavenged and refilled by hand: too heavy to carry far. Kept in a vehicle's ammo store, its rocket launcher loads one a tube."
 msgstr "Длинный деревянный ящик с десятью 80-мм ракетами малой дальности на ложементах, собранными где придётся и снаряжёнными вручную: слишком тяжёл, чтобы нести его далеко. Если он лежит в боеукладке машины, её ракетная установка заряжает по одной в трубу."
+
+msgid "Side thrusters"
+msgstr "Подруливающие устройства"
+
+msgid "Thrusters"
+msgstr "Подруливающие устройства"
+
+msgid "Moves sideways"
+msgstr "Движение лагом"
+
+msgid "Tunnel thrusters across the bow and the stern, driven off the engines: the ship moves sideways and turns on the spot. Without them it cannot move sideways."
+msgstr "Туннельные подруливающие устройства поперёк носа и кормы, с приводом от двигателей: судно движется лагом и разворачивается на месте. Без них оно не может двигаться лагом."
+
+msgid "High-performance side thrusters"
+msgstr "Мощные подруливающие устройства"
+
+msgid "Share of engine power"
+msgstr "Доля мощности двигателей"
+
+msgid "Bigger motors on the same tunnels, driven harder off the engines: half as much push again, so the ship moves sideways and turns on the spot faster."
+msgstr "Более крупные моторы в тех же туннелях, сильнее нагруженные от двигателей: на половину больше тяги, судно быстрее движется лагом и разворачивается на месте."

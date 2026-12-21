@@ -6,9 +6,9 @@ namespace MadBeep;
 public sealed partial class MadBeepMod
 {
     /// <summary>
-    /// The Dromedary, a land barge: a 10 by 30 m flat-bed hull (its physics box 100 by 20 by 300), a 33 t chassis on five pairs of 1.3 m wheels,
+    /// The Dromedary, a land barge: a 10 by 30 m flat-bed hull (its physics box 100 by 20 by 300), a 26.8 t chassis on five pairs of 1.3 m wheels,
     /// all driven, the front two pairs steering; slow to get going and to stop. It needs an engine, springs and tyres
-    /// (<see cref="DromedarySlots"/>: its stock V12 diesel, stock suspension and large all-terrain tires make it 39 t, 700 kW, 25 km/h). A fenced deck at y 10 with a fenced pocket over each wheel, the driver's cabin at the
+    /// (<see cref="DromedarySlots"/>: its stock V12 diesel, stock suspension and large all-terrain tires make it 32.7 t, 40.7 t with its 10,000 l built-in tanks full (a main tank and a reserve), 700 kW, 25 km/h; no tank bays). A fenced deck at y 10 with a fenced pocket over each wheel, the driver's cabin at the
     /// front in the middle (a body box of its own) and a 9.2 by 13.8 m ramp across the whole stern, stowed under the deck: it slides out and tilts to the ground (about 15
     /// degrees on flat ground, the hull kneeling) behind a gate that closes the stern while it is stowed
     /// (art/build_dromedary.py makes the meshes). Twelve turret nodes: one in each wheel's pocket near its outer edge facing out, and one either side
@@ -19,7 +19,11 @@ public sealed partial class MadBeepMod
     {
         Name = name,
         Size = new Vector3(100, 20, 300),
-        Mass = 32870,
+        // Its built-in tanks' 8 t of fuel came out of the chassis, which keeps its speed and its climb on the V10 diesel's low gears.
+        Mass = 26800,
+        // Two tanks built into the hull under the deck: two days' driving on its stock engine at full power.
+        FuelCapacity = Litres(DromedaryTanks),
+        BuiltInTanks = DromedaryTanks,
         // A crew and some cargo; a full deck sits it lower.
         DesignLoad = 2000,
         Health = 4000,
@@ -63,7 +67,7 @@ public sealed partial class MadBeepMod
     };
 
     /// <summary>
-    /// The Dromedary's slots, all three needed: its engine (the heavy bay, under the wheelhouse: a 40 t hull's big diesel, louder
+    /// The Dromedary's slots, all three needed (its fuel is built into the hull, no tank bays): its engine (the heavy bay, under the wheelhouse: a 40 t hull's big diesel, louder
     /// and heard 300 m off; the bigger ones show behind the cabin), its suspension and its ten tyres (all five axles driven:
     /// fewer could not move its mass); and armour up to plates.
     /// </summary>
@@ -81,10 +85,6 @@ public sealed partial class MadBeepMod
                 Fit = (d, _) => Voiced(d, 6, 3000),
             },
             Components.GearboxBay(EngineTier.Heavy, Components.HeavyLowGearbox) with { Point = OnTop("dromedary", 0, 80), Box = Beside("dromedary", -1, 76) },
-            // In the hull under the deck: either side ahead, and one aft on the left.
-            .. Tanked(EngineTier.Heavy, (new Vector3(-30, -5, 40), OnTop("dromedary", -30, 40), Beside("dromedary", -1, 20)),
-                (new Vector3(30, -5, 40), OnTop("dromedary", 30, 40), Beside("dromedary", 1, 46)),
-                (new Vector3(30, -5, -20), OnTop("dromedary", 30, -20), Beside("dromedary", 1, -10))),
             Sprung(new SlotDefinition("suspension") { Mount = new Vector3(0, -12.5f, 0), Point = OnTop("dromedary", -45.7f, 0), Box = Beside("dromedary", -1, -36), Draws = false },
                 [new(Components.StockSprings, 1500), new(Components.OffRoadSprings, 2000), new(Components.LongSprings, 2600)]),
             new SlotDefinition("tyres")
@@ -96,6 +96,13 @@ public sealed partial class MadBeepMod
             Armoured("dromedary", OnTop("dromedary", 0, 130), Beside("dromedary", -1, 132), 1500, 4000),
         ];
     }
+
+    /// <summary>
+    /// The Dromedary's two built-in tanks under the deck: the main tank amidships (8,000 l) and a reserve behind it (2,000 l).
+    /// </summary>
+    static BuiltInTank[] DromedaryTanks => BuiltIn(10000,
+        (TankStation.Main, new BuiltInTank("Main tank", 0, new Vector3(0, -5, 20))),
+        (TankStation.Reserve, new BuiltInTank("Reserve tank", 0, new Vector3(0, -5, -60))));
 
     static readonly float[] DromedaryAxles = [120, 60, 0, -60, -120];
 
@@ -153,12 +160,12 @@ public sealed partial class MadBeepMod
     [
         Template(dromedary, Upgraded,
         [
-            .. Engine("engine", Components.V16Diesel, LightTune(EngineTier.Heavy)), .. Tanks(dromedary, false), ("suspension", Components.OffRoadSprings),
+            .. Engine("engine", Components.V16Diesel, LightTune(EngineTier.Heavy)), ("suspension", Components.OffRoadSprings),
             ("tyres", Components.LargeAllTerrainTyres), ("armour", Components.ScrapPlates), ("gearbox", Components.HeavyGearbox),
         ]),
         Template(dromedary, Max,
         [
-            .. Engine("engine", Components.V20Diesel, FullTune(EngineTier.Heavy)), .. Tanks(dromedary, true), ("suspension", Components.LongSprings),
+            .. Engine("engine", Components.V20Diesel, FullTune(EngineTier.Heavy)), ("suspension", Components.LongSprings),
             ("tyres", Components.LargeOffRoadTyres), ("armour", Components.ArmourPlates), ("gearbox", Components.HeavyGearbox),
         ]),
     ];

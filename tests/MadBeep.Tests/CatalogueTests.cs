@@ -24,12 +24,12 @@ public class CatalogueTests
     /// </summary>
     static readonly Dictionary<string, Speed> s_stockSpeeds = new()
     {
-        [MadBeepMod.RatId] = Speed.About(66.2f), [MadBeepMod.FoxhoundId] = Speed.About(100), [MadBeepMod.GeepId] = Speed.About(100),
+        [MadBeepMod.RatId] = Speed.About(65.4f), [MadBeepMod.FoxhoundId] = Speed.About(100), [MadBeepMod.GeepId] = Speed.About(100),
         [MadBeepMod.PumaId] = Speed.About(85), [MadBeepMod.MuleId] = Speed.About(85), [MadBeepMod.HogId] = Speed.About(45),
         [MadBeepMod.DromedaryId] = Speed.About(25), [MadBeepMod.GobyId] = Speed.About(30.5f),
         [MadBeepMod.CodId] = Speed.About(15f), [MadBeepMod.PelicanId] = Speed.About(14.8f), [MadBeepMod.DogfishId] = Speed.About(21.4f),
-        [MadBeepMod.DugongId] = Speed.About(21.8f), [MadBeepMod.FlyId] = Speed.About(80), [MadBeepMod.FireflyId] = Speed.About(130.1f),
-        [MadBeepMod.CicadaId] = Speed.About(30), [MadBeepMod.Mwp1Id] = Speed.About(40.2f),
+        [MadBeepMod.DugongId] = Speed.About(18.4f), [MadBeepMod.FlyId] = Speed.About(80), [MadBeepMod.FireflyId] = Speed.About(130.1f),
+        [MadBeepMod.CicadaId] = Speed.About(30), [MadBeepMod.Mwp1Id] = Speed.About(40.2f), [MadBeepMod.CetusId] = Speed.About(15.2f),
     };
 
     /// <summary>
@@ -76,7 +76,9 @@ public class CatalogueTests
 
     static readonly string[] s_upgradeSlots = ["Upgrade 1", "Upgrade 2", "Upgrade 3", "Upgrade 4"];
 
-    static readonly string[] s_tankSlots = ["Fuel tank", "Fuel tank 2", "Fuel tank 3", "Fuel tank 4"];
+    static readonly string[] s_engineSlots = ["Engine", "Second engine", "Port engine", "Stbd engine", "Fwd port engine", "Fwd stbd engine", "Aft port engine", "Aft stbd engine"];
+
+    static readonly string[] s_tankSlots = ["Fuel tank", "Fuel tank 2"];
 
     /// <summary>
     /// The picker's shared groups, each named after the slots its parts go into (the engines and their upgrades by tier); every
@@ -84,10 +86,10 @@ public class CatalogueTests
     /// </summary>
     static readonly Dictionary<string, string[]> s_sharedGroups = new()
     {
-        ["Engines: light"] = ["Engine", "Second engine"], ["Engines: medium"] = ["Engine", "Second engine"],
-        ["Engines: heavy"] = ["Engine", "Second engine"], ["Engine components: light"] = s_upgradeSlots,
+        ["Engines: light"] = s_engineSlots, ["Engines: medium"] = s_engineSlots, ["Engines: heavy"] = s_engineSlots, ["Engine components: light"] = s_upgradeSlots,
         ["Engine components: medium"] = s_upgradeSlots, ["Engine components: heavy"] = s_upgradeSlots, ["Wheels"] = ["Wheels"],
-        ["Suspension"] = ["Suspension"], ["Optional upgrades"] = ["AWD"], ["Propellers"] = ["Propeller"], ["Armor"] = ["Armor"],
+        ["Suspension"] = ["Suspension"], ["Optional upgrades"] = ["AWD"], ["Propellers"] = ["Propeller", "Port propeller", "Stbd propeller"], ["Armor"] = ["Armor"],
+        ["Thrusters"] = ["Thrusters"],
         ["Gearboxes: light"] = ["Gearbox"], ["Gearboxes: medium"] = ["Gearbox"], ["Gearboxes: heavy"] = ["Gearbox"],
         ["Weapons"] = ["Turret mount 1", "Turret mount 2", "Turret mount 3", "Inner gun", "Outer gun"],
         ["Fuel tanks: light"] = s_tankSlots, ["Fuel tanks: medium"] = s_tankSlots, ["Fuel tanks: heavy"] = s_tankSlots,
@@ -717,22 +719,34 @@ public class CatalogueTests
     }
 
     /// <summary>
-    /// The tank bays each vehicle with an engine has (their size and how many), each with the stock tank of its size, the first
-    /// required; the stock capacity is theirs.
+    /// The tank bays each vehicle with an engine has (their size and how many), the first required; a new one comes with the stock tank
+    /// of its size in each, or in the first few only (where the bays would carry far more than the vehicle's hours); the stock capacity is
+    /// theirs.
     /// </summary>
-    static readonly Dictionary<string, (EngineTier Size, int Count)> s_tankBays = new()
+    static readonly Dictionary<string, (EngineTier Size, int Count, int Stocked)> s_tankBays = new()
     {
-        [MadBeepMod.RatId] = (EngineTier.Light, 1), [MadBeepMod.FoxhoundId] = (EngineTier.Light, 1), [MadBeepMod.GeepId] = (EngineTier.Light, 1),
-        [MadBeepMod.PumaId] = (EngineTier.Medium, 1), [MadBeepMod.MuleId] = (EngineTier.Medium, 2), [MadBeepMod.HogId] = (EngineTier.Medium, 2),
-        [MadBeepMod.DromedaryId] = (EngineTier.Heavy, 3), [MadBeepMod.Mwp1Id] = (EngineTier.Heavy, 1), [MadBeepMod.FlyId] = (EngineTier.Light, 2),
-        [MadBeepMod.FireflyId] = (EngineTier.Medium, 2), [MadBeepMod.CicadaId] = (EngineTier.Medium, 2), [MadBeepMod.GobyId] = (EngineTier.Light, 2),
-        [MadBeepMod.CodId] = (EngineTier.Medium, 1), [MadBeepMod.PelicanId] = (EngineTier.Heavy, 1), [MadBeepMod.DogfishId] = (EngineTier.Heavy, 2),
-        [MadBeepMod.DugongId] = (EngineTier.Heavy, 4),
+        [MadBeepMod.RatId] = (EngineTier.Light, 1, 1), [MadBeepMod.FoxhoundId] = (EngineTier.Light, 1, 1),
+        [MadBeepMod.GeepId] = (EngineTier.Light, 1, 1), [MadBeepMod.PumaId] = (EngineTier.Medium, 1, 1),
+        [MadBeepMod.MuleId] = (EngineTier.Medium, 2, 2), [MadBeepMod.HogId] = (EngineTier.Medium, 2, 2),
+        [MadBeepMod.Mwp1Id] = (EngineTier.Heavy, 1, 1), [MadBeepMod.FlyId] = (EngineTier.Light, 2, 1),
+        [MadBeepMod.FireflyId] = (EngineTier.Medium, 2, 2), [MadBeepMod.CicadaId] = (EngineTier.Medium, 2, 2),
+        [MadBeepMod.GobyId] = (EngineTier.Light, 2, 1), [MadBeepMod.CodId] = (EngineTier.Medium, 1, 1),
+        [MadBeepMod.PelicanId] = (EngineTier.Heavy, 1, 1), [MadBeepMod.DogfishId] = (EngineTier.Heavy, 2, 2),
     };
 
     /// <summary>
-    /// Every vehicle with an engine needs fuel and comes with its tanks: as many of its size as its chassis has, each taking that
-    /// size's tanks and the smaller sizes', the first needed; a vehicle without an engine has no tank and needs none.
+    /// The fuel built into a chassis (litres, the chassis' own capacity, no tank bays) and how many hours its stock engines run on it at full
+    /// power: the barges a week, the land barge two days.
+    /// </summary>
+    static readonly Dictionary<string, (float Litres, float Hours)> s_builtInTanks = new()
+    {
+        [MadBeepMod.DromedaryId] = (10000, 48), [MadBeepMod.DugongId] = (45000, 168), [MadBeepMod.CetusId] = (117000, 168),
+    };
+
+    /// <summary>
+    /// Every vehicle with an engine needs fuel and comes with its tanks: tank bays, as many of its size as its chassis has, each taking
+    /// that size's tanks and the smaller sizes', the first needed, or fuel built into its chassis and no bays; a vehicle without an engine
+    /// has no tank and needs none.
     /// </summary>
     [Fact]
     public void EveryVehicleWithAnEngineHasItsTanks()
@@ -749,19 +763,171 @@ public class CatalogueTests
                 continue;
             }
 
-            var (size, count) = s_tankBays[v.Id];
             Assert.True(stock.Fuelled, v.Id);
-            Assert.Equal(count, bays.Length);
-            Assert.Equal(count * Components.StockTankOf(size).Fuel, stock.FuelCapacity);
-            Assert.Equal([true, .. Enumerable.Repeat(false, count - 1)], bays.Select(b => b.Required));
-            foreach (var bay in bays)
+            if (s_builtInTanks.TryGetValue(v.Id, out var builtIn))
             {
-                Assert.Equal(Components.StockTankOf(size).Id, bay.Stock!.Id);
+                Assert.Empty(bays);
+                Assert.Equal(builtIn.Litres, v.FuelCapacity);
+                Assert.Equal(builtIn.Litres, stock.FuelCapacity);
+                Assert.InRange(builtIn.Litres / stock.Burn, 0.95f * builtIn.Hours, 1.05f * builtIn.Hours);
+                continue;
+            }
+
+            var (size, count, stocked) = s_tankBays[v.Id];
+            Assert.Equal(count, bays.Length);
+            Assert.Equal(stocked * Components.StockTankOf(size).Fuel, stock.FuelCapacity);
+            Assert.Equal([true, .. Enumerable.Repeat(false, count - 1)], bays.Select(b => b.Required));
+            foreach (var (bay, i) in bays.Select((b, i) => (b, i)))
+            {
+                Assert.Equal(i < stocked ? Components.StockTankOf(size).Id : null, bay.Stock?.Id);
                 Assert.All(tanks, t => Assert.Equal(Components.TankTier(t) <= size, bay.Takes(t)));
             }
         }
 
-        Assert.Equal(s_vehicles.Count(v => v.Power.Source == PowerSource.Engine), s_tankBays.Count);
+        Assert.Equal(s_vehicles.Count(v => v.Power.Source == PowerSource.Engine), s_tankBays.Count + s_builtInTanks.Count);
+    }
+
+    /// <summary>
+    /// Fuel built into a chassis is shared out over named tanks by where each lies (<see cref="MadBeepMod.StationShare"/>), names unique on
+    /// the vehicle and all inside the chassis' box and under its middle: a hull's wing tanks in pairs, a port tank (x over 0) and its
+    /// starboard mirror holding as much, the pair amidships the largest and the one forward, where the bow rakes in, the smallest; a land
+    /// barge's main tank and a smaller reserve on its middle line.
+    /// </summary>
+    [Fact]
+    public void BuiltInFuelIsSharedOverNamedTanksByWhereTheyLie()
+    {
+        foreach (var (id, (litres, _)) in s_builtInTanks)
+        {
+            var v = s_vehicles.Single(x => x.Id == id);
+            var tanks = v.BuiltInTanks;
+            Assert.True(tanks.Count >= 2, id);
+            Assert.Equal(litres, tanks.Sum(t => t.Capacity));
+            Assert.All(tanks, t => Assert.Equal(0, t.Capacity % 500));
+            Assert.Equal(tanks.Count, tanks.Select(t => t.Name).Distinct().Count());
+            Assert.All(tanks, t => Assert.True(MathF.Abs(t.Position.X) < v.Size.X / 2 && MathF.Abs(t.Position.Z) < v.Size.Z / 2 && t.Position.Y > -v.Size.Y / 2 && t.Position.Y < 0, $"{id} {t.Name}"));
+            if (v.Medium != VehicleMedium.Water)
+            {
+                Assert.Equal(["Main tank", "Reserve tank"], tanks.Select(t => t.Name));
+                Assert.All(tanks, t => Assert.Equal(0, t.Position.X));
+                Assert.True(tanks[0].Capacity > tanks[1].Capacity, id);
+                continue;
+            }
+
+            var pairs = tanks.Chunk(2).ToArray();
+            Assert.All(pairs, pair =>
+            {
+                Assert.EndsWith(" port", pair[0].Name);
+                Assert.EndsWith(" stbd", pair[1].Name);
+                Assert.True(pair[0].Position.X > 0);
+                Assert.Equal(pair[0].Position with { X = -pair[0].Position.X }, pair[1].Position);
+                Assert.Equal(pair[0].Capacity, pair[1].Capacity);
+            });
+            var midship = pairs.Single(p => p[0].Name.StartsWith("Midship", StringComparison.Ordinal))[0].Capacity;
+            Assert.All(pairs, p => Assert.True(p[0].Capacity <= midship, $"{id} {p[0].Name}"));
+            if (pairs.FirstOrDefault(p => p[0].Name.StartsWith("Forward", StringComparison.Ordinal)) is { } forward
+                && pairs.FirstOrDefault(p => p[0].Name.StartsWith("Aft", StringComparison.Ordinal)) is { } aft)
+                Assert.True(forward[0].Capacity < aft[0].Capacity, id);
+        }
+    }
+
+    /// <summary>
+    /// A slot or a built-in tank named for a side of the vehicle lies on it: port is +x, starboard -x, and a slot's point in the window
+    /// is on its mount's side of the picture (<see cref="VehicleDefinition.OnPicture"/>).
+    /// </summary>
+    [Fact]
+    public void WhatIsNamedForASideLiesOnIt()
+    {
+        static int Side(string name) =>
+            name.Split(' ').Contains("port") || name.StartsWith("Port ", StringComparison.Ordinal) ? 1
+            : name.Split(' ').Contains("stbd") || name.StartsWith("Stbd ", StringComparison.Ordinal) ? -1 : 0;
+        int named = 0;
+        foreach (var v in s_vehicles)
+        {
+            foreach (var slot in v.Slots.Where(s => Side(s.Name) != 0))
+            {
+                named++;
+                Assert.Equal(Side(slot.Name), Math.Sign(slot.Mount.X));
+                if (slot.Point is { } point) Assert.Equal(Side(slot.Name), Math.Sign(point.X - 0.5f));
+            }
+            foreach (var tank in v.BuiltInTanks.Where(t => Side(t.Name) != 0))
+            {
+                named++;
+                Assert.Equal(Side(tank.Name), Math.Sign(tank.Position.X));
+            }
+        }
+        Assert.True(named >= 18, $"{named}");
+    }
+
+    /// <summary>
+    /// The Cetus' second screw pushes beside the first at its own place, the first's mirror, as large and pitched as its component makes
+    /// it, and two make it faster than one; alone it is the only screw, at its own place. The turn asked is the two screws' on average.
+    /// </summary>
+    [Fact]
+    public void TheCetusSecondScrewPushesBesideTheFirst()
+    {
+        var stock = s_vehicles.Single(v => v.Id == MadBeepMod.CetusId).Stocked;
+        var one = stock.With("screw2", null);
+        Assert.Empty(one.Hull!.MoreScrews);
+        var second = Assert.Single(stock.Hull!.MoreScrews);
+        Assert.Equal(stock.Hull.Screw!.Value * new Vector3(-1, 1, 1), second.Position);
+        Assert.Equal(one.Hull.Screw, stock.Hull.Screw);
+        Assert.Equal(HullScrew.Diameter(one), second.Diameter, 3);
+        Assert.Equal(one.Hull.ScrewPitch, second.Pitch);
+        Assert.True(stock.TopSpeed > one.TopSpeed);
+
+        var mixed = stock.With("screw2", Components.LargeFastScrew);
+        var fast = stock.With("screw", Components.LargeFastScrew).With("screw2", null);
+        Assert.Equal(fast.Hull!.ScrewPitch, mixed.Hull!.MoreScrews.Single().Pitch);
+        Assert.Equal(HullScrew.Diameter(fast), mixed.Hull.MoreScrews.Single().Diameter, 3);
+        Assert.Equal((one.Hull.TurnRate + fast.Hull.TurnRate) / 2, mixed.Hull.TurnRate, 5);
+
+        var alone = stock.With("screw", null).With("screw2", Components.LargeFastScrew).Hull!;
+        Assert.Empty(alone.MoreScrews);
+        Assert.Equal(fast.Hull.ScrewPitch, alone.ScrewPitch);
+        Assert.Equal(second.Position, alone.Screw);
+    }
+
+    /// <summary>
+    /// The ships take side thrusters, both versions (one catalogue for all of them): the Dugong and the Cetus come with the standard set,
+    /// the Dogfish without; nothing else takes them, and none needs them. Their power is a share of the engines' as fitted, following a
+    /// changed or tuned engine, the high-performance set's half as much again on every fit; taken out they leave the hull none.
+    /// </summary>
+    [Fact]
+    public void TheShipsTakeSideThrustersOfAPowerFollowingTheEngines()
+    {
+        string[] stocked = [MadBeepMod.CetusId, MadBeepMod.DugongId];
+        string[] takers = [.. stocked, MadBeepMod.DogfishId];
+        foreach (var thrusters in new[] { Components.SideThrusters, Components.HighPerformanceThrusters })
+            Assert.Equal(takers.Order(StringComparer.Ordinal),
+                s_vehicles.Where(v => v.Slots.Any(s => s.Takes(thrusters))).Select(v => v.Id).Order(StringComparer.Ordinal));
+        Assert.True(Components.HighPerformanceThrusters.Weight > Components.SideThrusters.Weight);
+        Assert.True(Components.HighPerformanceThrusters.Value > Components.SideThrusters.Value);
+
+        foreach (var id in takers)
+        {
+            var vehicle = s_vehicles.Single(v => v.Id == id);
+            var slot = vehicle.Slots.Single(s => s.Takes(Components.SideThrusters));
+            Assert.True(slot.Takes(Components.HighPerformanceThrusters), id);
+            Assert.False(slot.Required, id);
+            Assert.Equal(stocked.Contains(id), slot.Stock?.Id == Components.SideThrusters.Id);
+
+            var standard = vehicle.Stocked.With(slot.Id, Components.SideThrusters);
+            var strong = standard.With(slot.Id, Components.HighPerformanceThrusters);
+            float Watts(VehicleDefinition d) => d.Hull!.Thrusters!.Watts;
+            Assert.True(Watts(standard) > 0, id);
+            Assert.Equal(1.5f * Watts(standard), Watts(strong), 0);
+            Assert.Null(standard.With(slot.Id, null).Hull!.Thrusters);
+
+            // A stronger, tuned engine strengthens them by its power; the share stays.
+            var tuned = standard.With("engine", Components.V20Diesel).With(SlotDefinition.FittedId("engine", Components.V20Diesel.Slots[0].Id), EngineUpgrades.HeavyTwinTurbo);
+            Assert.True(tuned.Power.Watts > standard.Power.Watts, id);
+            Assert.Equal(Watts(standard) / standard.Power.Watts, Watts(tuned) / tuned.Power.Watts, 4);
+            Assert.Equal(1.5f * Watts(tuned), Watts(tuned.With(slot.Id, Components.HighPerformanceThrusters)), 0);
+        }
+
+        // A second engine like the Dugong's stock one in its empty bay doubles its thrusters.
+        var dugong = s_vehicles.Single(v => v.Id == MadBeepMod.DugongId).Stocked;
+        Assert.Equal(2 * dugong.Hull!.Thrusters!.Watts, dugong.With("engine2", dugong.Installed["engine"]).Hull!.Thrusters!.Watts, 0);
     }
 
     /// <summary>
@@ -811,7 +977,7 @@ public class CatalogueTests
     }
 
     /// <summary>
-    /// The Mule's fuel tank carries 2,000 l of fuel as cargo, giving and taking fuel and any number of workers at it, and brings no storage of its own
+    /// The Mule's fuel tank carries 4,000 l of fuel as cargo, giving and taking fuel and any number of workers at it, and brings no storage of its own
     /// (the Mule keeps its cab's); the Mule's own tanks are as with any other body.
     /// </summary>
     [Fact]
@@ -822,13 +988,13 @@ public class CatalogueTests
         var tanker = mule.With("body", Components.MuleTanker);
         var bed = mule.With("body", Components.CoveredBed);
 
-        Assert.Equal((2000f, 0f), (tanker.FuelCargoCapacity, bed.FuelCargoCapacity));
+        Assert.Equal((4000f, 0f), (tanker.FuelCargoCapacity, bed.FuelCargoCapacity));
         Assert.Null(Components.MuleTanker.Inventory);
         Assert.Equal(mule.Bare.Inventory, tanker.Inventory);
         Assert.Equal(bed.FuelCapacity, tanker.FuelCapacity);
         Assert.True(tanker.FuelCargoShared);
         Assert.False(tanker.FuelShared);
-        Assert.Contains(tanker.FuelSlots, s => s.Slot == "body" && s.Cargo == 2000 && s.Default == new FuelTap(Use: false, Gives: true, Takes: true));
+        Assert.Contains(tanker.FuelSlots, s => s.Slot == "body" && s.Cargo == 4000 && s.Default == new FuelTap(Use: false, Gives: true, Takes: true));
         // Nothing else carries fuel as cargo, starts with other than the usual switches or takes several workers.
         Assert.All(Components.All.Where(c => c.Id != Components.MuleTanker.Id), c => Assert.False(c.FuelCargo > 0 || c.FuelGives || !c.FuelTakes || !c.FuelUsed || c.FuelShared, c.Id));
     }

@@ -1,4 +1,4 @@
-material MadBeepDugongPlating
+material MadBeepDugongBarge
 {
     technique
     {
@@ -7,17 +7,17 @@ material MadBeepDugongPlating
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture metalplates01.dds
+                texture Barge01_DIF.dds
             }
             texture_unit normal
             {
-                texture metalplates01_n.dds
+                texture Barge01_NML.dds
             }
         }
     }
 }
 
-material MadBeepDugongSteel
+material MadBeepDugongRail
 {
     technique
     {
@@ -26,17 +26,17 @@ material MadBeepDugongSteel
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture basicGate.dds
+                texture Barge01_DIF.dds
             }
             texture_unit normal
             {
-                texture basicGate_n.dds
+                texture Barge01_NML.dds
             }
         }
     }
 }
 
-material MadBeepDugongGrey
+material MadBeepDugongPanel
 {
     technique
     {
@@ -45,17 +45,17 @@ material MadBeepDugongGrey
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture Scratch_C_13.dds
+                texture CraftPanel_DIF.dds
             }
             texture_unit normal
             {
-                texture Scratch_C_13_n.dds
+                texture CraftPanel_NML.dds
             }
         }
     }
 }
 
-material MadBeepDugongGalv
+material MadBeepDugongIronwork
 {
     technique
     {
@@ -64,7 +64,45 @@ material MadBeepDugongGalv
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture GalvRoof.dds
+                texture Corrosion_C_12.dds
+            }
+            texture_unit normal
+            {
+                texture Corrosion_C_12_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepDugongIron
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Corrosion_C_12.dds
+            }
+            texture_unit normal
+            {
+                texture Corrosion_C_12_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepDugongChequer
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Diamondplate2.dds
             }
         }
     }
@@ -108,6 +146,55 @@ material MadBeepDugongRope
     }
 }
 
+material MadBeepDugongPatch
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Barge01_DIF.dds
+            }
+            texture_unit normal
+            {
+                texture Barge01_NML.dds
+            }
+        }
+    }
+}
+
+material MadBeepDugongGlass
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_engine_g64.png
+            }
+        }
+    }
+}
+
+material MadBeepDugongWhite
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_engine_g64.png
+            }
+        }
+    }
+}
+
 material MadBeepDugongRust
 {
     technique
@@ -122,44 +209,6 @@ material MadBeepDugongRust
             texture_unit normal
             {
                 texture Corrosion_C_12_n.dds
-            }
-        }
-    }
-}
-
-material MadBeepDugongRed
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture redpaintrust.dds
-            }
-            texture_unit normal
-            {
-                texture redpaintrust_n.dds
-            }
-        }
-    }
-}
-
-material MadBeepDugongCrate
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture ConcretePlates0097_23_M.dds
-            }
-            texture_unit normal
-            {
-                texture ConcretePlates0097_23_M_n.dds
             }
         }
     }
@@ -184,7 +233,7 @@ material MadBeepDugongPost
     }
 }
 
-material MadBeepDugongDeck
+material MadBeepDugongLeather
 {
     technique
     {
@@ -193,41 +242,11 @@ material MadBeepDugongDeck
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture ConcretePlates0097_23_M.dds
+                texture madbeep_leather_g16.png
             }
             texture_unit normal
             {
-                texture ConcretePlates0097_23_M_n.dds
-            }
-        }
-    }
-}
-
-material MadBeepDugongPaint
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture Severe_C_01.dds
-            }
-        }
-    }
-}
-
-material MadBeepDugongPlate
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture Diamondplate2.dds
+                texture madbeep_leather_g16_n.png
             }
         }
     }
@@ -258,192 +277,6 @@ material MadBeepDugongPort
             texture_unit diffuse
             {
                 texture madbeep_engine_g64.png
-            }
-        }
-    }
-}
-
-material MadBeepDugongLeather
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture madbeep_leather_g16.png
-            }
-            texture_unit normal
-            {
-                texture madbeep_leather_g16_n.png
-            }
-        }
-    }
-}
-
-material MadBeepDugongWhite
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture madbeep_engine_g64.png
-            }
-        }
-    }
-}
-
-material MadBeepDugongArmourRed
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture redpaintrust.dds
-            }
-            texture_unit normal
-            {
-                texture redpaintrust_n.dds
-            }
-        }
-    }
-}
-
-material MadBeepDugongArmourWeld
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture basicGate.dds
-            }
-            texture_unit normal
-            {
-                texture basicGate_n.dds
-            }
-        }
-    }
-}
-
-material MadBeepDugongArmourBolt
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture basicGate.dds
-            }
-            texture_unit normal
-            {
-                texture basicGate_n.dds
-            }
-        }
-    }
-}
-
-material MadBeepDugongArmourGrey
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture Corrosion_C_12.dds
-            }
-            texture_unit normal
-            {
-                texture Corrosion_C_12_n.dds
-            }
-        }
-    }
-}
-
-material MadBeepDugongArmourRust
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture metal14.dds
-            }
-            texture_unit normal
-            {
-                texture metal14_NML.dds
-            }
-        }
-    }
-}
-
-material MadBeepDugongArmourSalvage
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture MetalFloorsRusted0045_L.dds
-            }
-            texture_unit normal
-            {
-                texture MetalFloorsRusted0045_L_n.dds
-            }
-        }
-    }
-}
-
-material MadBeepDugongArmourPlates
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture Corrosion_C_12.dds
-            }
-            texture_unit normal
-            {
-                texture Corrosion_C_12_n.dds
-            }
-        }
-    }
-}
-
-material MadBeepDugongArmourSlit
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture basicGate.dds
-            }
-            texture_unit normal
-            {
-                texture basicGate_n.dds
             }
         }
     }

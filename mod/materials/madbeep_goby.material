@@ -1,3 +1,79 @@
+material MadBeepGobyRust
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Corrosion_C_12.dds
+            }
+            texture_unit normal
+            {
+                texture Corrosion_C_12_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepGobySteel
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture basicGate.dds
+            }
+            texture_unit normal
+            {
+                texture basicGate_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepGobyDark
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture basicGate.dds
+            }
+            texture_unit normal
+            {
+                texture basicGate_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepGobyRed
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture redpaintrust.dds
+            }
+            texture_unit normal
+            {
+                texture redpaintrust_n.dds
+            }
+        }
+    }
+}
+
 material MadBeepGobyHull
 {
     technique
@@ -31,25 +107,6 @@ material MadBeepGobyWood
             texture_unit normal
             {
                 texture ConcretePlates0097_23_M_n.dds
-            }
-        }
-    }
-}
-
-material MadBeepGobyRust
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture Corrosion_C_12.dds
-            }
-            texture_unit normal
-            {
-                texture Corrosion_C_12_n.dds
             }
         }
     }
@@ -93,44 +150,6 @@ material MadBeepGobyPost
     }
 }
 
-material MadBeepGobySteel
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture basicGate.dds
-            }
-            texture_unit normal
-            {
-                texture basicGate_n.dds
-            }
-        }
-    }
-}
-
-material MadBeepGobyRed
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture redpaintrust.dds
-            }
-            texture_unit normal
-            {
-                texture redpaintrust_n.dds
-            }
-        }
-    }
-}
-
 material MadBeepGobyPaint
 {
     technique
@@ -160,25 +179,6 @@ material MadBeepGobyLeather
             texture_unit normal
             {
                 texture madbeep_leather_g16_n.png
-            }
-        }
-    }
-}
-
-material MadBeepGobyDark
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture basicGate.dds
-            }
-            texture_unit normal
-            {
-                texture basicGate_n.dds
             }
         }
     }

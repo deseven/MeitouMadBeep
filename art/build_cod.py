@@ -7,7 +7,9 @@ shaft over the transom (a long-tail), a lantern on a bamboo pole at the bow, a s
 Drawn with boatkit (the game's building textures tiled, ambient occlusion and grime in the vertex colours). Writes madbeep_cod_body.mesh,
 the attachments' madbeep_cod_seats.mesh (two thwarts ahead of the canopy), madbeep_cod_cargo.mesh (crates, sacks and baskets under a net) and
 madbeep_cod_turret.mesh (a pedestal and its gunner's stool), the armour's madbeep_cod_armour_scrap.mesh and madbeep_cod_armour_plates.mesh
-(armourkit's tiers), and madbeep_cod.material.
+(armourkit's tiers), the long-tail's madbeep_cod_tail.mesh (the engine on its post with its shaft and tiller, its origin on the post,
+PIVOT) and madbeep_cod.material. The screw is the fitted item's mesh (build_propellers.py), drawn turning on the shaft's end (SCREW) and swung
+with the long-tail; --preview also renders it swung hard over each way (-helm-*).
 
 Geometry is in the game's vehicle space (units of 10 cm; x across, y up, z forward, origin at the physics box's middle): the box is 24 by 8
 by 90, floating 3.5 deep, so the water is at y -0.5 (the floor is over it with a full load too, or the water would show inside). The floor's
@@ -25,7 +27,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import armourkit as ak  # noqa: E402
 from blendkit import (OUT_DIR, PICTURE, PREVIEW, bake_vertex_ao, box, cylinder, export_tiled, hull, join, picture, reset, torus, tube,
                       write_tiled_materials)
-from boatkit import Hull, bench, crate, ease, lantern, materials, propeller, render, render_setup, show_tints, views
+from boatkit import Hull, bench, crate, ease, export_part, fitted_screw, lantern, materials, render, render_helm, render_setup, show_tints, taken, views
 
 STERN, BOW, BOTTOM, WATER = -45.0, 45.0, -4.0, -0.5
 FLOOR, SEAT_TOP = 0.6, 5.1
@@ -40,8 +42,15 @@ GUNNER_Z, TURRET = 21.5, (0.0, 8.9, 16.5)
 LAMP = (0.0, 13.4, 43.2)
 # The exhaust's end over the engine, pointing up and back (0, 1, -1): MadBeepMod's outlet.
 EXHAUST_END = (3.2, 18.4, -41.8)
-# The engine's pivot on the stern deck.
+# The engine's pivot on the stern deck (MadBeepMod's long-tail part swings about the upright through it).
 PIVOT = (0.0, 9.6, -40.0)
+# The long shaft from the engine's back down into the water, the screw's hub on its line just past its end and its blades' length (the stock
+# small one's: MadBeepMod's screw slot), and how far the shaft dips aft (radians).
+SHAFT_START, SHAFT_END = (0.0, PIVOT[1] + 1.6, PIVOT[2] - 3.4), (0.0, -3.0, STERN - 19.0)
+SHAFT_RAKE = math.atan2(SHAFT_START[1] - SHAFT_END[1], SHAFT_START[2] - SHAFT_END[2])
+SCREW, SCREW_RADIUS = (0.0, SHAFT_END[1] - 0.2 * math.sin(SHAFT_RAKE), SHAFT_END[2] - 0.2 * math.cos(SHAFT_RAKE)), 1.5
+# The share of the rudder's angle the long-tail swings by: its tiller swings across the helmsman's front (MadBeepMod's).
+TAIL_SHARE = 0.6
 
 HULL = Hull(
     STERN, BOW,
@@ -130,30 +139,31 @@ def midships(m, add):
 
 def stern(m, add):
     """The helmsman's deck: the engine on its pivot post with the long shaft over the transom down to the screw, the tiller forward to the
-    helmsman's hand, the exhaust turned up and back to EXHAUST_END, a fuel drum; the helmsman's mat on the deck's edge."""
+    helmsman's hand, the exhaust turned up and back to EXHAUST_END, a fuel drum; the helmsman's mat on the deck's edge. All on the post
+    is the long-tail (tail_*), a part of its own that swings about the post's upright through PIVOT; the screw is the fitted item, drawn turning
+    by MadBeepMod on the shaft's end (SCREW, its shaft dipping SHAFT_RAKE aft) and swung with it."""
     add(box("helm_mat", (-2.6, SEAT_TOP - 0.05, HELM_Z - 2.0), (2.6, SEAT_TOP + 0.2, HELM_Z + 1.4), m["mat"], 0.08))
     px, py, pz = PIVOT
     add(tube("pivot", [(0, SEAT_TOP + 0.1, pz), PIVOT], 0.55, m["dark"]))
     add(box("pivot_foot", (-1.6, SEAT_TOP, pz - 1.6), (1.6, SEAT_TOP + 0.4, pz + 1.6), m["steel"], 0.08))
-    add(box("cradle", (-1.4, py, pz - 3.6), (1.4, py + 0.5, pz + 3.6), m["steel"], 0.08))
-    add(box("block", (-2.0, py + 0.5, pz - 3.4), (2.0, py + 4.3, pz + 3.2), m["rust"], 0.3))
-    add(box("head", (-1.6, py + 4.2, pz - 2.8), (1.6, py + 5.2, pz + 2.6), m["steel"], 0.2))
-    add(cylinder("flywheel", (0, py + 2.2, pz + 3.6), 1.9, 0.7, m["steel"], axis="z", segments=18, bevel=0.1))
-    add(box("tank", (-1.5, py + 5.2, pz - 0.6), (1.5, py + 6.6, pz + 2.4), m["red"], 0.3))
+    add(box("tail_cradle", (-1.4, py, pz - 3.6), (1.4, py + 0.5, pz + 3.6), m["steel"], 0.08))
+    add(box("tail_block", (-2.0, py + 0.5, pz - 3.4), (2.0, py + 4.3, pz + 3.2), m["rust"], 0.3))
+    add(box("tail_head", (-1.6, py + 4.2, pz - 2.8), (1.6, py + 5.2, pz + 2.6), m["steel"], 0.2))
+    add(cylinder("tail_flywheel", (0, py + 2.2, pz + 3.6), 1.9, 0.7, m["steel"], axis="z", segments=18, bevel=0.1))
+    add(box("tail_tank", (-1.5, py + 5.2, pz - 0.6), (1.5, py + 6.6, pz + 2.4), m["red"], 0.3))
     ex, ey, ez = EXHAUST_END
-    add(tube("exhaust", [(2.0, py + 3.4, pz - 1.0), (ex, py + 3.4, pz - 1.0), (ex, ey - 1.2, ez + 1.2), EXHAUST_END], 0.34, m["dark"]))
-    add(cylinder("muffler", (ex, py + 6.0, pz - 1.0), 0.65, 2.6, m["rust"], axis="y", segments=10, bevel=0.1))
+    add(tube("tail_exhaust", [(2.0, py + 3.4, pz - 1.0), (ex, py + 3.4, pz - 1.0), (ex, ey - 1.2, ez + 1.2), EXHAUST_END], 0.34, m["dark"]))
+    add(cylinder("tail_muffler", (ex, py + 6.0, pz - 1.0), 0.65, 2.6, m["rust"], axis="y", segments=10, bevel=0.1))
     # The shaft in its tube, from the engine's back over the transom down into the water.
-    start, end = (0, py + 1.6, pz - 3.4), (0, -3.0, STERN - 19.0)
-    add(tube("shaft", [start, end], 0.3, m["steel"]))
-    add(tube("shaft_stay", [(0, py + 0.2, pz - 3.4), (0, 2.6, STERN - 10.0), (0, 1.3, STERN - 12.0)], 0.14, m["dark"]))
-    propeller(add, "screw", (0, end[1] - 0.15, end[2] - 0.3), 1.5, m)
-    add(hull("skeg", [(x, y, z) for x in (-0.08, 0.08) for (y, z) in ((-3.0, STERN - 16.0), (-5.2, STERN - 18.6), (-5.0, STERN - 20.0),
-                                                                    (-3.3, STERN - 18.8))], m["dark"], 0.02))
-    add(tube("tiller", [(-1.2, py + 3.0, pz + 3.2), (-3.4, py + 1.4, HELM_Z + 0.6), (-3.4, py + 1.4, HELM_Z + 3.0)], 0.16, m["steel"]))
-    add(cylinder("tiller_grip", (-3.4, py + 1.4, HELM_Z + 3.4), 0.26, 1.6, m["rope"], axis="z", segments=8, bevel=0.03))
+    add(tube("tail_shaft", [SHAFT_START, SHAFT_END], 0.3, m["steel"]))
+    add(tube("tail_stay", [(0, py + 0.2, pz - 3.4), (0, 2.6, STERN - 10.0), (0, 1.3, STERN - 12.0)], 0.14, m["dark"]))
+    add(hull("tail_skeg", [(x, y, z) for x in (-0.08, 0.08) for (y, z) in ((-3.0, STERN - 16.0), (-5.2, STERN - 18.6), (-5.0, STERN - 20.0),
+                                                                         (-3.3, STERN - 18.8))], m["dark"], 0.02))
+    add(tube("tail_tiller", [(-1.2, py + 3.0, pz + 3.2), (-3.4, py + 1.4, HELM_Z + 0.6), (-3.4, py + 1.4, HELM_Z + 3.0)], 0.16, m["steel"]))
+    add(cylinder("tail_grip", (-3.4, py + 1.4, HELM_Z + 3.4), 0.26, 1.6, m["rope"], axis="z", segments=8, bevel=0.03))
     add(cylinder("drum", (4.4, SEAT_TOP + 2.0, -35.0), 1.5, 4.0, m["rust"], axis="y", segments=14, bevel=0.15))
-    add(tube("fuel_line", [(4.4, SEAT_TOP + 4.0, -35.6), (3.2, py + 5.0, -37.0), (1.2, py + 6.0, pz + 1.6)], 0.09, m["dark"]))
+    # The fuel hose from the drum to the engine's tank over the post.
+    add(tube("fuel_line", [(4.4, SEAT_TOP + 4.0, -35.6), (3.2, py + 5.0, -37.0), (0.4, py + 6.0, pz + 0.8)], 0.09, m["dark"]))
     for i in range(3):
         add(torus(f"coil{i}", (-4.6, SEAT_TOP + 0.2 + 0.32 * i, -36.5), 1.5 - 0.1 * i, 0.18, m["rope"], axis="y", segments=14))
 
@@ -291,7 +301,11 @@ def main():
     used, objects = [], {}
     extras = ("seats", "cargo", "turret")
     tiers = ("scrap", "plates")
-    for name, parts in (("body", build_body(m)), ("seats", build_seats(m)), ("cargo", build_cargo(m)), ("turret", build_turret(m)),
+    body = build_body(m)
+    tail = join("tail", taken(body, "tail_"))
+    bake_vertex_ao(tail)
+    used += export_part(tail, prefix, os.path.join(OUT_DIR, "madbeep_cod_tail.mesh"), PIVOT, grime)
+    for name, parts in (("body", body), ("seats", build_seats(m)), ("cargo", build_cargo(m)), ("turret", build_turret(m)),
                         *((f"armour_{tier}", build_armour(m, tier)) for tier in tiers)):
         ob = objects[name] = join(name, parts)
         bake_vertex_ao(ob)
@@ -299,7 +313,7 @@ def main():
     write_tiled_materials(os.path.join(OUT_DIR, "madbeep_cod.material"), prefix, used, OUT_DIR)
 
     if PICTURE:
-        picture([objects["body"]], PICTURE)
+        picture([objects["body"], tail], PICTURE)
 
     if PREVIEW:
         show_tints(m)
@@ -316,6 +330,10 @@ def main():
             objects[f"armour_{tier}"].hide_render = False
             render(cam, PREVIEW.replace(".png", f"-{tier}.png"), views(2.4), target=(0, 4, 0))
             objects[f"armour_{tier}"].hide_render = True
+        # The long-tail swung by the helm as MadBeepMod swings it (MadBeepMod.CodSwing of the rudder's angle).
+        screw = fitted_screw("stock", SCREW, SCREW_RADIUS, SHAFT_RAKE)
+        render_helm(cam, PREVIEW, [(tail, tail.matrix_world.copy(), PIVOT, None), (screw, screw.matrix_world.copy(), PIVOT, None)],
+                    (40, 30, -95), (0, 2, -50), hard=35.0 * TAIL_SHARE)
 
 
 main()

@@ -14,7 +14,8 @@ public sealed partial class MadBeepMod
     /// it turns on the spot, and it falls over when shoved too hard, on steep or broken ground or by stepping off an edge, after which only
     /// Recover stands it up.
     /// A pod hangs on each shoulder and on its back (a cargo box, or on a shoulder a weapon arm its pilot aims, <see cref="Mwp1Pod"/>): its
-    /// cargo is in the boxes it carries, none without. No gearbox: its legs are its gears. An 11.7 t chassis: its stock V12 diesel, legs, cargo box on its back and fuel tank make it 19.6 t, 20 t with the tank full.
+    /// cargo is in the boxes it carries, none without. No gearbox: its legs are its gears. A 10.3 t chassis: its stock V12 diesel, legs, cargo box on its back and fuel tank make it 18.4 t, 20 t with the tank full (its fuel
+    /// beyond the 500 l it first carried came out of the chassis, which keeps its lines).
     /// </summary>
     static VehicleDefinition Mwp1(string id, string name)
     {
@@ -22,7 +23,7 @@ public sealed partial class MadBeepMod
         {
             Name = name,
             Size = new Vector3(36, 24, 30),
-            Mass = 11690,
+            Mass = 10320,
             DesignLoad = 100,
             Health = 6000,
             // The legs' weight under the torso.

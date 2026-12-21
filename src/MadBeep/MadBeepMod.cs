@@ -12,7 +12,7 @@ namespace MadBeep;
 /// truck whose frame takes a body), the Hog (an assault half-track that can be put on full tracks), the Foxhound (a motorcycle that
 /// takes a sidecar), the Cart (a hand cart, pushed by whoever walks behind its bar), the Rickshaw (a carriage pulled by up to four),
 /// the Kayak, the Dromedary (the land barge), the Pelican (the landing craft), the Goby (a fast skiff), the Cod (a sampan), the
-/// Dogfish (a corvette), the Dugong (a carrier barge), the Fly (a one-seat helicopter), the Firefly (a utility helicopter), the
+/// Dogfish (a corvette), the Dugong (a carrier barge), the Cetus (a 90 m barge), the Fly (a one-seat helicopter), the Firefly (a utility helicopter), the
 /// Cicada (an airship with an open deck) and the MWP1 (a two-legged walker). Each is a chassis with slots; what goes into them is the shared catalogue
 /// (<see cref="Components"/>). The framework's <c>vehicle-spawn</c> and <c>vehicle-recover</c> spawn and move them.
 /// </summary>
@@ -22,7 +22,7 @@ public sealed partial class MadBeepMod : IMod, IModDataPhase
         PelicanId = "madbeep-pelican", GeepId = "madbeep-geep", PumaId = "madbeep-puma", MuleId = "madbeep-mule", GobyId = "madbeep-goby",
         CodId = "madbeep-cod", DogfishId = "madbeep-dogfish", DugongId = "madbeep-dugong", FlyId = "madbeep-fly",
         FireflyId = "madbeep-firefly", RickshawId = "madbeep-rickshaw", CicadaId = "madbeep-cicada", HogId = "madbeep-hog",
-        FoxhoundId = "madbeep-foxhound", Mwp1Id = "madbeep-mwp1";
+        FoxhoundId = "madbeep-foxhound", Mwp1Id = "madbeep-mwp1", CetusId = "madbeep-cetus";
 
     /// <summary>
     /// How the Rat and the Geep hit characters: for 1000 kg at 10 m/s, 120 blunt and 15 cut (the frame's scrap edges), over two body parts;
@@ -106,7 +106,7 @@ public sealed partial class MadBeepMod : IMod, IModDataPhase
             Rat(RatId, "Rat"), Geep(GeepId, "Geep"), Puma(PumaId, "Puma"), Mule(MuleId, "Mule"), Hog(HogId, "Hog"),
             Foxhound(FoxhoundId, "Foxhound"), Cart(CartId, "Cart"), Rickshaw(RickshawId, "Rickshaw"), Kayak(KayakId, "Kayak"),
             Dromedary(DromedaryId, "Dromedary"), Pelican(PelicanId, "Pelican"), Goby(GobyId, "Goby"), Cod(CodId, "Cod"),
-            Dogfish(DogfishId, "Dogfish"), Dugong(DugongId, "Dugong"), Fly(FlyId, "Fly"), Firefly(FireflyId, "Firefly"),
+            Dogfish(DogfishId, "Dogfish"), Dugong(DugongId, "Dugong"), Cetus(CetusId, "Cetus"), Fly(FlyId, "Fly"), Firefly(FireflyId, "Firefly"),
             Cicada(CicadaId, "Cicada"), Mwp1(Mwp1Id, "MWP1"),
         ];
         return ([.. vehicles.Select(Pictured).Select(Powered).Select(Templated)], Components.All);
@@ -119,9 +119,10 @@ public sealed partial class MadBeepMod : IMod, IModDataPhase
     internal static readonly Dictionary<string, Vector2> Tops = new()
     {
         ["rat"] = new(24, 50), ["goby"] = new(20, 67), ["fly"] = new(77, 115), ["cart"] = new(13, 29), ["cicada"] = new(95, 526),
-        ["cod"] = new(28, 136), ["dogfish"] = new(53, 230), ["dromedary"] = new(139, 332), ["dugong"] = new(146, 434),
+        ["cod"] = new(28, 136), ["dogfish"] = new(53, 230), ["dromedary"] = new(139, 332), ["dugong"] = new(151, 421),
         ["firefly"] = new(30, 215), ["foxhound"] = new(9, 23), ["geep"] = new(17, 28), ["hog"] = new(30, 71), ["kayak"] = new(8, 43),
         ["mule"] = new(28, 86), ["pelican"] = new(52, 141), ["puma"] = new(22, 50), ["rickshaw"] = new(18, 56), ["mwp1"] = new(41, 55),
+        ["cetus"] = new(297, 949),
     };
 
     /// <summary>
@@ -157,8 +158,8 @@ public sealed partial class MadBeepMod : IMod, IModDataPhase
     static readonly Dictionary<string, float> Heights = new()
     {
         ["rat"] = 283, ["goby"] = 400, ["fly"] = 304, ["cart"] = 420, ["cicada"] = 420, ["cod"] = 420, ["dogfish"] = 420, ["dromedary"] = 324,
-        ["dugong"] = 390, ["firefly"] = 420, ["foxhound"] = 347, ["geep"] = 304, ["hog"] = 320, ["kayak"] = 420, ["mule"] = 417,
-        ["pelican"] = 368, ["puma"] = 309, ["rickshaw"] = 420, ["mwp1"] = 304,
+        ["dugong"] = 379, ["firefly"] = 420, ["foxhound"] = 347, ["geep"] = 304, ["hog"] = 320, ["kayak"] = 420, ["mule"] = 417,
+        ["pelican"] = 368, ["puma"] = 309, ["rickshaw"] = 420, ["mwp1"] = 304, ["cetus"] = 420,
     };
 
     /// <summary>
@@ -301,6 +302,85 @@ public sealed partial class MadBeepMod : IMod, IModDataPhase
         };
 
     /// <summary>
+    /// The screws' item meshes: their blades' length and their hub's middle's height over their underside, which is their origin (units;
+    /// art/build_propellers.py prints them), and their blades.
+    /// </summary>
+    static readonly Dictionary<string, (float Radius, float Hub, int Blades)> ScrewItems = new()
+    {
+        ["madbeep_propeller_stock.mesh"] = (1.8f, 0.275f, 3),
+        ["madbeep_propeller_fast.mesh"] = (1.8f, 0.27f, 3),
+        ["madbeep_propeller_tug.mesh"] = (1.8f, 0.432f, 4),
+        ["madbeep_propeller_large_stock.mesh"] = (6.5f, 1.242f, 4),
+        ["madbeep_propeller_large_fast.mesh"] = (6.5f, 1.242f, 4),
+        ["madbeep_propeller_large_tug.mesh"] = (6.5f, 1.56f, 5),
+    };
+
+    /// <summary>
+    /// How fast a screw's blade tips go at full ahead (units a second), which gives its shaft's turning: a big screw turns slowly, a small one fast.
+    /// </summary>
+    const float ScrewTip = 250;
+
+    /// <summary>
+    /// What a screw slot draws (its <see cref="SlotDefinition.Adapt"/>, its mount on the middle of the screw's hub): the installed screw's own
+    /// item, turned nose astern on its shaft and as long in the blade as the boat's own screw (<paramref name="radius"/>, as its script draws it)
+    /// times the screw's size (a fast one is smaller, a tug's bigger), turning as the hull's screw <paramref name="screw"/> works;
+    /// <paramref name="swing"/>, in the mount's space, carries it after that (an outboard motor's, <see cref="Helm"/>); its shaft dips
+    /// <paramref name="rake"/> (radians) aft.
+    /// </summary>
+    static Func<ComponentDefinition, ComponentDefinition> Screwed(float radius, int screw = 0, PartMotion? swing = null, float rake = 0) => component =>
+    {
+        if (component.Mesh is not { } mesh || !ScrewItems.TryGetValue(mesh, out var item)) return component;
+
+        float drawn = radius * ScrewSize(component), scale = drawn / item.Radius;
+        var shaft = Quaternion.CreateFromAxisAngle(Vector3.UnitX, -rake);
+        return component with
+        {
+            Parts =
+            [
+                new VehiclePart(mesh)
+                {
+                    Offset = Vector3.Transform(new Vector3(0, 0, item.Hub * scale), shaft), Rotation = shaft * NoseAstern, Scale = scale,
+                    // Its blades are pitched to push toward the shaft as it turns about its nose (art/build_propellers.py).
+                    Motion = new PartMotion(PartInput.Screw)
+                    {
+                        Screw = screw, Axis = Vector3.Transform(-Vector3.UnitZ, shaft), Turn = MathF.Tau, Blades = item.Blades,
+                        Rpm = ScrewTip * 60 / (MathF.Tau * drawn), Then = swing,
+                    },
+                },
+            ],
+        };
+    };
+
+    /// <summary>
+    /// A screw item's shaft (its y) turned astern.
+    /// </summary>
+    static readonly Quaternion NoseAstern = Quaternion.CreateFromAxisAngle(Vector3.UnitX, -MathF.PI / 2);
+
+    /// <summary>
+    /// A screw's diameter against the hull's own (what its component's <see cref="ComponentDefinition.Apply"/> makes of a hull's screw 1
+    /// across; 1 when it has none).
+    /// </summary>
+    static float ScrewSize(ComponentDefinition screw) =>
+        Components.All.FirstOrDefault(c => c.Id == screw.Id)?.Apply is { } apply && apply(ScrewProbe).Hull?.ScrewDiameter is { } size ? size : 1;
+
+    static readonly VehicleDefinition ScrewProbe = new("madbeep-screw-probe") { Medium = VehicleMedium.Water, Hull = new WaterHull { ScrewDiameter = 1 } };
+
+    /// <summary>
+    /// A rudder, or an outboard motor swung by its steering, turning about its upright stock through <paramref name="stock"/> (its mesh's
+    /// origin, which its build script puts there).
+    /// </summary>
+    static VehiclePart Rudder(string mesh, Vector3 stock, float degrees, float share = 1) =>
+        new(mesh) { Offset = stock, Motion = Helm(stock, degrees, share) };
+
+    /// <summary>
+    /// A rudder's motion: about the upright through <paramref name="stock"/> by the hull's rudder angle (times <paramref name="share"/>: a
+    /// long-tail's tiller swings less, across its helmsman's front), following it at no more than <paramref name="degrees"/> a second (its
+    /// steering gear: a skiff's helmsman swings his motor quickly, a ship's gear is slow).
+    /// </summary>
+    static PartMotion Helm(Vector3 stock, float degrees, float share = 1) =>
+        new(PartInput.Rudder) { Pivot = stock, Axis = Vector3.UnitY, Turn = share, Rate = degrees * MathF.PI / 180 };
+
+    /// <summary>
     /// What a slot's components are on a chassis (a slot's <see cref="SlotDefinition.Adapt"/>, its mount at the vehicle's origin):
     /// each of <paramref name="fits"/> drawn as its parts (none: nothing is drawn) with its seats where this vehicle has them (null:
     /// it has none to place) and their gunners' mounts, the component's own in their order (<see cref="Components.MountId"/>). A
@@ -349,18 +429,59 @@ public sealed partial class MadBeepMod : IMod, IModDataPhase
     }
 
     /// <summary>
+    /// Where a built-in tank lies, which sizes it (<see cref="StationShare"/>): a hull's wing tanks forward, where the bow rakes in, amidships
+    /// and aft, beside the engine room; a land barge's main tank and its reserve.
+    /// </summary>
+    internal enum TankStation { Forward, Midship, Aft, Main, Reserve }
+
+    /// <summary>
+    /// What a tank at <paramref name="station"/> holds against the others: the full section amidships the most, the fine bow the least.
+    /// </summary>
+    internal static float StationShare(TankStation station) => station switch
+    {
+        TankStation.Forward => 0.6f,
+        TankStation.Aft => 0.8f,
+        TankStation.Reserve => 0.25f,
+        _ => 1,
+    };
+
+    /// <summary>
+    /// A chassis' built-in tanks (the framework's <see cref="VehicleDefinition.BuiltInTanks"/>): about <paramref name="litres"/> shared out
+    /// over <paramref name="tanks"/> by their stations' shares, each rounded to 500 l; the chassis'
+    /// <see cref="VehicleDefinition.FuelCapacity"/> is their sum (<see cref="Litres"/>).
+    /// </summary>
+    static BuiltInTank[] BuiltIn(float litres, params (TankStation Station, BuiltInTank Tank)[] tanks)
+    {
+        float shares = tanks.Sum(t => StationShare(t.Station));
+        return [.. tanks.Select(t => t.Tank with { Capacity = MathF.Round(litres * StationShare(t.Station) / shares / 500) * 500 })];
+    }
+
+    static float Litres(BuiltInTank[] tanks) => tanks.Sum(t => t.Capacity);
+
+    /// <summary>
     /// A vehicle's fuel tanks of <paramref name="size"/> (<see cref="Components.TankBays"/>), one at each of <paramref name="places"/>:
     /// where the tank is in the vehicle (what a blast throws it from), its point and its box in the window. The chassis' mass is
     /// without the stock tanks and its constant is fitted with them full.
     /// </summary>
     static IEnumerable<SlotDefinition> Tanked(EngineTier size, params (Vector3 Mount, Vector2 Point, Vector2 Box)[] places) =>
-        Components.TankBays(size, places.Length).Zip(places, (bay, place) => bay with { Mount = place.Mount, Point = place.Point, Box = place.Box });
+        Tanked(size, places.Length, places);
 
     /// <summary>
-    /// The fuel use of a hull with an engine (<see cref="VehicleDefinition.FuelUse"/>): it pushes no wheels through the ground and climbs
-    /// no hill, its engine works at an easy pace.
+    /// As <see cref="Tanked(EngineTier, ValueTuple{Vector3, Vector2, Vector2}[])"/>, the first <paramref name="stocked"/> bays coming with the
+    /// stock tank and the rest empty: where the bays would carry far more than the vehicle's hours.
     /// </summary>
-    const float HullFuelUse = 0.6f;
+    static IEnumerable<SlotDefinition> Tanked(EngineTier size, int stocked, params (Vector3 Mount, Vector2 Point, Vector2 Box)[] places) =>
+        Components.TankBays(size, places.Length, stocked).Zip(places, (bay, place) => bay with { Mount = place.Mount, Point = place.Point, Box = place.Box });
+
+    /// <summary>
+    /// A ship's side thrusters' slot (<see cref="Components.SideThrusters"/>; never needed, <paramref name="stocked"/> a new one has them),
+    /// its mount and point at the bow thruster. Not drawn: the hull shows no thrusters.
+    /// </summary>
+    static SlotDefinition Thrustered(Vector3 mount, Vector2 point, Vector2 box, bool stocked) => new("thrusters")
+    {
+        Name = "Thrusters", Kind = Components.Thrusters, Width = Components.SideThrusters.Width, Height = Components.SideThrusters.Height,
+        Stock = stocked ? Components.SideThrusters : null, Mount = mount, Point = point, Box = box, Draws = false,
+    };
 
     /// <summary>
     /// A vehicle's armour slot, taking the tiers of armour up to the one <paramref name="kg"/> gives a weight for (scrap plates, armor

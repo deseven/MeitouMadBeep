@@ -147,11 +147,17 @@ msgstr "船舱 5 左侧"
 msgid "Cabin 5 right"
 msgstr "船舱 5 右侧"
 
+msgid "Captain"
+msgstr "船长"
+
 msgid "Cargo bay"
 msgstr "货舱"
 
 msgid "Cart"
 msgstr "卡特"
+
+msgid "Cetus"
+msgstr "刻托斯"
 
 msgid "Cicada"
 msgstr "蝉"
@@ -285,6 +291,9 @@ msgstr "法尔弗莱旋翼桨叶"
 msgid "Firefly: components"
 msgstr "法尔弗莱：部件"
 
+msgid "First mate"
+msgstr "大副"
+
 msgid "Flat twin"
 msgstr ""
 
@@ -311,6 +320,9 @@ msgstr "机身下四条腿，同侧成对溜蹄"
 
 msgid "Pitched for"
 msgstr "螺距设计航速"
+
+msgid "Port ramp"
+msgstr "左舷跳板"
 
 msgid "Screw diameter"
 msgstr "螺旋桨直径"
@@ -545,6 +557,9 @@ msgstr "轻型机械增压器"
 
 msgid "Light turbo"
 msgstr "轻型涡轮增压器"
+
+msgid "Lookout"
+msgstr "瞭望员"
 
 msgid "Longer travel for rough ground: the vehicle rides higher and keeps its wheels down."
 msgstr "为崎岖地面加长行程：车身更高，车轮更能贴地。"
@@ -798,8 +813,35 @@ msgstr "废铁装甲板套件"
 msgid "Second engine"
 msgstr "第二引擎"
 
+msgid "Fwd port engine"
+msgstr "前左舷引擎"
+
+msgid "Fwd stbd engine"
+msgstr "前右舷引擎"
+
+msgid "Aft port engine"
+msgstr "后左舷引擎"
+
+msgid "Aft stbd engine"
+msgstr "后右舷引擎"
+
+msgid "Port propeller"
+msgstr "左舷螺旋桨"
+
+msgid "Stbd propeller"
+msgstr "右舷螺旋桨"
+
+msgid "Port engine"
+msgstr "左舷引擎"
+
+msgid "Stbd engine"
+msgstr "右舷引擎"
+
 msgid "Side"
 msgstr "侧面"
+
+msgid "Signalman"
+msgstr "信号员"
 
 msgid "Six"
 msgstr ""
@@ -827,6 +869,9 @@ msgstr "小型履带单元"
 
 msgid "Small tug propeller"
 msgstr "小型拖船螺旋桨"
+
+msgid "Starboard ramp"
+msgstr "右舷跳板"
 
 msgid "Steadiness under blows"
 msgstr "受击稳定性"
@@ -1062,11 +1107,29 @@ msgstr "油箱"
 msgid "Fuel tank 2"
 msgstr "油箱 2"
 
-msgid "Fuel tank 3"
-msgstr "油箱 3"
+msgid "Forward port"
+msgstr "前左舷"
 
-msgid "Fuel tank 4"
-msgstr "油箱 4"
+msgid "Forward stbd"
+msgstr "前右舷"
+
+msgid "Midship port"
+msgstr "中左舷"
+
+msgid "Midship stbd"
+msgstr "中右舷"
+
+msgid "Aft port"
+msgstr "后左舷"
+
+msgid "Aft stbd"
+msgstr "后右舷"
+
+msgid "Main tank"
+msgstr "主油箱"
+
+msgid "Reserve tank"
+msgstr "备用油箱"
 
 msgid "Fuel tanks: light"
 msgstr "油箱：轻型"
@@ -1116,8 +1179,8 @@ msgstr "调校到毫不浪费的喷射系统：同样的功率，更少的燃料
 msgid "Jets and timing set for a lean mixture: much less fuel, a little less power. An engine takes one."
 msgstr "为稀薄混合气调校的量孔和点火正时：省下大量燃料，功率略降。每台发动机装一个。"
 
-msgid "A tank on the bed that carries 2,000 l of fuel: workers draw from it to refuel other vehicles and pour spare fuel back into it."
-msgstr "车斗上的 2000 升油箱：工人从中取油为其他载具加油，并把多余的燃料倒回去。"
+msgid "A tank on the bed that carries 4,000 l of fuel: workers draw from it to refuel other vehicles and pour spare fuel back into it."
+msgstr "车斗上的 4000 升油箱：工人从中取油为其他载具加油，并把多余的燃料倒回去。"
 
 msgid "Inner gun"
 msgstr "内侧武器"
@@ -1178,3 +1241,24 @@ msgstr "火箭箱 [80mm]"
 
 msgid "A long wooden crate of ten short-range 80mm rockets in racks, scavenged and refilled by hand: too heavy to carry far. Kept in a vehicle's ammo store, its rocket launcher loads one a tube."
 msgstr "一个长木箱，架子上放着十枚80毫米短程火箭，捡来后手工复装：太重，没法扛远。放在载具的弹药库里，载具上的火箭发射器每管装填一枚。"
+
+msgid "Side thrusters"
+msgstr "侧推器"
+
+msgid "Thrusters"
+msgstr "侧推器"
+
+msgid "Moves sideways"
+msgstr "可横向移动"
+
+msgid "Tunnel thrusters across the bow and the stern, driven off the engines: the ship moves sideways and turns on the spot. Without them it cannot move sideways."
+msgstr "横贯船首和船尾的隧道式侧推器，由引擎驱动：船能横向移动，并原地转向。没有它们，船无法横向移动。"
+
+msgid "High-performance side thrusters"
+msgstr "高性能侧推器"
+
+msgid "Share of engine power"
+msgstr "占引擎功率的比例"
+
+msgid "Bigger motors on the same tunnels, driven harder off the engines: half as much push again, so the ship moves sideways and turns on the spot faster."
+msgstr "同样的隧道装上更大的马达，由引擎更强地驱动：推力再多一半，船横向移动和原地转向都更快。"

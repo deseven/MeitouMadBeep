@@ -10,7 +10,7 @@ public sealed partial class MadBeepMod
     /// physics box 16 by 16 by 78, and its rotor's sweep as a thin box) under a three-bladed rotor of 4.2 m radius whose hub stands at
     /// (0, 14, 13), a small rotor at the end of its tail boom; the pilot sits in the open at the front, the engine behind under the mast.
     /// It stands on four small wheels: two main ones beside the engine, one at the nose and one under the boom (art/build_fly.py makes its
-    /// meshes). Light and fragile: a 233 kg frame of 250 health that a hard knock breaks, and its pilot is not held in. It needs an
+    /// meshes). Light and fragile: a 236 kg frame of 250 health that a hard knock breaks, and its pilot is not held in. It needs an
     /// engine and a rotor (<see cref="FlySlots"/>: its stock flat-four and Fly rotor blades make it 374 kg, 67 kW, 80 km/h, climbing about
     /// 2.4 m/s with its pilot and full tanks), and takes a frame's bracing. No inventory.
     /// </summary>
@@ -19,14 +19,12 @@ public sealed partial class MadBeepMod
         Name = name,
         Medium = VehicleMedium.Air,
         Size = new Vector3(16, 16, 78),
-        Mass = 233,
+        Mass = 236,
         DesignLoad = OneRider,
         Health = 250,
         // Where its four wheels carry alike, so it stands level.
         CentreOfMass = new Vector3(0, -2, 8.75f),
         Power = VehiclePower.Engine(0),
-        // A rotor that holds it up burns more than wheels that roll it.
-        FuelUse = 1.25f,
         // Its model's, Sikorsky's VS-300: with that machine's 522 kg (its design mass), 67 kW and 9.1 m rotor what resists its way (its
         // lattice's, its pilot's and its rotor's drag, some 1.9 m2) holds it at the 80 km/h it made.
         Resistance = 0.1129f,
@@ -77,8 +75,8 @@ public sealed partial class MadBeepMod
                 Flight = flight with { Rotors = [new RotorDefinition(mesh, FlyHub, Vector3.UnitY) { Rpm = 260, Blades = 3 }, .. flight.Rotors] },
             },
         },
-        // Either side of the mast.
-        .. Tanked(EngineTier.Light, (new Vector3(-5, 2, 6), OnTop("fly", -5, 6), Over("fly", -1)), (new Vector3(5, 2, 6), OnTop("fly", 5, 6), Over("fly", 1))),
+        // Either side of the mast; one comes stocked: two hours and more aloft (its model flew an hour and a half).
+        .. Tanked(EngineTier.Light, 1, (new Vector3(-5, 2, 6), OnTop("fly", -5, 6), Over("fly", -1)), (new Vector3(5, 2, 6), OnTop("fly", 5, 6), Over("fly", 1))),
         Armoured("fly", OnTop("fly", 0, -16), Under("fly", -0.5f), 30),
     ];
 

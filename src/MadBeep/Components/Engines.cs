@@ -122,13 +122,16 @@ static partial class Components
 
     /// <summary>
     /// The litres an engine of <paramref name="kw"/> kW burns an in-game hour at full power (the framework's
-    /// <see cref="ComponentDefinition.Burn"/>), to a tenth: 0.53 l by the power to the three quarters (a big engine burns less for its
-    /// power), a diesel (its <paramref name="kind"/>) 0.8 of that and a two-stroke 1.2: the Rattler 3.2, a V6 14.2, the V12 diesel 57.7.
+    /// <see cref="ComponentDefinition.Burn"/>), to a tenth: its power times what an engine of its kind burned a kWh at full power in the
+    /// period, whatever its size: a petrol engine 0.5 l (about 0.6 lb/hp·h, a car's or a truck's at full throttle and an aero engine's at
+    /// take-off alike), a two-stroke 0.7, a diesel (its <paramref name="kind"/>) 0.3 (a tank's or a truck's, about 0.4 lb/hp·h): the
+    /// Rattler 5.5, a V6 40, the V12 diesel 210. A driver under an order runs it at full throttle where a real one would cruise, so
+    /// the tanks are sized for a real vehicle's hours at this burn.
     /// </summary>
     public static float Burned(float kw, EngineKind kind, bool twoStroke = false) =>
-        MathF.Round(BurnAtOneKw * MathF.Pow(kw, 0.75f) * (twoStroke ? TwoStrokeBurn : kind.ToString().StartsWith("Diesel", StringComparison.Ordinal) ? DieselBurn : 1), 1);
+        MathF.Round(kw * (twoStroke ? TwoStrokeBurn : kind.ToString().StartsWith("Diesel", StringComparison.Ordinal) ? DieselBurn : PetrolBurn), 1);
 
-    const float BurnAtOneKw = 0.53f, DieselBurn = 0.8f, TwoStrokeBurn = 1.2f;
+    const float PetrolBurn = 0.5f, DieselBurn = 0.3f, TwoStrokeBurn = 0.7f;
 
     /// <summary>
     /// An engine of <paramref name="kw"/> kW and <paramref name="kg"/> kg, idling at <paramref name="idle"/> rpm and running up to

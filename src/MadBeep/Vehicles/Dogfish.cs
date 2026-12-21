@@ -10,21 +10,21 @@ public sealed partial class MadBeepMod
     /// 1.4 m deep: a fighter, or a trader and a boarding vessel, by what its two decks take (the main deck aft, the forecastle).
     /// The bridge at the forecastle's break seats the helmsman and two more on a bench, a lookout sits on each wing; a 10 by 10 inventory
     /// without stacking; a searchlight on the bridge's roof and a lamp either side of the bow; navigation lights (a sidelight on each wing,
-    /// masthead and stern lights); a raked funnel (art/build_dogfish.py makes its meshes). A 69.2 t hull, what its lines displace at its
-    /// draft, that needs an engine and a screw (<see cref="DogfishSlots"/>: its stock V12 diesel and screw make it 72 t, 700 kW, about 21 km/h).
+    /// masthead and stern lights); a raked funnel (art/build_dogfish.py makes its meshes). A 66.4 t hull (74 t, what its lines displace at
+    /// its draft, with its stock fit, its full tanks and its design load) that needs an engine and a screw (<see cref="DogfishSlots"/>: its stock V12
+    /// diesel, screw and tanks make it 68.8 t, 700 kW, about 21 km/h).
     /// </summary>
     static VehicleDefinition Dogfish(string id, string name) => new(id)
     {
         Name = name,
         Medium = VehicleMedium.Water,
         Size = new Vector3(50, 24, 220),
-        Mass = 69180,
+        Mass = 66440,
         // Its crew, their gear and some stores.
         DesignLoad = 2000,
         Health = 3500,
         CentreOfMass = new Vector3(0, -6, 0),
         Power = VehiclePower.Engine(0),
-        FuelUse = HullFuelUse,
         // A fine hull for its size: the V12 diesel drives it at about 21 km/h, about its hull speed.
         Hull = new WaterHull
         {
@@ -37,7 +37,8 @@ public sealed partial class MadBeepMod
             },
         },
         Braking = 1,
-        Parts = [new VehiclePart("madbeep_dogfish_body.mesh")],
+        // The rudder behind the screw turns on its stock (art/build_dogfish.py's RUDDER), its gear an escort's, quick for a ship.
+        Parts = [new VehiclePart("madbeep_dogfish_body.mesh"), Rudder("madbeep_dogfish_rudder.mesh", new Vector3(0, -3.6f, -104.6f), 12)],
         // The bridge on the forecastle's level, and the casing with the funnel behind it.
         Boxes =
         [
@@ -79,7 +80,7 @@ public sealed partial class MadBeepMod
     /// y 11.5; art/build_dogfish.py): a crew cabin (ten seats in five rows either side of an aisle, held in), cargo under a derrick,
     /// or three crossbow turrets in gun tubs (one each side facing out, one at the stern facing astern); and its forecastle (its top
     /// at y 18.6): two benches of three facing ahead (their middles at z 56 and 66), or two crossbow turrets in gun tubs facing
-    /// ahead, the rear one on a bandstand 5 higher to fire over the front one; and armour up to plates.
+    /// ahead, the rear one on a bandstand 5 higher to fire over the front one; armour up to plates; and side thrusters, which a new one goes without.
     /// </summary>
     static SlotDefinition[] DogfishSlots()
     {
@@ -102,7 +103,8 @@ public sealed partial class MadBeepMod
             new SlotDefinition("screw")
             {
                 Name = "Propeller", Kind = Components.Propeller, Width = 8, Height = 8, Required = true, Stock = Components.LargeStockScrew,
-                Mount = new Vector3(0, -10, -105), Point = OnTop("dogfish", 0, -100), Box = Beside("dogfish", -1, -92), Draws = false,
+                // The screw's hub on the shaft's end (art/build_dogfish.py's SCREW), the item drawn there turning.
+                Mount = new Vector3(0, -9.4f, -101), Point = OnTop("dogfish", 0, -100), Box = Beside("dogfish", -1, -92), Adapt = Screwed(3.6f),
             },
             new SlotDefinition("aft")
             {
@@ -143,14 +145,15 @@ public sealed partial class MadBeepMod
             .. Tanked(EngineTier.Heavy, (new Vector3(-12, -4, -35), OnTop("dogfish", -12, -35), Beside("dogfish", -1, -55)),
                 (new Vector3(12, -4, -35), OnTop("dogfish", 12, -35), Beside("dogfish", 1, -25))),
             Armoured("dogfish", OnTop("dogfish", 0, 20), Beside("dogfish", 1, 14.5f), 2000, 5000),
+            Thrustered(new Vector3(0, -4, 88), OnTop("dogfish", 0, 88), Beside("dogfish", 1, 80), false),
         ];
     }
 
     /// <summary>
-    /// The Dogfish's templates: a V16 diesel for the upgraded fit, the V20 diesel fully tuned on the fast propeller for the top one; and
-    /// its decks for a role, each under armor plates: the crew cabin with the deck benches, the deck cargo with them on the long-range tanks,
-    /// both gun decks armed (three harpoon mkII's and two double-barrel ones on the V20 diesel with a generator), and balanced: the deck cargo
-    /// aft and the twin gun deck forward (two double-barrel harpoons its V16 powers).
+    /// The Dogfish's templates: a V16 diesel for the upgraded fit, the V20 diesel fully tuned on the fast propeller with high-performance
+    /// side thrusters for the top one; and its decks for a role, each under armor plates: the crew cabin with the deck benches, the deck cargo with them on the
+    /// long-range tanks, both gun decks armed (three harpoon mkII's and two double-barrel ones on the V20 diesel with a generator), and
+    /// balanced: the deck cargo aft and the twin gun deck forward (two double-barrel harpoons its V16 powers).
     /// </summary>
     static VehicleTemplate[] DogfishTemplates(VehicleDefinition dogfish) =>
     [
@@ -158,7 +161,7 @@ public sealed partial class MadBeepMod
         Template(dogfish, Max,
         [
             .. Engine("engine", Components.V20Diesel, FullTune(EngineTier.Heavy)), ("screw", Components.LargeFastScrew), .. Tanks(dogfish, true),
-            ("armour", Components.ArmourPlates),
+            ("armour", Components.ArmourPlates), ("thrusters", Components.HighPerformanceThrusters),
         ]),
         Template(dogfish, "transport", [.. DogfishUpgraded(dogfish), ("armour", Components.ArmourPlates), ("aft", Components.CrewCabin), ("fore", Components.DeckBenches)]),
         Template(dogfish, "cargo",

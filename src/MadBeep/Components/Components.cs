@@ -13,9 +13,9 @@ static partial class Components
     /// The kinds of slot.
     /// </summary>
     public const string Engine = "engine", Tyres = "tyres", Suspension = "suspension", Drive = "drive", Gear = "gear",
-        Propeller = "propeller", Rotor = "rotor", Armour = "armour", Cover = "cover", Gas = "gas", Steering = "steering",
-        Bay = "bay", Sidecar = "sidecar", Carriage = "carriage", Body = "body", Deck = "deck", Pylon = "pylon", Hold = "hold",
-        EngineUpgrade = "engine-upgrade", GearboxKind = "gearbox", Legs = "legs", Pod = "pod", Turret = "turret", TankKind = "tank";
+        Propeller = "propeller", Thrusters = "thrusters", Rotor = "rotor", Armour = "armour", Cover = "cover", Gas = "gas",
+        Steering = "steering", Bay = "bay", Sidecar = "sidecar", Carriage = "carriage", Body = "body", Deck = "deck", Pylon = "pylon",
+        Hold = "hold", EngineUpgrade = "engine-upgrade", GearboxKind = "gearbox", Legs = "legs", Pod = "pod", Turret = "turret", TankKind = "tank";
 
     /// <summary>
     /// Where the debug menu's item picker lists the components: one category (the mod's name, not translated), and in it groups
@@ -28,7 +28,7 @@ static partial class Components
     static readonly Dictionary<string, string> KindGroups = new()
     {
         [Tyres] = "Wheels", [Suspension] = "Suspension", [Drive] = "Optional upgrades", [Propeller] = "Propellers", [Armour] = "Armor",
-        [Turret] = "Weapons",
+        [Thrusters] = "Thrusters", [Turret] = "Weapons",
     };
 
     /// <summary>
@@ -133,13 +133,15 @@ static partial class Components
         (LightTank, StockTankText), (MediumTank, StockTankText), (HeavyTank, StockTankText),
         (LightEnlargedTank, EnlargedTankText), (MediumEnlargedTank, EnlargedTankText), (HeavyEnlargedTank, EnlargedTankText),
         (LightLongRangeTank, LongRangeTankText), (MediumLongRangeTank, LongRangeTankText), (HeavyLongRangeTank, LongRangeTankText),
-        (MuleTanker, "A tank on the bed that carries 2,000 l of fuel: workers draw from it to refuel other vehicles and pour spare fuel back into it."),
+        (MuleTanker, "A tank on the bed that carries 4,000 l of fuel: workers draw from it to refuel other vehicles and pour spare fuel back into it."),
         (StockScrew, "A plain propeller."),
         (LargeStockScrew, "A plain propeller."),
         (FastScrew, "A smaller propeller of coarse pitch: it pulls less from rest but keeps pushing at speed, so it is faster only with power to spare; the boat turns slower."),
         (LargeFastScrew, "A smaller propeller of coarse pitch: it pulls less from rest but keeps pushing at speed, so it is faster only with power to spare; the boat turns slower."),
         (TugScrew, "A big propeller of fine pitch: it pulls hard from rest and the boat turns faster, but its push runs out early, so a fast boat is slower on it."),
         (LargeTugScrew, "A big propeller of fine pitch: it pulls hard from rest and the boat turns faster, but its push runs out early, so a fast boat is slower on it."),
+        (SideThrusters, "Tunnel thrusters across the bow and the stern, driven off the engines: the ship moves sideways and turns on the spot. Without them it cannot move sideways."),
+        (HighPerformanceThrusters, "Bigger motors on the same tunnels, driven harder off the engines: half as much push again, so the ship moves sideways and turns on the spot faster."),
         (MountedCrossbow, "A heavy crossbow on a swivel. It needs no electricity."),
         (MountedCrossbowMk2, "A stronger crossbow on a swivel that shoots farther. It needs no electricity."),
         (HarpoonTurret, "A harpoon gun, easy to handle and quick to reload. It needs electricity."),

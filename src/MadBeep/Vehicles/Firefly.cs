@@ -11,8 +11,9 @@ public sealed partial class MadBeepMod
     /// (art/build_firefly.py makes its meshes). Its physics box is the cabin's (24 by 18 by 60, its floor's top at y -8); the tail boom,
     /// the fin and the rotor's sweep are boxes of their own, so one walks under the boom. Two seats in front (the pilot's on the right,
     /// -x) and a bench of three across the cabin's back, all held in; no glass and no doors. It stands on two skids: four legs without
-    /// wheels at the skids' ends. A 5 by 5 inventory without stacking and a lamp under its nose. A 1460 kg airframe of 1100 health
-    /// that needs an engine and a rotor (<see cref="FireflySlots"/>: its stock V12, Firefly rotor blades and two medium tanks make it 2290 kg, 2450 kg with full tanks,
+    /// wheels at the skids' ends. A 5 by 5 inventory without stacking and a lamp under its nose. A 1178 kg airframe of 1100 health
+    /// that needs an engine and a rotor (<see cref="FireflySlots"/>: its stock V12, Firefly rotor blades and two medium tanks make it 2050 kg, 2450 kg with full tanks (the
+    /// weight of its fuel beyond the 200 l it first carried came out of the airframe, which keeps its lifts),
     /// 660 kW, 130 km/h, taking off with 3760 kg at most: its five seats filled as it comes; both door guns with its cargo, or heavy
     /// plating, are more than it lifts with its crew: the first needs a twin turbo on the engine, the second the intercooler and the
     /// supercharger as well).
@@ -22,15 +23,13 @@ public sealed partial class MadBeepMod
         Name = name,
         Medium = VehicleMedium.Air,
         Size = new Vector3(24, 18, 60),
-        Mass = 1460,
+        Mass = 1178,
         // A crew of five with their gear.
         DesignLoad = 500,
         Health = 1100,
         // Under the mast, between the skids' ends, so it stands level.
         CentreOfMass = new Vector3(0, -2, -4),
         Power = VehiclePower.Engine(0),
-        // A rotor that holds it up burns more than wheels that roll it.
-        FuelUse = 1.25f,
         // The rotor's own drag along its way, under its cabin's: what hovering leaves of the V12's power meets the larger, 130 km/h with
         // its crew.
         Resistance = 0.2407f,

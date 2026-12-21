@@ -9,7 +9,9 @@ Drawn with boatkit (the game's building textures tiled, ambient occlusion and gr
 the aft point's madbeep_dogfish_aft_cabin.mesh (a crew cabin of ten seats), madbeep_dogfish_aft_cargo.mesh (crates and drums under a derrick)
 and madbeep_dogfish_aft_turrets.mesh (three gun tubs: one each side, one at the stern), the fore point's madbeep_dogfish_fore_seats.mesh (two
 benches of three) and madbeep_dogfish_fore_turrets.mesh (two gun tubs, the rear one on a bandstand), the armour's
-madbeep_dogfish_armour_scrap.mesh and madbeep_dogfish_armour_plates.mesh (armourkit's two lighter tiers), and madbeep_dogfish.material.
+madbeep_dogfish_armour_scrap.mesh and madbeep_dogfish_armour_plates.mesh (armourkit's two lighter tiers), the rudder's
+madbeep_dogfish_rudder.mesh (its origin on its stock, RUDDER) and madbeep_dogfish.material. The screw is the fitted item's mesh
+(build_propellers.py), drawn turning on the shaft's end (SCREW); --preview also renders the rudder hard over each way and the screw (-helm-*).
 
 Geometry is in the game's vehicle space (units of 10 cm; x across, y up, z forward, origin at the physics box's middle): the box is 50 by
 24 by 220, floating 14 deep, so the water is at y 2. The main deck's top is at DECK, the forecastle's and the bridge's floor at FC, from
@@ -24,8 +26,8 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from blendkit import (OUT_DIR, PICTURE, PREVIEW, bake_vertex_ao, box, cylinder, export_tiled, hull, join, picture, reset, torus, tube,
                       write_tiled_materials)
-from boatkit import (Hull, bench, crate, ease, fender, headlamp, house, lantern, materials, propeller, rails, render, render_setup, show_tints,
-                     sidelight, stool, turret_tub, views, white_light)
+from boatkit import (Hull, bench, crate, ease, export_part, fender, fitted_screw, headlamp, house, lantern, materials, rails, render, render_helm,
+                     render_setup, show_tints, sidelight, stool, taken, turret_tub, views, white_light)
 import armourkit as ak  # noqa: E402
 
 STERN, BOW, BOTTOM, WATER = -110.0, 110.0, -12.0, 2.0
@@ -55,6 +57,9 @@ SIDELIGHT = (24.2, FC + 10.0, 37.6)
 MASTHEAD, STERN_LIGHT = (0.0, 64.0, 14.1), (0.0, 22.0, STERN + 1.2)
 # The funnel's top, pointing up and a little back (0, 1, -0.2): MadBeepMod's outlet.
 EXHAUST_END = (0.0, 45.5, -11.6)
+# The screw's hub and its blades' length (the stock large one's: MadBeepMod's screw slot), and the rudder's stock a quarter of its chord behind
+# its leading edge, at its top (MadBeepMod's rudder part turns about it).
+SCREW, SCREW_RADIUS, RUDDER = (0.0, -9.4, -101.0), 3.6, (0.0, -3.6, -104.6)
 
 
 def smooth(t):
@@ -115,8 +120,9 @@ def hull_fittings(m, add):
     add(HULL.plate("patch_c", -1, -86.0, -70.0, 4.0, 10.5, m["red"], proud=0.3))
     add(HULL.plate("patch_d", -1, 6.0, 26.0, 2.5, 9.0, m["rust"], proud=0.3))
     add(HULL.plate("patch_e", -1, 66.0, 76.0, 8.0, 16.0, m["galv"], proud=0.3))
-    add(tube("shaft", [(0, -9.0, -84.0), (0, -9.4, -100.5)], 0.5, m["dark"]))
-    propeller(add, "screw", (0, -9.4, -101.0), 3.6, m, blades=4)
+    # The screw is the fitted item, drawn turning by MadBeepMod on the shaft's end; the rudder a part of its own turning on its stock.
+    x, y, z = SCREW
+    add(tube("shaft", [(0, -9.0, -84.0), (x, y, z + 0.5)], 0.5, m["dark"]))
     add(box("rudder", (-0.3, -13.0, -108.0), (0.3, -3.6, -103.5), m["dark"], 0.12))
     add(box("skeg", (-0.4, -14.0, -96.0), (0.4, -11.0, -60.0), m["dark"], 0.15))
 
@@ -404,7 +410,12 @@ def main():
               ("armour_plates", lambda m: build_armour(m, "plates")))
     used, objects = [], {}
     for name, build in builds:
-        ob = objects[name] = join(name, build(m))
+        parts = build(m)
+        if name == "body":
+            rudder = join("rudder", taken(parts, "rudder"))
+            bake_vertex_ao(rudder)
+            used += export_part(rudder, prefix, os.path.join(OUT_DIR, "madbeep_dogfish_rudder.mesh"), RUDDER, grime)
+        ob = objects[name] = join(name, parts)
         bake_vertex_ao(ob)
         used += export_tiled(ob, prefix, os.path.join(OUT_DIR, f"madbeep_dogfish_{name}.mesh"), grime)
     write_tiled_materials(os.path.join(OUT_DIR, "madbeep_dogfish.material"), prefix, used, OUT_DIR)
@@ -422,7 +433,10 @@ def main():
                 objects[name].hide_render = name not in names
 
         show(())
+        screw = fitted_screw("large-stock", SCREW, SCREW_RADIUS)
         render(cam, PREVIEW, views(5.6), target=(0, 18, 0))
+        render_helm(cam, PREVIEW, [(rudder, rudder.matrix_world.copy(), RUDDER, None), (screw, screw.matrix_world.copy(), None, SCREW)],
+                    (45, -30, -160), (0, -8, -102))
         for suffix, names in (("-a", ("aft_cabin", "fore_seats")), ("-b", ("aft_cargo", "fore_turrets")), ("-c", ("aft_turrets",))):
             show(names)
             render(cam, PREVIEW, [(suffix, (120, 110, 150)), (suffix + "-rear", (-110, 100, -190))], target=(0, 18, 0))

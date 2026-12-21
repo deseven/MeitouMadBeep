@@ -29,7 +29,7 @@ public sealed partial class MadBeepMod
     {
         Name = name,
         Size = new Vector3(24, 10, 62),
-        Mass = 3340,
+        Mass = 3298,
         // Its crew and an attachment's riders.
         DesignLoad = 700,
         Health = 3500,

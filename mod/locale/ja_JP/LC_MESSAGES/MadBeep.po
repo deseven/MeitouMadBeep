@@ -147,11 +147,17 @@ msgstr "キャビン 5 左"
 msgid "Cabin 5 right"
 msgstr "キャビン 5 右"
 
+msgid "Captain"
+msgstr "船長"
+
 msgid "Cargo bay"
 msgstr "貨物室"
 
 msgid "Cart"
 msgstr "カート"
+
+msgid "Cetus"
+msgstr "ケートス"
 
 msgid "Cicada"
 msgstr "シケイダ"
@@ -285,6 +291,9 @@ msgstr "ファイアフライ用ローター翼"
 msgid "Firefly: components"
 msgstr "ファイアフライ：部品"
 
+msgid "First mate"
+msgstr "一等航海士"
+
 msgid "Flat twin"
 msgstr ""
 
@@ -311,6 +320,9 @@ msgstr "胴体下の四本脚、左右二本ずつの側対歩"
 
 msgid "Pitched for"
 msgstr "ピッチ設計速度"
+
+msgid "Port ramp"
+msgstr "左舷ランプ"
 
 msgid "Screw diameter"
 msgstr "スクリュー直径"
@@ -545,6 +557,9 @@ msgstr "軽量スーパーチャージャー"
 
 msgid "Light turbo"
 msgstr "軽量ターボ"
+
+msgid "Lookout"
+msgstr "見張り"
 
 msgid "Longer travel for rough ground: the vehicle rides higher and keeps its wheels down."
 msgstr "荒れ地向けにストロークを伸ばしたもの。車高が上がり、車輪が地面から離れにくい。"
@@ -798,8 +813,35 @@ msgstr "スクラップ装甲板キット"
 msgid "Second engine"
 msgstr "第2エンジン"
 
+msgid "Fwd port engine"
+msgstr "前部左舷エンジン"
+
+msgid "Fwd stbd engine"
+msgstr "前部右舷エンジン"
+
+msgid "Aft port engine"
+msgstr "後部左舷エンジン"
+
+msgid "Aft stbd engine"
+msgstr "後部右舷エンジン"
+
+msgid "Port propeller"
+msgstr "左舷プロペラ"
+
+msgid "Stbd propeller"
+msgstr "右舷プロペラ"
+
+msgid "Port engine"
+msgstr "左舷エンジン"
+
+msgid "Stbd engine"
+msgstr "右舷エンジン"
+
 msgid "Side"
 msgstr "側面"
+
+msgid "Signalman"
+msgstr "信号手"
 
 msgid "Six"
 msgstr ""
@@ -827,6 +869,9 @@ msgstr "小型履帯ユニット"
 
 msgid "Small tug propeller"
 msgstr "小型タグ用スクリュー"
+
+msgid "Starboard ramp"
+msgstr "右舷ランプ"
 
 msgid "Steadiness under blows"
 msgstr "被弾時の安定性"
@@ -1062,11 +1107,29 @@ msgstr "燃料タンク"
 msgid "Fuel tank 2"
 msgstr "燃料タンク 2"
 
-msgid "Fuel tank 3"
-msgstr "燃料タンク 3"
+msgid "Forward port"
+msgstr "前部左舷"
 
-msgid "Fuel tank 4"
-msgstr "燃料タンク 4"
+msgid "Forward stbd"
+msgstr "前部右舷"
+
+msgid "Midship port"
+msgstr "中央左舷"
+
+msgid "Midship stbd"
+msgstr "中央右舷"
+
+msgid "Aft port"
+msgstr "後部左舷"
+
+msgid "Aft stbd"
+msgstr "後部右舷"
+
+msgid "Main tank"
+msgstr "主タンク"
+
+msgid "Reserve tank"
+msgstr "予備タンク"
 
 msgid "Fuel tanks: light"
 msgstr "燃料タンク：軽量"
@@ -1116,8 +1179,8 @@ msgstr "無駄を出さないよう調整した噴射装置。同じ出力で燃
 msgid "Jets and timing set for a lean mixture: much less fuel, a little less power. An engine takes one."
 msgstr "ジェットと点火時期を希薄混合気向けに調整したもの。燃料はずっと少なく、出力は少し落ちる。エンジン1基に1つ。"
 
-msgid "A tank on the bed that carries 2,000 l of fuel: workers draw from it to refuel other vehicles and pour spare fuel back into it."
-msgstr "荷台に載せた 2,000 L の燃料タンク：作業員はここから燃料を汲んで他の車両に給油し、余った燃料をここへ戻す。"
+msgid "A tank on the bed that carries 4,000 l of fuel: workers draw from it to refuel other vehicles and pour spare fuel back into it."
+msgstr "荷台に載せた 4,000 L の燃料タンク：作業員はここから燃料を汲んで他の車両に給油し、余った燃料をここへ戻す。"
 
 msgid "Inner gun"
 msgstr "内側武装"
@@ -1178,3 +1241,24 @@ msgstr "ロケット箱 [80mm]"
 
 msgid "A long wooden crate of ten short-range 80mm rockets in racks, scavenged and refilled by hand: too heavy to carry far. Kept in a vehicle's ammo store, its rocket launcher loads one a tube."
 msgstr "短射程の80mmロケット十発を架台に収めた細長い木箱。拾い集めて手で詰め直したもの。遠くまで運ぶには重すぎる。乗り物の弾薬庫に入れておけば、そのロケットランチャーが発射筒一本ごとに一発装填する。"
+
+msgid "Side thrusters"
+msgstr "サイドスラスター"
+
+msgid "Thrusters"
+msgstr "スラスター"
+
+msgid "Moves sideways"
+msgstr "横移動できる"
+
+msgid "Tunnel thrusters across the bow and the stern, driven off the engines: the ship moves sideways and turns on the spot. Without them it cannot move sideways."
+msgstr "船首と船尾を横に貫くトンネルスラスター。エンジンで駆動する。船は横に移動でき、その場で旋回できる。これがなければ横には動けない。"
+
+msgid "High-performance side thrusters"
+msgstr "高性能サイドスラスター"
+
+msgid "Share of engine power"
+msgstr "エンジン出力の割合"
+
+msgid "Bigger motors on the same tunnels, driven harder off the engines: half as much push again, so the ship moves sideways and turns on the spot faster."
+msgstr "同じトンネルにより大きなモーターを載せ、エンジンからより強く駆動する。推力が五割増しになり、船はより速く横移動し、その場で旋回する。"

@@ -446,6 +446,8 @@ def export_tiled(ob, prefix, path, grime=None):
     normals = [c.vector for c in me.corner_normals]
     ao = me.color_attributes.get("ao")
     shifts, deltas = me.attributes.get("uv_shift"), me.attributes.get("shade_delta")
+    # A part's own tiling UVs (boatkit.own_uvs: x, y the UV, z 1 where set) instead of the projection.
+    own = me.attributes.get("uv_own")
     groups = {}
     for tri in me.loop_triangles:
         mat = ob.material_slots[tri.material_index].material
@@ -457,6 +459,8 @@ def export_tiled(ob, prefix, path, grime=None):
             n = normals[loop]
             p, nn = (-co.x, co.z, co.y), (-n.x, n.z, n.y)
             uv = project(p, face, mat["tile"])
+            if own is not None and own.data[loop].vector[2] > 0.5:
+                uv = tuple(own.data[loop].vector[:2])
             if shifts is not None:
                 du, dv = shifts.data[tri.polygon_index].vector
                 uv = (uv[0] + du, uv[1] + dv)

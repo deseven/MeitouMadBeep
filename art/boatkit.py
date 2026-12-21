@@ -356,3 +356,213 @@ def stool(add, name, at, top, m, radius=1.8):
     x, floor, z = at
     add(cylinder(f"{name}_leg", (x, (floor + top) / 2, z), 0.4, top - floor - 0.4, m["dark"], axis="y", segments=10, bevel=0.05))
     add(cylinder(f"{name}_seat", (x, top - 0.3, z), radius, 0.6, m["leather"], axis="y", segments=14, bevel=0.2))
+
+
+class Lofted:
+    """A hull lofted from round-bilged sections (a barge's, a ship's): section(z) gives its outside's right half at each station z as game
+    (x, y) points from the keel's middle (x 0) round the bilge to the top of the side; the left half is its mirror. An outside surface only,
+    open at the top (a deck covers it) and closed at both ends by a flat plate (a barge's square or raked ends)."""
+
+    def __init__(self, zs, section):
+        self.zs, self.section = sorted(zs), section
+
+    def ring(self, z):
+        """The section at z from the left top round the keel to the right top."""
+        half = self.section(z)
+        return [(-x, y) for x, y in reversed(half[1:])] + list(half)
+
+    def shell(self, name, mat):
+        bm = bmesh.new()
+        rings = [[bm.verts.new(B((x, y, z))) for x, y in self.ring(z)] for z in self.zs]
+        n = len(rings[0])
+        for a, b in zip(rings, rings[1:]):
+            for k in range(n - 1):
+                bm.faces.new((a[k], a[k + 1], b[k + 1], b[k]))
+        for ring, flip in ((rings[0], True), (rings[-1], False)):
+            bm.faces.new(ring[::-1] if flip else ring)
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 4])
+        return mesh_object(name, bm, mat)
+
+    def area(self, z, water):
+        """The section's area under the water's height (game units squared)."""
+        ring = self.ring(z)
+        poly = ring + [ring[0]]
+        clipped = []
+        for (x0, y0), (x1, y1) in zip(poly, poly[1:]):
+            if y0 <= water:
+                clipped.append((x0, y0))
+            if (y0 - water) * (y1 - water) < 0:
+                t = (water - y0) / (y1 - y0)
+                clipped.append((x0 + (x1 - x0) * t, water))
+        return abs(sum(xa * yb - xb * ya for (xa, ya), (xb, yb) in zip(clipped, clipped[1:] + clipped[:1]))) / 2
+
+    def displacement(self, water, step=1.0):
+        """The volume under the water's height (cubic metres), the sections' areas summed along the hull every step units."""
+        z0, z1 = self.zs[0], self.zs[-1]
+        count = max(2, math.ceil((z1 - z0) / step))
+        areas = [self.area(z0 + (z1 - z0) * i / count, water) for i in range(count + 1)]
+        units = sum((a + b) / 2 for a, b in zip(areas, areas[1:])) * (z1 - z0) / count
+        return units / 1000.0
+
+
+def sweep(name, path, profile, mat, uv=None):
+    """A profile swept along a path: path is a list of (x, y, z, nx, nz), a point on the run and the outward way across it in plan; profile
+    a closed list of (d, h), d inward from the point and h up from it, wound counter-clockwise seen along the run. The ends are capped. uv(s,
+    d, h) gives the tiling UVs of a profile point s units along the run (own_uvs' rule; None: the game's projection)."""
+    bm = bmesh.new()
+    rings, along, s = [], [], 0.0
+    for i, (x, y, z, nx, nz) in enumerate(path):
+        if i:
+            px, py, pz = path[i - 1][:3]
+            s += math.dist((x, y, z), (px, py, pz))
+        rings.append([bm.verts.new(B((x - nx * d, y + h, z - nz * d))) for d, h in profile])
+        along.append(s)
+    n = len(profile)
+    for a, b in zip(rings, rings[1:]):
+        for k in range(n):
+            bm.faces.new((a[k], a[(k + 1) % n], b[(k + 1) % n], b[k]))
+    bm.faces.new(rings[0][::-1])
+    bm.faces.new(rings[-1])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    ob = mesh_object(name, bm, mat)
+    if uv is not None:
+        corners = [uv(s, d, h) for s in along for d, h in profile]
+        attr = ob.data.attributes.new("uv_own", "FLOAT_VECTOR", "CORNER")
+        caps = {len(ob.data.polygons) - 2, len(ob.data.polygons) - 1}
+        for poly in ob.data.polygons:
+            for loop in poly.loop_indices:
+                u, v = corners[ob.data.loops[loop].vertex_index]
+                attr.data[loop].vector = (0.0, 0.0, 0.0) if poly.index in caps else (u, v, 1.0)
+    return ob
+
+
+def own_uvs(ob, rule):
+    """Gives ob (its modifiers applied first) tiling UVs of its own: rule(p, n) with a corner's game point and its face's game normal
+    returns its (u, v), or None for the game's projection (blendkit.project). The tiled export reads them (blendkit.export_tiled)."""
+    bpy.ops.object.select_all(action="DESELECT")
+    ob.select_set(True)
+    bpy.context.view_layer.objects.active = ob
+    bpy.ops.object.convert(target="MESH")
+    me = ob.data
+    attr = me.attributes.get("uv_own") or me.attributes.new("uv_own", "FLOAT_VECTOR", "CORNER")
+    for poly in me.polygons:
+        n = poly.normal
+        normal = (-n.x, n.z, n.y)
+        for loop in poly.loop_indices:
+            co = me.vertices[me.loops[loop].vertex_index].co
+            got = rule((-co.x, co.z, co.y), normal)
+            attr.data[loop].vector = (0.0, 0.0, 0.0) if got is None else (got[0], got[1], 1.0)
+    return ob
+
+
+def show_tiling(objects):
+    """For the preview only: the objects' materials drawn with the UVs the game gets (blendkit.export_tiled's: the projection or a part's own,
+    with its face's shift), not Blender's box projection."""
+    from blendkit import project
+    for ob in objects:
+        me = ob.data
+        layer = me.uv_layers.new(name="tiled")
+        own, shifts = me.attributes.get("uv_own"), me.attributes.get("uv_shift")
+        for poly in me.polygons:
+            mat = ob.material_slots[poly.material_index].material
+            n = poly.normal
+            face = (-n.x, n.z, n.y)
+            for loop in poly.loop_indices:
+                co = me.vertices[me.loops[loop].vertex_index].co
+                u, v = project((-co.x, co.z, co.y), face, mat["tile"])
+                if own is not None and own.data[loop].vector[2] > 0.5:
+                    u, v = own.data[loop].vector[:2]
+                if shifts is not None:
+                    u, v = u + shifts.data[poly.index].vector[0], v + shifts.data[poly.index].vector[1]
+                # The game's v runs down the image, Blender's up it.
+                layer.data[loop].uv = (u, -v)
+        me.uv_layers.active = layer
+    seen = set()
+    for ob in objects:
+        for slot in ob.material_slots:
+            mat = slot.material
+            if mat is None or mat.name in seen or not mat.use_nodes:
+                continue
+            seen.add(mat.name)
+            nodes, links = mat.node_tree.nodes, mat.node_tree.links
+            image = next((n for n in nodes if n.type == "TEX_IMAGE" and n.name != "bake_target"), None)
+            if image is None:
+                continue
+            uvmap = nodes.new("ShaderNodeUVMap")
+            uvmap.uv_map = "tiled"
+            links.new(uvmap.outputs["UV"], image.inputs["Vector"])
+            image.projection = "FLAT"
+
+
+# --- moving parts: a rudder, an outboard motor and the fitted screws, which MadBeepMod draws turning ------------------------------------------
+
+def taken(parts, *names):
+    """Takes the parts whose names start with one of names out of the list parts (in place) and returns them: what a script models with
+    its body but writes as a moving part of its own."""
+    out = [p for p in parts if p.name.startswith(names)]
+    parts[:] = [p for p in parts if p not in out]
+    return out
+
+
+def export_part(ob, prefix, path, pivot, grime=None):
+    """Writes ob (joined, in the vehicle's space) as a moving part's mesh with its origin on the game point pivot, where MadBeepMod puts it
+    and turns it about; grime(p) is read at the vehicle's points, as the body's is. Returns the materials used."""
+    from mathutils import Matrix
+
+    from blendkit import export_tiled
+    shift = B(pivot)
+    ob.data.transform(Matrix.Translation(-shift))
+    try:
+        dirt = None if grime is None else (lambda p: grime((p[0] + pivot[0], p[1] + pivot[1], p[2] + pivot[2])))
+        return export_tiled(ob, prefix, path, dirt)
+    finally:
+        ob.data.transform(Matrix.Translation(shift))
+
+
+def fitted_screw(pid, hub, radius, rake=0.0):
+    """For the previews and the picture: the screw item pid (build_propellers.item: "stock", "large-tug", ...) as MadBeepMod draws it
+    fitted (MadBeepMod.Screwed): turned nose astern (dipping rake radians), its hub's middle on the game point hub, its blades radius long
+    (the boat's screw times the item's own size)."""
+    from mathutils import Matrix
+
+    import build_propellers as bp
+    from blendkit import tint_for_render
+    m = bp.materials()
+    for mat in m.values():
+        tint_for_render(mat)
+    ob, height = bp.item(pid, m)
+    scale = radius / bp.SIZES["large-" if pid.startswith("large-") else ""][0]
+    # The item's shaft is Blender's z, its nose up: turned about x it points astern (the game's -z is Blender's -y).
+    # The game's turn about x is Blender's about -x: a nose dipped by rake is a turn of rake about Blender's x.
+    ob.matrix_world = (Matrix.Translation(B(hub)) @ Matrix.Rotation(rake, 4, "X") @ Matrix.Rotation(math.pi / 2, 4, "X") @ Matrix.Scale(scale, 4)
+                       @ Matrix.Translation((0, 0, -height)))
+    return ob
+
+
+def posed(moving, angle=0.0, spin=0.0):
+    """For the previews: each of moving (ob, its rest matrix, the rudder's pivot or None, the screw's hub or None) put as MadBeepMod draws it
+    at a rudder angle (radians about the game's up through the pivot: positive takes a trailing edge toward -x) with its screw turned by spin
+    (radians about its shaft)."""
+    from mathutils import Matrix
+    for ob, rest, pivot, hub in moving:
+        world = rest
+        if hub is not None:
+            world = Matrix.Translation(B(hub)) @ Matrix.Rotation(spin, 4, "Y") @ Matrix.Translation(-B(hub)) @ world
+        if pivot is not None:
+            world = Matrix.Translation(B(pivot)) @ Matrix.Rotation(angle, 4, "Z") @ Matrix.Translation(-B(pivot)) @ world
+        ob.matrix_world = world
+
+
+def render_helm(cam, path, moving, eye, target, hard=35.0):
+    """For the previews: path with -helm-port, -helm-ahead and -helm-starboard, the rudder hard over each way (its trailing edge toward +x
+    and -x) and amidships with the screws turned a little, seen from eye toward target with the water hidden (it hides what turns)."""
+    water = bpy.data.objects.get("Plane")
+    if water is not None:
+        water.hide_render = True
+    for suffix, angle, spin in (("-helm-port", -hard, 0.0), ("-helm-ahead", 0.0, 25.0), ("-helm-starboard", hard, 0.0)):
+        posed(moving, math.radians(angle), math.radians(spin))
+        render(cam, path, [(suffix, eye)], target=target)
+    posed(moving)
+    if water is not None:
+        water.hide_render = False

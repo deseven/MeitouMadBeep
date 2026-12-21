@@ -6,7 +6,9 @@ scrap engine clamped on the transom with its pipe turned up and back.
 
 Drawn with boatkit (the game's building textures tiled, ambient occlusion and grime in the vertex colours). Writes madbeep_goby_body.mesh,
 the attachments' madbeep_goby_seats.mesh (a second bench ahead of the console) and madbeep_goby_cargo.mesh (crates on the floor and the
-foredeck), the armour's madbeep_goby_armour_scrap.mesh (armourkit's scrap tier) and madbeep_goby.material.
+foredeck), the armour's madbeep_goby_armour_scrap.mesh (armourkit's scrap tier), the outboard motor's madbeep_goby_motor.mesh (its origin on
+its swivel, MOTOR) and madbeep_goby.material. The screw is the fitted item's mesh (build_propellers.py), drawn turning on the gearcase (SCREW)
+and swung with the motor; --preview also renders the motor hard over each way and the screw (-helm-*).
 
 Geometry is in the game's vehicle space (units of 10 cm; x across, -x the driver's side, y up, z forward, origin at the physics box's middle):
 the box is 18 by 6 by 55, floating 1.5 deep, so the water is at y -1.5 (the floor is over it with a full load too, or the water would show
@@ -20,7 +22,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import armourkit as ak  # noqa: E402
 from blendkit import (OUT_DIR, PICTURE, PREVIEW, bake_vertex_ao, box, cylinder, export_tiled, hull, join, picture, reset, torus, tube,
                       write_tiled_materials)
-from boatkit import Hull, bench, crate, ease, lantern, materials, propeller, render, render_setup, show_tints, views
+from boatkit import Hull, bench, crate, ease, export_part, fitted_screw, lantern, materials, render, render_helm, render_setup, show_tints, taken, views
 
 STERN, BOW, HALF, BOTTOM, WATER = -27.5, 27.5, 9.0, -3.0, -1.5
 FLOOR, FOREDECK, FOREDECK_Z = 0.0, 2.6, 14.0
@@ -31,6 +33,9 @@ CONSOLE_X, CONSOLE_BACK, CONSOLE_FRONT, CONSOLE_TOP = -3.6, -5.2, -2.2, 6.6
 LAMP = (0.0, 7.0, 25.6)
 # The exhaust's end over the engine, pointing up and back (0, 1, -1): MadBeepMod's outlet.
 EXHAUST_END = (2.4, 11.6, -30.6)
+# The screw's hub on the gearcase's end and its blades' length (the stock small one's: MadBeepMod's screw slot), and the motor's swivel on the
+# clamp (MadBeepMod's motor part swings about the upright through it).
+SCREW, SCREW_RADIUS, MOTOR = (0.0, -4.4, -31.3), 1.3, (0.0, 4.0, -28.3)
 
 HULL = Hull(
     STERN, BOW,
@@ -101,22 +106,23 @@ def cockpit(m, add):
 
 
 def engine(m, add):
-    """The scrap engine clamped on the transom: its block with a flywheel on top, its leg and screw under the water, the exhaust turned up
-    and back to EXHAUST_END."""
+    """The scrap engine clamped on the transom: its block with a flywheel on top, its leg under the water, the exhaust turned up and back to
+    EXHAUST_END. All but the clamp and the steering cables' arm is the motor (motor_*), a part of its own that swings on the clamp about
+    MOTOR; the screw is the fitted item, drawn turning by MadBeepMod on the gearcase's end (SCREW) and swung with it."""
     add(box("clamp", (-1.6, 2.4, STERN - 0.5), (1.6, 4.8, STERN + 1.4), m["dark"], 0.1))
-    add(box("block", (-1.7, 4.6, STERN - 3.6), (1.7, 8.4, STERN + 0.9), m["rust"], 0.25))
-    add(box("head", (-1.3, 5.2, STERN - 4.4), (1.3, 7.8, STERN - 3.5), m["steel"], 0.15))
-    add(cylinder("flywheel", (0, 8.75, STERN - 1.4), 1.5, 0.6, m["steel"], axis="y", segments=16, bevel=0.1))
-    add(cylinder("starter", (0, 9.2, STERN - 1.4), 0.5, 0.5, m["dark"], axis="y", segments=10, bevel=0.05))
-    add(box("tank", (-1.5, 8.4, STERN - 0.2), (1.5, 9.6, STERN + 1.0), m["red"], 0.2))
-    add(box("leg", (-0.45, -4.6, STERN - 2.8), (0.45, 4.6, STERN - 1.2), m["dark"], 0.12))
-    add(box("fin", (-1.3, -3.3, STERN - 4.0), (1.3, -3.0, STERN - 0.9), m["dark"], 0.05))
-    add(cylinder("gearcase", (0, -4.4, STERN - 2.2), 0.6, 2.6, m["dark"], axis="z", segments=10, bevel=0.15))
-    propeller(add, "screw", (0, -4.4, STERN - 3.8), 1.3, m)
+    add(box("motor_block", (-1.7, 4.6, STERN - 3.6), (1.7, 8.4, STERN + 0.9), m["rust"], 0.25))
+    add(box("motor_head", (-1.3, 5.2, STERN - 4.4), (1.3, 7.8, STERN - 3.5), m["steel"], 0.15))
+    add(cylinder("motor_flywheel", (0, 8.75, STERN - 1.4), 1.5, 0.6, m["steel"], axis="y", segments=16, bevel=0.1))
+    add(cylinder("motor_starter", (0, 9.2, STERN - 1.4), 0.5, 0.5, m["dark"], axis="y", segments=10, bevel=0.05))
+    add(box("motor_tank", (-1.5, 8.4, STERN - 0.2), (1.5, 9.6, STERN + 1.0), m["red"], 0.2))
+    add(box("motor_leg", (-0.45, -4.6, STERN - 2.8), (0.45, 4.6, STERN - 1.2), m["dark"], 0.12))
+    add(box("motor_fin", (-1.3, -3.3, STERN - 4.0), (1.3, -3.0, STERN - 0.9), m["dark"], 0.05))
+    x, y, z = SCREW
+    add(cylinder("motor_gearcase", (0, y, STERN - 2.2), 0.6, 2.6, m["dark"], axis="z", segments=10, bevel=0.15))
     ex, ey, ez = EXHAUST_END
-    add(tube("exhaust", [(1.6, 6.6, STERN - 1.6), (ex, 6.6, STERN - 1.6), (ex, ey - 1.0, ez + 1.0), EXHAUST_END], 0.3, m["dark"]))
-    add(cylinder("muffler", (ex, 8.6, STERN - 1.6), 0.55, 2.2, m["rust"], axis="y", segments=10, bevel=0.1))
-    # The steering cables' arm.
+    add(tube("motor_exhaust", [(1.6, 6.6, STERN - 1.6), (ex, 6.6, STERN - 1.6), (ex, ey - 1.0, ez + 1.0), EXHAUST_END], 0.3, m["dark"]))
+    add(cylinder("motor_muffler", (ex, 8.6, STERN - 1.6), 0.55, 2.2, m["rust"], axis="y", segments=10, bevel=0.1))
+    # The steering cables' arm, from the clamp's swivel.
     add(tube("steer_arm", [(0, 5.4, STERN + 0.9), (0, 5.0, STERN + 2.6), (-3.0, 2.0, STERN + 3.0)], 0.1, m["dark"]))
 
 
@@ -192,14 +198,18 @@ def main():
     m.update(ak.materials())
     used, objects = [], {}
     extras = ("seats", "cargo", "armour_scrap")
-    for name, parts in (("body", build_body(m)), ("seats", build_seats(m)), ("cargo", build_cargo(m)), ("armour_scrap", build_armour_scrap(m))):
+    body = build_body(m)
+    motor = join("motor", taken(body, "motor_"))
+    bake_vertex_ao(motor)
+    used += export_part(motor, prefix, os.path.join(OUT_DIR, "madbeep_goby_motor.mesh"), MOTOR, grime)
+    for name, parts in (("body", body), ("seats", build_seats(m)), ("cargo", build_cargo(m)), ("armour_scrap", build_armour_scrap(m))):
         ob = objects[name] = join(name, parts)
         bake_vertex_ao(ob)
         used += export_tiled(ob, prefix, os.path.join(OUT_DIR, f"madbeep_goby_{name}.mesh"), grime)
     write_tiled_materials(os.path.join(OUT_DIR, "madbeep_goby.material"), prefix, used, OUT_DIR)
 
     if PICTURE:
-        picture([objects["body"]], PICTURE)
+        picture([objects["body"], motor], PICTURE)
 
     if PREVIEW:
         show_tints(m)
@@ -213,6 +223,10 @@ def main():
             objects[name].hide_render = True
         objects["armour_scrap"].hide_render = False
         render(cam, PREVIEW.replace(".png", "-scrap.png"), views(1.5))
+        objects["armour_scrap"].hide_render = True
+        screw = fitted_screw("stock", SCREW, SCREW_RADIUS)
+        render_helm(cam, PREVIEW, [(motor, motor.matrix_world.copy(), MOTOR, None), (screw, screw.matrix_world.copy(), MOTOR, SCREW)],
+                    (14, -12, -52), (0, 0, -29))
 
 
 main()

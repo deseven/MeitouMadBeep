@@ -3,8 +3,8 @@ using VehicleFramework.Vehicles;
 namespace MadBeep;
 
 /// <summary>
-/// What else a vehicle is fitted with: a boat's screws, a helicopter's rotors, armour, a cover, and an airship's gas cells and tail
-/// fins.
+/// What else a vehicle is fitted with: a boat's screws, a ship's side thrusters, a helicopter's rotors, armour, a cover, and an
+/// airship's gas cells and tail fins.
 /// </summary>
 static partial class Components
 {
@@ -25,6 +25,36 @@ static partial class Components
         LargeStockScrew = Screw("large-stock", "Large stock propeller", 8, 300, 2500, pitch: 140),
         LargeFastScrew = Screw("large-fast", "Large fast propeller", 8, 250, 5000, size: 0.8f, pitch: 300, turn: 0.85f),
         LargeTugScrew = Screw("large-tug", "Large tug propeller", 8, 600, 5000, size: 1.4f, pitch: 90, turn: 1.3f);
+
+    /// <summary>
+    /// A ship's side thrusters, 8 by 6 cells: a tunnel across the hull at the bow and another at the stern (the framework's places), each
+    /// with a screw driven hydraulically off the engines while they run, drawing no electricity: they push the hull sideways (it strafes)
+    /// and turn it on the spot. One catalogue for every ship that takes them, as the large screws are, in two versions: the standard set,
+    /// its power a share of the engines' (<see cref="ThrusterShare"/>), and a high-performance one with half as much again, heavier and
+    /// dearer. Not drawn on the vehicle, each its own mesh as an item.
+    /// </summary>
+    public static readonly ComponentDefinition
+        SideThrusters = Thruster("", "Side thrusters", 800, 6000, ThrusterShare),
+        HighPerformanceThrusters = Thruster("-hp", "High-performance side thrusters", 1200, 12000, 1.5f * ThrusterShare);
+
+    /// <summary>
+    /// The standard thrusters' power as a share of the engines' as fitted (every engine with its upgrades): with their stock engines the
+    /// Dogfish's 105 kW, the Dugong's 135, the Cetus' 345.
+    /// </summary>
+    const float ThrusterShare = 0.15f;
+
+    /// <summary>
+    /// The thrusters' power on <paramref name="d"/> (watts): <paramref name="share"/> of its engines' power as fitted. A component's
+    /// <see cref="ComponentDefinition.Apply"/> runs after every component's power is added, so an engine changed or tuned changes it too.
+    /// </summary>
+    public static float ThrusterPower(VehicleDefinition d, float share) => d.Power.Source == PowerSource.Engine ? share * d.Power.Watts : 0;
+
+    static ComponentDefinition Thruster(string suffix, string name, float kg, int value, float share) => new($"madbeep-thrusters{suffix}")
+    {
+        Name = name, Kind = Thrusters, Width = 8, Height = 6, Weight = kg, Value = value, Mesh = $"madbeep_thruster{suffix.Replace('-', '_')}.mesh",
+        Details = [Detail("Moves sideways"), Detail("Turns on the spot"), Detail("Share of engine power", $"{share * 100:0.#}%")],
+        Apply = d => d.Hull is not { } hull ? d : d with { Hull = hull with { Thrusters = new HullThrusters(ThrusterPower(d, share)) } },
+    };
 
     /// <summary>
     /// A light helicopter's three blades, 8 by 2 cells, and a utility helicopter's two broad ones, 12 by 2: a larger disc lifts
@@ -87,8 +117,8 @@ static partial class Components
 
     static ComponentDefinition[] Fittings =>
     [
-        StockScrew, FastScrew, TugScrew, LargeStockScrew, LargeFastScrew, LargeTugScrew, ScrapBlades, LongBlades, BroadScrapBlades,
-        BroadLongBlades, ScrapPlates, ArmourPlates, HeavyPlating, Hardtop, SideCells, TailFins,
+        StockScrew, FastScrew, TugScrew, LargeStockScrew, LargeFastScrew, LargeTugScrew, SideThrusters, HighPerformanceThrusters,
+        ScrapBlades, LongBlades, BroadScrapBlades, BroadLongBlades, ScrapPlates, ArmourPlates, HeavyPlating, Hardtop, SideCells, TailFins,
     ];
 
     /// <summary>

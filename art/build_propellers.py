@@ -3,8 +3,8 @@
     KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python build_propellers.py -- <textures dir> <out dir> [--preview <png>] [--icons <dir>]
 
 Drawn as the engines are (enginekit's materials and a bronze, the game's textures tiled over the parts, ambient occlusion in the vertex
-colours). Writes madbeep_propeller_<id>.mesh for every screw of SCREWS (lying flat, its shaft upright, its origin the middle of its
-underside) and madbeep_propellers.material (the materials MadBeepPropeller<name>). --preview renders each beside a standing figure (path
+colours). Writes madbeep_propeller_<id>.mesh for every screw of SCREWS (lying flat, its shaft upright, its origin on the shaft at
+its underside: item gives its hub's height over that, which the boats draw it fitted by) and madbeep_propellers.material (the materials MadBeepPropeller<name>). --preview renders each beside a standing figure (path
 with -<id>) and all of them in a row (path), as build_engines does; --icons draws their icons (icons.py: madbeep-propeller-<id>.png).
 
 The types (a screw's local space: y along its shaft, units of 10 cm): stock, a plain bronze screw of moderate pitch; fast, narrow blades
@@ -16,12 +16,12 @@ import os
 import sys
 
 import bmesh
+from mathutils import Matrix, Vector
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import enginekit as ek  # noqa: E402
 from blendkit import B, OUT_DIR, PREVIEW, bake_vertex_ao, export_tiled, join, mesh_object, reset, tiled_material, tint_for_render, write_tiled_materials  # noqa: E402
 from build_engines import render_preview  # noqa: E402
-from build_upgrades import settle  # noqa: E402
 
 # Type: blades, pitch over diameter, widest chord over radius, skew at the tip (degrees), tip squareness, blade and hub materials.
 TYPES = {
@@ -108,22 +108,42 @@ def screw(P, m, kind, R, extra):
                                  (R * 1.05 * math.cos(a), y, R * 1.05 * math.sin(a))], R * 0.035, "ek_dark", sides=6)
 
 
-def main():
-    reset()
-    os.makedirs(OUT_DIR, exist_ok=True)
+def materials():
+    """enginekit's materials and the screws' own."""
     m = ek.materials()
-    g, gn = ek.GATE
     m["pb_bronze"] = tiled_material("PropBronze", "Scratch_C_13.dds", 8, "Scratch_C_13_n.dds", rough=0.4, metal=0.85, tint=(0.86, 0.6, 0.3))
     m["pb_polished"] = tiled_material("PropPolished", "Scratch_C_13.dds", 8, "Scratch_C_13_n.dds", rough=0.25, metal=0.9, tint=(0.82, 0.84, 0.84))
     m["pb_nozzle"] = tiled_material("PropNozzle", "redpaintrust.dds", 4, "redpaintrust_n.dds", rough=0.7, tint=(0.5, 0.22, 0.17))
+    return m
+
+
+def item(pid, m):
+    """The screw pid ("stock", "large-tug", ...) as its item's mesh: its shaft upright (Blender z) on the origin, its underside at the origin,
+    and its hub's middle's height over that (units). The boats draw this mesh fitted: turned so its nose points astern, its hub on the
+    screw's place (MadBeepMod.ScrewHubs holds the heights this prints)."""
+    size = "large-" if pid.startswith("large-") else ""
+    R, extra = SIZES[size]
+    parts = []
+    screw(ek.Place(parts.append, m, tag=pid), m, pid[len(size):], R, extra)
+    ob = join(pid, parts)
+    # On the shaft across (so that it turns on its own axis where a boat draws it), its underside on the origin.
+    me = ob.data
+    low = min(v.co.z for v in me.vertices)
+    me.transform(Matrix.Translation(Vector((0.0, 0.0, -low))))
+    me.update()
+    return ob, -low
+
+
+def main():
+    reset()
+    os.makedirs(OUT_DIR, exist_ok=True)
+    m = materials()
     used, items = [], []
     for size, (R, extra) in SIZES.items():
         for kind in TYPES:
             pid = f"{size}{kind}"
-            parts = []
-            screw(ek.Place(parts.append, m, tag=pid), m, kind, R, extra)
-            ob = join(pid, parts)
-            settle(ob, 1.0)
+            ob, hub = item(pid, m)
+            print(f"screw {pid}: radius {R}, hub {hub:.3f} over its underside")
             bake_vertex_ao(ob)
             used.extend(export_tiled(ob, "MadBeepPropeller", os.path.join(OUT_DIR, f"madbeep_propeller_{pid.replace('-', '_')}.mesh")))
             items.append((pid, ob))

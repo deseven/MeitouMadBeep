@@ -147,10 +147,16 @@ msgstr "Cabine 5 gauche"
 msgid "Cabin 5 right"
 msgstr "Cabine 5 droite"
 
+msgid "Captain"
+msgstr "Capitaine"
+
 msgid "Cargo bay"
 msgstr "Soute"
 
 msgid "Cart"
+msgstr ""
+
+msgid "Cetus"
 msgstr ""
 
 msgid "Cicada"
@@ -285,6 +291,9 @@ msgstr "Pales de rotor du Firefly"
 msgid "Firefly: components"
 msgstr "Firefly : composants"
 
+msgid "First mate"
+msgstr "Second"
+
 msgid "Flat twin"
 msgstr ""
 
@@ -311,6 +320,9 @@ msgstr "Quatre pattes sous le corps, amble côté par côté"
 
 msgid "Pitched for"
 msgstr "Pas prévu pour"
+
+msgid "Port ramp"
+msgstr "Rampe bâbord"
 
 msgid "Screw diameter"
 msgstr "Diamètre de l'hélice"
@@ -545,6 +557,9 @@ msgstr "Compresseur léger"
 
 msgid "Light turbo"
 msgstr "Turbo léger"
+
+msgid "Lookout"
+msgstr "Vigie"
 
 msgid "Longer travel for rough ground: the vehicle rides higher and keeps its wheels down."
 msgstr "Plus de débattement pour le terrain accidenté: le véhicule est plus haut et garde ses roues au sol."
@@ -798,8 +813,35 @@ msgstr "Kit de plaques de ferraille"
 msgid "Second engine"
 msgstr "Second moteur"
 
+msgid "Fwd port engine"
+msgstr "Moteur av. Bd"
+
+msgid "Fwd stbd engine"
+msgstr "Moteur av. Td"
+
+msgid "Aft port engine"
+msgstr "Moteur arr. Bd"
+
+msgid "Aft stbd engine"
+msgstr "Moteur arr. Td"
+
+msgid "Port propeller"
+msgstr "Hélice bâbord"
+
+msgid "Stbd propeller"
+msgstr "Hélice tribord"
+
+msgid "Port engine"
+msgstr "Moteur bâbord"
+
+msgid "Stbd engine"
+msgstr "Moteur tribord"
+
 msgid "Side"
 msgstr "Côté"
+
+msgid "Signalman"
+msgstr "Signaleur"
 
 msgid "Six"
 msgstr ""
@@ -827,6 +869,9 @@ msgstr "Petits trains de chenilles"
 
 msgid "Small tug propeller"
 msgstr "Petite hélice de remorqueur"
+
+msgid "Starboard ramp"
+msgstr "Rampe tribord"
 
 msgid "Steadiness under blows"
 msgstr "Stabilité face aux coups"
@@ -1062,11 +1107,29 @@ msgstr "Réservoir de carburant"
 msgid "Fuel tank 2"
 msgstr "Réservoir de carburant 2"
 
-msgid "Fuel tank 3"
-msgstr "Réservoir de carburant 3"
+msgid "Forward port"
+msgstr "Av. bâbord"
 
-msgid "Fuel tank 4"
-msgstr "Réservoir de carburant 4"
+msgid "Forward stbd"
+msgstr "Av. tribord"
+
+msgid "Midship port"
+msgstr "Mil. bâbord"
+
+msgid "Midship stbd"
+msgstr "Mil. tribord"
+
+msgid "Aft port"
+msgstr "Arr. bâbord"
+
+msgid "Aft stbd"
+msgstr "Arr. tribord"
+
+msgid "Main tank"
+msgstr "Principal"
+
+msgid "Reserve tank"
+msgstr "Réserve"
 
 msgid "Fuel tanks: light"
 msgstr "Réservoirs de carburant : légers"
@@ -1116,8 +1179,8 @@ msgstr "Une injection réglée pour ne rien gaspiller : la même puissance avec 
 msgid "Jets and timing set for a lean mixture: much less fuel, a little less power. An engine takes one."
 msgstr "Gicleurs et avance réglés pour un mélange pauvre : beaucoup moins de carburant, un peu moins de puissance. Un moteur en prend un."
 
-msgid "A tank on the bed that carries 2,000 l of fuel: workers draw from it to refuel other vehicles and pour spare fuel back into it."
-msgstr "Une citerne sur le plateau qui transporte 2 000 l de carburant : les ouvriers y puisent pour ravitailler d'autres véhicules et y reversent le carburant en trop."
+msgid "A tank on the bed that carries 4,000 l of fuel: workers draw from it to refuel other vehicles and pour spare fuel back into it."
+msgstr "Une citerne sur le plateau qui transporte 4 000 l de carburant : les ouvriers y puisent pour ravitailler d'autres véhicules et y reversent le carburant en trop."
 
 msgid "Inner gun"
 msgstr "Arme intérieure"
@@ -1178,3 +1241,24 @@ msgstr "Caisse de roquettes [80mm]"
 
 msgid "A long wooden crate of ten short-range 80mm rockets in racks, scavenged and refilled by hand: too heavy to carry far. Kept in a vehicle's ammo store, its rocket launcher loads one a tube."
 msgstr "Une longue caisse en bois de dix roquettes de 80 mm à courte portée sur leurs supports, récupérées et rechargées à la main: trop lourde pour être portée loin. Rangée dans la soute à munitions d'un véhicule, son lance-roquettes en charge une par tube."
+
+msgid "Side thrusters"
+msgstr "Propulseurs transversaux"
+
+msgid "Thrusters"
+msgstr "Propulseurs"
+
+msgid "Moves sideways"
+msgstr "Se déplace latéralement"
+
+msgid "Tunnel thrusters across the bow and the stern, driven off the engines: the ship moves sideways and turns on the spot. Without them it cannot move sideways."
+msgstr "Propulseurs en tunnel à travers la proue et la poupe, entraînés par les moteurs : le navire se déplace latéralement et tourne sur place. Sans eux, il ne peut pas se déplacer latéralement."
+
+msgid "High-performance side thrusters"
+msgstr "Propulseurs transversaux haute performance"
+
+msgid "Share of engine power"
+msgstr "Part de la puissance moteur"
+
+msgid "Bigger motors on the same tunnels, driven harder off the engines: half as much push again, so the ship moves sideways and turns on the spot faster."
+msgstr "Des moteurs plus gros dans les mêmes tunnels, entraînés plus fort par les moteurs : moitié plus de poussée, le navire se déplace latéralement et tourne sur place plus vite."

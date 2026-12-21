@@ -6,134 +6,159 @@ namespace MadBeep;
 public sealed partial class MadBeepMod
 {
     /// <summary>
-    /// The Dugong, a carrier barge loosely after the first aircraft carriers: a 12 by 40 m steel pontoon (its physics box 120 by 32 by 400),
-    /// floating 1.6 m deep, with a plank deck at y 16 carried over it on a lattice; slow. Five fenced gun pockets hang off each side of the
-    /// deck, a turret node in each facing out and one at each bow corner facing ahead; the helmsman sits alone in the wheelhouse on a tall
-    /// tower at the stern (a body box), a stack up each of its back corners. A 9 by 14 m ramp across the bow is stowed under the deck behind
-    /// a gate: it slides out and tilts down to the shore the barge has run onto, or to 1 m under the water afloat
-    /// (art/build_dugong.py makes the meshes). No lamps yet; navigation lights (sidelights, masthead and stern lights). A 586.7 t hull, what
-    /// its pontoon displaces at its draft, that needs an engine and a screw (<see cref="DugongSlots"/>: its two stock V12 diesels and its screw make it 592 t, 1400 kW,
-    /// about 22 km/h).
+    /// The Dugong, the Cetus' smaller sister: a riveted steel barge after the game's barge wrecks, 14 by 40 m (its physics box 140 by 32 by
+    /// 400), floating 1.6 m deep, a raised rim round a flat well deck for people and vehicles, a 1 m higher aft deck reached by a slope either
+    /// side carrying a plain two-storey wheelhouse (a captain who steers, a navigator and a lookout), a short mast amidships with the masthead
+    /// light and two floodlights, ten turret mounts on the decks. A 9 by 14 m ramp across the square bow is stowed under the deck behind a gate:
+    /// it slides out and tilts down to the shore the barge has run onto, or to 1 m under the water afloat (art/build_dugong.py makes the
+    /// meshes). Four tanks built into the bottom of the hull, port and starboard amidships and aft, between the ramp's stowage and the
+    /// engine room: 45,000 l, a week of its stock engine at full power; no tank or armour slots. Its hull displaces
+    /// 701.1 t at its draft, with its stock V16 diesel (<see cref="DugongSlots"/>: 900 kW), its screw, its side thrusters, its fuel and its
+    /// design load.
     /// </summary>
     static VehicleDefinition Dugong(string id, string name) => new(id)
     {
         Name = name,
         Medium = VehicleMedium.Water,
-        Size = new Vector3(120, 32, 400),
-        Mass = 586660,
+        Size = new Vector3(140, 32, 400),
+        // The displacement at the draft without the stock engine, screw and thrusters (3,100 kg), the fuel (36,000) and the design load.
+        Mass = 654000,
         // A crew and a few vehicles; a full deck sits it deeper.
         DesignLoad = 8000,
-        Health = 6000,
-        CentreOfMass = new Vector3(0, -10, 0),
+        Health = 7000,
+        CentreOfMass = new Vector3(0, -8, 0),
         Power = VehiclePower.Engine(0),
-        FuelUse = HullFuelUse,
-        // A long pontoon pushed through the water: two V12 diesels make about 22 km/h, under its hull speed.
+        FuelCapacity = Litres(DugongTanks),
+        BuiltInTanks = DugongTanks,
+        // A blunt box pushed through the water: its stock V16 diesel makes about 18 km/h, both bays filled about 22, under its hull
+        // speed.
         Hull = new WaterHull
         {
             Draft = 16, SideDrag = 30, TurnRate = 0.15f, Beaches = true, Class = HullClass.Carrier, ScrewDiameter = 20,
-            Form = new HullForm { Deadrise = 0, Entrance = 0, BowRise = 0.3f, Transom = 1 },
+            // The rim is its reserve of buoyancy, 1 m over the well deck and the aft deck.
+            Form = new HullForm { Deadrise = 0, Entrance = 0, BowRise = 0.3f, Transom = 1, Sheer = [new(-200, 36), new(-130, 36), new(-70, 26), new(200, 26)] },
         },
         // Engine off it drifts on for a long way.
         Braking = 0.5f,
-        Parts = [new VehiclePart("madbeep_dugong_body.mesh")],
-        Boxes = [new BodyBox(new Vector3(0, 38, -185), new Vector3(30, 44, 26))],
-        // A 14 m plate stowed under the planks (its hinge 0.8 under them), sliding out of the bow and tilting down: about 13 degrees to a bed
-        // level with its bottom. The gate closes the bow while it is stowed, as high as the rails.
+        // The rudder behind the screw turns on its stock (art/build_dugong.py's RUDDER), its gear a barge's, slow.
+        Parts = [new VehiclePart("madbeep_dugong_body.mesh"), Rudder("madbeep_dugong_rudder.mesh", new Vector3(0, -10, -196.9f), 6)],
+        // The wheelhouse on the aft deck and the mast's foot amidships.
+        Boxes = [new BodyBox(new Vector3(0, 46, -172), new Vector3(60, 40, 44)), new BodyBox(new Vector3(0, 30, 0), new Vector3(24, 28, 10))],
+        // A 14 m plate stowed under the deck (its hinge 0.8 under it), sliding out of the bow and tilting down: about 13 degrees to a bed
+        // level with its bottom. The gate closes the bow while it is stowed, about as high as the rim.
         Ramp = new RampDefinition(new Vector3(0, 15.2f, 200), 90, 140)
         {
-            Slides = true, AtFront = true, Lowered = 0.45f, Seconds = 10, Mesh = "madbeep_dugong_ramp.mesh",
+            Side = RampSide.Front, Slides = true, Lowered = 0.45f, Seconds = 10, Mesh = "madbeep_dugong_ramp.mesh",
             Gate = new RampGate(11.8f) { Sink = 16, Mesh = "madbeep_dugong_gate.mesh" },
         },
-        Deck = new DeckDefinition(new Vector2(-54, -196), new Vector2(54, 196), 16) { Pockets = DugongPockets() },
+        // The well deck from the bow to the aft deck's front; the aft deck over the stern; a slope up to it along either side, between the
+        // rim and a rail (art/build_dugong.py).
+        Deck = new DeckDefinition(new Vector2(-66, -130), new Vector2(66, 200), 16)
+        {
+            Levels =
+            [
+                new DeckLevel(new Vector2(-66, -196), new Vector2(66, -130), 26, 26),
+                new DeckLevel(new Vector2(36, -130), new Vector2(66, -70), 26, 16),
+                new DeckLevel(new Vector2(-66, -130), new Vector2(-36, -70), 26, 16),
+            ],
+        },
         Mounts = DugongMounts(),
         // A big ship's horn: one very low note, heard far.
         Horn = new HornDefinition { Pitch = 85, Interval = 1, Harmonics = 18, VolumeDb = 7, Reach = 5000 },
-        // The stacks up the tower's back corners, up and back (art/build_dugong.py): a ship's thick smoke.
-        Exhausts = Pair(12, 72, -198.6f, new Vector3(0, 1, -0.3f), 4),
-        // The engine's house under the tower, at the deck's stern edge.
-        WreckFire = new Vector3(0, 17, -168),
+        // The stacks up the wheelhouse's back corners, up and back (art/build_dugong.py): a ship's thick smoke.
+        Exhausts = Pair(26, 84, -195.2f, new Vector3(0, 1, -0.3f), 4),
+        // The engine room under the aft deck.
+        WreckFire = new Vector3(0, 27, -170),
         WreckFireSize = 45,
-        // The helmsman's chair in the wheelhouse (its floor at y 40, the chair's middle at z -183.5); he gets out onto the deck before the
-        // tower's door.
-        // A sidelight on each fore corner of the wheelhouse's gallery rail, the masthead light on the roof's finial, the stern light on the
-        // deck behind the tower (art/build_dugong.py). At 40 m one masthead light is all it carries.
-        NavigationLights = ShipLights(new Vector3(19.6f, 50, -167.4f), new Vector3(0, 73, -183.5f), new Vector3(0, 19, -199.2f)),
-        Seats = [new SeatDefinition(new Vector3(0, 40, -185)) { Clip = Poses.Sit, Name = "Helmsman", Driver = true, Side = -1, Exit = new Vector3(0, 16, -160) }],
+        // Two floodlights under the mast's yard lighting the deck fore and aft, and a lamp on each of the bow's corners lighting the ramp.
+        Lights =
+        [
+            new VehicleLight(new Vector3(0, 112, 3.5f), new Vector3(0, -0.8f, 1)) { Radius = 500, Draw = LampDraw },
+            new VehicleLight(new Vector3(0, 112, -3.5f), new Vector3(0, -0.8f, -1)) { Radius = 500, Draw = LampDraw },
+            new VehicleLight(new Vector3(52, 31, 199.5f), new Vector3(-0.3f, -0.5f, 1)) { Draw = LampDraw },
+            new VehicleLight(new Vector3(-52, 31, 199.5f), new Vector3(0.3f, -0.5f, 1)) { Draw = LampDraw },
+        ],
+        // A sidelight on a bracket at each fore corner of the bridge, the masthead light on the mast's yard, the stern light on the rim
+        // (art/build_dugong.py).
+        NavigationLights = ShipLights(new Vector3(32, 54, -152), new Vector3(0, 118, 0), new Vector3(0, 38.5f, -199.4f)),
+        // The bridge, its floor at y 46: the captain at the wheel, a little behind him the navigator at the chart table to starboard (-x) and
+        // the lookout to port; they get out onto the aft deck before the wheelhouse. Only the captain is needed to steer.
+        Seats =
+        [
+            new SeatDefinition(new Vector3(0, 46, -160)) { Clip = Poses.Drive, Name = "Captain", Driver = true, Exit = new Vector3(0, 26, -140) },
+            new SeatDefinition(new Vector3(-14, 46, -166)) { Clip = Poses.Sit, Name = "Navigator", Exit = new Vector3(-14, 26, -140) },
+            new SeatDefinition(new Vector3(14, 46, -166)) { Clip = Poses.Sit, Name = "Lookout", Exit = new Vector3(14, 26, -140) },
+        ],
         Slots = DugongSlots(),
     };
 
     /// <summary>
-    /// The Dugong's slots: two engines' places in the house under the tower (the heavy bay; it needs the first, and a new one
-    /// has both), its screw, and armour up to plates.
+    /// The Dugong's four built-in tanks, low in the hull at the bilges, a pair amidships behind the ramp's stowage and a pair aft beside
+    /// the engine room (12,500 and 10,000 l each).
+    /// </summary>
+    static BuiltInTank[] DugongTanks => BuiltIn(45000,
+        (TankStation.Midship, new BuiltInTank("Midship port", 0, new Vector3(45, -8, -20))),
+        (TankStation.Midship, new BuiltInTank("Midship stbd", 0, new Vector3(-45, -8, -20))),
+        (TankStation.Aft, new BuiltInTank("Aft port", 0, new Vector3(45, -8, -100))),
+        (TankStation.Aft, new BuiltInTank("Aft stbd", 0, new Vector3(-45, -8, -100))));
+
+    /// <summary>
+    /// The Dugong's slots: two engines' places in the engine room under the aft deck, starboard (-x) and port (the heavy bay; it needs the
+    /// starboard one, and a new one has one V16 diesel there, the port one left for an upgrade), its screw and its side thrusters (a new
+    /// one has them).
     /// </summary>
     static SlotDefinition[] DugongSlots() =>
     [
-        Components.EngineBay("engine", "Engine", EngineTier.Heavy) with
+        Components.EngineBay("engine", "Stbd engine", EngineTier.Heavy) with
         {
-            Required = true, Stock = Components.V12Diesel,
-            Mount = new Vector3(-20, 17, -168), Point = OnTop("dugong", -25, -150), Box = Beside("dugong", -1, -160.3f), Draws = false,
+            Required = true, Stock = Components.V16Diesel,
+            Mount = new Vector3(-20, 10, -168), Point = OnTop("dugong", -20, -168), Box = Beside("dugong", -1, -168), Draws = false,
             Fit = (d, _) => Voiced(d, 7, 3500),
         },
-        Components.EngineBay("engine2", "Second engine", EngineTier.Heavy) with
+        Components.EngineBay("engine2", "Port engine", EngineTier.Heavy) with
         {
-            Stock = Components.V12Diesel,
-            Mount = new Vector3(20, 17, -168), Point = OnTop("dugong", 25, -150), Box = Beside("dugong", 1, -138), Draws = false,
+            Mount = new Vector3(20, 10, -168), Point = OnTop("dugong", 20, -168), Box = Beside("dugong", 1, -138), Draws = false,
         },
         new SlotDefinition("screw")
         {
             Name = "Propeller", Kind = Components.Propeller, Width = 8, Height = 8, Required = true, Stock = Components.LargeStockScrew,
-            Mount = new Vector3(0, -12, -200), Point = OnTop("dugong", 0, -200), Box = Beside("dugong", 1, -200), Draws = false,
+            // The screw's hub on the shaft's end (art/build_dugong.py's SCREW), the item drawn there turning.
+            Mount = new Vector3(0, -11.5f, -191), Point = OnTop("dugong", 0, -191), Box = Beside("dugong", 1, -200), Adapt = Screwed(5),
         },
-        // In the pontoon, either side fore and aft.
-        .. Tanked(EngineTier.Heavy, (new Vector3(-30, -6, 50), OnTop("dugong", -30, 50), Beside("dugong", -1, 55)),
-            (new Vector3(30, -6, 50), OnTop("dugong", 30, 50), Beside("dugong", 1, 50)),
-            (new Vector3(-30, -6, -100), OnTop("dugong", -30, -100), Beside("dugong", -1, -85)),
-            (new Vector3(30, -6, -100), OnTop("dugong", 30, -100), Beside("dugong", 1, -77))),
-        Armoured("dugong", OnTop("dugong", 0, 0), Beside("dugong", -1, -10.3f), 6000, 15000),
-    ];
-
-    static readonly float[] DugongPocketZ = [-150, -90, -30, 30, 90];
-
-    /// <summary>
-    /// A pocket off each side of the Dugong's deck at each of <see cref="DugongPocketZ"/>: from the deck's side out to x 70, 15 either way.
-    /// </summary>
-    static DeckArea[] DugongPockets() =>
-    [
-        .. DugongPocketZ.SelectMany(z => new[]
-        {
-            new DeckArea(new Vector2(54, z - 15), new Vector2(70, z + 15)),
-            new DeckArea(new Vector2(-70, z - 15), new Vector2(-54, z + 15)),
-        }),
+        Thrustered(new Vector3(0, -4, 170), OnTop("dugong", 0, 170), Beside("dugong", -1, 170), true),
     ];
 
     /// <summary>
-    /// The Dugong's turret nodes: one in each pocket at x +-64 facing out, and one at each bow corner beside the ramp facing ahead.
+    /// The Dugong's turret nodes: one at each of the bow's corners beside the ramp facing ahead, three down each side of the well deck facing
+    /// out, one at each of the aft deck's back corners facing out astern.
     /// </summary>
     static VehicleMount[] DugongMounts() =>
     [
-        .. DugongPocketZ.SelectMany(z => new[]
+        new VehicleMount(new Vector3(58, 16, 175), 0),
+        new VehicleMount(new Vector3(-58, 16, 175), 0),
+        .. new float[] { 100, 20, -60 }.SelectMany(z => new[]
         {
-            new VehicleMount(new Vector3(64, 16, z), MathF.PI / 2),
-            new VehicleMount(new Vector3(-64, 16, z), -MathF.PI / 2),
+            new VehicleMount(new Vector3(60, 16, z), MathF.PI / 2),
+            new VehicleMount(new Vector3(-60, 16, z), -MathF.PI / 2),
         }),
-        new VehicleMount(new Vector3(50, 16, 188), 0),
-        new VehicleMount(new Vector3(-50, 16, 188), 0),
+        new VehicleMount(new Vector3(50, 26, -185), 3 * MathF.PI / 4),
+        new VehicleMount(new Vector3(-50, 26, -185), -3 * MathF.PI / 4),
     ];
 
     /// <summary>
-    /// The Dugong's templates: two V16 diesels for the upgraded fit, two V20 diesels fully tuned on the fast propeller for the top one.
+    /// The Dugong's templates: both bays filled with V16 diesels lightly tuned for the upgraded fit, two V20 diesels fully tuned on the
+    /// fast propeller with high-performance side thrusters for the top one.
     /// </summary>
     static VehicleTemplate[] DugongTemplates(VehicleDefinition dugong) =>
     [
         Template(dugong, Upgraded,
         [
             .. Engine("engine", Components.V16Diesel, LightTune(EngineTier.Heavy)), .. Engine("engine2", Components.V16Diesel, LightTune(EngineTier.Heavy)),
-            .. Tanks(dugong, false), ("armour", Components.ScrapPlates),
         ]),
         Template(dugong, Max,
         [
             .. Engine("engine", Components.V20Diesel, FullTune(EngineTier.Heavy)), .. Engine("engine2", Components.V20Diesel, FullTune(EngineTier.Heavy)),
-            ("screw", Components.LargeFastScrew), .. Tanks(dugong, true), ("armour", Components.ArmourPlates),
+            ("screw", Components.LargeFastScrew), ("thrusters", Components.HighPerformanceThrusters),
         ]),
     ];
 }

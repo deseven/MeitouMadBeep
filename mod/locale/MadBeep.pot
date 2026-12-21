@@ -146,10 +146,16 @@ msgstr ""
 msgid "Cabin 5 right"
 msgstr ""
 
+msgid "Captain"
+msgstr ""
+
 msgid "Cargo bay"
 msgstr ""
 
 msgid "Cart"
+msgstr ""
+
+msgid "Cetus"
 msgstr ""
 
 msgid "Cicada"
@@ -284,6 +290,9 @@ msgstr ""
 msgid "Firefly: components"
 msgstr ""
 
+msgid "First mate"
+msgstr ""
+
 msgid "Flat twin"
 msgstr ""
 
@@ -309,6 +318,9 @@ msgid "Four legs under the body, pacing by sides"
 msgstr ""
 
 msgid "Pitched for"
+msgstr ""
+
+msgid "Port ramp"
 msgstr ""
 
 msgid "Screw diameter"
@@ -543,6 +555,9 @@ msgid "Light supercharger"
 msgstr ""
 
 msgid "Light turbo"
+msgstr ""
+
+msgid "Lookout"
 msgstr ""
 
 msgid "Longer travel for rough ground: the vehicle rides higher and keeps its wheels down."
@@ -797,7 +812,34 @@ msgstr ""
 msgid "Second engine"
 msgstr ""
 
+msgid "Fwd port engine"
+msgstr ""
+
+msgid "Fwd stbd engine"
+msgstr ""
+
+msgid "Aft port engine"
+msgstr ""
+
+msgid "Aft stbd engine"
+msgstr ""
+
+msgid "Port propeller"
+msgstr ""
+
+msgid "Stbd propeller"
+msgstr ""
+
+msgid "Port engine"
+msgstr ""
+
+msgid "Stbd engine"
+msgstr ""
+
 msgid "Side"
+msgstr ""
+
+msgid "Signalman"
 msgstr ""
 
 msgid "Six"
@@ -825,6 +867,9 @@ msgid "Small track units"
 msgstr ""
 
 msgid "Small tug propeller"
+msgstr ""
+
+msgid "Starboard ramp"
 msgstr ""
 
 msgid "Steadiness under blows"
@@ -1061,10 +1106,28 @@ msgstr ""
 msgid "Fuel tank 2"
 msgstr ""
 
-msgid "Fuel tank 3"
+msgid "Forward port"
 msgstr ""
 
-msgid "Fuel tank 4"
+msgid "Forward stbd"
+msgstr ""
+
+msgid "Midship port"
+msgstr ""
+
+msgid "Midship stbd"
+msgstr ""
+
+msgid "Aft port"
+msgstr ""
+
+msgid "Aft stbd"
+msgstr ""
+
+msgid "Main tank"
+msgstr ""
+
+msgid "Reserve tank"
 msgstr ""
 
 msgid "Fuel tanks: light"
@@ -1115,7 +1178,7 @@ msgstr ""
 msgid "Jets and timing set for a lean mixture: much less fuel, a little less power. An engine takes one."
 msgstr ""
 
-msgid "A tank on the bed that carries 2,000 l of fuel: workers draw from it to refuel other vehicles and pour spare fuel back into it."
+msgid "A tank on the bed that carries 4,000 l of fuel: workers draw from it to refuel other vehicles and pour spare fuel back into it."
 msgstr ""
 
 msgid "Inner gun"
@@ -1176,4 +1239,25 @@ msgid "Rocket crate [80mm]"
 msgstr ""
 
 msgid "A long wooden crate of ten short-range 80mm rockets in racks, scavenged and refilled by hand: too heavy to carry far. Kept in a vehicle's ammo store, its rocket launcher loads one a tube."
+msgstr ""
+
+msgid "Side thrusters"
+msgstr ""
+
+msgid "Thrusters"
+msgstr ""
+
+msgid "Moves sideways"
+msgstr ""
+
+msgid "Tunnel thrusters across the bow and the stern, driven off the engines: the ship moves sideways and turns on the spot. Without them it cannot move sideways."
+msgstr ""
+
+msgid "High-performance side thrusters"
+msgstr ""
+
+msgid "Share of engine power"
+msgstr ""
+
+msgid "Bigger motors on the same tunnels, driven harder off the engines: half as much push again, so the ship moves sideways and turns on the spot faster."
 msgstr ""

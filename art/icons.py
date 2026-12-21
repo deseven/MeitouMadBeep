@@ -95,6 +95,8 @@ COMPONENT_ICONS = {
     "madbeep-propeller-large-stock": (8, 8, ["madbeep_propeller_large_stock.mesh"]),
     "madbeep-propeller-large-fast": (8, 8, ["madbeep_propeller_large_fast.mesh"]),
     "madbeep-propeller-large-tug": (8, 8, ["madbeep_propeller_large_tug.mesh"]),
+    "madbeep-thrusters": (8, 6, ["madbeep_thruster.mesh"]),
+    "madbeep-thrusters-hp": (8, 6, ["madbeep_thruster_hp.mesh"]),
     "madbeep-rotor-scrap": (8, 2, ["madbeep_fly_rotor.mesh"]),
     "madbeep-rotor-long": (8, 2, ["madbeep_fly_rotor_long.mesh"]),
     "madbeep-rotor-broad-scrap": (12, 2, ["madbeep_firefly_rotor.mesh"]),
@@ -144,6 +146,7 @@ COMPONENT_VIEWS.update({f"madbeep-propeller-{s}{t}": ((20, 62, 0),) for s in (""
 COMPONENT_VIEWS.update({f"madbeep-armour-{t}": ((35, 45, 0),) for t in ("scrap", "plates", "heavy")})
 # The AWD kit from the shafts' side, well above, so the case doesn't hide them.
 COMPONENT_VIEWS["madbeep-drive-transfer"] = ((70, 45, 0),)
+COMPONENT_VIEWS["madbeep-thrusters"] = COMPONENT_VIEWS["madbeep-thrusters-hp"] = ((150, 22, 0),)
 
 # The game's own turrets offered as items (src/MadBeep/Components/Turrets.cs), which have no model of their own: their footprint, the game's
 # mesh of the gun (the item's) and its diffuse texture, which build_stock_turrets.py draws them from. Only the picture goes into the mod.

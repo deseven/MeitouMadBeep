@@ -5,19 +5,22 @@ namespace MadBeep;
 /// <summary>
 /// The fuel tanks of the vehicles with an engine (the framework's <see cref="ComponentDefinition.Fuel"/>): three sizes (light, medium,
 /// heavy, by the engine tiers' names) of three types each, the stock tank, an enlarged one and a long-range one, each holding more and
-/// weighing more than the one before. A tank bay is of one size and takes the smaller sizes too; how many a vehicle has and of which
-/// size is its chassis'. A tank isn't drawn on the vehicle: its mesh is the loose item's, and the blast that destroys the vehicle throws it.
+/// weighing more than the one before. A tank bay is of one size and takes the smaller sizes too; how many a vehicle has, of which
+/// size and how many come stocked is its chassis'. The sizes hold what real vehicles of their kind ran on for their hours at the engines'
+/// full burn (<see cref="Burned"/>): a light car's or a motorcycle's 60 l (a jeep carried 57), a truck's or a helicopter's 250, a land
+/// barge's, a walker's or a small ship's 2,000. A tank isn't drawn on the vehicle: its mesh is the loose item's, and the blast that destroys the vehicle throws it.
 /// </summary>
 static partial class Components
 {
     /// <summary>
-    /// A tank's litres and weight (kg) by size (light, medium, heavy), and its value at the light size.
+    /// A tank's litres and weight (kg) by size (light, medium, heavy), and its value at the light size: the enlarged one holds about a
+    /// third more than the stock one, the long-range one half again.
     /// </summary>
     static readonly Dictionary<string, (float[] Litres, float[] Kg, int Value)> TankFigures = new()
     {
-        [StockTank] = ([30, 100, 500], [8, 25, 110], 300),
-        [EnlargedTank] = ([40, 130, 650], [12, 38, 170], 700),
-        [LongRangeTank] = ([45, 150, 750], [16, 50, 230], 1200),
+        [StockTank] = ([60, 250, 2000], [13, 46, 280], 300),
+        [EnlargedTank] = ([80, 325, 2600], [19, 70, 430], 700),
+        [LongRangeTank] = ([90, 375, 3000], [25, 92, 580], 1200),
     };
 
     public static readonly ComponentDefinition
@@ -55,20 +58,21 @@ static partial class Components
     /// <summary>
     /// The names of a vehicle's tank bays, in their order (the first is the required one).
     /// </summary>
-    static readonly string[] TankBayNames = ["Fuel tank", "Fuel tank 2", "Fuel tank 3", "Fuel tank 4"];
+    static readonly string[] TankBayNames = ["Fuel tank", "Fuel tank 2"];
 
     /// <summary>
-    /// A vehicle's tank bays: <paramref name="count"/> of <paramref name="size"/>, each with the stock tank of its size and taking
-    /// the smaller sizes too, the first required. A tank isn't drawn on the vehicle. The caller gives each its mount and places.
+    /// A vehicle's tank bays: <paramref name="count"/> of <paramref name="size"/>, taking the smaller sizes too, the first required, the
+    /// first <paramref name="stocked"/> (all by default) with their size's stock tank, the rest empty. A tank isn't drawn on the vehicle. The caller gives each its mount and places.
     /// </summary>
-    public static SlotDefinition[] TankBays(EngineTier size, int count) =>
+    public static SlotDefinition[] TankBays(EngineTier size, int count, int? stocked = null) =>
     [
         .. TankBayNames.Take(count).Select((name, i) =>
         {
             var (width, height) = TankSize(size);
             return new SlotDefinition(i == 0 ? "tank" : $"tank{i + 1}")
             {
-                Name = name, Kind = TankKind, Width = width, Height = height, Required = i == 0, Stock = StockTankOf(size), Draws = false,
+                Name = name, Kind = TankKind, Width = width, Height = height, Required = i == 0,
+                Stock = i < (stocked ?? count) ? StockTankOf(size) : null, Draws = false,
                 Smaller = [.. Enum.GetValues<EngineTier>().Where(t => t < size).Select(TankSize)],
             };
         }),

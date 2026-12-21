@@ -16,7 +16,7 @@ public sealed partial class MadBeepMod
     {
         Name = name,
         Size = new Vector3(19, 8, 48),
-        Mass = 905,
+        Mass = 884,
         DesignLoad = OneRider,
         Health = 900,
         // The engine's weight up front.

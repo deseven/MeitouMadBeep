@@ -17,7 +17,7 @@ public sealed partial class MadBeepMod
     {
         Name = name,
         Size = new Vector3(15, 6, 24),
-        Mass = 337,
+        Mass = 332,
         DesignLoad = OneRider,
         Health = 400,
         CentreOfMass = new Vector3(0, -2, 0),

@@ -34,6 +34,7 @@ public sealed partial class MadBeepMod
             CodId => CodTemplates(vehicle),
             DogfishId => DogfishTemplates(vehicle),
             DugongId => DugongTemplates(vehicle),
+            CetusId => CetusTemplates(vehicle),
             FlyId => FlyTemplates(vehicle),
             FireflyId => FireflyTemplates(vehicle),
             CicadaId => CicadaTemplates(vehicle),
@@ -86,12 +87,13 @@ public sealed partial class MadBeepMod
     };
 
     /// <summary>
-    /// Every tank bay of <paramref name="vehicle"/> with its own size's enlarged tank, or long-range one (<paramref name="longRange"/>).
+    /// Every stocked tank bay of <paramref name="vehicle"/> with its stock tank's size's enlarged tank, or long-range one
+    /// (<paramref name="longRange"/>); the bays a new one has empty stay so.
     /// </summary>
     static IEnumerable<(string, ComponentDefinition?)> Tanks(VehicleDefinition vehicle, bool longRange) =>
-        vehicle.Slots.Where(s => s.Kind == Components.TankKind).Select(s =>
+        vehicle.Slots.Where(s => s.Kind == Components.TankKind && s.Stock is not null).Select(s =>
         {
-            var size = Enum.GetValues<EngineTier>().First(t => Components.TankSize(t) == (s.Width, s.Height));
+            var size = Components.TankTier(s.Stock!);
             return (s.Id, (ComponentDefinition?)((size, longRange) switch
             {
                 (EngineTier.Light, false) => Components.LightEnlargedTank,

@@ -6,9 +6,9 @@ namespace MadBeep;
 public sealed partial class MadBeepMod
 {
     /// <summary>
-    /// The Pelican, a landing craft after the D-day LCVP: a 4.4 by 13 m flat-bottomed hull (its physics box 44 by 14 by 130), 12 t, floating
-    /// 0.9 m deep; an 11 t hull that needs an engine and a screw (<see cref="PelicanSlots"/>: its stock V6 diesel and screw make it
-    /// 11.8 t, 110 kW, about 15 km/h; a second engine fits beside the first); a well deck at y 7 between high sides, the coxswain's open armoured station across the stern under an awning (a body box),
+    /// The Pelican, a landing craft after the D-day LCVP: a 4.4 by 13 m flat-bottomed hull (its physics box 44 by 14 by 130), 12.8 t laden, floating
+    /// 0.9 m deep; a 9.6 t hull that needs an engine and a screw (<see cref="PelicanSlots"/>: its stock V6 diesel, screw and 2,000 l tank make it
+    /// 10.6 t, 12.2 t with the tank full, 110 kW, about 15 km/h; a second engine fits beside the first); a well deck at y 7 between high sides, the coxswain's open armoured station across the stern under an awning (a body box),
     /// a lamp on each bow post and a 3 by 2.2 m bow ramp, lowered at the shore or in the water (to 1 m under it, for swimmers); it runs onto
     /// the beach and stops there (art/build_pelican.py makes the meshes).
     /// </summary>
@@ -17,13 +17,12 @@ public sealed partial class MadBeepMod
         Name = name,
         Medium = VehicleMedium.Water,
         Size = new Vector3(44, 14, 130),
-        Mass = 10970,
+        Mass = 9600,
         // The coxswain and a few aboard; a full well deck sits it deeper.
         DesignLoad = 600,
         Health = 2000,
         CentreOfMass = new Vector3(0, -4, 0),
         Power = VehiclePower.Engine(0),
-        FuelUse = HullFuelUse,
         // A blunt box of a hull: the V6 diesel pushes it to about 15 km/h, nearly its hull speed.
         Hull = new WaterHull
         {
@@ -32,7 +31,8 @@ public sealed partial class MadBeepMod
         },
         // The least it brakes with, engine off (it drifts down); under power its screw astern does more.
         Braking = 2,
-        Parts = [new VehiclePart("madbeep_pelican_body.mesh")],
+        // The rudder behind the screw turns on its stock up the stern (art/build_pelican.py's RUDDER).
+        Parts = [new VehiclePart("madbeep_pelican_body.mesh"), Rudder("madbeep_pelican_rudder.mesh", new Vector3(0, -6.4f, -64.8f), 20)],
         Boxes = [new BodyBox(new Vector3(0, 17, -55), new Vector3(40, 20, 16))],
         // The engine's hatch in the station.
         WreckFire = new Vector3(13, 16, -55),
@@ -73,9 +73,10 @@ public sealed partial class MadBeepMod
         new SlotDefinition("screw")
         {
             Name = "Propeller", Kind = Components.Propeller, Width = 8, Height = 8, Required = true, Stock = Components.LargeStockScrew,
-            Mount = new Vector3(0, -6, -64), Point = OnTop("pelican", 0, -62), Box = Beside("pelican", 1, -69.1f), Draws = false,
+            // The screw's hub on the shaft's end (art/build_pelican.py's SCREW), the item drawn there turning.
+            Mount = new Vector3(0, -8.7f, -63), Point = OnTop("pelican", 0, -62), Box = Beside("pelican", 1, -69.1f), Adapt = Screwed(2.3f),
         },
-        // Under the well deck ahead of the station.
+        // Under the well deck ahead of the station: two and a half days of its stock engine at full power.
         .. Tanked(EngineTier.Heavy, (new Vector3(-8, 2, -35), OnTop("pelican", -8, -35), Beside("pelican", -1, -28))),
         Armoured("pelican", OnTop("pelican", 0, 0), Beside("pelican", -1, -3.3f), 600, 1500),
     ];

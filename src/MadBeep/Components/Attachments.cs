@@ -73,14 +73,15 @@ static partial class Components
         CargoBox = Kit(Carriage, "cargo", "Rickshaw cargo box", 8, 8, 40, 400, Chest, storage: new InventoryDefinition(12, 12));
 
     /// <summary>
-    /// A truck's bodies, 12 by 20 cells. The covered bed's storage is four grids; the fuel tank carries 2,000 l of fuel as cargo, giving and
-    /// taking fuel and any number of workers at it: the tanker the others are refuelled from, filled with spare fuel.
+    /// A truck's bodies, 12 by 20 cells. The covered bed's storage is four grids; the fuel tank carries 4,000 l of fuel as cargo (a hundred of the
+    /// game's fuel items, a 5 t truck's tanker), giving and taking fuel and any number of workers at it: the tanker the others are refuelled
+    /// from, filled with spare fuel.
     /// </summary>
     public static readonly ComponentDefinition
         CoveredBed = Kit(Body, "bed", "Mule covered bed", 12, 20, 1200, 3000, Materials, storage: new InventoryDefinition(20, 20) { Count = 4 }),
         PassengerBox = Kit(Body, "bus", "Mule passenger box", 12, 20, 1400, 4000, Materials, seats: 10, held: true),
         GunPlatform = Kit(Body, "guns", "Mule gun platform", 12, 20, 2200, 9000, Plating, turrets: 3, held: true),
-        MuleTanker = Kit(Body, "tanker", "Mule fuel tank", 12, 20, 300, 3500, "madbeep_mule_tanker_item.mesh") with
+        MuleTanker = Kit(Body, "tanker", "Mule fuel tank", 12, 20, 480, 3500, "madbeep_mule_tanker_item.mesh") with
         {
             FuelCargo = TankerLitres, FuelShared = true, FuelGives = true,
         };
@@ -88,7 +89,7 @@ static partial class Components
     /// <summary>
     /// The litres the Mule's fuel tank carries.
     /// </summary>
-    const float TankerLitres = 2000;
+    const float TankerLitres = 4000;
 
     /// <summary>
     /// A half-track's bodies, 12 by 16 cells.

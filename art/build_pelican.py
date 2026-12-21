@@ -7,7 +7,9 @@ for fenders, and a bow ramp (its own mesh, drawn turned about the hinge).
 
 Drawn with boatkit (the game's building textures tiled, ambient occlusion and grime in the vertex colours). Writes madbeep_pelican_body.mesh,
 madbeep_pelican_ramp.mesh, the armour's madbeep_pelican_armour_scrap.mesh and madbeep_pelican_armour_plates.mesh (armourkit's scrap and plates
-tiers) and madbeep_pelican.material.
+tiers), the rudder's madbeep_pelican_rudder.mesh (its origin on its stock, RUDDER) and madbeep_pelican.material. The screw is the fitted item's
+mesh (build_propellers.py), drawn turning on the shaft's end (SCREW); --preview also renders the rudder hard over each way and the screw
+(-helm-*).
 
 Geometry is in the game's vehicle space (units of 10 cm; x across, y up, z forward, origin at the physics box's middle): the hull box is 44 by
 14 by 130, floating 9 deep, so the water is at y 2; the deck at y 7 inside the sides, x +-19, z +-62; the station's box spans x -20..20,
@@ -20,7 +22,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from blendkit import (OUT_DIR, PICTURE, PREVIEW, B, bake_vertex_ao, box, cylinder, export_tiled, hull, join, picture, placed, reset, torus, tube,
                       write_tiled_materials)
-from boatkit import fender, headlamp, materials, propeller, render, render_setup, show_tints, views
+from boatkit import export_part, fender, fitted_screw, headlamp, materials, render, render_helm, render_setup, show_tints, taken, views
 import armourkit as ak  # noqa: E402
 
 HALF_X, HALF_Z, DECK, BOTTOM, WATER = 22.0, 65.0, 7.0, -7.0, 2.0
@@ -35,6 +37,9 @@ LAMP = (20.5, 29.0, 64.4)
 RIB_OUT, FENDERS = HALF_X + 0.6, (-36.0, 4.0, 40.0)
 # The stack's end at the station's right back corner, pointing up and back (0, 1, -0.6): MadBeepMod's outlet.
 EXHAUST_END = (16.0, 38.0, -62.4)
+# The screw's hub and its blades' length (the stock large one's: MadBeepMod's screw slot), and the rudder's stock a quarter of its chord behind
+# its leading edge, at the blade's top (MadBeepMod's rudder part turns about it).
+SCREW, SCREW_RADIUS, RUDDER = (0.0, BOTTOM - 1.7, -HALF_Z + 2.0), 2.3, (0.0, BOTTOM + 0.6, -HALF_Z + 0.2)
 
 
 def build_hull(m):
@@ -50,9 +55,13 @@ def build_hull(m):
     for side in (-1, 1):
         add(tube(f"strake{side}", [(side * (HALF_X + 0.4), 3.5, -HALF_Z), (side * (HALF_X + 0.4), 3.5, HALF_Z - 7)], 0.7, m["steel"]))
         add(box(f"skeg{side}", (side * 8 - 0.6, BOTTOM - 2.5, -HALF_Z + 2), (side * 8 + 0.6, BOTTOM, -HALF_Z + 30), m["dark"], 0.2))
-    add(tube("shaft", [(0, BOTTOM + 0.5, -HALF_Z + 14), (0, BOTTOM - 1.6, -HALF_Z + 2.4)], 0.35, m["dark"]))
-    propeller(add, "screw", (0, BOTTOM - 1.7, -HALF_Z + 2.0), 2.3, m)
+    # The screw is the fitted item, drawn turning by MadBeepMod on the shaft's end; the rudder a part of its own turning on its stock, which
+    # goes up into the raked stern.
+    x, y, z = SCREW
+    add(tube("shaft", [(0, BOTTOM + 0.5, -HALF_Z + 14), (x, y + 0.1, z + 0.4)], 0.35, m["dark"]))
     add(box("rudder", (-0.25, BOTTOM - 4.2, -HALF_Z - 1.6), (0.25, BOTTOM + 0.6, -HALF_Z + 0.8), m["dark"], 0.1))
+    x, y, z = RUDDER
+    add(tube("rudder_stock", [(x, y - 0.4, z), (x, DECK, z)], 0.35, m["dark"]))
     return parts
 
 
@@ -201,13 +210,17 @@ def main():
     prefix = "MadBeepPelican"
     m = materials()
     m.update(ak.materials())
-    body = join("body", build_hull(m) + build_sides(m) + build_station(m))
+    parts = build_hull(m) + build_sides(m) + build_station(m)
+    rudder = join("rudder", taken(parts, "rudder"))
+    body = join("body", parts)
     ramp = join("ramp", build_ramp(m))
     armour = {tier: join(f"armour_{tier}", build_armour(m, tier)) for tier in ("scrap", "plates")}
     used = []
     for ob, name, dirt in ((body, "body", grime), (ramp, "ramp", None), *((ob, f"armour_{tier}", grime) for tier, ob in armour.items())):
         bake_vertex_ao(ob)
         used += export_tiled(ob, prefix, os.path.join(OUT_DIR, f"madbeep_pelican_{name}.mesh"), dirt)
+    bake_vertex_ao(rudder)
+    used += export_part(rudder, prefix, os.path.join(OUT_DIR, "madbeep_pelican_rudder.mesh"), RUDDER, grime)
     write_tiled_materials(os.path.join(OUT_DIR, "madbeep_pelican.material"), prefix, used, OUT_DIR)
 
     if PICTURE:
@@ -226,6 +239,11 @@ def main():
             path = PREVIEW.replace(".png", label + ".png")
             render(cam, path, views(3.4), target=(0, 10, 0))
             render(cam, path, [("-station", (-30, 70, -20))], target=(0, 14, -55))
+        for ob in armour.values():
+            ob.hide_render = True
+        screw = fitted_screw("large-stock", SCREW, SCREW_RADIUS)
+        render_helm(cam, PREVIEW, [(rudder, rudder.matrix_world.copy(), RUDDER, None), (screw, screw.matrix_world.copy(), None, SCREW)],
+                    (28, -22, -100), (0, -8, -63))
 
 
 main()

@@ -147,10 +147,16 @@ msgstr "Kabine 5 links"
 msgid "Cabin 5 right"
 msgstr "Kabine 5 rechts"
 
+msgid "Captain"
+msgstr "Kapitän"
+
 msgid "Cargo bay"
 msgstr "Frachtraum"
 
 msgid "Cart"
+msgstr ""
+
+msgid "Cetus"
 msgstr ""
 
 msgid "Cicada"
@@ -285,6 +291,9 @@ msgstr "Firefly-Rotorblätter"
 msgid "Firefly: components"
 msgstr "Firefly: Teile"
 
+msgid "First mate"
+msgstr "Erster Offizier"
+
 msgid "Flat twin"
 msgstr ""
 
@@ -311,6 +320,9 @@ msgstr "Vier Beine unter dem Rumpf, Passgang seitenweise"
 
 msgid "Pitched for"
 msgstr "Ausgelegt für"
+
+msgid "Port ramp"
+msgstr "Backbordrampe"
 
 msgid "Screw diameter"
 msgstr "Schraubendurchmesser"
@@ -545,6 +557,9 @@ msgstr "Leichter Kompressor"
 
 msgid "Light turbo"
 msgstr "Leichter Turbolader"
+
+msgid "Lookout"
+msgstr "Ausguck"
 
 msgid "Longer travel for rough ground: the vehicle rides higher and keeps its wheels down."
 msgstr "Mehr Federweg für raues Gelände: Das Fahrzeug liegt höher und behält die Räder am Boden."
@@ -798,8 +813,35 @@ msgstr "Schrottplatten-Kit"
 msgid "Second engine"
 msgstr "Zweiter Motor"
 
+msgid "Fwd port engine"
+msgstr "Motor vorn Bb."
+
+msgid "Fwd stbd engine"
+msgstr "Motor vorn Stb."
+
+msgid "Aft port engine"
+msgstr "Motor hinten Bb."
+
+msgid "Aft stbd engine"
+msgstr "Motor hinten Stb."
+
+msgid "Port propeller"
+msgstr "Propeller Bb."
+
+msgid "Stbd propeller"
+msgstr "Propeller Stb."
+
+msgid "Port engine"
+msgstr "Motor Bb."
+
+msgid "Stbd engine"
+msgstr "Motor Stb."
+
 msgid "Side"
 msgstr "Seite"
+
+msgid "Signalman"
+msgstr "Signalgast"
 
 msgid "Six"
 msgstr ""
@@ -827,6 +869,9 @@ msgstr "Kleine Raupenlaufwerke"
 
 msgid "Small tug propeller"
 msgstr "Kleiner Schlepperpropeller"
+
+msgid "Starboard ramp"
+msgstr "Steuerbordrampe"
 
 msgid "Steadiness under blows"
 msgstr "Standfestigkeit bei Treffern"
@@ -1062,11 +1107,29 @@ msgstr "Kraftstofftank"
 msgid "Fuel tank 2"
 msgstr "Kraftstofftank 2"
 
-msgid "Fuel tank 3"
-msgstr "Kraftstofftank 3"
+msgid "Forward port"
+msgstr "Vorn Bb."
 
-msgid "Fuel tank 4"
-msgstr "Kraftstofftank 4"
+msgid "Forward stbd"
+msgstr "Vorn Stb."
+
+msgid "Midship port"
+msgstr "Mitte Bb."
+
+msgid "Midship stbd"
+msgstr "Mitte Stb."
+
+msgid "Aft port"
+msgstr "Achtern Bb."
+
+msgid "Aft stbd"
+msgstr "Achtern Stb."
+
+msgid "Main tank"
+msgstr "Haupttank"
+
+msgid "Reserve tank"
+msgstr "Reservetank"
 
 msgid "Fuel tanks: light"
 msgstr "Kraftstofftanks: leicht"
@@ -1116,8 +1179,8 @@ msgstr "Eine Einspritzung, die nichts verschwendet: dieselbe Leistung mit wenige
 msgid "Jets and timing set for a lean mixture: much less fuel, a little less power. An engine takes one."
 msgstr "Düsen und Zündzeitpunkt auf mageres Gemisch eingestellt: viel weniger Kraftstoff, etwas weniger Leistung. Ein Motor nimmt einen."
 
-msgid "A tank on the bed that carries 2,000 l of fuel: workers draw from it to refuel other vehicles and pour spare fuel back into it."
-msgstr "Ein Tank auf der Ladefläche mit 2.000 l Kraftstoff: Arbeiter zapfen daraus, um andere Fahrzeuge zu betanken, und füllen übrigen Kraftstoff wieder hinein."
+msgid "A tank on the bed that carries 4,000 l of fuel: workers draw from it to refuel other vehicles and pour spare fuel back into it."
+msgstr "Ein Tank auf der Ladefläche mit 4.000 l Kraftstoff: Arbeiter zapfen daraus, um andere Fahrzeuge zu betanken, und füllen übrigen Kraftstoff wieder hinein."
 
 msgid "Inner gun"
 msgstr "Innere Waffe"
@@ -1178,3 +1241,24 @@ msgstr "Raketenkiste [80mm]"
 
 msgid "A long wooden crate of ten short-range 80mm rockets in racks, scavenged and refilled by hand: too heavy to carry far. Kept in a vehicle's ammo store, its rocket launcher loads one a tube."
 msgstr "Eine lange Holzkiste mit zehn 80-mm-Kurzstreckenraketen in Gestellen, zusammengesucht und von Hand neu befüllt: zu schwer, um sie weit zu tragen. Im Munitionslager eines Fahrzeugs lädt sein Raketenwerfer eine pro Rohr."
+
+msgid "Side thrusters"
+msgstr "Querstrahlruder"
+
+msgid "Thrusters"
+msgstr "Querstrahlruder"
+
+msgid "Moves sideways"
+msgstr "Fährt seitwärts"
+
+msgid "Tunnel thrusters across the bow and the stern, driven off the engines: the ship moves sideways and turns on the spot. Without them it cannot move sideways."
+msgstr "Tunnelstrahlruder quer durch Bug und Heck, von den Motoren angetrieben: Das Schiff fährt seitwärts und dreht auf der Stelle. Ohne sie kann es nicht seitwärts fahren."
+
+msgid "High-performance side thrusters"
+msgstr "Hochleistungs-Querstrahlruder"
+
+msgid "Share of engine power"
+msgstr "Anteil der Motorleistung"
+
+msgid "Bigger motors on the same tunnels, driven harder off the engines: half as much push again, so the ship moves sideways and turns on the spot faster."
+msgstr "Größere Motoren in denselben Tunneln, stärker von den Motoren angetrieben: noch einmal halb so viel Schub, das Schiff fährt schneller seitwärts und dreht schneller auf der Stelle."
