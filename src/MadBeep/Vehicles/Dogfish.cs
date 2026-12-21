@@ -145,7 +145,7 @@ public sealed partial class MadBeepMod
             .. Tanked(EngineTier.Heavy, (new Vector3(-12, -4, -35), OnTop("dogfish", -12, -35), Beside("dogfish", -1, -55)),
                 (new Vector3(12, -4, -35), OnTop("dogfish", 12, -35), Beside("dogfish", 1, -25))),
             Armoured("dogfish", OnTop("dogfish", 0, 20), Beside("dogfish", 1, 14.5f), 2000, 5000),
-            Thrustered(new Vector3(0, -4, 88), OnTop("dogfish", 0, 88), Beside("dogfish", 1, 80), false),
+            Thrustered(Components.ThrusterSize.Medium, new Vector3(0, -4, 88), OnTop("dogfish", 0, 88), Beside("dogfish", 1, 80), false),
         ];
     }
 
@@ -161,7 +161,7 @@ public sealed partial class MadBeepMod
         Template(dogfish, Max,
         [
             .. Engine("engine", Components.V20Diesel, FullTune(EngineTier.Heavy)), ("screw", Components.LargeFastScrew), .. Tanks(dogfish, true),
-            ("armour", Components.ArmourPlates), ("thrusters", Components.HighPerformanceThrusters),
+            ("armour", Components.ArmourPlates), ("thrusters", Components.MediumHighPerformanceThrusters),
         ]),
         Template(dogfish, "transport", [.. DogfishUpgraded(dogfish), ("armour", Components.ArmourPlates), ("aft", Components.CrewCabin), ("fore", Components.DeckBenches)]),
         Template(dogfish, "cargo",

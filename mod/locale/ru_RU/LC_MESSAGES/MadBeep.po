@@ -1242,8 +1242,11 @@ msgstr "Ящик ракет [80мм]"
 msgid "A long wooden crate of ten short-range 80mm rockets in racks, scavenged and refilled by hand: too heavy to carry far. Kept in a vehicle's ammo store, its rocket launcher loads one a tube."
 msgstr "Длинный деревянный ящик с десятью 80-мм ракетами малой дальности на ложементах, собранными где придётся и снаряжёнными вручную: слишком тяжёл, чтобы нести его далеко. Если он лежит в боеукладке машины, её ракетная установка заряжает по одной в трубу."
 
-msgid "Side thrusters"
-msgstr "Подруливающие устройства"
+msgid "Medium side thrusters"
+msgstr "Подруливающие устройства (средние)"
+
+msgid "Large side thrusters"
+msgstr "Подруливающие устройства (большие)"
 
 msgid "Thrusters"
 msgstr "Подруливающие устройства"
@@ -1254,8 +1257,11 @@ msgstr "Движение лагом"
 msgid "Tunnel thrusters across the bow and the stern, driven off the engines: the ship moves sideways and turns on the spot. Without them it cannot move sideways."
 msgstr "Туннельные подруливающие устройства поперёк носа и кормы, с приводом от двигателей: судно движется лагом и разворачивается на месте. Без них оно не может двигаться лагом."
 
-msgid "High-performance side thrusters"
-msgstr "Мощные подруливающие устройства"
+msgid "High-performance medium side thrusters"
+msgstr "Мощные подруливающие устройства (средние)"
+
+msgid "High-performance large side thrusters"
+msgstr "Мощные подруливающие устройства (большие)"
 
 msgid "Share of engine power"
 msgstr "Доля мощности двигателей"

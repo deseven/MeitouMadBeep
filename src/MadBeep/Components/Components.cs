@@ -140,8 +140,8 @@ static partial class Components
         (LargeFastScrew, "A smaller propeller of coarse pitch: it pulls less from rest but keeps pushing at speed, so it is faster only with power to spare; the boat turns slower."),
         (TugScrew, "A big propeller of fine pitch: it pulls hard from rest and the boat turns faster, but its push runs out early, so a fast boat is slower on it."),
         (LargeTugScrew, "A big propeller of fine pitch: it pulls hard from rest and the boat turns faster, but its push runs out early, so a fast boat is slower on it."),
-        (SideThrusters, "Tunnel thrusters across the bow and the stern, driven off the engines: the ship moves sideways and turns on the spot. Without them it cannot move sideways."),
-        (HighPerformanceThrusters, "Bigger motors on the same tunnels, driven harder off the engines: half as much push again, so the ship moves sideways and turns on the spot faster."),
+        (MediumThrusters, ThrustersText), (LargeThrusters, ThrustersText),
+        (MediumHighPerformanceThrusters, HighPerformanceThrustersText), (LargeHighPerformanceThrusters, HighPerformanceThrustersText),
         (MountedCrossbow, "A heavy crossbow on a swivel. It needs no electricity."),
         (MountedCrossbowMk2, "A stronger crossbow on a swivel that shoots farther. It needs no electricity."),
         (HarpoonTurret, "A harpoon gun, easy to handle and quick to reload. It needs electricity."),
@@ -168,6 +168,9 @@ static partial class Components
     const string StandardText = "The gearbox a vehicle comes with: a fair pull and a top speed over what its stock engine makes.",
         LowText = "Low gears: a hard pull from rest and up hills, so a weak engine moves a heavy load, but a low top speed.",
         OverdriveText = "Tall gears for a high top speed, but a weak pull: it wants a strong engine, and on a weak one the vehicle does not move.";
+
+    const string ThrustersText = "Tunnel thrusters across the bow and the stern, driven off the engines: the ship moves sideways and turns on the spot. Without them it cannot move sideways.",
+        HighPerformanceThrustersText = "Bigger motors on the same tunnels, driven harder off the engines: half as much push again, so the ship moves sideways and turns on the spot faster.";
 
     const string StockTankText = "The fuel tank a vehicle comes with: a plain welded drum.",
         EnlargedTankText = "A longer tank strapped in place: more fuel for some more weight.",

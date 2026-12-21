@@ -22,8 +22,8 @@ public sealed partial class MadBeepMod
         Name = name,
         Medium = VehicleMedium.Water,
         Size = new Vector3(280, 55, 906),
-        // The displacement at the draft without the stock engines, screws and thrusters (6,600 kg), the fuel (93,600) and the design load.
-        Mass = 6046700,
+        // The displacement at the draft without the stock engines, screws and thrusters (7,400 kg), the fuel (93,600) and the design load.
+        Mass = 6045900,
         // A crew and a deck of vehicles and buildings.
         DesignLoad = 100000,
         Health = 25000,
@@ -188,7 +188,7 @@ public sealed partial class MadBeepMod
             AdaptBeside = (screw, installed) => Screwed(11, installed.ContainsKey("screw") ? 1 : 0)(screw),
             Fit = SecondScrew,
         },
-        Thrustered(new Vector3(0, -12, 400), OnTop("cetus", 0, 400), Beside("cetus", 1, 300), true),
+        Thrustered(Components.ThrusterSize.Large, new Vector3(0, -12, 400), OnTop("cetus", 0, 400), Beside("cetus", 1, 300), true),
     ];
 
     /// <summary>
@@ -244,7 +244,7 @@ public sealed partial class MadBeepMod
         [
             .. Engine("engine", Components.V20Diesel, FullTune(EngineTier.Heavy)), .. Engine("engine2", Components.V20Diesel, FullTune(EngineTier.Heavy)),
             .. Engine("engine3", Components.V20Diesel, FullTune(EngineTier.Heavy)), .. Engine("engine4", Components.V20Diesel, FullTune(EngineTier.Heavy)),
-            ("screw", Components.LargeFastScrew), ("screw2", Components.LargeFastScrew), ("thrusters", Components.HighPerformanceThrusters),
+            ("screw", Components.LargeFastScrew), ("screw2", Components.LargeFastScrew), ("thrusters", Components.LargeHighPerformanceThrusters),
         ]),
     ];
 }

@@ -27,21 +27,58 @@ static partial class Components
         LargeTugScrew = Screw("large-tug", "Large tug propeller", 8, 600, 5000, size: 1.4f, pitch: 90, turn: 1.3f);
 
     /// <summary>
-    /// A ship's side thrusters, 8 by 6 cells: a tunnel across the hull at the bow and another at the stern (the framework's places), each
-    /// with a screw driven hydraulically off the engines while they run, drawing no electricity: they push the hull sideways (it strafes)
-    /// and turn it on the spot. One catalogue for every ship that takes them, as the large screws are, in two versions: the standard set,
-    /// its power a share of the engines' (<see cref="ThrusterShare"/>), and a high-performance one with half as much again, heavier and
-    /// dearer. Not drawn on the vehicle, each its own mesh as an item.
+    /// A ship's side thrusters: a tunnel across the hull at the bow and another at the stern (the framework's places), each with a screw
+    /// driven hydraulically off the engines while they run, drawing no electricity: they push the hull sideways (it strafes) and turn it on
+    /// the spot. In two sizes, as the screws are, each in two versions, the high-performance one with half as much power again, heavier and
+    /// dearer: medium ones (6 by 4 cells) for a fast ship, their power a small share of its engines' (<see cref="MediumThrusterShare"/>),
+    /// and large ones (8 by 6) for a big slow hull, a much larger share (<see cref="LargeThrusterShare"/>); a large slot takes the medium
+    /// ones too. The large ones keep the ids the one catalogue had before the sizes, so a saved ship keeps its set at its new strength. Not
+    /// drawn on the vehicle, each its own mesh as an item.
     /// </summary>
     public static readonly ComponentDefinition
-        SideThrusters = Thruster("", "Side thrusters", 800, 6000, ThrusterShare),
-        HighPerformanceThrusters = Thruster("-hp", "High-performance side thrusters", 1200, 12000, 1.5f * ThrusterShare);
+        MediumThrusters = Thruster("-medium", "Medium side thrusters", ThrusterSize.Medium, 800, 6000, MediumThrusterShare),
+        MediumHighPerformanceThrusters = Thruster("-medium-hp", "High-performance medium side thrusters", ThrusterSize.Medium, 1200, 12000, 1.5f * MediumThrusterShare),
+        LargeThrusters = Thruster("", "Large side thrusters", ThrusterSize.Large, 1600, 15000, LargeThrusterShare),
+        LargeHighPerformanceThrusters = Thruster("-hp", "High-performance large side thrusters", ThrusterSize.Large, 2400, 30000, 1.5f * LargeThrusterShare);
 
     /// <summary>
-    /// The standard thrusters' power as a share of the engines' as fitted (every engine with its upgrades): with their stock engines the
-    /// Dogfish's 105 kW, the Dugong's 135, the Cetus' 345.
+    /// The standard thrusters' power as a share of the engines' as fitted (every engine with its upgrades). A real ship's thrusters go
+    /// with its hull (the length and draft they push sideways), not with its engines: a fast ship's are a small share of its power, a slow
+    /// barge's a large one. With their stock engines, on calm water: the medium ones give the Dogfish 105 kW (it slides at 1.1 m/s), the
+    /// large ones the Dugong 360 kW (1.3 m/s) and the Cetus 920 kW (1.0 m/s; two tunnels of 460 kW, as a real ship of 90 m has, against
+    /// the medium ones' 0.6 m/s that left it barely moving sideways). Both big hulls turn on the spot as fast as their helms ask with
+    /// either size: the larger share is the margin that holds the heading in wind and waves.
     /// </summary>
-    const float ThrusterShare = 0.15f;
+    const float MediumThrusterShare = 0.15f, LargeThrusterShare = 0.4f;
+
+    /// <summary>
+    /// The thrusters' sizes; a slot of one takes the smaller too.
+    /// </summary>
+    public enum ThrusterSize { Medium, Large }
+
+    /// <summary>
+    /// The thrusters' footprint by size (also their slot's).
+    /// </summary>
+    public static (int Width, int Height) ThrusterFootprint(ThrusterSize size) => size == ThrusterSize.Medium ? (6, 4) : (8, 6);
+
+    /// <summary>
+    /// The standard thrusters of <paramref name="size"/>.
+    /// </summary>
+    public static ComponentDefinition StandardThrusters(ThrusterSize size) => size == ThrusterSize.Medium ? MediumThrusters : LargeThrusters;
+
+    /// <summary>
+    /// A ship's side thrusters' slot of <paramref name="size"/>, taking the smaller size too; never needed, <paramref name="stocked"/> a new
+    /// one has the standard set of its size. The caller gives it its mount and places.
+    /// </summary>
+    public static SlotDefinition ThrusterBay(ThrusterSize size, bool stocked)
+    {
+        var (width, height) = ThrusterFootprint(size);
+        return new SlotDefinition("thrusters")
+        {
+            Name = "Thrusters", Kind = Thrusters, Width = width, Height = height, Stock = stocked ? StandardThrusters(size) : null, Draws = false,
+            Smaller = [.. Enum.GetValues<ThrusterSize>().Where(s => s < size).Select(ThrusterFootprint)],
+        };
+    }
 
     /// <summary>
     /// The thrusters' power on <paramref name="d"/> (watts): <paramref name="share"/> of its engines' power as fitted. A component's
@@ -49,12 +86,16 @@ static partial class Components
     /// </summary>
     public static float ThrusterPower(VehicleDefinition d, float share) => d.Power.Source == PowerSource.Engine ? share * d.Power.Watts : 0;
 
-    static ComponentDefinition Thruster(string suffix, string name, float kg, int value, float share) => new($"madbeep-thrusters{suffix}")
+    static ComponentDefinition Thruster(string suffix, string name, ThrusterSize size, float kg, int value, float share)
     {
-        Name = name, Kind = Thrusters, Width = 8, Height = 6, Weight = kg, Value = value, Mesh = $"madbeep_thruster{suffix.Replace('-', '_')}.mesh",
-        Details = [Detail("Moves sideways"), Detail("Turns on the spot"), Detail("Share of engine power", $"{share * 100:0.#}%")],
-        Apply = d => d.Hull is not { } hull ? d : d with { Hull = hull with { Thrusters = new HullThrusters(ThrusterPower(d, share)) } },
-    };
+        var (width, height) = ThrusterFootprint(size);
+        return new($"madbeep-thrusters{suffix}")
+        {
+            Name = name, Kind = Thrusters, Width = width, Height = height, Weight = kg, Value = value, Mesh = $"madbeep_thruster{suffix.Replace('-', '_')}.mesh",
+            Details = [Detail("Moves sideways"), Detail("Turns on the spot"), Detail("Share of engine power", $"{share * 100:0.#}%")],
+            Apply = d => d.Hull is not { } hull ? d : d with { Hull = hull with { Thrusters = new HullThrusters(ThrusterPower(d, share)) } },
+        };
+    }
 
     /// <summary>
     /// A light helicopter's three blades, 8 by 2 cells, and a utility helicopter's two broad ones, 12 by 2: a larger disc lifts
@@ -117,7 +158,8 @@ static partial class Components
 
     static ComponentDefinition[] Fittings =>
     [
-        StockScrew, FastScrew, TugScrew, LargeStockScrew, LargeFastScrew, LargeTugScrew, SideThrusters, HighPerformanceThrusters,
+        StockScrew, FastScrew, TugScrew, LargeStockScrew, LargeFastScrew, LargeTugScrew, MediumThrusters, MediumHighPerformanceThrusters,
+        LargeThrusters, LargeHighPerformanceThrusters,
         ScrapBlades, LongBlades, BroadScrapBlades, BroadLongBlades, ScrapPlates, ArmourPlates, HeavyPlating, Hardtop, SideCells, TailFins,
     ];
 

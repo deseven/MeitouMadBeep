@@ -474,14 +474,11 @@ public sealed partial class MadBeepMod : IMod, IModDataPhase
         Components.TankBays(size, places.Length, stocked).Zip(places, (bay, place) => bay with { Mount = place.Mount, Point = place.Point, Box = place.Box });
 
     /// <summary>
-    /// A ship's side thrusters' slot (<see cref="Components.SideThrusters"/>; never needed, <paramref name="stocked"/> a new one has them),
-    /// its mount and point at the bow thruster. Not drawn: the hull shows no thrusters.
+    /// A ship's side thrusters' slot of <paramref name="size"/> (<see cref="Components.ThrusterBay"/>), its mount and point at the bow
+    /// thruster. Not drawn: the hull shows no thrusters.
     /// </summary>
-    static SlotDefinition Thrustered(Vector3 mount, Vector2 point, Vector2 box, bool stocked) => new("thrusters")
-    {
-        Name = "Thrusters", Kind = Components.Thrusters, Width = Components.SideThrusters.Width, Height = Components.SideThrusters.Height,
-        Stock = stocked ? Components.SideThrusters : null, Mount = mount, Point = point, Box = box, Draws = false,
-    };
+    static SlotDefinition Thrustered(Components.ThrusterSize size, Vector3 mount, Vector2 point, Vector2 box, bool stocked) =>
+        Components.ThrusterBay(size, stocked) with { Mount = mount, Point = point, Box = box };
 
     /// <summary>
     /// A vehicle's armour slot, taking the tiers of armour up to the one <paramref name="kg"/> gives a weight for (scrap plates, armor

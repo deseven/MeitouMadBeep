@@ -1242,8 +1242,11 @@ msgstr "Caixote de foguetes [80mm]"
 msgid "A long wooden crate of ten short-range 80mm rockets in racks, scavenged and refilled by hand: too heavy to carry far. Kept in a vehicle's ammo store, its rocket launcher loads one a tube."
 msgstr "Um caixote de madeira comprido com dez foguetes de 80 mm de curto alcance em suportes, recolhidos e recarregados à mão: pesado demais para levar longe. Guardado no depósito de munição de um veículo, seu lança-foguetes carrega um por tubo."
 
-msgid "Side thrusters"
-msgstr "Propulsores laterais"
+msgid "Medium side thrusters"
+msgstr "Propulsores laterais médios"
+
+msgid "Large side thrusters"
+msgstr "Propulsores laterais grandes"
 
 msgid "Thrusters"
 msgstr "Propulsores"
@@ -1254,8 +1257,11 @@ msgstr "Move-se de lado"
 msgid "Tunnel thrusters across the bow and the stern, driven off the engines: the ship moves sideways and turns on the spot. Without them it cannot move sideways."
 msgstr "Propulsores de túnel atravessando a proa e a popa, movidos pelos motores: o navio se move de lado e gira no lugar. Sem eles, não pode se mover de lado."
 
-msgid "High-performance side thrusters"
-msgstr "Propulsores laterais de alto desempenho"
+msgid "High-performance medium side thrusters"
+msgstr "Propulsores laterais médios de alto desempenho"
+
+msgid "High-performance large side thrusters"
+msgstr "Propulsores laterais grandes de alto desempenho"
 
 msgid "Share of engine power"
 msgstr "Parcela da potência do motor"

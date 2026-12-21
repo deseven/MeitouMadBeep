@@ -1242,8 +1242,11 @@ msgstr "Cassa di razzi [80mm]"
 msgid "A long wooden crate of ten short-range 80mm rockets in racks, scavenged and refilled by hand: too heavy to carry far. Kept in a vehicle's ammo store, its rocket launcher loads one a tube."
 msgstr "Una lunga cassa di legno con dieci razzi da 80 mm a corto raggio nei loro supporti, recuperati e ricaricati a mano: troppo pesante da portare lontano. Tenuta nel deposito munizioni di un veicolo, il suo lanciarazzi ne carica uno per tubo."
 
-msgid "Side thrusters"
-msgstr "Eliche di manovra"
+msgid "Medium side thrusters"
+msgstr "Eliche di manovra medie"
+
+msgid "Large side thrusters"
+msgstr "Eliche di manovra grandi"
 
 msgid "Thrusters"
 msgstr "Eliche di manovra"
@@ -1254,8 +1257,11 @@ msgstr "Si sposta di lato"
 msgid "Tunnel thrusters across the bow and the stern, driven off the engines: the ship moves sideways and turns on the spot. Without them it cannot move sideways."
 msgstr "Eliche in tunnel attraverso prua e poppa, mosse dai motori: la nave si sposta di lato e gira sul posto. Senza di esse non può spostarsi di lato."
 
-msgid "High-performance side thrusters"
-msgstr "Eliche di manovra ad alte prestazioni"
+msgid "High-performance medium side thrusters"
+msgstr "Eliche di manovra medie ad alte prestazioni"
+
+msgid "High-performance large side thrusters"
+msgstr "Eliche di manovra grandi ad alte prestazioni"
 
 msgid "Share of engine power"
 msgstr "Quota della potenza del motore"

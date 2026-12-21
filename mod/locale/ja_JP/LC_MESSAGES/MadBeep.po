@@ -1242,8 +1242,11 @@ msgstr "ロケット箱 [80mm]"
 msgid "A long wooden crate of ten short-range 80mm rockets in racks, scavenged and refilled by hand: too heavy to carry far. Kept in a vehicle's ammo store, its rocket launcher loads one a tube."
 msgstr "短射程の80mmロケット十発を架台に収めた細長い木箱。拾い集めて手で詰め直したもの。遠くまで運ぶには重すぎる。乗り物の弾薬庫に入れておけば、そのロケットランチャーが発射筒一本ごとに一発装填する。"
 
-msgid "Side thrusters"
-msgstr "サイドスラスター"
+msgid "Medium side thrusters"
+msgstr "中型サイドスラスター"
+
+msgid "Large side thrusters"
+msgstr "大型サイドスラスター"
 
 msgid "Thrusters"
 msgstr "スラスター"
@@ -1254,8 +1257,11 @@ msgstr "横移動できる"
 msgid "Tunnel thrusters across the bow and the stern, driven off the engines: the ship moves sideways and turns on the spot. Without them it cannot move sideways."
 msgstr "船首と船尾を横に貫くトンネルスラスター。エンジンで駆動する。船は横に移動でき、その場で旋回できる。これがなければ横には動けない。"
 
-msgid "High-performance side thrusters"
-msgstr "高性能サイドスラスター"
+msgid "High-performance medium side thrusters"
+msgstr "高性能中型サイドスラスター"
+
+msgid "High-performance large side thrusters"
+msgstr "高性能大型サイドスラスター"
 
 msgid "Share of engine power"
 msgstr "エンジン出力の割合"

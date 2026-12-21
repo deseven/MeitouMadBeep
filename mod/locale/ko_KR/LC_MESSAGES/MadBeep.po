@@ -1242,8 +1242,11 @@ msgstr "로켓 상자 [80mm]"
 msgid "A long wooden crate of ten short-range 80mm rockets in racks, scavenged and refilled by hand: too heavy to carry far. Kept in a vehicle's ammo store, its rocket launcher loads one a tube."
 msgstr "단거리 80mm 로켓 열 발을 거치대에 담은 길쭉한 나무 상자. 주워 모아 손으로 다시 채운 것이다. 멀리 들고 가기엔 너무 무겁다. 탈것의 탄약고에 두면 그 로켓 발사기가 발사관 하나마다 한 발씩 장전한다."
 
-msgid "Side thrusters"
-msgstr "사이드 스러스터"
+msgid "Medium side thrusters"
+msgstr "중형 사이드 스러스터"
+
+msgid "Large side thrusters"
+msgstr "대형 사이드 스러스터"
 
 msgid "Thrusters"
 msgstr "스러스터"
@@ -1254,8 +1257,11 @@ msgstr "옆으로 이동"
 msgid "Tunnel thrusters across the bow and the stern, driven off the engines: the ship moves sideways and turns on the spot. Without them it cannot move sideways."
 msgstr "선수와 선미를 가로지르는 터널 스러스터로, 엔진으로 구동된다. 배가 옆으로 움직이고 제자리에서 돈다. 없으면 옆으로 움직일 수 없다."
 
-msgid "High-performance side thrusters"
-msgstr "고성능 사이드 스러스터"
+msgid "High-performance medium side thrusters"
+msgstr "고성능 중형 사이드 스러스터"
+
+msgid "High-performance large side thrusters"
+msgstr "고성능 대형 사이드 스러스터"
 
 msgid "Share of engine power"
 msgstr "엔진 출력 비율"

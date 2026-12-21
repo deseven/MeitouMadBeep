@@ -1242,8 +1242,11 @@ msgstr "Raketenkiste [80mm]"
 msgid "A long wooden crate of ten short-range 80mm rockets in racks, scavenged and refilled by hand: too heavy to carry far. Kept in a vehicle's ammo store, its rocket launcher loads one a tube."
 msgstr "Eine lange Holzkiste mit zehn 80-mm-Kurzstreckenraketen in Gestellen, zusammengesucht und von Hand neu befüllt: zu schwer, um sie weit zu tragen. Im Munitionslager eines Fahrzeugs lädt sein Raketenwerfer eine pro Rohr."
 
-msgid "Side thrusters"
-msgstr "Querstrahlruder"
+msgid "Medium side thrusters"
+msgstr "Mittlere Querstrahlruder"
+
+msgid "Large side thrusters"
+msgstr "Große Querstrahlruder"
 
 msgid "Thrusters"
 msgstr "Querstrahlruder"
@@ -1254,8 +1257,11 @@ msgstr "Fährt seitwärts"
 msgid "Tunnel thrusters across the bow and the stern, driven off the engines: the ship moves sideways and turns on the spot. Without them it cannot move sideways."
 msgstr "Tunnelstrahlruder quer durch Bug und Heck, von den Motoren angetrieben: Das Schiff fährt seitwärts und dreht auf der Stelle. Ohne sie kann es nicht seitwärts fahren."
 
-msgid "High-performance side thrusters"
-msgstr "Hochleistungs-Querstrahlruder"
+msgid "High-performance medium side thrusters"
+msgstr "Mittlere Hochleistungs-Querstrahlruder"
+
+msgid "High-performance large side thrusters"
+msgstr "Große Hochleistungs-Querstrahlruder"
 
 msgid "Share of engine power"
 msgstr "Anteil der Motorleistung"

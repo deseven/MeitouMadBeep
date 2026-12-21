@@ -1242,8 +1242,11 @@ msgstr "火箭箱 [80mm]"
 msgid "A long wooden crate of ten short-range 80mm rockets in racks, scavenged and refilled by hand: too heavy to carry far. Kept in a vehicle's ammo store, its rocket launcher loads one a tube."
 msgstr "一个长木箱，架子上放着十枚80毫米短程火箭，捡来后手工复装：太重，没法扛远。放在载具的弹药库里，载具上的火箭发射器每管装填一枚。"
 
-msgid "Side thrusters"
-msgstr "侧推器"
+msgid "Medium side thrusters"
+msgstr "中型侧推器"
+
+msgid "Large side thrusters"
+msgstr "大型侧推器"
 
 msgid "Thrusters"
 msgstr "侧推器"
@@ -1254,8 +1257,11 @@ msgstr "可横向移动"
 msgid "Tunnel thrusters across the bow and the stern, driven off the engines: the ship moves sideways and turns on the spot. Without them it cannot move sideways."
 msgstr "横贯船首和船尾的隧道式侧推器，由引擎驱动：船能横向移动，并原地转向。没有它们，船无法横向移动。"
 
-msgid "High-performance side thrusters"
-msgstr "高性能侧推器"
+msgid "High-performance medium side thrusters"
+msgstr "高性能中型侧推器"
+
+msgid "High-performance large side thrusters"
+msgstr "高性能大型侧推器"
 
 msgid "Share of engine power"
 msgstr "占引擎功率的比例"

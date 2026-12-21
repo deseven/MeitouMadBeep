@@ -5,10 +5,12 @@
 Drawn as the screws are (enginekit's materials and build_propellers' bronze, the game's textures tiled over the parts, ambient occlusion in the
 vertex colours). A short steel tunnel lying on its side in two chocks, flanged at both ends, with a four-bladed screw inside on the
 nose of a gear pod held up by a strut from the tunnel's top, where the hydraulic motor that drives it stands on its seat with its two hoses.
-The high-performance set's motor is bigger, painted yellow, with a second pair of hoses. Writes madbeep_thruster.mesh and
-madbeep_thruster_hp.mesh (lying on the ground, each origin the middle of its underside) and madbeep_thrusters.material (the materials
-MadBeepThruster<name>). Not drawn on a vehicle: the hulls show no thrusters. --preview renders each beside a standing figure, --icons draws
-their icons (icons.py: madbeep-thrusters.png, madbeep-thrusters-hp.png).
+The high-performance set's motor is bigger, painted yellow, with a second pair of hoses. Two sizes, the same unit drawn at each one's scale
+(SIZES): the large one (the ids the one catalogue had) and the medium one, a fast ship's. Writes madbeep_thruster.mesh, madbeep_thruster_hp.mesh,
+madbeep_thruster_medium.mesh and madbeep_thruster_medium_hp.mesh (lying on the ground, each origin the middle of its underside) and
+madbeep_thrusters.material (the materials MadBeepThruster<name>). Not drawn on a vehicle: the hulls show no thrusters. --preview renders each
+beside a standing figure, --icons draws their icons (icons.py: madbeep-thrusters.png, madbeep-thrusters-hp.png, madbeep-thrusters-medium.png,
+madbeep-thrusters-medium-hp.png).
 """
 import math
 import os
@@ -29,6 +31,9 @@ R_IN, R_OUT, LENGTH = 6.0, 6.5, 14.0
 AXIS = 7.6
 # The screw: four broad blades of moderate pitch with square tips (it pushes either way), its hub on the pod's nose.
 SCREW = dict(blades=4, pitch=0.9, chord=0.72, skew=4, square=12)
+# Each size's name suffix and scale: the large unit's tunnel is 1.3 m across (a big ship's are 1.2 to 2.2), the medium one's 0.9 (a fast
+# ship's 0.7 to 1).
+SIZES = {"": 1.0, "_medium": 0.7}
 
 
 def ring(name, x0, x1, r_in, r_out, mat, segments=48):
@@ -111,11 +116,12 @@ def main():
     g, gn = ek.GATE
     m["th_yellow"] = tiled_material("ThrusterYellow", g, 6, gn, rough=0.6, metal=0.3, tint=(0.9, 0.66, 0.12))
     used, items = [], []
-    for name, hp in (("thruster", False), ("thruster_hp", True)):
+    for (size, scale), hp in ((s, hp) for s in SIZES.items() for hp in (False, True)):
+        name = "thruster" + size + ("_hp" if hp else "")
         parts = []
         thruster(ek.Place(parts.append, m, tag=name), m, hp)
         ob = join(name, parts)
-        settle(ob, 1.0)
+        settle(ob, scale)
         bake_vertex_ao(ob)
         used.extend(export_tiled(ob, "MadBeepThruster", os.path.join(OUT_DIR, f"madbeep_{name}.mesh")))
         items.append((name, ob))

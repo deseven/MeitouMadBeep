@@ -888,42 +888,62 @@ public class CatalogueTests
     }
 
     /// <summary>
-    /// The ships take side thrusters, both versions (one catalogue for all of them): the Dugong and the Cetus come with the standard set,
-    /// the Dogfish without; nothing else takes them, and none needs them. Their power is a share of the engines' as fitted, following a
-    /// changed or tuned engine, the high-performance set's half as much again on every fit; taken out they leave the hull none.
+    /// The ships take side thrusters in two sizes, each in two versions: the Dogfish the medium ones (its slot empty on a new one), the
+    /// Dugong and the Cetus the large ones and the medium ones too (they come with the large standard set); nothing else takes them, and none
+    /// needs them. Their power is a share of the engines' as fitted, following a changed or tuned engine, the large ones' a larger share,
+    /// the high-performance set's half as much again on every fit; taken out they leave the hull none. The large ones keep the ids the one
+    /// catalogue had, so a saved ship keeps its set.
     /// </summary>
     [Fact]
-    public void TheShipsTakeSideThrustersOfAPowerFollowingTheEngines()
+    public void TheShipsTakeSideThrustersOfTheirSizeOfAPowerFollowingTheEngines()
     {
-        string[] stocked = [MadBeepMod.CetusId, MadBeepMod.DugongId];
-        string[] takers = [.. stocked, MadBeepMod.DogfishId];
-        foreach (var thrusters in new[] { Components.SideThrusters, Components.HighPerformanceThrusters })
-            Assert.Equal(takers.Order(StringComparer.Ordinal),
-                s_vehicles.Where(v => v.Slots.Any(s => s.Takes(thrusters))).Select(v => v.Id).Order(StringComparer.Ordinal));
-        Assert.True(Components.HighPerformanceThrusters.Weight > Components.SideThrusters.Weight);
-        Assert.True(Components.HighPerformanceThrusters.Value > Components.SideThrusters.Value);
+        string[] large = [MadBeepMod.CetusId, MadBeepMod.DugongId];
+        string[] all = [.. large, MadBeepMod.DogfishId];
+        (ComponentDefinition Standard, ComponentDefinition Strong, string[] Takers)[] sizes =
+        [
+            (Components.MediumThrusters, Components.MediumHighPerformanceThrusters, all),
+            (Components.LargeThrusters, Components.LargeHighPerformanceThrusters, large),
+        ];
+        Assert.Equal("madbeep-thrusters", Components.LargeThrusters.Id);
+        Assert.Equal("madbeep-thrusters-hp", Components.LargeHighPerformanceThrusters.Id);
+        foreach (var (standard, strong, takers) in sizes)
+        {
+            foreach (var thrusters in new[] { standard, strong })
+                Assert.Equal(takers.Order(StringComparer.Ordinal),
+                    s_vehicles.Where(v => v.Slots.Any(s => s.Takes(thrusters))).Select(v => v.Id).Order(StringComparer.Ordinal));
+            Assert.True(strong.Weight > standard.Weight);
+            Assert.True(strong.Value > standard.Value);
+        }
 
-        foreach (var id in takers)
+        Assert.True(Components.LargeThrusters.Weight > Components.MediumHighPerformanceThrusters.Weight);
+        Assert.True(Components.LargeThrusters.Value > Components.MediumHighPerformanceThrusters.Value);
+
+        foreach (var id in all)
         {
             var vehicle = s_vehicles.Single(v => v.Id == id);
-            var slot = vehicle.Slots.Single(s => s.Takes(Components.SideThrusters));
-            Assert.True(slot.Takes(Components.HighPerformanceThrusters), id);
+            var slot = vehicle.Slots.Single(s => s.Kind == Components.Thrusters);
             Assert.False(slot.Required, id);
-            Assert.Equal(stocked.Contains(id), slot.Stock?.Id == Components.SideThrusters.Id);
+            Assert.Equal(large.Contains(id) ? Components.LargeThrusters.Id : null, slot.Stock?.Id);
 
-            var standard = vehicle.Stocked.With(slot.Id, Components.SideThrusters);
-            var strong = standard.With(slot.Id, Components.HighPerformanceThrusters);
-            float Watts(VehicleDefinition d) => d.Hull!.Thrusters!.Watts;
-            Assert.True(Watts(standard) > 0, id);
-            Assert.Equal(1.5f * Watts(standard), Watts(strong), 0);
-            Assert.Null(standard.With(slot.Id, null).Hull!.Thrusters);
+            foreach (var (standard, strong, takers) in sizes.Where(s => s.Takers.Contains(id)))
+            {
+                var fitted = vehicle.Stocked.With(slot.Id, standard);
+                float Watts(VehicleDefinition d) => d.Hull!.Thrusters!.Watts;
+                Assert.True(Watts(fitted) > 0, id);
+                Assert.Equal(1.5f * Watts(fitted), Watts(fitted.With(slot.Id, strong)), 0);
+                Assert.Null(fitted.With(slot.Id, null).Hull!.Thrusters);
 
-            // A stronger, tuned engine strengthens them by its power; the share stays.
-            var tuned = standard.With("engine", Components.V20Diesel).With(SlotDefinition.FittedId("engine", Components.V20Diesel.Slots[0].Id), EngineUpgrades.HeavyTwinTurbo);
-            Assert.True(tuned.Power.Watts > standard.Power.Watts, id);
-            Assert.Equal(Watts(standard) / standard.Power.Watts, Watts(tuned) / tuned.Power.Watts, 4);
-            Assert.Equal(1.5f * Watts(tuned), Watts(tuned.With(slot.Id, Components.HighPerformanceThrusters)), 0);
+                // A stronger, tuned engine strengthens them by its power; the share stays.
+                var tuned = fitted.With("engine", Components.V20Diesel).With(SlotDefinition.FittedId("engine", Components.V20Diesel.Slots[0].Id), EngineUpgrades.HeavyTwinTurbo);
+                Assert.True(tuned.Power.Watts > fitted.Power.Watts, id);
+                Assert.Equal(Watts(fitted) / fitted.Power.Watts, Watts(tuned) / tuned.Power.Watts, 4);
+                Assert.Equal(1.5f * Watts(tuned), Watts(tuned.With(slot.Id, strong)), 0);
+            }
         }
+
+        // The large set takes a larger share than the medium one on the same ship.
+        var cetus = s_vehicles.Single(v => v.Id == MadBeepMod.CetusId).Stocked;
+        Assert.True(cetus.Hull!.Thrusters!.Watts > 2 * cetus.With("thrusters", Components.MediumThrusters).Hull!.Thrusters!.Watts);
 
         // A second engine like the Dugong's stock one in its empty bay doubles its thrusters.
         var dugong = s_vehicles.Single(v => v.Id == MadBeepMod.DugongId).Stocked;

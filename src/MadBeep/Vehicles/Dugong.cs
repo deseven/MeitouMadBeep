@@ -21,8 +21,8 @@ public sealed partial class MadBeepMod
         Name = name,
         Medium = VehicleMedium.Water,
         Size = new Vector3(140, 32, 400),
-        // The displacement at the draft without the stock engine, screw and thrusters (3,100 kg), the fuel (36,000) and the design load.
-        Mass = 654000,
+        // The displacement at the draft without the stock engine, screw and thrusters (3,900 kg), the fuel (36,000) and the design load.
+        Mass = 653200,
         // A crew and a few vehicles; a full deck sits it deeper.
         DesignLoad = 8000,
         Health = 7000,
@@ -125,7 +125,7 @@ public sealed partial class MadBeepMod
             // The screw's hub on the shaft's end (art/build_dugong.py's SCREW), the item drawn there turning.
             Mount = new Vector3(0, -11.5f, -191), Point = OnTop("dugong", 0, -191), Box = Beside("dugong", 1, -200), Adapt = Screwed(5),
         },
-        Thrustered(new Vector3(0, -4, 170), OnTop("dugong", 0, 170), Beside("dugong", -1, 170), true),
+        Thrustered(Components.ThrusterSize.Large, new Vector3(0, -4, 170), OnTop("dugong", 0, 170), Beside("dugong", -1, 170), true),
     ];
 
     /// <summary>
@@ -158,7 +158,7 @@ public sealed partial class MadBeepMod
         Template(dugong, Max,
         [
             .. Engine("engine", Components.V20Diesel, FullTune(EngineTier.Heavy)), .. Engine("engine2", Components.V20Diesel, FullTune(EngineTier.Heavy)),
-            ("screw", Components.LargeFastScrew), ("thrusters", Components.HighPerformanceThrusters),
+            ("screw", Components.LargeFastScrew), ("thrusters", Components.LargeHighPerformanceThrusters),
         ]),
     ];
 }
