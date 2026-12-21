@@ -219,6 +219,23 @@ public sealed partial class MadBeepMod : IMod, IModDataPhase
     ];
 
     /// <summary>
+    /// A power-driven ship's navigation lights by their lenses' middles (art/boatkit.py's sidelight and white_light): the sidelights at
+    /// (+-x, y, z) of <paramref name="side"/>, red to port (+x) and green to starboard, the masthead light at <paramref name="masthead"/> and the
+    /// stern light at <paramref name="stern"/>, each in its arc and shining from just outside its lens (out to its side, ahead, astern).
+    /// </summary>
+    static NavigationLight[] ShipLights(Vector3 side, Vector3 masthead, Vector3 stern)
+    {
+        const float outside = 1.2f;
+        return
+        [
+            NavigationLight.PortSide(side with { X = side.X + outside }),
+            NavigationLight.StarboardSide(side with { X = -side.X - outside }),
+            NavigationLight.Masthead(masthead with { Z = masthead.Z + outside }),
+            NavigationLight.Stern(stern with { Z = stern.Z - outside }),
+        ];
+    }
+
+    /// <summary>
     /// A pair of exhaust outlets at (+-<paramref name="x"/>, <paramref name="y"/>, <paramref name="z"/>), pointing <paramref name="direction"/>
     /// (mirrored across).
     /// </summary>

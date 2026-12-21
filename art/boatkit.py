@@ -131,6 +131,9 @@ def materials():
         "leather": tiled_material("Leather", "leather.png", 6, own=True, rough=0.8),
         "amber": tiled_material("Amber", "engine.png", 30, own=True, rough=0.2, bump=False, tint=(1.0, 0.7, 0.3)),
         "glass": tiled_material("Glass", "engine.png", 30, own=True, rough=0.2, bump=False, tint=(0.55, 0.62, 0.7)),
+        "port": tiled_material("Port", "engine.png", 30, own=True, rough=0.2, bump=False, tint=(0.9, 0.12, 0.08)),
+        "starboard": tiled_material("Starboard", "engine.png", 30, own=True, rough=0.2, bump=False, tint=(0.1, 0.75, 0.3)),
+        "white": tiled_material("White", "engine.png", 30, own=True, rough=0.2, bump=False, tint=(1.0, 0.97, 0.88)),
     }
 
 
@@ -141,6 +144,31 @@ def lantern(add, name, at, m, radius=1.0, height=2.2):
     for k, s in ((0, -1), (1, 1)):
         add(cylinder(f"{name}_cap{k}", (x, y + s * (height / 2 + 0.1), z), radius * 0.75, 0.3, m["dark"], axis="y", segments=12, bevel=0.05))
     add(torus(f"{name}_ring", (x, y + height / 2 + 0.55, z), 0.3, 0.07, m["dark"], axis="x", segments=10))
+
+
+def sidelight(add, name, at, side, m, stand):
+    """A ship's sidelight, its lens' middle at the game point at, on side (1 port, +x: red; -1 starboard: green): a coloured drum between two
+    dark caps on a stalk down to stand (a rail post's top), a screen board inboard of it so it is not seen across the bow."""
+    x, y, z = at
+    add(cylinder(f"{name}_lens", at, 0.8, 1.6, m["port" if side > 0 else "starboard"], axis="y", segments=12, bevel=0.15))
+    for k, s in ((0, -1), (1, 1)):
+        add(cylinder(f"{name}_cap{k}", (x, y + s * 0.9, z), 1.0, 0.3, m["dark"], axis="y", segments=12, bevel=0.05))
+    xi = x - side * 1.15
+    add(box(f"{name}_screen", (xi - 0.12, y - 1.1, z - 1.0), (xi + 0.12, y + 1.1, z + 1.8), m["dark"], 0.04))
+    add(tube(f"{name}_stalk", [(x, stand, z), (x, y - 0.95, z)], 0.3, m["dark"], sides=8))
+
+
+def white_light(add, name, at, way, m, stand=None):
+    """A ship's white masthead or stern light, its lens' middle at the game point at, shining way along z (1 ahead, -1 astern): a white drum
+    between two dark caps, a screen board behind it (fixed to a mast or a wall there), on a stalk down to stand if one is given."""
+    x, y, z = at
+    add(cylinder(f"{name}_lens", at, 0.8, 1.6, m["white"], axis="y", segments=12, bevel=0.15))
+    for k, s in ((0, -1), (1, 1)):
+        add(cylinder(f"{name}_cap{k}", (x, y + s * 0.9, z), 1.0, 0.3, m["dark"], axis="y", segments=12, bevel=0.05))
+    zb = z - way * 1.15
+    add(box(f"{name}_screen", (x - 1.1, y - 1.1, zb - 0.12), (x + 1.1, y + 1.1, zb + 0.12), m["dark"], 0.04))
+    if stand is not None:
+        add(tube(f"{name}_stalk", [(x, stand, z), (x, y - 0.95, z)], 0.3, m["dark"], sides=8))
 
 
 def crate(add, name, lo, hi, mat, edge, slat=0.25):

@@ -233,6 +233,36 @@ material MadBeepDugongPlate
     }
 }
 
+material MadBeepDugongStarboard
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_engine_g64.png
+            }
+        }
+    }
+}
+
+material MadBeepDugongPort
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_engine_g64.png
+            }
+        }
+    }
+}
+
 material MadBeepDugongLeather
 {
     technique
@@ -247,6 +277,21 @@ material MadBeepDugongLeather
             texture_unit normal
             {
                 texture madbeep_leather_g16_n.png
+            }
+        }
+    }
+}
+
+material MadBeepDugongWhite
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_engine_g64.png
             }
         }
     }

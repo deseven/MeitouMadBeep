@@ -22,8 +22,8 @@
 - **Goby**: a fast skiff with room for a second engine
 - **Cod**: a sampan for passengers, cargo or a turret
 - **Pelican**: a landing craft that runs onto the beach
-- **Dogfish**: a corvette, a warship or a trader with up to five turrets
-- **Dugong**: a carrier barge with a 12 by 40 m deck and a bow ramp
+- **Dogfish**: a corvette, a warship or a trader with up to five turrets, its navigation lights lit at night
+- **Dugong**: a carrier barge with a 12 by 40 m deck, a bow ramp and navigation lights
 
 ### Air
 - **Fly**: a light one-seat helicopter that barely lifts its pilot

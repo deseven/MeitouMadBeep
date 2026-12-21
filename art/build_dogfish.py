@@ -1,7 +1,7 @@
 """Builds the Dogfish in Blender (headless) and writes the game meshes: a 22 m steel corvette on the lines of the wartime escort ones, much
 smaller and simpler, patched from scrap. A raised forecastle, the bridge at its break (bare window frames, a wing with a lookout's seat
-either side, a searchlight and a mast with lanterns on its roof), the engine casing and a raked funnel behind it, a low main deck aft.
-Two attachment points: the main deck aft and the forecastle.
+and a sidelight either side, a searchlight and a mast with lanterns on its roof), the engine casing and a raked funnel behind it, a low
+main deck aft. Two attachment points: the main deck aft and the forecastle.
 
     KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python build_dogfish.py -- <textures dir> <out dir> [--preview <png>] [--picture <png>]
 
@@ -25,7 +25,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from blendkit import (OUT_DIR, PICTURE, PREVIEW, bake_vertex_ao, box, cylinder, export_tiled, hull, join, picture, reset, torus, tube,
                       write_tiled_materials)
 from boatkit import (Hull, bench, crate, ease, fender, headlamp, house, lantern, materials, propeller, rails, render, render_setup, show_tints,
-                     stool, turret_tub, views)
+                     sidelight, stool, turret_tub, views, white_light)
 import armourkit as ak  # noqa: E402
 
 STERN, BOW, BOTTOM, WATER = -110.0, 110.0, -12.0, 2.0
@@ -47,6 +47,12 @@ AFT_TURRETS = (((14.0, DECK + 8.3, -52.0), DECK, math.pi / 2), ((-14.0, DECK + 8
 FORE_TURRETS = (((0.0, BANDSTAND + 8.3, 62.0), BANDSTAND, 0.0), ((0.0, FC + 8.3, 86.0), FC, 0.0))
 # The searchlight's glass on the bridge roof and the bow lamps' (+-x): MadBeepMod's lights.
 SEARCHLIGHT, BOW_LAMP = (0.0, BRIDGE_TOP + 3.6, 38.0), (5.0, 25.2, 98.6)
+# The sidelights' lenses on the wings' fore outer rail posts (+-x: red to port, +x; green to starboard): MadBeepMod's navigation lights stand
+# just outside them.
+SIDELIGHT = (24.2, FC + 10.0, 37.6)
+# The white lights' lenses on the centre line: the masthead light on the mast's fore side over the yard, shining ahead, and the stern light on
+# the stern rail, shining astern: MadBeepMod's navigation lights stand just ahead of and astern of them.
+MASTHEAD, STERN_LIGHT = (0.0, 64.0, 14.1), (0.0, 22.0, STERN + 1.2)
 # The funnel's top, pointing up and a little back (0, 1, -0.2): MadBeepMod's outlet.
 EXHAUST_END = (0.0, 45.5, -11.6)
 
@@ -89,7 +95,7 @@ def build_body(m):
 
 def hull_fittings(m, add):
     """On the hull: a rubbing strake, scrap plates, portholes along the forecastle, an anchor either side of the bow, old tyres for fenders,
-    the main deck's rails, the rudder and the screw."""
+    the main deck's rails with the stern light, the rudder and the screw."""
     for side in (-1, 1):
         add(tube(f"strake{side}", [(side * (HULL.side(z, 8.0) + 0.3), 8.0, z) for z in HULL.zs() if z <= 84], 0.5, m["steel"]))
         for i, z in enumerate((50.0, 60.0, 70.0, 80.0)):
@@ -103,6 +109,7 @@ def hull_fittings(m, add):
         rails(add, f"rail{side}", rail, m, height=8.0, every=15.0)
     w = HULL.beam(STERN) - 1.2
     rails(add, "rail_stern", [(-w, 12.0, STERN + 1.2), (w, 12.0, STERN + 1.2)], m, height=8.0, every=11.0)
+    white_light(add, "stern_light", STERN_LIGHT, -1, m, stand=20.0)
     add(HULL.plate("patch_a", 1, -48.0, -30.0, 3.0, 10.0, m["rust"], proud=0.3))
     add(HULL.plate("patch_b", 1, 44.0, 58.0, 6.0, 12.5, m["red"], proud=0.3))
     add(HULL.plate("patch_c", -1, -86.0, -70.0, 4.0, 10.5, m["red"], proud=0.3))
@@ -147,6 +154,7 @@ def bridge(m, add):
         # Inside the rail, clear of its stanchions' and wires' faces.
         add(box(f"wing_dodger{side}", (side * 23.78 - 0.15, FC - 0.05, 30.0), (side * 23.78 + 0.15, FC + 8.0, 37.6), m["canvas"], 0.05))
         chair(add, f"wing_chair{side}", side * WING[0], WING[1], FC, m)
+        sidelight(add, f"sidelight{side}", (side * SIDELIGHT[0], SIDELIGHT[1], SIDELIGHT[2]), side, m, FC + 8.0)
         add(torus(f"lifering{side}", (side * (x1 + 0.5), FC + 5.0, 14.0), 2.0, 0.5, m["red"], axis="x", segments=16))
     roof(m, add)
 
@@ -162,7 +170,7 @@ def chair(add, name, x, z, floor, m):
 
 def roof(m, add):
     """On the bridge's roof: the searchlight on its stand, two horns, the mast with its yard, a lantern under each yard arm and stays down to
-    the rails, a pennant at its top."""
+    the rails, the masthead light over the yard, a pennant at its top."""
     top = BRIDGE_TOP + 0.7
     sx, sy, sz = SEARCHLIGHT
     add(tube("search_stand", [(0, top, sz - 1.6), (0, sy - 1.2, sz - 1.6)], 0.5, m["dark"]))
@@ -181,6 +189,7 @@ def roof(m, add):
         add(tube(f"stay{side}", [(side * 0.5, yard + 4.0, mz - 1.7), (side * 13.4, top, mz - 5.0)], 0.1, m["rope"], sides=6))
         add(tube(f"lamp_cord{side}", [(side * 8.0, yard, mz - 1.6), (side * 8.0, yard - 2.6, mz - 1.6)], 0.05, m["dark"]))
         lantern(add, f"yard_lamp{side}", (side * 8.0, yard - 4.2, mz - 1.6), m, radius=1.0, height=2.2)
+    white_light(add, "masthead", MASTHEAD, 1, m)
     add(tube("forestay", [(0, peak - 2.0, mz - 1.9), (0, FC + 4.0, 104.0)], 0.1, m["rope"], sides=6))
     add(hull("pennant", [(0.0, y, z) for (y, z) in ((peak - 0.6, mz - 2.6), (peak - 4.2, mz - 2.6), (peak - 2.6, mz - 11.0))]
              + [(0.12, y, z) for (y, z) in ((peak - 0.6, mz - 2.6), (peak - 4.2, mz - 2.6), (peak - 2.6, mz - 11.0))], m["red"], 0.0))

@@ -9,9 +9,9 @@ public sealed partial class MadBeepMod
     /// The Dogfish: a 22 m steel corvette on the lines of the wartime escort ones, much smaller (its physics box 50 by 24 by 220), floating
     /// 1.4 m deep: a fighter, or a trader and a boarding vessel, by what its two decks take (the main deck aft, the forecastle).
     /// The bridge at the forecastle's break seats the helmsman and two more on a bench, a lookout sits on each wing; a 10 by 10 inventory
-    /// without stacking; a searchlight on the bridge's roof and a lamp either side of the bow; a raked funnel (art/build_dogfish.py makes its
-    /// meshes). A 69.2 t hull, what its lines displace at its draft, that needs an engine and a screw (<see cref="DogfishSlots"/>: its
-    /// stock V12 diesel and screw make it 72 t, 700 kW, about 21 km/h).
+    /// without stacking; a searchlight on the bridge's roof and a lamp either side of the bow; navigation lights (a sidelight on each wing,
+    /// masthead and stern lights); a raked funnel (art/build_dogfish.py makes its meshes). A 69.2 t hull, what its lines displace at its
+    /// draft, that needs an engine and a screw (<see cref="DogfishSlots"/>: its stock V12 diesel and screw make it 72 t, 700 kW, about 21 km/h).
     /// </summary>
     static VehicleDefinition Dogfish(string id, string name) => new(id)
     {
@@ -29,7 +29,12 @@ public sealed partial class MadBeepMod
         Hull = new WaterHull
         {
             Draft = 14, SideDrag = 30, TurnRate = 0.3f, Class = HullClass.Medium, ScrewDiameter = 12,
-            Form = new HullForm { Deadrise = 0.2f, Entrance = 0.45f, BowRise = 0.15f, Transom = 0.6f },
+            // Its sheer as drawn (art/build_dogfish.py): the main deck's level aft, the forecastle's break and its rise to the stem.
+            Form = new HullForm
+            {
+                Deadrise = 0.2f, Entrance = 0.45f, BowRise = 0.15f, Transom = 0.6f,
+                Sheer = [new(38, 12), new(40, 15.5f), new(42, 19), new(59, 19.25f), new(76, 20), new(93, 21.25f), new(110, 23)],
+            },
         },
         Braking = 1,
         Parts = [new VehiclePart("madbeep_dogfish_body.mesh")],
@@ -56,6 +61,9 @@ public sealed partial class MadBeepMod
             new VehicleLight(new Vector3(0, 40.7f, 38.6f), new Vector3(0, -0.2f, 1)) { Radius = 700, Inner = 12 * MathF.PI / 180, Outer = 40 * MathF.PI / 180, Draw = 4 * LampDraw },
             .. HeadLights(5, 25.2f, 99.2f),
         ],
+        // A sidelight on each wing's fore outer rail post, the masthead light on the mast over the yard, the stern light on the stern rail
+        // (art/build_dogfish.py). At 22 m one masthead light is all it carries.
+        NavigationLights = ShipLights(new Vector3(24.2f, 28.6f, 37.6f), new Vector3(0, 64, 14.1f), new Vector3(0, 22, -108.8f)),
         // A warship's horn: one low note, heard far.
         Horn = new HornDefinition { Pitch = 130, Interval = 1, Harmonics = 16, VolumeDb = 6, Reach = 4000 },
         // The funnel's top, up and a little back (art/build_dogfish.py): a ship's thick smoke.

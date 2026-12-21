@@ -127,6 +127,21 @@ material MadBeepDogfishRope
     }
 }
 
+material MadBeepDogfishWhite
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_engine_g64.png
+            }
+        }
+    }
+}
+
 material MadBeepDogfishRust
 {
     technique
@@ -232,6 +247,36 @@ material MadBeepDogfishCanvas
             texture_unit normal
             {
                 texture Tiling_Cloth_normal.dds
+            }
+        }
+    }
+}
+
+material MadBeepDogfishStarboard
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_engine_g64.png
+            }
+        }
+    }
+}
+
+material MadBeepDogfishPort
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_engine_g64.png
             }
         }
     }

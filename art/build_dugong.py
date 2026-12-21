@@ -23,7 +23,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from blendkit import (OUT_DIR, PICTURE, PREVIEW, B, bake_vertex_ao, box, cylinder, export_tiled, hull, join, picture, placed, reset, torus, tube,
                       write_tiled_materials)
-from boatkit import Hull, crate, ease, fender, house, materials, propeller, rails, render, render_setup, show_tints, views
+from boatkit import Hull, crate, ease, fender, house, materials, propeller, rails, render, render_setup, show_tints, sidelight, views, white_light
 import armourkit as ak  # noqa: E402
 
 HALF_X, HALF_Z, BOTTOM, WATER = 60.0, 200.0, -16.0, 0.0
@@ -37,6 +37,12 @@ GATE_H, GATE_T = 11.8, 2.0
 COLUMN_X, COLUMN_Z = (-50.0, -17.0, 17.0, 50.0), tuple(-180.0 + 40.0 * i for i in range(10))
 # The stacks' tops at the tower's back corners (+-x), pointing up and back (0, 1, -0.3): MadBeepMod's outlets.
 EXHAUST_END = (12.0, 72.0, -198.6)
+# The sidelights' lenses on the gallery rail's fore outer posts (+-x: red to port, +x; green to starboard): MadBeepMod's navigation lights
+# stand just outside them.
+SIDELIGHT = (19.6, CABIN + 10.0, -167.4)
+# The white lights' lenses on the centre line: the masthead light on the roof's finial, shining ahead, and the stern light on the deck behind
+# the tower, shining astern: MadBeepMod's navigation lights stand just ahead of and astern of them.
+MASTHEAD, STERN_LIGHT = (0.0, 73.0, -183.5), (0.0, DECK + 3.0, -199.2)
 
 HULL = Hull(
     -HALF_Z, HALF_Z,
@@ -143,8 +149,8 @@ def pockets(m, add):
 
 def tower(m, add):
     """The tower at the stern: a plated base with a door onto the deck and a ladder up its front, the wheelhouse on top (bare window frames,
-    the wheel and the helmsman's chair), a tiered roof with upturned corners and a finial, a mast, and a stack up each back corner to
-    EXHAUST_END."""
+    the wheel and the helmsman's chair) in a railed gallery with a sidelight at each fore corner, a tiered roof with upturned corners and
+    a finial carrying the masthead light, a mast, the stern light on the deck behind it, and a stack up each back corner to EXHAUST_END."""
     x0, x1, z0, z1 = TOWER
     add(box("tower_base", (x0, DECK, z0), (x1, CABIN - 0.4, z1), m["grey"], 0.3))
     add(box("tower_door", (-3.0, DECK, z1 - 0.1), (3.0, DECK + 16.0, z1 + 0.2), m["galv"], 0.08))
@@ -158,6 +164,8 @@ def tower(m, add):
     add(box("gallery", (x0 - 5.0, CABIN - 0.8, z0 - 2.0), (x1 + 5.0, CABIN, z1 + 5.0), m["plate"], 0.1))
     ring = [(x0 - 4.6, CABIN, z0 - 1.6), (x0 - 4.6, CABIN, z1 + 4.6), (x1 + 4.6, CABIN, z1 + 4.6), (x1 + 4.6, CABIN, z0 - 1.6)]
     rails(add, "gallery_rail", ring, m, height=8.0, every=9.0)
+    for side in (-1, 1):
+        sidelight(add, f"sidelight{side}", (side * SIDELIGHT[0], SIDELIGHT[1], SIDELIGHT[2]), side, m, CABIN + 8.0)
     top = CABIN + 18.5
     house(add, "wheelhouse", x0, x1, z0, z1, CABIN, CABIN + 8.4, CABIN + 15.4, top, 3, 2, m["grey"], m["galv"], door=(-3.0, 3.0), overhang=0.6)
     hub = (0.0, CABIN + 8.6, z1 - 4.6)
@@ -177,6 +185,8 @@ def tower(m, add):
     peak = top + 11.6
     add(tube("finial", [(0, peak, (z0 + z1) / 2), (0, peak + 5.0, (z0 + z1) / 2)], 0.35, m["steel"]))
     add(cylinder("finial_ball", (0, peak + 5.4, (z0 + z1) / 2), 0.9, 1.2, m["steel"], axis="y", segments=10, bevel=0.3))
+    white_light(add, "masthead", MASTHEAD, 1, m)
+    white_light(add, "stern_light", STERN_LIGHT, -1, m, stand=DECK)
     ex, ey, ez = EXHAUST_END
     for side in (-1, 1):
         add(tube(f"stack{side}", [(side * ex, DECK - 2.0, z0 - 1.6), (side * ex, ey - 2.2, z0 - 1.6), (side * ex, ey, ez)], 2.2, m["dark"], sides=14))

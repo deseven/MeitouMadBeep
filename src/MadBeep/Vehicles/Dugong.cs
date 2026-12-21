@@ -11,8 +11,8 @@ public sealed partial class MadBeepMod
     /// deck, a turret node in each facing out and one at each bow corner facing ahead; the helmsman sits alone in the wheelhouse on a tall
     /// tower at the stern (a body box), a stack up each of its back corners. A 9 by 14 m ramp across the bow is stowed under the deck behind
     /// a gate: it slides out and tilts down to the shore the barge has run onto, or to 1 m under the water afloat
-    /// (art/build_dugong.py makes the meshes). No lamps yet. A 586.7 t hull, what its pontoon displaces at its
-    /// draft, that needs an engine and a screw (<see cref="DugongSlots"/>: its two stock V12 diesels and its screw make it 592 t, 1400 kW,
+    /// (art/build_dugong.py makes the meshes). No lamps yet; navigation lights (sidelights, masthead and stern lights). A 586.7 t hull, what
+    /// its pontoon displaces at its draft, that needs an engine and a screw (<see cref="DugongSlots"/>: its two stock V12 diesels and its screw make it 592 t, 1400 kW,
     /// about 22 km/h).
     /// </summary>
     static VehicleDefinition Dugong(string id, string name) => new(id)
@@ -55,6 +55,9 @@ public sealed partial class MadBeepMod
         WreckFireSize = 45,
         // The helmsman's chair in the wheelhouse (its floor at y 40, the chair's middle at z -183.5); he gets out onto the deck before the
         // tower's door.
+        // A sidelight on each fore corner of the wheelhouse's gallery rail, the masthead light on the roof's finial, the stern light on the
+        // deck behind the tower (art/build_dugong.py). At 40 m one masthead light is all it carries.
+        NavigationLights = ShipLights(new Vector3(19.6f, 50, -167.4f), new Vector3(0, 73, -183.5f), new Vector3(0, 19, -199.2f)),
         Seats = [new SeatDefinition(new Vector3(0, 40, -185)) { Clip = Poses.Sit, Name = "Helmsman", Driver = true, Side = -1, Exit = new Vector3(0, 16, -160) }],
         Slots = DugongSlots(),
     };
