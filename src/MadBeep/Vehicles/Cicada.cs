@@ -63,7 +63,6 @@ public sealed partial class MadBeepMod
             Gas = new GasLift(6500) { Spare = 1500, Radius = 250, PropellerRadius = 14, LeakSink = 35 },
             // The middle of the bag's underside.
             Hub = new Vector3(0, 43, 0),
-            CruiseHeight = 250,
             MaxClimb = 10,
             SinkRate = 30,
             DescentRate = 30,
