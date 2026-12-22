@@ -17,7 +17,7 @@ static partial class Components
     public const string RocketCrateId = "madbeep-ammo-rockets";
     public const int CrateRockets = 10;
     const string RocketCrateName = "Rocket crate [80mm]";
-    const string RocketCrateText = "A long wooden crate of ten short-range 80mm rockets in racks, scavenged and refilled by hand: too heavy to carry far. Kept in a vehicle's ammo store, its rocket launcher loads one a tube.";
+    const string RocketCrateText = "Rockets for a rocket launcher, half a load. Too heavy to carry far: load it into the ammo store.";
 
     /// <summary>
     /// A rocket in flight (art/build_guns.py's madbeep_rocket.mesh: 80 mm across, 1 m long, its origin its middle) trailing its smoke
@@ -50,9 +50,10 @@ static partial class Components
     ];
 
     /// <summary>
-    /// The launcher: <see cref="SalvoDefinition"/>'s defaults but for its twenty tubes and putting itself away, which are what the MWP1's launcher is meant
-    /// to be: twenty tubes rippled off one every four ticks (2.5 s a salvo), fired only between 30 and 150 m, only at three hostiles or more within the burst's
-    /// reach and with none of its own side there, the salvo spreading with range (half within 1.3 m at 30 m, 6.7 m at 150 m). Its turntable
+    /// The launcher: <see cref="SalvoDefinition"/>'s defaults but for its twenty tubes, the six hostiles it wants and putting itself away (the
+    /// owner's figures and wish: don't retune them): the tubes rippled off one every four ticks (2.5 s a salvo), fired only between 30 and
+    /// 150 m, only at six hostiles or more within the burst's reach and with none of its own side there, the salvo
+    /// spreading with range (half within 1.3 m at 30 m, 6.7 m at 150 m). Its turntable
     /// turns all round at 1 rad/s and its box tilts from level up to 1 rad (57 degrees), past the rockets' launch at 0.8. Spent, it goes
     /// down into its frame (<see cref="StowSeconds"/>: it turns ahead and tilts straight up, sinks into the well and the hatch shuts over it),
     /// loads each tube in 2 s from the ammo store in there (40 s for all twenty) and comes out again armed: 48 s from the last rocket to the

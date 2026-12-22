@@ -25,7 +25,8 @@ static partial class Components
 
     /// <summary>
     /// The game's turrets: each its BUILDING record, the electricity that building draws, its gun's mesh for the item, and the game's bolts it
-    /// fires, one a shot: Bolts [Regulars] for the crossbows, Bolts [Heavies] for the harpoon guns, no other grade.
+    /// fires, one a shot: Bolts [Regulars] for the crossbows, Bolts [Heavies] for the harpoon guns, no other grade. No light variants
+    /// and no autoturrets, on purpose.
     /// </summary>
     public static readonly ComponentDefinition
         MountedCrossbow = Gun("crossbow", "Mounted crossbow", "2881-gamedata.base", 0, 35, 1500, "crossturret_main01.mesh", TurretWeapon.RegularBolts),
@@ -51,9 +52,9 @@ static partial class Components
     public const string CanId = "madbeep-ammo-hmg-can", CrateId = "madbeep-ammo-hmg";
     public const int CanRounds = 100, CrateRounds = 1000;
     const string CanName = "Ammo can [12.7mm]";
-    const string CanText = "A steel can of 100 heavy machine gun cartridges on a belt, scavenged and hand-loaded. Kept in a vehicle's ammo store, its machine guns use one a shot.";
+    const string CanText = "Belted rounds for heavy machine guns. Keep them in the vehicle's ammo store or on the gunner.";
     const string CrateName = "Ammo crate [12.7mm]";
-    const string CrateText = "A wooden crate of 1000 heavy machine gun cartridges, scavenged and hand-loaded: ten cans' worth, too heavy to carry far. Kept in a vehicle's ammo store, its machine guns use one a shot.";
+    const string CrateText = "Rounds for heavy machine guns, ten cans' worth. Too heavy to carry far: load it into the ammo store.";
 
     /// <summary>
     /// The Gatling gun's rounds (7.62 mm, linked): a can of 500 and a crate of 3000.
@@ -61,9 +62,9 @@ static partial class Components
     public const string GatlingCanId = "madbeep-ammo-762-can", GatlingCrateId = "madbeep-ammo-762";
     public const int GatlingCanRounds = 500, GatlingCrateRounds = 3000;
     const string GatlingCanName = "Ammo can [7.62mm]";
-    const string GatlingCanText = "A steel can of 500 rifle cartridges linked into a belt, scavenged and hand-loaded. Kept in a vehicle's ammo store, its Gatling guns use one a shot: a can lasts one of them 25 seconds of fire.";
+    const string GatlingCanText = "Belted rounds for Gatling guns, 25 seconds of fire. Keep them in the ammo store or on the gunner.";
     const string GatlingCrateName = "Ammo crate [7.62mm]";
-    const string GatlingCrateText = "A wooden crate of 3000 rifle cartridges in linked belts, scavenged and hand-loaded: six cans' worth, too heavy to carry far. Kept in a vehicle's ammo store, its Gatling guns use one a shot.";
+    const string GatlingCrateText = "Rounds for Gatling guns, six cans' worth. Too heavy to carry far: load it into the ammo store.";
 
     /// <summary>
     /// The ammunition's items: id, name, description, rounds, footprint (cells across and down), weight (kg), price (cats) and mesh. Priced
@@ -168,11 +169,11 @@ static partial class Components
     public static string MountId(int index) => $"turret-{index + 1}";
 
     /// <summary>
-    /// <paramref name="count"/> mounts as a component's own slots.
+    /// Mounts named <paramref name="names"/> as a component's own slots.
     /// </summary>
-    static SlotDefinition[] Mounts(int count) =>
+    static SlotDefinition[] Mounts(string[] names) =>
     [
-        .. MountNames.Take(count).Select((name, i) => new SlotDefinition(MountId(i)) { Name = name, Kind = Turret, Width = TurretWidth, Height = TurretHeight }),
+        .. names.Select((name, i) => new SlotDefinition(MountId(i)) { Name = name, Kind = Turret, Width = TurretWidth, Height = TurretHeight }),
     ];
 
     /// <summary>

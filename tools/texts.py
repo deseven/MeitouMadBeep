@@ -31,6 +31,7 @@ for f in sorted(files):
         for s in re.finditer(lit, m.group(1)): add(s.group(1), base)
     for m in re.finditer(r'\b\w+\(\w+Id, ' + lit + r'\)', src): add(m.group(1), base)
     for m in re.finditer(r'\bconst string Refused = ' + lit, src): add(m.group(1), base)
+    for m in re.finditer(r'(?<!\w)\(\s*' + lit + r',\s*new Vector3\(', src): add(m.group(1), base)
     for m in re.finditer(r'\bDetail\(\s*' + lit, src): add(m.group(1), base)
     for m in re.finditer(r'\bnew BuiltInTank\(\s*' + lit, src): add(m.group(1), base)
     for m in re.finditer(r'\b(?:Changed|Noted)\(\s*' + lit, src): add(m.group(1), base)

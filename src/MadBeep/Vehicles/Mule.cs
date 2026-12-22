@@ -10,7 +10,7 @@ public sealed partial class MadBeepMod
     /// and the bonnet boxes of their own over it); four wheels of 0.5 m radius 4.3 m apart, the rear ones driven (or all four), the front ones
     /// steering. A tall bonnet between round fenders, a headlamp on a bracket either side of the grille, a three-seat cab (the bench's riders
     /// held in) with a 5 by 5 inventory, and behind it a bare frame that takes a body (art/build_mule.py makes its meshes). It
-    /// runs over the characters it hits (past the impacts' heavy mass). A 3230 kg chassis that needs an engine, springs and tyres
+    /// runs over the characters it hits (past the impacts' heavy mass). A 3098 kg chassis that needs an engine, springs and tyres
     /// (<see cref="MuleSlots"/>: its stock V6 diesel, stock suspension and medium all-terrain tires make it 4.2 t, 110 kW, 85 km/h).
     /// </summary>
     static VehicleDefinition Mule(string id, string name) => new(id)
@@ -60,11 +60,10 @@ public sealed partial class MadBeepMod
     /// The Mule's slots: its engine (the medium bay; the V8s and the V10s show through its bonnet and breathe out of a stack up the cab's back
     /// right corner), its suspension (the off-road one on its lifted axles, the body 15 cm higher) and its tyres (twins behind),
     /// all three needed, a place for an AWD kit (without one only the rear wheels are driven), and the frame behind the cab
-    /// (each body with its own floor, its top at y 5.5 from z 0.6 to -38.8; art/build_mule.py): a covered bed (two stacking grids of 32 by
-    /// 32), a passenger box (ten
-    /// seats facing ahead in five rows either side of an aisle, held in), a gun platform (three crossbow turrets down its middle
+    /// (each body with its own floor, its top at y 5.5 from z 0.6 to -38.8; art/build_mule.py): a covered bed (four stacking grids of 20 by
+    /// 20), a passenger box (ten seats facing ahead in five rows either side of an aisle, held in), a gun platform (three crossbow turrets down its middle
     /// on tiers stepping up toward the back, each gunner on a stool in front of theirs behind armour, held in), or a fuel tank (a tank
-    /// lying along the bed in a scrap frame that holds fuel cans only: the others refuel from it), all heavy (the tank once full): the
+    /// lying along the bed in a scrap frame that carries fuel for others, who refuel from it), all heavy (the tank once full): the
     /// truck's springs are set for its chassis with a body on; and armour up to plates.
     /// </summary>
     static SlotDefinition[] MuleSlots()
@@ -89,8 +88,8 @@ public sealed partial class MadBeepMod
             },
             Components.GearboxBay(EngineTier.Medium, Components.StockGearbox(EngineTier.Medium)) with { Point = OnTop("mule", 0, 20), Box = Beside("mule", 1, 19.7f) },
             // Saddle tanks on the frame's sides behind the cab.
-            .. Tanked(EngineTier.Medium, (new Vector3(-9, -1, -3), OnTop("mule", -9, -3), Beside("mule", -1, -3)),
-                (new Vector3(9, -1, -3), OnTop("mule", 9, -3), Beside("mule", 1, -3))),
+            .. Tanked(EngineTier.Medium, ("Right tank", new Vector3(-9, -1, -3), OnTop("mule", -9, -3), Beside("mule", -1, -3)),
+                ("Left tank", new Vector3(9, -1, -3), OnTop("mule", 9, -3), Beside("mule", 1, -3))),
             Sprung(new SlotDefinition("suspension") { Point = OnTop("mule", -6.8f, 25), Box = Beside("mule", -1, 25.1f) },
                 [new(Components.StockSprings, 200), new(Components.OffRoadSprings, 280, 1.5f, 1.3f)], MuleRest,
                 kit => [new(kit.Id == Components.StockSprings.Id ? "madbeep_mule_axles.mesh" : "madbeep_mule_axles_lifted.mesh")]),
@@ -108,7 +107,7 @@ public sealed partial class MadBeepMod
             },
             new SlotDefinition("body")
             {
-                Name = "Bay", Kind = Components.Body, Width = 12, Height = 20, Point = OnTop("mule", 0, -19), Box = Beside("mule", -1, -19),
+                Name = "Bed", Kind = Components.Body, Width = 12, Height = 20, Point = OnTop("mule", 0, -19), Box = Beside("mule", -1, -19),
                 Adapt = Fitted(
                     (Components.CoveredBed, [new("madbeep_mule_cargo.mesh")], null),
                     (Components.MuleTanker, [new("madbeep_mule_tanker.mesh")], null),

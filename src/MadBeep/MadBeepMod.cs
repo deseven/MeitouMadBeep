@@ -164,8 +164,8 @@ public sealed partial class MadBeepMod : IMod, IModDataPhase
 
     /// <summary>
     /// The least width of the framework's slot block in the vehicle window, and the gap between a picture and a column of such blocks beside
-    /// it (layout pixels). A block grows about its middle to what the vehicle's longest slot name needs in the player's language, up to 216
-    /// (the Spanish "Depósito de combustible 2"): the gap leaves it that room, so that no block covers the picture.
+    /// it (layout pixels). A block grows about its middle to what the vehicle's longest slot name needs in the player's language, up to 207
+    /// (the Spanish "Depósito de combustible"): the gap leaves it that room, so that no block covers the picture.
     /// </summary>
     const float BlockWidth = 140, ColumnGap = 38;
 
@@ -233,7 +233,8 @@ public sealed partial class MadBeepMod : IMod, IModDataPhase
     /// A ship's anchors (art/anchorkit.py): the light fluke anchor or the <paramref name="heavy"/> stockless one, drawn with its chain at
     /// <paramref name="scale"/>, at <paramref name="places"/> (each ship's script prints them). The meshes' reach from the shackle to the
     /// crown and the links' pitch are at scale 1 (anchorkit's <c>BASIC_L</c>, <c>HEAVY_L</c>, <c>LINKS</c>); the framework takes the size
-    /// at the scale and the pitch at scale 1. <paramref name="chain"/> is the deepest bed it reaches from the hawse (units).
+    /// at the scale and the pitch at scale 1. <paramref name="chain"/> is the deepest bed it reaches from the hawse (units): a boat with
+    /// anchors lowers its ramp only at anchor or aground, so give a ramp's boat enough for the water off a coast.
     /// </summary>
     static AnchorGear ShipAnchors(bool heavy, float scale, float chain, params AnchorPlace[] places) => new()
     {
@@ -251,7 +252,8 @@ public sealed partial class MadBeepMod : IMod, IModDataPhase
     /// roller at <paramref name="place"/> (each boat's script prints it). The rope is the framework's chain made of short round pieces of rope
     /// (anchorkit's <c>ROPE_PITCH</c>, overlapping so that a bend opens no gap; their quarter turns don't show); the grapnel's reach from its
     /// ring to its crown is anchorkit's <c>GRAPNEL_L</c> at scale 1. <paramref name="rope"/> is the deepest bed it reaches from the hawse
-    /// (units). Light gear on a hand winch: let go by hand, it sinks slower than a ship's and is wound up slowly.
+    /// (units). Light gear on a hand winch: let go by hand, it sinks slower than a ship's and is wound up slowly. A grapnel on a rope, with
+    /// no hawse pipe and no chain, is what the small boats have by the owner's decision.
     /// </summary>
     static AnchorGear BoatAnchor(float scale, float rope, AnchorPlace place) => new()
     {
@@ -480,7 +482,8 @@ public sealed partial class MadBeepMod : IMod, IModDataPhase
     /// <summary>
     /// A chassis' built-in tanks (the framework's <see cref="VehicleDefinition.BuiltInTanks"/>): about <paramref name="litres"/> shared out
     /// over <paramref name="tanks"/> by their stations' shares, each rounded to 500 l; the chassis'
-    /// <see cref="VehicleDefinition.FuelCapacity"/> is their sum (<see cref="Litres"/>).
+    /// <see cref="VehicleDefinition.FuelCapacity"/> is their sum (<see cref="Litres"/>). Keep the tanks' names short, and the same where
+    /// ships are laid out the same: the Fuel tab's name column has to hold them in every language.
     /// </summary>
     static BuiltInTank[] BuiltIn(float litres, params (TankStation Station, BuiltInTank Tank)[] tanks)
     {
@@ -492,18 +495,18 @@ public sealed partial class MadBeepMod : IMod, IModDataPhase
 
     /// <summary>
     /// A vehicle's fuel tanks of <paramref name="size"/> (<see cref="Components.TankBays"/>), one at each of <paramref name="places"/>:
-    /// where the tank is in the vehicle (what a blast throws it from), its point and its box in the window. The chassis' mass is
+    /// its name, where the tank is in the vehicle (what a blast throws it from), its point and its box in the window. The chassis' mass is
     /// without the stock tanks and its constant is fitted with them full.
     /// </summary>
-    static IEnumerable<SlotDefinition> Tanked(EngineTier size, params (Vector3 Mount, Vector2 Point, Vector2 Box)[] places) =>
+    static IEnumerable<SlotDefinition> Tanked(EngineTier size, params (string Name, Vector3 Mount, Vector2 Point, Vector2 Box)[] places) =>
         Tanked(size, places.Length, places);
 
     /// <summary>
-    /// As <see cref="Tanked(EngineTier, ValueTuple{Vector3, Vector2, Vector2}[])"/>, the first <paramref name="stocked"/> bays coming with the
+    /// As <see cref="Tanked(EngineTier, ValueTuple{string, Vector3, Vector2, Vector2}[])"/>, the first <paramref name="stocked"/> bays coming with the
     /// stock tank and the rest empty: where the bays would carry far more than the vehicle's hours.
     /// </summary>
-    static IEnumerable<SlotDefinition> Tanked(EngineTier size, int stocked, params (Vector3 Mount, Vector2 Point, Vector2 Box)[] places) =>
-        Components.TankBays(size, places.Length, stocked).Zip(places, (bay, place) => bay with { Mount = place.Mount, Point = place.Point, Box = place.Box });
+    static IEnumerable<SlotDefinition> Tanked(EngineTier size, int stocked, params (string Name, Vector3 Mount, Vector2 Point, Vector2 Box)[] places) =>
+        Components.TankBays(size, places.Length, stocked).Zip(places, (bay, place) => bay with { Name = place.Name, Mount = place.Mount, Point = place.Point, Box = place.Box });
 
     /// <summary>
     /// A ship's side thrusters' slot of <paramref name="size"/> (<see cref="Components.ThrusterBay"/>), its mount and point at the bow
@@ -600,7 +603,9 @@ public sealed partial class MadBeepMod : IMod, IModDataPhase
     /// bare ones its body is drawn round): each drawn with its type's model, as much bigger as the type is, and moved out by half of what it gains in
     /// width so that it clears the body. Track units (one size, the frame as modelled) stand in the wheels' places, on one line (the lowest
     /// mounts'), moved out as far as they are wider than the wheels; the framework lifts the body by what a bigger wheel adds. The
-    /// wheels <paramref name="twin"/> picks are dual wheels on one hub, drawn with the type's twin model.
+    /// wheels <paramref name="twin"/> picks are dual wheels on one hub, drawn with the type's twin model. What stands outside the
+    /// vehicle's boxes this way is outside what drivers keep clear, so it has to stay small: what reaches further gets a box of its own (as
+    /// the Foxhound's sidecar has).
     /// </summary>
     static VehicleDefinition Shod(VehicleDefinition d, ComponentDefinition tyres, Func<WheelDefinition, bool>? twin = null)
     {

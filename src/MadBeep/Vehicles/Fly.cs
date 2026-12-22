@@ -76,7 +76,7 @@ public sealed partial class MadBeepMod
             },
         },
         // Either side of the mast; one comes stocked: two hours and more aloft (its model flew an hour and a half).
-        .. Tanked(EngineTier.Light, 1, (new Vector3(-5, 2, 6), OnTop("fly", -5, 6), Beside("fly", -1, 13.9f)), (new Vector3(5, 2, 6), OnTop("fly", 5, 6), Beside("fly", 1, 13.9f))),
+        .. Tanked(EngineTier.Light, 1, ("Right tank", new Vector3(-5, 2, 6), OnTop("fly", -5, 6), Beside("fly", -1, 13.9f)), ("Left tank", new Vector3(5, 2, 6), OnTop("fly", 5, 6), Beside("fly", 1, 13.9f))),
         Armoured("fly", OnTop("fly", 0, -16), Beside("fly", -1, -16.1f), 30),
     ];
 

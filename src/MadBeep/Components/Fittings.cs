@@ -27,7 +27,8 @@ static partial class Components
         LargeTugScrew = Screw("large-tug", "Large tug propeller", 8, 600, 5000, size: 1.4f, pitch: 90, turn: 1.3f);
 
     /// <summary>
-    /// A ship's side thrusters: a tunnel across the hull at the bow and another at the stern (the framework's places), each with a screw
+    /// A ship's side thrusters: a tunnel across the hull at the bow and another at the stern (the framework's default places, where the hulls'
+    /// scripts model the tunnels' mouths, THRUSTER_*: other places need both changed), each with a screw
     /// driven hydraulically off the engines while they run, drawing no electricity: they push the hull sideways (it strafes) and turn it on
     /// the spot. In two sizes, as the screws are, each in two versions, the high-performance one with half as much power again, heavier and
     /// dearer: medium ones (6 by 4 cells) for a fast ship, their power a small share of its engines' (<see cref="MediumThrusterShare"/>),

@@ -148,8 +148,8 @@ public sealed partial class MadBeepMod
             },
             Armoured("firefly", OnTop("firefly", 0, 24), Beside("firefly", 1, 47.5f), 150, 350, 850),
             // Under the cabin's floor, beneath the front seats.
-            .. Tanked(EngineTier.Medium, (new Vector3(-7, -11, 14), OnTop("firefly", -7, 14), Beside("firefly", -1, 39.4f)),
-                (new Vector3(7, -11, 14), OnTop("firefly", 7, 14), Beside("firefly", 1, 20.6f))),
+            .. Tanked(EngineTier.Medium, ("Right tank", new Vector3(-7, -11, 14), OnTop("firefly", -7, 14), Beside("firefly", -1, 39.4f)),
+                ("Left tank", new Vector3(7, -11, 14), OnTop("firefly", 7, 14), Beside("firefly", 1, 20.6f))),
             Pylon("left", "Left side", 1, "madbeep_firefly_turret_left.mesh", "Left gunner"),
             Pylon("right", "Right side", -1, "madbeep_firefly_turret_right.mesh", "Right gunner"),
             new SlotDefinition("bay")

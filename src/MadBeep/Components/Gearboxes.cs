@@ -6,15 +6,16 @@ namespace MadBeep;
 /// <summary>
 /// The gearboxes of the ground vehicles with an engine: the framework's <see cref="Gearing"/>, no simulated gears. Each caps the
 /// vehicle's top speed (its "Max speed": the engine's power may hold it under that) and sets how hard it pulls from rest and up a
-/// slope (its first gear's pull speed: the lower, the harder). Of each tier a standard box (the stock one, over every stock vehicle's
-/// speed), a low-range box (slow, pulling hard: a weak engine moves a heavy load) and an overdrive box (fast, pulling weakly: it
-/// wants a strong engine). A gearbox bay takes its own tier's only.
+/// slope (its first gear's pull speed: the lower, the harder). Of each tier a standard box (the stock one), a low-range box (slow,
+/// pulling hard: a weak engine moves a heavy load) and an overdrive box (fast, pulling weakly: it
+/// wants a strong engine). A gearbox bay takes its own tier's only. Most stock vehicles already run at their standard box's top speed, on
+/// purpose: a stronger engine pulls and climbs better there, and is faster only on an overdrive box.
 /// </summary>
 static partial class Components
 {
     /// <summary>
     /// A gearbox's figures: its top speed (km/h) and pull speed (m/s) by tier, its gears, and its weight (kg) and value at the light
-    /// tier. The standard boxes' tops are over every stock vehicle's speed of their tier.
+    /// tier.
     /// </summary>
     static readonly Dictionary<string, (float[] Kmh, float Pull, int Gears, float Kg, int Value)> GearboxFigures = new()
     {

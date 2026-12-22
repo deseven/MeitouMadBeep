@@ -52,15 +52,15 @@ static class EngineUpgrades
     /// </summary>
     static readonly Dictionary<string, string> UpgradeTexts = new()
     {
-        [Supercharger] = "A blower driven off the crank that forces more air in: more power, but it is heavy. An engine takes one.",
-        [Injection] = "Reworked injection or carburettors that meter the fuel better: more power for nothing. An engine takes one.",
-        [Generator] = "A second dynamo run off the engine: it makes as much electricity again as the engine's own. An engine takes several. What they make takes engine power.",
-        [Overbore] = "Cylinders bored out with bigger pistons: more power and a lighter block, but the vehicle has less health. An engine takes one.",
-        [Intercooler] = "Cools what a turbo or a supercharger forces in: each of them gives half again as much. An engine takes one.",
-        [Turbo] = "A turbine in the exhaust that forces more air in: more power for little weight. An engine takes one.",
-        [TwinTurbo] = "A turbine for each bank: more power for little weight. An engine takes one.",
-        [FuelInjection] = "Injection set up to waste nothing: the same power on less fuel. An engine takes one.",
-        [LeanBurn] = "Jets and timing set for a lean mixture: much less fuel, a little less power. An engine takes one.",
+        [Supercharger] = "A blower driven off the crank: more power, but heavy and thirsty. One per engine.",
+        [Injection] = "Reworked jets that meter the fuel better: more power at no extra weight. One per engine.",
+        [Generator] = "A second dynamo, for more turrets and lamps. Its output costs engine power. An engine takes several.",
+        [Overbore] = "Bigger pistons in bored-out cylinders: stronger and lighter, but easier to wreck. One per engine.",
+        [Intercooler] = "Cools the air a turbo or supercharger forces in; no use without either. One per engine.",
+        [Turbo] = "A turbine in the exhaust: a lot of power for little weight. One per engine.",
+        [TwinTurbo] = "A turbine for each bank: the most power any upgrade gives. One per engine.",
+        [FuelInjection] = "Injection set up to waste nothing: the same power on less fuel. One per engine.",
+        [LeanBurn] = "Jets and timing set for a lean mixture: much less fuel, a little less power. One per engine.",
     };
 
     /// <summary>

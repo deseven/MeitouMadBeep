@@ -11,7 +11,7 @@ public sealed partial class MadBeepMod
     /// saddle for its rider and nothing else: no inventory. It stands on two wheels only while it is ridden or left on its stand
     /// (the framework's balance): it leans into its turns, and struck or thrown off its line it goes down with its rider and lies
     /// there until somebody takes the saddle. Its right side (-x) takes a sidecar, which makes it a three-wheeler that stands by
-    /// itself (art/build_foxhound.py makes its meshes). A 105 kg chassis that needs an engine, forks and tyres
+    /// itself (art/build_foxhound.py makes its meshes). A 70 kg chassis that needs an engine, forks and tyres
     /// (<see cref="FoxhoundSlots"/>: its stock flat twin, forks and all-terrain tyres make it 195 kg, 14 kW, 100 km/h: the quickest
     /// thing on wheels for its power).
     /// </summary>
@@ -27,6 +27,7 @@ public sealed partial class MadBeepMod
         // A rider's air drag on a bare frame (about 0.6 m²): flat out it runs to its gearbox's redline, 100 km/h on the flat twin.
         Drag = 0.036f,
         Resistance = 0.036f,
+        // Its largest lean has to stay over the one a driver corners at (0.5 g, about 27 degrees): don't lower the default.
         Balance = new BalanceDefinition(),
         Impacts = Impacts,
         Parts =
@@ -109,7 +110,7 @@ public sealed partial class MadBeepMod
             },
             Components.GearboxBay(EngineTier.Light, Components.StockGearbox(EngineTier.Light)) with { Point = OnTop("foxhound", 1.5f, -3), Box = Beside("foxhound", 1, -3) },
             // On the frame between the saddle and the steering head.
-            .. Tanked(EngineTier.Light, (new Vector3(0, 2.5f, 2.5f), OnTop("foxhound", 0.5f, 2.5f), Beside("foxhound", -1, 2.5f))),
+            .. Tanked(EngineTier.Light, ("Fuel tank", new Vector3(0, 2.5f, 2.5f), OnTop("foxhound", 0.5f, 2.5f), Beside("foxhound", -1, 2.5f))),
             new SlotDefinition("suspension")
             {
                 Name = "Suspension", Kind = Components.Suspension, Width = 4, Height = 3, Required = true, Stock = Components.StockForks,
@@ -123,7 +124,7 @@ public sealed partial class MadBeepMod
             },
             new SlotDefinition("sidecar")
             {
-                Name = "Side", Kind = Components.Sidecar, Width = 8, Height = 6, Point = OnTop("foxhound", -2.5f, -2), Box = Beside("foxhound", -1, -1.6f),
+                Name = "Sidecar", Kind = Components.Sidecar, Width = 8, Height = 6, Point = OnTop("foxhound", -2.5f, -2), Box = Beside("foxhound", -1, -1.6f),
                 Adapt = Fitted(
                     // On the tub's seat (its cushion's top at y -0.9, its middle at z -4.5): the sitting clip's hips 4.5 above and 1.5
                     // ahead of the feet, the shins down through the floor inside the hull. The floor-sitting clip sprawled its body over
@@ -156,7 +157,8 @@ public sealed partial class MadBeepMod
     static VehicleDefinition Sidecar(VehicleDefinition d) => d with
     {
         Balance = null,
-        // Its mass over the whole rig's width, from the bike's left side to the sidecar's wheel.
+        // Its mass over the whole rig's width, from the bike's left side to the sidecar's wheel: with the motorcycle's narrow one its own
+        // tyres throw it about.
         MassSize = new Vector3(16, 7, 20),
         CentreOfMass = new Vector3(-3, -2.3f, -1.5f),
         Drag = d.Drag * 1.6f,

@@ -64,13 +64,13 @@ public sealed partial class MadBeepMod
     /// </summary>
     static SlotDefinition[] PelicanSlots() =>
     [
-        Components.EngineBay("engine", "Engine", EngineTier.Medium) with
+        Components.EngineBay("engine", "Left engine", EngineTier.Medium) with
         {
             Required = true, Stock = Components.V6Diesel,
             Mount = new Vector3(13, 10, -55), Point = OnTop("pelican", 13, -50), Box = Beside("pelican", 1, -45.8f), Draws = false,
             Fit = (d, _) => Voiced(d, 4, 2500),
         },
-        Components.EngineBay("engine2", "Second engine", EngineTier.Medium) with
+        Components.EngineBay("engine2", "Right engine", EngineTier.Medium) with
         {
             Mount = new Vector3(-13, 10, -55), Point = OnTop("pelican", -13, -50), Box = Beside("pelican", -1, -45.8f), Draws = false,
         },
@@ -81,7 +81,7 @@ public sealed partial class MadBeepMod
             Mount = new Vector3(0, -8.7f, -63), Point = OnTop("pelican", 0, -62), Box = Beside("pelican", 1, -63.4f), Adapt = Screwed(2.3f),
         },
         // Under the well deck ahead of the station: two and a half days of its stock engine at full power.
-        .. Tanked(EngineTier.Heavy, (new Vector3(-8, 2, -35), OnTop("pelican", -8, -35), Beside("pelican", -1, -28.2f))),
+        .. Tanked(EngineTier.Heavy, ("Fuel tank", new Vector3(-8, 2, -35), OnTop("pelican", -8, -35), Beside("pelican", -1, -28.2f))),
         Armoured("pelican", OnTop("pelican", 0, 0), Beside("pelican", -1, 0), 600, 1500),
     ];
 

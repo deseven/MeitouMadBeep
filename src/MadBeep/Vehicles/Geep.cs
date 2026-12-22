@@ -8,8 +8,8 @@ public sealed partial class MadBeepMod
     /// <summary>
     /// The Geep: a one-seat scout cobbled from scrap on the lines of the quarter-ton field car, a stubby 2.4 m body round a full-size cockpit
     /// (its physics box 15 by 6 by 24), four wheels of 0.3 m radius 1.52 m apart, all driven, the front ones steering. Its seat is on the
-    /// centreline behind the cowl, open unless it has a hardtop; two headlamps in its grille; behind it the load bed, a 10 by 10
-    /// inventory without stacking (art/build_geep.py makes its meshes). It hits the characters it runs into. A 367 kg chassis that
+    /// centreline behind the cowl, open unless it has a hardtop; two headlamps in its grille; behind it the load bed, a 5 by 5
+    /// inventory without stacking (art/build_geep.py makes its meshes). It hits the characters it runs into. A 332 kg chassis that
     /// needs an engine, springs and tyres (<see cref="GeepSlots"/>: its stock inline-four, springs and all-terrain tyres make it
     /// 585 kg, 30 kW, 100 km/h), and takes a hardtop and armour.
     /// </summary>
@@ -68,7 +68,7 @@ public sealed partial class MadBeepMod
             },
             Components.GearboxBay(EngineTier.Light, Components.StockGearbox(EngineTier.Light)) with { Point = OnTop("geep", 0, 3), Box = Beside("geep", 1, 3) },
             // Under the load bed, behind the seat.
-            .. Tanked(EngineTier.Light, (new Vector3(3.5f, -4, -10), OnTop("geep", 3.5f, -10), Beside("geep", 1, -10))),
+            .. Tanked(EngineTier.Light, ("Fuel tank", new Vector3(3.5f, -4, -10), OnTop("geep", 3.5f, -10), Beside("geep", 1, -10))),
             Sprung(new SlotDefinition("suspension") { Mount = new Vector3(0, -3, -7.6f), Point = OnTop("geep", -3.7f, -7.6f), Box = Beside("geep", -1, -7.6f), Draws = false },
                 [new(Components.StockSprings, 40), new(Components.OffRoadSprings, 55)]),
             new SlotDefinition("tyres")

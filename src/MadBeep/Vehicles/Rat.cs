@@ -8,7 +8,7 @@ public sealed partial class MadBeepMod
     /// <summary>
     /// The Rat: a 4.4 m buggy frame (its physics box 18 by 6 by 44) under a roll cage, a short bonnet, four wheels 3.2 m
     /// apart (a narrow front pair of 0.33 m radius, a wider rear one of 0.42 m on fat tyres), the rear ones driven (an AWD kit drives all), the front ones steering, two headlamps on the bonnet, two bucket seats side by side (the driver's on its -x side) and behind them an empty bay for one of its
-    /// kits, a 5 by 5 inventory of its own (art/build_rat.py makes its meshes); it hits the characters it runs into. A 677 kg chassis
+    /// kits, a 5 by 5 inventory of its own (art/build_rat.py makes its meshes); it hits the characters it runs into. A 642 kg chassis
     /// that needs an engine, a suspension and tyres (<see cref="RatSlots"/>: its stock Rattler single, springs and all-terrain tyres make it
     /// 820 kg, 11 kW, 65 km/h); without tyres or suspension it lies on its frame.
     /// </summary>
@@ -68,7 +68,7 @@ public sealed partial class MadBeepMod
             },
             Components.GearboxBay(EngineTier.Light, Components.StockGearbox(EngineTier.Light)) with { Point = OnTop("rat", 0, -12), Box = Beside("rat", -1, -12) },
             // Under the bonnet, ahead of the dash.
-            .. Tanked(EngineTier.Light, (new Vector3(4, 0, 14), OnTop("rat", 4, 14), Beside("rat", 1, 14))),
+            .. Tanked(EngineTier.Light, ("Fuel tank", new Vector3(4, 0, 14), OnTop("rat", 4, 14), Beside("rat", 1, 14))),
             Sprung(new SlotDefinition("suspension") { Mount = new Vector3(0, -3.9f, 16), Point = OnTop("rat", -4.8f, 16), Box = Beside("rat", -1, 17.3f), Draws = false },
                 [new(Components.StockSprings, 40), new(Components.OffRoadSprings, 55)]),
             new SlotDefinition("tyres")
@@ -84,7 +84,7 @@ public sealed partial class MadBeepMod
             },
             new SlotDefinition("bay")
             {
-                Name = "Bay", Kind = Components.Bay, Width = 8, Height = 6, Point = OnTop("rat", 0, -8), Box = Beside("rat", 1, -8),
+                Name = "Rear bay", Kind = Components.Bay, Width = 8, Height = 6, Point = OnTop("rat", 0, -8), Box = Beside("rat", 1, -8),
                 Refuses = Only(Components.RatBench, Components.RatTrunk, Components.RatTurret),
                 Adapt = Fitted(
                     (Components.RatBench, [new("madbeep_rat_seats.mesh")],

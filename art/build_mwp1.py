@@ -3,9 +3,9 @@ armoured torso with a nose cockpit (a slit to look out of), its engine laid acro
 each shoulder and one on its back where a pod is hung, a pelvis under it with the hip housings, and two legs that bend
 forward at the knee: a plated thigh, a heavy shin with a ram behind it, and a splayed foot of two toes and a heel spur. Its other legs
 (the reverse-joint ones) have the same lengths and feet and bend backward at the knee as a bird's: a haunch plate behind the thigh with
-its ram ahead, a spurred hock, a lighter shin plated in front with a tendon ram down its back. Two more sets have four legs and bring a
+its ram ahead, a spurred hock, a lighter shin plated in front with a tendon ram down its back. Two more sets have six and four legs and bring a
 frame that carries their hips, bolted under the torso over the two-legged ones' hip housings: the spider legs stand splayed round the
-body from turrets at the corners of a cradle (a short arm out to a knee as high as the hip, a long shin down to a round clawed foot),
+body from turrets round a cradle (a short arm out to a knee as high as the hip, a long shin down to a round clawed foot),
 the quadruped legs stand under a spine that reaches out fore and aft of the torso, the fore pair's knees bending forward and the hind
 pair's backward (the stock and the reverse-joint legs made smaller, on hooves). The pods: a cargo box and the weapon arm (a bulky shoulder on
 the joint, its hinge along the body under a pauldron, a thick armoured upper arm from it down to the elbow, held out as far as the legs

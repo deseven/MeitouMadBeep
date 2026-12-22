@@ -3,32 +3,32 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: ru_RU\n"
 
-msgid "A big propeller of fine pitch: it pulls hard from rest and the boat turns faster, but its push runs out early, so a fast boat is slower on it."
-msgstr "Большой винт с мелким шагом: сильно тянет с места, и лодка поворачивает быстрее, но его тяга рано кончается, поэтому быстрая лодка с ним медленнее."
+msgid "Big and shallow: a hard pull from rest for heavy loads, but it runs out of push at speed."
+msgstr "Большой, с мелким шагом: сильно тянет с места тяжёлый груз, но на скорости его тяга кончается."
 
-msgid "A blower driven off the crank that forces more air in: more power, but it is heavy. An engine takes one."
-msgstr "Нагнетатель с приводом от коленвала, вгоняющий больше воздуха: больше мощности, но он тяжёлый. На двигатель — один."
+msgid "A blower driven off the crank: more power, but heavy and thirsty. One per engine."
+msgstr "Нагнетатель с приводом от коленвала: больше мощности, но он тяжёлый и прожорливый. На двигатель — один."
 
-msgid "A smaller propeller of coarse pitch: it pulls less from rest but keeps pushing at speed, so it is faster only with power to spare; the boat turns slower."
-msgstr "Меньший винт с крупным шагом: с места тянет слабее, но продолжает толкать на скорости, поэтому быстрее только при запасе мощности; лодка поворачивает медленнее."
+msgid "Small and steep: a weak pull from rest, but with power to spare the boat goes faster."
+msgstr "Малый, с крупным шагом: с места тянет слабо, но при запасе мощности лодка идёт быстрее."
 
-msgid "A second dynamo run off the engine: it makes as much electricity again as the engine's own. An engine takes several. What they make takes engine power."
-msgstr "Вторая динамо-машина с приводом от двигателя: даёт столько же электричества, сколько собственная у двигателя. На двигатель ставится несколько. Выработка отнимает мощность двигателя."
+msgid "A second dynamo, for more turrets and lamps. Its output costs engine power. An engine takes several."
+msgstr "Вторая динамо-машина: больше турелей и фар. Её ток отнимает мощность двигателя. На двигатель ставится несколько."
 
-msgid "The tires a vehicle comes with: a mild block tread, fair on roads and on loose ground alike."
-msgstr "Шины, с которыми машина выходит с завода: мягкий блочный протектор, сносный и на дорогах, и на рыхлом грунте."
+msgid "A mild block tread: rolls easiest on dirt and roads, but struggles in sand and ash."
+msgstr "Мягкий блочный протектор: легче всех катится по земле и дорогам, но вязнет в песке и пепле."
 
-msgid "A plain propeller."
-msgstr "Обычный винт."
+msgid "An all-round propeller: a fair pull from rest and a fair top speed."
+msgstr "Универсальный винт: приличная тяга с места и приличный предел скорости."
 
-msgid "A transfer case and shafts that drive every wheel: a better hold on loose ground and slopes."
-msgstr "Раздаточная коробка и валы на все колёса: лучше держит на рыхлом грунте и склонах."
+msgid "A transfer case and extra shafts: a better pull on loose ground and up slopes, for a little weight."
+msgstr "Раздаточная коробка и лишние валы: лучше тянет на рыхлом грунте и в гору, а весит немного."
 
-msgid "A turbine for each bank: more power for little weight. An engine takes one."
-msgstr "По турбине на каждый ряд цилиндров: больше мощности при малом весе. На двигатель — один комплект."
+msgid "A turbine for each bank: the most power any upgrade gives. One per engine."
+msgstr "По турбине на каждый ряд цилиндров: больше мощности не даёт ни одно улучшение. На двигатель — один комплект."
 
-msgid "A turbine in the exhaust that forces more air in: more power for little weight. An engine takes one."
-msgstr "Турбина в выпуске, вгоняющая больше воздуха: больше мощности при малом весе. На двигатель — одна."
+msgid "A turbine in the exhaust: a lot of power for little weight. One per engine."
+msgstr "Турбина в выпуске: много мощности при малом весе. На двигатель — одна."
 
 msgid "AWD kit"
 msgstr "Комплект полного привода"
@@ -57,8 +57,17 @@ msgstr "Восстановление равновесия"
 msgid "Bandstand gunner"
 msgstr "Стрелок на площадке"
 
-msgid "Bay"
-msgstr "Отсек"
+msgid "Bed"
+msgstr "Кузов"
+
+msgid "Front bay"
+msgstr "Передний отсек"
+
+msgid "Rear bay"
+msgstr "Задний отсек"
+
+msgid "Carriage"
+msgstr "Повозка"
 
 msgid "Bed front left"
 msgstr "Кузов спереди слева"
@@ -72,22 +81,22 @@ msgstr "Кузов сзади слева"
 msgid "Bed rear right"
 msgstr "Кузов сзади справа"
 
-msgid "Bench 1 left"
+msgid "Bench 1 port"
 msgstr "Скамья 1 слева"
 
 msgid "Bench 1 middle"
 msgstr "Скамья 1 в центре"
 
-msgid "Bench 1 right"
+msgid "Bench 1 stbd"
 msgstr "Скамья 1 справа"
 
-msgid "Bench 2 left"
+msgid "Bench 2 port"
 msgstr "Скамья 2 слева"
 
 msgid "Bench 2 middle"
 msgstr "Скамья 2 в центре"
 
-msgid "Bench 2 right"
+msgid "Bench 2 stbd"
 msgstr "Скамья 2 справа"
 
 msgid "Bench left"
@@ -102,8 +111,8 @@ msgstr "Скамья справа"
 msgid "Better grip on all terrain"
 msgstr "Лучше сцепление на любой местности"
 
-msgid "Bolted steel panels over the vital parts: 50% more health, and it takes a harder crash."
-msgstr "Стальные листы на болтах поверх важных узлов: на 50% больше здоровья, и выдерживает более сильные удары."
+msgid "Bolted steel panels over the vital parts: solid protection, at over twice the weight of scrap."
+msgstr "Стальные листы на болтах поверх важных узлов: надёжная защита, но вдвое с лишним тяжелее листов из лома."
 
 msgid "Boosts"
 msgstr "Наддув"
@@ -111,40 +120,58 @@ msgstr "Наддув"
 msgid "Bow gunner"
 msgstr "Стрелок на носу"
 
-msgid "Bridge left"
+msgid "Bridge port"
 msgstr "Мостик слева"
 
-msgid "Bridge right"
+msgid "Bridge stbd"
 msgstr "Мостик справа"
 
 msgid "Cabin 1 left"
 msgstr "Каюта 1 слева"
 
+msgid "Cabin 1 port"
+msgstr "Каюта 1 слева"
+
 msgid "Cabin 1 right"
+msgstr "Каюта 1 справа"
+
+msgid "Cabin 1 stbd"
 msgstr "Каюта 1 справа"
 
 msgid "Cabin 2 left"
 msgstr "Каюта 2 слева"
 
+msgid "Cabin 2 port"
+msgstr "Каюта 2 слева"
+
 msgid "Cabin 2 right"
+msgstr "Каюта 2 справа"
+
+msgid "Cabin 2 stbd"
 msgstr "Каюта 2 справа"
 
 msgid "Cabin 3 left"
 msgstr "Каюта 3 слева"
 
+msgid "Cabin 3 port"
+msgstr "Каюта 3 слева"
+
 msgid "Cabin 3 right"
 msgstr "Каюта 3 справа"
 
-msgid "Cabin 4 left"
+msgid "Cabin 3 stbd"
+msgstr "Каюта 3 справа"
+
+msgid "Cabin 4 port"
 msgstr "Каюта 4 слева"
 
-msgid "Cabin 4 right"
+msgid "Cabin 4 stbd"
 msgstr "Каюта 4 справа"
 
-msgid "Cabin 5 left"
+msgid "Cabin 5 port"
 msgstr "Каюта 5 слева"
 
-msgid "Cabin 5 right"
+msgid "Cabin 5 stbd"
 msgstr "Каюта 5 справа"
 
 msgid "Captain"
@@ -189,8 +216,8 @@ msgstr "Банки Кода"
 msgid "Cod: components"
 msgstr "Код: детали"
 
-msgid "Cools what a turbo or a supercharger forces in: each of them gives half again as much. An engine takes one."
-msgstr "Охлаждает то, что нагоняют турбина или нагнетатель: каждый даёт в полтора раза больше. На двигатель — один."
+msgid "Cools the air a turbo or supercharger forces in; no use without either. One per engine."
+msgstr "Охлаждает воздух, который нагоняют турбина или нагнетатель; без них бесполезен. На двигатель — один."
 
 msgid "Coxswain"
 msgstr "Старшина шлюпки"
@@ -198,11 +225,11 @@ msgstr "Старшина шлюпки"
 msgid "Crash tolerance"
 msgstr "Стойкость к столкновениям"
 
-msgid "Cylinders bored out with bigger pistons: more power and a lighter block, but the vehicle has less health. An engine takes one."
-msgstr "Расточенные цилиндры с поршнями побольше: больше мощности и легче блок, но у машины меньше прочности. На двигатель — один."
+msgid "Bigger pistons in bored-out cylinders: stronger and lighter, but easier to wreck. One per engine."
+msgstr "Поршни побольше в расточенных цилиндрах: сильнее и легче, но машину проще разбить. На двигатель — один."
 
-msgid "Deep lugs: far better on sand and ash, worse on roads, slower and turning wider."
-msgstr "Глубокие грунтозацепы: намного лучше на песке и пепле, хуже на дорогах, медленнее и шире повороты."
+msgid "Deep lugs that bite into sand and ash. They are heavier and roll harder on dirt and roads."
+msgstr "Глубокие грунтозацепы вгрызаются в песок и пепел. Они тяжелее и туже катятся по земле и дорогам."
 
 msgid "Dogfish"
 msgstr "Догфиш"
@@ -270,8 +297,8 @@ msgstr "Двигатели: лёгкие"
 msgid "Engines: medium"
 msgstr "Двигатели: средние"
 
-msgid "Fat low-pressure tires that ride over shallow water, ash and soft sand, but are slow and sluggish on hard ground."
-msgstr "Широкие шины низкого давления идут по мелководью, пеплу и мягкому песку, но на твёрдом грунте медленные и вялые."
+msgid "Fat soft tires that float over sand, ash and shallow water. Heavy, and they slip on hard ground."
+msgstr "Широкие мягкие шины плывут по песку, пеплу и мелководью. Тяжёлые и скользят на твёрдом грунте."
 
 msgid "Firefly"
 msgstr "Файрфлай"
@@ -337,7 +364,7 @@ msgid "Foxhound cargo sidecar"
 msgstr "Грузовая коляска Фоксхаунда"
 
 msgid "Foxhound gun sidecar"
-msgstr "Коляска Фоксхаунда с арбалетом"
+msgstr "Коляска Фоксхаунда с турелью"
 
 msgid "Foxhound long-travel forks"
 msgstr "Длинноходная вилка Фоксхаунда"
@@ -516,6 +543,9 @@ msgstr "Большой буксирный винт"
 msgid "Left gunner"
 msgstr "Стрелок слева"
 
+msgid "Port gunner"
+msgstr "Стрелок слева"
+
 msgid "Left side"
 msgstr "Левый борт"
 
@@ -561,17 +591,17 @@ msgstr "Турбонаддув (лёгкий)"
 msgid "Lookout"
 msgstr "Впередсмотрящий"
 
-msgid "Longer travel for rough ground: the vehicle rides higher and keeps its wheels down."
-msgstr "Больший ход для бездорожья: машина сидит выше и не отрывает колёс от земли."
+msgid "Longer springs that keep the wheels on rough ground. The vehicle rides higher on them."
+msgstr "Пружины подлиннее: колёса не отрываются от земли на бездорожье. Машина сидит на них выше."
 
-msgid "Lookout left"
+msgid "Lookout port"
 msgstr "Наблюдатель слева"
 
-msgid "Lookout right"
+msgid "Lookout stbd"
 msgstr "Наблюдатель справа"
 
-msgid "Low gears: a hard pull from rest and up hills, so a weak engine moves a heavy load, but a low top speed."
-msgstr "Короткие передачи: сильная тяга с места и в гору, так что и слабый двигатель везёт тяжёлый груз, но предел скорости низкий."
+msgid "Low gears: even a weak engine pulls a heavy load uphill, but the top speed is low."
+msgstr "Короткие передачи: и слабый двигатель тянет тяжёлый груз в гору, но предел скорости низкий."
 
 msgid "Lower stance, longer stride"
 msgstr "Ниже стойка, длиннее шаг"
@@ -720,8 +750,8 @@ msgstr "Сзади слева"
 msgid "Rear right"
 msgstr "Сзади справа"
 
-msgid "Reworked injection or carburettors that meter the fuel better: more power for nothing. An engine takes one."
-msgstr "Доработанный впрыск или карбюраторы, точнее дозирующие топливо: больше мощности даром. На двигатель — один."
+msgid "Reworked jets that meter the fuel better: more power at no extra weight. One per engine."
+msgstr "Доработанные жиклёры точнее дозируют топливо: больше мощности без лишнего веса. На двигатель — один комплект."
 
 msgid "Rickshaw"
 msgstr "Рикша"
@@ -742,6 +772,9 @@ msgid "Riders out of reach"
 msgstr "Седоки недосягаемы"
 
 msgid "Right gunner"
+msgstr "Стрелок справа"
+
+msgid "Stbd gunner"
 msgstr "Стрелок справа"
 
 msgid "Right side"
@@ -804,14 +837,17 @@ msgstr "Ряд 5 слева"
 msgid "Row 5 right"
 msgstr "Ряд 5 справа"
 
-msgid "Salvaged plates welded over the worst gaps: 20% more health."
-msgstr "Листы из лома, наваренные на самые большие дыры: на 20% больше здоровья."
+msgid "Salvaged plates welded over the worst gaps: a little protection for little weight."
+msgstr "Листы из лома, наваренные на самые большие дыры: немного защиты при малом весе."
 
 msgid "Scrap plates kit"
 msgstr "Комплект листов из лома"
 
-msgid "Second engine"
-msgstr "Второй двигатель"
+msgid "Left engine"
+msgstr "Левый двигатель"
+
+msgid "Right engine"
+msgstr "Правый двигатель"
 
 msgid "Fwd port engine"
 msgstr "Передний левый двигатель"
@@ -837,8 +873,14 @@ msgstr "Левый двигатель"
 msgid "Stbd engine"
 msgstr "Правый двигатель"
 
-msgid "Side"
-msgstr "Борт"
+msgid "Sidecar"
+msgstr "Коляска"
+
+msgid "Left shoulder"
+msgstr "Левое плечо"
+
+msgid "Right shoulder"
+msgstr "Правое плечо"
 
 msgid "Signalman"
 msgstr "Сигнальщик"
@@ -888,29 +930,29 @@ msgstr "Штатная подвеска"
 msgid "Suspension"
 msgstr "Подвеска"
 
-msgid "Tail"
-msgstr "Хвост"
+msgid "Steering"
+msgstr "Управление"
 
-msgid "Tall gears for a high top speed, but a weak pull: it wants a strong engine, and on a weak one the vehicle does not move."
-msgstr "Длинные передачи для высокого предела скорости, но тяга слабая: нужен сильный двигатель, со слабым машина не сдвинется."
+msgid "Tall gears for speed, with a weak pull: behind a weak engine the vehicle may not move at all."
+msgstr "Длинные передачи для скорости, но тяга слабая: со слабым двигателем машина может и не сдвинуться."
 
-msgid "Tall paddles that scoop through sand like nothing else, but slip on hard floors."
-msgstr "Высокие лопасти загребают песок как ничто другое, но скользят на твёрдом."
+msgid "Tall paddles that scoop through sand like nothing else, but slip on any firm ground."
+msgstr "Высокие лопасти загребают песок как ничто другое, но скользят на любом плотном грунте."
 
 msgid "The engine already has one of these."
 msgstr "На двигателе уже есть такой."
 
-msgid "The gearbox a vehicle comes with: a fair pull and a top speed over what its stock engine makes."
-msgstr "Коробка, с которой машина выходит с завода: приличная тяга и предел скорости выше того, что даёт её штатный двигатель."
+msgid "Balanced gears: a fair pull from rest and a fair top speed."
+msgstr "Сбалансированные передачи: приличная тяга с места и приличный предел скорости."
 
-msgid "The longest travel and the highest ride, for the roughest ground. Only the bigger vehicles take it."
-msgstr "Самый большой ход и самая высокая посадка, для самого тяжёлого бездорожья. Ставится только на крупные машины."
+msgid "The longest springs and the highest ride, for the roughest ground. The heaviest too."
+msgstr "Самые длинные пружины и самая высокая посадка, для худшего бездорожья. И самые тяжёлые."
 
-msgid "The suspension a vehicle comes with."
-msgstr "Подвеска, с которой машина выходит с завода."
+msgid "Plain springs: light, but with little travel for rough ground."
+msgstr "Простые пружины: лёгкие, но ход для бездорожья маловат."
 
-msgid "Thick slabs over nearly everything: twice the health, and it takes a much harder crash. Only vehicles built for it carry it."
-msgstr "Толстые плиты почти везде: вдвое больше здоровья, и выдерживает намного более сильные удары. Ставится только на машины, созданные для неё."
+msgid "Thick slabs over nearly everything: the best protection there is, and a great deal of weight."
+msgstr "Толстые плиты почти везде: лучшая защита, какая есть, и очень большой вес."
 
 msgid "This part is not compatible with this vehicle."
 msgstr "Эта деталь несовместима с этим транспортом."
@@ -924,8 +966,8 @@ msgstr "Банка слева"
 msgid "Thwart right"
 msgstr "Банка справа"
 
-msgid "Track units in place of the wheels: they hold on any ground, but they are slow, hard to turn and take part of the engine's power."
-msgstr "Гусеничные модули вместо колёс: держат на любом грунте, но медленные, плохо поворачивают и отнимают часть мощности двигателя."
+msgid "Track units in place of the wheels: they grip everywhere, but a weak engine can't turn them."
+msgstr "Гусеничные модули вместо колёс: держат везде, но слабый двигатель их не провернёт."
 
 msgid "Turning"
 msgstr "Поворот"
@@ -1038,14 +1080,38 @@ msgstr "Двуствольная гарпунная турель"
 msgid "Multi-barrel harpoon turret"
 msgstr "Многоствольная гарпунная турель"
 
-msgid "Turret mount 1"
-msgstr "Крепление турели 1"
+msgid "Turret mount"
+msgstr "Крепление турели"
 
-msgid "Turret mount 2"
-msgstr "Крепление турели 2"
+msgid "Left mount"
+msgstr "Левое крепление"
 
-msgid "Turret mount 3"
-msgstr "Крепление турели 3"
+msgid "Right mount"
+msgstr "Правое крепление"
+
+msgid "Front mount"
+msgstr "Переднее крепление"
+
+msgid "Middle mount"
+msgstr "Среднее крепление"
+
+msgid "Rear mount"
+msgstr "Заднее крепление"
+
+msgid "Port mount"
+msgstr "Левое крепление"
+
+msgid "Stbd mount"
+msgstr "Правое крепление"
+
+msgid "Stern mount"
+msgstr "Кормовое крепление"
+
+msgid "Bandstand mount"
+msgstr "Крепление на площадке"
+
+msgid "Bow mount"
+msgstr "Носовое крепление"
 
 msgid "Weapons"
 msgstr "Оружие"
@@ -1056,23 +1122,23 @@ msgstr "Боеприпасы"
 msgid "Generator output"
 msgstr "Выработка генератора"
 
-msgid "A heavy crossbow on a swivel. It needs no electricity."
-msgstr "Тяжёлый арбалет на вертлюге. Электричество не нужно."
+msgid "A heavy crossbow on a swivel: short reach and slow to reload, but it needs no electricity."
+msgstr "Тяжёлый арбалет на вертлюге: бьёт недалеко и долго заряжается, зато электричество не нужно."
 
-msgid "A stronger crossbow on a swivel that shoots farther. It needs no electricity."
-msgstr "Более мощный арбалет на вертлюге, бьёт дальше. Электричество не нужно."
+msgid "A stronger crossbow that shoots farther and reloads faster. It needs no electricity."
+msgstr "Более мощный арбалет: бьёт дальше и заряжается быстрее. Электричество не нужно."
 
-msgid "A harpoon gun, easy to handle and quick to reload. It needs electricity."
-msgstr "Гарпунная пушка: проста в обращении и быстро перезаряжается. Нужно электричество."
+msgid "An accurate harpoon gun with a long reach, quick to reload."
+msgstr "Точная гарпунная пушка: бьёт далеко и быстро перезаряжается."
 
-msgid "A harpoon gun with more power. It needs more electricity."
-msgstr "Гарпунная пушка помощнее. Нужно больше электричества."
+msgid "The same harpoon gun with a harder hit, for more electricity."
+msgstr "Та же гарпунная пушка: бьёт сильнее, но и электричества берёт больше."
 
-msgid "Two barrels for two shots, each a little weaker. It needs electricity."
-msgstr "Два ствола — два выстрела, каждый чуть слабее. Нужно электричество."
+msgid "Two shots before each reload, but a much shorter reach than the single harpoon guns."
+msgstr "Два выстрела до перезарядки, но бьёт намного ближе одноствольных гарпунных пушек."
 
-msgid "Six barrels fired one after another, at a shorter range. It needs a lot of electricity."
-msgstr "Шесть стволов стреляют один за другим, но бьют ближе. Нужно много электричества."
+msgid "Six weak shots before a long reload, wild and at short range: for crowds up close."
+msgstr "Шесть слабых выстрелов до долгой перезарядки, неточно и недалеко: против толпы вблизи."
 
 msgid "Light fuel tank"
 msgstr "Топливный бак (лёгкий)"
@@ -1104,8 +1170,17 @@ msgstr "Бак дальнего хода (тяжёлый)"
 msgid "Fuel tank"
 msgstr "Топливный бак"
 
-msgid "Fuel tank 2"
-msgstr "Топливный бак 2"
+msgid "Left tank"
+msgstr "Левый бак"
+
+msgid "Right tank"
+msgstr "Правый бак"
+
+msgid "Port tank"
+msgstr "Левый бак"
+
+msgid "Stbd tank"
+msgstr "Правый бак"
 
 msgid "Forward port"
 msgstr "Нос лев."
@@ -1164,23 +1239,23 @@ msgstr "Топливная цистерна Мьюла"
 msgid "Fuel consumption"
 msgstr "Расход топлива"
 
-msgid "The fuel tank a vehicle comes with: a plain welded drum."
-msgstr "Топливный бак, с которым машина выходит: простая сварная бочка."
+msgid "A plain welded drum: the smallest tank, and the lightest."
+msgstr "Простая сварная бочка: самый маленький бак и самый лёгкий."
 
 msgid "A longer tank strapped in place: more fuel for some more weight."
 msgstr "Удлинённый бак на стяжках: больше топлива ценой некоторого веса."
 
-msgid "A twin saddle tank for long trips: the most fuel, and the heaviest. Full tanks make a vehicle slower."
-msgstr "Сдвоенный седельный бак для дальних поездок: больше всего топлива, и тяжелее всех. Полные баки замедляют машину."
+msgid "Twin saddle tanks for long trips: the most fuel, and the most weight to haul."
+msgstr "Сдвоенные седельные баки для дальних поездок: больше всего топлива и больше всего веса."
 
-msgid "Injection set up to waste nothing: the same power on less fuel. An engine takes one."
-msgstr "Впрыск, настроенный ничего не тратить зря: та же мощность на меньшем топливе. Двигатель берёт один."
+msgid "Injection set up to waste nothing: the same power on less fuel. One per engine."
+msgstr "Впрыск, настроенный ничего не тратить зря: та же мощность на меньшем топливе. На двигатель — один."
 
-msgid "Jets and timing set for a lean mixture: much less fuel, a little less power. An engine takes one."
-msgstr "Жиклёры и зажигание под бедную смесь: гораздо меньше топлива, чуть меньше мощности. Двигатель берёт один."
+msgid "Jets and timing set for a lean mixture: much less fuel, a little less power. One per engine."
+msgstr "Жиклёры и зажигание под бедную смесь: гораздо меньше топлива, чуть меньше мощности. На двигатель — один комплект."
 
-msgid "A tank on the bed that carries 4,000 l of fuel: workers draw from it to refuel other vehicles and pour spare fuel back into it."
-msgstr "Цистерна на раме на 4000 л топлива: рабочие берут из неё топливо для заправки других машин и сливают в неё лишнее."
+msgid "A fuel truck's tank: workers refuel other vehicles from it. The Mule's own engine doesn't use it."
+msgstr "Цистерна топливозаправщика: рабочие заправляют из неё другие машины. Двигатель самого Мьюла её не расходует."
 
 msgid "Inner gun"
 msgstr "Внутреннее оружие"
@@ -1191,20 +1266,20 @@ msgstr "Внешнее оружие"
 msgid "Heavy machine gun"
 msgstr "Крупнокалиберный пулемёт"
 
-msgid "A heavy machine gun: two shots a second for as long as it has rounds, never stopping to reload. Each shot uses a 12.7mm round, a can's before a crate's. It needs no electricity."
-msgstr "Крупнокалиберный пулемёт: два выстрела в секунду, пока есть патроны, без остановок на перезарядку. Каждый выстрел тратит патрон 12,7 мм, сначала из цинков, потом из ящиков. Электричество не нужно."
+msgid "Steady long-range fire that wounds through the best armor. No reloading and no electricity."
+msgstr "Ровный огонь на большой дальности, ранит сквозь лучшую броню. Ни перезарядки, ни электричества."
 
 msgid "Ammo can [12.7mm]"
 msgstr "Цинк патронов [12,7мм]"
 
-msgid "A steel can of 100 heavy machine gun cartridges on a belt, scavenged and hand-loaded. Kept in a vehicle's ammo store, its machine guns use one a shot."
-msgstr "Стальной цинк на 100 патронов для крупнокалиберного пулемёта в ленте, собранных где придётся и снаряжённых вручную. Если он лежит в боеукладке машины, её пулемёты тратят по одному на выстрел."
+msgid "Belted rounds for heavy machine guns. Keep them in the vehicle's ammo store or on the gunner."
+msgstr "Патроны в ленте для крупнокалиберных пулемётов. Держите их в боеукладке машины или у стрелка."
 
 msgid "Ammo crate [12.7mm]"
 msgstr "Ящик патронов [12,7мм]"
 
-msgid "A wooden crate of 1000 heavy machine gun cartridges, scavenged and hand-loaded: ten cans' worth, too heavy to carry far. Kept in a vehicle's ammo store, its machine guns use one a shot."
-msgstr "Деревянный ящик на 1000 патронов для крупнокалиберного пулемёта, собранных где придётся и снаряжённых вручную: десять цинков, слишком тяжёл, чтобы нести его далеко. Если он лежит в боеукладке машины, её пулемёты тратят по одному на выстрел."
+msgid "Rounds for heavy machine guns, ten cans' worth. Too heavy to carry far: load it into the ammo store."
+msgstr "Патроны для крупнокалиберных пулемётов, как в десяти цинках. Далеко не унести: грузите в боеукладку."
 
 msgid "A turret needs a mount of its own: only a gun fits on the arm."
 msgstr "Турели нужно своё крепление: на руку ставится только огнестрельное оружие."
@@ -1212,26 +1287,23 @@ msgstr "Турели нужно своё крепление: на руку ст�
 msgid "Gatling gun"
 msgstr "Пулемёт Гатлинга"
 
-msgid "A Gatling gun: six barrels an electric drive spins, twenty shots a second once they are up to speed, which takes a moment. Its rifle rounds go through little armor and spray wide: poor against one man, murderous against a crowd. Each shot uses a 7.62mm round. It needs electricity."
-msgstr "Пулемёт Гатлинга: шесть стволов, которые вращает электромотор, двадцать выстрелов в секунду, когда они раскрутятся, а на это нужно время. Винтовочные патроны почти не пробивают броню и сильно разлетаются: слаб против одного, сокрушителен против толпы. Каждый выстрел тратит патрон 7,62 мм. Нужно электричество."
+msgid "Twenty shots a second, sprayed wide: murder on a crowd, poor against armor or a lone target."
+msgstr "Двадцать выстрелов в секунду с большим разбросом: сокрушителен против толпы, слаб против брони и одиночек."
 
 msgid "Ammo can [7.62mm]"
 msgstr "Цинк патронов [7,62мм]"
 
-msgid "A steel can of 500 rifle cartridges linked into a belt, scavenged and hand-loaded. Kept in a vehicle's ammo store, its Gatling guns use one a shot: a can lasts one of them 25 seconds of fire."
-msgstr "Стальной цинк на 500 винтовочных патронов в звеньевой ленте, собранных где придётся и снаряжённых вручную. Если он лежит в боеукладке машины, её пулемёты Гатлинга тратят по одному на выстрел: одному из них цинка хватает на 25 секунд огня."
+msgid "Belted rounds for Gatling guns, 25 seconds of fire. Keep them in the ammo store or on the gunner."
+msgstr "Патроны в ленте для пулемётов Гатлинга, на 25 секунд огня. Держите их в боеукладке или у стрелка."
 
 msgid "Ammo crate [7.62mm]"
 msgstr "Ящик патронов [7,62мм]"
 
-msgid "A wooden crate of 3000 rifle cartridges in linked belts, scavenged and hand-loaded: six cans' worth, too heavy to carry far. Kept in a vehicle's ammo store, its Gatling guns use one a shot."
-msgstr "Деревянный ящик на 3000 винтовочных патронов в звеньевых лентах, собранных где придётся и снаряжённых вручную: шесть цинков, слишком тяжёл, чтобы нести его далеко. Если он лежит в боеукладке машины, её пулемёты Гатлинга тратят по одному на выстрел."
+msgid "Rounds for Gatling guns, six cans' worth. Too heavy to carry far: load it into the ammo store."
+msgstr "Патроны для пулемётов Гатлинга, как в шести цинках. Далеко не унести: грузите в боеукладку."
 
 msgid "MWP1 rocket launcher"
 msgstr "Ракетная установка MWP1"
-
-msgid "A turntable on the back with a box of twenty rocket tubes, worked by the pilot: it lobs its rockets into crowds 30 to 150 m off, all twenty in a ripple, and only at six enemies or more with no friends near them. Then it reloads a tube every 2 seconds from the 80mm rockets in the vehicle's ammo store. It needs a little electricity."
-msgstr "Поворотный стол на спине с пакетом из двадцати ракетных труб, им управляет пилот: забрасывает ракеты по дуге в толпу в 30–150 м, все двадцать подряд, и только если врагов шестеро или больше, а своих рядом нет. Потом каждые 2 секунды перезаряжает по трубе 80-мм ракетами из боеукладки машины. Нужно немного электричества."
 
 msgid "Rocket launcher"
 msgstr "Ракетная установка"
@@ -1239,8 +1311,8 @@ msgstr "Ракетная установка"
 msgid "Rocket crate [80mm]"
 msgstr "Ящик ракет [80мм]"
 
-msgid "A long wooden crate of ten short-range 80mm rockets in racks, scavenged and refilled by hand: too heavy to carry far. Kept in a vehicle's ammo store, its rocket launcher loads one a tube."
-msgstr "Длинный деревянный ящик с десятью 80-мм ракетами малой дальности на ложементах, собранными где придётся и снаряжёнными вручную: слишком тяжёл, чтобы нести его далеко. Если он лежит в боеукладке машины, её ракетная установка заряжает по одной в трубу."
+msgid "Rockets for a rocket launcher, half a load. Too heavy to carry far: load it into the ammo store."
+msgstr "Ракеты для ракетной установки, половина залпа. Далеко не унести: грузите в боеукладку."
 
 msgid "Medium side thrusters"
 msgstr "Подруливающие устройства (средние)"
@@ -1254,8 +1326,8 @@ msgstr "Подруливающие устройства"
 msgid "Moves sideways"
 msgstr "Движение лагом"
 
-msgid "Tunnel thrusters across the bow and the stern, driven off the engines: the ship moves sideways and turns on the spot. Without them it cannot move sideways."
-msgstr "Туннельные подруливающие устройства поперёк носа и кормы, с приводом от двигателей: судно движется лагом и разворачивается на месте. Без них оно не может двигаться лагом."
+msgid "Tunnel thrusters at the bow and stern for docking in tight water. They run off the engines."
+msgstr "Туннельные подруливающие устройства в носу и корме, чтобы швартоваться в тесноте. Работают от двигателей."
 
 msgid "High-performance medium side thrusters"
 msgstr "Мощные подруливающие устройства (средние)"
@@ -1266,5 +1338,146 @@ msgstr "Мощные подруливающие устройства (больш
 msgid "Share of engine power"
 msgstr "Доля мощности двигателей"
 
-msgid "Bigger motors on the same tunnels, driven harder off the engines: half as much push again, so the ship moves sideways and turns on the spot faster."
-msgstr "Более крупные моторы в тех же туннелях, сильнее нагруженные от двигателей: на половину больше тяги, судно быстрее движется лагом и разворачивается на месте."
+msgid "Bigger motors in the same tunnels: a harder push sideways, for more weight."
+msgstr "Моторы побольше в тех же туннелях: сильнее толкают вбок, но и весят больше."
+
+msgid "A moped's motor: the lightest and weakest engine there is. Enough for a scout buggy."
+msgstr "Моторчик от мопеда: самый лёгкий и самый слабый. Для разведочного багги хватит."
+
+msgid "A motorcycle's two-stroke: light and lively, but it drinks more than a four-stroke of its size."
+msgstr "Двухтактник от мотоцикла: лёгкий и резвый, но ест больше четырёхтактного того же размера."
+
+msgid "An old motorcycle's flat twin: little power, but it is light and easy on fuel."
+msgstr "Оппозитник от старого мотоцикла: мощности мало, зато лёгкий и экономичный."
+
+msgid "A work boat's one-cylinder diesel: heavy for its power, but no engine burns less."
+msgstr "Одноцилиндровый дизель с рабочего катера: тяжёлый для своей мощности, зато ест меньше всех."
+
+msgid "A small car's engine: about twice a twin's power, for about twice the weight."
+msgstr "Двигатель малолитражки: примерно вдвое мощнее двухцилиндровых и примерно вдвое тяжелее."
+
+msgid "A light aircraft's engine: over twice the small car's power, and lighter too."
+msgstr "Двигатель лёгкого самолёта: более чем вдвое мощнее автомобильного и при этом легче."
+
+msgid "A bigger light aircraft's engine: the strongest that fits a light bay."
+msgstr "Двигатель лёгкого самолёта покрупнее: самый мощный из тех, что влезают в лёгкий отсек."
+
+msgid "A pickup's gasoline engine: the weakest of the medium ones, but the lightest and cheapest."
+msgstr "Бензиновый двигатель пикапа: самый слабый из средних, зато самый лёгкий и дешёвый."
+
+msgid "A truck's gasoline engine: strong for its weight, loud and thirsty."
+msgstr "Бензиновый двигатель грузовика: мощный для своего веса, громкий и прожорливый."
+
+msgid "The strongest gasoline engine for a medium bay, and the thirstiest."
+msgstr "Самый мощный бензиновый двигатель для среднего отсека и самый прожорливый."
+
+msgid "A truck's diesel: stronger than the gasoline V6 and easier on fuel, but twice as heavy."
+msgstr "Дизель грузовика: мощнее и экономичнее бензинового V6, но вдвое тяжелее."
+
+msgid "A big truck's diesel: nearly the gasoline V10's power on far less fuel, but a lot heavier."
+msgstr "Дизель тяжёлого грузовика: почти мощность бензинового V10 при куда меньшем расходе, но намного тяжелее."
+
+msgid "A landing craft's diesel: the most power a medium bay takes, and the most weight."
+msgstr "Дизель десантного катера: самый мощный для среднего отсека и самый тяжёлый."
+
+msgid "A fighter plane's engine: the most power for its weight there is, and a huge thirst."
+msgstr "Двигатель истребителя: больше всех мощности на килограмм веса и огромный аппетит."
+
+msgid "A bomber's engine: nearly a third more power than the V12, and as much more weight and thirst."
+msgstr "Двигатель бомбардировщика: почти на треть мощнее V12 и настолько же тяжелее и прожорливее."
+
+msgid "The biggest aircraft engine: only the V20 diesel is stronger, and nothing burns more fuel."
+msgstr "Самый большой авиадвигатель: мощнее только дизель V20, а топлива никто не ест больше."
+
+msgid "A tank's diesel: a little stronger than the gasoline V12 on far less fuel, but over twice the weight."
+msgstr "Танковый дизель: чуть мощнее бензинового V12 при куда меньшем расходе, но более чем вдвое тяжелее."
+
+msgid "A locomotive's diesel: great power on modest fuel, for vehicles that can carry two tons of engine."
+msgstr "Дизель локомотива: большая мощность при скромном расходе, если машина свезёт две тонны двигателя."
+
+msgid "A ship's diesel: the strongest engine there is, and the heaviest."
+msgstr "Судовой дизель: самый мощный двигатель и самый тяжёлый."
+
+msgid "Seats in the open: light and simple, but raiders can reach whoever sits there."
+msgstr "Открытые места: лёгкие и простые, но до сидящих там доберутся налётчики."
+
+msgid "Seats behind walls: attackers can't reach whoever rides inside."
+msgstr "Места за стенками: до тех, кто едет внутри, нападающим не добраться."
+
+msgid "Room for cargo: far more than the vehicle holds without it."
+msgstr "Место для груза: куда больше, чем машина вмещает без него."
+
+msgid "A great deal of room for cargo: enough to move a whole camp."
+msgstr "Очень много места для груза: хватит, чтобы перевезти целый лагерь."
+
+msgid "A gunner's place with a turret mount. The turret itself is fitted separately."
+msgstr "Место стрелка с креплением турели. Сама турель ставится отдельно."
+
+msgid "Armored gunners' places, each with a turret mount. The turrets are fitted separately."
+msgstr "Бронированные места стрелков, у каждого крепление турели. Турели ставятся отдельно."
+
+msgid "Two armored gunners' places with turret mounts, and an open bench. The turrets are fitted separately."
+msgstr "Два бронированных места стрелков с креплениями турелей и открытая скамья. Турели ставятся отдельно."
+
+msgid "A passenger's tub on a third wheel: the motorcycle no longer has to balance."
+msgstr "Люлька для пассажира на третьем колесе: мотоциклу больше не нужно держать равновесие."
+
+msgid "An armored tub on a third wheel, with a turret mount for a gunner. The turret is fitted separately."
+msgstr "Бронированная люлька на третьем колесе с креплением турели для стрелка. Турель ставится отдельно."
+
+msgid "A cargo box on a third wheel: the motorcycle no longer has to balance."
+msgstr "Грузовой ящик на третьем колесе: мотоциклу больше не нужно держать равновесие."
+
+msgid "A seat for one passenger, pulled along by the others."
+msgstr "Место для одного пассажира, а тянут его остальные."
+
+msgid "A box for cargo in place of the passenger's seat."
+msgstr "Ящик для груза вместо пассажирского места."
+
+msgid "A cargo box for a shoulder or the back, in place of a weapon."
+msgstr "Грузовой ящик на плечо или спину вместо оружия."
+
+msgid "An arm for a shoulder that holds two guns and is aimed by the pilot. The guns are fitted separately."
+msgstr "Рука на плечо под две пушки, наводит её пилот. Пушки ставятся отдельно."
+
+msgid "A roof and a back wall that keep attackers away from the driver."
+msgstr "Крыша и задняя стенка: нападающим не добраться до водителя."
+
+msgid "Extra gas along the bag: it lifts more, but flies and turns slower."
+msgstr "Дополнительный газ вдоль оболочки: поднимает больше, но летит и поворачивает медленнее."
+
+msgid "Fins and a bigger steering propeller: the airship turns much faster."
+msgstr "Стабилизаторы и рулевой винт побольше: дирижабль поворачивает намного быстрее."
+
+msgid "Short blades: light and easy to keep clear of things, but they lift less."
+msgstr "Короткие лопасти: лёгкие и реже за что-то цепляются, но поднимают меньше."
+
+msgid "Long blades: they lift more with the same engine, but weigh more and need more room."
+msgstr "Длинные лопасти: с тем же двигателем поднимают больше, но тяжелее и требуют больше места."
+
+msgid "Tracks behind steered front wheels: lighter and faster than the full track."
+msgstr "Гусеницы за управляемыми передними колёсами: легче и быстрее полного гусеничного хода."
+
+msgid "Tracks from end to end: the best grip and climb, but heavier and slower than the half-track."
+msgstr "Гусеницы во всю длину: лучшее сцепление и подъём, но тяжелее и медленнее полугусеничного хода."
+
+msgid "Longer forks that keep the wheels on rough ground."
+msgstr "Вилка подлиннее: колёса не отрываются от земли на бездорожье."
+
+msgid "The longest forks and the softest springs, for the roughest ground."
+msgstr "Самая длинная вилка и самые мягкие пружины, для худшего бездорожья."
+
+msgid "Plain legs: steady under blows, but slow."
+msgstr "Простые ноги: устойчивы под ударами, но медленные."
+
+msgid "Legs that bend back like a bird's: faster than the plain ones, but easier to knock over."
+msgstr "Ноги, согнутые назад, как у птицы: быстрее простых, но их легче сбить."
+
+msgid "Six splayed legs: the hardest to knock over and the best on slopes, but the slowest."
+msgstr "Шесть расставленных ног: труднее всего сбить, лучше всех на склонах, но самые медленные."
+
+msgid "Four legs: the fastest set, and steadier than two on slopes and under blows, for more weight."
+msgstr "Четыре ноги: самые быстрые, на склонах и под ударами устойчивее двух, но тяжелее."
+
+msgid "Lobs twenty rockets into a crowd of six or more 30 to 150 m off, if no friends are near."
+msgstr "Забрасывает двадцатью ракетами толпу от шести врагов в 30–150 м, если рядом нет своих."

@@ -2,31 +2,31 @@ msgid ""
 msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 
-msgid "A big propeller of fine pitch: it pulls hard from rest and the boat turns faster, but its push runs out early, so a fast boat is slower on it."
+msgid "Big and shallow: a hard pull from rest for heavy loads, but it runs out of push at speed."
 msgstr ""
 
-msgid "A blower driven off the crank that forces more air in: more power, but it is heavy. An engine takes one."
+msgid "A blower driven off the crank: more power, but heavy and thirsty. One per engine."
 msgstr ""
 
-msgid "A smaller propeller of coarse pitch: it pulls less from rest but keeps pushing at speed, so it is faster only with power to spare; the boat turns slower."
+msgid "Small and steep: a weak pull from rest, but with power to spare the boat goes faster."
 msgstr ""
 
-msgid "A second dynamo run off the engine: it makes as much electricity again as the engine's own. An engine takes several. What they make takes engine power."
+msgid "A second dynamo, for more turrets and lamps. Its output costs engine power. An engine takes several."
 msgstr ""
 
-msgid "The tires a vehicle comes with: a mild block tread, fair on roads and on loose ground alike."
+msgid "A mild block tread: rolls easiest on dirt and roads, but struggles in sand and ash."
 msgstr ""
 
-msgid "A plain propeller."
+msgid "An all-round propeller: a fair pull from rest and a fair top speed."
 msgstr ""
 
-msgid "A transfer case and shafts that drive every wheel: a better hold on loose ground and slopes."
+msgid "A transfer case and extra shafts: a better pull on loose ground and up slopes, for a little weight."
 msgstr ""
 
-msgid "A turbine for each bank: more power for little weight. An engine takes one."
+msgid "A turbine for each bank: the most power any upgrade gives. One per engine."
 msgstr ""
 
-msgid "A turbine in the exhaust that forces more air in: more power for little weight. An engine takes one."
+msgid "A turbine in the exhaust: a lot of power for little weight. One per engine."
 msgstr ""
 
 msgid "AWD kit"
@@ -56,7 +56,16 @@ msgstr ""
 msgid "Bandstand gunner"
 msgstr ""
 
-msgid "Bay"
+msgid "Bed"
+msgstr ""
+
+msgid "Front bay"
+msgstr ""
+
+msgid "Rear bay"
+msgstr ""
+
+msgid "Carriage"
 msgstr ""
 
 msgid "Bed front left"
@@ -71,22 +80,22 @@ msgstr ""
 msgid "Bed rear right"
 msgstr ""
 
-msgid "Bench 1 left"
+msgid "Bench 1 port"
 msgstr ""
 
 msgid "Bench 1 middle"
 msgstr ""
 
-msgid "Bench 1 right"
+msgid "Bench 1 stbd"
 msgstr ""
 
-msgid "Bench 2 left"
+msgid "Bench 2 port"
 msgstr ""
 
 msgid "Bench 2 middle"
 msgstr ""
 
-msgid "Bench 2 right"
+msgid "Bench 2 stbd"
 msgstr ""
 
 msgid "Bench left"
@@ -101,7 +110,7 @@ msgstr ""
 msgid "Better grip on all terrain"
 msgstr ""
 
-msgid "Bolted steel panels over the vital parts: 50% more health, and it takes a harder crash."
+msgid "Bolted steel panels over the vital parts: solid protection, at over twice the weight of scrap."
 msgstr ""
 
 msgid "Boosts"
@@ -110,40 +119,58 @@ msgstr ""
 msgid "Bow gunner"
 msgstr ""
 
-msgid "Bridge left"
+msgid "Bridge port"
 msgstr ""
 
-msgid "Bridge right"
+msgid "Bridge stbd"
 msgstr ""
 
 msgid "Cabin 1 left"
 msgstr ""
 
+msgid "Cabin 1 port"
+msgstr ""
+
 msgid "Cabin 1 right"
+msgstr ""
+
+msgid "Cabin 1 stbd"
 msgstr ""
 
 msgid "Cabin 2 left"
 msgstr ""
 
+msgid "Cabin 2 port"
+msgstr ""
+
 msgid "Cabin 2 right"
+msgstr ""
+
+msgid "Cabin 2 stbd"
 msgstr ""
 
 msgid "Cabin 3 left"
 msgstr ""
 
+msgid "Cabin 3 port"
+msgstr ""
+
 msgid "Cabin 3 right"
 msgstr ""
 
-msgid "Cabin 4 left"
+msgid "Cabin 3 stbd"
 msgstr ""
 
-msgid "Cabin 4 right"
+msgid "Cabin 4 port"
 msgstr ""
 
-msgid "Cabin 5 left"
+msgid "Cabin 4 stbd"
 msgstr ""
 
-msgid "Cabin 5 right"
+msgid "Cabin 5 port"
+msgstr ""
+
+msgid "Cabin 5 stbd"
 msgstr ""
 
 msgid "Captain"
@@ -188,7 +215,7 @@ msgstr ""
 msgid "Cod: components"
 msgstr ""
 
-msgid "Cools what a turbo or a supercharger forces in: each of them gives half again as much. An engine takes one."
+msgid "Cools the air a turbo or supercharger forces in; no use without either. One per engine."
 msgstr ""
 
 msgid "Coxswain"
@@ -197,10 +224,10 @@ msgstr ""
 msgid "Crash tolerance"
 msgstr ""
 
-msgid "Cylinders bored out with bigger pistons: more power and a lighter block, but the vehicle has less health. An engine takes one."
+msgid "Bigger pistons in bored-out cylinders: stronger and lighter, but easier to wreck. One per engine."
 msgstr ""
 
-msgid "Deep lugs: far better on sand and ash, worse on roads, slower and turning wider."
+msgid "Deep lugs that bite into sand and ash. They are heavier and roll harder on dirt and roads."
 msgstr ""
 
 msgid "Dogfish"
@@ -269,7 +296,7 @@ msgstr ""
 msgid "Engines: medium"
 msgstr ""
 
-msgid "Fat low-pressure tires that ride over shallow water, ash and soft sand, but are slow and sluggish on hard ground."
+msgid "Fat soft tires that float over sand, ash and shallow water. Heavy, and they slip on hard ground."
 msgstr ""
 
 msgid "Firefly"
@@ -515,6 +542,9 @@ msgstr ""
 msgid "Left gunner"
 msgstr ""
 
+msgid "Port gunner"
+msgstr ""
+
 msgid "Left side"
 msgstr ""
 
@@ -560,16 +590,16 @@ msgstr ""
 msgid "Lookout"
 msgstr ""
 
-msgid "Longer travel for rough ground: the vehicle rides higher and keeps its wheels down."
+msgid "Longer springs that keep the wheels on rough ground. The vehicle rides higher on them."
 msgstr ""
 
-msgid "Lookout left"
+msgid "Lookout port"
 msgstr ""
 
-msgid "Lookout right"
+msgid "Lookout stbd"
 msgstr ""
 
-msgid "Low gears: a hard pull from rest and up hills, so a weak engine moves a heavy load, but a low top speed."
+msgid "Low gears: even a weak engine pulls a heavy load uphill, but the top speed is low."
 msgstr ""
 
 msgid "Lower stance, longer stride"
@@ -719,7 +749,7 @@ msgstr ""
 msgid "Rear right"
 msgstr ""
 
-msgid "Reworked injection or carburettors that meter the fuel better: more power for nothing. An engine takes one."
+msgid "Reworked jets that meter the fuel better: more power at no extra weight. One per engine."
 msgstr ""
 
 msgid "Rickshaw"
@@ -741,6 +771,9 @@ msgid "Riders out of reach"
 msgstr ""
 
 msgid "Right gunner"
+msgstr ""
+
+msgid "Stbd gunner"
 msgstr ""
 
 msgid "Right side"
@@ -803,13 +836,16 @@ msgstr ""
 msgid "Row 5 right"
 msgstr ""
 
-msgid "Salvaged plates welded over the worst gaps: 20% more health."
+msgid "Salvaged plates welded over the worst gaps: a little protection for little weight."
 msgstr ""
 
 msgid "Scrap plates kit"
 msgstr ""
 
-msgid "Second engine"
+msgid "Left engine"
+msgstr ""
+
+msgid "Right engine"
 msgstr ""
 
 msgid "Fwd port engine"
@@ -836,7 +872,13 @@ msgstr ""
 msgid "Stbd engine"
 msgstr ""
 
-msgid "Side"
+msgid "Sidecar"
+msgstr ""
+
+msgid "Left shoulder"
+msgstr ""
+
+msgid "Right shoulder"
 msgstr ""
 
 msgid "Signalman"
@@ -887,28 +929,28 @@ msgstr ""
 msgid "Suspension"
 msgstr ""
 
-msgid "Tail"
+msgid "Steering"
 msgstr ""
 
-msgid "Tall gears for a high top speed, but a weak pull: it wants a strong engine, and on a weak one the vehicle does not move."
+msgid "Tall gears for speed, with a weak pull: behind a weak engine the vehicle may not move at all."
 msgstr ""
 
-msgid "Tall paddles that scoop through sand like nothing else, but slip on hard floors."
+msgid "Tall paddles that scoop through sand like nothing else, but slip on any firm ground."
 msgstr ""
 
 msgid "The engine already has one of these."
 msgstr ""
 
-msgid "The gearbox a vehicle comes with: a fair pull and a top speed over what its stock engine makes."
+msgid "Balanced gears: a fair pull from rest and a fair top speed."
 msgstr ""
 
-msgid "The longest travel and the highest ride, for the roughest ground. Only the bigger vehicles take it."
+msgid "The longest springs and the highest ride, for the roughest ground. The heaviest too."
 msgstr ""
 
-msgid "The suspension a vehicle comes with."
+msgid "Plain springs: light, but with little travel for rough ground."
 msgstr ""
 
-msgid "Thick slabs over nearly everything: twice the health, and it takes a much harder crash. Only vehicles built for it carry it."
+msgid "Thick slabs over nearly everything: the best protection there is, and a great deal of weight."
 msgstr ""
 
 msgid "This part is not compatible with this vehicle."
@@ -923,7 +965,7 @@ msgstr ""
 msgid "Thwart right"
 msgstr ""
 
-msgid "Track units in place of the wheels: they hold on any ground, but they are slow, hard to turn and take part of the engine's power."
+msgid "Track units in place of the wheels: they grip everywhere, but a weak engine can't turn them."
 msgstr ""
 
 msgid "Turning"
@@ -1037,13 +1079,37 @@ msgstr ""
 msgid "Multi-barrel harpoon turret"
 msgstr ""
 
-msgid "Turret mount 1"
+msgid "Turret mount"
 msgstr ""
 
-msgid "Turret mount 2"
+msgid "Left mount"
 msgstr ""
 
-msgid "Turret mount 3"
+msgid "Right mount"
+msgstr ""
+
+msgid "Front mount"
+msgstr ""
+
+msgid "Middle mount"
+msgstr ""
+
+msgid "Rear mount"
+msgstr ""
+
+msgid "Port mount"
+msgstr ""
+
+msgid "Stbd mount"
+msgstr ""
+
+msgid "Stern mount"
+msgstr ""
+
+msgid "Bandstand mount"
+msgstr ""
+
+msgid "Bow mount"
 msgstr ""
 
 msgid "Weapons"
@@ -1055,22 +1121,22 @@ msgstr ""
 msgid "Generator output"
 msgstr ""
 
-msgid "A heavy crossbow on a swivel. It needs no electricity."
+msgid "A heavy crossbow on a swivel: short reach and slow to reload, but it needs no electricity."
 msgstr ""
 
-msgid "A stronger crossbow on a swivel that shoots farther. It needs no electricity."
+msgid "A stronger crossbow that shoots farther and reloads faster. It needs no electricity."
 msgstr ""
 
-msgid "A harpoon gun, easy to handle and quick to reload. It needs electricity."
+msgid "An accurate harpoon gun with a long reach, quick to reload."
 msgstr ""
 
-msgid "A harpoon gun with more power. It needs more electricity."
+msgid "The same harpoon gun with a harder hit, for more electricity."
 msgstr ""
 
-msgid "Two barrels for two shots, each a little weaker. It needs electricity."
+msgid "Two shots before each reload, but a much shorter reach than the single harpoon guns."
 msgstr ""
 
-msgid "Six barrels fired one after another, at a shorter range. It needs a lot of electricity."
+msgid "Six weak shots before a long reload, wild and at short range: for crowds up close."
 msgstr ""
 
 msgid "Light fuel tank"
@@ -1103,7 +1169,16 @@ msgstr ""
 msgid "Fuel tank"
 msgstr ""
 
-msgid "Fuel tank 2"
+msgid "Left tank"
+msgstr ""
+
+msgid "Right tank"
+msgstr ""
+
+msgid "Port tank"
+msgstr ""
+
+msgid "Stbd tank"
 msgstr ""
 
 msgid "Forward port"
@@ -1163,22 +1238,22 @@ msgstr ""
 msgid "Fuel consumption"
 msgstr ""
 
-msgid "The fuel tank a vehicle comes with: a plain welded drum."
+msgid "A plain welded drum: the smallest tank, and the lightest."
 msgstr ""
 
 msgid "A longer tank strapped in place: more fuel for some more weight."
 msgstr ""
 
-msgid "A twin saddle tank for long trips: the most fuel, and the heaviest. Full tanks make a vehicle slower."
+msgid "Twin saddle tanks for long trips: the most fuel, and the most weight to haul."
 msgstr ""
 
-msgid "Injection set up to waste nothing: the same power on less fuel. An engine takes one."
+msgid "Injection set up to waste nothing: the same power on less fuel. One per engine."
 msgstr ""
 
-msgid "Jets and timing set for a lean mixture: much less fuel, a little less power. An engine takes one."
+msgid "Jets and timing set for a lean mixture: much less fuel, a little less power. One per engine."
 msgstr ""
 
-msgid "A tank on the bed that carries 4,000 l of fuel: workers draw from it to refuel other vehicles and pour spare fuel back into it."
+msgid "A fuel truck's tank: workers refuel other vehicles from it. The Mule's own engine doesn't use it."
 msgstr ""
 
 msgid "Inner gun"
@@ -1190,19 +1265,19 @@ msgstr ""
 msgid "Heavy machine gun"
 msgstr ""
 
-msgid "A heavy machine gun: two shots a second for as long as it has rounds, never stopping to reload. Each shot uses a 12.7mm round, a can's before a crate's. It needs no electricity."
+msgid "Steady long-range fire that wounds through the best armor. No reloading and no electricity."
 msgstr ""
 
 msgid "Ammo can [12.7mm]"
 msgstr ""
 
-msgid "A steel can of 100 heavy machine gun cartridges on a belt, scavenged and hand-loaded. Kept in a vehicle's ammo store, its machine guns use one a shot."
+msgid "Belted rounds for heavy machine guns. Keep them in the vehicle's ammo store or on the gunner."
 msgstr ""
 
 msgid "Ammo crate [12.7mm]"
 msgstr ""
 
-msgid "A wooden crate of 1000 heavy machine gun cartridges, scavenged and hand-loaded: ten cans' worth, too heavy to carry far. Kept in a vehicle's ammo store, its machine guns use one a shot."
+msgid "Rounds for heavy machine guns, ten cans' worth. Too heavy to carry far: load it into the ammo store."
 msgstr ""
 
 msgid "A turret needs a mount of its own: only a gun fits on the arm."
@@ -1211,25 +1286,22 @@ msgstr ""
 msgid "Gatling gun"
 msgstr ""
 
-msgid "A Gatling gun: six barrels an electric drive spins, twenty shots a second once they are up to speed, which takes a moment. Its rifle rounds go through little armor and spray wide: poor against one man, murderous against a crowd. Each shot uses a 7.62mm round. It needs electricity."
+msgid "Twenty shots a second, sprayed wide: murder on a crowd, poor against armor or a lone target."
 msgstr ""
 
 msgid "Ammo can [7.62mm]"
 msgstr ""
 
-msgid "A steel can of 500 rifle cartridges linked into a belt, scavenged and hand-loaded. Kept in a vehicle's ammo store, its Gatling guns use one a shot: a can lasts one of them 25 seconds of fire."
+msgid "Belted rounds for Gatling guns, 25 seconds of fire. Keep them in the ammo store or on the gunner."
 msgstr ""
 
 msgid "Ammo crate [7.62mm]"
 msgstr ""
 
-msgid "A wooden crate of 3000 rifle cartridges in linked belts, scavenged and hand-loaded: six cans' worth, too heavy to carry far. Kept in a vehicle's ammo store, its Gatling guns use one a shot."
+msgid "Rounds for Gatling guns, six cans' worth. Too heavy to carry far: load it into the ammo store."
 msgstr ""
 
 msgid "MWP1 rocket launcher"
-msgstr ""
-
-msgid "A turntable on the back with a box of twenty rocket tubes, worked by the pilot: it lobs its rockets into crowds 30 to 150 m off, all twenty in a ripple, and only at six enemies or more with no friends near them. Then it reloads a tube every 2 seconds from the 80mm rockets in the vehicle's ammo store. It needs a little electricity."
 msgstr ""
 
 msgid "Rocket launcher"
@@ -1238,7 +1310,7 @@ msgstr ""
 msgid "Rocket crate [80mm]"
 msgstr ""
 
-msgid "A long wooden crate of ten short-range 80mm rockets in racks, scavenged and refilled by hand: too heavy to carry far. Kept in a vehicle's ammo store, its rocket launcher loads one a tube."
+msgid "Rockets for a rocket launcher, half a load. Too heavy to carry far: load it into the ammo store."
 msgstr ""
 
 msgid "Medium side thrusters"
@@ -1253,7 +1325,7 @@ msgstr ""
 msgid "Moves sideways"
 msgstr ""
 
-msgid "Tunnel thrusters across the bow and the stern, driven off the engines: the ship moves sideways and turns on the spot. Without them it cannot move sideways."
+msgid "Tunnel thrusters at the bow and stern for docking in tight water. They run off the engines."
 msgstr ""
 
 msgid "High-performance medium side thrusters"
@@ -1265,5 +1337,146 @@ msgstr ""
 msgid "Share of engine power"
 msgstr ""
 
-msgid "Bigger motors on the same tunnels, driven harder off the engines: half as much push again, so the ship moves sideways and turns on the spot faster."
+msgid "Bigger motors in the same tunnels: a harder push sideways, for more weight."
+msgstr ""
+
+msgid "A moped's motor: the lightest and weakest engine there is. Enough for a scout buggy."
+msgstr ""
+
+msgid "A motorcycle's two-stroke: light and lively, but it drinks more than a four-stroke of its size."
+msgstr ""
+
+msgid "An old motorcycle's flat twin: little power, but it is light and easy on fuel."
+msgstr ""
+
+msgid "A work boat's one-cylinder diesel: heavy for its power, but no engine burns less."
+msgstr ""
+
+msgid "A small car's engine: about twice a twin's power, for about twice the weight."
+msgstr ""
+
+msgid "A light aircraft's engine: over twice the small car's power, and lighter too."
+msgstr ""
+
+msgid "A bigger light aircraft's engine: the strongest that fits a light bay."
+msgstr ""
+
+msgid "A pickup's gasoline engine: the weakest of the medium ones, but the lightest and cheapest."
+msgstr ""
+
+msgid "A truck's gasoline engine: strong for its weight, loud and thirsty."
+msgstr ""
+
+msgid "The strongest gasoline engine for a medium bay, and the thirstiest."
+msgstr ""
+
+msgid "A truck's diesel: stronger than the gasoline V6 and easier on fuel, but twice as heavy."
+msgstr ""
+
+msgid "A big truck's diesel: nearly the gasoline V10's power on far less fuel, but a lot heavier."
+msgstr ""
+
+msgid "A landing craft's diesel: the most power a medium bay takes, and the most weight."
+msgstr ""
+
+msgid "A fighter plane's engine: the most power for its weight there is, and a huge thirst."
+msgstr ""
+
+msgid "A bomber's engine: nearly a third more power than the V12, and as much more weight and thirst."
+msgstr ""
+
+msgid "The biggest aircraft engine: only the V20 diesel is stronger, and nothing burns more fuel."
+msgstr ""
+
+msgid "A tank's diesel: a little stronger than the gasoline V12 on far less fuel, but over twice the weight."
+msgstr ""
+
+msgid "A locomotive's diesel: great power on modest fuel, for vehicles that can carry two tons of engine."
+msgstr ""
+
+msgid "A ship's diesel: the strongest engine there is, and the heaviest."
+msgstr ""
+
+msgid "Seats in the open: light and simple, but raiders can reach whoever sits there."
+msgstr ""
+
+msgid "Seats behind walls: attackers can't reach whoever rides inside."
+msgstr ""
+
+msgid "Room for cargo: far more than the vehicle holds without it."
+msgstr ""
+
+msgid "A great deal of room for cargo: enough to move a whole camp."
+msgstr ""
+
+msgid "A gunner's place with a turret mount. The turret itself is fitted separately."
+msgstr ""
+
+msgid "Armored gunners' places, each with a turret mount. The turrets are fitted separately."
+msgstr ""
+
+msgid "Two armored gunners' places with turret mounts, and an open bench. The turrets are fitted separately."
+msgstr ""
+
+msgid "A passenger's tub on a third wheel: the motorcycle no longer has to balance."
+msgstr ""
+
+msgid "An armored tub on a third wheel, with a turret mount for a gunner. The turret is fitted separately."
+msgstr ""
+
+msgid "A cargo box on a third wheel: the motorcycle no longer has to balance."
+msgstr ""
+
+msgid "A seat for one passenger, pulled along by the others."
+msgstr ""
+
+msgid "A box for cargo in place of the passenger's seat."
+msgstr ""
+
+msgid "A cargo box for a shoulder or the back, in place of a weapon."
+msgstr ""
+
+msgid "An arm for a shoulder that holds two guns and is aimed by the pilot. The guns are fitted separately."
+msgstr ""
+
+msgid "A roof and a back wall that keep attackers away from the driver."
+msgstr ""
+
+msgid "Extra gas along the bag: it lifts more, but flies and turns slower."
+msgstr ""
+
+msgid "Fins and a bigger steering propeller: the airship turns much faster."
+msgstr ""
+
+msgid "Short blades: light and easy to keep clear of things, but they lift less."
+msgstr ""
+
+msgid "Long blades: they lift more with the same engine, but weigh more and need more room."
+msgstr ""
+
+msgid "Tracks behind steered front wheels: lighter and faster than the full track."
+msgstr ""
+
+msgid "Tracks from end to end: the best grip and climb, but heavier and slower than the half-track."
+msgstr ""
+
+msgid "Longer forks that keep the wheels on rough ground."
+msgstr ""
+
+msgid "The longest forks and the softest springs, for the roughest ground."
+msgstr ""
+
+msgid "Plain legs: steady under blows, but slow."
+msgstr ""
+
+msgid "Legs that bend back like a bird's: faster than the plain ones, but easier to knock over."
+msgstr ""
+
+msgid "Six splayed legs: the hardest to knock over and the best on slopes, but the slowest."
+msgstr ""
+
+msgid "Four legs: the fastest set, and steadier than two on slopes and under blows, for more weight."
+msgstr ""
+
+msgid "Lobs twenty rockets into a crowd of six or more 30 to 150 m off, if no friends are near."
 msgstr ""

@@ -107,14 +107,14 @@ public sealed partial class MadBeepMod
         const string truck = "madbeep_cicada_engine_big.mesh", twin = "madbeep_cicada_engine_second.mesh";
         return
         [
-            Components.EngineBay("engine", "Engine", EngineTier.Medium) with
+            Components.EngineBay("engine", "Right engine", EngineTier.Medium) with
             {
                 Required = true, Stock = Components.V6Diesel,
                 Mount = pod, Point = OnTop("cicada", -9, -160), Box = Beside("cicada", -1, -183),
                 Adapt = Shown(pod, (Components.V8, truck), (Components.V10, truck), (Components.V8Diesel, truck), (Components.V10Diesel, truck)),
                 Fit = (d, _) => Voiced(d, 3, 2500),
             },
-            Components.EngineBay("engine2", "Second engine", EngineTier.Medium) with
+            Components.EngineBay("engine2", "Left engine", EngineTier.Medium) with
             {
                 Mount = pod, Point = OnTop("cicada", 9, -160), Box = Beside("cicada", 1, -183), Draws = false,
                 // The twin's mesh has the single one's parts in it.
@@ -126,12 +126,12 @@ public sealed partial class MadBeepMod
                 Adapt = Fitted((Components.SideCells, [new("madbeep_cicada_cells.mesh")], null)),
             },
             // In the engine pod's frame ahead of the engines.
-            .. Tanked(EngineTier.Medium, (new Vector3(-9, 21, -140), OnTop("cicada", -9, -140), Beside("cicada", -1, -117)),
-                (new Vector3(9, 21, -140), OnTop("cicada", 9, -140), Beside("cicada", 1, -117))),
+            .. Tanked(EngineTier.Medium, ("Right tank", new Vector3(-9, 21, -140), OnTop("cicada", -9, -140), Beside("cicada", -1, -117)),
+                ("Left tank", new Vector3(9, 21, -140), OnTop("cicada", 9, -140), Beside("cicada", 1, -117))),
             Armoured("cicada", OnTop("cicada", 0, 10), Beside("cicada", 1, 10), 150, 350),
             new SlotDefinition("steering")
             {
-                Name = "Tail", Kind = Components.Steering, Width = 8, Height = 8, Point = OnTop("cicada", 0, 195), Box = Beside("cicada", -1, 195),
+                Name = "Steering", Kind = Components.Steering, Width = 8, Height = 8, Point = OnTop("cicada", 0, 195), Box = Beside("cicada", -1, 195),
                 Adapt = Fitted((Components.TailFins, [new("madbeep_cicada_fins.mesh")], null)),
                 Fit = (d, _) => d.Flight is not { } flight ? d : d with
                 {

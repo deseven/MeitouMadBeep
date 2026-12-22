@@ -6,7 +6,7 @@ namespace MadBeep;
 
 /// <summary>
 /// The riders' poses, shared by the vehicles' seats (<c>SeatDefinition.Clip</c>): still clips in the mod's own skeleton files, one a sex
-/// (art/build_poses.py), linked to every person's body. The seated ones rest on a cushion 4.5 over the seat's point, the back 0.6 behind
+/// (art/build_poses.py), linked to every person's body. The seated ones rest on a cushion 4.5 over the seat's point, the back 0.42 behind
 /// it: a seat's point stands that far before its backrest.
 /// </summary>
 static class Poses

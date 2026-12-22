@@ -8,7 +8,7 @@ public sealed partial class MadBeepMod
     /// <summary>
     /// The Dogfish: a 22 m steel corvette on the lines of the wartime escort ones, much smaller (its physics box 50 by 24 by 220), floating
     /// 1.4 m deep: a fighter, or a trader and a boarding vessel, by what its two decks take (the main deck aft, the forecastle).
-    /// The bridge at the forecastle's break seats the helmsman and two more on a bench, a lookout sits on each wing; a 10 by 10 inventory
+    /// The bridge at the forecastle's break seats the helmsman and two more on a bench, a lookout sits on each wing; a 5 by 5 inventory
     /// without stacking; a searchlight on the bridge's roof and a lamp either side of the bow; navigation lights (a sidelight on each wing,
     /// masthead and stern lights); a raked funnel (art/build_dogfish.py makes its meshes). A 66.4 t hull (74 t, what its lines displace at
     /// its draft, with its stock fit, its full tanks and its design load) that needs an engine and a screw (<see cref="DogfishSlots"/>: its stock V12
@@ -55,10 +55,10 @@ public sealed partial class MadBeepMod
         Seats =
         [
             new SeatDefinition(new Vector3(0, 18.6f, 28)) { Clip = Poses.SitTucked, Name = "Helmsman", Driver = true, Side = -1 },
-            new SeatDefinition(new Vector3(-7, 18.6f, 12)) { Clip = Poses.Sit, Name = "Bridge right", Side = -1 },
-            new SeatDefinition(new Vector3(7, 18.6f, 12)) { Clip = Poses.Sit, Name = "Bridge left", Side = 1 },
-            new SeatDefinition(new Vector3(-19.5f, 18.6f, 27)) { Clip = Poses.Sit, Name = "Lookout right", Side = -1 },
-            new SeatDefinition(new Vector3(19.5f, 18.6f, 27)) { Clip = Poses.Sit, Name = "Lookout left", Side = 1 },
+            new SeatDefinition(new Vector3(-7, 18.6f, 12)) { Clip = Poses.Sit, Name = "Bridge stbd", Side = -1 },
+            new SeatDefinition(new Vector3(7, 18.6f, 12)) { Clip = Poses.Sit, Name = "Bridge port", Side = 1 },
+            new SeatDefinition(new Vector3(-19.5f, 18.6f, 27)) { Clip = Poses.Sit, Name = "Lookout stbd", Side = -1 },
+            new SeatDefinition(new Vector3(19.5f, 18.6f, 27)) { Clip = Poses.Sit, Name = "Lookout port", Side = 1 },
         ],
         Inventory = new InventoryDefinition(5, 5) { Stacks = false },
         // The searchlight on the bridge's roof, reaching far ahead, and the lamps either side of the bow (art/build_dogfish.py).
@@ -93,10 +93,10 @@ public sealed partial class MadBeepMod
         float[] cabinRows = [-36.8f, -46, -56, -66, -76], benchRows = [56, 66], across = [-6, 0, 6];
         string[] cabinNames =
         [
-            "Cabin 1 right", "Cabin 1 left", "Cabin 2 right", "Cabin 2 left", "Cabin 3 right", "Cabin 3 left",
-            "Cabin 4 right", "Cabin 4 left", "Cabin 5 right", "Cabin 5 left",
+            "Cabin 1 stbd", "Cabin 1 port", "Cabin 2 stbd", "Cabin 2 port", "Cabin 3 stbd", "Cabin 3 port",
+            "Cabin 4 stbd", "Cabin 4 port", "Cabin 5 stbd", "Cabin 5 port",
         ];
-        string[] benchNames = ["Bench 1 right", "Bench 1 middle", "Bench 1 left", "Bench 2 right", "Bench 2 middle", "Bench 2 left"];
+        string[] benchNames = ["Bench 1 stbd", "Bench 1 middle", "Bench 1 port", "Bench 2 stbd", "Bench 2 middle", "Bench 2 port"];
         return
         [
             Components.EngineBay("engine", "Engine", EngineTier.Heavy) with
@@ -126,8 +126,8 @@ public sealed partial class MadBeepMod
                     (Components.DeckCargo, [new("madbeep_dogfish_aft_cargo.mesh")], null),
                     (Components.TripleGunDeck, [new("madbeep_dogfish_aft_turrets.mesh")],
                     [
-                        Gunner("Right gunner", new Vector3(-14, aft + 8.3f, -52), aft, -MathF.PI / 2),
-                        Gunner("Left gunner", new Vector3(14, aft + 8.3f, -52), aft, MathF.PI / 2),
+                        Gunner("Stbd gunner", new Vector3(-14, aft + 8.3f, -52), aft, -MathF.PI / 2),
+                        Gunner("Port gunner", new Vector3(14, aft + 8.3f, -52), aft, MathF.PI / 2),
                         Gunner("Stern gunner", new Vector3(0, aft + 8.3f, -90), aft, MathF.PI),
                     ])),
             },
@@ -147,8 +147,8 @@ public sealed partial class MadBeepMod
                     ])),
             },
             // In the hull either side of the engine room's after end.
-            .. Tanked(EngineTier.Heavy, (new Vector3(-12, -4, -35), OnTop("dogfish", -12, -35), Beside("dogfish", -1, -36.4f)),
-                (new Vector3(12, -4, -35), OnTop("dogfish", 12, -35), Beside("dogfish", 1, -36.4f))),
+            .. Tanked(EngineTier.Heavy, ("Stbd tank", new Vector3(-12, -4, -35), OnTop("dogfish", -12, -35), Beside("dogfish", -1, -36.4f)),
+                ("Port tank", new Vector3(12, -4, -35), OnTop("dogfish", 12, -35), Beside("dogfish", 1, -36.4f))),
             Armoured("dogfish", OnTop("dogfish", 0, 20), Beside("dogfish", 1, 20.1f), 2000, 5000),
             Thrustered(Components.ThrusterSize.Medium, new Vector3(0, -4, 88), OnTop("dogfish", 0, 88), Beside("dogfish", 1, 88.2f), false),
         ];

@@ -15,7 +15,11 @@ namespace MadBeep;
 static partial class Components
 {
     // Before the kits below, which are made with them (the fields of the type are set in this order).
-    static readonly string[] MountNames = ["Turret mount 1", "Turret mount 2", "Turret mount 3"];
+    static readonly string[] OneMountNames = ["Turret mount"];
+    static readonly string[] PlatformMountNames = ["Front mount", "Middle mount", "Rear mount"];
+    static readonly string[] GunDeckMountNames = ["Right mount", "Left mount"];
+    static readonly string[] AftDeckMountNames = ["Stbd mount", "Port mount", "Stern mount"];
+    static readonly string[] ForeDeckMountNames = ["Bandstand mount", "Bow mount"];
 
     /// <summary>
     /// The ammo store a kit with <paramref name="turrets"/> mounts brings (none without): a crate's room (4 by 4) for one, a crate and four
@@ -40,10 +44,10 @@ static partial class Components
     public static readonly ComponentDefinition
         RatBench = Kit(Bay, "bench", "Rat bench seat", 8, 6, 40, 400, Materials, seats: 2),
         RatTrunk = Kit(Bay, "trunk", "Rat trunk", 8, 6, 40, 500, Chest, storage: new InventoryDefinition(15, 15) { Stacks = false }),
-        RatTurret = Kit(Bay, "turret", "Rat turret mount", 8, 6, 50, 2500, Bars, turrets: 1),
+        RatTurret = Kit(Bay, "turret", "Rat turret mount", 8, 6, 50, 2500, Bars, mounts: OneMountNames),
         GobyBench = Kit(Bay, "goby-bench", "Goby bench seat", 8, 6, 40, 400, Materials, seats: 2),
         GobyTrunk = Kit(Bay, "goby-trunk", "Goby cargo crates", 8, 6, 40, 500, Chest, storage: new InventoryDefinition(15, 15) { Stacks = false }),
-        GobyTurret = Kit(Bay, "goby-turret", "Goby turret mount", 8, 6, 50, 2500, Bars, turrets: 1);
+        GobyTurret = Kit(Bay, "goby-turret", "Goby turret mount", 8, 6, 50, 2500, Bars, mounts: OneMountNames);
 
     /// <summary>
     /// The Puma's bed and the Cod's bow, 10 by 8 cells: benches, cargo racks or a gun tub, each the vehicle's own.
@@ -51,10 +55,10 @@ static partial class Components
     public static readonly ComponentDefinition
         PumaBenches = Kit(Bay, "benches", "Puma bench seats", 10, 8, 80, 800, Materials, seats: 4),
         PumaRacks = Kit(Bay, "racks", "Puma cargo racks", 10, 8, 100, 900, Bars, storage: new InventoryDefinition(20, 20)),
-        PumaGunTub = Kit(Bay, "guntub", "Puma gun pedestal", 10, 8, 90, 3000, Plating, turrets: 1, roomy: true),
+        PumaGunTub = Kit(Bay, "guntub", "Puma gun pedestal", 10, 8, 90, 3000, Plating, mounts: OneMountNames, roomy: true),
         CodBenches = Kit(Bay, "cod-benches", "Cod thwarts", 10, 8, 80, 800, Materials, seats: 4),
         CodRacks = Kit(Bay, "cod-racks", "Cod cargo net", 10, 8, 100, 900, Bars, storage: new InventoryDefinition(20, 20)),
-        CodGunTub = Kit(Bay, "cod-guntub", "Cod gun pedestal", 10, 8, 90, 3000, Plating, turrets: 1, roomy: true);
+        CodGunTub = Kit(Bay, "cod-guntub", "Cod gun pedestal", 10, 8, 90, 3000, Plating, mounts: OneMountNames, roomy: true);
 
     /// <summary>
     /// A motorcycle's sidecars, 8 by 6 cells, each on a chassis with a third wheel: a tub for a passenger, an armoured tub with a
@@ -62,7 +66,7 @@ static partial class Components
     /// </summary>
     public static readonly ComponentDefinition
         PassengerSidecar = Kit(Sidecar, "tub", "Foxhound sidecar", 8, 6, 90, 1200, Materials, seats: 1),
-        GunSidecar = Kit(Sidecar, "gun", "Foxhound gun sidecar", 8, 6, 200, 3500, Plating, turrets: 1),
+        GunSidecar = Kit(Sidecar, "gun", "Foxhound gun sidecar", 8, 6, 200, 3500, Plating, mounts: OneMountNames),
         CargoSidecar = Kit(Sidecar, "cargo", "Foxhound cargo sidecar", 8, 6, 100, 1300, Chest, storage: new InventoryDefinition(8, 8));
 
     /// <summary>
@@ -80,7 +84,7 @@ static partial class Components
     public static readonly ComponentDefinition
         CoveredBed = Kit(Body, "bed", "Mule covered bed", 12, 20, 1200, 3000, Materials, storage: new InventoryDefinition(20, 20) { Count = 4 }),
         PassengerBox = Kit(Body, "bus", "Mule passenger box", 12, 20, 1400, 4000, Materials, seats: 10, held: true),
-        GunPlatform = Kit(Body, "guns", "Mule gun platform", 12, 20, 2200, 9000, Plating, turrets: 3, held: true),
+        GunPlatform = Kit(Body, "guns", "Mule gun platform", 12, 20, 2200, 9000, Plating, mounts: PlatformMountNames, held: true),
         MuleTanker = Kit(Body, "tanker", "Mule fuel tank", 12, 20, 480, 3500, "madbeep_mule_tanker_item.mesh") with
         {
             FuelCargo = TankerLitres, FuelShared = true, FuelGives = true,
@@ -96,7 +100,7 @@ static partial class Components
     /// </summary>
     public static readonly ComponentDefinition
         TroopCabin = Kit(Body, "troops", "Hog troop cabin", 12, 16, 900, 3500, Materials, seats: 6, held: true),
-        GunDeck = Kit(Body, "gundeck", "Hog gun deck", 12, 16, 660, 6500, Plating, seats: 3, turrets: 2);
+        GunDeck = Kit(Body, "gundeck", "Hog gun deck", 12, 16, 660, 6500, Plating, seats: 3, mounts: GunDeckMountNames);
 
     /// <summary>
     /// A ship's main deck, 12 by 20 cells.
@@ -104,21 +108,21 @@ static partial class Components
     public static readonly ComponentDefinition
         CrewCabin = Kit(Deck, "cabin", "Dogfish crew cabin", 12, 20, 2500, 8000, Materials, seats: 10, held: true),
         DeckCargo = Kit(Deck, "cargo", "Dogfish deck cargo", 12, 20, 1500, 4000, Chest, storage: new InventoryDefinition(20, 20) { Count = 4 }),
-        TripleGunDeck = Kit(Deck, "guns3", "Dogfish triple gun deck", 12, 20, 1200, 10000, Plating, turrets: 3, held: true);
+        TripleGunDeck = Kit(Deck, "guns3", "Dogfish triple gun deck", 12, 20, 1200, 10000, Plating, mounts: AftDeckMountNames, held: true);
 
     /// <summary>
     /// A ship's forecastle, 12 by 12 cells.
     /// </summary>
     public static readonly ComponentDefinition
         DeckBenches = Kit(Deck, "benches", "Dogfish deck benches", 12, 12, 150, 1000, Materials, seats: 6),
-        TwinGunDeck = Kit(Deck, "guns2", "Dogfish twin gun deck", 12, 12, 900, 7000, Plating, turrets: 2, held: true);
+        TwinGunDeck = Kit(Deck, "guns2", "Dogfish twin gun deck", 12, 12, 900, 7000, Plating, mounts: ForeDeckMountNames, held: true);
 
     /// <summary>
     /// A helicopter's door gun on its pylon with its plate and ammunition, 6 by 8 cells (one item for either side), and the racks
     /// of its cargo bay, 8 by 8 cells.
     /// </summary>
     public static readonly ComponentDefinition
-        DoorGun = Kit(Pylon, "gun", "Firefly door gun", 6, 8, 200, 3000, Bars, turrets: 1),
+        DoorGun = Kit(Pylon, "gun", "Firefly door gun", 6, 8, 200, 3000, Bars, mounts: OneMountNames),
         LashedCargo = Kit(Hold, "cargo", "Firefly cargo net", 8, 8, 450, 1200, Chest, storage: new InventoryDefinition(15, 15));
 
     /// <summary>
@@ -143,7 +147,8 @@ static partial class Components
     /// The MWP1's weapon arm (art/build_mwp1.py's ARM_* has these numbers), as it hangs on the left shoulder (the slot mirrors it on the
     /// right and holds it out as far as the legs fitted ask, <see cref="Mwp1ArmHeld"/>). A bulky armoured shoulder on the torso's upper flank
     /// with a hinge along the body, a thick upper arm from it down to the elbow that does not move as it aims (held out as the legs ask),
-    /// and at the elbow a plain turret (the framework's carriage): the forearm turns under the elbow on its ring and tilts in a yoke's
+    /// and at the elbow a plain turret (the framework's carriage; the owner's decision: no arm kinematics in the framework): the forearm
+    /// turns under the elbow on its ring and tilts in a yoke's
     /// trunnions under it, a level gun pod 0.97 m wide, 1.1 m tall and 2.6 m long out beside them, carried near its back, with its two
     /// guns side by side in its front, their barrels out through it, and their magazine along its outer side: its own two slots, each taking
     /// a gun (not one of the game's turrets, which stand only on a mount of their own). The pilot aims it (the driver's station) and its
@@ -193,26 +198,26 @@ static partial class Components
     ];
 
     /// <summary>
-    /// An attachment of <paramref name="kind"/> with <paramref name="seats"/> seats and then <paramref name="turrets"/> turret
-    /// mounts (its own slots, empty until a turret is installed) with their gunners' seats (at the guns, loading
+    /// An attachment of <paramref name="kind"/> with <paramref name="seats"/> seats and then a turret mount for each
+    /// name in <paramref name="mounts"/> (its own slots, empty until a turret is installed) with their gunners' seats (at the guns, loading
     /// them by hand; <paramref name="held"/>: their riders held in), in two files back from the mount, and their ammo store (<see cref="AmmoFor"/>, <paramref name="roomy"/>).
     /// </summary>
     static ComponentDefinition Kit(string kind, string id, string name, int width, int height, float kg, int value, string mesh, int seats = 0,
-        int turrets = 0, bool held = false, InventoryDefinition? storage = null, bool roomy = false) => new($"madbeep-{kind}-{id}")
+        string[]? mounts = null, bool held = false, InventoryDefinition? storage = null, bool roomy = false) => new($"madbeep-{kind}-{id}")
     {
         Name = name, Kind = kind, Width = width, Height = height, Weight = kg, Value = value, Mesh = mesh, Inventory = storage,
-        AmmoStore = AmmoFor(turrets, roomy),
+        AmmoStore = AmmoFor(mounts?.Length ?? 0, roomy),
         Details = held ? [Detail("Riders out of reach")] : [],
-        Slots = Mounts(turrets),
+        Slots = Mounts(mounts ?? []),
         Seats =
         [
-            .. Enumerable.Range(0, seats + turrets).Select(i =>
+            .. Enumerable.Range(0, seats + (mounts?.Length ?? 0)).Select(i =>
             {
                 var seat = new SeatDefinition(KitSeat(i)) { Secured = held, Side = KitSeat(i).X < 0 ? -1 : 1 };
                 return i < seats ? seat with { Clip = Poses.Sit } : seat with { LoadsWeapons = true };
             }),
         ],
-        Weapons = [.. Enumerable.Range(0, turrets).Select(k => Mount(k, KitSeat(seats + k) + new Vector3(0, 8.3f, -3.5f), 0, seats + k))],
+        Weapons = [.. Enumerable.Range(0, mounts?.Length ?? 0).Select(k => Mount(k, KitSeat(seats + k) + new Vector3(0, 8.3f, -3.5f), 0, seats + k))],
     };
 
     static Vector3 KitSeat(int i) => new(i % 2 == 0 ? -4 : 4, 0, -8 * (i / 2));

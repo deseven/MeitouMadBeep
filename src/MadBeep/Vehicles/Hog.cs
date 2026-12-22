@@ -21,7 +21,7 @@ public sealed partial class MadBeepMod
     /// unit a side under the bed, each on two sprung bogies (two wheels on the ground a side, its belt drawn over them), which drive it.
     /// A covered three-seat cab (held in) with a 5 by 5 inventory without stacking, and behind it a flat bed that takes a body
     /// (art/build_hog.py makes its meshes). Heavier, tougher and slower than the trucks, and it runs over the characters it
-    /// hits. A 3430 kg chassis that needs an engine, running gear and springs (<see cref="HogSlots"/>: its stock V6 diesel,
+    /// hits. A 3298 kg chassis that needs an engine, running gear and springs (<see cref="HogSlots"/>: its stock V6 diesel,
     /// Hog half-track and stock suspension make it 5.3 t, 110 kW, 45 km/h; the full track takes the front wheels off and steers by
     /// its sides' drive), and takes armour.
     /// </summary>
@@ -103,8 +103,8 @@ public sealed partial class MadBeepMod
             },
             Components.GearboxBay(EngineTier.Medium, Components.MediumLowGearbox) with { Point = OnTop("hog", 0, 17), Box = Beside("hog", 1, 17) },
             // Either side behind the cab.
-            .. Tanked(EngineTier.Medium, (new Vector3(-8, 0, -3), OnTop("hog", -8, -3), Beside("hog", -1, -3)),
-                (new Vector3(8, 0, -3), OnTop("hog", 8, -3), Beside("hog", 1, -3))),
+            .. Tanked(EngineTier.Medium, ("Right tank", new Vector3(-8, 0, -3), OnTop("hog", -8, -3), Beside("hog", -1, -3)),
+                ("Left tank", new Vector3(8, 0, -3), OnTop("hog", 8, -3), Beside("hog", 1, -3))),
             new SlotDefinition("gear")
             {
                 Name = "Wheels", Kind = Components.Gear, Width = 12, Height = 20, Required = true, Stock = Components.HalfTrackBogies,
@@ -116,7 +116,7 @@ public sealed partial class MadBeepMod
             Armoured("hog", OnTop("hog", 0, 6), Beside("hog", -1, 6.1f), 150, 350, 850),
             new SlotDefinition("bed")
             {
-                Name = "Bay", Kind = Components.Body, Width = 12, Height = 16, Point = OnTop("hog", 0, -17), Box = Beside("hog", -1, -17),
+                Name = "Bed", Kind = Components.Body, Width = 12, Height = 16, Point = OnTop("hog", 0, -17), Box = Beside("hog", -1, -17),
                 Adapt = Fitted(
                     // The riders' hips 7.5 off the middle, their backs to the walls.
                     (Components.TroopCabin, [new("madbeep_hog_cabin.mesh")],
@@ -199,7 +199,8 @@ public sealed partial class MadBeepMod
 
     /// <summary>
     /// The full track: five road wheels a side from z 17 to -23 (about the centre of mass), each on the ground, under one belt from a
-    /// sprocket at z 26.5 to the idler.
+    /// sprocket at z 26.5 to the idler. The first and the last stand no further apart than about twice the gauge: a much longer
+    /// sole turns badly.
     /// </summary>
     internal static WheelDefinition[] HogFullTrack()
     {

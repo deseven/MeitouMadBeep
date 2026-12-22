@@ -27,4 +27,4 @@ The mod's texts are translated in `mod/locale/` (gettext `.po` files, one per la
 - One vehicle per file in `src/MadBeep/Vehicles/`, with its slots; the components are shared and live in `src/MadBeep/Components/`, and what else several vehicles share in `MadBeepMod.cs`.
 - Code should be readable, with comments where a number or a choice needs its reason. A vehicle's data doesn't need to be turned into named constants.
 - `./build.sh test` must pass: it checks that every vehicle can be built with whatever its slots take and that the stock top speeds are still the tuned ones, as the game shows them. A change to a stock speed made on purpose changes the table in `tests/MadBeep.Tests` with it.
-- Docs have no forced line breaks, and no notes about your own machine, saves or files.
+- Docs stay current, each at its own level of detail: what a player sees in `README.md`, what holds across the mod in `AGENTS.md`, the reason for a number in the comment beside it. Rewrite the text a change touches instead of adding to it, and keep a fact in one place. No forced line breaks, and no notes about your own machine, saves or files.

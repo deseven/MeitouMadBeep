@@ -8,7 +8,8 @@ side amidships, stowed under the deck behind a gate that sinks into the hull sid
 
 Drawn with boatkit, the game's barge textures tiled as the wrecks have them (Barge01's riveted plating and bands on the hull, the bulwark and
 the house; CraftPanel on the decks), ambient occlusion and grime in the vertex colours. Writes madbeep_cetus_hull.mesh, _deck, _house and
-_mast (the body in four parts), madbeep_cetus_ramp_outer.mesh, madbeep_cetus_ramp_inner.mesh, madbeep_cetus_gate.mesh, the rudders'
+_mast (the body in four parts: each stays under the 65,535 vertices a mesh takes and is culled on its own), madbeep_cetus_ramp_outer.mesh,
+madbeep_cetus_ramp_inner.mesh, madbeep_cetus_gate.mesh, the rudders'
 madbeep_cetus_rudder.mesh (its origin on its stock, RUDDER_*) and madbeep_cetus.material, and prints the hull's displacement at its draft.
 The screws are the fitted items' meshes (build_propellers.py), drawn turning on the shafts' ends (SCREW_*); --preview also renders the
 rudders hard over each way and the screws (-helm-*).

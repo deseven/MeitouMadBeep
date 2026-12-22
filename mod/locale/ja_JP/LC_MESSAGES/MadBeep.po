@@ -3,32 +3,32 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: ja_JP\n"
 
-msgid "A big propeller of fine pitch: it pulls hard from rest and the boat turns faster, but its push runs out early, so a fast boat is slower on it."
-msgstr "ピッチの細かい大型スクリュー。停止から強く引き、船の旋回も速くなるが、推力が早く尽きるため速い船ではかえって遅くなる。"
+msgid "Big and shallow: a hard pull from rest for heavy loads, but it runs out of push at speed."
+msgstr "大きくピッチが浅い。重い荷でも停止から強く引くが、速度が出ると推力が尽きる。"
 
-msgid "A blower driven off the crank that forces more air in: more power, but it is heavy. An engine takes one."
-msgstr "クランクで駆動し空気を押し込むブロワー：出力は上がるが重い。エンジン1基に1つまで。"
+msgid "A blower driven off the crank: more power, but heavy and thirsty. One per engine."
+msgstr "クランクで駆動するブロワー。出力は上がるが、重くて燃料を食う。エンジン1基に1つまで。"
 
-msgid "A smaller propeller of coarse pitch: it pulls less from rest but keeps pushing at speed, so it is faster only with power to spare; the boat turns slower."
-msgstr "ピッチの粗い小型スクリュー。停止からの引きは弱いが高速でも押し続けるため、出力に余裕がある時だけ速くなる。船の旋回は遅くなる。"
+msgid "Small and steep: a weak pull from rest, but with power to spare the boat goes faster."
+msgstr "小さくピッチが深い。停止からの引きは弱いが、出力に余裕があれば船は速くなる。"
 
-msgid "A second dynamo run off the engine: it makes as much electricity again as the engine's own. An engine takes several. What they make takes engine power."
-msgstr "エンジンで回す二つ目の発電機。エンジン自身の発電機と同じだけの電力を追加する。一つのエンジンに複数取り付けられる。発電した分だけエンジンの出力を使う。"
+msgid "A second dynamo, for more turrets and lamps. Its output costs engine power. An engine takes several."
+msgstr "タレットやランプを増やすための二つ目の発電機。発電した分だけエンジンの出力を使う。1基のエンジンに複数付けられる。"
 
-msgid "The tires a vehicle comes with: a mild block tread, fair on roads and on loose ground alike."
-msgstr "車両に標準で付くタイヤ：穏やかなブロックトレッドで、道路でも緩い地面でもそこそこ。"
+msgid "A mild block tread: rolls easiest on dirt and roads, but struggles in sand and ash."
+msgstr "穏やかなブロックトレッド。土や道路では最も軽く転がるが、砂と灰は苦手。"
 
-msgid "A plain propeller."
-msgstr "ごく普通のスクリュー。"
+msgid "An all-round propeller: a fair pull from rest and a fair top speed."
+msgstr "万能のスクリュー。停止からの引きも最高速度もそこそこ。"
 
-msgid "A transfer case and shafts that drive every wheel: a better hold on loose ground and slopes."
-msgstr "全輪を駆動するトランスファーケースとシャフト。緩い地面や坂でのグリップが上がる。"
+msgid "A transfer case and extra shafts: a better pull on loose ground and up slopes, for a little weight."
+msgstr "トランスファーケースと追加のシャフト。わずかな重さで、緩い地面や上り坂での引きが良くなる。"
 
-msgid "A turbine for each bank: more power for little weight. An engine takes one."
-msgstr "各バンクに1基ずつのタービン：わずかな重さで出力が上がる。エンジン1基に1つまで。"
+msgid "A turbine for each bank: the most power any upgrade gives. One per engine."
+msgstr "各バンクに1基ずつのタービン。出力の伸びは強化部品の中で最大。エンジン1基に1つまで。"
 
-msgid "A turbine in the exhaust that forces more air in: more power for little weight. An engine takes one."
-msgstr "排気で回り空気を押し込むタービン：わずかな重さで出力が上がる。エンジン1基に1つまで。"
+msgid "A turbine in the exhaust: a lot of power for little weight. One per engine."
+msgstr "排気で回るタービン。わずかな重さで出力が大きく上がる。エンジン1基に1つまで。"
 
 msgid "AWD kit"
 msgstr "全輪駆動キット"
@@ -57,8 +57,17 @@ msgstr "バランスの回復"
 msgid "Bandstand gunner"
 msgstr "銃手 高台"
 
-msgid "Bay"
-msgstr "荷室"
+msgid "Bed"
+msgstr "荷台"
+
+msgid "Front bay"
+msgstr "前部荷室"
+
+msgid "Rear bay"
+msgstr "後部荷室"
+
+msgid "Carriage"
+msgstr "車体"
 
 msgid "Bed front left"
 msgstr "荷台 左前"
@@ -72,23 +81,23 @@ msgstr "荷台 左後ろ"
 msgid "Bed rear right"
 msgstr "荷台 右後ろ"
 
-msgid "Bench 1 left"
-msgstr "ベンチ 1 左"
+msgid "Bench 1 port"
+msgstr "ベンチ 1 左舷"
 
 msgid "Bench 1 middle"
 msgstr "ベンチ 1 中央"
 
-msgid "Bench 1 right"
-msgstr "ベンチ 1 右"
+msgid "Bench 1 stbd"
+msgstr "ベンチ 1 右舷"
 
-msgid "Bench 2 left"
-msgstr "ベンチ 2 左"
+msgid "Bench 2 port"
+msgstr "ベンチ 2 左舷"
 
 msgid "Bench 2 middle"
 msgstr "ベンチ 2 中央"
 
-msgid "Bench 2 right"
-msgstr "ベンチ 2 右"
+msgid "Bench 2 stbd"
+msgstr "ベンチ 2 右舷"
 
 msgid "Bench left"
 msgstr "ベンチ 左"
@@ -102,8 +111,8 @@ msgstr "ベンチ 右"
 msgid "Better grip on all terrain"
 msgstr "あらゆる地形でグリップ向上"
 
-msgid "Bolted steel panels over the vital parts: 50% more health, and it takes a harder crash."
-msgstr "要所にボルト留めした鋼板。耐久力が50%増え、より強い衝突に耐える。"
+msgid "Bolted steel panels over the vital parts: solid protection, at over twice the weight of scrap."
+msgstr "要所にボルト留めした鋼板。しっかり守るが、廃材の板の倍以上重い。"
 
 msgid "Boosts"
 msgstr "過給"
@@ -111,41 +120,59 @@ msgstr "過給"
 msgid "Bow gunner"
 msgstr "銃手 船首"
 
-msgid "Bridge left"
-msgstr "ブリッジ 左"
+msgid "Bridge port"
+msgstr "ブリッジ 左舷"
 
-msgid "Bridge right"
-msgstr "ブリッジ 右"
+msgid "Bridge stbd"
+msgstr "ブリッジ 右舷"
 
 msgid "Cabin 1 left"
 msgstr "キャビン 1 左"
 
+msgid "Cabin 1 port"
+msgstr "キャビン 1 左舷"
+
 msgid "Cabin 1 right"
 msgstr "キャビン 1 右"
+
+msgid "Cabin 1 stbd"
+msgstr "キャビン 1 右舷"
 
 msgid "Cabin 2 left"
 msgstr "キャビン 2 左"
 
+msgid "Cabin 2 port"
+msgstr "キャビン 2 左舷"
+
 msgid "Cabin 2 right"
 msgstr "キャビン 2 右"
+
+msgid "Cabin 2 stbd"
+msgstr "キャビン 2 右舷"
 
 msgid "Cabin 3 left"
 msgstr "キャビン 3 左"
 
+msgid "Cabin 3 port"
+msgstr "キャビン 3 左舷"
+
 msgid "Cabin 3 right"
 msgstr "キャビン 3 右"
 
-msgid "Cabin 4 left"
-msgstr "キャビン 4 左"
+msgid "Cabin 3 stbd"
+msgstr "キャビン 3 右舷"
 
-msgid "Cabin 4 right"
-msgstr "キャビン 4 右"
+msgid "Cabin 4 port"
+msgstr "キャビン 4 左舷"
 
-msgid "Cabin 5 left"
-msgstr "キャビン 5 左"
+msgid "Cabin 4 stbd"
+msgstr "キャビン 4 右舷"
 
-msgid "Cabin 5 right"
-msgstr "キャビン 5 右"
+msgid "Cabin 5 port"
+msgstr "キャビン 5 左舷"
+
+msgid "Cabin 5 stbd"
+msgstr "キャビン 5 右舷"
 
 msgid "Captain"
 msgstr "船長"
@@ -189,8 +216,8 @@ msgstr "コッド用漕ぎ座"
 msgid "Cod: components"
 msgstr "コッド：部品"
 
-msgid "Cools what a turbo or a supercharger forces in: each of them gives half again as much. An engine takes one."
-msgstr "ターボやスーパーチャージャーが押し込む空気を冷やす：それぞれの効果が1.5倍になる。エンジン1基に1つまで。"
+msgid "Cools the air a turbo or supercharger forces in; no use without either. One per engine."
+msgstr "ターボやスーパーチャージャーが押し込む空気を冷やす。どちらもなければ役に立たない。エンジン1基に1つまで。"
 
 msgid "Coxswain"
 msgstr "艇長"
@@ -198,11 +225,11 @@ msgstr "艇長"
 msgid "Crash tolerance"
 msgstr "衝突耐性"
 
-msgid "Cylinders bored out with bigger pistons: more power and a lighter block, but the vehicle has less health. An engine takes one."
-msgstr "シリンダーを削り広げて大きなピストンを入れる：出力が上がりブロックも軽くなるが、車両の耐久力が下がる。エンジン1基に1つまで。"
+msgid "Bigger pistons in bored-out cylinders: stronger and lighter, but easier to wreck. One per engine."
+msgstr "削り広げたシリンダーに大きなピストン。強く軽くなるが、車両は壊れやすくなる。エンジン1基に1つまで。"
 
-msgid "Deep lugs: far better on sand and ash, worse on roads, slower and turning wider."
-msgstr "深いラグ。砂と灰では格段に良いが、道路では劣り、遅く、旋回が大回りになる。"
+msgid "Deep lugs that bite into sand and ash. They are heavier and roll harder on dirt and roads."
+msgstr "砂と灰に食い込む深いラグ。重く、土や道路では転がりも重い。"
 
 msgid "Dogfish"
 msgstr "ドッグフィッシュ"
@@ -270,8 +297,8 @@ msgstr "エンジン：軽量"
 msgid "Engines: medium"
 msgstr "エンジン：中型"
 
-msgid "Fat low-pressure tires that ride over shallow water, ash and soft sand, but are slow and sluggish on hard ground."
-msgstr "浅い水、灰、柔らかい砂の上を走る太い低圧タイヤ。ただし硬い地面では遅く、鈍い。"
+msgid "Fat soft tires that float over sand, ash and shallow water. Heavy, and they slip on hard ground."
+msgstr "砂、灰、浅い水の上を浮くように走る太く柔らかいタイヤ。重く、硬い地面では滑る。"
 
 msgid "Firefly"
 msgstr "ファイアフライ"
@@ -516,6 +543,9 @@ msgstr "大型タグ用スクリュー"
 msgid "Left gunner"
 msgstr "銃手 左"
 
+msgid "Port gunner"
+msgstr "銃手 左舷"
+
 msgid "Left side"
 msgstr "左舷"
 
@@ -561,17 +591,17 @@ msgstr "軽量ターボ"
 msgid "Lookout"
 msgstr "見張り"
 
-msgid "Longer travel for rough ground: the vehicle rides higher and keeps its wheels down."
-msgstr "荒れ地向けにストロークを伸ばしたもの。車高が上がり、車輪が地面から離れにくい。"
+msgid "Longer springs that keep the wheels on rough ground. The vehicle rides higher on them."
+msgstr "荒れ地でも車輪を地面から離さない長めのスプリング。車高が上がる。"
 
-msgid "Lookout left"
-msgstr "見張り 左"
+msgid "Lookout port"
+msgstr "見張り 左舷"
 
-msgid "Lookout right"
-msgstr "見張り 右"
+msgid "Lookout stbd"
+msgstr "見張り 右舷"
 
-msgid "Low gears: a hard pull from rest and up hills, so a weak engine moves a heavy load, but a low top speed."
-msgstr "低いギア：発進と登坂で強く引くので、非力なエンジンでも重い荷を動かせるが、最高速度は低い。"
+msgid "Low gears: even a weak engine pulls a heavy load uphill, but the top speed is low."
+msgstr "低いギア。非力なエンジンでも重い荷を引いて坂を上れるが、最高速度は低い。"
 
 msgid "Lower stance, longer stride"
 msgstr "低い姿勢、長い歩幅"
@@ -720,8 +750,8 @@ msgstr "左後ろ"
 msgid "Rear right"
 msgstr "右後ろ"
 
-msgid "Reworked injection or carburettors that meter the fuel better: more power for nothing. An engine takes one."
-msgstr "燃料をより正確に計量するよう手直ししたインジェクションかキャブレター：代償なしで出力が上がる。エンジン1基に1つまで。"
+msgid "Reworked jets that meter the fuel better: more power at no extra weight. One per engine."
+msgstr "燃料をより正確に計量するよう手直ししたジェット。重さを増やさず出力が上がる。エンジン1基に1つまで。"
 
 msgid "Rickshaw"
 msgstr "リキシャ"
@@ -743,6 +773,9 @@ msgstr "乗員は攻撃されない"
 
 msgid "Right gunner"
 msgstr "銃手 右"
+
+msgid "Stbd gunner"
+msgstr "銃手 右舷"
 
 msgid "Right side"
 msgstr "右舷"
@@ -804,14 +837,17 @@ msgstr "5列目 左"
 msgid "Row 5 right"
 msgstr "5列目 右"
 
-msgid "Salvaged plates welded over the worst gaps: 20% more health."
-msgstr "ひどい隙間に溶接した廃材の板。耐久力が20%増える。"
+msgid "Salvaged plates welded over the worst gaps: a little protection for little weight."
+msgstr "ひどい隙間に溶接した廃材の板。軽いぶん、守りはほどほど。"
 
 msgid "Scrap plates kit"
 msgstr "スクラップ装甲板キット"
 
-msgid "Second engine"
-msgstr "第2エンジン"
+msgid "Left engine"
+msgstr "左エンジン"
+
+msgid "Right engine"
+msgstr "右エンジン"
 
 msgid "Fwd port engine"
 msgstr "前部左舷エンジン"
@@ -837,8 +873,14 @@ msgstr "左舷エンジン"
 msgid "Stbd engine"
 msgstr "右舷エンジン"
 
-msgid "Side"
-msgstr "側面"
+msgid "Sidecar"
+msgstr "サイドカー"
+
+msgid "Left shoulder"
+msgstr "左肩"
+
+msgid "Right shoulder"
+msgstr "右肩"
 
 msgid "Signalman"
 msgstr "信号手"
@@ -888,29 +930,29 @@ msgstr "標準サスペンション"
 msgid "Suspension"
 msgstr "サスペンション"
 
-msgid "Tail"
-msgstr "尾部"
+msgid "Steering"
+msgstr "操舵"
 
-msgid "Tall gears for a high top speed, but a weak pull: it wants a strong engine, and on a weak one the vehicle does not move."
-msgstr "高いギアで最高速度は高いが牽引力は弱い：強力なエンジンが必要で、非力なエンジンでは車両は動かない。"
+msgid "Tall gears for speed, with a weak pull: behind a weak engine the vehicle may not move at all."
+msgstr "速度重視の高いギアで、引く力は弱い。非力なエンジンでは車両がまったく動かないこともある。"
 
-msgid "Tall paddles that scoop through sand like nothing else, but slip on hard floors."
-msgstr "他の何よりも砂をかき進む背の高いパドル。ただし硬い地面では滑る。"
+msgid "Tall paddles that scoop through sand like nothing else, but slip on any firm ground."
+msgstr "他の何よりも砂をかき進む背の高いパドル。ただし固い地面ではどこでも滑る。"
 
 msgid "The engine already has one of these."
 msgstr "エンジンにはすでにこれが付いている。"
 
-msgid "The gearbox a vehicle comes with: a fair pull and a top speed over what its stock engine makes."
-msgstr "車両に標準で付く変速機：そこそこの牽引力と、標準エンジンの出せる速度を上回る最高速度。"
+msgid "Balanced gears: a fair pull from rest and a fair top speed."
+msgstr "釣り合いの取れたギア。発進の引きも最高速度もそこそこ。"
 
-msgid "The longest travel and the highest ride, for the roughest ground. Only the bigger vehicles take it."
-msgstr "最長のストロークと最高の車高で、最も荒れた地面向け。大型の車両にしか付けられない。"
+msgid "The longest springs and the highest ride, for the roughest ground. The heaviest too."
+msgstr "最長のスプリングと最高の車高で、最も荒れた地面向け。重さも最大。"
 
-msgid "The suspension a vehicle comes with."
-msgstr "車両に元から付いているサスペンション。"
+msgid "Plain springs: light, but with little travel for rough ground."
+msgstr "ごく普通のスプリング。軽いが、荒れ地にはストロークが足りない。"
 
-msgid "Thick slabs over nearly everything: twice the health, and it takes a much harder crash. Only vehicles built for it carry it."
-msgstr "ほぼ全体を覆う厚い装甲板。耐久力が2倍になり、はるかに強い衝突に耐える。専用に作られた車両にしか積めない。"
+msgid "Thick slabs over nearly everything: the best protection there is, and a great deal of weight."
+msgstr "ほぼ全体を覆う厚い装甲板。守りは最高だが、とても重い。"
 
 msgid "This part is not compatible with this vehicle."
 msgstr "この部品はこの乗り物に対応していません。"
@@ -924,8 +966,8 @@ msgstr "漕ぎ座 左"
 msgid "Thwart right"
 msgstr "漕ぎ座 右"
 
-msgid "Track units in place of the wheels: they hold on any ground, but they are slow, hard to turn and take part of the engine's power."
-msgstr "車輪の代わりの履帯ユニット。どんな地面でも踏ん張れるが、遅く、曲がりにくく、エンジン出力の一部を食う。"
+msgid "Track units in place of the wheels: they grip everywhere, but a weak engine can't turn them."
+msgstr "車輪の代わりの履帯ユニット。どこでも踏ん張れるが、非力なエンジンでは回せない。"
 
 msgid "Turning"
 msgstr "旋回"
@@ -1038,14 +1080,38 @@ msgstr "二連装ハープーンタレット"
 msgid "Multi-barrel harpoon turret"
 msgstr "多連装ハープーンタレット"
 
-msgid "Turret mount 1"
-msgstr "タレットマウント 1"
+msgid "Turret mount"
+msgstr "タレットマウント"
 
-msgid "Turret mount 2"
-msgstr "タレットマウント 2"
+msgid "Left mount"
+msgstr "左マウント"
 
-msgid "Turret mount 3"
-msgstr "タレットマウント 3"
+msgid "Right mount"
+msgstr "右マウント"
+
+msgid "Front mount"
+msgstr "前部マウント"
+
+msgid "Middle mount"
+msgstr "中央マウント"
+
+msgid "Rear mount"
+msgstr "後部マウント"
+
+msgid "Port mount"
+msgstr "左舷マウント"
+
+msgid "Stbd mount"
+msgstr "右舷マウント"
+
+msgid "Stern mount"
+msgstr "船尾マウント"
+
+msgid "Bandstand mount"
+msgstr "高台マウント"
+
+msgid "Bow mount"
+msgstr "船首マウント"
 
 msgid "Weapons"
 msgstr "武器"
@@ -1056,23 +1122,23 @@ msgstr "弾薬"
 msgid "Generator output"
 msgstr "発電量"
 
-msgid "A heavy crossbow on a swivel. It needs no electricity."
-msgstr "旋回台に載せた重いクロスボウ。電力は不要。"
+msgid "A heavy crossbow on a swivel: short reach and slow to reload, but it needs no electricity."
+msgstr "旋回台に載せた重いクロスボウ。射程は短く装填も遅いが、電力は不要。"
 
-msgid "A stronger crossbow on a swivel that shoots farther. It needs no electricity."
-msgstr "旋回台に載せた、より強力で射程の長いクロスボウ。電力は不要。"
+msgid "A stronger crossbow that shoots farther and reloads faster. It needs no electricity."
+msgstr "より強力で、射程が長く装填も速いクロスボウ。電力は不要。"
 
-msgid "A harpoon gun, easy to handle and quick to reload. It needs electricity."
-msgstr "扱いやすく装填の速いハープーン砲。電力が必要。"
+msgid "An accurate harpoon gun with a long reach, quick to reload."
+msgstr "正確で射程が長く、装填も速いハープーン砲。"
 
-msgid "A harpoon gun with more power. It needs more electricity."
-msgstr "より威力の高いハープーン砲。より多くの電力が必要。"
+msgid "The same harpoon gun with a harder hit, for more electricity."
+msgstr "同じハープーン砲の威力を高めたもの。そのぶん電力を多く使う。"
 
-msgid "Two barrels for two shots, each a little weaker. It needs electricity."
-msgstr "二本の砲身で二発撃てるが、一発ごとの威力はやや低い。電力が必要。"
+msgid "Two shots before each reload, but a much shorter reach than the single harpoon guns."
+msgstr "装填までに二発撃てるが、単装のハープーン砲より射程がずっと短い。"
 
-msgid "Six barrels fired one after another, at a shorter range. It needs a lot of electricity."
-msgstr "六本の砲身を次々に撃つが、射程は短い。多くの電力が必要。"
+msgid "Six weak shots before a long reload, wild and at short range: for crowds up close."
+msgstr "長い装填の前に弱い弾を六発撃つ。狙いは荒く射程も短い、近くの群れ向け。"
 
 msgid "Light fuel tank"
 msgstr "軽量燃料タンク"
@@ -1104,8 +1170,17 @@ msgstr "大型長距離燃料タンク"
 msgid "Fuel tank"
 msgstr "燃料タンク"
 
-msgid "Fuel tank 2"
-msgstr "燃料タンク 2"
+msgid "Left tank"
+msgstr "左タンク"
+
+msgid "Right tank"
+msgstr "右タンク"
+
+msgid "Port tank"
+msgstr "左舷タンク"
+
+msgid "Stbd tank"
+msgstr "右舷タンク"
 
 msgid "Forward port"
 msgstr "前部左舷"
@@ -1164,23 +1239,23 @@ msgstr "ミュール用燃料タンク"
 msgid "Fuel consumption"
 msgstr "燃料消費"
 
-msgid "The fuel tank a vehicle comes with: a plain welded drum."
-msgstr "車両に元から付いている燃料タンク。溶接しただけの簡素なドラム。"
+msgid "A plain welded drum: the smallest tank, and the lightest."
+msgstr "溶接しただけの簡素なドラム。最も小さく、最も軽いタンク。"
 
 msgid "A longer tank strapped in place: more fuel for some more weight."
 msgstr "ベルトで固定した長いタンク。重さが少し増えるかわりに燃料が多く入る。"
 
-msgid "A twin saddle tank for long trips: the most fuel, and the heaviest. Full tanks make a vehicle slower."
-msgstr "長旅用の二連サドルタンク。最も多く入り、最も重い。満タンのタンクは車両を遅くする。"
+msgid "Twin saddle tanks for long trips: the most fuel, and the most weight to haul."
+msgstr "長旅用の二連サドルタンク。燃料は最も多く、運ぶ重さも最も大きい。"
 
-msgid "Injection set up to waste nothing: the same power on less fuel. An engine takes one."
-msgstr "無駄を出さないよう調整した噴射装置。同じ出力で燃料が少なくて済む。エンジン1基に1つ。"
+msgid "Injection set up to waste nothing: the same power on less fuel. One per engine."
+msgstr "無駄を出さないよう調整した噴射装置。同じ出力で燃料が少なくて済む。エンジン1基に1つまで。"
 
-msgid "Jets and timing set for a lean mixture: much less fuel, a little less power. An engine takes one."
-msgstr "ジェットと点火時期を希薄混合気向けに調整したもの。燃料はずっと少なく、出力は少し落ちる。エンジン1基に1つ。"
+msgid "Jets and timing set for a lean mixture: much less fuel, a little less power. One per engine."
+msgstr "ジェットと点火時期を希薄混合気向けに調整したもの。燃料はずっと少なく、出力は少し落ちる。エンジン1基に1つまで。"
 
-msgid "A tank on the bed that carries 4,000 l of fuel: workers draw from it to refuel other vehicles and pour spare fuel back into it."
-msgstr "荷台に載せた 4,000 L の燃料タンク：作業員はここから燃料を汲んで他の車両に給油し、余った燃料をここへ戻す。"
+msgid "A fuel truck's tank: workers refuel other vehicles from it. The Mule's own engine doesn't use it."
+msgstr "給油車のタンク。作業員がここから他の車両に給油する。ミュール自身のエンジンは使わない。"
 
 msgid "Inner gun"
 msgstr "内側武装"
@@ -1191,20 +1266,20 @@ msgstr "外側武装"
 msgid "Heavy machine gun"
 msgstr "重機関銃"
 
-msgid "A heavy machine gun: two shots a second for as long as it has rounds, never stopping to reload. Each shot uses a 12.7mm round, a can's before a crate's. It needs no electricity."
-msgstr "重機関銃。弾がある限り毎秒二発を撃ち続け、装填で止まることはない。一発ごとに12.7mm弾を一発使う（缶を先に、次に木箱）。電力は不要。"
+msgid "Steady long-range fire that wounds through the best armor. No reloading and no electricity."
+msgstr "最高の防具越しにも傷を負わせる、射程の長い安定した射撃。装填も電力も不要。"
 
 msgid "Ammo can [12.7mm]"
 msgstr "弾薬缶 [12.7mm]"
 
-msgid "A steel can of 100 heavy machine gun cartridges on a belt, scavenged and hand-loaded. Kept in a vehicle's ammo store, its machine guns use one a shot."
-msgstr "ベルトにつながった重機関銃の弾薬100発入りの鋼鉄の缶。拾い集めて手で詰め直したもの。乗り物の弾薬庫に入れておけば、その機関銃が一発ごとに一つ使う。"
+msgid "Belted rounds for heavy machine guns. Keep them in the vehicle's ammo store or on the gunner."
+msgstr "重機関銃用のベルト弾薬。乗り物の弾薬庫に入れるか、銃手に持たせておく。"
 
 msgid "Ammo crate [12.7mm]"
 msgstr "弾薬箱 [12.7mm]"
 
-msgid "A wooden crate of 1000 heavy machine gun cartridges, scavenged and hand-loaded: ten cans' worth, too heavy to carry far. Kept in a vehicle's ammo store, its machine guns use one a shot."
-msgstr "重機関銃の弾薬1000発入りの木箱。拾い集めて手で詰め直したもの。缶十個分で、遠くまで運ぶには重すぎる。乗り物の弾薬庫に入れておけば、その機関銃が一発ごとに一つ使う。"
+msgid "Rounds for heavy machine guns, ten cans' worth. Too heavy to carry far: load it into the ammo store."
+msgstr "重機関銃の弾薬、缶十個分。遠くまで運ぶには重すぎるので、弾薬庫に積む。"
 
 msgid "A turret needs a mount of its own: only a gun fits on the arm."
 msgstr "タレットには専用のマウントが必要。腕に載せられるのは銃だけ。"
@@ -1212,26 +1287,23 @@ msgstr "タレットには専用のマウントが必要。腕に載せられる
 msgid "Gatling gun"
 msgstr "ガトリング砲"
 
-msgid "A Gatling gun: six barrels an electric drive spins, twenty shots a second once they are up to speed, which takes a moment. Its rifle rounds go through little armor and spray wide: poor against one man, murderous against a crowd. Each shot uses a 7.62mm round. It needs electricity."
-msgstr "ガトリング砲。電動機で回す六本の銃身を持ち、回転が上がれば毎秒二十発を撃つが、そこまで少し時間がかかる。小銃弾なので装甲はほとんど貫けず、ばらつきも大きい。一人相手には頼りないが、群れには壊滅的。一発ごとに7.62mm弾を一発使う。電力が必要。"
+msgid "Twenty shots a second, sprayed wide: murder on a crowd, poor against armor or a lone target."
+msgstr "毎秒二十発を広くばらまく。群れには壊滅的だが、装甲や単独の相手には頼りない。"
 
 msgid "Ammo can [7.62mm]"
 msgstr "弾薬缶 [7.62mm]"
 
-msgid "A steel can of 500 rifle cartridges linked into a belt, scavenged and hand-loaded. Kept in a vehicle's ammo store, its Gatling guns use one a shot: a can lasts one of them 25 seconds of fire."
-msgstr "ベルトにつながった小銃弾500発入りの鋼鉄の缶。拾い集めて手で詰め直したもの。乗り物の弾薬庫に入れておけば、そのガトリング砲が一発ごとに一つ使う。缶一つでガトリング砲一門が25秒撃ち続けられる。"
+msgid "Belted rounds for Gatling guns, 25 seconds of fire. Keep them in the ammo store or on the gunner."
+msgstr "ガトリング砲用のベルト弾薬、25秒の連射分。弾薬庫に入れるか、銃手に持たせておく。"
 
 msgid "Ammo crate [7.62mm]"
 msgstr "弾薬箱 [7.62mm]"
 
-msgid "A wooden crate of 3000 rifle cartridges in linked belts, scavenged and hand-loaded: six cans' worth, too heavy to carry far. Kept in a vehicle's ammo store, its Gatling guns use one a shot."
-msgstr "ベルトにつながった小銃弾3000発入りの木箱。拾い集めて手で詰め直したもの。缶六個分で、遠くまで運ぶには重すぎる。乗り物の弾薬庫に入れておけば、そのガトリング砲が一発ごとに一つ使う。"
+msgid "Rounds for Gatling guns, six cans' worth. Too heavy to carry far: load it into the ammo store."
+msgstr "ガトリング砲の弾薬、缶六個分。遠くまで運ぶには重すぎるので、弾薬庫に積む。"
 
 msgid "MWP1 rocket launcher"
 msgstr "MWP1用ロケットランチャー"
-
-msgid "A turntable on the back with a box of twenty rocket tubes, worked by the pilot: it lobs its rockets into crowds 30 to 150 m off, all twenty in a ripple, and only at six enemies or more with no friends near them. Then it reloads a tube every 2 seconds from the 80mm rockets in the vehicle's ammo store. It needs a little electricity."
-msgstr "背中に載せた旋回台と二十本のロケット発射筒の箱で、操縦士が扱う。30〜150m先の群れに向けてロケットを山なりに二十発続けて撃ち込むが、撃つのは敵が六人以上いて、近くに味方がいないときだけ。その後は乗り物の弾薬庫の80mmロケットで2秒に一本ずつ発射筒を装填し直す。少し電力が必要。"
 
 msgid "Rocket launcher"
 msgstr "ロケットランチャー"
@@ -1239,8 +1311,8 @@ msgstr "ロケットランチャー"
 msgid "Rocket crate [80mm]"
 msgstr "ロケット箱 [80mm]"
 
-msgid "A long wooden crate of ten short-range 80mm rockets in racks, scavenged and refilled by hand: too heavy to carry far. Kept in a vehicle's ammo store, its rocket launcher loads one a tube."
-msgstr "短射程の80mmロケット十発を架台に収めた細長い木箱。拾い集めて手で詰め直したもの。遠くまで運ぶには重すぎる。乗り物の弾薬庫に入れておけば、そのロケットランチャーが発射筒一本ごとに一発装填する。"
+msgid "Rockets for a rocket launcher, half a load. Too heavy to carry far: load it into the ammo store."
+msgstr "ロケットランチャー用のロケット、装填数の半分。遠くまで運ぶには重すぎるので、弾薬庫に積む。"
 
 msgid "Medium side thrusters"
 msgstr "中型サイドスラスター"
@@ -1254,8 +1326,8 @@ msgstr "スラスター"
 msgid "Moves sideways"
 msgstr "横移動できる"
 
-msgid "Tunnel thrusters across the bow and the stern, driven off the engines: the ship moves sideways and turns on the spot. Without them it cannot move sideways."
-msgstr "船首と船尾を横に貫くトンネルスラスター。エンジンで駆動する。船は横に移動でき、その場で旋回できる。これがなければ横には動けない。"
+msgid "Tunnel thrusters at the bow and stern for docking in tight water. They run off the engines."
+msgstr "狭い水面で接岸するための、船首と船尾のトンネルスラスター。エンジンで動く。"
 
 msgid "High-performance medium side thrusters"
 msgstr "高性能中型サイドスラスター"
@@ -1266,5 +1338,146 @@ msgstr "高性能大型サイドスラスター"
 msgid "Share of engine power"
 msgstr "エンジン出力の割合"
 
-msgid "Bigger motors on the same tunnels, driven harder off the engines: half as much push again, so the ship moves sideways and turns on the spot faster."
-msgstr "同じトンネルにより大きなモーターを載せ、エンジンからより強く駆動する。推力が五割増しになり、船はより速く横移動し、その場で旋回する。"
+msgid "Bigger motors in the same tunnels: a harder push sideways, for more weight."
+msgstr "同じトンネルにより大きなモーターを載せたもの。横への推力が増すが、重くもなる。"
+
+msgid "A moped's motor: the lightest and weakest engine there is. Enough for a scout buggy."
+msgstr "原付のエンジン。最も軽く、最も非力。偵察用バギーには十分。"
+
+msgid "A motorcycle's two-stroke: light and lively, but it drinks more than a four-stroke of its size."
+msgstr "オートバイの2ストローク。軽くて元気だが、同じ大きさの4ストロークより燃料を食う。"
+
+msgid "An old motorcycle's flat twin: little power, but it is light and easy on fuel."
+msgstr "古いオートバイの水平対向2気筒。非力だが、軽くて燃費がよい。"
+
+msgid "A work boat's one-cylinder diesel: heavy for its power, but no engine burns less."
+msgstr "作業船の単気筒ディーゼル。出力の割に重いが、これほど燃料を使わないエンジンはない。"
+
+msgid "A small car's engine: about twice a twin's power, for about twice the weight."
+msgstr "小型車のエンジン。2気筒の約2倍の出力で、重さも約2倍。"
+
+msgid "A light aircraft's engine: over twice the small car's power, and lighter too."
+msgstr "軽飛行機のエンジン。小型車のものの2倍以上の出力で、しかも軽い。"
+
+msgid "A bigger light aircraft's engine: the strongest that fits a light bay."
+msgstr "やや大きな軽飛行機のエンジン。軽量級のベイに載る中で最も強力。"
+
+msgid "A pickup's gasoline engine: the weakest of the medium ones, but the lightest and cheapest."
+msgstr "ピックアップのガソリンエンジン。中型では最も非力だが、最も軽くて安い。"
+
+msgid "A truck's gasoline engine: strong for its weight, loud and thirsty."
+msgstr "トラックのガソリンエンジン。重さの割に強力だが、うるさくて燃料を食う。"
+
+msgid "The strongest gasoline engine for a medium bay, and the thirstiest."
+msgstr "中型ベイに載る最強のガソリンエンジンで、最も燃料を食う。"
+
+msgid "A truck's diesel: stronger than the gasoline V6 and easier on fuel, but twice as heavy."
+msgstr "トラックのディーゼル。ガソリンV6より強くて燃費もよいが、重さは2倍。"
+
+msgid "A big truck's diesel: nearly the gasoline V10's power on far less fuel, but a lot heavier."
+msgstr "大型トラックのディーゼル。ガソリンV10に近い出力をはるかに少ない燃料で出すが、ずっと重い。"
+
+msgid "A landing craft's diesel: the most power a medium bay takes, and the most weight."
+msgstr "上陸用舟艇のディーゼル。中型ベイで最大の出力と、最大の重さ。"
+
+msgid "A fighter plane's engine: the most power for its weight there is, and a huge thirst."
+msgstr "戦闘機のエンジン。重さあたりの出力は随一だが、燃料をがぶ飲みする。"
+
+msgid "A bomber's engine: nearly a third more power than the V12, and as much more weight and thirst."
+msgstr "爆撃機のエンジン。V12より出力が3割近く高く、重さと燃費も同じだけ増える。"
+
+msgid "The biggest aircraft engine: only the V20 diesel is stronger, and nothing burns more fuel."
+msgstr "最大の航空機エンジン。これより強いのはV20ディーゼルだけで、燃料消費は最も多い。"
+
+msgid "A tank's diesel: a little stronger than the gasoline V12 on far less fuel, but over twice the weight."
+msgstr "戦車のディーゼル。はるかに少ない燃料でガソリンV12をやや上回るが、重さは2倍以上。"
+
+msgid "A locomotive's diesel: great power on modest fuel, for vehicles that can carry two tons of engine."
+msgstr "機関車のディーゼル。控えめな燃料で大出力。2トンのエンジンを積める乗り物向け。"
+
+msgid "A ship's diesel: the strongest engine there is, and the heaviest."
+msgstr "船舶用ディーゼル。最も強力で、最も重いエンジン。"
+
+msgid "Seats in the open: light and simple, but raiders can reach whoever sits there."
+msgstr "むき出しの座席。軽くて簡素だが、座っている者は襲撃者の手が届く。"
+
+msgid "Seats behind walls: attackers can't reach whoever rides inside."
+msgstr "壁に囲まれた座席。中に乗っている者には敵の手が届かない。"
+
+msgid "Room for cargo: far more than the vehicle holds without it."
+msgstr "貨物置き場。これがない時よりはるかに多く積める。"
+
+msgid "A great deal of room for cargo: enough to move a whole camp."
+msgstr "広大な貨物置き場。野営地をまるごと運べる。"
+
+msgid "A gunner's place with a turret mount. The turret itself is fitted separately."
+msgstr "タレットマウント付きの銃手席。タレット本体は別に取り付ける。"
+
+msgid "Armored gunners' places, each with a turret mount. The turrets are fitted separately."
+msgstr "装甲で守られた銃手席。それぞれにタレットマウントがある。タレットは別に取り付ける。"
+
+msgid "Two armored gunners' places with turret mounts, and an open bench. The turrets are fitted separately."
+msgstr "装甲で守られたタレットマウント付きの銃手席が二つと、むき出しのベンチ。タレットは別に取り付ける。"
+
+msgid "A passenger's tub on a third wheel: the motorcycle no longer has to balance."
+msgstr "三つ目の車輪に載った同乗者用の側車。バイクはバランスを取らなくてよくなる。"
+
+msgid "An armored tub on a third wheel, with a turret mount for a gunner. The turret is fitted separately."
+msgstr "三つ目の車輪に載った装甲側車。銃手用のタレットマウント付き。タレットは別に取り付ける。"
+
+msgid "A cargo box on a third wheel: the motorcycle no longer has to balance."
+msgstr "三つ目の車輪に載った貨物箱。バイクはバランスを取らなくてよくなる。"
+
+msgid "A seat for one passenger, pulled along by the others."
+msgstr "一人用の客席。引くのは他の者たち。"
+
+msgid "A box for cargo in place of the passenger's seat."
+msgstr "客席の代わりに載せる貨物箱。"
+
+msgid "A cargo box for a shoulder or the back, in place of a weapon."
+msgstr "武器の代わりに肩か背中に付ける貨物箱。"
+
+msgid "An arm for a shoulder that holds two guns and is aimed by the pilot. The guns are fitted separately."
+msgstr "砲を二門持てる肩用アーム。照準はパイロットが行う。砲は別に取り付ける。"
+
+msgid "A roof and a back wall that keep attackers away from the driver."
+msgstr "敵を運転手に近づけない屋根と後ろの壁。"
+
+msgid "Extra gas along the bag: it lifts more, but flies and turns slower."
+msgstr "気嚢に沿って足したガス。持ち上げる力は増えるが、飛行も旋回も遅くなる。"
+
+msgid "Fins and a bigger steering propeller: the airship turns much faster."
+msgstr "尾翼と大きめの操舵プロペラ。飛行船の旋回がずっと速くなる。"
+
+msgid "Short blades: light and easy to keep clear of things, but they lift less."
+msgstr "短い翼。軽くて物に当たりにくいが、揚力は小さい。"
+
+msgid "Long blades: they lift more with the same engine, but weigh more and need more room."
+msgstr "長い翼。同じエンジンでもより多く持ち上げるが、重くて場所を取る。"
+
+msgid "Tracks behind steered front wheels: lighter and faster than the full track."
+msgstr "操舵する前輪の後ろに履帯。全装軌より軽くて速い。"
+
+msgid "Tracks from end to end: the best grip and climb, but heavier and slower than the half-track."
+msgstr "端から端までの履帯。食いつきと登坂は最高だが、半装軌より重くて遅い。"
+
+msgid "Longer forks that keep the wheels on rough ground."
+msgstr "荒れ地でも車輪を地面から離さない長めのフォーク。"
+
+msgid "The longest forks and the softest springs, for the roughest ground."
+msgstr "最も長いフォークと最も柔らかいスプリング。最悪の荒れ地向け。"
+
+msgid "Plain legs: steady under blows, but slow."
+msgstr "普通の脚。打撃を受けてもぐらつきにくいが、遅い。"
+
+msgid "Legs that bend back like a bird's: faster than the plain ones, but easier to knock over."
+msgstr "鳥のように後ろへ曲がる脚。普通の脚より速いが、倒されやすい。"
+
+msgid "Six splayed legs: the hardest to knock over and the best on slopes, but the slowest."
+msgstr "広げた六本の脚。最も倒れにくく斜面にも最も強いが、最も遅い。"
+
+msgid "Four legs: the fastest set, and steadier than two on slopes and under blows, for more weight."
+msgstr "四本の脚。最も速く、斜面でも打撃にも二本脚より安定するが、重い。"
+
+msgid "Lobs twenty rockets into a crowd of six or more 30 to 150 m off, if no friends are near."
+msgstr "30〜150m先の六人以上の群れに二十発のロケットを山なりに撃ち込む。近くに味方がいれば撃たない。"

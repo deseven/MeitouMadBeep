@@ -126,7 +126,8 @@ static partial class Components
     /// period, whatever its size: a petrol engine 0.5 l (about 0.6 lb/hp·h, a car's or a truck's at full throttle and an aero engine's at
     /// take-off alike), a two-stroke 0.7, a diesel (its <paramref name="kind"/>) 0.3 (a tank's or a truck's, about 0.4 lb/hp·h): the
     /// Rattler 5.5, a V6 40, the V12 diesel 210. A driver under an order runs it at full throttle where a real one would cruise, so
-    /// the tanks are sized for a real vehicle's hours at this burn.
+    /// the tanks are sized for a real vehicle's hours at this burn. No chassis sets a fuel use of its own, on purpose: the framework
+    /// already burns by the load.
     /// </summary>
     public static float Burned(float kw, EngineKind kind, bool twoStroke = false) =>
         MathF.Round(kw * (twoStroke ? TwoStrokeBurn : kind.ToString().StartsWith("Diesel", StringComparison.Ordinal) ? DieselBurn : PetrolBurn), 1);

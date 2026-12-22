@@ -56,22 +56,18 @@ static partial class Components
         Enum.GetValues<EngineTier>().First(t => TankSize(t) == (tank.Width, tank.Height));
 
     /// <summary>
-    /// The names of a vehicle's tank bays, in their order (the first is the required one).
-    /// </summary>
-    static readonly string[] TankBayNames = ["Fuel tank", "Fuel tank 2"];
-
-    /// <summary>
     /// A vehicle's tank bays: <paramref name="count"/> of <paramref name="size"/>, taking the smaller sizes too, the first required, the
-    /// first <paramref name="stocked"/> (all by default) with their size's stock tank, the rest empty. A tank isn't drawn on the vehicle. The caller gives each its mount and places.
+    /// first <paramref name="stocked"/> (all by default) with their size's stock tank, the rest empty. A tank isn't drawn on the vehicle.
+    /// The caller gives each its name, mount and places.
     /// </summary>
     public static SlotDefinition[] TankBays(EngineTier size, int count, int? stocked = null) =>
     [
-        .. TankBayNames.Take(count).Select((name, i) =>
+        .. Enumerable.Range(0, count).Select(i =>
         {
             var (width, height) = TankSize(size);
             return new SlotDefinition(i == 0 ? "tank" : $"tank{i + 1}")
             {
-                Name = name, Kind = TankKind, Width = width, Height = height, Required = i == 0,
+                Kind = TankKind, Width = width, Height = height, Required = i == 0,
                 Stock = i < (stocked ?? count) ? StockTankOf(size) : null, Draws = false,
                 Smaller = [.. Enum.GetValues<EngineTier>().Where(t => t < size).Select(TankSize)],
             };

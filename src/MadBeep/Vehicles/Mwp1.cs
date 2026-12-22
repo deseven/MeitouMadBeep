@@ -9,12 +9,13 @@ public sealed partial class MadBeepMod
     /// The MWP1: a two-legged walker of about 20 t welded from scrap, 7.2 m tall (art/build_mwp1.py makes its meshes and has
     /// these numbers). A wide torso (its physics box 36 by 24 by 30) with a nose cockpit for its one pilot, held in; a pelvis under it with
     /// the hips, and two legs of 4.8 m on splayed feet 1.1 by 2 m, which are a component (<see cref="Mwp1Slots"/>): the stock ones bend
-    /// forward at the knee, and it takes sets of four legs as well. It walks on the framework's legs at the
-    /// pace of its size, running from 17 km/h and fully at 33; its engine sets its top speed (64 km/h stock, under the 69 its run allows),
-    /// it turns on the spot, and it falls over when shoved too hard, on steep or broken ground or by stepping off an edge, after which only
+    /// forward at the knee, and it takes sets of six and four legs as well. It walks on the framework's legs, as fast as the set fitted
+    /// goes (40 km/h on the stock one, Components.LegsPace); its engine decides how soon it gets there under its load.
+    /// It turns on the spot, and it falls over when shoved too hard, on steep or broken ground or by stepping off an edge, after which only
     /// Recover stands it up.
     /// A pod hangs on each shoulder and on its back (a cargo box, or on a shoulder a weapon arm its pilot aims, <see cref="Mwp1Pod"/>): its
-    /// cargo is in the boxes it carries, none without. No gearbox: its legs are its gears. A 10.3 t chassis: its stock V12 diesel, legs, cargo box on its back and fuel tank make it 18.4 t, 20 t with the tank full (its fuel
+    /// cargo is in the boxes it carries, none without. No gearbox on purpose: its legs are its gears, and its combustion engine is a
+    /// stand-in. A 10.3 t chassis: its stock V12 diesel, legs, cargo box on its back and fuel tank make it 18.4 t, 20 t with the tank full (its fuel
     /// beyond the 500 l it first carried came out of the chassis, which keeps its lines).
     /// </summary>
     static VehicleDefinition Mwp1(string id, string name)
@@ -50,6 +51,8 @@ public sealed partial class MadBeepMod
 
     /// <summary>
     /// The stock legs' form, two under the pelvis: what stands in the legs' slot bends and draws them its own way or replaces them.
+    /// The step times and the speeds it runs at are left to the framework, which takes them from the legs' size: set by hand they
+    /// were twice as quick as a walker of this size steps.
     /// </summary>
     static WalkerDefinition Mwp1Walker()
     {
@@ -251,7 +254,7 @@ public sealed partial class MadBeepMod
                 Fit = (d, _) => Voiced(d, 4, 2500),
             },
             // In the torso beside the engine.
-            .. Tanked(EngineTier.Heavy, (new Vector3(-9, -2, -8), OnTop("mwp1", -8, -8), Beside("mwp1", -1, -7.9f))),
+            .. Tanked(EngineTier.Heavy, ("Fuel tank", new Vector3(-9, -2, -8), OnTop("mwp1", -8, -8), Beside("mwp1", -1, -7.9f))),
             new SlotDefinition("legs")
             {
                 Name = "Legs", Kind = Components.Legs, Width = 12, Height = 14, Required = true, Stock = Components.ForwardLegs, Draws = false,
@@ -259,9 +262,9 @@ public sealed partial class MadBeepMod
                 Fit = Mwp1OnLegs,
             },
             Mwp1Pod("left", new(new Vector3(19, 4, -1), Vector3.UnitX, Vector3.UnitZ), armNames[0], OnTop("mwp1", 17.5f, -1), Beside("mwp1", 1, -3.1f))
-                with { Name = "Left side" },
+                with { Name = "Left shoulder" },
             Mwp1Pod("right", new(new Vector3(-19, 4, -1), -Vector3.UnitX, Vector3.UnitZ), armNames[1], OnTop("mwp1", -17.5f, -1), Beside("mwp1", -1, 1.7f))
-                with { Name = "Right side" },
+                with { Name = "Right shoulder" },
             Mwp1Pod("back", new(new Vector3(0, 4, -15.5f), -Vector3.UnitZ, Vector3.UnitX), null, OnTop("mwp1", 0, -15.5f), Beside("mwp1", -1, -17.5f))
                 with { Name = "Back", Stock = Components.Mwp1CargoPod },
             Armoured("mwp1", OnTop("mwp1", 0, 8), Beside("mwp1", -1, 11.2f), 600, 1500, 3500),

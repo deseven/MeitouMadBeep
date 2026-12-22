@@ -243,8 +243,9 @@ readonly struct SalvoTick(WeaponTick tick) : ISalvoTick
 
 /// <summary>
 /// The mod's launcher (<see cref="SalvoDefinition"/>), a weapon of its own for the framework (<see cref="IVehicleWeapon"/>): salvoes of
-/// shells into crowds, reloaded tube by tube from the ammo store, put away to load and while it has nothing to shoot at if it stows. All it
-/// decides is written against <see cref="ISalvoTick"/>.
+/// shells into crowds, reloaded tube by tube from the ammo store, put away to load and while it has nothing to shoot at if it stows. How it
+/// behaves belongs in this mod, not in the framework (the owner's decision). All it decides is written against <see cref="ISalvoTick"/>,
+/// so that the tests reach it.
 /// </summary>
 sealed class SalvoLauncher(SalvoDefinition launcher) : IVehicleWeapon
 {

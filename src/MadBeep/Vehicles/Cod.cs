@@ -8,7 +8,7 @@ public sealed partial class MadBeepMod
     /// <summary>
     /// The Cod: a 9 m plank sampan, a common workhorse (its physics box 24 by 8 by 90), floating 35 cm deep. The helmsman sits on the stern
     /// deck's edge by the tiller of a scrap engine on a pivot (a long shaft over the transom), two more on a thwart under an arched straw-mat
-    /// canopy; a 10 by 10 inventory without stacking, a lantern on a bamboo pole and a grapnel's windlass at the bow; the floor between the
+    /// canopy; a 5 by 5 inventory without stacking, a lantern on a bamboo pole and a grapnel's windlass at the bow; the floor between the
     /// canopy and the bow deck takes a bay's kit (art/build_cod.py makes its meshes). A 1326 kg hull that needs an engine and a screw
     /// (<see cref="CodSlots"/>: its stock thumper single and screw and tank make it 1530 kg, 15 kW, about 15 km/h).
     /// </summary>
@@ -89,7 +89,7 @@ public sealed partial class MadBeepMod
         },
         new SlotDefinition("bow")
         {
-            Name = "Bay", Kind = Components.Bay, Width = 10, Height = 8, Point = OnTop("cod", 0, 19), Box = Beside("cod", -1, 19),
+            Name = "Front bay", Kind = Components.Bay, Width = 10, Height = 8, Point = OnTop("cod", 0, 19), Box = Beside("cod", -1, 19),
             Refuses = Only(Components.CodBenches, Components.CodRacks, Components.CodGunTub),
             Adapt = Fitted(
                 (Components.CodBenches, [new("madbeep_cod_seats.mesh")],
@@ -107,7 +107,7 @@ public sealed partial class MadBeepMod
                 ])),
         },
         // Under the stern deck.
-        .. Tanked(EngineTier.Medium, (new Vector3(-6, 2, -28), OnTop("cod", -6, -28), Beside("cod", -1, -28.1f))),
+        .. Tanked(EngineTier.Medium, ("Fuel tank", new Vector3(-6, 2, -28), OnTop("cod", -6, -28), Beside("cod", -1, -28.1f))),
         Armoured("cod", OnTop("cod", 0, -15), Beside("cod", 1, -15), 120, 250),
     ];
 

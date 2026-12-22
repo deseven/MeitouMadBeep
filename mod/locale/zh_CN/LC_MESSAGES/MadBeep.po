@@ -3,32 +3,32 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: zh_CN\n"
 
-msgid "A big propeller of fine pitch: it pulls hard from rest and the boat turns faster, but its push runs out early, so a fast boat is slower on it."
-msgstr "较大的小螺距螺旋桨：起步拉力强，船转向更快，但推力很早耗尽，快船装上它反而更慢。"
+msgid "Big and shallow: a hard pull from rest for heavy loads, but it runs out of push at speed."
+msgstr "桨大、螺距小：重载起步拉力强，但速度一高推力就耗尽。"
 
-msgid "A blower driven off the crank that forces more air in: more power, but it is heavy. An engine takes one."
-msgstr "由曲轴驱动、压入更多空气的增压器：功率更高，但很重。每台发动机限装一个。"
+msgid "A blower driven off the crank: more power, but heavy and thirsty. One per engine."
+msgstr "由曲轴驱动的增压器：功率更高，但又重又费油。每台发动机限装一个。"
 
-msgid "A smaller propeller of coarse pitch: it pulls less from rest but keeps pushing at speed, so it is faster only with power to spare; the boat turns slower."
-msgstr "较小的大螺距螺旋桨：起步拉力较弱，但高速时仍能持续推进，只有功率富余时才更快；船转向更慢。"
+msgid "Small and steep: a weak pull from rest, but with power to spare the boat goes faster."
+msgstr "桨小、螺距大：起步拉力弱，但功率富余时船跑得更快。"
 
-msgid "A second dynamo run off the engine: it makes as much electricity again as the engine's own. An engine takes several. What they make takes engine power."
-msgstr "由发动机带动的第二台发电机：发电量与发动机自带的相同。一台发动机可装多台。发出的电会消耗发动机功率。"
+msgid "A second dynamo, for more turrets and lamps. Its output costs engine power. An engine takes several."
+msgstr "第二台发电机，可带更多炮塔和车灯。发出的电会消耗发动机功率。一台发动机可装多台。"
 
-msgid "The tires a vehicle comes with: a mild block tread, fair on roads and on loose ground alike."
-msgstr "车辆自带的轮胎：温和的块状花纹，在公路和松软地面上都还过得去。"
+msgid "A mild block tread: rolls easiest on dirt and roads, but struggles in sand and ash."
+msgstr "温和的块状花纹：在土地和公路上滚动最轻快，但在沙地和灰烬里很吃力。"
 
-msgid "A plain propeller."
-msgstr "普通的螺旋桨。"
+msgid "An all-round propeller: a fair pull from rest and a fair top speed."
+msgstr "通用螺旋桨：起步拉力适中，极限速度也适中。"
 
-msgid "A transfer case and shafts that drive every wheel: a better hold on loose ground and slopes."
-msgstr "驱动所有车轮的分动箱和传动轴：在松软地面和坡道上抓地更好。"
+msgid "A transfer case and extra shafts: a better pull on loose ground and up slopes, for a little weight."
+msgstr "分动箱和额外的传动轴：重量略增，在松软地面和上坡时牵引更好。"
 
-msgid "A turbine for each bank: more power for little weight. An engine takes one."
-msgstr "每列气缸各一个涡轮：以很小的重量换来更多功率。每台发动机限装一套。"
+msgid "A turbine for each bank: the most power any upgrade gives. One per engine."
+msgstr "每列气缸各一个涡轮：所有改装件中功率提升最大。每台发动机限装一套。"
 
-msgid "A turbine in the exhaust that forces more air in: more power for little weight. An engine takes one."
-msgstr "排气中的涡轮，压入更多空气：以很小的重量换来更多功率。每台发动机限装一个。"
+msgid "A turbine in the exhaust: a lot of power for little weight. One per engine."
+msgstr "排气中的涡轮：以很小的重量换来大量功率。每台发动机限装一个。"
 
 msgid "AWD kit"
 msgstr "全轮驱动套件"
@@ -57,8 +57,17 @@ msgstr "平衡恢复"
 msgid "Bandstand gunner"
 msgstr "炮手 平台"
 
-msgid "Bay"
-msgstr "货舱"
+msgid "Bed"
+msgstr "货斗"
+
+msgid "Front bay"
+msgstr "前货舱"
+
+msgid "Rear bay"
+msgstr "后货舱"
+
+msgid "Carriage"
+msgstr "车厢"
 
 msgid "Bed front left"
 msgstr "货斗 左前"
@@ -72,23 +81,23 @@ msgstr "货斗 左后"
 msgid "Bed rear right"
 msgstr "货斗 右后"
 
-msgid "Bench 1 left"
-msgstr "长椅 1 左侧"
+msgid "Bench 1 port"
+msgstr "长椅 1 左舷"
 
 msgid "Bench 1 middle"
 msgstr "长椅 1 中间"
 
-msgid "Bench 1 right"
-msgstr "长椅 1 右侧"
+msgid "Bench 1 stbd"
+msgstr "长椅 1 右舷"
 
-msgid "Bench 2 left"
-msgstr "长椅 2 左侧"
+msgid "Bench 2 port"
+msgstr "长椅 2 左舷"
 
 msgid "Bench 2 middle"
 msgstr "长椅 2 中间"
 
-msgid "Bench 2 right"
-msgstr "长椅 2 右侧"
+msgid "Bench 2 stbd"
+msgstr "长椅 2 右舷"
 
 msgid "Bench left"
 msgstr "长椅 左侧"
@@ -102,8 +111,8 @@ msgstr "长椅 右侧"
 msgid "Better grip on all terrain"
 msgstr "全地形抓地力更好"
 
-msgid "Bolted steel panels over the vital parts: 50% more health, and it takes a harder crash."
-msgstr "螺栓固定在要害部位的钢板：生命值提高50%，能承受更猛烈的撞击。"
+msgid "Bolted steel panels over the vital parts: solid protection, at over twice the weight of scrap."
+msgstr "螺栓固定在要害部位的钢板：防护扎实，但重量是废铁板的两倍多。"
 
 msgid "Boosts"
 msgstr "增压"
@@ -111,41 +120,59 @@ msgstr "增压"
 msgid "Bow gunner"
 msgstr "炮手 船头"
 
-msgid "Bridge left"
-msgstr "舰桥 左侧"
+msgid "Bridge port"
+msgstr "舰桥 左舷"
 
-msgid "Bridge right"
-msgstr "舰桥 右侧"
+msgid "Bridge stbd"
+msgstr "舰桥 右舷"
 
 msgid "Cabin 1 left"
 msgstr "船舱 1 左侧"
 
+msgid "Cabin 1 port"
+msgstr "船舱 1 左舷"
+
 msgid "Cabin 1 right"
 msgstr "船舱 1 右侧"
+
+msgid "Cabin 1 stbd"
+msgstr "船舱 1 右舷"
 
 msgid "Cabin 2 left"
 msgstr "船舱 2 左侧"
 
+msgid "Cabin 2 port"
+msgstr "船舱 2 左舷"
+
 msgid "Cabin 2 right"
 msgstr "船舱 2 右侧"
+
+msgid "Cabin 2 stbd"
+msgstr "船舱 2 右舷"
 
 msgid "Cabin 3 left"
 msgstr "船舱 3 左侧"
 
+msgid "Cabin 3 port"
+msgstr "船舱 3 左舷"
+
 msgid "Cabin 3 right"
 msgstr "船舱 3 右侧"
 
-msgid "Cabin 4 left"
-msgstr "船舱 4 左侧"
+msgid "Cabin 3 stbd"
+msgstr "船舱 3 右舷"
 
-msgid "Cabin 4 right"
-msgstr "船舱 4 右侧"
+msgid "Cabin 4 port"
+msgstr "船舱 4 左舷"
 
-msgid "Cabin 5 left"
-msgstr "船舱 5 左侧"
+msgid "Cabin 4 stbd"
+msgstr "船舱 4 右舷"
 
-msgid "Cabin 5 right"
-msgstr "船舱 5 右侧"
+msgid "Cabin 5 port"
+msgstr "船舱 5 左舷"
+
+msgid "Cabin 5 stbd"
+msgstr "船舱 5 右舷"
 
 msgid "Captain"
 msgstr "船长"
@@ -189,8 +216,8 @@ msgstr "科德划手座"
 msgid "Cod: components"
 msgstr "科德：部件"
 
-msgid "Cools what a turbo or a supercharger forces in: each of them gives half again as much. An engine takes one."
-msgstr "冷却涡轮或机械增压器压入的空气：它们各自的效果提升一半。每台发动机限装一个。"
+msgid "Cools the air a turbo or supercharger forces in; no use without either. One per engine."
+msgstr "冷却涡轮或机械增压器压入的空气；两者都没有时毫无用处。每台发动机限装一个。"
 
 msgid "Coxswain"
 msgstr "掌舵手"
@@ -198,11 +225,11 @@ msgstr "掌舵手"
 msgid "Crash tolerance"
 msgstr "碰撞耐受"
 
-msgid "Cylinders bored out with bigger pistons: more power and a lighter block, but the vehicle has less health. An engine takes one."
-msgstr "扩大缸径并换上更大的活塞：功率更高、缸体更轻，但载具耐久度降低。每台发动机限装一个。"
+msgid "Bigger pistons in bored-out cylinders: stronger and lighter, but easier to wreck. One per engine."
+msgstr "扩大的气缸配上更大的活塞：更强更轻，但载具更容易损毁。每台发动机限装一个。"
 
-msgid "Deep lugs: far better on sand and ash, worse on roads, slower and turning wider."
-msgstr "深齿花纹：在沙地和灰烬上好得多，在公路上较差，速度更慢，转弯半径更大。"
+msgid "Deep lugs that bite into sand and ash. They are heavier and roll harder on dirt and roads."
+msgstr "深齿花纹，能咬住沙地和灰烬。更重，在土地和公路上滚动也更费力。"
 
 msgid "Dogfish"
 msgstr "多格菲什"
@@ -270,8 +297,8 @@ msgstr "发动机：轻型"
 msgid "Engines: medium"
 msgstr "发动机：中型"
 
-msgid "Fat low-pressure tires that ride over shallow water, ash and soft sand, but are slow and sluggish on hard ground."
-msgstr "宽大的低压轮胎，能驶过浅水、灰烬和松软沙地，但在硬地上又慢又迟钝。"
+msgid "Fat soft tires that float over sand, ash and shallow water. Heavy, and they slip on hard ground."
+msgstr "宽大柔软的轮胎，能浮过沙地、灰烬和浅水。很重，在硬地上会打滑。"
 
 msgid "Firefly"
 msgstr "法尔弗莱"
@@ -516,6 +543,9 @@ msgstr "大型拖船螺旋桨"
 msgid "Left gunner"
 msgstr "炮手 左侧"
 
+msgid "Port gunner"
+msgstr "炮手 左舷"
+
 msgid "Left side"
 msgstr "左侧"
 
@@ -561,17 +591,17 @@ msgstr "轻型涡轮增压器"
 msgid "Lookout"
 msgstr "瞭望员"
 
-msgid "Longer travel for rough ground: the vehicle rides higher and keeps its wheels down."
-msgstr "为崎岖地面加长行程：车身更高，车轮更能贴地。"
+msgid "Longer springs that keep the wheels on rough ground. The vehicle rides higher on them."
+msgstr "更长的弹簧，让车轮在崎岖地面上贴住地面。车身会更高。"
 
-msgid "Lookout left"
-msgstr "瞭望位 左侧"
+msgid "Lookout port"
+msgstr "瞭望位 左舷"
 
-msgid "Lookout right"
-msgstr "瞭望位 右侧"
+msgid "Lookout stbd"
+msgstr "瞭望位 右舷"
 
-msgid "Low gears: a hard pull from rest and up hills, so a weak engine moves a heavy load, but a low top speed."
-msgstr "低速挡：起步和爬坡时牵引力强，弱发动机也能拉动重载，但极限速度低。"
+msgid "Low gears: even a weak engine pulls a heavy load uphill, but the top speed is low."
+msgstr "低速挡：弱发动机也能拉着重载上坡，但极限速度低。"
 
 msgid "Lower stance, longer stride"
 msgstr "站姿更低，步幅更长"
@@ -720,8 +750,8 @@ msgstr "左后"
 msgid "Rear right"
 msgstr "右后"
 
-msgid "Reworked injection or carburettors that meter the fuel better: more power for nothing. An engine takes one."
-msgstr "经过改装、能更精确计量燃油的喷射或化油器：白得更多功率。每台发动机限装一个。"
+msgid "Reworked jets that meter the fuel better: more power at no extra weight. One per engine."
+msgstr "经过改装、计量燃油更精确的量孔：不增重量，功率更高。每台发动机限装一套。"
 
 msgid "Rickshaw"
 msgstr "黄包车"
@@ -743,6 +773,9 @@ msgstr "乘员受保护"
 
 msgid "Right gunner"
 msgstr "炮手 右侧"
+
+msgid "Stbd gunner"
+msgstr "炮手 右舷"
 
 msgid "Right side"
 msgstr "右侧"
@@ -804,14 +837,17 @@ msgstr "第5排 左侧"
 msgid "Row 5 right"
 msgstr "第5排 右侧"
 
-msgid "Salvaged plates welded over the worst gaps: 20% more health."
-msgstr "焊在最大破洞上的回收钢板：生命值提高20%。"
+msgid "Salvaged plates welded over the worst gaps: a little protection for little weight."
+msgstr "焊在最大破洞上的回收钢板：重量小，防护也有限。"
 
 msgid "Scrap plates kit"
 msgstr "废铁装甲板套件"
 
-msgid "Second engine"
-msgstr "第二引擎"
+msgid "Left engine"
+msgstr "左引擎"
+
+msgid "Right engine"
+msgstr "右引擎"
 
 msgid "Fwd port engine"
 msgstr "前左舷引擎"
@@ -837,8 +873,14 @@ msgstr "左舷引擎"
 msgid "Stbd engine"
 msgstr "右舷引擎"
 
-msgid "Side"
-msgstr "侧面"
+msgid "Sidecar"
+msgstr "边车"
+
+msgid "Left shoulder"
+msgstr "左肩"
+
+msgid "Right shoulder"
+msgstr "右肩"
 
 msgid "Signalman"
 msgstr "信号员"
@@ -888,29 +930,29 @@ msgstr "标准悬挂"
 msgid "Suspension"
 msgstr "悬挂"
 
-msgid "Tail"
-msgstr "尾部"
+msgid "Steering"
+msgstr "转向"
 
-msgid "Tall gears for a high top speed, but a weak pull: it wants a strong engine, and on a weak one the vehicle does not move."
-msgstr "高速挡带来高极限速度，但牵引力弱：需要强劲的发动机，弱发动机下车辆无法移动。"
+msgid "Tall gears for speed, with a weak pull: behind a weak engine the vehicle may not move at all."
+msgstr "追求速度的高速挡，牵引力弱：配上弱发动机，车辆可能根本动不了。"
 
-msgid "Tall paddles that scoop through sand like nothing else, but slip on hard floors."
-msgstr "高大的桨叶，在沙地中推进无可比拟，但在硬地上会打滑。"
+msgid "Tall paddles that scoop through sand like nothing else, but slip on any firm ground."
+msgstr "高大的桨叶，在沙地中推进无可比拟，但在任何坚实地面上都会打滑。"
 
 msgid "The engine already has one of these."
 msgstr "发动机上已经装了一个。"
 
-msgid "The gearbox a vehicle comes with: a fair pull and a top speed over what its stock engine makes."
-msgstr "车辆自带的变速箱：牵引力适中，极限速度高于原装发动机所能达到的速度。"
+msgid "Balanced gears: a fair pull from rest and a fair top speed."
+msgstr "均衡的挡位：起步牵引力适中，极限速度也适中。"
 
-msgid "The longest travel and the highest ride, for the roughest ground. Only the bigger vehicles take it."
-msgstr "最长的行程和最高的车身，适合最崎岖的地面。只有较大的载具可以安装。"
+msgid "The longest springs and the highest ride, for the roughest ground. The heaviest too."
+msgstr "最长的弹簧、最高的车身，适合最崎岖的地面。也是最重的。"
 
-msgid "The suspension a vehicle comes with."
-msgstr "载具出厂自带的悬挂。"
+msgid "Plain springs: light, but with little travel for rough ground."
+msgstr "普通的弹簧：很轻，但在崎岖地面上行程不足。"
 
-msgid "Thick slabs over nearly everything: twice the health, and it takes a much harder crash. Only vehicles built for it carry it."
-msgstr "几乎覆盖全身的厚重装甲：生命值翻倍，能承受猛烈得多的撞击。只有专门设计的载具才能装备。"
+msgid "Thick slabs over nearly everything: the best protection there is, and a great deal of weight."
+msgstr "几乎覆盖全身的厚重装甲：防护最强，重量也极大。"
 
 msgid "This part is not compatible with this vehicle."
 msgstr "此部件与该载具不兼容。"
@@ -924,8 +966,8 @@ msgstr "划手座 左侧"
 msgid "Thwart right"
 msgstr "划手座 右侧"
 
-msgid "Track units in place of the wheels: they hold on any ground, but they are slow, hard to turn and take part of the engine's power."
-msgstr "用履带单元代替车轮：在任何地面都能抓牢，但速度慢、难以转向，并占用发动机的部分功率。"
+msgid "Track units in place of the wheels: they grip everywhere, but a weak engine can't turn them."
+msgstr "用履带单元代替车轮：到处都能抓牢，但弱发动机带不动。"
 
 msgid "Turning"
 msgstr "转向"
@@ -1038,14 +1080,38 @@ msgstr "双管鱼叉炮塔"
 msgid "Multi-barrel harpoon turret"
 msgstr "多管鱼叉炮塔"
 
-msgid "Turret mount 1"
-msgstr "炮塔座 1"
+msgid "Turret mount"
+msgstr "炮塔座"
 
-msgid "Turret mount 2"
-msgstr "炮塔座 2"
+msgid "Left mount"
+msgstr "左炮塔座"
 
-msgid "Turret mount 3"
-msgstr "炮塔座 3"
+msgid "Right mount"
+msgstr "右炮塔座"
+
+msgid "Front mount"
+msgstr "前炮塔座"
+
+msgid "Middle mount"
+msgstr "中炮塔座"
+
+msgid "Rear mount"
+msgstr "后炮塔座"
+
+msgid "Port mount"
+msgstr "左舷炮塔座"
+
+msgid "Stbd mount"
+msgstr "右舷炮塔座"
+
+msgid "Stern mount"
+msgstr "船尾炮塔座"
+
+msgid "Bandstand mount"
+msgstr "平台炮塔座"
+
+msgid "Bow mount"
+msgstr "船头炮塔座"
 
 msgid "Weapons"
 msgstr "武器"
@@ -1056,23 +1122,23 @@ msgstr "弹药"
 msgid "Generator output"
 msgstr "发电量"
 
-msgid "A heavy crossbow on a swivel. It needs no electricity."
-msgstr "装在转座上的重弩。不需要电力。"
+msgid "A heavy crossbow on a swivel: short reach and slow to reload, but it needs no electricity."
+msgstr "装在转座上的重弩：射程短、装填慢，但不需要电力。"
 
-msgid "A stronger crossbow on a swivel that shoots farther. It needs no electricity."
-msgstr "装在转座上的更强的弩，射程更远。不需要电力。"
+msgid "A stronger crossbow that shoots farther and reloads faster. It needs no electricity."
+msgstr "更强的弩，射程更远，装填更快。不需要电力。"
 
-msgid "A harpoon gun, easy to handle and quick to reload. It needs electricity."
-msgstr "鱼叉炮，易于操作，装填迅速。需要电力。"
+msgid "An accurate harpoon gun with a long reach, quick to reload."
+msgstr "精准的鱼叉炮，射程远，装填迅速。"
 
-msgid "A harpoon gun with more power. It needs more electricity."
-msgstr "威力更大的鱼叉炮。需要更多电力。"
+msgid "The same harpoon gun with a harder hit, for more electricity."
+msgstr "同样的鱼叉炮，威力更大，也更耗电。"
 
-msgid "Two barrels for two shots, each a little weaker. It needs electricity."
-msgstr "两根炮管可射两发，每发威力略弱。需要电力。"
+msgid "Two shots before each reload, but a much shorter reach than the single harpoon guns."
+msgstr "每次装填前可射两发，但射程比单管鱼叉炮短得多。"
 
-msgid "Six barrels fired one after another, at a shorter range. It needs a lot of electricity."
-msgstr "六根炮管依次发射，射程较短。需要大量电力。"
+msgid "Six weak shots before a long reload, wild and at short range: for crowds up close."
+msgstr "长时间装填前可射六发，威力弱、散布大、射程短：适合对付近处的人群。"
 
 msgid "Light fuel tank"
 msgstr "轻型油箱"
@@ -1104,8 +1170,17 @@ msgstr "重型远程油箱"
 msgid "Fuel tank"
 msgstr "油箱"
 
-msgid "Fuel tank 2"
-msgstr "油箱 2"
+msgid "Left tank"
+msgstr "左油箱"
+
+msgid "Right tank"
+msgstr "右油箱"
+
+msgid "Port tank"
+msgstr "左舷油箱"
+
+msgid "Stbd tank"
+msgstr "右舷油箱"
 
 msgid "Forward port"
 msgstr "前左舷"
@@ -1164,23 +1239,23 @@ msgstr "缪尔油罐"
 msgid "Fuel consumption"
 msgstr "油耗"
 
-msgid "The fuel tank a vehicle comes with: a plain welded drum."
-msgstr "车辆原装的油箱：一只简单焊成的油桶。"
+msgid "A plain welded drum: the smallest tank, and the lightest."
+msgstr "一只简单焊成的油桶：最小的油箱，也最轻。"
 
 msgid "A longer tank strapped in place: more fuel for some more weight."
 msgstr "用绑带固定的加长油箱：多一些重量，换来更多燃料。"
 
-msgid "A twin saddle tank for long trips: the most fuel, and the heaviest. Full tanks make a vehicle slower."
-msgstr "用于长途的双联鞍式油箱：装得最多，也最重。加满的油箱会让车辆变慢。"
+msgid "Twin saddle tanks for long trips: the most fuel, and the most weight to haul."
+msgstr "用于长途的双联鞍式油箱：装油最多，负重也最大。"
 
-msgid "Injection set up to waste nothing: the same power on less fuel. An engine takes one."
-msgstr "调校到毫不浪费的喷射系统：同样的功率，更少的燃料。每台发动机装一个。"
+msgid "Injection set up to waste nothing: the same power on less fuel. One per engine."
+msgstr "调校到毫不浪费的喷射系统：同样的功率，更少的燃料。每台发动机限装一个。"
 
-msgid "Jets and timing set for a lean mixture: much less fuel, a little less power. An engine takes one."
-msgstr "为稀薄混合气调校的量孔和点火正时：省下大量燃料，功率略降。每台发动机装一个。"
+msgid "Jets and timing set for a lean mixture: much less fuel, a little less power. One per engine."
+msgstr "为稀薄混合气调校的量孔和点火正时：省下大量燃料，功率略降。每台发动机限装一套。"
 
-msgid "A tank on the bed that carries 4,000 l of fuel: workers draw from it to refuel other vehicles and pour spare fuel back into it."
-msgstr "车斗上的 4000 升油箱：工人从中取油为其他载具加油，并把多余的燃料倒回去。"
+msgid "A fuel truck's tank: workers refuel other vehicles from it. The Mule's own engine doesn't use it."
+msgstr "加油车的油罐：工人用它为其他载具加油。缪尔自己的发动机不会用它。"
 
 msgid "Inner gun"
 msgstr "内侧武器"
@@ -1191,20 +1266,20 @@ msgstr "外侧武器"
 msgid "Heavy machine gun"
 msgstr "重机枪"
 
-msgid "A heavy machine gun: two shots a second for as long as it has rounds, never stopping to reload. Each shot uses a 12.7mm round, a can's before a crate's. It needs no electricity."
-msgstr "重机枪：只要有弹药就每秒射击两发，从不停下装填。每发消耗一枚12.7毫米弹，先用弹药罐，再用弹药箱。不需要电力。"
+msgid "Steady long-range fire that wounds through the best armor. No reloading and no electricity."
+msgstr "持续的远程火力，连最好的护甲也能打伤。无需装填，也不需要电力。"
 
 msgid "Ammo can [12.7mm]"
 msgstr "弹药罐 [12.7mm]"
 
-msgid "A steel can of 100 heavy machine gun cartridges on a belt, scavenged and hand-loaded. Kept in a vehicle's ammo store, its machine guns use one a shot."
-msgstr "一只钢制弹药罐，装有100发弹链连接的重机枪子弹，捡来后手工复装。放在载具的弹药库里，载具上的机枪每射击一次消耗一发。"
+msgid "Belted rounds for heavy machine guns. Keep them in the vehicle's ammo store or on the gunner."
+msgstr "重机枪用的弹链子弹。放在载具的弹药库里，或由炮手携带。"
 
 msgid "Ammo crate [12.7mm]"
 msgstr "弹药箱 [12.7mm]"
 
-msgid "A wooden crate of 1000 heavy machine gun cartridges, scavenged and hand-loaded: ten cans' worth, too heavy to carry far. Kept in a vehicle's ammo store, its machine guns use one a shot."
-msgstr "一个木制弹药箱，装有1000发重机枪子弹，捡来后手工复装：相当于十个弹药罐，太重，没法扛远。放在载具的弹药库里，载具上的机枪每射击一次消耗一发。"
+msgid "Rounds for heavy machine guns, ten cans' worth. Too heavy to carry far: load it into the ammo store."
+msgstr "重机枪子弹，相当于十个弹药罐。太重，没法扛远：装进弹药库。"
 
 msgid "A turret needs a mount of its own: only a gun fits on the arm."
 msgstr "炮塔需要专用的炮塔座：手臂上只能装枪械。"
@@ -1212,26 +1287,23 @@ msgstr "炮塔需要专用的炮塔座：手臂上只能装枪械。"
 msgid "Gatling gun"
 msgstr "加特林机枪"
 
-msgid "A Gatling gun: six barrels an electric drive spins, twenty shots a second once they are up to speed, which takes a moment. Its rifle rounds go through little armor and spray wide: poor against one man, murderous against a crowd. Each shot uses a 7.62mm round. It needs electricity."
-msgstr "加特林机枪：六根枪管由电动机带动旋转，转速上来后每秒射击二十发，但需要片刻才能转起来。步枪弹几乎打不穿护甲，散布又大：对付单人效果平平，对付人群却是毁灭性的。每发消耗一枚7.62毫米弹。需要电力。"
+msgid "Twenty shots a second, sprayed wide: murder on a crowd, poor against armor or a lone target."
+msgstr "每秒二十发，散布很大：对付人群是毁灭性的，对付护甲或单个目标则效果平平。"
 
 msgid "Ammo can [7.62mm]"
 msgstr "弹药罐 [7.62mm]"
 
-msgid "A steel can of 500 rifle cartridges linked into a belt, scavenged and hand-loaded. Kept in a vehicle's ammo store, its Gatling guns use one a shot: a can lasts one of them 25 seconds of fire."
-msgstr "一只钢制弹药罐，装有500发弹链连接的步枪子弹，捡来后手工复装。放在载具的弹药库里，载具上的加特林机枪每射击一次消耗一发：一罐够一挺加特林连续射击25秒。"
+msgid "Belted rounds for Gatling guns, 25 seconds of fire. Keep them in the ammo store or on the gunner."
+msgstr "加特林机枪用的弹链子弹，够射击25秒。放在弹药库里，或由炮手携带。"
 
 msgid "Ammo crate [7.62mm]"
 msgstr "弹药箱 [7.62mm]"
 
-msgid "A wooden crate of 3000 rifle cartridges in linked belts, scavenged and hand-loaded: six cans' worth, too heavy to carry far. Kept in a vehicle's ammo store, its Gatling guns use one a shot."
-msgstr "一个木制弹药箱，装有3000发弹链连接的步枪子弹，捡来后手工复装：相当于六个弹药罐，太重，没法扛远。放在载具的弹药库里，载具上的加特林机枪每射击一次消耗一发。"
+msgid "Rounds for Gatling guns, six cans' worth. Too heavy to carry far: load it into the ammo store."
+msgstr "加特林机枪子弹，相当于六个弹药罐。太重，没法扛远：装进弹药库。"
 
 msgid "MWP1 rocket launcher"
 msgstr "MWP1火箭发射器"
-
-msgid "A turntable on the back with a box of twenty rocket tubes, worked by the pilot: it lobs its rockets into crowds 30 to 150 m off, all twenty in a ripple, and only at six enemies or more with no friends near them. Then it reloads a tube every 2 seconds from the 80mm rockets in the vehicle's ammo store. It needs a little electricity."
-msgstr "背上的回转台装着一组二十管火箭发射箱，由驾驶员操作：把火箭以弧线射入30到150米外的人群，二十枚连射，而且只在敌人有六个或以上、附近没有友军时才发射。之后每2秒从载具弹药库的80毫米火箭中装填一管。需要少量电力。"
 
 msgid "Rocket launcher"
 msgstr "火箭发射器"
@@ -1239,8 +1311,8 @@ msgstr "火箭发射器"
 msgid "Rocket crate [80mm]"
 msgstr "火箭箱 [80mm]"
 
-msgid "A long wooden crate of ten short-range 80mm rockets in racks, scavenged and refilled by hand: too heavy to carry far. Kept in a vehicle's ammo store, its rocket launcher loads one a tube."
-msgstr "一个长木箱，架子上放着十枚80毫米短程火箭，捡来后手工复装：太重，没法扛远。放在载具的弹药库里，载具上的火箭发射器每管装填一枚。"
+msgid "Rockets for a rocket launcher, half a load. Too heavy to carry far: load it into the ammo store."
+msgstr "火箭发射器用的火箭，半次装填量。太重，没法扛远：装进弹药库。"
 
 msgid "Medium side thrusters"
 msgstr "中型侧推器"
@@ -1254,8 +1326,8 @@ msgstr "侧推器"
 msgid "Moves sideways"
 msgstr "可横向移动"
 
-msgid "Tunnel thrusters across the bow and the stern, driven off the engines: the ship moves sideways and turns on the spot. Without them it cannot move sideways."
-msgstr "横贯船首和船尾的隧道式侧推器，由引擎驱动：船能横向移动，并原地转向。没有它们，船无法横向移动。"
+msgid "Tunnel thrusters at the bow and stern for docking in tight water. They run off the engines."
+msgstr "船首和船尾的隧道式侧推器，便于在狭窄水域靠岸。由引擎驱动。"
 
 msgid "High-performance medium side thrusters"
 msgstr "高性能中型侧推器"
@@ -1266,5 +1338,146 @@ msgstr "高性能大型侧推器"
 msgid "Share of engine power"
 msgstr "占引擎功率的比例"
 
-msgid "Bigger motors on the same tunnels, driven harder off the engines: half as much push again, so the ship moves sideways and turns on the spot faster."
-msgstr "同样的隧道装上更大的马达，由引擎更强地驱动：推力再多一半，船横向移动和原地转向都更快。"
+msgid "Bigger motors in the same tunnels: a harder push sideways, for more weight."
+msgstr "同样的隧道装上更大的马达：横向推力更强，也更重。"
+
+msgid "A moped's motor: the lightest and weakest engine there is. Enough for a scout buggy."
+msgstr "轻便摩托的引擎：最轻也最弱，够侦察越野车用。"
+
+msgid "A motorcycle's two-stroke: light and lively, but it drinks more than a four-stroke of its size."
+msgstr "摩托车的二冲程引擎：轻巧灵活，但比同级四冲程更费油。"
+
+msgid "An old motorcycle's flat twin: little power, but it is light and easy on fuel."
+msgstr "老摩托车的水平对置双缸：动力不大，但轻便省油。"
+
+msgid "A work boat's one-cylinder diesel: heavy for its power, but no engine burns less."
+msgstr "工作船的单缸柴油机：相对动力偏重，但没有引擎比它更省油。"
+
+msgid "A small car's engine: about twice a twin's power, for about twice the weight."
+msgstr "小型轿车的引擎：动力约为双缸的两倍，重量也约为两倍。"
+
+msgid "A light aircraft's engine: over twice the small car's power, and lighter too."
+msgstr "轻型飞机的引擎：动力是小型轿车引擎的两倍多，而且更轻。"
+
+msgid "A bigger light aircraft's engine: the strongest that fits a light bay."
+msgstr "较大型轻型飞机的引擎：轻型引擎舱能装下的最强引擎。"
+
+msgid "A pickup's gasoline engine: the weakest of the medium ones, but the lightest and cheapest."
+msgstr "皮卡的汽油机：中型里最弱，但最轻也最便宜。"
+
+msgid "A truck's gasoline engine: strong for its weight, loud and thirsty."
+msgstr "卡车的汽油机：以重量而言动力强劲，但又吵又费油。"
+
+msgid "The strongest gasoline engine for a medium bay, and the thirstiest."
+msgstr "中型引擎舱能装的最强汽油机，也最费油。"
+
+msgid "A truck's diesel: stronger than the gasoline V6 and easier on fuel, but twice as heavy."
+msgstr "卡车柴油机：比汽油V6更有力也更省油，但重一倍。"
+
+msgid "A big truck's diesel: nearly the gasoline V10's power on far less fuel, but a lot heavier."
+msgstr "重型卡车柴油机：动力接近汽油V10而油耗低得多，但重得多。"
+
+msgid "A landing craft's diesel: the most power a medium bay takes, and the most weight."
+msgstr "登陆艇的柴油机：中型引擎舱能装的最强动力，也最重。"
+
+msgid "A fighter plane's engine: the most power for its weight there is, and a huge thirst."
+msgstr "战斗机的引擎：推重比无出其右，但油耗惊人。"
+
+msgid "A bomber's engine: nearly a third more power than the V12, and as much more weight and thirst."
+msgstr "轰炸机的引擎：动力比V12高出近三分之一，重量和油耗也同样增加。"
+
+msgid "The biggest aircraft engine: only the V20 diesel is stronger, and nothing burns more fuel."
+msgstr "最大的航空引擎：只有V20柴油机比它更强，也没有引擎比它更费油。"
+
+msgid "A tank's diesel: a little stronger than the gasoline V12 on far less fuel, but over twice the weight."
+msgstr "坦克柴油机：动力略高于汽油V12，油耗低得多，但重一倍以上。"
+
+msgid "A locomotive's diesel: great power on modest fuel, for vehicles that can carry two tons of engine."
+msgstr "机车柴油机：动力强大而油耗适中，适合载得动两吨引擎的载具。"
+
+msgid "A ship's diesel: the strongest engine there is, and the heaviest."
+msgstr "船用柴油机：最强的引擎，也最重。"
+
+msgid "Seats in the open: light and simple, but raiders can reach whoever sits there."
+msgstr "露天座位：轻便简单，但袭击者够得着坐在上面的人。"
+
+msgid "Seats behind walls: attackers can't reach whoever rides inside."
+msgstr "有围壁的座位：袭击者够不着里面的乘客。"
+
+msgid "Room for cargo: far more than the vehicle holds without it."
+msgstr "载货空间：比载具原本能装的多得多。"
+
+msgid "A great deal of room for cargo: enough to move a whole camp."
+msgstr "巨大的载货空间：足以搬走整个营地。"
+
+msgid "A gunner's place with a turret mount. The turret itself is fitted separately."
+msgstr "带炮塔座的炮手位。炮塔本身需另行安装。"
+
+msgid "Armored gunners' places, each with a turret mount. The turrets are fitted separately."
+msgstr "装甲炮手位，各带一个炮塔座。炮塔需另行安装。"
+
+msgid "Two armored gunners' places with turret mounts, and an open bench. The turrets are fitted separately."
+msgstr "两个带炮塔座的装甲炮手位和一条露天长凳。炮塔需另行安装。"
+
+msgid "A passenger's tub on a third wheel: the motorcycle no longer has to balance."
+msgstr "装在第三个轮子上的乘客斗：摩托车不再需要保持平衡。"
+
+msgid "An armored tub on a third wheel, with a turret mount for a gunner. The turret is fitted separately."
+msgstr "装在第三个轮子上的装甲斗，带供炮手使用的炮塔座。炮塔需另行安装。"
+
+msgid "A cargo box on a third wheel: the motorcycle no longer has to balance."
+msgstr "装在第三个轮子上的货箱：摩托车不再需要保持平衡。"
+
+msgid "A seat for one passenger, pulled along by the others."
+msgstr "供一名乘客乘坐的座位，由其他人拉着走。"
+
+msgid "A box for cargo in place of the passenger's seat."
+msgstr "取代乘客座位的货箱。"
+
+msgid "A cargo box for a shoulder or the back, in place of a weapon."
+msgstr "装在肩部或背部的货箱，占用武器的位置。"
+
+msgid "An arm for a shoulder that holds two guns and is aimed by the pilot. The guns are fitted separately."
+msgstr "装在肩部的机械臂，可挂两门炮，由驾驶员瞄准。炮需另行安装。"
+
+msgid "A roof and a back wall that keep attackers away from the driver."
+msgstr "车顶和后壁，让袭击者够不着驾驶员。"
+
+msgid "Extra gas along the bag: it lifts more, but flies and turns slower."
+msgstr "沿气囊加挂的气体：升力更大，但飞行和转向更慢。"
+
+msgid "Fins and a bigger steering propeller: the airship turns much faster."
+msgstr "尾鳍加更大的转向螺旋桨：飞艇转向快得多。"
+
+msgid "Short blades: light and easy to keep clear of things, but they lift less."
+msgstr "短桨叶：轻便，不易碰到东西，但升力较小。"
+
+msgid "Long blades: they lift more with the same engine, but weigh more and need more room."
+msgstr "长桨叶：同样的引擎升力更大，但更重，也需要更大的空间。"
+
+msgid "Tracks behind steered front wheels: lighter and faster than the full track."
+msgstr "前轮转向、后部履带：比全履带更轻更快。"
+
+msgid "Tracks from end to end: the best grip and climb, but heavier and slower than the half-track."
+msgstr "全长履带：抓地和爬坡最好，但比半履带更重更慢。"
+
+msgid "Longer forks that keep the wheels on rough ground."
+msgstr "更长的前叉，让车轮在崎岖地面上贴住地面。"
+
+msgid "The longest forks and the softest springs, for the roughest ground."
+msgstr "最长的前叉和最软的弹簧，应对最崎岖的地面。"
+
+msgid "Plain legs: steady under blows, but slow."
+msgstr "普通腿部：受击时稳当，但速度慢。"
+
+msgid "Legs that bend back like a bird's: faster than the plain ones, but easier to knock over."
+msgstr "像鸟一样向后弯的腿：比普通腿快，但更容易被击倒。"
+
+msgid "Six splayed legs: the hardest to knock over and the best on slopes, but the slowest."
+msgstr "六条外张的腿：最难击倒，最擅长爬坡，但最慢。"
+
+msgid "Four legs: the fastest set, and steadier than two on slopes and under blows, for more weight."
+msgstr "四条腿：速度最快，在坡上和受击时比两条腿更稳，但更重。"
+
+msgid "Lobs twenty rockets into a crowd of six or more 30 to 150 m off, if no friends are near."
+msgstr "向30到150米外六人以上的人群抛射二十枚火箭，附近有友军时不发射。"

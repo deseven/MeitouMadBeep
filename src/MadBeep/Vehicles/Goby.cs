@@ -10,7 +10,7 @@ public sealed partial class MadBeepMod
     /// bench for two behind a console on the driver's side, a 5 by 5 inventory without stacking, a lantern on a post and a grapnel's winch on
     /// its foredeck, a scrap engine clamped on its transom; the space ahead of the console takes a bay's kit (art/build_goby.py makes its meshes). A
     /// 326 kg hull that needs an engine and a screw (<see cref="GobySlots"/>: its stock twin 2-stroke and screw make it 395 kg, 16 kW,
-    /// about 30 km/h; a second engine fits beside the first); without either it only floats.
+    /// about 30 km/h); without either it only floats.
     /// </summary>
     static VehicleDefinition Goby(string id, string name) => new(id)
     {
@@ -66,7 +66,7 @@ public sealed partial class MadBeepMod
     const float GobySwing = 90;
 
     /// <summary>
-    /// The Goby's slots: two engines' places on its transom (the light bay, as the Rat's; it needs the first, and the engine drawn
+    /// The Goby's slots: an engine's place on its transom (the light bay, as the Rat's; it needs one, and the engine drawn
     /// there is part of the hull's mesh), its screw, and the space ahead of the console (art/build_goby.py): a second bench (its
     /// cushion's middle at z 8), crates on the floor and the foredeck, or a crossbow turret with its gunner on the floor behind it; and scrap armour.
     /// </summary>
@@ -75,12 +75,8 @@ public sealed partial class MadBeepMod
         Components.EngineBay("engine", "Engine", EngineTier.Light) with
         {
             Required = true, Stock = Components.TwoStrokeTwin,
-            Mount = new Vector3(0, 6, -29), Point = OnTop("goby", -4, -27), Box = Beside("goby", -1, -21.8f), Draws = false,
+            Mount = new Vector3(0, 6, -29), Point = OnTop("goby", 0, -27), Box = Beside("goby", -1, -21.8f), Draws = false,
             Fit = (d, _) => Voiced(d, 0, 1200),
-        },
-        Components.EngineBay("engine2", "Second engine", EngineTier.Light) with
-        {
-            Mount = new Vector3(4, 6, -29), Point = OnTop("goby", 4, -27), Box = Beside("goby", 1, -21.8f), Draws = false,
         },
         new SlotDefinition("screw")
         {
@@ -91,7 +87,7 @@ public sealed partial class MadBeepMod
         },
         new SlotDefinition("foredeck")
         {
-            Name = "Bay", Kind = Components.Bay, Width = 8, Height = 6, Point = OnTop("goby", 0, 10), Box = Beside("goby", -1, 10.1f),
+            Name = "Front bay", Kind = Components.Bay, Width = 8, Height = 6, Point = OnTop("goby", 0, 10), Box = Beside("goby", -1, 10.1f),
             Refuses = Only(Components.GobyBench, Components.GobyTrunk, Components.GobyTurret),
             Adapt = Fitted(
                 (Components.GobyBench, [new("madbeep_goby_seats.mesh")],
@@ -104,13 +100,13 @@ public sealed partial class MadBeepMod
                 (Components.GobyTurret, [], [Gunner("Gunner", new Vector3(0, 8.3f, 4.5f), 0, 0, s => s with { Secured = false })])),
         },
         // Under the bench, either side; one comes stocked, a skiff's half day.
-        .. Tanked(EngineTier.Light, 1, (new Vector3(-5, 1, -18), OnTop("goby", -5, -18), Beside("goby", -1, -13.4f)),
-            (new Vector3(5, 1, -18), OnTop("goby", 5, -18), Beside("goby", 1, -13.4f))),
+        .. Tanked(EngineTier.Light, 1, ("Right tank", new Vector3(-5, 1, -18), OnTop("goby", -5, -18), Beside("goby", -1, -13.4f)),
+            ("Left tank", new Vector3(5, 1, -18), OnTop("goby", 5, -18), Beside("goby", 1, -13.4f))),
         Armoured("goby", OnTop("goby", 0, -10), Beside("goby", 1, -5), 40),
     ];
 
     /// <summary>
-    /// The Goby's templates: a four for the upgraded fit, two sixes fully tuned on the fast propeller for the top one; its bench and
+    /// The Goby's templates: a four for the upgraded fit, a six fully tuned on the fast propeller for the top one; its bench and
     /// crates on the upgraded fit, and a gunboat: a harpoon mkII on the turret mount, the six fully tuned (its generator powers the
     /// harpoon) on the fast propeller, under the scrap plates.
     /// </summary>
@@ -119,8 +115,7 @@ public sealed partial class MadBeepMod
         Template(goby, Upgraded, GobyUpgraded(goby)),
         Template(goby, Max,
         [
-            .. Engine("engine", Components.Six, FullTune(EngineTier.Light)), .. Engine("engine2", Components.Six, FullTune(EngineTier.Light)),
-            ("screw", Components.FastScrew), .. Tanks(goby, true), ("armour", Components.ScrapPlates),
+            .. Engine("engine", Components.Six, FullTune(EngineTier.Light)), ("screw", Components.FastScrew), .. Tanks(goby, true), ("armour", Components.ScrapPlates),
         ]),
         Template(goby, "transport", [.. GobyUpgraded(goby), ("foredeck", Components.GobyBench)]),
         Template(goby, "cargo", [.. GobyUpgraded(goby), .. Tanks(goby, true), ("foredeck", Components.GobyTrunk)]),

@@ -7,7 +7,8 @@ namespace MadBeep;
 /// vehicle with slots has the framework's <c>bare</c> and <c>stock</c>; the line every vehicle with an engine adds is the same by name,
 /// each better than the one before: <see cref="Upgraded"/> (a decent fit: a bigger engine with a light tune, bigger tanks, the rough-ground
 /// running gear, the lightest armour) and <see cref="Max"/> (the base vehicle at its best: the biggest engine its bay takes, fully tuned,
-/// the longest-range tanks and the best running gear and armour). Neither adds an attachment (a bay's kit, a turret): the stock ones stay.
+/// the longest-range tanks and the best running gear and armour, which may roll harder). Neither adds an
+/// attachment (a bay's kit, a turret): the stock ones stay.
 /// A vehicle's own templates (in its file) are fits for a role, mostly around an attachment with what it needs to carry it.
 /// </summary>
 public sealed partial class MadBeepMod

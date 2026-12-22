@@ -76,9 +76,9 @@ public class CatalogueTests
 
     static readonly string[] s_upgradeSlots = ["Upgrade 1", "Upgrade 2", "Upgrade 3", "Upgrade 4"];
 
-    static readonly string[] s_engineSlots = ["Engine", "Second engine", "Port engine", "Stbd engine", "Fwd port engine", "Fwd stbd engine", "Aft port engine", "Aft stbd engine"];
+    static readonly string[] s_engineSlots = ["Engine", "Left engine", "Right engine", "Port engine", "Stbd engine", "Fwd port engine", "Fwd stbd engine", "Aft port engine", "Aft stbd engine"];
 
-    static readonly string[] s_tankSlots = ["Fuel tank", "Fuel tank 2"];
+    static readonly string[] s_tankSlots = ["Fuel tank", "Left tank", "Right tank", "Port tank", "Stbd tank"];
 
     /// <summary>
     /// The picker's shared groups, each named after the slots its parts go into (the engines and their upgrades by tier); every
@@ -91,7 +91,11 @@ public class CatalogueTests
         ["Suspension"] = ["Suspension"], ["Optional upgrades"] = ["AWD"], ["Propellers"] = ["Propeller", "Port propeller", "Stbd propeller"], ["Armor"] = ["Armor"],
         ["Thrusters"] = ["Thrusters"],
         ["Gearboxes: light"] = ["Gearbox"], ["Gearboxes: medium"] = ["Gearbox"], ["Gearboxes: heavy"] = ["Gearbox"],
-        ["Weapons"] = ["Turret mount 1", "Turret mount 2", "Turret mount 3", "Inner gun", "Outer gun"],
+        ["Weapons"] =
+        [
+            "Turret mount", "Front mount", "Middle mount", "Rear mount", "Left mount", "Right mount", "Port mount", "Stbd mount", "Stern mount",
+            "Bandstand mount", "Bow mount", "Inner gun", "Outer gun",
+        ],
         ["Fuel tanks: light"] = s_tankSlots, ["Fuel tanks: medium"] = s_tankSlots, ["Fuel tanks: heavy"] = s_tankSlots,
     };
 
@@ -191,6 +195,15 @@ public class CatalogueTests
                 Assert.True(float.IsFinite(made.TopSpeed) && made.TopSpeed >= 0, $"{what}: a top speed of {made.TopSpeed}");
             }
         }
+    }
+
+    /// <summary>
+    /// Every part's item says what the part is for, in a tooltip's few lines.
+    /// </summary>
+    [Fact]
+    public void EveryPartHasAShortDescription()
+    {
+        Assert.All(s_components, c => Assert.InRange(c.Description.Length, 20, 110));
     }
 
     /// <summary>
@@ -454,7 +467,7 @@ public class CatalogueTests
 
     /// <summary>
     /// Every gunner's seat works a mount: an ordinary seat until a gun is installed in its component's slot, and then that gun's station,
-    /// with the electricity the game's building of it draws. Any mount takes any gun; the MWP1's arm takes the machine gun only, which its
+    /// with the electricity the game's building of it draws. Any mount takes any gun; the MWP1's arm takes the mod's own guns only, which its
     /// pilot works.
     /// </summary>
     [Fact]
@@ -1111,10 +1124,10 @@ public class CatalogueTests
     /// <summary>
     /// How wide the framework makes <paramref name="vehicle"/>'s blocks in the language with the longest slot names (a name in capitals in
     /// the game's standard font, and 24 more; measured, a little over): the ships' for the Russian "Подруливающие устройства", the others'
-    /// for the Spanish "Depósito de combustible", with a second tank's number.
+    /// for the Spanish "Depósito de combustible".
     /// </summary>
     static float WidestBlock(VehicleDefinition vehicle) =>
-        vehicle.Slots.Any(s => s.Name == "Thrusters") ? 242 : vehicle.Slots.Any(s => s.Name == "Fuel tank 2") ? 218 : 207;
+        vehicle.Slots.Any(s => s.Name == "Thrusters") ? 242 : 207;
 
     /// <summary>
     /// The gap kept between two boxes: 12, less what rounding their places leaves of it. The framework moves boxes nearer than 6 apart.

@@ -9,7 +9,7 @@ public sealed partial class MadBeepMod
     /// The Puma: a muscle car's front on a pickup's back, cobbled from scrap, 4.7 m long (its physics box 19 by 8 by 48); its rear wheels of
     /// 0.36 m radius driven (or all four), the front ones steering, 2.8 m apart. A bonnet with a scoop, two round headlamps in the grille's ends, a two-seat
     /// cab and a pickup bed behind it that takes a bay's kit; a 5 by 5 inventory of its own (art/build_puma.py makes its meshes). It
-    /// hits the characters it runs into. A 995 kg chassis that needs an engine, springs and tyres (<see cref="PumaSlots"/>: its stock
+    /// hits the characters it runs into. A 884 kg chassis that needs an engine, springs and tyres (<see cref="PumaSlots"/>: its stock
     /// V6, springs and all-terrain tyres make it 1320 kg, 80 kW, 85 km/h).
     /// </summary>
     static VehicleDefinition Puma(string id, string name) => new(id)
@@ -73,7 +73,7 @@ public sealed partial class MadBeepMod
             },
             Components.GearboxBay(EngineTier.Medium, Components.StockGearbox(EngineTier.Medium)) with { Point = OnTop("puma", 0, 9), Box = Beside("puma", -1, 9) },
             // Under the bed, behind the cab.
-            .. Tanked(EngineTier.Medium, (new Vector3(4, -3, -5), OnTop("puma", 4, -5), Beside("puma", 1, -5))),
+            .. Tanked(EngineTier.Medium, ("Fuel tank", new Vector3(4, -3, -5), OnTop("puma", 4, -5), Beside("puma", 1, -5))),
             // The lifted suspension on the off-road one's axles, set 8 cm lower under longer springs.
             Sprung(new SlotDefinition("suspension") { Point = OnTop("puma", -4.9f, 15.2f), Box = Beside("puma", -1, 15.2f) },
                 [new(Components.StockSprings, 40), new(Components.OffRoadSprings, 55, 1), new(Components.LongSprings, 70, 1.8f, 1.2f)], PumaRest,
@@ -92,7 +92,7 @@ public sealed partial class MadBeepMod
             },
             new SlotDefinition("bed")
             {
-                Name = "Bay", Kind = Components.Bay, Width = 10, Height = 8, Point = OnTop("puma", 0, -12), Box = Beside("puma", -1, -12),
+                Name = "Bed", Kind = Components.Bay, Width = 10, Height = 8, Point = OnTop("puma", 0, -12), Box = Beside("puma", -1, -12),
                 Refuses = Only(Components.PumaBenches, Components.PumaRacks, Components.PumaGunTub),
                 Adapt = Fitted(
                     (Components.PumaBenches, [new("madbeep_puma_seats.mesh")],

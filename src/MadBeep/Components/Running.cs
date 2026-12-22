@@ -9,6 +9,7 @@ namespace MadBeep;
 /// steering lock and its drag at speed; a suspension scales the travel a chassis gives its wheels (which is the off-road one's).
 /// Every type shares one model, drawn at each vehicle's size (<see cref="MadBeepMod"/>'s <c>Shod</c>); the axles' meshes, the
 /// lift, the springs' stiffness and what a suspension weighs there are each chassis' own (its slot's).
+/// No road tyres on purpose: the game's ground has no use for them.
 /// </summary>
 static partial class Components
 {
@@ -16,7 +17,8 @@ static partial class Components
     /// A type of tyre: its ground response (its rolling on dirt is what it changes of the top speed: a tyre rolls, it doesn't change the
     /// body's air drag), its steering lock, its weight and price against all-terrain tyres of its size, its wheel's radius and
     /// width against the chassis' own wheel (the bare wheel its body is drawn round, no tyre's) and its model (null: a track unit).
-    /// Each is tuned against all-terrain tyres, the stock and the plainest ones.
+    /// Each is tuned against all-terrain tyres, the stock and the plainest ones, which on purpose roll the easiest on dirt: every other
+    /// type pays there for what it does better elsewhere.
     /// </summary>
     internal sealed record Tread(string Id, GroundResponse Ground, float Steer, float Weight, float Price, float Grow,
         float Widen, string? Mesh);
@@ -33,7 +35,8 @@ static partial class Components
 
     /// <summary>
     /// What the track units' running gear takes of the engine's power (kW: an engine that makes no more can't turn them). They come
-    /// in the small size only, for the Geep and the Puma.
+    /// in the small size only, for the Geep and the Puma. The Geep's stock engine makes just this much and doesn't move on them: left
+    /// that way on purpose.
     /// </summary>
     const float TrackLoss = 30;
 
@@ -230,8 +233,8 @@ static partial class Components
     /// reverse-joint ones, which bend backward as a bird's. The same lengths, feet and weight; the reverse-joint ones are a side-grade on
     /// purpose: they stand more crouched, which leaves the legs a longer stride (so a higher pace for a stronger engine to reach), and
     /// a blow throws them off their balance sooner. Two sets of more legs, side-grades too, each heavier and bringing the frame that
-    /// carries its hips: the six spider legs stand splayed round the body and step in threes, the slowest and by far the hardest to
-    /// knock over; the quadruped legs stand under it fore and aft and pace by sides, between the two in both. On them
+    /// carries its hips: the six spider legs (six the owner's wish) stand splayed round the body and step in threes, the slowest and by
+    /// far the hardest to knock over; the quadruped legs stand under it fore and aft and pace by sides, between the two in both. On them
     /// the body is held level. What each looks like and how its legs stand on the chassis is the chassis'.
     /// </summary>
     public static readonly ComponentDefinition
@@ -243,7 +246,7 @@ static partial class Components
         {
             Name = "MWP1 reverse-joint legs", Kind = Legs, Width = 12, Height = 14, Weight = 6000, Value = 20000,
             Mesh = "madbeep_mwp1_legs_reverse.mesh",
-            Details = [Detail("Lower stance, longer stride")],
+            Details = [Detail("Lower stance, longer stride"), .. Changed("Steadiness under blows", 1 / ForwardLegsKnock)],
             Apply = d => d with { Resistance = d.Resistance * ReverseLegsResistance },
         },
         SpiderLegs = new("madbeep-legs-spider")
@@ -252,7 +255,7 @@ static partial class Components
             Mesh = "madbeep_mwp1_legs_spider.mesh",
             Details =
             [
-                Detail("Six splayed legs, stepping in threes"), .. Changed("Steadiness under blows", SpiderLegsKnock),
+                Detail("Six splayed legs, stepping in threes"), .. Changed("Steadiness under blows", SpiderLegsKnock / ForwardLegsKnock),
                 .. Changed("Balance recovery", SpiderLegsRecovery),
             ],
             Apply = d => d with { Ground = Gripping(SpiderLegsGrip) },
@@ -261,7 +264,7 @@ static partial class Components
         {
             Name = "MWP1 quadruped legs", Kind = Legs, Width = 12, Height = 14, Weight = 7000, Value = 23000,
             Mesh = "madbeep_mwp1_legs_quad.mesh",
-            Details = [Detail("Four legs under the body, pacing by sides"), .. Changed("Steadiness under blows", QuadLegsKnock)],
+            Details = [Detail("Four legs under the body, pacing by sides"), .. Changed("Steadiness under blows", QuadLegsKnock / ForwardLegsKnock)],
             Apply = d => d with { Resistance = d.Resistance * QuadLegsResistance, Ground = Gripping(QuadLegsGrip) },
         };
 
@@ -277,7 +280,8 @@ static partial class Components
 
     /// <summary>
     /// What a set of legs makes of the walker its chassis has on it (the chassis' slot calls this once it has put the legs on:
-    /// a component's own function runs before its slot's, when there is no walker yet).
+    /// a component's own function runs before its slot's, when there is no walker yet). On the spider legs it collapses where it stands
+    /// instead of going over, on purpose: so low and wide, it only went over by rolling onto its back.
     /// </summary>
     internal static WalkerDefinition Tuned(ComponentDefinition legs, WalkerDefinition walker)
     {
@@ -297,14 +301,15 @@ static partial class Components
     }
 
     /// <summary>
-    /// The fastest each set of legs carries a walker (km/h), whatever its engine: the quadruped legs the fastest, the reverse-joint
-    /// ones a middle, the stock ones slow and the spider legs the slowest. How soon it gets there is its engine's and its load's.
-    /// </summary>
-    /// <summary>
     /// What a pace is set over its figure (km/h), so that the window, which cuts the decimals off, shows the figure.
     /// </summary>
     const float PaceOver = 0.2f;
 
+    /// <summary>
+    /// The fastest each set of legs carries a walker (km/h), whatever its engine: the quadruped legs the fastest, the reverse-joint
+    /// ones a middle, the stock ones slow and the spider legs the slowest. How soon it gets there is its engine's and its load's. These
+    /// paces and the quick sets' resistance below are the owner's balance: don't retune them.
+    /// </summary>
     static float LegsPace(ComponentDefinition legs) =>
         legs.Id == QuadLegs.Id ? 90 : legs.Id == ReverseLegs.Id ? 65 : legs.Id == SpiderLegs.Id ? 25 : 40;
 

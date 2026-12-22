@@ -114,17 +114,18 @@ static partial class Components
         [.. new[] { Engines, EngineUpgrades.All, Gearboxes, Tanks, Running, Fittings, Attachments, Turrets, Launchers }.SelectMany(c => c).Select(c => c with { Description = Description(c) })];
 
     /// <summary>
-    /// What the shared parts do, as their items' descriptions say (the vehicles that take one are in its tooltip: the framework's).
+    /// What the parts are good for and what they cost, as their items' descriptions say: a short sentence or two, without what the
+    /// tooltip lists under it (the framework's figures, ammunition and fits, the part's own <see cref="ComponentDefinition.Details"/>).
     /// </summary>
     static (ComponentDefinition Part, string Text)[] Descriptions => field ??=
     [
-        (ScrapPlates, "Salvaged plates welded over the worst gaps: 20% more health."),
-        (ArmourPlates, "Bolted steel panels over the vital parts: 50% more health, and it takes a harder crash."),
-        (HeavyPlating, "Thick slabs over nearly everything: twice the health, and it takes a much harder crash. Only vehicles built for it carry it."),
-        (StockSprings, "The suspension a vehicle comes with."),
-        (OffRoadSprings, "Longer travel for rough ground: the vehicle rides higher and keeps its wheels down."),
-        (LongSprings, "The longest travel and the highest ride, for the roughest ground. Only the bigger vehicles take it."),
-        (TransferCase, "A transfer case and shafts that drive every wheel: a better hold on loose ground and slopes."),
+        (ScrapPlates, "Salvaged plates welded over the worst gaps: a little protection for little weight."),
+        (ArmourPlates, "Bolted steel panels over the vital parts: solid protection, at over twice the weight of scrap."),
+        (HeavyPlating, "Thick slabs over nearly everything: the best protection there is, and a great deal of weight."),
+        (StockSprings, PlainSpringsText),
+        (OffRoadSprings, "Longer springs that keep the wheels on rough ground. The vehicle rides higher on them."),
+        (LongSprings, "The longest springs and the highest ride, for the roughest ground. The heaviest too."),
+        (TransferCase, "A transfer case and extra shafts: a better pull on loose ground and up slopes, for a little weight."),
         .. Typed(AllTerrainTread, AllTerrainText), .. Typed(OffRoadTread, OffRoadTyresText),
         .. Typed(PaddleTread, PaddleText), .. Typed(BalloonTread, BalloonText), .. Typed(TrackTread, TracksText),
         (LightGearbox, StandardText), (MediumGearbox, StandardText), (HeavyGearbox, StandardText),
@@ -133,31 +134,77 @@ static partial class Components
         (LightTank, StockTankText), (MediumTank, StockTankText), (HeavyTank, StockTankText),
         (LightEnlargedTank, EnlargedTankText), (MediumEnlargedTank, EnlargedTankText), (HeavyEnlargedTank, EnlargedTankText),
         (LightLongRangeTank, LongRangeTankText), (MediumLongRangeTank, LongRangeTankText), (HeavyLongRangeTank, LongRangeTankText),
-        (MuleTanker, "A tank on the bed that carries 4,000 l of fuel: workers draw from it to refuel other vehicles and pour spare fuel back into it."),
-        (StockScrew, "A plain propeller."),
-        (LargeStockScrew, "A plain propeller."),
-        (FastScrew, "A smaller propeller of coarse pitch: it pulls less from rest but keeps pushing at speed, so it is faster only with power to spare; the boat turns slower."),
-        (LargeFastScrew, "A smaller propeller of coarse pitch: it pulls less from rest but keeps pushing at speed, so it is faster only with power to spare; the boat turns slower."),
-        (TugScrew, "A big propeller of fine pitch: it pulls hard from rest and the boat turns faster, but its push runs out early, so a fast boat is slower on it."),
-        (LargeTugScrew, "A big propeller of fine pitch: it pulls hard from rest and the boat turns faster, but its push runs out early, so a fast boat is slower on it."),
+        (MuleTanker, "A fuel truck's tank: workers refuel other vehicles from it. The Mule's own engine doesn't use it."),
+        (StockScrew, StockScrewText),
+        (LargeStockScrew, StockScrewText),
+        (FastScrew, FastScrewText),
+        (LargeFastScrew, FastScrewText),
+        (TugScrew, TugScrewText),
+        (LargeTugScrew, TugScrewText),
         (MediumThrusters, ThrustersText), (LargeThrusters, ThrustersText),
         (MediumHighPerformanceThrusters, HighPerformanceThrustersText), (LargeHighPerformanceThrusters, HighPerformanceThrustersText),
-        (MountedCrossbow, "A heavy crossbow on a swivel. It needs no electricity."),
-        (MountedCrossbowMk2, "A stronger crossbow on a swivel that shoots farther. It needs no electricity."),
-        (HarpoonTurret, "A harpoon gun, easy to handle and quick to reload. It needs electricity."),
-        (HarpoonTurretMk2, "A harpoon gun with more power. It needs more electricity."),
-        (DoubleHarpoonTurret, "Two barrels for two shots, each a little weaker. It needs electricity."),
-        (MultiHarpoonTurret, "Six barrels fired one after another, at a shorter range. It needs a lot of electricity."),
-        (MachineGun, "A heavy machine gun: two shots a second for as long as it has rounds, never stopping to reload. Each shot uses a 12.7mm round, a can's before a crate's. It needs no electricity."),
-        (GatlingGun, "A Gatling gun: six barrels an electric drive spins, twenty shots a second once they are up to speed, which takes a moment. Its rifle rounds go through little armor and spray wide: poor against one man, murderous against a crowd. Each shot uses a 7.62mm round. It needs electricity."),
-        (Mwp1Launcher, "A turntable on the back with a box of twenty rocket tubes, worked by the pilot: it lobs its rockets into crowds 30 to 150 m off, all twenty in a ripple, and only at six enemies or more with no friends near them. Then it reloads a tube every 2 seconds from the 80mm rockets in the vehicle's ammo store. It needs a little electricity."),
+        (MountedCrossbow, "A heavy crossbow on a swivel: short reach and slow to reload, but it needs no electricity."),
+        (MountedCrossbowMk2, "A stronger crossbow that shoots farther and reloads faster. It needs no electricity."),
+        (HarpoonTurret, "An accurate harpoon gun with a long reach, quick to reload."),
+        (HarpoonTurretMk2, "The same harpoon gun with a harder hit, for more electricity."),
+        (DoubleHarpoonTurret, "Two shots before each reload, but a much shorter reach than the single harpoon guns."),
+        (MultiHarpoonTurret, "Six weak shots before a long reload, wild and at short range: for crowds up close."),
+        (MachineGun, "Steady long-range fire that wounds through the best armor. No reloading and no electricity."),
+        (GatlingGun, "Twenty shots a second, sprayed wide: murder on a crowd, poor against armor or a lone target."),
+        (Mwp1Launcher, "Lobs twenty rockets into a crowd of six or more 30 to 150 m off, if no friends are near."),
+        (RattlerSingle, "A moped's motor: the lightest and weakest engine there is. Enough for a scout buggy."),
+        (TwoStrokeTwin, "A motorcycle's two-stroke: light and lively, but it drinks more than a four-stroke of its size."),
+        (FlatTwin, "An old motorcycle's flat twin: little power, but it is light and easy on fuel."),
+        (ThumperSingle, "A work boat's one-cylinder diesel: heavy for its power, but no engine burns less."),
+        (InlineFour, "A small car's engine: about twice a twin's power, for about twice the weight."),
+        (FlatFour, "A light aircraft's engine: over twice the small car's power, and lighter too."),
+        (Six, "A bigger light aircraft's engine: the strongest that fits a light bay."),
+        (V6, "A pickup's gasoline engine: the weakest of the medium ones, but the lightest and cheapest."),
+        (V8, "A truck's gasoline engine: strong for its weight, loud and thirsty."),
+        (V10, "The strongest gasoline engine for a medium bay, and the thirstiest."),
+        (V6Diesel, "A truck's diesel: stronger than the gasoline V6 and easier on fuel, but twice as heavy."),
+        (V8Diesel, "A big truck's diesel: nearly the gasoline V10's power on far less fuel, but a lot heavier."),
+        (V10Diesel, "A landing craft's diesel: the most power a medium bay takes, and the most weight."),
+        (V12, "A fighter plane's engine: the most power for its weight there is, and a huge thirst."),
+        (V16, "A bomber's engine: nearly a third more power than the V12, and as much more weight and thirst."),
+        (V20, "The biggest aircraft engine: only the V20 diesel is stronger, and nothing burns more fuel."),
+        (V12Diesel, "A tank's diesel: a little stronger than the gasoline V12 on far less fuel, but over twice the weight."),
+        (V16Diesel, "A locomotive's diesel: great power on modest fuel, for vehicles that can carry two tons of engine."),
+        (V20Diesel, "A ship's diesel: the strongest engine there is, and the heaviest."),
+        (RatBench, OpenSeatsText), (GobyBench, OpenSeatsText), (PumaBenches, OpenSeatsText), (CodBenches, OpenSeatsText), (DeckBenches, OpenSeatsText),
+        (PassengerBox, WalledSeatsText), (TroopCabin, WalledSeatsText), (CrewCabin, WalledSeatsText),
+        (RatTrunk, CargoText), (GobyTrunk, CargoText), (PumaRacks, CargoText), (CodRacks, CargoText), (LashedCargo, CargoText),
+        (CoveredBed, BigCargoText), (DeckCargo, BigCargoText),
+        (RatTurret, MountText), (GobyTurret, MountText), (PumaGunTub, MountText), (CodGunTub, MountText), (DoorGun, MountText),
+        (GunPlatform, ArmoredMountsText), (TripleGunDeck, ArmoredMountsText), (TwinGunDeck, ArmoredMountsText),
+        (GunDeck, "Two armored gunners' places with turret mounts, and an open bench. The turrets are fitted separately."),
+        (PassengerSidecar, "A passenger's tub on a third wheel: the motorcycle no longer has to balance."),
+        (GunSidecar, "An armored tub on a third wheel, with a turret mount for a gunner. The turret is fitted separately."),
+        (CargoSidecar, "A cargo box on a third wheel: the motorcycle no longer has to balance."),
+        (PassengerSeat, "A seat for one passenger, pulled along by the others."),
+        (CargoBox, "A box for cargo in place of the passenger's seat."),
+        (Mwp1CargoPod, "A cargo box for a shoulder or the back, in place of a weapon."),
+        (Mwp1Arm, "An arm for a shoulder that holds two guns and is aimed by the pilot. The guns are fitted separately."),
+        (Hardtop, "A roof and a back wall that keep attackers away from the driver."),
+        (SideCells, "Extra gas along the bag: it lifts more, but flies and turns slower."),
+        (TailFins, "Fins and a bigger steering propeller: the airship turns much faster."),
+        (ScrapBlades, ShortBladesText), (BroadScrapBlades, ShortBladesText), (LongBlades, LongBladesText), (BroadLongBlades, LongBladesText),
+        (HalfTrackBogies, "Tracks behind steered front wheels: lighter and faster than the full track."),
+        (FullTrack, "Tracks from end to end: the best grip and climb, but heavier and slower than the half-track."),
+        (StockForks, PlainSpringsText),
+        (OffRoadForks, "Longer forks that keep the wheels on rough ground."),
+        (LongForks, "The longest forks and the softest springs, for the roughest ground."),
+        (ForwardLegs, "Plain legs: steady under blows, but slow."),
+        (ReverseLegs, "Legs that bend back like a bird's: faster than the plain ones, but easier to knock over."),
+        (SpiderLegs, "Six splayed legs: the hardest to knock over and the best on slopes, but the slowest."),
+        (QuadLegs, "Four legs: the fastest set, and steadier than two on slopes and under blows, for more weight."),
     ];
 
-    const string AllTerrainText = "The tires a vehicle comes with: a mild block tread, fair on roads and on loose ground alike.",
-        OffRoadTyresText = "Deep lugs: far better on sand and ash, worse on roads, slower and turning wider.",
-        PaddleText = "Tall paddles that scoop through sand like nothing else, but slip on hard floors.",
-        BalloonText = "Fat low-pressure tires that ride over shallow water, ash and soft sand, but are slow and sluggish on hard ground.",
-        TracksText = "Track units in place of the wheels: they hold on any ground, but they are slow, hard to turn and take part of the engine's power.";
+    const string AllTerrainText = "A mild block tread: rolls easiest on dirt and roads, but struggles in sand and ash.",
+        OffRoadTyresText = "Deep lugs that bite into sand and ash. They are heavier and roll harder on dirt and roads.",
+        PaddleText = "Tall paddles that scoop through sand like nothing else, but slip on any firm ground.",
+        BalloonText = "Fat soft tires that float over sand, ash and shallow water. Heavy, and they slip on hard ground.",
+        TracksText = "Track units in place of the wheels: they grip everywhere, but a weak engine can't turn them.";
 
     /// <summary>
     /// Every set of tyres of a type, each with its description.
@@ -165,19 +212,35 @@ static partial class Components
     static IEnumerable<(ComponentDefinition Part, string Text)> Typed(Tread tread, string text) =>
         Running.Where(c => SetOf(c)?.Tread == tread).Select(c => (c, text));
 
-    const string StandardText = "The gearbox a vehicle comes with: a fair pull and a top speed over what its stock engine makes.",
-        LowText = "Low gears: a hard pull from rest and up hills, so a weak engine moves a heavy load, but a low top speed.",
-        OverdriveText = "Tall gears for a high top speed, but a weak pull: it wants a strong engine, and on a weak one the vehicle does not move.";
+    const string StandardText = "Balanced gears: a fair pull from rest and a fair top speed.",
+        LowText = "Low gears: even a weak engine pulls a heavy load uphill, but the top speed is low.",
+        OverdriveText = "Tall gears for speed, with a weak pull: behind a weak engine the vehicle may not move at all.";
 
-    const string ThrustersText = "Tunnel thrusters across the bow and the stern, driven off the engines: the ship moves sideways and turns on the spot. Without them it cannot move sideways.",
-        HighPerformanceThrustersText = "Bigger motors on the same tunnels, driven harder off the engines: half as much push again, so the ship moves sideways and turns on the spot faster.";
+    const string StockScrewText = "An all-round propeller: a fair pull from rest and a fair top speed.",
+        FastScrewText = "Small and steep: a weak pull from rest, but with power to spare the boat goes faster.",
+        TugScrewText = "Big and shallow: a hard pull from rest for heavy loads, but it runs out of push at speed.";
 
-    const string StockTankText = "The fuel tank a vehicle comes with: a plain welded drum.",
+    const string ThrustersText = "Tunnel thrusters at the bow and stern for docking in tight water. They run off the engines.",
+        HighPerformanceThrustersText = "Bigger motors in the same tunnels: a harder push sideways, for more weight.";
+
+    const string StockTankText = "A plain welded drum: the smallest tank, and the lightest.",
         EnlargedTankText = "A longer tank strapped in place: more fuel for some more weight.",
-        LongRangeTankText = "A twin saddle tank for long trips: the most fuel, and the heaviest. Full tanks make a vehicle slower.";
+        LongRangeTankText = "Twin saddle tanks for long trips: the most fuel, and the most weight to haul.";
+
+    const string PlainSpringsText = "Plain springs: light, but with little travel for rough ground.",
+        ShortBladesText = "Short blades: light and easy to keep clear of things, but they lift less.",
+        LongBladesText = "Long blades: they lift more with the same engine, but weigh more and need more room.";
+
+    const string OpenSeatsText = "Seats in the open: light and simple, but raiders can reach whoever sits there.",
+        WalledSeatsText = "Seats behind walls: attackers can't reach whoever rides inside.",
+        CargoText = "Room for cargo: far more than the vehicle holds without it.",
+        BigCargoText = "A great deal of room for cargo: enough to move a whole camp.",
+        MountText = "A gunner's place with a turret mount. The turret itself is fitted separately.",
+        ArmoredMountsText = "Armored gunners' places, each with a turret mount. The turrets are fitted separately.";
 
     /// <summary>
     /// A row of a part's tooltip: <paramref name="label"/> is translated, <paramref name="value"/> shown as given.
+    /// Work a value out of the number the part's <c>Apply</c> uses, don't type it in again.
     /// </summary>
     static ComponentDetail Detail(string label, string value = "", float watts = 0) => new(label, value, watts);
 

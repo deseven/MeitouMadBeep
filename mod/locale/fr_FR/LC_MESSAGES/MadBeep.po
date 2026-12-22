@@ -3,32 +3,32 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: fr_FR\n"
 
-msgid "A big propeller of fine pitch: it pulls hard from rest and the boat turns faster, but its push runs out early, so a fast boat is slower on it."
-msgstr "Une grande hélice à petit pas : elle tire fort à l'arrêt et le bateau tourne plus vite, mais sa poussée s'épuise tôt, donc un bateau rapide est plus lent avec elle."
+msgid "Big and shallow: a hard pull from rest for heavy loads, but it runs out of push at speed."
+msgstr "Grande et à petit pas : elle tire fort à l'arrêt avec de lourdes charges, mais s'essouffle en vitesse."
 
-msgid "A blower driven off the crank that forces more air in: more power, but it is heavy. An engine takes one."
-msgstr "Une soufflante entraînée par le vilebrequin qui force plus d'air : plus de puissance, mais lourde. Un moteur n'en prend qu'une."
+msgid "A blower driven off the crank: more power, but heavy and thirsty. One per engine."
+msgstr "Une soufflante entraînée par le vilebrequin : plus de puissance, mais lourde et gourmande. Une par moteur."
 
-msgid "A smaller propeller of coarse pitch: it pulls less from rest but keeps pushing at speed, so it is faster only with power to spare; the boat turns slower."
-msgstr "Une hélice plus petite à grand pas : elle tire moins à l'arrêt mais pousse encore à vitesse, donc plus rapide seulement avec de la puissance en réserve ; le bateau tourne plus lentement."
+msgid "Small and steep: a weak pull from rest, but with power to spare the boat goes faster."
+msgstr "Petite et à grand pas : elle tire peu à l'arrêt, mais avec de la puissance en réserve le bateau va plus vite."
 
-msgid "A second dynamo run off the engine: it makes as much electricity again as the engine's own. An engine takes several. What they make takes engine power."
-msgstr "Une seconde dynamo entraînée par le moteur : elle produit autant d'électricité que celle du moteur. Un moteur en accepte plusieurs. Ce qu'elles produisent prend de la puissance au moteur."
+msgid "A second dynamo, for more turrets and lamps. Its output costs engine power. An engine takes several."
+msgstr "Une seconde dynamo pour plus de tourelles et de phares. Son courant coûte de la puissance. Un moteur en accepte plusieurs."
 
-msgid "The tires a vehicle comes with: a mild block tread, fair on roads and on loose ground alike."
-msgstr "Les pneus d'origine du véhicule : une sculpture à pavés douce, correcte sur route comme sur sol meuble."
+msgid "A mild block tread: rolls easiest on dirt and roads, but struggles in sand and ash."
+msgstr "Une sculpture à pavés douce : elle roule le mieux sur la terre et la route, mais peine dans le sable et la cendre."
 
-msgid "A plain propeller."
-msgstr "Une hélice ordinaire."
+msgid "An all-round propeller: a fair pull from rest and a fair top speed."
+msgstr "Une hélice polyvalente : une traction correcte à l'arrêt et une vitesse maximale correcte."
 
-msgid "A transfer case and shafts that drive every wheel: a better hold on loose ground and slopes."
-msgstr "Une boîte de transfert et des arbres qui entraînent toutes les roues: meilleure tenue sur sol meuble et en pente."
+msgid "A transfer case and extra shafts: a better pull on loose ground and up slopes, for a little weight."
+msgstr "Une boîte de transfert et des arbres en plus : meilleure traction sur sol meuble et en pente pour peu de poids."
 
-msgid "A turbine for each bank: more power for little weight. An engine takes one."
-msgstr "Une turbine par rangée de cylindres : plus de puissance pour peu de poids. Un moteur n'en prend qu'un."
+msgid "A turbine for each bank: the most power any upgrade gives. One per engine."
+msgstr "Une turbine par rangée de cylindres : aucune autre amélioration ne donne plus de puissance. Un par moteur."
 
-msgid "A turbine in the exhaust that forces more air in: more power for little weight. An engine takes one."
-msgstr "Une turbine dans l'échappement qui force plus d'air : plus de puissance pour peu de poids. Un moteur n'en prend qu'un."
+msgid "A turbine in the exhaust: a lot of power for little weight. One per engine."
+msgstr "Une turbine dans l'échappement : beaucoup de puissance pour peu de poids. Une par moteur."
 
 msgid "AWD kit"
 msgstr "Kit traction intégrale"
@@ -57,8 +57,17 @@ msgstr "Récupération de l'équilibre"
 msgid "Bandstand gunner"
 msgstr "Tireur kiosque"
 
-msgid "Bay"
-msgstr "Baie"
+msgid "Bed"
+msgstr "Benne"
+
+msgid "Front bay"
+msgstr "Baie avant"
+
+msgid "Rear bay"
+msgstr "Baie arrière"
+
+msgid "Carriage"
+msgstr "Caisse"
 
 msgid "Bed front left"
 msgstr "Benne avant gauche"
@@ -72,23 +81,23 @@ msgstr "Benne arrière gauche"
 msgid "Bed rear right"
 msgstr "Benne arrière droite"
 
-msgid "Bench 1 left"
-msgstr "Banc 1 gauche"
+msgid "Bench 1 port"
+msgstr "Banc 1 bâbord"
 
 msgid "Bench 1 middle"
 msgstr "Banc 1 milieu"
 
-msgid "Bench 1 right"
-msgstr "Banc 1 droite"
+msgid "Bench 1 stbd"
+msgstr "Banc 1 tribord"
 
-msgid "Bench 2 left"
-msgstr "Banc 2 gauche"
+msgid "Bench 2 port"
+msgstr "Banc 2 bâbord"
 
 msgid "Bench 2 middle"
 msgstr "Banc 2 milieu"
 
-msgid "Bench 2 right"
-msgstr "Banc 2 droite"
+msgid "Bench 2 stbd"
+msgstr "Banc 2 tribord"
 
 msgid "Bench left"
 msgstr "Banc gauche"
@@ -102,8 +111,8 @@ msgstr "Banc droite"
 msgid "Better grip on all terrain"
 msgstr "Meilleure adhérence sur tout terrain"
 
-msgid "Bolted steel panels over the vital parts: 50% more health, and it takes a harder crash."
-msgstr "Des panneaux d'acier boulonnés sur les parties vitales: 50 % de santé en plus, et il encaisse des chocs plus durs."
+msgid "Bolted steel panels over the vital parts: solid protection, at over twice the weight of scrap."
+msgstr "Des panneaux d'acier boulonnés sur les parties vitales : une protection solide, plus de deux fois plus lourde que la ferraille."
 
 msgid "Boosts"
 msgstr "Suralimentation"
@@ -111,41 +120,59 @@ msgstr "Suralimentation"
 msgid "Bow gunner"
 msgstr "Tireur proue"
 
-msgid "Bridge left"
-msgstr "Passerelle gauche"
+msgid "Bridge port"
+msgstr "Passerelle bâbord"
 
-msgid "Bridge right"
-msgstr "Passerelle droite"
+msgid "Bridge stbd"
+msgstr "Passerelle tribord"
 
 msgid "Cabin 1 left"
 msgstr "Cabine 1 gauche"
 
+msgid "Cabin 1 port"
+msgstr "Cabine 1 bâbord"
+
 msgid "Cabin 1 right"
 msgstr "Cabine 1 droite"
+
+msgid "Cabin 1 stbd"
+msgstr "Cabine 1 tribord"
 
 msgid "Cabin 2 left"
 msgstr "Cabine 2 gauche"
 
+msgid "Cabin 2 port"
+msgstr "Cabine 2 bâbord"
+
 msgid "Cabin 2 right"
 msgstr "Cabine 2 droite"
+
+msgid "Cabin 2 stbd"
+msgstr "Cabine 2 tribord"
 
 msgid "Cabin 3 left"
 msgstr "Cabine 3 gauche"
 
+msgid "Cabin 3 port"
+msgstr "Cabine 3 bâbord"
+
 msgid "Cabin 3 right"
 msgstr "Cabine 3 droite"
 
-msgid "Cabin 4 left"
-msgstr "Cabine 4 gauche"
+msgid "Cabin 3 stbd"
+msgstr "Cabine 3 tribord"
 
-msgid "Cabin 4 right"
-msgstr "Cabine 4 droite"
+msgid "Cabin 4 port"
+msgstr "Cabine 4 bâbord"
 
-msgid "Cabin 5 left"
-msgstr "Cabine 5 gauche"
+msgid "Cabin 4 stbd"
+msgstr "Cabine 4 tribord"
 
-msgid "Cabin 5 right"
-msgstr "Cabine 5 droite"
+msgid "Cabin 5 port"
+msgstr "Cabine 5 bâbord"
+
+msgid "Cabin 5 stbd"
+msgstr "Cabine 5 tribord"
 
 msgid "Captain"
 msgstr "Capitaine"
@@ -189,8 +216,8 @@ msgstr "Bancs de nage du Cod"
 msgid "Cod: components"
 msgstr "Cod : composants"
 
-msgid "Cools what a turbo or a supercharger forces in: each of them gives half again as much. An engine takes one."
-msgstr "Refroidit ce que force un turbo ou un compresseur : chacun donne moitié plus. Un moteur n'en prend qu'un."
+msgid "Cools the air a turbo or supercharger forces in; no use without either. One per engine."
+msgstr "Refroidit l'air que force un turbo ou un compresseur ; inutile sans l'un des deux. Un par moteur."
 
 msgid "Coxswain"
 msgstr "Chef de nage"
@@ -198,11 +225,11 @@ msgstr "Chef de nage"
 msgid "Crash tolerance"
 msgstr "Résistance aux chocs"
 
-msgid "Cylinders bored out with bigger pistons: more power and a lighter block, but the vehicle has less health. An engine takes one."
-msgstr "Cylindres réalésés avec des pistons plus gros : plus de puissance et un bloc plus léger, mais le véhicule a moins de santé. Un moteur n'en prend qu'un."
+msgid "Bigger pistons in bored-out cylinders: stronger and lighter, but easier to wreck. One per engine."
+msgstr "Des pistons plus gros dans des cylindres réalésés : plus fort et plus léger, mais plus vite détruit. Un par moteur."
 
-msgid "Deep lugs: far better on sand and ash, worse on roads, slower and turning wider."
-msgstr "Crampons profonds: bien meilleur sur le sable et la cendre, moins bon sur route, plus lent et virages plus larges."
+msgid "Deep lugs that bite into sand and ash. They are heavier and roll harder on dirt and roads."
+msgstr "Des crampons profonds qui mordent le sable et la cendre. Ils sont plus lourds et roulent moins bien sur terre et route."
 
 msgid "Dogfish"
 msgstr ""
@@ -270,8 +297,8 @@ msgstr "Moteurs : légers"
 msgid "Engines: medium"
 msgstr "Moteurs : moyens"
 
-msgid "Fat low-pressure tires that ride over shallow water, ash and soft sand, but are slow and sluggish on hard ground."
-msgstr "De gros pneus basse pression qui passent sur l'eau peu profonde, la cendre et le sable mou, mais sont lents et mous sur sol dur."
+msgid "Fat soft tires that float over sand, ash and shallow water. Heavy, and they slip on hard ground."
+msgstr "De gros pneus mous qui flottent sur le sable, la cendre et l'eau peu profonde. Lourds, ils glissent sur sol dur."
 
 msgid "Firefly"
 msgstr ""
@@ -516,6 +543,9 @@ msgstr "Grande hélice de remorqueur"
 msgid "Left gunner"
 msgstr "Tireur gauche"
 
+msgid "Port gunner"
+msgstr "Tireur bâbord"
+
 msgid "Left side"
 msgstr "Côté gauche"
 
@@ -561,17 +591,17 @@ msgstr "Turbo léger"
 msgid "Lookout"
 msgstr "Vigie"
 
-msgid "Longer travel for rough ground: the vehicle rides higher and keeps its wheels down."
-msgstr "Plus de débattement pour le terrain accidenté: le véhicule est plus haut et garde ses roues au sol."
+msgid "Longer springs that keep the wheels on rough ground. The vehicle rides higher on them."
+msgstr "Des ressorts plus longs qui gardent les roues au sol en terrain accidenté. Le véhicule est plus haut."
 
-msgid "Lookout left"
-msgstr "Vigie gauche"
+msgid "Lookout port"
+msgstr "Vigie bâbord"
 
-msgid "Lookout right"
-msgstr "Vigie droite"
+msgid "Lookout stbd"
+msgstr "Vigie tribord"
 
-msgid "Low gears: a hard pull from rest and up hills, so a weak engine moves a heavy load, but a low top speed."
-msgstr "Rapports courts : forte traction au démarrage et en côte, si bien qu'un moteur faible déplace une lourde charge, mais la vitesse maximale est basse."
+msgid "Low gears: even a weak engine pulls a heavy load uphill, but the top speed is low."
+msgstr "Rapports courts : même un moteur faible tire une lourde charge en côte, mais la vitesse maximale est basse."
 
 msgid "Lower stance, longer stride"
 msgstr "Posture plus basse, foulée plus longue"
@@ -720,8 +750,8 @@ msgstr "Arrière gauche"
 msgid "Rear right"
 msgstr "Arrière droite"
 
-msgid "Reworked injection or carburettors that meter the fuel better: more power for nothing. An engine takes one."
-msgstr "Injection ou carburateurs retravaillés qui dosent mieux le carburant : plus de puissance pour rien. Un moteur n'en prend qu'une."
+msgid "Reworked jets that meter the fuel better: more power at no extra weight. One per engine."
+msgstr "Des gicleurs retravaillés qui dosent mieux le carburant : plus de puissance sans poids en plus. Un par moteur."
 
 msgid "Rickshaw"
 msgstr ""
@@ -743,6 +773,9 @@ msgstr "Passagers à l'abri"
 
 msgid "Right gunner"
 msgstr "Tireur droite"
+
+msgid "Stbd gunner"
+msgstr "Tireur tribord"
 
 msgid "Right side"
 msgstr "Côté droit"
@@ -804,14 +837,17 @@ msgstr "Rangée 5 gauche"
 msgid "Row 5 right"
 msgstr "Rangée 5 droite"
 
-msgid "Salvaged plates welded over the worst gaps: 20% more health."
-msgstr "Des plaques de récupération soudées sur les pires brèches: 20 % de santé en plus."
+msgid "Salvaged plates welded over the worst gaps: a little protection for little weight."
+msgstr "Des plaques de récupération soudées sur les pires brèches : un peu de protection pour peu de poids."
 
 msgid "Scrap plates kit"
 msgstr "Kit de plaques de ferraille"
 
-msgid "Second engine"
-msgstr "Second moteur"
+msgid "Left engine"
+msgstr "Moteur gauche"
+
+msgid "Right engine"
+msgstr "Moteur droit"
 
 msgid "Fwd port engine"
 msgstr "Moteur av. Bd"
@@ -837,8 +873,14 @@ msgstr "Moteur bâbord"
 msgid "Stbd engine"
 msgstr "Moteur tribord"
 
-msgid "Side"
-msgstr "Côté"
+msgid "Sidecar"
+msgstr "Side-car"
+
+msgid "Left shoulder"
+msgstr "Épaule gauche"
+
+msgid "Right shoulder"
+msgstr "Épaule droite"
 
 msgid "Signalman"
 msgstr "Signaleur"
@@ -888,29 +930,29 @@ msgstr "Suspension d'origine"
 msgid "Suspension"
 msgstr ""
 
-msgid "Tail"
-msgstr "Queue"
+msgid "Steering"
+msgstr "Direction"
 
-msgid "Tall gears for a high top speed, but a weak pull: it wants a strong engine, and on a weak one the vehicle does not move."
-msgstr "Rapports longs pour une vitesse maximale élevée, mais une faible traction : il lui faut un moteur puissant, avec un faible le véhicule ne bouge pas."
+msgid "Tall gears for speed, with a weak pull: behind a weak engine the vehicle may not move at all."
+msgstr "Rapports longs pour la vitesse, avec une faible traction : avec un moteur faible, le véhicule peut ne pas bouger du tout."
 
-msgid "Tall paddles that scoop through sand like nothing else, but slip on hard floors."
-msgstr "De hautes palettes qui avancent dans le sable comme rien d'autre, mais patinent sur sol dur."
+msgid "Tall paddles that scoop through sand like nothing else, but slip on any firm ground."
+msgstr "De hautes palettes qui avancent dans le sable comme rien d'autre, mais patinent sur tout sol ferme."
 
 msgid "The engine already has one of these."
 msgstr "Le moteur en a déjà un."
 
-msgid "The gearbox a vehicle comes with: a fair pull and a top speed over what its stock engine makes."
-msgstr "La boîte d'origine du véhicule : une traction correcte et une vitesse maximale au-delà de ce que donne son moteur d'origine."
+msgid "Balanced gears: a fair pull from rest and a fair top speed."
+msgstr "Rapports équilibrés : une traction correcte au démarrage et une vitesse maximale correcte."
 
-msgid "The longest travel and the highest ride, for the roughest ground. Only the bigger vehicles take it."
-msgstr "Le plus grand débattement et la plus haute garde au sol, pour le terrain le plus accidenté. Seuls les gros véhicules l'acceptent."
+msgid "The longest springs and the highest ride, for the roughest ground. The heaviest too."
+msgstr "Les ressorts les plus longs et la plus haute garde au sol, pour le pire terrain. Les plus lourds aussi."
 
-msgid "The suspension a vehicle comes with."
-msgstr "La suspension d'origine du véhicule."
+msgid "Plain springs: light, but with little travel for rough ground."
+msgstr "De simples ressorts : légers, mais avec peu de débattement pour le terrain accidenté."
 
-msgid "Thick slabs over nearly everything: twice the health, and it takes a much harder crash. Only vehicles built for it carry it."
-msgstr "D'épaisses plaques sur presque tout: deux fois plus de santé, et il encaisse des chocs bien plus durs. Seuls les véhicules conçus pour le portent."
+msgid "Thick slabs over nearly everything: the best protection there is, and a great deal of weight."
+msgstr "D'épaisses plaques sur presque tout : la meilleure protection qui soit, et énormément de poids."
 
 msgid "This part is not compatible with this vehicle."
 msgstr "Cette pièce n'est pas compatible avec ce véhicule."
@@ -924,8 +966,8 @@ msgstr "Banc de nage gauche"
 msgid "Thwart right"
 msgstr "Banc de nage droite"
 
-msgid "Track units in place of the wheels: they hold on any ground, but they are slow, hard to turn and take part of the engine's power."
-msgstr "Des chenilles à la place des roues: elles tiennent sur tout terrain, mais sont lentes, tournent mal et prennent une part de la puissance du moteur."
+msgid "Track units in place of the wheels: they grip everywhere, but a weak engine can't turn them."
+msgstr "Des chenilles à la place des roues : elles accrochent partout, mais un moteur faible ne peut pas les entraîner."
 
 msgid "Turning"
 msgstr "Virage"
@@ -1038,14 +1080,38 @@ msgstr "Tourelle à harpons à double canon"
 msgid "Multi-barrel harpoon turret"
 msgstr "Tourelle à harpons multicanon"
 
-msgid "Turret mount 1"
-msgstr "Affût de tourelle 1"
+msgid "Turret mount"
+msgstr "Affût de tourelle"
 
-msgid "Turret mount 2"
-msgstr "Affût de tourelle 2"
+msgid "Left mount"
+msgstr "Affût gauche"
 
-msgid "Turret mount 3"
-msgstr "Affût de tourelle 3"
+msgid "Right mount"
+msgstr "Affût droit"
+
+msgid "Front mount"
+msgstr "Affût avant"
+
+msgid "Middle mount"
+msgstr "Affût central"
+
+msgid "Rear mount"
+msgstr "Affût arrière"
+
+msgid "Port mount"
+msgstr "Affût bâbord"
+
+msgid "Stbd mount"
+msgstr "Affût tribord"
+
+msgid "Stern mount"
+msgstr "Affût poupe"
+
+msgid "Bandstand mount"
+msgstr "Affût kiosque"
+
+msgid "Bow mount"
+msgstr "Affût proue"
 
 msgid "Weapons"
 msgstr "Armes"
@@ -1056,23 +1122,23 @@ msgstr "Munitions"
 msgid "Generator output"
 msgstr "Production du générateur"
 
-msgid "A heavy crossbow on a swivel. It needs no electricity."
-msgstr "Une lourde arbalète sur pivot. Elle n'a pas besoin d'électricité."
+msgid "A heavy crossbow on a swivel: short reach and slow to reload, but it needs no electricity."
+msgstr "Une lourde arbalète sur pivot : courte portée et lente à recharger, mais elle n'a pas besoin d'électricité."
 
-msgid "A stronger crossbow on a swivel that shoots farther. It needs no electricity."
-msgstr "Une arbalète plus puissante sur pivot, qui tire plus loin. Elle n'a pas besoin d'électricité."
+msgid "A stronger crossbow that shoots farther and reloads faster. It needs no electricity."
+msgstr "Une arbalète plus puissante, qui tire plus loin et se recharge plus vite. Elle n'a pas besoin d'électricité."
 
-msgid "A harpoon gun, easy to handle and quick to reload. It needs electricity."
-msgstr "Un canon à harpons, facile à manier et rapide à recharger. Il a besoin d'électricité."
+msgid "An accurate harpoon gun with a long reach, quick to reload."
+msgstr "Un canon à harpons précis et à longue portée, rapide à recharger."
 
-msgid "A harpoon gun with more power. It needs more electricity."
-msgstr "Un canon à harpons plus puissant. Il a besoin de plus d'électricité."
+msgid "The same harpoon gun with a harder hit, for more electricity."
+msgstr "Le même canon à harpons, qui frappe plus fort pour plus d'électricité."
 
-msgid "Two barrels for two shots, each a little weaker. It needs electricity."
-msgstr "Deux canons pour deux tirs, chacun un peu plus faible. Elle a besoin d'électricité."
+msgid "Two shots before each reload, but a much shorter reach than the single harpoon guns."
+msgstr "Deux tirs avant chaque rechargement, mais une portée bien plus courte que les canons à un seul harpon."
 
-msgid "Six barrels fired one after another, at a shorter range. It needs a lot of electricity."
-msgstr "Six canons tirés l'un après l'autre, à plus courte portée. Elle a besoin de beaucoup d'électricité."
+msgid "Six weak shots before a long reload, wild and at short range: for crowds up close."
+msgstr "Six tirs faibles avant un long rechargement, imprécis et à courte portée : pour les foules de près."
 
 msgid "Light fuel tank"
 msgstr "Réservoir de carburant léger"
@@ -1104,8 +1170,17 @@ msgstr "Réservoir longue distance lourd"
 msgid "Fuel tank"
 msgstr "Réservoir de carburant"
 
-msgid "Fuel tank 2"
-msgstr "Réservoir de carburant 2"
+msgid "Left tank"
+msgstr "Réservoir gauche"
+
+msgid "Right tank"
+msgstr "Réservoir droit"
+
+msgid "Port tank"
+msgstr "Réservoir bâbord"
+
+msgid "Stbd tank"
+msgstr "Réservoir tribord"
 
 msgid "Forward port"
 msgstr "Av. bâbord"
@@ -1164,23 +1239,23 @@ msgstr "Citerne du Mule"
 msgid "Fuel consumption"
 msgstr "Consommation de carburant"
 
-msgid "The fuel tank a vehicle comes with: a plain welded drum."
-msgstr "Le réservoir d'origine d'un véhicule : un simple fût soudé."
+msgid "A plain welded drum: the smallest tank, and the lightest."
+msgstr "Un simple fût soudé : le plus petit réservoir, et le plus léger."
 
 msgid "A longer tank strapped in place: more fuel for some more weight."
 msgstr "Un réservoir plus long sanglé en place : plus de carburant pour un peu plus de poids."
 
-msgid "A twin saddle tank for long trips: the most fuel, and the heaviest. Full tanks make a vehicle slower."
-msgstr "Un double réservoir en selle pour les longs trajets : le plus de carburant, et le plus lourd. Des réservoirs pleins ralentissent un véhicule."
+msgid "Twin saddle tanks for long trips: the most fuel, and the most weight to haul."
+msgstr "Deux réservoirs en selle pour les longs trajets : le plus de carburant, et le plus de poids à traîner."
 
-msgid "Injection set up to waste nothing: the same power on less fuel. An engine takes one."
-msgstr "Une injection réglée pour ne rien gaspiller : la même puissance avec moins de carburant. Un moteur en prend une."
+msgid "Injection set up to waste nothing: the same power on less fuel. One per engine."
+msgstr "Une injection réglée pour ne rien gaspiller : la même puissance avec moins de carburant. Une par moteur."
 
-msgid "Jets and timing set for a lean mixture: much less fuel, a little less power. An engine takes one."
-msgstr "Gicleurs et avance réglés pour un mélange pauvre : beaucoup moins de carburant, un peu moins de puissance. Un moteur en prend un."
+msgid "Jets and timing set for a lean mixture: much less fuel, a little less power. One per engine."
+msgstr "Gicleurs et avance réglés pour un mélange pauvre : beaucoup moins de carburant, un peu moins de puissance. Un par moteur."
 
-msgid "A tank on the bed that carries 4,000 l of fuel: workers draw from it to refuel other vehicles and pour spare fuel back into it."
-msgstr "Une citerne sur le plateau qui transporte 4 000 l de carburant : les ouvriers y puisent pour ravitailler d'autres véhicules et y reversent le carburant en trop."
+msgid "A fuel truck's tank: workers refuel other vehicles from it. The Mule's own engine doesn't use it."
+msgstr "La citerne d'un camion-citerne : les ouvriers y ravitaillent d'autres véhicules. Le moteur du Mule ne s'en sert pas."
 
 msgid "Inner gun"
 msgstr "Arme intérieure"
@@ -1191,20 +1266,20 @@ msgstr "Arme extérieure"
 msgid "Heavy machine gun"
 msgstr "Mitrailleuse lourde"
 
-msgid "A heavy machine gun: two shots a second for as long as it has rounds, never stopping to reload. Each shot uses a 12.7mm round, a can's before a crate's. It needs no electricity."
-msgstr "Une mitrailleuse lourde: deux tirs par seconde tant qu'elle a des munitions, sans jamais s'arrêter pour recharger. Chaque tir consomme une cartouche de 12,7 mm, d'abord celles des boîtes, puis celles des caisses. Elle n'a pas besoin d'électricité."
+msgid "Steady long-range fire that wounds through the best armor. No reloading and no electricity."
+msgstr "Un tir soutenu à longue portée qui blesse à travers la meilleure armure. Ni rechargement ni électricité."
 
 msgid "Ammo can [12.7mm]"
 msgstr "Boîte de munitions [12,7mm]"
 
-msgid "A steel can of 100 heavy machine gun cartridges on a belt, scavenged and hand-loaded. Kept in a vehicle's ammo store, its machine guns use one a shot."
-msgstr "Une boîte en acier de 100 cartouches de mitrailleuse lourde en bande, récupérées et rechargées à la main. Rangée dans la soute à munitions d'un véhicule, ses mitrailleuses en consomment une par tir."
+msgid "Belted rounds for heavy machine guns. Keep them in the vehicle's ammo store or on the gunner."
+msgstr "Cartouches en bande pour mitrailleuses lourdes. À garder dans la soute à munitions du véhicule ou sur le tireur."
 
 msgid "Ammo crate [12.7mm]"
 msgstr "Caisse de munitions [12,7mm]"
 
-msgid "A wooden crate of 1000 heavy machine gun cartridges, scavenged and hand-loaded: ten cans' worth, too heavy to carry far. Kept in a vehicle's ammo store, its machine guns use one a shot."
-msgstr "Une caisse en bois de 1000 cartouches de mitrailleuse lourde, récupérées et rechargées à la main: autant que dix boîtes, trop lourde pour être portée loin. Rangée dans la soute à munitions d'un véhicule, ses mitrailleuses en consomment une par tir."
+msgid "Rounds for heavy machine guns, ten cans' worth. Too heavy to carry far: load it into the ammo store."
+msgstr "Cartouches pour mitrailleuses lourdes, autant que dix boîtes. Trop lourde pour être portée loin : à charger dans la soute à munitions."
 
 msgid "A turret needs a mount of its own: only a gun fits on the arm."
 msgstr "Une tourelle a besoin de son propre affût: seule une arme à feu tient sur le bras."
@@ -1212,26 +1287,23 @@ msgstr "Une tourelle a besoin de son propre affût: seule une arme à feu tient 
 msgid "Gatling gun"
 msgstr "Mitrailleuse Gatling"
 
-msgid "A Gatling gun: six barrels an electric drive spins, twenty shots a second once they are up to speed, which takes a moment. Its rifle rounds go through little armor and spray wide: poor against one man, murderous against a crowd. Each shot uses a 7.62mm round. It needs electricity."
-msgstr "Une mitrailleuse Gatling: six canons qu'un moteur électrique fait tourner, vingt tirs par seconde une fois lancés, ce qui prend un instant. Ses cartouches de fusil percent peu d'armure et s'éparpillent beaucoup: faible contre un homme seul, dévastatrice contre une foule. Chaque tir consomme une cartouche de 7,62 mm. Elle a besoin d'électricité."
+msgid "Twenty shots a second, sprayed wide: murder on a crowd, poor against armor or a lone target."
+msgstr "Vingt tirs par seconde, très dispersés : dévastatrice contre une foule, faible contre l'armure ou une cible isolée."
 
 msgid "Ammo can [7.62mm]"
 msgstr "Boîte de munitions [7,62mm]"
 
-msgid "A steel can of 500 rifle cartridges linked into a belt, scavenged and hand-loaded. Kept in a vehicle's ammo store, its Gatling guns use one a shot: a can lasts one of them 25 seconds of fire."
-msgstr "Une boîte en acier de 500 cartouches de fusil en bande à maillons, récupérées et rechargées à la main. Rangée dans la soute à munitions d'un véhicule, ses mitrailleuses Gatling en consomment une par tir: une boîte dure 25 secondes de feu à l'une d'elles."
+msgid "Belted rounds for Gatling guns, 25 seconds of fire. Keep them in the ammo store or on the gunner."
+msgstr "Cartouches en bande pour mitrailleuses Gatling, 25 secondes de feu. À garder dans la soute à munitions ou sur le tireur."
 
 msgid "Ammo crate [7.62mm]"
 msgstr "Caisse de munitions [7,62mm]"
 
-msgid "A wooden crate of 3000 rifle cartridges in linked belts, scavenged and hand-loaded: six cans' worth, too heavy to carry far. Kept in a vehicle's ammo store, its Gatling guns use one a shot."
-msgstr "Une caisse en bois de 3000 cartouches de fusil en bandes à maillons, récupérées et rechargées à la main: autant que six boîtes, trop lourde pour être portée loin. Rangée dans la soute à munitions d'un véhicule, ses mitrailleuses Gatling en consomment une par tir."
+msgid "Rounds for Gatling guns, six cans' worth. Too heavy to carry far: load it into the ammo store."
+msgstr "Cartouches pour mitrailleuses Gatling, autant que six boîtes. Trop lourde pour être portée loin : à charger dans la soute à munitions."
 
 msgid "MWP1 rocket launcher"
 msgstr "Lance-roquettes de l'MWP1"
-
-msgid "A turntable on the back with a box of twenty rocket tubes, worked by the pilot: it lobs its rockets into crowds 30 to 150 m off, all twenty in a ripple, and only at six enemies or more with no friends near them. Then it reloads a tube every 2 seconds from the 80mm rockets in the vehicle's ammo store. It needs a little electricity."
-msgstr "Une tourelle tournante sur le dos avec un bloc de vingt tubes lance-roquettes, servie par le pilote: elle envoie ses roquettes en cloche sur des foules entre 30 et 150 m, les vingt d'affilée, et seulement sur six ennemis ou plus sans alliés à côté. Elle recharge ensuite un tube toutes les 2 secondes avec les roquettes de 80 mm de la soute à munitions du véhicule. Elle a besoin d'un peu d'électricité."
 
 msgid "Rocket launcher"
 msgstr "Lance-roquettes"
@@ -1239,8 +1311,8 @@ msgstr "Lance-roquettes"
 msgid "Rocket crate [80mm]"
 msgstr "Caisse de roquettes [80mm]"
 
-msgid "A long wooden crate of ten short-range 80mm rockets in racks, scavenged and refilled by hand: too heavy to carry far. Kept in a vehicle's ammo store, its rocket launcher loads one a tube."
-msgstr "Une longue caisse en bois de dix roquettes de 80 mm à courte portée sur leurs supports, récupérées et rechargées à la main: trop lourde pour être portée loin. Rangée dans la soute à munitions d'un véhicule, son lance-roquettes en charge une par tube."
+msgid "Rockets for a rocket launcher, half a load. Too heavy to carry far: load it into the ammo store."
+msgstr "Roquettes pour un lance-roquettes, une demi-charge. Trop lourde pour être portée loin : à charger dans la soute à munitions."
 
 msgid "Medium side thrusters"
 msgstr "Propulseurs transversaux moyens"
@@ -1254,8 +1326,8 @@ msgstr "Propulseurs"
 msgid "Moves sideways"
 msgstr "Se déplace latéralement"
 
-msgid "Tunnel thrusters across the bow and the stern, driven off the engines: the ship moves sideways and turns on the spot. Without them it cannot move sideways."
-msgstr "Propulseurs en tunnel à travers la proue et la poupe, entraînés par les moteurs : le navire se déplace latéralement et tourne sur place. Sans eux, il ne peut pas se déplacer latéralement."
+msgid "Tunnel thrusters at the bow and stern for docking in tight water. They run off the engines."
+msgstr "Des propulseurs en tunnel à la proue et à la poupe pour accoster à l'étroit. Les moteurs les entraînent."
 
 msgid "High-performance medium side thrusters"
 msgstr "Propulseurs transversaux moyens haute performance"
@@ -1266,5 +1338,146 @@ msgstr "Grands propulseurs transversaux haute performance"
 msgid "Share of engine power"
 msgstr "Part de la puissance moteur"
 
-msgid "Bigger motors on the same tunnels, driven harder off the engines: half as much push again, so the ship moves sideways and turns on the spot faster."
-msgstr "Des moteurs plus gros dans les mêmes tunnels, entraînés plus fort par les moteurs : moitié plus de poussée, le navire se déplace latéralement et tourne sur place plus vite."
+msgid "Bigger motors in the same tunnels: a harder push sideways, for more weight."
+msgstr "Des moteurs plus gros dans les mêmes tunnels : plus de poussée latérale pour plus de poids."
+
+msgid "A moped's motor: the lightest and weakest engine there is. Enough for a scout buggy."
+msgstr "Un moteur de cyclomoteur : le plus léger et le plus faible de tous. Assez pour un buggy éclaireur."
+
+msgid "A motorcycle's two-stroke: light and lively, but it drinks more than a four-stroke of its size."
+msgstr "Un deux-temps de moto : léger et nerveux, mais plus gourmand qu'un quatre-temps de sa taille."
+
+msgid "An old motorcycle's flat twin: little power, but it is light and easy on fuel."
+msgstr "Le flat-twin d'une vieille moto : peu de puissance, mais léger et sobre."
+
+msgid "A work boat's one-cylinder diesel: heavy for its power, but no engine burns less."
+msgstr "Le diesel monocylindre d'un bateau de travail : lourd pour sa puissance, mais aucun ne consomme moins."
+
+msgid "A small car's engine: about twice a twin's power, for about twice the weight."
+msgstr "Un moteur de petite voiture : environ deux fois la puissance d'un bicylindre, pour deux fois son poids."
+
+msgid "A light aircraft's engine: over twice the small car's power, and lighter too."
+msgstr "Un moteur d'avion léger : plus de deux fois la puissance de celui de la petite voiture, et plus léger."
+
+msgid "A bigger light aircraft's engine: the strongest that fits a light bay."
+msgstr "Le moteur d'un avion léger plus gros : le plus puissant qui tienne dans un petit compartiment."
+
+msgid "A pickup's gasoline engine: the weakest of the medium ones, but the lightest and cheapest."
+msgstr "Le moteur à essence d'un pick-up : le plus faible des moyens, mais le plus léger et le moins cher."
+
+msgid "A truck's gasoline engine: strong for its weight, loud and thirsty."
+msgstr "Le moteur à essence d'un camion : puissant pour son poids, bruyant et gourmand."
+
+msgid "The strongest gasoline engine for a medium bay, and the thirstiest."
+msgstr "Le moteur à essence le plus puissant pour un compartiment moyen, et le plus gourmand."
+
+msgid "A truck's diesel: stronger than the gasoline V6 and easier on fuel, but twice as heavy."
+msgstr "Un diesel de camion : plus puissant et plus sobre que le V6 à essence, mais deux fois plus lourd."
+
+msgid "A big truck's diesel: nearly the gasoline V10's power on far less fuel, but a lot heavier."
+msgstr "Le diesel d'un gros camion : presque la puissance du V10 à essence pour bien moins de carburant, mais bien plus lourd."
+
+msgid "A landing craft's diesel: the most power a medium bay takes, and the most weight."
+msgstr "Le diesel d'une barge de débarquement : le plus de puissance pour un compartiment moyen, et le plus de poids."
+
+msgid "A fighter plane's engine: the most power for its weight there is, and a huge thirst."
+msgstr "Le moteur d'un avion de chasse : le meilleur rapport puissance-poids qui soit, et une soif énorme."
+
+msgid "A bomber's engine: nearly a third more power than the V12, and as much more weight and thirst."
+msgstr "Le moteur d'un bombardier : près d'un tiers de puissance en plus que le V12, et autant de poids et de soif en plus."
+
+msgid "The biggest aircraft engine: only the V20 diesel is stronger, and nothing burns more fuel."
+msgstr "Le plus gros moteur d'avion : seul le V20 diesel est plus puissant, et aucun ne consomme plus."
+
+msgid "A tank's diesel: a little stronger than the gasoline V12 on far less fuel, but over twice the weight."
+msgstr "Un diesel de char : un peu plus puissant que le V12 à essence pour bien moins de carburant, mais plus de deux fois plus lourd."
+
+msgid "A locomotive's diesel: great power on modest fuel, for vehicles that can carry two tons of engine."
+msgstr "Un diesel de locomotive : une grande puissance pour une soif modeste, si le véhicule porte deux tonnes de moteur."
+
+msgid "A ship's diesel: the strongest engine there is, and the heaviest."
+msgstr "Un diesel de navire : le moteur le plus puissant qui soit, et le plus lourd."
+
+msgid "Seats in the open: light and simple, but raiders can reach whoever sits there."
+msgstr "Des sièges à l'air libre : légers et simples, mais les pillards peuvent atteindre ceux qui s'y assoient."
+
+msgid "Seats behind walls: attackers can't reach whoever rides inside."
+msgstr "Des sièges derrière des parois : les attaquants ne peuvent pas atteindre ceux qui voyagent dedans."
+
+msgid "Room for cargo: far more than the vehicle holds without it."
+msgstr "De la place pour le fret : bien plus que le véhicule n'en contient sans cela."
+
+msgid "A great deal of room for cargo: enough to move a whole camp."
+msgstr "Énormément de place pour le fret : de quoi déménager un camp entier."
+
+msgid "A gunner's place with a turret mount. The turret itself is fitted separately."
+msgstr "Un poste de tireur avec un affût de tourelle. La tourelle elle-même s'installe à part."
+
+msgid "Armored gunners' places, each with a turret mount. The turrets are fitted separately."
+msgstr "Des postes de tireur blindés, chacun avec un affût de tourelle. Les tourelles s'installent à part."
+
+msgid "Two armored gunners' places with turret mounts, and an open bench. The turrets are fitted separately."
+msgstr "Deux postes de tireur blindés avec affûts de tourelle, et un banc découvert. Les tourelles s'installent à part."
+
+msgid "A passenger's tub on a third wheel: the motorcycle no longer has to balance."
+msgstr "Une caisse pour un passager sur une troisième roue : la moto n'a plus à tenir en équilibre."
+
+msgid "An armored tub on a third wheel, with a turret mount for a gunner. The turret is fitted separately."
+msgstr "Une caisse blindée sur une troisième roue, avec un affût de tourelle pour un tireur. La tourelle s'installe à part."
+
+msgid "A cargo box on a third wheel: the motorcycle no longer has to balance."
+msgstr "Une caisse de fret sur une troisième roue : la moto n'a plus à tenir en équilibre."
+
+msgid "A seat for one passenger, pulled along by the others."
+msgstr "Un siège pour un passager, tiré par les autres."
+
+msgid "A box for cargo in place of the passenger's seat."
+msgstr "Une caisse pour le fret à la place du siège passager."
+
+msgid "A cargo box for a shoulder or the back, in place of a weapon."
+msgstr "Une caisse de fret pour une épaule ou le dos, à la place d'une arme."
+
+msgid "An arm for a shoulder that holds two guns and is aimed by the pilot. The guns are fitted separately."
+msgstr "Un bras d'épaule qui porte deux canons et que pointe le pilote. Les canons s'installent à part."
+
+msgid "A roof and a back wall that keep attackers away from the driver."
+msgstr "Un toit et une paroi arrière qui gardent les attaquants loin du conducteur."
+
+msgid "Extra gas along the bag: it lifts more, but flies and turns slower."
+msgstr "Du gaz en plus le long de l'enveloppe : plus de portance, mais un vol et des virages plus lents."
+
+msgid "Fins and a bigger steering propeller: the airship turns much faster."
+msgstr "Des ailerons et une plus grande hélice de direction : le dirigeable tourne bien plus vite."
+
+msgid "Short blades: light and easy to keep clear of things, but they lift less."
+msgstr "Des pales courtes : légères et faciles à garder loin des obstacles, mais elles portent moins."
+
+msgid "Long blades: they lift more with the same engine, but weigh more and need more room."
+msgstr "Des pales longues : elles portent plus avec le même moteur, mais pèsent plus et demandent plus de place."
+
+msgid "Tracks behind steered front wheels: lighter and faster than the full track."
+msgstr "Des chenilles derrière des roues avant directrices : plus légères et plus rapides que la chenille intégrale."
+
+msgid "Tracks from end to end: the best grip and climb, but heavier and slower than the half-track."
+msgstr "Des chenilles d'un bout à l'autre : la meilleure adhérence et la meilleure montée, mais plus lourd et plus lent que les semi-chenilles."
+
+msgid "Longer forks that keep the wheels on rough ground."
+msgstr "Des fourches plus longues qui gardent les roues au sol en terrain accidenté."
+
+msgid "The longest forks and the softest springs, for the roughest ground."
+msgstr "Les fourches les plus longues et les ressorts les plus souples, pour les pires terrains."
+
+msgid "Plain legs: steady under blows, but slow."
+msgstr "Des jambes simples : stables sous les coups, mais lentes."
+
+msgid "Legs that bend back like a bird's: faster than the plain ones, but easier to knock over."
+msgstr "Des jambes pliées vers l'arrière comme celles d'un oiseau : plus rapides que les simples, mais plus faciles à renverser."
+
+msgid "Six splayed legs: the hardest to knock over and the best on slopes, but the slowest."
+msgstr "Six pattes écartées : les plus dures à renverser et les meilleures en pente, mais les plus lentes."
+
+msgid "Four legs: the fastest set, and steadier than two on slopes and under blows, for more weight."
+msgstr "Quatre pattes : le jeu le plus rapide, plus stable que deux en pente et sous les coups, mais plus lourd."
+
+msgid "Lobs twenty rockets into a crowd of six or more 30 to 150 m off, if no friends are near."
+msgstr "Envoie vingt roquettes en cloche sur une foule d'au moins six, entre 30 et 150 m, sans alliés à côté."

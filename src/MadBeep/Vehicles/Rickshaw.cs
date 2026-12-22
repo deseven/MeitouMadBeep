@@ -21,7 +21,7 @@ public sealed partial class MadBeepMod
         const float ground = -8, radius = 5.5f, wheelX = 7.4f, axleZ = -18, lane = 3.1f, floor = -1.6f;
         const float travel = 1.5f, drop = travel * 0.6f;
         float[] rows = [19, 7];
-        string[] pullNames = ["Pull: front left", "Pull: front right", "Pull: back left", "Pull: back right"];
+        string[] pullNames = ["Pull: front right", "Pull: front left", "Pull: back right", "Pull: back left"];
         var big = new WheelDefinition(new Vector3(wheelX, ground + radius + drop, axleZ), radius)
         {
             Travel = travel, Frequency = 3, Damping = 0.5f, Driven = true, Mesh = "madbeep_rickshaw_wheel.mesh",
@@ -67,7 +67,7 @@ public sealed partial class MadBeepMod
             [
                 new SlotDefinition("carriage")
                 {
-                    Name = "Bay", Kind = Components.Carriage, Width = 8, Height = 8, Stock = Components.PassengerSeat,
+                    Name = "Carriage", Kind = Components.Carriage, Width = 8, Height = 8, Stock = Components.PassengerSeat,
                     Point = OnTop("rickshaw", 0, -18), Box = Beside("rickshaw", 1, -18),
                     Adapt = Fitted(
                         (Components.PassengerSeat, [new("madbeep_rickshaw_seat.mesh")],
