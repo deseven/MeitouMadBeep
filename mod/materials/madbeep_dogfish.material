@@ -180,6 +180,25 @@ material MadBeepDogfishRed
     }
 }
 
+material MadBeepDogfishHole
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture basicGate.dds
+            }
+            texture_unit normal
+            {
+                texture basicGate_n.dds
+            }
+        }
+    }
+}
+
 material MadBeepDogfishPost
 {
     technique

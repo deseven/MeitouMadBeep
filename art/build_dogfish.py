@@ -27,7 +27,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from blendkit import (OUT_DIR, PICTURE, PREVIEW, bake_vertex_ao, box, cylinder, export_tiled, hull, join, picture, reset, torus, tube,
                       write_tiled_materials)
 from boatkit import (Hull, bench, crate, ease, export_part, fender, fitted_screw, headlamp, house, lantern, materials, rails, render, render_helm,
-                     render_setup, show_tints, sidelight, stool, taken, turret_tub, views, white_light)
+                     render_setup, show_tints, sidelight, stool, taken, tunnel_port, turret_tub, views, white_light)
 import anchorkit  # noqa: E402
 import armourkit as ak  # noqa: E402
 
@@ -66,6 +66,9 @@ SCREW, SCREW_RADIUS, RUDDER = (0.0, -9.4, -101.0), 3.6, (0.0, -3.6, -104.6)
 ANCHOR_Z, ANCHOR_Y, ANCHOR_SCALE = 99.0, 17.6, 1.0
 # The windlass' gypsy the chain runs to, on its port end.
 GYPSY = (3.4, FC + 1.6, 101.0)
+# The side thrusters' tunnels (the thruster slot's place, drawn whether a set is fitted or not): where the framework has them by default,
+# 0.4 of the length from the middle and half the draft under the water, PORT_R the tunnel's radius (a medium set's on the stock engine).
+THRUSTER_Y, THRUSTER_Z, PORT_R = -5.0, 88.0, 3.75
 
 
 def smooth(t):
@@ -125,7 +128,7 @@ def build_body(m):
 
 def hull_fittings(m, add):
     """On the hull: a rubbing strake, scrap plates, portholes along the forecastle, the anchor's hawse in the port bulwark and the plate it
-    lies on, old tyres for fenders, the main deck's rails with the stern light, the rudder and the screw."""
+    lies on, old tyres for fenders, the main deck's rails with the stern light, the side thrusters' tunnel mouths, the rudder and the screw."""
     for side in (-1, 1):
         add(tube(f"strake{side}", [(side * (HULL.side(z, 8.0) + 0.3), 8.0, z) for z in HULL.zs() if z <= 84], 0.5, m["steel"]))
         for i, z in enumerate((50.0, 60.0, 70.0, 80.0)):
@@ -148,6 +151,9 @@ def hull_fittings(m, add):
     add(HULL.plate("patch_c", -1, -86.0, -70.0, 4.0, 10.5, m["red"], proud=0.3))
     add(HULL.plate("patch_d", -1, 6.0, 26.0, 2.5, 9.0, m["rust"], proud=0.3))
     add(HULL.plate("patch_e", -1, 66.0, 76.0, 8.0, 16.0, m["galv"], proud=0.3))
+    for side in (-1, 1):
+        for end, z in (("bow", THRUSTER_Z), ("stern", -THRUSTER_Z)):
+            tunnel_port(add, f"thruster_{end}{side}", HULL.side, side, THRUSTER_Y, z, PORT_R, m, bars=2)
     # The screw is the fitted item, drawn turning by MadBeepMod on the shaft's end; the rudder a part of its own turning on its stock.
     x, y, z = SCREW
     add(tube("shaft", [(0, -9.0, -84.0), (x, y, z + 0.5)], 0.5, m["dark"]))

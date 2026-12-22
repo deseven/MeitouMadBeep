@@ -74,6 +74,25 @@ material MadBeepCetusRope
     }
 }
 
+material MadBeepCetusHole
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture basicGate.dds
+            }
+            texture_unit normal
+            {
+                texture basicGate_n.dds
+            }
+        }
+    }
+}
+
 material MadBeepCetusPanel
 {
     technique

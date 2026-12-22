@@ -30,7 +30,7 @@ from blendkit import (OUT_DIR, PICTURE, PREVIEW, B, bake_vertex_ao, box, cylinde
                       tiled_material, torus, tube, write_tiled_materials)
 import anchorkit  # noqa: E402
 from boatkit import (Lofted, export_part, fender, fitted_screw, headlamp, materials, own_uvs, rails, render, render_helm, render_setup,
-                     show_tiling, show_tints, sidelight, sweep, taken, white_light, window_wall)
+                     show_tiling, show_tints, sidelight, sweep, taken, tunnel_port, white_light, window_wall)
 
 HALF_X, HALF_Z, KEEL, DECK, WATER = 140.0, 453.0, -27.5, 27.5, 4.5
 SIDE = 139.0          # the hull's side amidships
@@ -73,6 +73,10 @@ TILE = 100.0
 # the fore deck, its chain from there to the windlass' gypsy (GYPSY_X). anchor(side): the hawse (where the chain leaves the hull), the turn,
 # the stowed shackle's place and the deck pipe's.
 ANCHOR_X, ANCHOR_PIN_Y, ANCHOR_SCALE, GYPSY_X = 62.0, 24.0, 1.4, 13.5
+# The side thrusters' tunnels (the thruster slot's place, drawn whether a set is fitted or not): where the framework has them by default,
+# 0.4 of the length from the middle and half the draft under the water, PORT_R the tunnel's radius (a large set's on the stock engines).
+# Their mouths lie in the bilge, opened out along it as a tunnel through a round bilge is.
+THRUSTER_Y, THRUSTER_Z, PORT_R = -11.5, 362.4, 7.0
 
 
 def beam(z):
@@ -218,7 +222,7 @@ def rim_path(bow, gap=GAP):
 def build_hull(m):
     """The hull: its plating (the atlas' riveted band down from the well deck's edge, bands over it where the sheer rises), the bulwark and
     its rounded cap rail round both ends with a gap either side for the ramps and a guide post at each end of a gap, the slots the ramps
-    slide out of, old tyres hung as fenders, the anchors' hawse pipes in the bow's face with the bolster plates their flukes lie on, the two screws on their shafts under the raked stern and a rudder
+    slide out of, old tyres hung as fenders, the side thrusters' tunnel mouths, the anchors' hawse pipes in the bow's face with the bolster plates their flukes lie on, the two screws on their shafts under the raked stern and a rudder
     behind each."""
     parts = []
     add = parts.append
@@ -254,6 +258,8 @@ def build_hull(m):
         add(box(f"sill{side}", (x0, 26.6, -75.0), (x1, DECK + 0.1, 75.0), m["steel"], 0.15))
         for i, z in enumerate((-350.0, -250.0, -150.0, 150.0, 250.0, 350.0)):
             fender(add, f"fender{side}{i}", (side * (beam(z) + 2.4), 17.0, z), m, radius=3.6)
+        for end, z in (("bow", THRUSTER_Z), ("stern", -THRUSTER_Z)):
+            tunnel_port(add, f"thruster_{end}{side}", HULL.side, side, THRUSTER_Y, z, PORT_R, m)
         # The screw on its shaft out of the raked bottom, an A bracket holding it, the rudder behind it.
         x = side * SCREW_X
         add(tube(f"shaft{side}", [(x, SCREW_Y, -392.0), (x, SCREW_Y, SCREW_Z + 1.5)], 0.9, m["dark"]))

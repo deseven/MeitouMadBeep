@@ -30,7 +30,7 @@ from blendkit import (OUT_DIR, PICTURE, PREVIEW, B, bake_vertex_ao, box, cylinde
                       reset, steering_wheel, tiled_material, torus, tube, write_tiled_materials)
 import anchorkit  # noqa: E402
 from boatkit import (Lofted, export_part, fender, fitted_screw, headlamp, house, materials, rails, render, render_helm, render_setup, show_tiling,
-                     show_tints, sidelight, taken, views, white_light)
+                     show_tints, sidelight, taken, tunnel_port, views, white_light)
 
 HALF_X, HALF_Z, BOTTOM, WATER, DECK = 69.0, 200.0, -16.0, 0.0, 16.0
 BOW_R, STERN_R = 12.0, 20.0
@@ -64,6 +64,10 @@ SCREW, SCREW_RADIUS, RUDDER = (0.0, -11.5, -191.0), 5.0, (0.0, -10.0, -196.9)
 # coming up out of the deck pipe; the chain from there over the deck to a navel pipe (NAVEL, +-x) down to its locker. anchor(side): the
 # hawse (where the chain leaves the hull), the turn, the stowed shackle's place and the deck pipe's.
 ANCHOR_Z, ANCHOR_PIN_Y, ANCHOR_SCALE = 184.0, 5.0, 1.0
+# The side thrusters' tunnels (the thruster slot's place, drawn whether a set is fitted or not): where the framework has them by default,
+# 0.4 of the length from the middle and half the draft under the water, PORT_R the tunnel's radius (a large set's: as wide as the draft
+# allows). Their mouths lie in the bilge, opened out along it as a tunnel through a round bilge is.
+THRUSTER_Y, THRUSTER_Z, PORT_R = -8.0, 160.0, 5.6
 NAVEL = (60.0, DECK, 193.0)
 
 
@@ -266,8 +270,8 @@ def bitts(add, name, x, y, z, m, along="z"):
 
 
 def hull_fittings(m, add):
-    """Old tyres hung over the sides for fenders, mooring bitts, patches on the plating, the screw with its shaft bracket and the rudder,
-    the lamps lighting the ramp from the bow's corners; the anchors' hawse pipes, the bolster plates their flukes lie on, the deck pipes
+    """Old tyres hung over the sides for fenders, mooring bitts, patches on the plating, the side thrusters' tunnel mouths, the screw with its
+    shaft bracket and the rudder, the lamps lighting the ramp from the bow's corners; the anchors' hawse pipes, the bolster plates their flukes lie on, the deck pipes
     and the chain over the deck to the navel pipes."""
     for side in (-1, 1):
         for i, z in enumerate((-150.0, -90.0, -30.0, 30.0, 90.0, 150.0)):
@@ -283,6 +287,8 @@ def hull_fittings(m, add):
         add(tube(f"ramp_lamp_post{side}", [(x, DECK + RIM - 0.2, z - 1.0), (x, y - 1.2, z - 1.0)], 0.35, m["dark"], sides=8))
         headlamp(add, f"ramp_lamp{side}", (x, y, z), m, radius=1.1)
         anchor_gear(m, add, side)
+        for end, z in (("bow", THRUSTER_Z), ("stern", -THRUSTER_Z)):
+            tunnel_port(add, f"thruster_{end}{side}", HULL.side, side, THRUSTER_Y, z, PORT_R, m)
     x, y, z = SCREW
     add(tube("shaft", [(0.0, y, -150.0), (0.0, y, z - 0.5)], 0.7, m["dark"]))
     add(box("shaft_bracket", (-0.4, y, z + 3.0), (0.4, bottom(z + 4.0) + 0.6, z + 5.0), m["dark"], 0.1))

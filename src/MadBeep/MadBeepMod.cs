@@ -513,7 +513,7 @@ public sealed partial class MadBeepMod : IMod, IModDataPhase
 
     /// <summary>
     /// A ship's side thrusters' slot of <paramref name="size"/> (<see cref="Components.ThrusterBay"/>), its mount and point at the bow
-    /// thruster. Not drawn: the hull shows no thrusters.
+    /// thruster. The units are not drawn: the hull shows the tunnels' mouths whether a set is fitted or not.
     /// </summary>
     static SlotDefinition Thrustered(Components.ThrusterSize size, Vector3 mount, Vector2 point, Vector2 box, bool stocked) =>
         Components.ThrusterBay(size, stocked) with { Mount = mount, Point = point, Box = box };

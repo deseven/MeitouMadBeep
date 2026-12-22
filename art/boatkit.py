@@ -127,6 +127,7 @@ def materials():
         "steel": tiled_material("Steel", "basicGate.dds", 8, "basicGate_n.dds", rough=0.5, metal=0.6, tint=(0.75, 0.77, 0.75)),
         "dark": tiled_material("Dark", "basicGate.dds", 6, "basicGate_n.dds", rough=0.55, metal=0.5, tint=(0.4, 0.4, 0.4)),
         "plate": tiled_material("Plate", "Diamondplate2.dds", 6, rough=0.5, metal=0.6, tint=(0.6, 0.6, 0.55)),
+        "hole": tiled_material("Hole", "basicGate.dds", 6, "basicGate_n.dds", rough=0.9, metal=0.2, tint=(0.1, 0.1, 0.1)),
         "rope": tiled_material("Rope", "rope.png", 3, own=True, rough=0.9),
         "leather": tiled_material("Leather", "leather.png", 6, own=True, rough=0.8),
         "amber": tiled_material("Amber", "engine.png", 30, own=True, rough=0.2, bump=False, tint=(1.0, 0.7, 0.3)),
@@ -371,6 +372,16 @@ class Lofted:
         half = self.section(z)
         return [(-x, y) for x, y in reversed(half[1:])] + list(half)
 
+    def side(self, z, y):
+        """The outside's half width at z and height y (the bottom's outer edge under the keel's height, the top's over the side's)."""
+        half = self.section(z)
+        if y <= half[0][1]:
+            return max(x for x, yy in half if yy <= half[0][1] + 1e-6)
+        for (x0, y0), (x1, y1) in zip(half, half[1:]):
+            if y0 < y1 and y0 <= y <= y1:
+                return x0 + (x1 - x0) * (y - y0) / (y1 - y0)
+        return half[-1][0]
+
     def shell(self, name, mat):
         bm = bmesh.new()
         rings = [[bm.verts.new(B((x, y, z))) for x, y in self.ring(z)] for z in self.zs]
@@ -404,6 +415,70 @@ class Lofted:
         areas = [self.area(z0 + (z1 - z0) * i / count, water) for i in range(count + 1)]
         units = sum((a + b) / 2 for a, b in zip(areas, areas[1:])) * (z1 - z0) / count
         return units / 1000.0
+
+
+def tunnel_port(add, name, surface, side, y, z, radius, m, bars=3):
+    """A side thruster's tunnel mouth in the plating on side (1 port +x, -1 starboard), its tunnel across the hull round (y, z) and of
+    radius: a dark hole with a steel lip round it and a grille of bars across it, each laid on the plating as the tunnel meets it (a circle
+    across the hull projected onto a curved or sloping side is the stretched opening a real tunnel makes there). surface(z, y) is the
+    outside's half width; the hole lies just proud of it, the lip's foot let into it."""
+    from mathutils import Vector
+    e = max(0.5, 0.15 * radius)
+
+    def at(r, a, off):
+        yy, zz = y + r * math.sin(a), z + r * math.cos(a)
+        x = surface(zz, yy)
+        n = Vector((1.0, -(surface(zz, yy + e) - surface(zz, yy - e)) / (2 * e), -(surface(zz + e, yy) - surface(zz - e, yy)) / (2 * e)))
+        p = Vector((x, yy, zz)) + n.normalized() * off
+        return (side * p.x, p.y, p.z)
+
+    # Fine enough, and proud enough, that no face between the points sags into the plating where it turns (a bilge, a chine).
+    segments, rings, sunk, proud = 32, max(3, math.ceil(radius)), -0.6, 0.3
+    lip_w, lip_h = max(0.8, 0.12 * radius), 0.35 + 0.04 * radius
+    angles = [2 * math.pi * i / segments for i in range(segments)]
+
+    # The hole: its face rings from its middle out just proud of the plating, closed by a flat back inside it.
+    bm = bmesh.new()
+    middle = bm.verts.new(B(at(0.0, 0.0, proud)))
+    ring_verts = [[bm.verts.new(B(at(radius * k / rings, a, proud))) for a in angles] for k in range(1, rings + 1)]
+    back = [bm.verts.new(B(at(radius, a, sunk))) for a in angles]
+    front = ring_verts[-1]
+    for i in range(segments):
+        j = (i + 1) % segments
+        bm.faces.new((middle, ring_verts[0][i], ring_verts[0][j]))
+        for a, b in zip(ring_verts, ring_verts[1:]):
+            bm.faces.new((a[i], b[i], b[j], a[j]))
+        bm.faces.new((front[i], back[i], back[j], front[j]))
+    bm.faces.new(back)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    add(mesh_object(name, bm, m["hole"]))
+
+    # The lip: a ring round the hole, its inside the tunnel's dark bore, its top flat, its outside sloping down into the plating.
+    bm = bmesh.new()
+    profile = ((radius, sunk), (radius, lip_h), (radius + lip_w, lip_h), (radius + lip_w + 0.6, sunk))
+    loops = [[bm.verts.new(B(at(r, a, off))) for r, off in profile] for a in angles]
+    for i in range(segments):
+        a, b = loops[i], loops[(i + 1) % segments]
+        for k in range(len(profile)):
+            q = (k + 1) % len(profile)
+            bm.faces.new((a[k], a[q], b[q], b[k])).material_index = 1 if k == 0 else 0
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    lip = mesh_object(f"{name}_lip", bm, m["steel"])
+    lip.data.materials.append(m["hole"])
+    add(lip)
+
+    # The grille: bars across the hole, upright, their ends in the lip.
+    reach = radius + 0.3
+    for i in range(bars):
+        dz = radius * (2 * (i + 1) / (bars + 1) - 1)
+        h = math.sqrt(max(0.0, reach * reach - dz * dz))
+        pts = []
+        steps = max(6, math.ceil(2 * h / 0.75))
+        for k in range(steps + 1):
+            yy = -h + 2 * h * k / steps
+            r, a = math.hypot(dz, yy), math.atan2(yy, dz)
+            pts.append(at(r, a, (proud + lip_h) / 2))
+        add(tube(f"{name}_bar{i}", pts, max(0.2, 0.035 * radius), m["dark"], sides=6))
 
 
 def sweep(name, path, profile, mat, uv=None):
