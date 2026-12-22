@@ -120,7 +120,7 @@ public sealed partial class MadBeepMod
     {
         static SlotDefinition Pylon(string id, string name, int side, string mesh, string gunner) => new(id)
         {
-            Name = name, Kind = Components.Pylon, Width = 6, Height = 8, Point = OnTop("firefly", side * 12, 3), Box = Beside("firefly", side, side > 0 ? -15 : -6),
+            Name = name, Kind = Components.Pylon, Width = 6, Height = 8, Point = OnTop("firefly", side * 12, 3), Box = Beside("firefly", side, side > 0 ? -6.3f : -17),
             Adapt = Fitted((Components.DoorGun, [new(mesh)],
             [
                 Manning(new SeatDefinition(new Vector3(side * 9, -8, 1.5f)) { Name = gunner, Side = side, Secured = false },
@@ -133,28 +133,28 @@ public sealed partial class MadBeepMod
             Components.EngineBay("engine", "Engine", EngineTier.Heavy) with
             {
                 Required = true, Stock = Components.V12,
-                Mount = new Vector3(0, 10, -18), Point = OnTop("firefly", 0, -26), Box = Beside("firefly", 1, -43), Draws = false,
+                Mount = new Vector3(0, 10, -18), Point = OnTop("firefly", 0, -26), Box = Beside("firefly", -1, -43.9f), Draws = false,
                 Fit = (d, _) => Voiced(d, 3, 2500),
             },
             new SlotDefinition("rotor")
             {
                 Name = "Rotor", Kind = Components.Rotor, Width = 12, Height = 2, Required = true, Stock = Components.BroadScrapBlades,
-                Mount = FireflyHub, Point = OnTop("firefly", FireflyHub.X, FireflyHub.Z - 6), Box = Beside("firefly", -1, -36), Draws = false,
+                Mount = FireflyHub, Point = OnTop("firefly", FireflyHub.X, FireflyHub.Z - 6), Box = Beside("firefly", 1, -33.1f), Draws = false,
                 Fit = (d, blades) => d.Flight is not { } flight || blades.Mesh is not { } mesh ? d : d with
                 {
                     Boxes = [.. d.Boxes, FireflySweep(flight.RotorRadius)],
                     Flight = flight with { Rotors = [new RotorDefinition(mesh, FireflyHub, Vector3.UnitY) { Rpm = 324, Blades = 2 }, .. flight.Rotors] },
                 },
             },
-            Armoured("firefly", OnTop("firefly", 0, 24), Beside("firefly", -1, 54), 150, 350, 850),
+            Armoured("firefly", OnTop("firefly", 0, 24), Beside("firefly", 1, 47.5f), 150, 350, 850),
             // Under the cabin's floor, beneath the front seats.
-            .. Tanked(EngineTier.Medium, (new Vector3(-7, -11, 14), OnTop("firefly", -7, 14), Beside("firefly", -1, 22)),
-                (new Vector3(7, -11, 14), OnTop("firefly", 7, 14), Beside("firefly", 1, 55))),
+            .. Tanked(EngineTier.Medium, (new Vector3(-7, -11, 14), OnTop("firefly", -7, 14), Beside("firefly", -1, 39.4f)),
+                (new Vector3(7, -11, 14), OnTop("firefly", 7, 14), Beside("firefly", 1, 20.6f))),
             Pylon("left", "Left side", 1, "madbeep_firefly_turret_left.mesh", "Left gunner"),
             Pylon("right", "Right side", -1, "madbeep_firefly_turret_right.mesh", "Right gunner"),
             new SlotDefinition("bay")
             {
-                Name = "Cargo bay", Kind = Components.Hold, Width = 8, Height = 8, Point = OnTop("firefly", 0, 6), Box = Beside("firefly", 1, 13),
+                Name = "Cargo bay", Kind = Components.Hold, Width = 8, Height = 8, Point = OnTop("firefly", 0, 6), Box = Beside("firefly", -1, 9.9f),
                 Adapt = Fitted((Components.LashedCargo, [new("madbeep_firefly_cargo.mesh")], null)),
             },
         ];

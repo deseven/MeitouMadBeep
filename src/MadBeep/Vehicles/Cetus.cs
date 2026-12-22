@@ -167,38 +167,38 @@ public sealed partial class MadBeepMod
         Components.EngineBay("engine", "Fwd port engine", EngineTier.Heavy) with
         {
             Required = true, Stock = Components.V20Diesel,
-            Mount = new Vector3(30, 0, -360), Point = OnTop("cetus", 30, -360), Box = Beside("cetus", 1, -80), Draws = false,
+            Mount = new Vector3(30, 0, -360), Point = OnTop("cetus", 30, -360), Box = Beside("cetus", 1, -243), Draws = false,
             Fit = (d, _) => Voiced(d, 8, 5000),
         },
         Components.EngineBay("engine2", "Fwd stbd engine", EngineTier.Heavy) with
         {
             Stock = Components.V20Diesel,
-            Mount = new Vector3(-30, 0, -360), Point = OnTop("cetus", -30, -360), Box = Beside("cetus", -1, -80), Draws = false,
+            Mount = new Vector3(-30, 0, -360), Point = OnTop("cetus", -30, -360), Box = Beside("cetus", -1, -243), Draws = false,
         },
         Components.EngineBay("engine3", "Aft port engine", EngineTier.Heavy) with
         {
-            Mount = new Vector3(30, 0, -400), Point = OnTop("cetus", 30, -400), Box = Beside("cetus", 1, -295), Draws = false,
+            Mount = new Vector3(30, 0, -400), Point = OnTop("cetus", 30, -400), Box = Beside("cetus", 1, -384), Draws = false,
         },
         Components.EngineBay("engine4", "Aft stbd engine", EngineTier.Heavy) with
         {
-            Mount = new Vector3(-30, 0, -400), Point = OnTop("cetus", -30, -400), Box = Beside("cetus", -1, -295), Draws = false,
+            Mount = new Vector3(-30, 0, -400), Point = OnTop("cetus", -30, -400), Box = Beside("cetus", -1, -384), Draws = false,
         },
         new SlotDefinition("screw")
         {
             Name = "Port propeller", Kind = Components.Propeller, Width = 8, Height = 8, Required = true, Stock = Components.LargeStockScrew,
             // The screws' hubs on their shafts' ends (art/build_cetus.py's SCREW_*), the items drawn there turning.
-            Mount = CetusScrew1, Point = OnTop("cetus", 50, -432), Box = Beside("cetus", 1, -418), Adapt = Screwed(11),
+            Mount = CetusScrew1, Point = OnTop("cetus", 50, -432), Box = Beside("cetus", 1, -519), Adapt = Screwed(11),
         },
         new SlotDefinition("screw2")
         {
             Name = "Stbd propeller", Kind = Components.Propeller, Width = 8, Height = 8, Stock = Components.LargeStockScrew,
-            Mount = CetusScrew2, Point = OnTop("cetus", -50, -432), Box = Beside("cetus", -1, -418),
+            Mount = CetusScrew2, Point = OnTop("cetus", -50, -432), Box = Beside("cetus", -1, -519),
             Adapt = screw => screw with { Apply = null },
             // The hull's second screw, or its only one without the first (SecondScrew).
             AdaptBeside = (screw, installed) => Screwed(11, installed.ContainsKey("screw") ? 1 : 0)(screw),
             Fit = SecondScrew,
         },
-        Thrustered(Components.ThrusterSize.Large, new Vector3(0, -12, 400), OnTop("cetus", 0, 400), Beside("cetus", 1, 300), true),
+        Thrustered(Components.ThrusterSize.Large, new Vector3(0, -12, 400), OnTop("cetus", 0, 400), Beside("cetus", -1, 399), true),
     ];
 
     /// <summary>

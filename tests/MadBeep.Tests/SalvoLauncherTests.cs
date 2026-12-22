@@ -433,7 +433,7 @@ public class SalvoLauncherTests
 
     /// <summary>
     /// What the framework is told of it: its numbers' count, ammunition and shell, a lofted carriage with its ranges, and for the display
-    /// how far it is away and how many tubes are loaded. Its numbers' places are what saves made with the framework's launcher keep.
+    /// how far it is away, how many tubes are loaded and whether it is loading more (not in a salvo). Its numbers' places are what saves made with the framework's launcher keep.
     /// </summary>
     [Fact]
     public void TheFrameworkGetsItsFactsItsLookAndItsNumbers()
@@ -454,6 +454,11 @@ public class SalvoLauncherTests
         var look = field.Weapon.Look(field.Memory);
         Assert.Equal((field.Away, (int)field.Loaded, false), (look.Pose, look.Loads, look.Firing));
         Assert.True(look.Loads > 0);
+        Assert.True(look.Loading);
+        field.Memory[SalvoLauncher.Loaded] = Stowing.Tubes;
+        Assert.False(field.Weapon.Look(field.Memory).Loading);
+        (field.Memory[SalvoLauncher.Loaded], field.Memory[SalvoLauncher.Salvo]) = (1, 1);
+        Assert.False(field.Weapon.Look(field.Memory).Loading);
         Assert.Equal(default, field.Weapon.Look(new float[SalvoLauncher.Numbers - 1]));
     }
 

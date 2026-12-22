@@ -582,9 +582,9 @@ DASH, GAP = 10, 7
 
 def picture(objects, path, copies=(), margin=0.04, size=512, fill=0.45, crease=120, beneath=()):
     """The vehicle's picture for its window: a line drawing of objects and copies (the vehicle as it stands with its stock parts; copies are
-    the placed ones made for it, removed afterwards) seen from straight above, the nose up and game +x to the right, in light ink over a thin fill of the outline (fill its opacity) on a transparent ground. It covers a
+    the placed ones made for it, removed afterwards) seen from straight above, the nose up and its right side (game -x) to the right, in light ink over a thin fill of the outline (fill its opacity) on a transparent ground. It covers a
     rectangle centred on the origin, the objects' reach across and along plus margin, rounded up to whole units and printed (the vehicle's
-    definition has the same two numbers): a point (u, v) of the picture is x = (u - 0.5) * width, z = (0.5 - v) * length. Its long side is
+    definition has the same two numbers): a point (u, v) of the picture is x = (0.5 - u) * width, z = (0.5 - v) * length. Its long side is
     size pixels; edges bent more sharply than crease degrees (Freestyle's angle between the faces) are drawn. What beneath holds (a
     suspension_frame) is also drawn where the body hides it, in thinner dashed lines; it does not widen the picture."""
     scene = bpy.data.scenes.new("picture")
@@ -648,8 +648,6 @@ def picture(objects, path, copies=(), margin=0.04, size=512, fill=0.45, crease=1
     image.colorspace_settings.name = "Non-Color"
     w, h = image.size
     raw = np.array(image.pixels[:], dtype=np.float32).reshape(h // 2, 2, w // 2, 2, 4).mean(axis=(1, 3))
-    # Blender's x is the game's -x: turned over, so that +x is on the right.
-    raw = raw[:, ::-1]
     line = (raw[..., 3] * raw[..., :3].max(axis=2))[..., None]
     body = fill * raw[..., 3:] * (1 - line)
     alpha = line + body

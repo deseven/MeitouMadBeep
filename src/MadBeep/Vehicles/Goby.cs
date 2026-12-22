@@ -75,23 +75,23 @@ public sealed partial class MadBeepMod
         Components.EngineBay("engine", "Engine", EngineTier.Light) with
         {
             Required = true, Stock = Components.TwoStrokeTwin,
-            Mount = new Vector3(0, 6, -29), Point = OnTop("goby", -4, -27), Box = Beside("goby", -1, -21.9f), Draws = false,
+            Mount = new Vector3(0, 6, -29), Point = OnTop("goby", -4, -27), Box = Beside("goby", -1, -21.8f), Draws = false,
             Fit = (d, _) => Voiced(d, 0, 1200),
         },
         Components.EngineBay("engine2", "Second engine", EngineTier.Light) with
         {
-            Mount = new Vector3(4, 6, -29), Point = OnTop("goby", 4, -27), Box = Beside("goby", 1, -27.7f), Draws = false,
+            Mount = new Vector3(4, 6, -29), Point = OnTop("goby", 4, -27), Box = Beside("goby", 1, -21.8f), Draws = false,
         },
         new SlotDefinition("screw")
         {
             Name = "Propeller", Kind = Components.Propeller, Width = 4, Height = 4, Required = true, Stock = Components.StockScrew,
             // The screw's hub on the motor's gearcase (art/build_goby.py's SCREW), the item drawn there turning and swung with the motor.
-            Mount = GobyScrew, Point = OnTop("goby", 0, -30), Box = Beside("goby", -1, -31),
+            Mount = GobyScrew, Point = OnTop("goby", 0, -30), Box = Beside("goby", -1, -30.1f),
             Adapt = Screwed(1.3f, 0, Helm(GobyMotor - GobyScrew, GobySwing)),
         },
         new SlotDefinition("foredeck")
         {
-            Name = "Bay", Kind = Components.Bay, Width = 8, Height = 6, Point = OnTop("goby", 0, 10), Box = Beside("goby", -1, 8.4f),
+            Name = "Bay", Kind = Components.Bay, Width = 8, Height = 6, Point = OnTop("goby", 0, 10), Box = Beside("goby", -1, 10.1f),
             Refuses = Only(Components.GobyBench, Components.GobyTrunk, Components.GobyTurret),
             Adapt = Fitted(
                 (Components.GobyBench, [new("madbeep_goby_seats.mesh")],
@@ -104,9 +104,9 @@ public sealed partial class MadBeepMod
                 (Components.GobyTurret, [], [Gunner("Gunner", new Vector3(0, 8.3f, 4.5f), 0, 0, s => s with { Secured = false })])),
         },
         // Under the bench, either side; one comes stocked, a skiff's half day.
-        .. Tanked(EngineTier.Light, 1, (new Vector3(-5, 1, -18), OnTop("goby", -5, -18), Beside("goby", -1, -12.8f)),
-            (new Vector3(5, 1, -18), OnTop("goby", 5, -18), Beside("goby", 1, -18.6f))),
-        Armoured("goby", OnTop("goby", 0, -10), Beside("goby", 1, -9.5f), 40),
+        .. Tanked(EngineTier.Light, 1, (new Vector3(-5, 1, -18), OnTop("goby", -5, -18), Beside("goby", -1, -13.4f)),
+            (new Vector3(5, 1, -18), OnTop("goby", 5, -18), Beside("goby", 1, -13.4f))),
+        Armoured("goby", OnTop("goby", 0, -10), Beside("goby", 1, -5), 40),
     ];
 
     /// <summary>

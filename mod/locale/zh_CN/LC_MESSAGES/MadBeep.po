@@ -1191,8 +1191,8 @@ msgstr "外侧武器"
 msgid "Heavy machine gun"
 msgstr "重机枪"
 
-msgid "A heavy machine gun: two shots a second for as long as it has rounds, never stopping to reload. Each shot uses a 12.7mm round from the vehicle's ammo store, a can's before a crate's. It needs no electricity."
-msgstr "重机枪：只要有弹药就每秒射击两发，从不停下装填。每发消耗载具弹药库中的一枚12.7毫米弹，先用弹药罐，再用弹药箱。不需要电力。"
+msgid "A heavy machine gun: two shots a second for as long as it has rounds, never stopping to reload. Each shot uses a 12.7mm round, a can's before a crate's. It needs no electricity."
+msgstr "重机枪：只要有弹药就每秒射击两发，从不停下装填。每发消耗一枚12.7毫米弹，先用弹药罐，再用弹药箱。不需要电力。"
 
 msgid "Ammo can [12.7mm]"
 msgstr "弹药罐 [12.7mm]"
@@ -1212,8 +1212,8 @@ msgstr "炮塔需要专用的炮塔座：手臂上只能装枪械。"
 msgid "Gatling gun"
 msgstr "加特林机枪"
 
-msgid "A Gatling gun: six barrels an electric drive spins, twenty shots a second once they are up to speed, which takes a moment. Its rifle rounds go through little armor and spray wide: poor against one man, murderous against a crowd. Each shot uses a 7.62mm round from the vehicle's ammo store. It needs electricity."
-msgstr "加特林机枪：六根枪管由电动机带动旋转，转速上来后每秒射击二十发，但需要片刻才能转起来。步枪弹几乎打不穿护甲，散布又大：对付单人效果平平，对付人群却是毁灭性的。每发消耗载具弹药库中的一枚7.62毫米弹。需要电力。"
+msgid "A Gatling gun: six barrels an electric drive spins, twenty shots a second once they are up to speed, which takes a moment. Its rifle rounds go through little armor and spray wide: poor against one man, murderous against a crowd. Each shot uses a 7.62mm round. It needs electricity."
+msgstr "加特林机枪：六根枪管由电动机带动旋转，转速上来后每秒射击二十发，但需要片刻才能转起来。步枪弹几乎打不穿护甲，散布又大：对付单人效果平平，对付人群却是毁灭性的。每发消耗一枚7.62毫米弹。需要电力。"
 
 msgid "Ammo can [7.62mm]"
 msgstr "弹药罐 [7.62mm]"
@@ -1230,8 +1230,8 @@ msgstr "一个木制弹药箱，装有3000发弹链连接的步枪子弹，捡�
 msgid "MWP1 rocket launcher"
 msgstr "MWP1火箭发射器"
 
-msgid "A turntable on the back with a box of twenty rocket tubes, worked by the pilot: it lobs its rockets into crowds 30 to 150 m off, all twenty in a ripple, and only at three enemies or more with no friends near them. Then it reloads a tube every 2 seconds from the 80mm rockets in the vehicle's ammo store. It needs a little electricity."
-msgstr "背上的回转台装着一组二十管火箭发射箱，由驾驶员操作：把火箭以弧线射入30到150米外的人群，二十枚连射，而且只在敌人有三个或以上、附近没有友军时才发射。之后每2秒从载具弹药库的80毫米火箭中装填一管。需要少量电力。"
+msgid "A turntable on the back with a box of twenty rocket tubes, worked by the pilot: it lobs its rockets into crowds 30 to 150 m off, all twenty in a ripple, and only at six enemies or more with no friends near them. Then it reloads a tube every 2 seconds from the 80mm rockets in the vehicle's ammo store. It needs a little electricity."
+msgstr "背上的回转台装着一组二十管火箭发射箱，由驾驶员操作：把火箭以弧线射入30到150米外的人群，二十枚连射，而且只在敌人有六个或以上、附近没有友军时才发射。之后每2秒从载具弹药库的80毫米火箭中装填一管。需要少量电力。"
 
 msgid "Rocket launcher"
 msgstr "火箭发射器"

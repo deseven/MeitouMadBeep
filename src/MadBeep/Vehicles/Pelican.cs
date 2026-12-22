@@ -67,22 +67,22 @@ public sealed partial class MadBeepMod
         Components.EngineBay("engine", "Engine", EngineTier.Medium) with
         {
             Required = true, Stock = Components.V6Diesel,
-            Mount = new Vector3(13, 10, -55), Point = OnTop("pelican", 13, -50), Box = Beside("pelican", 1, -47), Draws = false,
+            Mount = new Vector3(13, 10, -55), Point = OnTop("pelican", 13, -50), Box = Beside("pelican", 1, -45.8f), Draws = false,
             Fit = (d, _) => Voiced(d, 4, 2500),
         },
         Components.EngineBay("engine2", "Second engine", EngineTier.Medium) with
         {
-            Mount = new Vector3(-13, 10, -55), Point = OnTop("pelican", -13, -50), Box = Beside("pelican", -1, -53.3f), Draws = false,
+            Mount = new Vector3(-13, 10, -55), Point = OnTop("pelican", -13, -50), Box = Beside("pelican", -1, -45.8f), Draws = false,
         },
         new SlotDefinition("screw")
         {
             Name = "Propeller", Kind = Components.Propeller, Width = 8, Height = 8, Required = true, Stock = Components.LargeStockScrew,
             // The screw's hub on the shaft's end (art/build_pelican.py's SCREW), the item drawn there turning.
-            Mount = new Vector3(0, -8.7f, -63), Point = OnTop("pelican", 0, -62), Box = Beside("pelican", 1, -69.1f), Adapt = Screwed(2.3f),
+            Mount = new Vector3(0, -8.7f, -63), Point = OnTop("pelican", 0, -62), Box = Beside("pelican", 1, -63.4f), Adapt = Screwed(2.3f),
         },
         // Under the well deck ahead of the station: two and a half days of its stock engine at full power.
-        .. Tanked(EngineTier.Heavy, (new Vector3(-8, 2, -35), OnTop("pelican", -8, -35), Beside("pelican", -1, -28))),
-        Armoured("pelican", OnTop("pelican", 0, 0), Beside("pelican", -1, -3.3f), 600, 1500),
+        .. Tanked(EngineTier.Heavy, (new Vector3(-8, 2, -35), OnTop("pelican", -8, -35), Beside("pelican", -1, -28.2f))),
+        Armoured("pelican", OnTop("pelican", 0, 0), Beside("pelican", -1, 0), 600, 1500),
     ];
 
     /// <summary>

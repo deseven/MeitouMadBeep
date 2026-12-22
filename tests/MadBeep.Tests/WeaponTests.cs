@@ -5,7 +5,8 @@ namespace MadBeep.Tests;
 
 /// <summary>
 /// The mod's own weapons as the owner asked for them: the heavy machine gun's figures, the Gatling gun on every mount and the MWP1's arm,
-/// the rocket launcher on the MWP1's back only, and each weapon's ammunition an item the ammo store of whatever carries it takes.
+/// the rocket launcher on the MWP1's back only, each weapon's ammunition an item the ammo store of whatever carries it takes, and who loads one
+/// from what it carries.
 /// </summary>
 public class WeaponTests
 {
@@ -75,6 +76,39 @@ public class WeaponTests
         Assert.Equal([true, true, false], pods.Select(p => mwp1.Slots.Single(s => s.Id == p).Takes(Components.Mwp1Arm)));
         foreach (var vehicle in s_vehicles.Where(v => v.Id != MadBeepMod.Mwp1Id))
             Assert.All(vehicle.Slots, s => Assert.False(s.Takes(Components.Mwp1Launcher), vehicle.Id));
+    }
+
+    /// <summary>
+    /// Every station of <paramref name="vehicle"/> as it comes and with each part its slots take.
+    /// </summary>
+    static IEnumerable<(string Fit, VehicleDefinition Fitted, WeaponStation Station)> Stations(VehicleDefinition vehicle)
+    {
+        var fits = vehicle.Stocked.Slots.SelectMany(slot => s_components.Where(slot.Takes).Select(c => (Fit: $"{vehicle.Id} {slot.Id} {c.Id}", Fitted: vehicle.Stocked.With(slot.Id, c))));
+        return fits.Prepend((Fit: vehicle.Id, Fitted: vehicle.Stocked)).SelectMany(f => f.Fitted.Stations.Select(s => (f.Fit, f.Fitted, s)));
+    }
+
+    /// <summary>
+    /// A gunner who sits at the gun loads it with the rounds it carries first; what a driver or pilot fires from its seat (the MWP1's arms
+    /// and its rocket launcher) has the ammo store alone.
+    /// </summary>
+    [Fact]
+    public void AGunnerAtTheGunLoadsItAndADriverDoesNot()
+    {
+        var stations = s_vehicles.SelectMany(Stations).ToList();
+        foreach (var (fit, fitted, station) in stations)
+        {
+            Assert.Equal(!station.Definition.Operator.IsDriver, Loads(fitted, station));
+            if (station.Definition.Operator.IsDriver) continue;
+
+            float away = Vector3.Distance(station.Definition.Position, fitted.Seats[station.Seat].Position);
+            Assert.True(away < 25, $"{fit} {station.Id}: its gunner sits {away} units from the gun");
+        }
+
+        string[] remote = [.. stations.Where(s => !Loads(s.Fitted, s.Station)).Select(s => $"{s.Fitted.Id} {s.Station.Id}").Distinct().Order()];
+        Assert.Equal([$"{MadBeepMod.Mwp1Id} back/launcher", $"{MadBeepMod.Mwp1Id} left/arm", $"{MadBeepMod.Mwp1Id} right/arm"], remote);
+
+        static bool Loads(VehicleDefinition fitted, WeaponStation station) =>
+            station.Definition.Operator.IsDriver ? fitted.Seats.Any(s => s.Driver && s.LoadsWeapons) : fitted.Seats[station.Seat].LoadsWeapons;
     }
 
     /// <summary>

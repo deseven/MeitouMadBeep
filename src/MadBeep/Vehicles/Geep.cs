@@ -59,40 +59,34 @@ public sealed partial class MadBeepMod
             Components.EngineBay("engine", "Engine", EngineTier.Light) with
             {
                 Required = true, Stock = Components.InlineFour,
-                Mount = engine, Point = OnTop("geep", 0, 9), Box = Over("geep", GeepRows),
+                Mount = engine, Point = OnTop("geep", 0, 9), Box = Beside("geep", -1, 10.1f),
                 Adapt = Shown(engine, (Components.Six, six), (Components.FlatFour, flat)),
                 Fit = (d, fitted) => Voiced(d, 0, 1000) with
                 {
                     Exhausts = fitted.Parts is [{ Mesh: six }] ? GeepPipes : fitted.Parts is [{ Mesh: flat }] ? GeepFlatPipes : d.Exhausts,
                 },
             },
-            Components.GearboxBay(EngineTier.Light, Components.StockGearbox(EngineTier.Light)) with { Point = OnTop("geep", 0, 3), Box = Over("geep", GeepRows - 1) },
+            Components.GearboxBay(EngineTier.Light, Components.StockGearbox(EngineTier.Light)) with { Point = OnTop("geep", 0, 3), Box = Beside("geep", 1, 3) },
             // Under the load bed, behind the seat.
-            .. Tanked(EngineTier.Light, (new Vector3(3.5f, -4, -10), OnTop("geep", 3.5f, -10), Under("geep", GeepRows + 1))),
-            Sprung(new SlotDefinition("suspension") { Mount = new Vector3(0, -3, -7.6f), Point = OnTop("geep", -3.7f, -7.6f), Box = Under("geep", GeepRows), Draws = false },
+            .. Tanked(EngineTier.Light, (new Vector3(3.5f, -4, -10), OnTop("geep", 3.5f, -10), Beside("geep", 1, -10))),
+            Sprung(new SlotDefinition("suspension") { Mount = new Vector3(0, -3, -7.6f), Point = OnTop("geep", -3.7f, -7.6f), Box = Beside("geep", -1, -7.6f), Draws = false },
                 [new(Components.StockSprings, 40), new(Components.OffRoadSprings, 55)]),
             new SlotDefinition("tyres")
             {
                 Name = "Wheels", Kind = Components.Tyres, Width = 6, Height = 6, Required = true, Stock = Components.AllTerrainTyres,
-                Mount = new Vector3(6.3f, -3, 7.6f), Point = OnTop("geep", 6.3f, 7.6f), Box = Over("geep", GeepRows + 1), Draws = false, Empty = SlotDefinition.NoWheels,
+                Mount = new Vector3(6.3f, -3, 7.6f), Point = OnTop("geep", 6.3f, 7.6f), Box = Beside("geep", 1, 7.7f), Draws = false, Empty = SlotDefinition.NoWheels,
                 Fit = (d, tyres) => Shod(d, tyres),
             },
             new SlotDefinition("cover")
             {
-                Name = "Roof", Kind = Components.Cover, Width = 6, Height = 6, Point = OnTop("geep", 0, -3), Box = Beside("geep", 1, -3),
+                Name = "Roof", Kind = Components.Cover, Width = 6, Height = 6, Point = OnTop("geep", 0, -3), Box = Beside("geep", 1, -3.4f),
                 Adapt = Fitted((Components.Hardtop, [new("madbeep_geep_cabin.mesh")], null)),
                 Fit = (d, _) => d with { Seats = [.. d.Seats.Select(s => s with { Secured = true })] },
                 Empty = d => d with { Parts = [.. d.Parts, new VehiclePart("madbeep_geep_screen.mesh")] },
             },
-            Armoured("geep", OnTop("geep", -6, -1), Under("geep", GeepRows - 1), 130),
+            Armoured("geep", OnTop("geep", -6, -1), Beside("geep", -1, -1), 130),
         ];
     }
-
-    /// <summary>
-    /// Where the rows of boxes over and under the Geep's picture stand (columns from its middle): moved toward the roof's box beside it
-    /// on the right, so that the rows and that column fit the doll's room together.
-    /// </summary>
-    const float GeepRows = 0.19f;
 
     /// <summary>
     /// The sixes' pipes, three a side straight out of the bonnet's sides over the fenders (art/build_geep.py), each a small outlet.

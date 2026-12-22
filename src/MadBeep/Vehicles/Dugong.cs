@@ -122,20 +122,20 @@ public sealed partial class MadBeepMod
         Components.EngineBay("engine", "Stbd engine", EngineTier.Heavy) with
         {
             Required = true, Stock = Components.V16Diesel,
-            Mount = new Vector3(-20, 10, -168), Point = OnTop("dugong", -20, -168), Box = Beside("dugong", -1, -168), Draws = false,
+            Mount = new Vector3(-20, 10, -168), Point = OnTop("dugong", -20, -168), Box = Beside("dugong", -1, -130.1f), Draws = false,
             Fit = (d, _) => Voiced(d, 7, 3500),
         },
         Components.EngineBay("engine2", "Port engine", EngineTier.Heavy) with
         {
-            Mount = new Vector3(20, 10, -168), Point = OnTop("dugong", 20, -168), Box = Beside("dugong", 1, -138), Draws = false,
+            Mount = new Vector3(20, 10, -168), Point = OnTop("dugong", 20, -168), Box = Beside("dugong", 1, -130.1f), Draws = false,
         },
         new SlotDefinition("screw")
         {
             Name = "Propeller", Kind = Components.Propeller, Width = 8, Height = 8, Required = true, Stock = Components.LargeStockScrew,
             // The screw's hub on the shaft's end (art/build_dugong.py's SCREW), the item drawn there turning.
-            Mount = new Vector3(0, -11.5f, -191), Point = OnTop("dugong", 0, -191), Box = Beside("dugong", 1, -200), Adapt = Screwed(5),
+            Mount = new Vector3(0, -11.5f, -191), Point = OnTop("dugong", 0, -191), Box = Beside("dugong", 1, -187.5f), Adapt = Screwed(5),
         },
-        Thrustered(Components.ThrusterSize.Large, new Vector3(0, -4, 170), OnTop("dugong", 0, 170), Beside("dugong", -1, 170), true),
+        Thrustered(Components.ThrusterSize.Large, new Vector3(0, -4, 170), OnTop("dugong", 0, 170), Beside("dugong", -1, 170.3f), true),
     ];
 
     /// <summary>

@@ -76,7 +76,7 @@ public sealed partial class MadBeepMod
         Components.EngineBay("engine", "Engine", EngineTier.Light) with
         {
             Required = true, Stock = Components.ThumperSingle,
-            Mount = new Vector3(0, 12, -40), Point = OnTop("cod", 0, -38), Box = Beside("cod", -1, -41.2f), Draws = false,
+            Mount = new Vector3(0, 12, -40), Point = OnTop("cod", 0, -38), Box = Beside("cod", 1, -38), Draws = false,
             Fit = (d, _) => Voiced(d, 0, 1500),
         },
         new SlotDefinition("screw")
@@ -84,12 +84,12 @@ public sealed partial class MadBeepMod
             Name = "Propeller", Kind = Components.Propeller, Width = 4, Height = 4, Required = true, Stock = Components.StockScrew,
             // The screw's hub on the long shaft's end, dipping as it does (art/build_cod.py's SCREW and SHAFT_RAKE), the item drawn there
             // turning and swung with the long-tail.
-            Mount = CodScrew, Point = OnTop("cod", 0, -46), Box = Beside("cod", 1, -49.2f),
+            Mount = CodScrew, Point = OnTop("cod", 0, -46), Box = Beside("cod", -1, -46.5f),
             Adapt = Screwed(1.5f, 0, Helm(CodPivot - CodScrew, CodSwing, CodTail), 34.58f * MathF.PI / 180),
         },
         new SlotDefinition("bow")
         {
-            Name = "Bay", Kind = Components.Bay, Width = 10, Height = 8, Point = OnTop("cod", 0, 19), Box = Beside("cod", -1, 15.8f),
+            Name = "Bay", Kind = Components.Bay, Width = 10, Height = 8, Point = OnTop("cod", 0, 19), Box = Beside("cod", -1, 19),
             Refuses = Only(Components.CodBenches, Components.CodRacks, Components.CodGunTub),
             Adapt = Fitted(
                 (Components.CodBenches, [new("madbeep_cod_seats.mesh")],
@@ -107,8 +107,8 @@ public sealed partial class MadBeepMod
                 ])),
         },
         // Under the stern deck.
-        .. Tanked(EngineTier.Medium, (new Vector3(-6, 2, -28), OnTop("cod", -6, -28), Beside("cod", -1, -23.5f))),
-        Armoured("cod", OnTop("cod", 0, -15), Beside("cod", 1, -18.2f), 120, 250),
+        .. Tanked(EngineTier.Medium, (new Vector3(-6, 2, -28), OnTop("cod", -6, -28), Beside("cod", -1, -28.1f))),
+        Armoured("cod", OnTop("cod", 0, -15), Beside("cod", 1, -15), 120, 250),
     ];
 
     /// <summary>

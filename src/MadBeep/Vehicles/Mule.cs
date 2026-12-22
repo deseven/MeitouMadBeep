@@ -82,33 +82,33 @@ public sealed partial class MadBeepMod
             Components.EngineBay("engine", "Engine", EngineTier.Medium) with
             {
                 Required = true, Stock = Components.V6Diesel,
-                Mount = engine, Point = OnTop("mule", 0, 27), Box = Beside("mule", -1, 31.8f),
+                Mount = engine, Point = OnTop("mule", 0, 27), Box = Beside("mule", 1, 30.5f),
                 Adapt = Shown(engine, (Components.V8, "madbeep_mule_engine_v8.mesh"), (Components.V10, "madbeep_mule_engine_v8.mesh"),
                     (Components.V8Diesel, "madbeep_mule_engine_v8.mesh"), (Components.V10Diesel, "madbeep_mule_engine_v8.mesh")),
                 Fit = (d, fitted) => Voiced(d, 2, 2000) with { Exhausts = fitted.Parts is { Count: > 0 } ? stack : d.Exhausts },
             },
-            Components.GearboxBay(EngineTier.Medium, Components.StockGearbox(EngineTier.Medium)) with { Point = OnTop("mule", 0, 20), Box = Beside("mule", 1, 18.4f) },
+            Components.GearboxBay(EngineTier.Medium, Components.StockGearbox(EngineTier.Medium)) with { Point = OnTop("mule", 0, 20), Box = Beside("mule", 1, 19.7f) },
             // Saddle tanks on the frame's sides behind the cab.
-            .. Tanked(EngineTier.Medium, (new Vector3(-9, -1, -3), OnTop("mule", -9, -3), Beside("mule", -1, -5)),
-                (new Vector3(9, -1, -3), OnTop("mule", 9, -3), Beside("mule", 1, -6))),
-            Sprung(new SlotDefinition("suspension") { Point = OnTop("mule", -6.8f, 25), Box = Beside("mule", -1, 20) },
+            .. Tanked(EngineTier.Medium, (new Vector3(-9, -1, -3), OnTop("mule", -9, -3), Beside("mule", -1, -3)),
+                (new Vector3(9, -1, -3), OnTop("mule", 9, -3), Beside("mule", 1, -3))),
+            Sprung(new SlotDefinition("suspension") { Point = OnTop("mule", -6.8f, 25), Box = Beside("mule", -1, 25.1f) },
                 [new(Components.StockSprings, 200), new(Components.OffRoadSprings, 280, 1.5f, 1.3f)], MuleRest,
                 kit => [new(kit.Id == Components.StockSprings.Id ? "madbeep_mule_axles.mesh" : "madbeep_mule_axles_lifted.mesh")]),
             new SlotDefinition("tyres")
             {
                 Name = "Wheels", Kind = Components.Tyres, Width = 8, Height = 8, Required = true, Stock = Components.MediumAllTerrainTyres,
-                Mount = new Vector3(8.9f, -3, -18), Point = OnTop("mule", 8.9f, -18), Box = Beside("mule", 1, -20), Draws = false, Empty = SlotDefinition.NoWheels,
+                Mount = new Vector3(8.9f, -3, -18), Point = OnTop("mule", 8.9f, -18), Box = Beside("mule", 1, -17.9f), Draws = false, Empty = SlotDefinition.NoWheels,
                 Fit = (d, tyres) => Shod(d, tyres, twin: w => !w.Steers),
             },
             new SlotDefinition("drive")
             {
-                Name = "AWD", Kind = Components.Drive, Width = 6, Height = 4, Mount = new Vector3(0, -3, 4), Point = OnTop("mule", 0, 9), Box = Beside("mule", 1, 6.5f), Draws = false,
+                Name = "AWD", Kind = Components.Drive, Width = 6, Height = 4, Mount = new Vector3(0, -3, 4), Point = OnTop("mule", 0, 9), Box = Beside("mule", 1, 8.6f), Draws = false,
                 // A truck's heavier transfer case and shafts.
                 Adapt = kit => kit with { Weight = 90 },
             },
             new SlotDefinition("body")
             {
-                Name = "Bay", Kind = Components.Body, Width = 12, Height = 20, Point = OnTop("mule", 0, -19), Box = Beside("mule", -1, -21),
+                Name = "Bay", Kind = Components.Body, Width = 12, Height = 20, Point = OnTop("mule", 0, -19), Box = Beside("mule", -1, -19),
                 Adapt = Fitted(
                     (Components.CoveredBed, [new("madbeep_mule_cargo.mesh")], null),
                     (Components.MuleTanker, [new("madbeep_mule_tanker.mesh")], null),
@@ -127,7 +127,7 @@ public sealed partial class MadBeepMod
                             Manning(new SeatDefinition(new Vector3(0, g.Floor, g.Z - 1.5f)) { Name = gunnerNames[i] }, new Vector3(0, g.Floor + 8.3f, g.Z - 5), 0)),
                     ])),
             },
-            Armoured("mule", OnTop("mule", 0, 14), Beside("mule", -1, 8.1f), 250, 600),
+            Armoured("mule", OnTop("mule", 0, 14), Beside("mule", -1, 14), 250, 600),
         ];
     }
 

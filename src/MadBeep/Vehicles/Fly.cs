@@ -62,13 +62,13 @@ public sealed partial class MadBeepMod
         Components.EngineBay("engine", "Engine", EngineTier.Light) with
         {
             Required = true, Stock = Components.FlatFour,
-            Mount = new Vector3(0, -1.2f, 5), Point = OnTop("fly", 0, 2), Box = Under("fly", 0.5f), Draws = false,
+            Mount = new Vector3(0, -1.2f, 5), Point = OnTop("fly", 0, 2), Box = Beside("fly", 1, -22.8f), Draws = false,
             Fit = (d, _) => Voiced(d, 0, 1500),
         },
         new SlotDefinition("rotor")
         {
             Name = "Rotor", Kind = Components.Rotor, Width = 8, Height = 2, Required = true, Stock = Components.ScrapBlades,
-            Mount = FlyHub, Point = OnTop("fly", FlyHub.X, FlyHub.Z + 5), Box = Over("fly", 0), Draws = false,
+            Mount = FlyHub, Point = OnTop("fly", FlyHub.X, FlyHub.Z + 5), Box = Beside("fly", -1, 28.3f), Draws = false,
             Fit = (d, blades) => d.Flight is not { } flight || blades.Mesh is not { } mesh ? d : d with
             {
                 Boxes = [.. d.Boxes, FlySweep(flight.RotorRadius)],
@@ -76,8 +76,8 @@ public sealed partial class MadBeepMod
             },
         },
         // Either side of the mast; one comes stocked: two hours and more aloft (its model flew an hour and a half).
-        .. Tanked(EngineTier.Light, 1, (new Vector3(-5, 2, 6), OnTop("fly", -5, 6), Over("fly", -1)), (new Vector3(5, 2, 6), OnTop("fly", 5, 6), Over("fly", 1))),
-        Armoured("fly", OnTop("fly", 0, -16), Under("fly", -0.5f), 30),
+        .. Tanked(EngineTier.Light, 1, (new Vector3(-5, 2, 6), OnTop("fly", -5, 6), Beside("fly", -1, 13.9f)), (new Vector3(5, 2, 6), OnTop("fly", 5, 6), Beside("fly", 1, 13.9f))),
+        Armoured("fly", OnTop("fly", 0, -16), Beside("fly", -1, -16.1f), 30),
     ];
 
     internal static readonly Vector3 FlyHub = new(0, 14, 13);

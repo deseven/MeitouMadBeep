@@ -231,12 +231,6 @@ public sealed partial class MadBeepMod
     internal static readonly Vector3 Mwp1ArmElbowHousing = new(3.6f, -4, 3);
 
     /// <summary>
-    /// Where the rows of boxes over and under the MWP1's picture stand (columns from its middle): moved toward the tank's box beside it
-    /// on the left, so that the rows and that column fit the doll's room together.
-    /// </summary>
-    const float Mwp1Rows = -0.34f;
-
-    /// <summary>
     /// The MWP1's slots: its engine (the heavy bay, laid across low in the back of the torso, where the longest heavy engine stays inside
     /// the body) and its legs, both needed; a pod on each shoulder and on the back, and armour of every tier. The legs are drawn by
     /// the framework between the hips and the feet, not at the slot's mount (the middle between the hips): the reverse-joint ones bend
@@ -253,24 +247,24 @@ public sealed partial class MadBeepMod
             {
                 Required = true, Stock = Components.V12Diesel,
                 Mount = engine, Rotation = Quaternion.CreateFromAxisAngle(Vector3.UnitY, MathF.PI / 2),
-                Point = OnTop("mwp1", 0, -7), Box = Under("mwp1", Mwp1Rows - 1),
+                Point = OnTop("mwp1", 0, -7), Box = Beside("mwp1", 1, -12.7f),
                 Fit = (d, _) => Voiced(d, 4, 2500),
             },
             // In the torso beside the engine.
-            .. Tanked(EngineTier.Heavy, (new Vector3(-9, -2, -8), OnTop("mwp1", -8, -8), Beside("mwp1", -1, -8))),
+            .. Tanked(EngineTier.Heavy, (new Vector3(-9, -2, -8), OnTop("mwp1", -8, -8), Beside("mwp1", -1, -7.9f))),
             new SlotDefinition("legs")
             {
                 Name = "Legs", Kind = Components.Legs, Width = 12, Height = 14, Required = true, Stock = Components.ForwardLegs, Draws = false,
-                Mount = new Vector3(0, -16, -1), Point = OnTop("mwp1", 11, -1), Box = Under("mwp1", Mwp1Rows + 1),
+                Mount = new Vector3(0, -16, -1), Point = OnTop("mwp1", 11, -1), Box = Beside("mwp1", 1, 6.5f),
                 Fit = Mwp1OnLegs,
             },
-            Mwp1Pod("left", new(new Vector3(19, 4, -1), Vector3.UnitX, Vector3.UnitZ), armNames[0], OnTop("mwp1", 17.5f, -1), Over("mwp1", Mwp1Rows + 1))
+            Mwp1Pod("left", new(new Vector3(19, 4, -1), Vector3.UnitX, Vector3.UnitZ), armNames[0], OnTop("mwp1", 17.5f, -1), Beside("mwp1", 1, -3.1f))
                 with { Name = "Left side" },
-            Mwp1Pod("right", new(new Vector3(-19, 4, -1), -Vector3.UnitX, Vector3.UnitZ), armNames[1], OnTop("mwp1", -17.5f, -1), Over("mwp1", Mwp1Rows - 1))
+            Mwp1Pod("right", new(new Vector3(-19, 4, -1), -Vector3.UnitX, Vector3.UnitZ), armNames[1], OnTop("mwp1", -17.5f, -1), Beside("mwp1", -1, 1.7f))
                 with { Name = "Right side" },
-            Mwp1Pod("back", new(new Vector3(0, 4, -15.5f), -Vector3.UnitZ, Vector3.UnitX), null, OnTop("mwp1", 0, -15.5f), Under("mwp1", Mwp1Rows))
+            Mwp1Pod("back", new(new Vector3(0, 4, -15.5f), -Vector3.UnitZ, Vector3.UnitX), null, OnTop("mwp1", 0, -15.5f), Beside("mwp1", -1, -17.5f))
                 with { Name = "Back", Stock = Components.Mwp1CargoPod },
-            Armoured("mwp1", OnTop("mwp1", 0, 8), Over("mwp1", Mwp1Rows), 600, 1500, 3500),
+            Armoured("mwp1", OnTop("mwp1", 0, 8), Beside("mwp1", -1, 11.2f), 600, 1500, 3500),
         ];
     }
 

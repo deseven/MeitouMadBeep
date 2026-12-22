@@ -1191,8 +1191,8 @@ msgstr "Äußere Waffe"
 msgid "Heavy machine gun"
 msgstr "Schweres Maschinengewehr"
 
-msgid "A heavy machine gun: two shots a second for as long as it has rounds, never stopping to reload. Each shot uses a 12.7mm round from the vehicle's ammo store, a can's before a crate's. It needs no electricity."
-msgstr "Ein schweres Maschinengewehr: zwei Schüsse pro Sekunde, solange es Munition hat, ohne je zum Nachladen anzuhalten. Jeder Schuss verbraucht eine 12,7-mm-Patrone aus dem Munitionslager des Fahrzeugs, erst aus Dosen, dann aus Kisten. Es braucht keinen Strom."
+msgid "A heavy machine gun: two shots a second for as long as it has rounds, never stopping to reload. Each shot uses a 12.7mm round, a can's before a crate's. It needs no electricity."
+msgstr "Ein schweres Maschinengewehr: zwei Schüsse pro Sekunde, solange es Munition hat, ohne je zum Nachladen anzuhalten. Jeder Schuss verbraucht eine 12,7-mm-Patrone, erst aus Dosen, dann aus Kisten. Es braucht keinen Strom."
 
 msgid "Ammo can [12.7mm]"
 msgstr "Munitionsdose [12,7mm]"
@@ -1212,8 +1212,8 @@ msgstr "Ein Geschütz braucht eine eigene Lafette: Auf den Arm passt nur ein Gew
 msgid "Gatling gun"
 msgstr "Gatling-MG"
 
-msgid "A Gatling gun: six barrels an electric drive spins, twenty shots a second once they are up to speed, which takes a moment. Its rifle rounds go through little armor and spray wide: poor against one man, murderous against a crowd. Each shot uses a 7.62mm round from the vehicle's ammo store. It needs electricity."
-msgstr "Ein Gatling-MG: sechs Läufe, die ein Elektromotor dreht, zwanzig Schüsse pro Sekunde, sobald sie auf Touren sind, was einen Moment dauert. Seine Gewehrpatronen durchschlagen wenig Rüstung und streuen weit: schwach gegen einen Einzelnen, verheerend gegen eine Menge. Jeder Schuss verbraucht eine 7,62-mm-Patrone aus dem Munitionslager des Fahrzeugs. Es braucht Strom."
+msgid "A Gatling gun: six barrels an electric drive spins, twenty shots a second once they are up to speed, which takes a moment. Its rifle rounds go through little armor and spray wide: poor against one man, murderous against a crowd. Each shot uses a 7.62mm round. It needs electricity."
+msgstr "Ein Gatling-MG: sechs Läufe, die ein Elektromotor dreht, zwanzig Schüsse pro Sekunde, sobald sie auf Touren sind, was einen Moment dauert. Seine Gewehrpatronen durchschlagen wenig Rüstung und streuen weit: schwach gegen einen Einzelnen, verheerend gegen eine Menge. Jeder Schuss verbraucht eine 7,62-mm-Patrone. Es braucht Strom."
 
 msgid "Ammo can [7.62mm]"
 msgstr "Munitionsdose [7,62mm]"
@@ -1230,8 +1230,8 @@ msgstr "Eine Holzkiste mit 3000 Gewehrpatronen in Zerfallgurten, zusammengesucht
 msgid "MWP1 rocket launcher"
 msgstr "MWP1-Raketenwerfer"
 
-msgid "A turntable on the back with a box of twenty rocket tubes, worked by the pilot: it lobs its rockets into crowds 30 to 150 m off, all twenty in a ripple, and only at three enemies or more with no friends near them. Then it reloads a tube every 2 seconds from the 80mm rockets in the vehicle's ammo store. It needs a little electricity."
-msgstr "Ein Drehkranz auf dem Rücken mit einem Kasten aus zwanzig Raketenrohren, vom Piloten bedient: Er wirft seine Raketen im Bogen in Menschenmengen 30 bis 150 m entfernt, alle zwanzig kurz nacheinander, und nur auf drei Feinde oder mehr ohne Freunde in ihrer Nähe. Danach lädt er alle 2 Sekunden ein Rohr mit den 80-mm-Raketen aus dem Munitionslager des Fahrzeugs nach. Er braucht etwas Strom."
+msgid "A turntable on the back with a box of twenty rocket tubes, worked by the pilot: it lobs its rockets into crowds 30 to 150 m off, all twenty in a ripple, and only at six enemies or more with no friends near them. Then it reloads a tube every 2 seconds from the 80mm rockets in the vehicle's ammo store. It needs a little electricity."
+msgstr "Ein Drehkranz auf dem Rücken mit einem Kasten aus zwanzig Raketenrohren, vom Piloten bedient: Er wirft seine Raketen im Bogen in Menschenmengen 30 bis 150 m entfernt, alle zwanzig kurz nacheinander, und nur auf sechs Feinde oder mehr ohne Freunde in ihrer Nähe. Danach lädt er alle 2 Sekunden ein Rohr mit den 80-mm-Raketen aus dem Munitionslager des Fahrzeugs nach. Er braucht etwas Strom."
 
 msgid "Rocket launcher"
 msgstr "Raketenwerfer"

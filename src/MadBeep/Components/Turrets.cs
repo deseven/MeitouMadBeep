@@ -25,7 +25,7 @@ static partial class Components
 
     /// <summary>
     /// The game's turrets: each its BUILDING record, the electricity that building draws, its gun's mesh for the item, and the game's bolts it
-    /// fires, one a shot from the vehicle's ammo store: Bolts [Regulars] for the crossbows, Bolts [Heavies] for the harpoon guns, no other grade.
+    /// fires, one a shot: Bolts [Regulars] for the crossbows, Bolts [Heavies] for the harpoon guns, no other grade.
     /// </summary>
     public static readonly ComponentDefinition
         MountedCrossbow = Gun("crossbow", "Mounted crossbow", "2881-gamedata.base", 0, 35, 1500, "crossturret_main01.mesh", TurretWeapon.RegularBolts),

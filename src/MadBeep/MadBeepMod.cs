@@ -152,49 +152,42 @@ public sealed partial class MadBeepMod : IMod, IModDataPhase
 
     /// <summary>
     /// How tall each vehicle's picture is drawn in its window (layout pixels, <see cref="VehicleDefinition.PictureSize"/>: the pictures are all
-    /// taller than wide). Each is as large as its slots' boxes leave of the doll's room (460 x 440 with a margin of 10): a long vehicle's in a
-    /// column either side, the picture at most 136 wide; a nearly square one's in rows over and under it, the picture at most 304 high.
+    /// taller than wide): as tall as the framework's doll room (660 x 500 with a margin of 10), or as its columns of boxes
+    /// (<see cref="Beside"/>) at their widest leave room for between them. The Cetus' leaves some height under it, for the boxes of its crowded stern.
     /// </summary>
     static readonly Dictionary<string, float> Heights = new()
     {
-        ["rat"] = 283, ["goby"] = 400, ["fly"] = 304, ["cart"] = 420, ["cicada"] = 420, ["cod"] = 420, ["dogfish"] = 420, ["dromedary"] = 324,
-        ["dugong"] = 379, ["firefly"] = 420, ["foxhound"] = 347, ["geep"] = 304, ["hog"] = 320, ["kayak"] = 420, ["mule"] = 417,
-        ["pelican"] = 368, ["puma"] = 309, ["rickshaw"] = 420, ["mwp1"] = 304, ["cetus"] = 420,
+        ["rat"] = 450, ["goby"] = 480, ["fly"] = 480, ["cart"] = 480, ["cicada"] = 480, ["cod"] = 480, ["dogfish"] = 480, ["dromedary"] = 480,
+        ["dugong"] = 440, ["firefly"] = 480, ["foxhound"] = 480, ["geep"] = 355, ["hog"] = 480, ["kayak"] = 480, ["mule"] = 480,
+        ["pelican"] = 480, ["puma"] = 480, ["rickshaw"] = 480, ["mwp1"] = 345, ["cetus"] = 430,
     };
 
     /// <summary>
-    /// The framework's slot block in the vehicle window: its least width and its height, the gap it keeps from another block, and the gaps
-    /// kept between the picture and a column of blocks beside it or a row over or under it (layout pixels).
+    /// The least width of the framework's slot block in the vehicle window, and the gap between a picture and a column of such blocks beside
+    /// it (layout pixels). A block grows about its middle to what the vehicle's longest slot name needs in the player's language, up to 216
+    /// (the Spanish "Depósito de combustible 2"): the gap leaves it that room, so that no block covers the picture.
     /// </summary>
-    const float BlockWidth = 140, BlockHeight = 48, BlockGap = 6, ColumnGap = 12, RowGap = 10;
+    const float BlockWidth = 140, ColumnGap = 38;
 
     /// <summary>
-    /// A slot's box in the column on <paramref name="side"/> of <paramref name="vehicle"/>'s picture (-1 left, 1 right), its middle (where
-    /// its leader line points) level with the point <paramref name="z"/> forward.
+    /// The gap of the vehicles that need another one: the ships with side thrusters (blocks up to 241 wide, in Russian); the Firefly, whose
+    /// slots lie so close together that its lines need the length to spread; the MWP1, as only its pods reach the picture's sides; and the Fly,
+    /// whose blocks stand on its picture, in the free corners between the rotor's blades.
+    /// </summary>
+    static readonly Dictionary<string, float> ColumnGaps = new()
+    {
+        ["dogfish"] = 50, ["dugong"] = 50, ["cetus"] = 50, ["firefly"] = 70, ["mwp1"] = 17, ["fly"] = -75,
+    };
+
+    /// <summary>
+    /// A slot's box in the column on <paramref name="side"/> of <paramref name="vehicle"/>'s picture (1 its left, -1 its right, as x goes),
+    /// its middle (where its leader line points) level with the point <paramref name="z"/> forward.
     /// </summary>
     static Vector2 Beside(string vehicle, int side, float z)
     {
         var top = Tops[vehicle];
         float unit = top.Y / Heights[vehicle];
-        return OnTop(vehicle, side * (top.X / 2 + (ColumnGap + BlockWidth / 2) * unit), z);
-    }
-
-    /// <summary>
-    /// A slot's box in the row over <paramref name="vehicle"/>'s picture, <paramref name="column"/> blocks from its middle (-1 the left one of
-    /// three, 0 the middle, -0.5 and 0.5 a pair).
-    /// </summary>
-    static Vector2 Over(string vehicle, float column) => InRow(vehicle, column, -(RowGap + BlockHeight / 2));
-
-    /// <summary>
-    /// A slot's box in the row under <paramref name="vehicle"/>'s picture, as <see cref="Over"/>.
-    /// </summary>
-    static Vector2 Under(string vehicle, float column) => InRow(vehicle, column, Heights[vehicle] + RowGap + BlockHeight / 2);
-
-    static Vector2 InRow(string vehicle, float column, float y)
-    {
-        var top = Tops[vehicle];
-        float height = Heights[vehicle], width = height * top.X / top.Y;
-        return new(0.5f + column * (BlockWidth + BlockGap) / width, y / height);
+        return OnTop(vehicle, side * (top.X / 2 + (ColumnGaps.GetValueOrDefault(vehicle, ColumnGap) + BlockWidth / 2) * unit), z);
     }
 
     /// <summary>
@@ -294,9 +287,10 @@ public sealed partial class MadBeepMod : IMod, IModDataPhase
     }
 
     /// <summary>
-    /// <paramref name="seat"/> as a gunner's, working the mount at <paramref name="at"/> facing <paramref name="yaw"/>.
+    /// <paramref name="seat"/> as a gunner's, working the mount at <paramref name="at"/> facing <paramref name="yaw"/>: it sits at the gun, so
+    /// it loads whichever stands there with the rounds it carries first.
     /// </summary>
-    static Seated Manning(SeatDefinition seat, Vector3 at, float yaw) => new(seat, (at, yaw));
+    static Seated Manning(SeatDefinition seat, Vector3 at, float yaw) => new(seat with { LoadsWeapons = true }, (at, yaw));
 
     /// <summary>
     /// A gunner's seat on a deck at <paramref name="floor"/>: its feet 8.3 under its mount's foot <paramref name="foot"/> and 3.5

@@ -1191,8 +1191,8 @@ msgstr "Arma externa"
 msgid "Heavy machine gun"
 msgstr "Metralhadora pesada"
 
-msgid "A heavy machine gun: two shots a second for as long as it has rounds, never stopping to reload. Each shot uses a 12.7mm round from the vehicle's ammo store, a can's before a crate's. It needs no electricity."
-msgstr "Uma metralhadora pesada: dois tiros por segundo enquanto tiver munição, sem nunca parar para recarregar. Cada tiro gasta um cartucho de 12,7 mm do depósito de munição do veículo, primeiro das latas e depois dos caixotes. Não precisa de eletricidade."
+msgid "A heavy machine gun: two shots a second for as long as it has rounds, never stopping to reload. Each shot uses a 12.7mm round, a can's before a crate's. It needs no electricity."
+msgstr "Uma metralhadora pesada: dois tiros por segundo enquanto tiver munição, sem nunca parar para recarregar. Cada tiro gasta um cartucho de 12,7 mm, primeiro das latas e depois dos caixotes. Não precisa de eletricidade."
 
 msgid "Ammo can [12.7mm]"
 msgstr "Lata de munição [12,7mm]"
@@ -1212,8 +1212,8 @@ msgstr "Uma torre precisa de um suporte próprio: no braço só cabe uma arma de
 msgid "Gatling gun"
 msgstr "Metralhadora Gatling"
 
-msgid "A Gatling gun: six barrels an electric drive spins, twenty shots a second once they are up to speed, which takes a moment. Its rifle rounds go through little armor and spray wide: poor against one man, murderous against a crowd. Each shot uses a 7.62mm round from the vehicle's ammo store. It needs electricity."
-msgstr "Uma metralhadora Gatling: seis canos girados por um motor elétrico, vinte tiros por segundo depois de pegarem velocidade, o que leva um momento. Seus cartuchos de fuzil atravessam pouca armadura e se espalham muito: fraca contra um homem só, arrasadora contra uma multidão. Cada tiro gasta um cartucho de 7,62 mm do depósito de munição do veículo. Precisa de eletricidade."
+msgid "A Gatling gun: six barrels an electric drive spins, twenty shots a second once they are up to speed, which takes a moment. Its rifle rounds go through little armor and spray wide: poor against one man, murderous against a crowd. Each shot uses a 7.62mm round. It needs electricity."
+msgstr "Uma metralhadora Gatling: seis canos girados por um motor elétrico, vinte tiros por segundo depois de pegarem velocidade, o que leva um momento. Seus cartuchos de fuzil atravessam pouca armadura e se espalham muito: fraca contra um homem só, arrasadora contra uma multidão. Cada tiro gasta um cartucho de 7,62 mm. Precisa de eletricidade."
 
 msgid "Ammo can [7.62mm]"
 msgstr "Lata de munição [7,62mm]"
@@ -1230,8 +1230,8 @@ msgstr "Um caixote de madeira com 3000 cartuchos de fuzil em fitas de elos, reco
 msgid "MWP1 rocket launcher"
 msgstr "Lança-foguetes do MWP1"
 
-msgid "A turntable on the back with a box of twenty rocket tubes, worked by the pilot: it lobs its rockets into crowds 30 to 150 m off, all twenty in a ripple, and only at three enemies or more with no friends near them. Then it reloads a tube every 2 seconds from the 80mm rockets in the vehicle's ammo store. It needs a little electricity."
-msgstr "Uma plataforma giratória nas costas com um bloco de vinte tubos lança-foguetes, operada pelo piloto: lança seus foguetes em arco contra multidões entre 30 e 150 m, os vinte em sequência, e só contra três inimigos ou mais sem amigos por perto. Depois recarrega um tubo a cada 2 segundos com os foguetes de 80 mm do depósito de munição do veículo. Precisa de um pouco de eletricidade."
+msgid "A turntable on the back with a box of twenty rocket tubes, worked by the pilot: it lobs its rockets into crowds 30 to 150 m off, all twenty in a ripple, and only at six enemies or more with no friends near them. Then it reloads a tube every 2 seconds from the 80mm rockets in the vehicle's ammo store. It needs a little electricity."
+msgstr "Uma plataforma giratória nas costas com um bloco de vinte tubos lança-foguetes, operada pelo piloto: lança seus foguetes em arco contra multidões entre 30 e 150 m, os vinte em sequência, e só contra seis inimigos ou mais sem amigos por perto. Depois recarrega um tubo a cada 2 segundos com os foguetes de 80 mm do depósito de munição do veículo. Precisa de um pouco de eletricidade."
 
 msgid "Rocket launcher"
 msgstr "Lança-foguetes"

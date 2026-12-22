@@ -10,7 +10,7 @@ namespace MadBeep;
 /// there are that vehicle's slot's. The seats given here are only places round the mount for a slot that says nothing. A turret mount is
 /// a slot of the kit's own (<see cref="Mounts"/>) and a station of its own (<see cref="Mount"/>), worked by its gunner's seat. Whatever has
 /// mounts brings room to the vehicle's ammo store (the framework's <see cref="ComponentDefinition.AmmoStore"/>), where its guns take their
-/// rounds from: room for a crate of rounds (4 by 4) at least, more where it has more guns or more room (<see cref="AmmoFor"/>).
+/// rounds from once their gunners carry none: room for a crate of rounds (4 by 4) at least, more where it has more guns or more room (<see cref="AmmoFor"/>).
 /// </summary>
 static partial class Components
 {
@@ -194,8 +194,8 @@ static partial class Components
 
     /// <summary>
     /// An attachment of <paramref name="kind"/> with <paramref name="seats"/> seats and then <paramref name="turrets"/> turret
-    /// mounts (its own slots, empty until a turret is installed) with their gunners' seats (<paramref name="held"/>: their riders
-    /// held in), in two files back from the mount, and their ammo store (<see cref="AmmoFor"/>, <paramref name="roomy"/>).
+    /// mounts (its own slots, empty until a turret is installed) with their gunners' seats (at the guns, loading
+    /// them by hand; <paramref name="held"/>: their riders held in), in two files back from the mount, and their ammo store (<see cref="AmmoFor"/>, <paramref name="roomy"/>).
     /// </summary>
     static ComponentDefinition Kit(string kind, string id, string name, int width, int height, float kg, int value, string mesh, int seats = 0,
         int turrets = 0, bool held = false, InventoryDefinition? storage = null, bool roomy = false) => new($"madbeep-{kind}-{id}")
@@ -209,7 +209,7 @@ static partial class Components
             .. Enumerable.Range(0, seats + turrets).Select(i =>
             {
                 var seat = new SeatDefinition(KitSeat(i)) { Secured = held, Side = KitSeat(i).X < 0 ? -1 : 1 };
-                return i < seats ? seat with { Clip = Poses.Sit } : seat;
+                return i < seats ? seat with { Clip = Poses.Sit } : seat with { LoadsWeapons = true };
             }),
         ],
         Weapons = [.. Enumerable.Range(0, turrets).Select(k => Mount(k, KitSeat(seats + k) + new Vector3(0, 8.3f, -3.5f), 0, seats + k))],

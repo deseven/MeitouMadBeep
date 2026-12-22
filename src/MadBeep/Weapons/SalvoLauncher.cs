@@ -312,7 +312,10 @@ sealed class SalvoLauncher(SalvoDefinition launcher) : IVehicleWeapon
     }
 
     public WeaponLook Look(ReadOnlySpan<float> memory) =>
-        memory.Length < Numbers ? default : new WeaponLook(0, 0) { Pose = memory[Away], Loads = (int)memory[Loaded] };
+        memory.Length < Numbers ? default : new WeaponLook(0, 0)
+        {
+            Pose = memory[Away], Loads = (int)memory[Loaded], Loading = memory[Salvo] == 0 && memory[Loaded] < Launcher.Tubes,
+        };
 
     /// <summary>
     /// Whether it would fire a salvo at the character in slot <paramref name="target"/>: it has a shell, and that one stands in a crowd it

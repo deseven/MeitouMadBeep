@@ -91,7 +91,7 @@ public sealed partial class MadBeepMod
             Components.EngineBay("engine", "Engine", EngineTier.Medium) with
             {
                 Required = true, Stock = Components.V6Diesel,
-                Mount = engine, Point = OnTop("hog", 0, 26), Box = Beside("hog", -1, 30),
+                Mount = engine, Point = OnTop("hog", 0, 26), Box = Beside("hog", 1, 27.4f),
                 Adapt = Shown(engine, (Components.V8, "madbeep_hog_engine_v8.mesh"), (Components.V8Diesel, "madbeep_hog_engine_v8.mesh"),
                     (Components.V10, "madbeep_hog_engine_v10.mesh"), (Components.V10Diesel, "madbeep_hog_engine_v10.mesh")),
                 Fit = (d, fitted) => Voiced(d, 3, 2200) with
@@ -101,22 +101,22 @@ public sealed partial class MadBeepMod
                         : d.Exhausts,
                 },
             },
-            Components.GearboxBay(EngineTier.Medium, Components.MediumLowGearbox) with { Point = OnTop("hog", 0, 17), Box = Beside("hog", 1, 20) },
+            Components.GearboxBay(EngineTier.Medium, Components.MediumLowGearbox) with { Point = OnTop("hog", 0, 17), Box = Beside("hog", 1, 17) },
             // Either side behind the cab.
-            .. Tanked(EngineTier.Medium, (new Vector3(-8, 0, -3), OnTop("hog", -8, -3), Beside("hog", -1, 0)),
-                (new Vector3(8, 0, -3), OnTop("hog", 8, -3), Beside("hog", 1, -4))),
+            .. Tanked(EngineTier.Medium, (new Vector3(-8, 0, -3), OnTop("hog", -8, -3), Beside("hog", -1, -3)),
+                (new Vector3(8, 0, -3), OnTop("hog", 8, -3), Beside("hog", 1, -3))),
             new SlotDefinition("gear")
             {
                 Name = "Wheels", Kind = Components.Gear, Width = 12, Height = 20, Required = true, Stock = Components.HalfTrackBogies,
-                Point = OnTop("hog", 11, -15), Box = Beside("hog", 1, -16), Empty = SlotDefinition.NoWheels,
+                Point = OnTop("hog", 11, -15), Box = Beside("hog", 1, -14.9f), Empty = SlotDefinition.NoWheels,
                 Fit = (d, gear) => gear.Id == Components.FullTrack.Id ? d with { Wheels = HogFullTrack() } : d,
             },
-            Sprung(new SlotDefinition("suspension") { Mount = new Vector3(0, HogFrontY, 23), Point = OnTop("hog", -7.4f, 23), Box = Beside("hog", -1, 17), Draws = false },
+            Sprung(new SlotDefinition("suspension") { Mount = new Vector3(0, HogFrontY, 23), Point = OnTop("hog", -7.4f, 23), Box = Beside("hog", -1, 22.9f), Draws = false },
                 [new(Components.StockSprings, 200), new(Components.OffRoadSprings, 280, Frequency: 1.3f), new(Components.LongSprings, 360, Frequency: 1.1f)]),
-            Armoured("hog", OnTop("hog", 0, 6), Beside("hog", 1, 8), 150, 350, 850),
+            Armoured("hog", OnTop("hog", 0, 6), Beside("hog", -1, 6.1f), 150, 350, 850),
             new SlotDefinition("bed")
             {
-                Name = "Bay", Kind = Components.Body, Width = 12, Height = 16, Point = OnTop("hog", 0, -17), Box = Beside("hog", -1, -18.7f),
+                Name = "Bay", Kind = Components.Body, Width = 12, Height = 16, Point = OnTop("hog", 0, -17), Box = Beside("hog", -1, -17),
                 Adapt = Fitted(
                     // The riders' hips 7.5 off the middle, their backs to the walls.
                     (Components.TroopCabin, [new("madbeep_hog_cabin.mesh")],

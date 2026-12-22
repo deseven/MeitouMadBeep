@@ -102,18 +102,18 @@ public sealed partial class MadBeepMod
             Components.EngineBay("engine", "Engine", EngineTier.Heavy) with
             {
                 Required = true, Stock = Components.V12Diesel,
-                Mount = new Vector3(0, 16, -18), Point = OnTop("dogfish", 0, -14), Box = Beside("dogfish", -1, -19.5f), Draws = false,
+                Mount = new Vector3(0, 16, -18), Point = OnTop("dogfish", 0, -14), Box = Beside("dogfish", -1, -7.7f), Draws = false,
                 Fit = (d, _) => Voiced(d, 5, 3000),
             },
             new SlotDefinition("screw")
             {
                 Name = "Propeller", Kind = Components.Propeller, Width = 8, Height = 8, Required = true, Stock = Components.LargeStockScrew,
                 // The screw's hub on the shaft's end (art/build_dogfish.py's SCREW), the item drawn there turning.
-                Mount = new Vector3(0, -9.4f, -101), Point = OnTop("dogfish", 0, -100), Box = Beside("dogfish", -1, -92), Adapt = Screwed(3.6f),
+                Mount = new Vector3(0, -9.4f, -101), Point = OnTop("dogfish", 0, -100), Box = Beside("dogfish", 1, -100.1f), Adapt = Screwed(3.6f),
             },
             new SlotDefinition("aft")
             {
-                Name = "Aft bay", Kind = Components.Deck, Width = 12, Height = 20, Point = OnTop("dogfish", 0, -60), Box = Beside("dogfish", 1, -65.5f),
+                Name = "Aft bay", Kind = Components.Deck, Width = 12, Height = 20, Point = OnTop("dogfish", 0, -60), Box = Beside("dogfish", -1, -65.2f),
                 Adapt = Fitted(
                     (Components.CrewCabin, [new("madbeep_dogfish_aft_cabin.mesh")],
                     [
@@ -133,7 +133,7 @@ public sealed partial class MadBeepMod
             },
             new SlotDefinition("fore")
             {
-                Name = "Fore bay", Kind = Components.Deck, Width = 12, Height = 12, Point = OnTop("dogfish", 0, 68), Box = Beside("dogfish", -1, 62.5f),
+                Name = "Fore bay", Kind = Components.Deck, Width = 12, Height = 12, Point = OnTop("dogfish", 0, 68), Box = Beside("dogfish", -1, 68),
                 Adapt = Fitted(
                     (Components.DeckBenches, [new("madbeep_dogfish_fore_seats.mesh")],
                     [
@@ -147,10 +147,10 @@ public sealed partial class MadBeepMod
                     ])),
             },
             // In the hull either side of the engine room's after end.
-            .. Tanked(EngineTier.Heavy, (new Vector3(-12, -4, -35), OnTop("dogfish", -12, -35), Beside("dogfish", -1, -55)),
-                (new Vector3(12, -4, -35), OnTop("dogfish", 12, -35), Beside("dogfish", 1, -25))),
-            Armoured("dogfish", OnTop("dogfish", 0, 20), Beside("dogfish", 1, 14.5f), 2000, 5000),
-            Thrustered(Components.ThrusterSize.Medium, new Vector3(0, -4, 88), OnTop("dogfish", 0, 88), Beside("dogfish", 1, 80), false),
+            .. Tanked(EngineTier.Heavy, (new Vector3(-12, -4, -35), OnTop("dogfish", -12, -35), Beside("dogfish", -1, -36.4f)),
+                (new Vector3(12, -4, -35), OnTop("dogfish", 12, -35), Beside("dogfish", 1, -36.4f))),
+            Armoured("dogfish", OnTop("dogfish", 0, 20), Beside("dogfish", 1, 20.1f), 2000, 5000),
+            Thrustered(Components.ThrusterSize.Medium, new Vector3(0, -4, 88), OnTop("dogfish", 0, 88), Beside("dogfish", 1, 88.2f), false),
         ];
     }
 

@@ -1191,8 +1191,8 @@ msgstr "바깥쪽 무장"
 msgid "Heavy machine gun"
 msgstr "중기관총"
 
-msgid "A heavy machine gun: two shots a second for as long as it has rounds, never stopping to reload. Each shot uses a 12.7mm round from the vehicle's ammo store, a can's before a crate's. It needs no electricity."
-msgstr "중기관총. 탄이 있는 한 초당 두 발씩 쏘며 재장전으로 멈추지 않는다. 한 발마다 탈것의 탄약고에서 12.7mm 탄을 하나 쓰며, 탄약통을 먼저 쓰고 그다음 탄약 상자를 쓴다. 전력이 필요 없다."
+msgid "A heavy machine gun: two shots a second for as long as it has rounds, never stopping to reload. Each shot uses a 12.7mm round, a can's before a crate's. It needs no electricity."
+msgstr "중기관총. 탄이 있는 한 초당 두 발씩 쏘며 재장전으로 멈추지 않는다. 한 발마다 12.7mm 탄을 하나 쓰며, 탄약통을 먼저 쓰고 그다음 탄약 상자를 쓴다. 전력이 필요 없다."
 
 msgid "Ammo can [12.7mm]"
 msgstr "탄약통 [12.7mm]"
@@ -1212,8 +1212,8 @@ msgstr "포탑은 전용 거치대가 필요하다: 팔에는 총만 달 수 있
 msgid "Gatling gun"
 msgstr "개틀링 기관총"
 
-msgid "A Gatling gun: six barrels an electric drive spins, twenty shots a second once they are up to speed, which takes a moment. Its rifle rounds go through little armor and spray wide: poor against one man, murderous against a crowd. Each shot uses a 7.62mm round from the vehicle's ammo store. It needs electricity."
-msgstr "개틀링 기관총. 전기 모터가 돌리는 총열 여섯 개로, 회전이 오르면 초당 스무 발을 쏘지만 거기까지 잠시 걸린다. 소총탄이라 갑옷은 거의 뚫지 못하고 넓게 흩어진다. 한 사람에게는 약하지만 무리에게는 파괴적이다. 한 발마다 탈것의 탄약고에서 7.62mm 탄을 하나 쓴다. 전력이 필요하다."
+msgid "A Gatling gun: six barrels an electric drive spins, twenty shots a second once they are up to speed, which takes a moment. Its rifle rounds go through little armor and spray wide: poor against one man, murderous against a crowd. Each shot uses a 7.62mm round. It needs electricity."
+msgstr "개틀링 기관총. 전기 모터가 돌리는 총열 여섯 개로, 회전이 오르면 초당 스무 발을 쏘지만 거기까지 잠시 걸린다. 소총탄이라 갑옷은 거의 뚫지 못하고 넓게 흩어진다. 한 사람에게는 약하지만 무리에게는 파괴적이다. 한 발마다 7.62mm 탄을 하나 쓴다. 전력이 필요하다."
 
 msgid "Ammo can [7.62mm]"
 msgstr "탄약통 [7.62mm]"
@@ -1230,8 +1230,8 @@ msgstr "벨트에 꿴 소총탄 3000발이 든 나무 상자. 주워 모아 손�
 msgid "MWP1 rocket launcher"
 msgstr "MWP1 로켓 발사기"
 
-msgid "A turntable on the back with a box of twenty rocket tubes, worked by the pilot: it lobs its rockets into crowds 30 to 150 m off, all twenty in a ripple, and only at three enemies or more with no friends near them. Then it reloads a tube every 2 seconds from the 80mm rockets in the vehicle's ammo store. It needs a little electricity."
-msgstr "등에 얹은 회전대와 로켓 발사관 스무 개짜리 상자로, 조종사가 다룬다. 30~150m 떨어진 무리에게 로켓을 포물선으로 스무 발 연달아 쏘아 넣지만, 적이 셋 이상이고 근처에 아군이 없을 때만 쏜다. 그다음에는 탈것의 탄약고에 있는 80mm 로켓으로 2초마다 발사관 하나씩 다시 장전한다. 전력이 조금 필요하다."
+msgid "A turntable on the back with a box of twenty rocket tubes, worked by the pilot: it lobs its rockets into crowds 30 to 150 m off, all twenty in a ripple, and only at six enemies or more with no friends near them. Then it reloads a tube every 2 seconds from the 80mm rockets in the vehicle's ammo store. It needs a little electricity."
+msgstr "등에 얹은 회전대와 로켓 발사관 스무 개짜리 상자로, 조종사가 다룬다. 30~150m 떨어진 무리에게 로켓을 포물선으로 스무 발 연달아 쏘아 넣지만, 적이 여섯 이상이고 근처에 아군이 없을 때만 쏜다. 그다음에는 탈것의 탄약고에 있는 80mm 로켓으로 2초마다 발사관 하나씩 다시 장전한다. 전력이 조금 필요하다."
 
 msgid "Rocket launcher"
 msgstr "로켓 발사기"
