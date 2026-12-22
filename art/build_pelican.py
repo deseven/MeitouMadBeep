@@ -1,7 +1,8 @@
 """Builds the Pelican in Blender (headless) and writes the game meshes: a flat-bottomed 4.4 by 13 m landing craft after the D-day LCVP,
 patched together from scrap plating. A hull with a raked forefoot, a plank well deck between high ribbed sides, the coxswain's open armoured
 station across the stern under a canvas awning (vision slits, the engine's hatch and its stack beside it), a lamp on each bow post, old tyres
-for fenders, and a bow ramp (its own mesh, drawn turned about the hinge).
+for fenders, a bow ramp (its own mesh, drawn turned about the hinge), and astern the kedge anchor's winch and roller (the anchor is its own
+mesh, build_anchors.py's, drawn hanging from the roller by the game).
 
     KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python build_pelican.py -- <textures dir> <out dir> [--preview <png>] [--picture <png>]
 
@@ -23,6 +24,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from blendkit import (OUT_DIR, PICTURE, PREVIEW, B, bake_vertex_ao, box, cylinder, export_tiled, hull, join, picture, placed, reset, torus, tube,
                       write_tiled_materials)
 from boatkit import export_part, fender, fitted_screw, headlamp, materials, render, render_helm, render_setup, show_tints, taken, views
+import anchorkit  # noqa: E402
 import armourkit as ak  # noqa: E402
 
 HALF_X, HALF_Z, DECK, BOTTOM, WATER = 22.0, 65.0, 7.0, -7.0, 2.0
@@ -40,6 +42,14 @@ EXHAUST_END = (16.0, 38.0, -62.4)
 # The screw's hub and its blades' length (the stock large one's: MadBeepMod's screw slot), and the rudder's stock a quarter of its chord behind
 # its leading edge, at the blade's top (MadBeepMod's rudder part turns about it).
 SCREW, SCREW_RADIUS, RUDDER = (0.0, BOTTOM - 1.7, -HALF_Z + 2.0), 2.3, (0.0, BOTTOM + 0.6, -HALF_Z + 0.2)
+# The kedge anchor (anchorkit's light one, ANCHOR_SCALE) astern, as the landing craft carried theirs to haul off a beach (the bow is the
+# ramp's): its chain from a winch on the transom's top (WINCH) over a roller on a bracket out over the stern (ROLLER, its radius), the anchor
+# hanging from it upright, its flukes across the stern clear of the transom's armour. HAWSE is where the chain leaves the roller downward,
+# ANCHOR_AT the stowed shackle's place under it (the turn is none: the anchor's own axes are the craft's).
+ANCHOR_SCALE, ANCHOR_X = 0.75, -12.0
+WINCH, ROLLER, ROLLER_R = (ANCHOR_X, 24.4, -63.9), (ANCHOR_X, 24.4, -66.7), 0.85
+HAWSE = (ANCHOR_X, ROLLER[1], ROLLER[2] - ROLLER_R)
+ANCHOR_AT = (ANCHOR_X, ROLLER[1] - 1.0, HAWSE[2])
 
 
 def build_hull(m):
@@ -92,6 +102,27 @@ def build_sides(m):
         add(box(name, (x0, y0, z0), (x1, y1, z1), m[mat], 0.05))
     # Inside the sides' ends, tops and outsides.
     add(box("transom", (-HALF_X + 0.1, DECK - 0.45, -HALF_Z + 0.1), (HALF_X - 0.1, SIDE_TOP - 0.1, -HALF_Z + 2), m["plating"], 0.4))
+    return parts
+
+
+def build_kedge(m):
+    """The kedge anchor's gear on the transom's top: the winch's drum between two cheeks with a crank, the bracket's two plates out over
+    the stern carrying the roller, and the chain from the drum over it."""
+    parts = []
+    add = parts.append
+    x, y, z = WINCH
+    top = SIDE_TOP - 0.1
+    for k, side in enumerate((-1, 1)):
+        add(box(f"winch_cheek{k}", (x + side * 1.9 - 0.25, top - 0.05, z - 1.3), (x + side * 1.9 + 0.25, y + 1.5, z + 1.1), m["dark"], 0.08))
+        add(box(f"roller_arm{k}", (x + side * 1.4 - 0.2, top - 0.05, ROLLER[2] - 0.75), (x + side * 1.4 + 0.2, y + 0.8, z - 1.3), m["steel"],
+                0.06))
+    add(cylinder("winch_drum", WINCH, 1.0, 3.3, m["rust"], axis="x", segments=12, bevel=0.1))
+    add(cylinder("winch_axle", WINCH, 0.3, 5.2, m["dark"], axis="x", segments=8, bevel=0.03))
+    add(tube("winch_crank", [(x - 2.6, y, z), (x - 2.6, y + 1.6, z + 0.4), (x - 3.4, y + 1.6, z + 0.4)], 0.18, m["dark"], sides=6))
+    add(cylinder("roller", ROLLER, ROLLER_R, 2.4, m["dark"], axis="x", segments=12, bevel=0.1))
+    add(cylinder("roller_pin", ROLLER, 0.25, 3.3, m["steel"], axis="x", segments=8, bevel=0.03))
+    lift = 0.45 * ANCHOR_SCALE
+    anchorkit.chain(add, "kedge_chain", (x, y + 1.0 + lift, z), (x, ROLLER[1] + ROLLER_R + lift, ROLLER[2]), "basic", m["dark"], ANCHOR_SCALE)
     return parts
 
 
@@ -210,7 +241,7 @@ def main():
     prefix = "MadBeepPelican"
     m = materials()
     m.update(ak.materials())
-    parts = build_hull(m) + build_sides(m) + build_station(m)
+    parts = build_hull(m) + build_sides(m) + build_station(m) + build_kedge(m)
     rudder = join("rudder", taken(parts, "rudder"))
     body = join("body", parts)
     ramp = join("ramp", build_ramp(m))
@@ -222,6 +253,8 @@ def main():
     bake_vertex_ao(rudder)
     used += export_part(rudder, prefix, os.path.join(OUT_DIR, "madbeep_pelican_rudder.mesh"), RUDDER, grime)
     write_tiled_materials(os.path.join(OUT_DIR, "madbeep_pelican.material"), prefix, used, OUT_DIR)
+    turn = anchorkit.frame((1.0, 0.0, 0.0), (0.0, 1.0, 0.0))
+    anchorkit.report("Pelican", 0, "basic", ANCHOR_SCALE, HAWSE, turn, ANCHOR_AT)
 
     if PICTURE:
         picture([body], PICTURE, [placed(ramp, (0, DECK, HALF_Z), (-1.5708, 0, 3.1416))])
@@ -232,13 +265,14 @@ def main():
         ramp.location = B((0, DECK, HALF_Z))
         ramp.rotation_euler = (-1.5708, 0, 3.1416)
         cam = render_setup(WATER)
+        anchorkit.show_stowed("basic", anchorkit.materials(), turn, ANCHOR_AT, ANCHOR_SCALE)
         # Bare, then with each tier of armour.
         for label, shown in (("", None), ("-scrap", "scrap"), ("-plates", "plates")):
             for tier, ob in armour.items():
                 ob.hide_render = tier != shown
             path = PREVIEW.replace(".png", label + ".png")
             render(cam, path, views(3.4), target=(0, 10, 0))
-            render(cam, path, [("-station", (-30, 70, -20))], target=(0, 14, -55))
+            render(cam, path, [("-station", (-30, 70, -20)), ("-kedge", (-40, 34, -110))], target=(0, 14, -55))
         for ob in armour.values():
             ob.hide_render = True
         screw = fitted_screw("large-stock", SCREW, SCREW_RADIUS)

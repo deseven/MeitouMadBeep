@@ -19,12 +19,12 @@
 
 ### Water
 - **Kayak**: paddled by its rider
-- **Goby**: a fast skiff with room for a second engine
-- **Cod**: a sampan for passengers, cargo or a turret
-- **Pelican**: a landing craft that runs onto the beach
-- **Dogfish**: a corvette, a warship or a trader with up to five turrets, its navigation lights lit at night
-- **Dugong**: a 14 by 40 m barge after the game's barge wrecks, with a bow ramp, a raised aft deck, a second engine bay, ten turret places and navigation lights
-- **Cetus**: a 90 m barge after the game's barge wrecks, with a wide ramp either side, raised fore and aft decks, a bridge for five, up to four engines, fifteen turret places and navigation lights
+- **Goby**: a fast skiff with room for a second engine and a grapnel at the bow
+- **Cod**: a sampan for passengers, cargo or a turret, with a grapnel at the bow
+- **Pelican**: a landing craft that runs onto the beach, with a kedge anchor astern
+- **Dogfish**: a corvette, a warship or a trader with up to five turrets and an anchor, its navigation lights lit at night
+- **Dugong**: a 14 by 40 m barge after the game's barge wrecks, with a bow ramp, two anchors, a raised aft deck, a second engine bay, ten turret places and navigation lights
+- **Cetus**: a 90 m barge after the game's barge wrecks, with a wide ramp either side, two anchors, raised fore and aft decks, a bridge for five, up to four engines, fifteen turret places and navigation lights
 
 ### Air
 - **Fly**: a light one-seat helicopter that barely lifts its pilot

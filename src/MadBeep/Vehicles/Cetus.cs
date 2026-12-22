@@ -42,6 +42,16 @@ public sealed partial class MadBeepMod
                 Deadrise = 0, Entrance = 0, BowRise = 0, Transom = 1,
                 Sheer = [new(-453, 40), new(-262, 40), new(-187, 27.5f), new(125, 27.5f), new(200, 40), new(430, 52), new(453, 52)],
             },
+            // An anchor either side of the bow's face in its hawse pipe (art/build_cetus.py).
+            Anchors = ShipAnchors(true, 1.4f, 800,
+                new AnchorPlace(new Vector3(62, 28.87f, 453))
+                {
+                    Stowed = new Vector3(62, 42.12f, 443.72f), StowedRotation = new Quaternion(-0.3007f, 0, 0, 0.9537f),
+                },
+                new AnchorPlace(new Vector3(-62, 28.87f, 453))
+                {
+                    Stowed = new Vector3(-62, 42.12f, 443.72f), StowedRotation = new Quaternion(-0.3007f, 0, 0, 0.9537f),
+                }) with { SinkSpeed = 15, HaulSpeed = 12, LetGoSpread = 4 },
         },
         Braking = 0.3f,
         // The body in four meshes, each culled on its own; a rudder behind each screw turning on its stock (art/build_cetus.py's RUDDER_*),

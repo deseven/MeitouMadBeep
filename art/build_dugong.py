@@ -28,6 +28,7 @@ import bmesh
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from blendkit import (OUT_DIR, PICTURE, PREVIEW, B, bake_vertex_ao, box, cylinder, export_tiled, hull, join, mesh_object, picture, placed,
                       reset, steering_wheel, tiled_material, torus, tube, write_tiled_materials)
+import anchorkit  # noqa: E402
 from boatkit import (Lofted, export_part, fender, fitted_screw, headlamp, house, materials, rails, render, render_helm, render_setup, show_tiling,
                      show_tints, sidelight, taken, views, white_light)
 
@@ -58,6 +59,12 @@ SIDELIGHT, MASTHEAD, STERN_LIGHT = (32.0, 54.0, -152.0), (0.0, 118.0, 0.0), (0.0
 # The screw's hub and its blades' length (the stock large one's: MadBeepMod's screw slot), and the rudder's stock a quarter of its chord behind
 # its leading edge (MadBeepMod's rudder part turns about it).
 SCREW, SCREW_RADIUS, RUDDER = (0.0, -11.5, -191.0), 5.0, (0.0, -10.0, -196.9)
+# The anchors (anchorkit's heavy one at ANCHOR_SCALE), one in each side of the bow at ANCHOR_Z: hauled up a hawse pipe that runs up and
+# inboard at the flukes' tilt from upright, so that the flukes lie upright against the side, their pin ANCHOR_PIN_Y high, the shackle
+# coming up out of the deck pipe; the chain from there over the deck to a navel pipe (NAVEL, +-x) down to its locker. anchor(side): the
+# hawse (where the chain leaves the hull), the turn, the stowed shackle's place and the deck pipe's.
+ANCHOR_Z, ANCHOR_PIN_Y, ANCHOR_SCALE = 184.0, 5.0, 1.0
+NAVEL = (60.0, DECK, 193.0)
 
 
 def beam(z):
@@ -110,6 +117,22 @@ def outline(inset):
 
 
 HULL = Lofted(stations(), section)
+
+
+def anchor(side):
+    """The anchor stowed in the bow's side (1 port, -1 starboard): its hawse, its turn, its shackle's place, its deck pipe's top."""
+    from mathutils import Vector
+    s, c = math.sin(anchorkit.FLUKE_TILT), math.cos(anchorkit.FLUKE_TILT)
+    up = Vector((-side * s, c, 0.0))
+    turn = anchorkit.frame((0.0, 0.0, -side), up)
+    pin = Vector((side * HALF_X, ANCHOR_PIN_Y, ANCHOR_Z))
+    origin = pin - turn @ Vector((0.0, anchorkit.HEAVY_PIN * ANCHOR_SCALE, 0.0))
+    # Clear of the side under the rim and of the rim's face over it.
+    origin = anchorkit.clear("heavy", turn, origin, ANCHOR_SCALE, lambda p: side * p.x - (HALF_X if p.y < 12.4 else HALF_X + RIM_OUT),
+                             (side, 0.0, 0.0))
+    hawse = origin + up * ((side * origin.x - HALF_X) / s)
+    deck = origin + up * ((DECK - origin.y) / c)
+    return hawse, turn, origin, deck
 
 
 def rim_top(z):
@@ -244,7 +267,8 @@ def bitts(add, name, x, y, z, m, along="z"):
 
 def hull_fittings(m, add):
     """Old tyres hung over the sides for fenders, mooring bitts, patches on the plating, the screw with its shaft bracket and the rudder,
-    the lamps lighting the ramp from the bow's corners."""
+    the lamps lighting the ramp from the bow's corners; the anchors' hawse pipes, the bolster plates their flukes lie on, the deck pipes
+    and the chain over the deck to the navel pipes."""
     for side in (-1, 1):
         for i, z in enumerate((-150.0, -90.0, -30.0, 30.0, 90.0, 150.0)):
             fender(add, f"fender{side}{i}", (side * (HALF_X + 2.3), 7.0, z + 6.0 * side), dict(m, dark=m["rubber"]), radius=3.0)
@@ -258,11 +282,33 @@ def hull_fittings(m, add):
         x, y, z = side * RAMP_LAMP[0], RAMP_LAMP[1], RAMP_LAMP[2]
         add(tube(f"ramp_lamp_post{side}", [(x, DECK + RIM - 0.2, z - 1.0), (x, y - 1.2, z - 1.0)], 0.35, m["dark"], sides=8))
         headlamp(add, f"ramp_lamp{side}", (x, y, z), m, radius=1.1)
+        anchor_gear(m, add, side)
     x, y, z = SCREW
     add(tube("shaft", [(0.0, y, -150.0), (0.0, y, z - 0.5)], 0.7, m["dark"]))
     add(box("shaft_bracket", (-0.4, y, z + 3.0), (0.4, bottom(z + 4.0) + 0.6, z + 5.0), m["dark"], 0.1))
     # The screw is the fitted item, drawn turning by MadBeepMod on the shaft's end; the rudder a part of its own turning on its stock.
     add(box("rudder", (-0.5, -15.0, -199.6), (0.5, bottom(-198.0) + 0.5, -196.0), m["dark"], 0.15))
+
+
+def anchor_gear(m, add, side):
+    """A side's anchor gear: the hawse pipe's mouth (a ring round its dark bore) where the shank goes in, the bolster plate behind the
+    flukes, the deck pipe the shackle comes up out of, the chain from it to the navel pipe."""
+    hawse, turn, origin, deck = anchor(side)
+    up = turn.col[1]
+    t = lambda p: tuple(p)
+    add(tube(f"hawse_bore{side}", [t(hawse + up * 3.0), t(hawse - up * 0.75)], 1.6, m["dark"], sides=12))
+    add(tube(f"hawse_ring{side}", [t(hawse + up * 1.0), t(hawse - up * 0.55)], 2.2, m["rail"], sides=14))
+    least = min(side * p.x for p in anchorkit.placed(anchorkit.outer_points("heavy"), turn, origin, ANCHOR_SCALE))
+    lo = min(p.y for p in anchorkit.placed(anchorkit.outer_points("heavy"), turn, origin, ANCHOR_SCALE)) - 0.6
+    out = least - HALF_X - 0.15
+    add(hull(f"bolster{side}", [(side * (beam(z) + d), y, z) for z in (ANCHOR_Z - 6.5, ANCHOR_Z, ANCHOR_Z + 5.0) for y in (lo, 12.2)
+                                for d in (-0.2, out)], m["patch"], 0.1))
+    add(tube(f"deck_pipe{side}", [t(deck - up * 1.0), t(deck + up * 0.7)], 2.0, m["rail"], sides=14))
+    add(tube(f"deck_bore{side}", [t(deck - up * 0.5), t(deck + up * 0.8)], 1.5, m["dark"], sides=12))
+    nx, ny, nz = NAVEL
+    add(cylinder(f"navel{side}", (side * nx, ny + 0.35, nz), 1.7, 0.8, m["rail"], axis="y", segments=14, bevel=0.1))
+    add(cylinder(f"navel_bore{side}", (side * nx, ny + 0.5, nz), 1.15, 0.7, m["dark"], axis="y", segments=12, bevel=0.0))
+    anchorkit.chain(add, f"chain{side}", t(origin), (side * nx, ny + 0.8, nz), "heavy", m["dark"], ANCHOR_SCALE)
 
 
 def mast(m, add):
@@ -419,6 +465,9 @@ def main():
     bake_vertex_ao(rudder)
     used += export_part(rudder, prefix, os.path.join(OUT_DIR, "madbeep_dugong_rudder.mesh"), RUDDER, grime)
     write_tiled_materials(os.path.join(OUT_DIR, "madbeep_dugong.material"), prefix, used, OUT_DIR)
+    for i, side in enumerate((1, -1)):
+        hawse, turn, origin, _ = anchor(side)
+        anchorkit.report("Dugong", i, "heavy", ANCHOR_SCALE, hawse, turn, origin)
 
     if PICTURE:
         picture([body], PICTURE, [placed(ramp, (0, RAMP_Y, HALF_Z - RAMP_L), (0, 0, math.pi)), placed(gate, (0, RAMP_Y, HALF_Z + GATE_T / 2))])
@@ -432,7 +481,11 @@ def main():
         ramp.rotation_euler = (0, 0, math.pi)
         gate.location = B((0, RAMP_Y, HALF_Z + GATE_T / 2))
         cam = render_setup(WATER, size=12000)
+        for side in (1, -1):
+            _, turn, origin, _ = anchor(side)
+            anchorkit.show_stowed("heavy", anchorkit.materials(), turn, origin, ANCHOR_SCALE)
         render(cam, PREVIEW, [(s, eye) for s, eye in views(10.0)], target=(0, 20, 0))
+        render(cam, PREVIEW, [("-anchor", (150, 30, 250)), ("-anchor-deck", (30, 60, 150))], target=(62, 10, 184))
         render(cam, PREVIEW, [("-house", (-110, 120, -60)), ("-top", (0, 900, 1))], target=(0, 40, -150))
         render(cam, PREVIEW, [("-deck", (-50, 70, 230))], target=(0, 20, 0))
         # Lowered: slid out and tilted down 13 degrees, the gate sunk.

@@ -10,7 +10,7 @@ public sealed partial class MadBeepMod
     /// 400), floating 1.6 m deep, a raised rim round a flat well deck for people and vehicles, a 1 m higher aft deck reached by a slope either
     /// side carrying a plain two-storey wheelhouse (a captain who steers, a navigator and a lookout), a short mast amidships with the masthead
     /// light and two floodlights, ten turret mounts on the decks. A 9 by 14 m ramp across the square bow is stowed under the deck behind a gate:
-    /// it slides out and tilts down to the shore the barge has run onto, or to 1 m under the water afloat (art/build_dugong.py makes the
+    /// it slides out and tilts down to the shore the barge has run onto, or to 1 m under the water at anchor (art/build_dugong.py makes the
     /// meshes). Four tanks built into the bottom of the hull, port and starboard amidships and aft, between the ramp's stowage and the
     /// engine room: 45,000 l, a week of its stock engine at full power; no tank or armour slots. Its hull displaces
     /// 701.1 t at its draft, with its stock V16 diesel (<see cref="DugongSlots"/>: 900 kW), its screw, its side thrusters, its fuel and its
@@ -37,6 +37,16 @@ public sealed partial class MadBeepMod
             Draft = 16, SideDrag = 30, TurnRate = 0.15f, Beaches = true, Class = HullClass.Carrier, ScrewDiameter = 20,
             // The rim is its reserve of buoyancy, 1 m over the well deck and the aft deck.
             Form = new HullForm { Deadrise = 0, Entrance = 0, BowRise = 0.3f, Transom = 1, Sheer = [new(-200, 36), new(-130, 36), new(-70, 26), new(200, 26)] },
+            // An anchor either side of the bow in its hawse pipe, its flukes against the side (art/build_dugong.py).
+            Anchors = ShipAnchors(true, 1, 450,
+                new AnchorPlace(new Vector3(69, 8.45f, 184))
+                {
+                    Stowed = new Vector3(62.35f, 17.94f, 184), StowedRotation = new Quaternion(-0.2126f, 0.6744f, 0.2126f, 0.6744f),
+                },
+                new AnchorPlace(new Vector3(-69, 8.45f, 184))
+                {
+                    Stowed = new Vector3(-62.35f, 17.94f, 184), StowedRotation = new Quaternion(-0.2126f, -0.6744f, -0.2126f, 0.6744f),
+                }) with { SinkSpeed = 14, HaulSpeed = 15 },
         },
         // Engine off it drifts on for a long way.
         Braking = 0.5f,

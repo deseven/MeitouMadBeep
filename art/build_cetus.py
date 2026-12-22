@@ -28,6 +28,7 @@ from mathutils import Matrix, Vector
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from blendkit import (OUT_DIR, PICTURE, PREVIEW, B, bake_vertex_ao, box, cylinder, export_tiled, hull, join, picture, reset, steering_wheel,
                       tiled_material, torus, tube, write_tiled_materials)
+import anchorkit  # noqa: E402
 from boatkit import (Lofted, export_part, fender, fitted_screw, headlamp, materials, own_uvs, rails, render, render_helm, render_setup,
                      show_tiling, show_tints, sidelight, sweep, taken, white_light, window_wall)
 
@@ -67,6 +68,11 @@ SCREW_RADIUS, RUDDER_Y, RUDDER_Z = 11.0, -6.0, -444.5
 # The Barge01 atlas' bands (rows from the image's top): the riveted plating, the corrugated plate, the rail strip.
 PLATING, CORRUGATED, STRIP = (0.62, 1.0), (0.44, 0.565), (0.575, 0.605)
 TILE = 100.0
+# The anchors (anchorkit's heavy one at ANCHOR_SCALE) in the bow's face either side (+-ANCHOR_X): hauled up a hawse pipe that runs up and
+# aft at the flukes' tilt from upright, so that the flukes lie upright against the face, their pin ANCHOR_PIN_Y high; the pipe comes out on
+# the fore deck, its chain from there to the windlass' gypsy (GYPSY_X). anchor(side): the hawse (where the chain leaves the hull), the turn,
+# the stowed shackle's place and the deck pipe's.
+ANCHOR_X, ANCHOR_PIN_Y, ANCHOR_SCALE, GYPSY_X = 62.0, 24.0, 1.4, 13.5
 
 
 def beam(z):
@@ -125,6 +131,20 @@ def stations():
 
 
 HULL = Lofted(stations(), section)
+
+
+def anchor(side):
+    """The anchor stowed in the bow's face (side 1 port, -1 starboard): its hawse, its turn, its shackle's place, its deck pipe's top."""
+    s, c = math.sin(anchorkit.FLUKE_TILT), math.cos(anchorkit.FLUKE_TILT)
+    up = Vector((0.0, c, -s))
+    turn = anchorkit.frame((1.0, 0.0, 0.0), up)
+    pin = Vector((side * ANCHOR_X, ANCHOR_PIN_Y, HALF_Z))
+    origin = pin - turn @ Vector((0.0, anchorkit.HEAVY_PIN * ANCHOR_SCALE, 0.0))
+    # Clear of the face's plating (the bulwark's plate stands 0.15 proud of it).
+    origin = anchorkit.clear("heavy", turn, origin, ANCHOR_SCALE, lambda p: p.z - (HALF_Z + 0.15), (0.0, 0.0, 1.0))
+    hawse = origin + up * ((origin.z - HALF_Z) / s)
+    deck = origin + up * ((FORE_FORE - origin.y) / c)
+    return hawse, turn, origin, deck
 
 
 def band(top_y, rows=PLATING, tile=TILE, bottom_y=None):
@@ -198,7 +218,7 @@ def rim_path(bow, gap=GAP):
 def build_hull(m):
     """The hull: its plating (the atlas' riveted band down from the well deck's edge, bands over it where the sheer rises), the bulwark and
     its rounded cap rail round both ends with a gap either side for the ramps and a guide post at each end of a gap, the slots the ramps
-    slide out of, old tyres hung as fenders, the anchors at the bow, the two screws on their shafts under the raked stern and a rudder
+    slide out of, old tyres hung as fenders, the anchors' hawse pipes in the bow's face with the bolster plates their flukes lie on, the two screws on their shafts under the raked stern and a rudder
     behind each."""
     parts = []
     add = parts.append
@@ -243,19 +263,22 @@ def build_hull(m):
         # sides drawn with the port one's mesh).
         add(box(f"rudder{side}", (x - 0.6, -26.0, -449.0), (x + 0.6, bottom(-445.0) + 1.0, -440.0), m["barge"], 0.2))
         add(tube(f"rudder_stock{side}", [(x, -6.0, RUDDER_Z), (x, bottom(RUDDER_Z) + 3.0, RUDDER_Z)], 0.7, m["dark"]))
-        # A stockless anchor hauled up into its hawse at the bow.
-        ax = side * 62.0
-        add(cylinder(f"hawse{side}", (ax, 38.0, HALF_Z - 0.2), 2.4, 1.2, m["dark"], axis="z", segments=14, bevel=0.2))
-        add(tube(f"anchor_shank{side}", [(ax, 37.5, HALF_Z + 1.0), (ax, 26.0, HALF_Z + 2.0)], 0.8, m["dark"]))
-        add(hull(f"anchor_crown{side}", [(ax + dx, y, HALF_Z + dz) for dx, y in ((-4.5, 27.0), (4.5, 27.0), (-3.5, 23.0), (3.5, 23.0), (0.0, 24.0))
-                                         for dz in (1.0, 3.2)], m["dark"], 0.3))
+        # The hawse pipe's mouth in the bow's face (a ring round its dark bore) the anchor's shank goes into, the bolster plate behind its
+        # flukes (anchor(): the anchor itself is its own mesh, drawn stowed there by the game).
+        hawse, turn, origin, _ = anchor(side)
+        up = turn.col[1]
+        add(tube(f"hawse_bore{side}", [tuple(hawse + up * 4.0), tuple(hawse - up * 1.0)], 2.3, m["dark"], sides=14))
+        add(tube(f"hawse_ring{side}", [tuple(hawse + up * 1.4), tuple(hawse - up * 0.75)], 3.1, m["steel"], sides=16))
+        pts = anchorkit.placed(anchorkit.outer_points("heavy"), turn, origin, ANCHOR_SCALE)
+        out, lo, hi = min(p.z for p in pts) - 0.15, min(p.y for p in pts) - 1.0, max(p.y for p in pts) + 1.0
+        add(box(f"bolster{side}", (side * ANCHOR_X - 9.5, lo, HALF_Z - 0.3), (side * ANCHOR_X + 9.5, hi, out), m["barge"], 0.2))
     return parts
 
 
 def build_deck(m):
     """The decks: the well's plating, the raised fore deck (its top rising 1.2 m toward the bow) and aft deck as blocks on it with a
     bulkhead toward the well, the slopes up to them along the bulwark, rails where a drop is more than a step, the hatches' coamings in the
-    well, bollards, mushroom vents, the windlass and a jack staff at the bow, the ensign staff at the stern with the stern light on the rail
+    well, bollards, mushroom vents, the windlass with the anchors' chains from its gypsies to their deck pipes and a jack staff at the bow, the ensign staff at the stern with the stern light on the rail
     beside it, and the lamps lighting the ramps."""
     parts = []
     add = parts.append
@@ -311,9 +334,15 @@ def build_deck(m):
     add(box("windlass_bed", (-20.0, wy - 0.2, 432.0), (20.0, wy + 2.0, 442.0), m["dark"], 0.3))
     add(cylinder("windlass_barrel", (0.0, wy + 5.0, 437.0), 3.0, 22.0, m["red"], axis="x", segments=16, bevel=0.3))
     for side in (-1, 1):
-        add(cylinder(f"gypsy{side}", (side * 13.5, wy + 5.0, 437.0), 4.0, 3.0, m["dark"], axis="x", segments=16, bevel=0.3))
+        add(cylinder(f"gypsy{side}", (side * GYPSY_X, wy + 5.0, 437.0), 4.0, 3.0, m["dark"], axis="x", segments=16, bevel=0.3))
         add(box(f"windlass_cheek{side}", (side * 11.0 - 0.8, wy, 433.0), (side * 11.0 + 0.8, wy + 8.0, 441.0), m["steel"], 0.2))
-        add(tube(f"chain{side}", [(side * 13.5, wy + 1.5, 440.0), (side * 62.0, wy - 0.2, 448.0)], 0.7, m["dark"], sides=6))
+        _, turn, _, deck = anchor(side)
+        up = turn.col[1]
+        add(tube(f"deck_pipe{side}", [tuple(deck - up * 1.2), tuple(deck + up * 1.0)], 3.0, m["steel"], sides=16))
+        add(tube(f"deck_bore{side}", [tuple(deck - up * 0.6), tuple(deck + up * 1.1)], 2.3, m["dark"], sides=14))
+        lift = 0.72 * ANCHOR_SCALE
+        anchorkit.chain(add, f"chain{side}", (deck.x - side * 1.5, wy + lift, deck.z), (side * (GYPSY_X + 2.0), wy + lift, 437.0), "heavy",
+                        m["dark"], ANCHOR_SCALE)
     add(tube("jack_staff", [(0.0, wy + 11.0, 448.5), (0.0, wy + 38.0, 448.5)], 0.35, m["post"]))
     add(tube("ensign_staff", [(-10.0, AFT_FLOOR, -449.6), (-10.0, AFT_FLOOR + 45.0, -449.6)], 0.4, m["post"]))
     add(hull("ensign", [(x, y, -449.6 + dz) for dz in (-0.06, 0.06) for (x, y) in ((-10.4, AFT_FLOOR + 44.0), (-10.4, AFT_FLOOR + 33.0),
@@ -574,6 +603,9 @@ def main():
         bake_vertex_ao(ob)
         used += export_tiled(ob, prefix, os.path.join(OUT_DIR, f"madbeep_cetus_{name}.mesh"), dirt)
     write_tiled_materials(os.path.join(OUT_DIR, "madbeep_cetus.material"), prefix, used, OUT_DIR)
+    for i, side in enumerate((1, -1)):
+        hawse, turn, origin, _ = anchor(side)
+        anchorkit.report("Cetus", i, "heavy", ANCHOR_SCALE, hawse, turn, origin)
     body = [objects[n] for n in ("hull", "deck", "house", "mast")]
     ramps = {}
     for side in (-1, 1):
@@ -597,6 +629,10 @@ def main():
         show_tiling(list(objects.values()) + list(rudders.values()))
         cam = render_setup(WATER, size=30000)
         cam.data.clip_end = 20000
+        for side in (1, -1):
+            _, turn, origin, _ = anchor(side)
+            anchorkit.show_stowed("heavy", anchorkit.materials(), turn, origin, ANCHOR_SCALE)
+        render(cam, PREVIEW, [("-anchor", (160, 40, 560)), ("-anchor-deck", (0, 110, 380))], target=(40, 35, 445))
         afloat = math.radians(11.5)
         moving = []
         for side in (1, -1):

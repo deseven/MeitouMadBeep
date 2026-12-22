@@ -1,6 +1,7 @@
 """Builds the Cod in Blender (headless) and writes the game meshes: a 9 m plank sampan, a common workhorse. Upswept square ends, an arched
 straw-mat canopy on posts amidships over a thwart for two, a helmsman's deck at the stern with a scrap engine on a pivot driving a long
-shaft over the transom (a long-tail), a lantern on a bamboo pole at the bow, a sculling oar lashed along the side.
+shaft over the transom (a long-tail), a lantern on a bamboo pole and a timber windlass for the grapnel at the bow, a sculling oar lashed
+along the side.
 
     KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python build_cod.py -- <textures dir> <out dir> [--preview <png>] [--picture <png>]
 
@@ -9,7 +10,8 @@ the attachments' madbeep_cod_seats.mesh (two thwarts ahead of the canopy), madbe
 madbeep_cod_turret.mesh (a pedestal and its gunner's stool), the armour's madbeep_cod_armour_scrap.mesh and madbeep_cod_armour_plates.mesh
 (armourkit's tiers), the long-tail's madbeep_cod_tail.mesh (the engine on its post with its shaft and tiller, its origin on the post,
 PIVOT) and madbeep_cod.material. The screw is the fitted item's mesh (build_propellers.py), drawn turning on the shaft's end (SCREW) and swung
-with the long-tail; --preview also renders it swung hard over each way (-helm-*).
+with the long-tail; --preview also renders it swung hard over each way (-helm-*). The grapnel is build_anchors.py's mesh drawn at
+ANCHOR_SCALE, drawn by the game in its roller (anchor(): its hawse and stowed pose, printed); --preview renders it there (-anchor).
 
 Geometry is in the game's vehicle space (units of 10 cm; x across, y up, z forward, origin at the physics box's middle): the box is 24 by 8
 by 90, floating 3.5 deep, so the water is at y -0.5 (the floor is over it with a full load too, or the water would show inside). The floor's
@@ -22,8 +24,10 @@ import os
 import sys
 
 import numpy as np
+from mathutils import Vector
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import anchorkit  # noqa: E402
 import armourkit as ak  # noqa: E402
 from blendkit import (OUT_DIR, PICTURE, PREVIEW, bake_vertex_ao, box, cylinder, export_tiled, hull, join, picture, reset, torus, tube,
                       write_tiled_materials)
@@ -51,6 +55,11 @@ SHAFT_RAKE = math.atan2(SHAFT_START[1] - SHAFT_END[1], SHAFT_START[2] - SHAFT_EN
 SCREW, SCREW_RADIUS = (0.0, SHAFT_END[1] - 0.2 * math.sin(SHAFT_RAKE), SHAFT_END[2] - 0.2 * math.cos(SHAFT_RAKE)), 1.5
 # The share of the rudder's angle the long-tail swings by: its tiller swings across the helmsman's front (MadBeepMod's).
 TAIL_SHARE = 0.6
+# The grapnel (anchorkit's, ANCHOR_SCALE) on the port side of the bow, clear of the lantern's pole and the mooring bitt: its rope from a
+# timber windlass on the bow deck (WINCH, the drum's middle) over a roller on a bracket on the bow's top (ROLLER, its radius), the grapnel
+# stowed in the roller, its shank over it and its tines out past the bow (anchorkit.over_roller), held in by the rope.
+ANCHOR_SCALE, ANCHOR_X = 1.4, 3.0
+WINCH, DRUM_R, ROLLER, ROLLER_R = (ANCHOR_X, 9.3, 36.5), 0.5, (ANCHOR_X, 10.95, 45.3), 0.55
 
 HULL = Hull(
     STERN, BOW,
@@ -168,8 +177,45 @@ def stern(m, add):
         add(torus(f"coil{i}", (-4.6, SEAT_TOP + 0.2 + 0.32 * i, -36.5), 1.5 - 0.1 * i, 0.18, m["rope"], axis="y", segments=14))
 
 
+def anchor():
+    """The grapnel stowed in its roller: its hawse, its turn and its ring's place (anchorkit.over_roller)."""
+    return anchorkit.over_roller(ANCHOR_X, ROLLER, ROLLER_R, 2.4, math.radians(6), ANCHOR_SCALE)
+
+
+def anchor_gear(m, add):
+    """The grapnel's gear: a windlass of two timber posts on the bow deck with a wooden drum between them, its rope wound on, an iron crank and
+    a pawl; a roller between two iron cheeks on a strap over the bow's top; and the rope from the drum to the stowed grapnel's ring."""
+    x, y, z = WINCH
+    rope = anchorkit.ROPE_RADIUS * ANCHOR_SCALE
+    for k, side in enumerate((-1, 1)):
+        px = x + side * 1.05
+        add(box(f"windlass_post{k}", (px - 0.3, BOW_DECK - 0.2, z - 0.45), (px + 0.3, y + 1.0, z + 0.45), m["post"], 0.08))
+        add(tube(f"windlass_knee{k}", [(px, BOW_DECK, z - 1.6), (px, y - 0.6, z - 0.4)], 0.16, m["post"], sides=6))
+    add(box("windlass_sill", (x - 1.5, BOW_DECK - 0.1, z - 0.6), (x + 1.5, BOW_DECK + 0.25, z + 0.6), m["post"], 0.05))
+    add(cylinder("windlass_drum", WINCH, DRUM_R, 1.55, m["post"], axis="x", segments=12, bevel=0.05))
+    add(cylinder("windlass_axle", WINCH, 0.14, 3.3, m["dark"], axis="x", segments=8, bevel=0.02))
+    anchorkit.rope_drum(add, "windlass_rope", WINCH, DRUM_R, 1.3, m["rope"], rope=rope)
+    add(tube("windlass_crank", [(x + 1.45, y, z), (x + 1.55, y + 1.2, z - 0.3), (x + 2.1, y + 1.2, z - 0.3)], 0.09, m["dark"], sides=6))
+    add(cylinder("windlass_grip", (x + 2.15, y + 1.2, z - 0.3), 0.15, 0.7, m["post"], axis="x", segments=8, bevel=0.03))
+    add(cylinder("windlass_ratchet", (x - 1.45, y, z), 0.6, 0.14, m["rust"], axis="x", segments=10, bevel=0.0))
+    add(tube("windlass_pawl", [(x - 1.5, y + 1.0, z - 0.35), (x - 1.5, y + 0.55, z - 0.05)], 0.07, m["dark"], sides=6))
+    rx, ry, rz = ROLLER
+    top = HULL.sheer(BOW - 0.8) - 0.08
+    add(box("roller_strap", (rx - 0.7, top - 0.05, BOW - 1.2), (rx + 0.7, top + 0.15, BOW + 0.15), m["rust"], 0.03))
+    add(box("roller_strap_face", (rx - 0.7, top - 2.4, BOW - 0.05), (rx + 0.7, top, BOW + 0.15), m["rust"], 0.03))
+    for k, side in enumerate((-1, 1)):
+        add(cylinder(f"roller_bolt{k}", (rx + side * 0.4, top - 1.8, BOW + 0.17), 0.12, 0.12, m["dark"], axis="z", segments=6, bevel=0.0))
+        add(hull(f"roller_cheek{k}", [(rx + side * 0.55 + dx, yy, zz) for dx in (-0.08, 0.08) for yy, zz in ((top + 0.02, BOW - 1.1),
+                 (top + 0.02, rz + 0.4), (ry - 0.7, rz + 0.6), (ry + 0.95, rz + 0.3), (ry + 0.8, BOW - 0.7))], m["dark"], 0.02))
+    add(cylinder("roller", ROLLER, ROLLER_R, 1.05, m["post"], axis="x", segments=12, bevel=0.06))
+    add(cylinder("roller_pin", ROLLER, 0.13, 1.6, m["dark"], axis="x", segments=8, bevel=0.02))
+    _, turn, ring = anchor()
+    tied = Vector(ring) + turn @ Vector((0.0, -0.28 * ANCHOR_SCALE, 0.0))
+    add(tube("anchor_rope", [(x, y + DRUM_R + 4 * rope, z + 0.1), tuple(tied)], rope, m["rope"]))
+
+
 def bow(m, add):
-    """The bow deck: the lantern on a bamboo pole leaning ahead, a mooring post, an anchor stone on its rope."""
+    """The bow deck: the lantern on a bamboo pole leaning ahead, a mooring post with a coil of line by it, the grapnel's gear."""
     lx, ly, lz = LAMP
     add(tube("pole", [(0, BOW_DECK, 38.0), (0, ly + 2.2, lz - 2.4), (0, ly + 2.8, lz + 0.2)], 0.24, m["bamboo"]))
     add(tube("pole_stay", [(0, BOW_DECK, 34.5), (0, ly - 1.0, lz - 3.4)], 0.12, m["bamboo"]))
@@ -177,9 +223,9 @@ def bow(m, add):
     lantern(add, "lamp", LAMP, m, radius=1.0, height=2.2)
     add(tube("bitt", [(-2.6, BOW_DECK, 41.5), (-2.6, BOW_DECK + 2.0, 41.5)], 0.4, m["post"]))
     add(tube("bitt_bar", [(-3.6, BOW_DECK + 1.4, 41.5), (-1.6, BOW_DECK + 1.4, 41.5)], 0.2, m["post"]))
-    add(box("anchor", (1.6, BOW_DECK, 33.6), (4.2, BOW_DECK + 1.5, 36.6), m["dark"], 0.5))
     for i in range(2):
-        add(torus(f"anchor_rope{i}", (3.0, BOW_DECK + 0.2 + 0.3 * i, 39.2), 1.2, 0.16, m["rope"], axis="y", segments=12))
+        add(torus(f"mooring_line{i}", (-3.2, BOW_DECK + 0.2 + 0.3 * i, 37.0), 1.2, 0.16, m["rope"], axis="y", segments=12))
+    anchor_gear(m, add)
 
 
 def build_seats(m):
@@ -311,6 +357,8 @@ def main():
         bake_vertex_ao(ob)
         used += export_tiled(ob, prefix, os.path.join(OUT_DIR, f"madbeep_cod_{name}.mesh"), grime)
     write_tiled_materials(os.path.join(OUT_DIR, "madbeep_cod.material"), prefix, used, OUT_DIR)
+    hawse, turn, ring = anchor()
+    anchorkit.report("Cod", 0, "grapnel", ANCHOR_SCALE, hawse, turn, ring)
 
     if PICTURE:
         picture([objects["body"], tail], PICTURE)
@@ -330,6 +378,10 @@ def main():
             objects[f"armour_{tier}"].hide_render = False
             render(cam, PREVIEW.replace(".png", f"-{tier}.png"), views(2.4), target=(0, 4, 0))
             objects[f"armour_{tier}"].hide_render = True
+        _, turn, ring = anchor()
+        grapnel = anchorkit.show_stowed("grapnel", anchorkit.materials(), turn, ring, ANCHOR_SCALE)
+        render(cam, PREVIEW, [("-anchor", (22, 20, 62)), ("-anchor-deck", (-8, 22, 26))], target=(3, 9, 41))
+        grapnel.hide_render = True
         # The long-tail swung by the helm as MadBeepMod swings it (MadBeepMod.CodSwing of the rudder's angle).
         screw = fitted_screw("stock", SCREW, SCREW_RADIUS, SHAFT_RAKE)
         render_helm(cam, PREVIEW, [(tail, tail.matrix_world.copy(), PIVOT, None), (screw, screw.matrix_world.copy(), PIVOT, None)],

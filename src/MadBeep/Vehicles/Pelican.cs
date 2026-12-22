@@ -9,8 +9,8 @@ public sealed partial class MadBeepMod
     /// The Pelican, a landing craft after the D-day LCVP: a 4.4 by 13 m flat-bottomed hull (its physics box 44 by 14 by 130), 12.8 t laden, floating
     /// 0.9 m deep; a 9.6 t hull that needs an engine and a screw (<see cref="PelicanSlots"/>: its stock V6 diesel, screw and 2,000 l tank make it
     /// 10.6 t, 12.2 t with the tank full, 110 kW, about 15 km/h; a second engine fits beside the first); a well deck at y 7 between high sides, the coxswain's open armoured station across the stern under an awning (a body box),
-    /// a lamp on each bow post and a 3 by 2.2 m bow ramp, lowered at the shore or in the water (to 1 m under it, for swimmers); it runs onto
-    /// the beach and stops there (art/build_pelican.py makes the meshes).
+    /// a lamp on each bow post and a 3 by 2.2 m bow ramp, lowered at the shore or in the water at anchor (to 1 m under it, for swimmers); it runs onto
+    /// the beach and stops there, its kedge anchor astern (art/build_pelican.py makes the meshes).
     /// </summary>
     static VehicleDefinition Pelican(string id, string name) => new(id)
     {
@@ -28,6 +28,10 @@ public sealed partial class MadBeepMod
         {
             Draft = 9, SideDrag = 30, TurnRate = 0.35f, Beaches = true, Class = HullClass.Carrier,
             Form = new HullForm { Deadrise = 0, Entrance = 0, BowRise = 0.4f, Transom = 1 },
+            // The kedge anchor astern on its roller (art/build_pelican.py), to haul off the beach it runs its bow onto: a short chain, its
+            // waters a beach's.
+            Anchors = ShipAnchors(false, 0.75f, 300, new AnchorPlace(new Vector3(-12, 24.4f, -67.55f)) { Stowed = new Vector3(-12, 23.4f, -67.55f) })
+                with { SinkSpeed = 10, LetGoSpread = 1 },
         },
         // The least it brakes with, engine off (it drifts down); under power its screw astern does more.
         Braking = 2,

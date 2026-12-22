@@ -1,13 +1,14 @@
 """Builds the Goby in Blender (headless) and writes the game meshes: a 5.5 m flat-bottomed plank skiff patched with steel, a fast scout. A
-raised foredeck with a lantern on a post, a steel console with a bare windshield frame on the driver's side, a bench for two behind it, a
-scrap engine clamped on the transom with its pipe turned up and back.
+raised foredeck with a lantern on a post and a hand winch for the grapnel, a steel console with a bare windshield frame on the driver's side,
+a bench for two behind it, a scrap engine clamped on the transom with its pipe turned up and back.
 
     KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python build_goby.py -- <textures dir> <out dir> [--preview <png>] [--picture <png>]
 
 Drawn with boatkit (the game's building textures tiled, ambient occlusion and grime in the vertex colours). Writes madbeep_goby_body.mesh,
 the attachments' madbeep_goby_seats.mesh (a second bench ahead of the console) and madbeep_goby_cargo.mesh (crates on the floor and the
 foredeck), the armour's madbeep_goby_armour_scrap.mesh (armourkit's scrap tier), the outboard motor's madbeep_goby_motor.mesh (its origin on
-its swivel, MOTOR) and madbeep_goby.material. The screw is the fitted item's mesh (build_propellers.py), drawn turning on the gearcase (SCREW)
+its swivel, MOTOR) and madbeep_goby.material. The grapnel is build_anchors.py's mesh, drawn by the game in its roller (anchor(): its hawse
+and stowed pose, printed); --preview renders it there (-anchor). The screw is the fitted item's mesh (build_propellers.py), drawn turning on the gearcase (SCREW)
 and swung with the motor; --preview also renders the motor hard over each way and the screw (-helm-*).
 
 Geometry is in the game's vehicle space (units of 10 cm; x across, -x the driver's side, y up, z forward, origin at the physics box's middle):
@@ -15,10 +16,14 @@ the box is 18 by 6 by 55, floating 1.5 deep, so the water is at y -1.5 (the floo
 inside). The floor's top is at FLOOR, the benches' cushions' tops at SEAT_TOP,
 their middles at BENCH_Z (the stock one) and FRONT_BENCH_Z (the attachment's); MadBeepMod's seats are 4.5 under and 1.5 behind those.
 """
+import math
 import os
 import sys
 
+from mathutils import Vector
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import anchorkit  # noqa: E402
 import armourkit as ak  # noqa: E402
 from blendkit import (OUT_DIR, PICTURE, PREVIEW, bake_vertex_ao, box, cylinder, export_tiled, hull, join, picture, reset, torus, tube,
                       write_tiled_materials)
@@ -36,6 +41,11 @@ EXHAUST_END = (2.4, 11.6, -30.6)
 # The screw's hub on the gearcase's end and its blades' length (the stock small one's: MadBeepMod's screw slot), and the motor's swivel on the
 # clamp (MadBeepMod's motor part swings about the upright through it).
 SCREW, SCREW_RADIUS, MOTOR = (0.0, -4.4, -31.3), 1.3, (0.0, 4.0, -28.3)
+# The grapnel (anchorkit's, at ANCHOR_SCALE) on the port side of the bow, clear of the lantern's post: its rope from a hand winch on the
+# foredeck (WINCH, the drum's middle) over a roller on a bracket on the bow's top (ROLLER, its radius), the grapnel stowed in the roller, its
+# shank over it and its tines out past the bow (anchorkit.over_roller), held in by the rope.
+ANCHOR_SCALE, ANCHOR_X = 1.0, 2.4
+WINCH, DRUM_R, ROLLER, ROLLER_R = (ANCHOR_X, 4.1, 22.0), 0.35, (ANCHOR_X, 5.2, 28.3), 0.4
 
 HULL = Hull(
     STERN, BOW,
@@ -126,8 +136,49 @@ def engine(m, add):
     add(tube("steer_arm", [(0, 5.4, STERN + 0.9), (0, 5.0, STERN + 2.6), (-3.0, 2.0, STERN + 3.0)], 0.1, m["dark"]))
 
 
+def anchor():
+    """The grapnel stowed in its roller: its hawse, its turn and its ring's place (anchorkit.over_roller)."""
+    return anchorkit.over_roller(ANCHOR_X, ROLLER, ROLLER_R, 1.5, math.radians(6), ANCHOR_SCALE)
+
+
+def anchor_gear(m, add):
+    """The grapnel's gear: a hand winch bolted to the foredeck (a bent steel stand, the drum with its rope wound on, a ratchet and its pawl,
+    the crank), a roller between two cheek plates on a strap over the bow's top, and the rope from the drum to the stowed grapnel's ring."""
+    x, y, z = WINCH
+    add(box("winch_foot", (x - 0.8, FOREDECK - 0.1, z - 1.0), (x + 0.8, FOREDECK + 0.15, z + 1.0), m["dark"], 0.05))
+    for k, side in enumerate((-1, 1)):
+        sx = x + side * 0.62
+        add(hull(f"winch_stand{k}", [(sx + dx, yy, zz) for dx in (-0.07, 0.07) for yy, zz in ((FOREDECK, z - 0.9), (FOREDECK, z + 0.9),
+                                                                                       (y + 0.5, z - 0.35), (y + 0.5, z + 0.35))], m["steel"], 0.02))
+    add(cylinder("winch_axle", WINCH, 0.1, 1.9, m["dark"], axis="x", segments=8, bevel=0.02))
+    add(cylinder("winch_drum", WINCH, DRUM_R, 1.2, m["rust"], axis="x", segments=12, bevel=0.03))
+    for k, side in enumerate((-1, 1)):
+        add(cylinder(f"winch_flange{k}", (x + side * 0.5, y, z), DRUM_R + 0.45, 0.06, m["dark"], axis="x", segments=14, bevel=0.0))
+    anchorkit.rope_drum(add, "winch_rope", WINCH, DRUM_R, 0.92, m["rope"], rope=anchorkit.ROPE_RADIUS * ANCHOR_SCALE)
+    add(cylinder("winch_ratchet", (x - 0.78, y, z), 0.42, 0.12, m["steel"], axis="x", segments=10, bevel=0.0))
+    add(tube("winch_pawl", [(x - 0.8, y + 0.75, z - 0.45), (x - 0.8, y + 0.4, z - 0.05)], 0.05, m["dark"], sides=6))
+    add(tube("winch_crank", [(x + 0.95, y, z), (x + 0.95, y - 0.1, z - 1.0), (x + 1.4, y - 0.1, z - 1.0)], 0.07, m["dark"], sides=6))
+    add(cylinder("winch_grip", (x + 1.45, y - 0.1, z - 1.0), 0.12, 0.6, m["red"], axis="x", segments=8, bevel=0.02))
+    rx, ry, rz = ROLLER
+    top = HULL.sheer(BOW - 0.6) - 0.08
+    # The strap bent over the bow's top and down its face, bolted through.
+    add(box("roller_strap", (rx - 0.55, top - 0.05, BOW - 0.9), (rx + 0.55, top + 0.12, BOW + 0.12), m["steel"], 0.03))
+    add(box("roller_strap_face", (rx - 0.55, 3.2, BOW - 0.05), (rx + 0.55, top, BOW + 0.12), m["steel"], 0.03))
+    for k, side in enumerate((-1, 1)):
+        add(cylinder(f"roller_bolt{k}", (rx + side * 0.32, 3.6, BOW + 0.14), 0.09, 0.1, m["dark"], axis="z", segments=6, bevel=0.0))
+    for k, side in enumerate((-1, 1)):
+        add(hull(f"roller_cheek{k}", [(rx + side * 0.42 + dx, yy, zz) for dx in (-0.06, 0.06) for yy, zz in ((top + 0.02, BOW - 0.8),
+                 (top + 0.02, rz + 0.3), (ry - 0.5, rz + 0.45), (ry + 0.7, rz + 0.25), (ry + 0.6, BOW - 0.5))], m["steel"], 0.02))
+    add(cylinder("roller", ROLLER, ROLLER_R, 0.8, m["dark"], axis="x", segments=12, bevel=0.05))
+    add(cylinder("roller_pin", ROLLER, 0.1, 1.2, m["steel"], axis="x", segments=8, bevel=0.02))
+    _, turn, ring = anchor()
+    tied = Vector(ring) + turn @ Vector((0.0, -0.28 * ANCHOR_SCALE, 0.0))
+    add(tube("anchor_rope", [(x, y + DRUM_R + 4 * anchorkit.ROPE_RADIUS, z + 0.1), tuple(tied)], anchorkit.ROPE_RADIUS * ANCHOR_SCALE,
+             m["rope"]))
+
+
 def bow(m, add):
-    """The foredeck's fittings: the lantern on its post, a cleat, a towing ring and a rolled tarp."""
+    """The foredeck's fittings: the lantern on its post, a cleat, a towing ring, a rolled tarp and the grapnel's gear."""
     lx, ly, lz = LAMP
     add(tube("lamp_post", [(0, FOREDECK, lz - 2.2), (0, ly + 2.6, lz - 2.2), (0, ly + 2.9, lz - 1.4), (0, ly + 2.4, lz)], 0.16, m["steel"]))
     add(tube("lamp_hang", [(0, ly + 2.4, lz), (0, ly + 1.6, lz)], 0.05, m["dark"]))
@@ -136,6 +187,7 @@ def bow(m, add):
     add(tube("cleat_bar", [(0, FOREDECK + 0.55, 18.4), (0, FOREDECK + 0.55, 21.6)], 0.14, m["steel"]))
     add(torus("tow", (0, 2.4, BOW + 0.25), 0.5, 0.12, m["dark"], axis="x", segments=12))
     add(cylinder("tarp_roll", (0, FOREDECK + 0.6, 16.0), 0.6, 5.8, m["canvas"], axis="x", segments=12, bevel=0.2))
+    anchor_gear(m, add)
 
 
 def build_seats(m):
@@ -207,6 +259,8 @@ def main():
         bake_vertex_ao(ob)
         used += export_tiled(ob, prefix, os.path.join(OUT_DIR, f"madbeep_goby_{name}.mesh"), grime)
     write_tiled_materials(os.path.join(OUT_DIR, "madbeep_goby.material"), prefix, used, OUT_DIR)
+    hawse, turn, ring = anchor()
+    anchorkit.report("Goby", 0, "grapnel", ANCHOR_SCALE, hawse, turn, ring)
 
     if PICTURE:
         picture([objects["body"], motor], PICTURE)
@@ -224,6 +278,10 @@ def main():
         objects["armour_scrap"].hide_render = False
         render(cam, PREVIEW.replace(".png", "-scrap.png"), views(1.5))
         objects["armour_scrap"].hide_render = True
+        _, turn, ring = anchor()
+        grapnel = anchorkit.show_stowed("grapnel", anchorkit.materials(), turn, ring, ANCHOR_SCALE)
+        render(cam, PREVIEW, [("-anchor", (16, 12, 40)), ("-anchor-deck", (-6, 14, 14))], target=(2, 4, 25))
+        grapnel.hide_render = True
         screw = fitted_screw("stock", SCREW, SCREW_RADIUS)
         render_helm(cam, PREVIEW, [(motor, motor.matrix_world.copy(), MOTOR, None), (screw, screw.matrix_world.copy(), MOTOR, SCREW)],
                     (14, -12, -52), (0, 0, -29))

@@ -7,8 +7,8 @@ public sealed partial class MadBeepMod
 {
     /// <summary>
     /// The Goby: a 5.5 m flat-bottomed plank skiff patched with steel, a fast scout (its physics box 18 by 6 by 55), floating 15 cm deep. A
-    /// bench for two behind a console on the driver's side, a 5 by 5 inventory without stacking, a lantern on a post on its foredeck, a scrap
-    /// engine clamped on its transom; the space ahead of the console takes a bay's kit (art/build_goby.py makes its meshes). A
+    /// bench for two behind a console on the driver's side, a 5 by 5 inventory without stacking, a lantern on a post and a grapnel's winch on
+    /// its foredeck, a scrap engine clamped on its transom; the space ahead of the console takes a bay's kit (art/build_goby.py makes its meshes). A
     /// 326 kg hull that needs an engine and a screw (<see cref="GobySlots"/>: its stock twin 2-stroke and screw make it 395 kg, 16 kW,
     /// about 30 km/h; a second engine fits beside the first); without either it only floats.
     /// </summary>
@@ -28,6 +28,12 @@ public sealed partial class MadBeepMod
         {
             Draft = 1.5f, SideDrag = 25, TurnRate = 0.9f,
             Form = new HullForm { Deadrise = 0.05f, Entrance = 0.3f, BowRise = 0.5f, Transom = 1 },
+            // A grapnel on a rope from a hand winch on the foredeck, stowed in a roller on the bow's port side (art/build_goby.py): its rope
+            // reaches a bed some 24 m under the water: a short line kept it from anchoring even close to a coast.
+            Anchors = BoatAnchor(1, 250, new AnchorPlace(new Vector3(2.4f, 5.69f, 28.7f))
+            {
+                Stowed = new Vector3(2.4f, 5.89f, 26.8f), StowedRotation = new Quaternion(-0.6691f, 0, 0, 0.7431f),
+            }),
         },
         // The least it brakes with, engine off (it drifts down); under power its screw astern does more.
         Braking = 5,

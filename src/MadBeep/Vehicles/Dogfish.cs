@@ -35,6 +35,11 @@ public sealed partial class MadBeepMod
                 Deadrise = 0.2f, Entrance = 0.45f, BowRise = 0.15f, Transom = 0.6f,
                 Sheer = [new(38, 12), new(40, 15.5f), new(42, 19), new(59, 19.25f), new(76, 20), new(93, 21.25f), new(110, 23)],
             },
+            // Its anchor in the forecastle's port bulwark, flat against the side (art/build_dogfish.py).
+            Anchors = ShipAnchors(false, 1, 350, new AnchorPlace(new Vector3(7.07f, 18.97f, 99.15f))
+            {
+                Stowed = new Vector3(7.45f, 17.53f, 99.37f), StowedRotation = new Quaternion(-0.036f, -0.8394f, -0.0232f, 0.5418f),
+            }) with { SinkSpeed = 12, LetGoSpread = 1 },
         },
         Braking = 1,
         // The rudder behind the screw turns on its stock (art/build_dogfish.py's RUDDER), its gear an escort's, quick for a ship.

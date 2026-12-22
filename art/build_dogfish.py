@@ -28,6 +28,7 @@ from blendkit import (OUT_DIR, PICTURE, PREVIEW, bake_vertex_ao, box, cylinder, 
                       write_tiled_materials)
 from boatkit import (Hull, bench, crate, ease, export_part, fender, fitted_screw, headlamp, house, lantern, materials, rails, render, render_helm,
                      render_setup, show_tints, sidelight, stool, taken, turret_tub, views, white_light)
+import anchorkit  # noqa: E402
 import armourkit as ak  # noqa: E402
 
 STERN, BOW, BOTTOM, WATER = -110.0, 110.0, -12.0, 2.0
@@ -60,6 +61,11 @@ EXHAUST_END = (0.0, 45.5, -11.6)
 # The screw's hub and its blades' length (the stock large one's: MadBeepMod's screw slot), and the rudder's stock a quarter of its chord behind
 # its leading edge, at its top (MadBeepMod's rudder part turns about it).
 SCREW, SCREW_RADIUS, RUDDER = (0.0, -9.4, -101.0), 3.6, (0.0, -3.6, -104.6)
+# The anchor (anchorkit's light one at scale 1) on the port bow: its shackle hangs at the hull's side ANCHOR_Y high at ANCHOR_Z, under its
+# hawse in the forecastle's bulwark, the anchor flat against the side (anchor(): the hawse and the stowed pose, printed).
+ANCHOR_Z, ANCHOR_Y, ANCHOR_SCALE = 99.0, 17.6, 1.0
+# The windlass' gypsy the chain runs to, on its port end.
+GYPSY = (3.4, FC + 1.6, 101.0)
 
 
 def smooth(t):
@@ -73,6 +79,25 @@ HULL = Hull(
     bottom=lambda z: BOTTOM + 8.0 * ease((-z - 70) / 40) + 2.0 * ease((z - 60) / 50),
     sheer=lambda z: 12.0 + 7.0 * smooth((z - 38) / 4) + 4.0 * ease((z - 42) / 68),
     flat=0.6, vee=2.0, thick=0.8, stations=45)
+
+
+def surface(z, y):
+    """The port side's outside at (z, y) and its outward normal."""
+    from mathutils import Vector
+    e = 0.05
+    dz = (HULL.side(z + e, y) - HULL.side(z - e, y)) / (2 * e)
+    dy = (HULL.side(z, y + e) - HULL.side(z, y - e)) / (2 * e)
+    return Vector((HULL.side(z, y), y, z)), Vector((1.0, -dy, -dz)).normalized(), Vector((dy, 1.0, 0.0)), Vector((dz, 0.0, 1.0))
+
+
+def anchor():
+    """The anchor stowed: its hawse (the lip's middle, where the chain leaves the hull), its turn (its shank down the side, its stock
+    along it) and its shackle's place, clear of the side; and the side's normal there."""
+    at, n, up, along = surface(ANCHOR_Z, ANCHOR_Y)
+    turn = anchorkit.frame(along, up)
+    origin = anchorkit.clear("basic", turn, at + n * 0.8, ANCHOR_SCALE, lambda p: (p - at).dot(n), n, gap=0.35)
+    lip, ln, _, _ = surface(ANCHOR_Z, ANCHOR_Y + 1.4)
+    return lip + ln * 0.35, turn, origin, ln
 
 
 def gunner(turret):
@@ -99,15 +124,12 @@ def build_body(m):
 
 
 def hull_fittings(m, add):
-    """On the hull: a rubbing strake, scrap plates, portholes along the forecastle, an anchor either side of the bow, old tyres for fenders,
-    the main deck's rails with the stern light, the rudder and the screw."""
+    """On the hull: a rubbing strake, scrap plates, portholes along the forecastle, the anchor's hawse in the port bulwark and the plate it
+    lies on, old tyres for fenders, the main deck's rails with the stern light, the rudder and the screw."""
     for side in (-1, 1):
         add(tube(f"strake{side}", [(side * (HULL.side(z, 8.0) + 0.3), 8.0, z) for z in HULL.zs() if z <= 84], 0.5, m["steel"]))
         for i, z in enumerate((50.0, 60.0, 70.0, 80.0)):
             add(cylinder(f"port{side}{i}", (side * (HULL.side(z, 15.0) + 0.05), 15.0, z), 0.9, 0.3, m["dark"], axis="x", segments=12, bevel=0.05))
-        x = side * (HULL.side(92.0, 14.0) + 0.3)
-        add(box(f"anchor{side}", (x - 0.4, 10.0, 90.0), (x + 0.4, 16.5, 91.2), m["dark"], 0.1))
-        add(box(f"anchor_fluke{side}", (x - 0.5, 9.4, 88.2), (x + 0.5, 10.6, 93.0), m["dark"], 0.2))
         for i, z in enumerate((-80.0, -30.0, 20.0)):
             fender(add, f"fender{side}{i}", (side * (HULL.side(z, 6.5) + 1.7), 6.5, z), m, radius=2.8)
         rail = [(side * (HULL.beam(z) - 1.2), 12.0, z) for z in HULL.zs() if z <= BREAK - 2]
@@ -115,6 +137,12 @@ def hull_fittings(m, add):
     w = HULL.beam(STERN) - 1.2
     rails(add, "rail_stern", [(-w, 12.0, STERN + 1.2), (w, 12.0, STERN + 1.2)], m, height=8.0, every=11.0)
     white_light(add, "stern_light", STERN_LIGHT, -1, m, stand=20.0)
+    # The hawse: a pipe through the bulwark from the forecastle out over the anchor, its lip ringed; the anchor's bed on the side under it.
+    hawse, _, _, n = anchor()
+    inner = (HULL.half(ANCHOR_Z, FC + 0.9) - 0.3, FC + 0.9, ANCHOR_Z)
+    add(tube("hawse_pipe", [inner, tuple(hawse + n * 0.1)], 0.55, m["dark"], sides=10))
+    add(tube("hawse_lip", [tuple(hawse - n * 0.45), tuple(hawse)], 0.85, m["steel"], sides=12))
+    add(HULL.plate("anchor_bed", 1, ANCHOR_Z - 7.5, ANCHOR_Z + 7.0, 3.4, ANCHOR_Y + 0.6, m["plating"], proud=0.2))
     add(HULL.plate("patch_a", 1, -48.0, -30.0, 3.0, 10.0, m["rust"], proud=0.3))
     add(HULL.plate("patch_b", 1, 44.0, 58.0, 6.0, 12.5, m["red"], proud=0.3))
     add(HULL.plate("patch_c", -1, -86.0, -70.0, 4.0, 10.5, m["red"], proud=0.3))
@@ -220,7 +248,8 @@ def casing(m, add):
 
 
 def foredeck(m, add):
-    """At the bow: the lamps on their stalks, the windlass and its chain, the jackstaff."""
+    """At the bow: the lamps on their stalks, the windlass with a gypsy on its port end and the anchor's chain from it to the hawse, the
+    jackstaff."""
     lx, ly, lz = BOW_LAMP
     for side in (-1, 1):
         add(tube(f"bow_stalk{side}", [(side * lx, FC, lz - 1.2), (side * lx, ly, lz - 1.2)], 0.3, m["dark"]))
@@ -228,6 +257,12 @@ def foredeck(m, add):
     add(cylinder("windlass", (0, FC + 1.6, 101.0), 1.5, 4.4, m["rust"], axis="x", segments=12, bevel=0.15))
     for side in (-1, 1):
         add(box(f"windlass_cheek{side}", (side * 2.4 - 0.3, FC, 99.6), (side * 2.4 + 0.3, FC + 3.0, 102.4), m["dark"], 0.1))
+    gx, gy, gz = GYPSY
+    add(cylinder("gypsy_axle", (2.85, gy, gz), 0.45, 0.6, m["steel"], axis="x", segments=10, bevel=0.05))
+    add(cylinder("gypsy", GYPSY, 1.4, 0.9, m["dark"], axis="x", segments=12, bevel=0.15))
+    width = 0.9 * ANCHOR_SCALE / 2
+    anchorkit.chain(add, "chain", (HULL.half(ANCHOR_Z, FC) - 0.8, FC + width, ANCHOR_Z + 0.3), (gx, FC + width, gz - 0.8), "basic",
+                    m["dark"], ANCHOR_SCALE)
     add(tube("jackstaff", [(0, FC, 105.0), (0, FC + 12.0, 106.0)], 0.2, m["post"]))
 
 
@@ -419,6 +454,8 @@ def main():
         bake_vertex_ao(ob)
         used += export_tiled(ob, prefix, os.path.join(OUT_DIR, f"madbeep_dogfish_{name}.mesh"), grime)
     write_tiled_materials(os.path.join(OUT_DIR, "madbeep_dogfish.material"), prefix, used, OUT_DIR)
+    hawse, turn, origin, _ = anchor()
+    anchorkit.report("Dogfish", 0, "basic", ANCHOR_SCALE, hawse, turn, origin)
 
     if PICTURE:
         picture([objects["body"]], PICTURE)
@@ -434,7 +471,11 @@ def main():
 
         show(())
         screw = fitted_screw("large-stock", SCREW, SCREW_RADIUS)
+        _, turn, origin, _ = anchor()
+        anchorkit.show_stowed("basic", anchorkit.materials(), turn, origin, ANCHOR_SCALE)
         render(cam, PREVIEW, views(5.6), target=(0, 18, 0))
+        render(cam, PREVIEW, [("-anchor", (55, 24, 140))], target=(8, 12, 95))
+        render(cam, PREVIEW, [("-anchor-deck", (-6, 46, 80))], target=(4, 19, 99))
         render_helm(cam, PREVIEW, [(rudder, rudder.matrix_world.copy(), RUDDER, None), (screw, screw.matrix_world.copy(), None, SCREW)],
                     (45, -30, -160), (0, -8, -102))
         for suffix, names in (("-a", ("aft_cabin", "fore_seats")), ("-b", ("aft_cargo", "fore_turrets")), ("-c", ("aft_turrets",))):

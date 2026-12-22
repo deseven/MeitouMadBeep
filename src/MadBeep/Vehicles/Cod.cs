@@ -8,8 +8,8 @@ public sealed partial class MadBeepMod
     /// <summary>
     /// The Cod: a 9 m plank sampan, a common workhorse (its physics box 24 by 8 by 90), floating 35 cm deep. The helmsman sits on the stern
     /// deck's edge by the tiller of a scrap engine on a pivot (a long shaft over the transom), two more on a thwart under an arched straw-mat
-    /// canopy; a 10 by 10 inventory without stacking, a lantern on a bamboo pole at the bow; the floor between the canopy and the bow deck
-    /// takes a bay's kit (art/build_cod.py makes its meshes). A 1326 kg hull that needs an engine and a screw
+    /// canopy; a 10 by 10 inventory without stacking, a lantern on a bamboo pole and a grapnel's windlass at the bow; the floor between the
+    /// canopy and the bow deck takes a bay's kit (art/build_cod.py makes its meshes). A 1326 kg hull that needs an engine and a screw
     /// (<see cref="CodSlots"/>: its stock thumper single and screw and tank make it 1530 kg, 15 kW, about 15 km/h).
     /// </summary>
     static VehicleDefinition Cod(string id, string name) => new(id)
@@ -28,6 +28,12 @@ public sealed partial class MadBeepMod
         {
             Draft = 3.5f, SideDrag = 30, TurnRate = 0.55f,
             Form = new HullForm { Deadrise = 0.1f, Entrance = 0.35f, BowRise = 0.5f, Transom = 0.8f },
+            // A grapnel on a rope from a timber windlass on the bow deck, stowed in a roller on the bow's port side (art/build_cod.py): its
+            // rope reaches a river's or a shore's bed some 29 m under the water.
+            Anchors = BoatAnchor(1.4f, 300, new AnchorPlace(new Vector3(3, 11.62f, 45.85f))
+            {
+                Stowed = new Vector3(3, 11.93f, 42.9f), StowedRotation = new Quaternion(-0.6691f, 0, 0, 0.7431f),
+            }),
         },
         Braking = 3,
         // The long-tail swings whole on its post with the helm (art/build_cod.py's PIVOT), its screw with it (CodSlots).

@@ -237,6 +237,44 @@ public sealed partial class MadBeepMod : IMod, IModDataPhase
     }
 
     /// <summary>
+    /// A ship's anchors (art/anchorkit.py): the light fluke anchor or the <paramref name="heavy"/> stockless one, drawn with its chain at
+    /// <paramref name="scale"/>, at <paramref name="places"/> (each ship's script prints them). The meshes' reach from the shackle to the
+    /// crown and the links' pitch are at scale 1 (anchorkit's <c>BASIC_L</c>, <c>HEAVY_L</c>, <c>LINKS</c>); the framework takes the size
+    /// at the scale and the pitch at scale 1. <paramref name="chain"/> is the deepest bed it reaches from the hawse (units).
+    /// </summary>
+    static AnchorGear ShipAnchors(bool heavy, float scale, float chain, params AnchorPlace[] places) => new()
+    {
+        Places = places,
+        Mesh = heavy ? "madbeep_anchor_heavy.mesh" : "madbeep_anchor.mesh",
+        Link = heavy ? "madbeep_chain_link_heavy.mesh" : "madbeep_chain_link.mesh",
+        Scale = scale,
+        Size = (heavy ? 18 : 13) * scale,
+        LinkPitch = heavy ? 1.6f : 1,
+        ChainLength = chain,
+    };
+
+    /// <summary>
+    /// A small boat's makeshift anchor (art/anchorkit.py): the grapnel on its rope, drawn at <paramref name="scale"/> and stowed in its bow
+    /// roller at <paramref name="place"/> (each boat's script prints it). The rope is the framework's chain made of short round pieces of rope
+    /// (anchorkit's <c>ROPE_PITCH</c>, overlapping so that a bend opens no gap; their quarter turns don't show); the grapnel's reach from its
+    /// ring to its crown is anchorkit's <c>GRAPNEL_L</c> at scale 1. <paramref name="rope"/> is the deepest bed it reaches from the hawse
+    /// (units). Light gear on a hand winch: let go by hand, it sinks slower than a ship's and is wound up slowly.
+    /// </summary>
+    static AnchorGear BoatAnchor(float scale, float rope, AnchorPlace place) => new()
+    {
+        Places = [place],
+        Mesh = "madbeep_grapnel.mesh",
+        Link = "madbeep_rope_link.mesh",
+        Scale = scale,
+        Size = 4.2f * scale,
+        LinkPitch = 0.6f,
+        ChainLength = rope,
+        SinkSpeed = 8,
+        HaulSpeed = 5,
+        LetGoSpread = 1,
+    };
+
+    /// <summary>
     /// A pair of exhaust outlets at (+-<paramref name="x"/>, <paramref name="y"/>, <paramref name="z"/>), pointing <paramref name="direction"/>
     /// (mirrored across).
     /// </summary>

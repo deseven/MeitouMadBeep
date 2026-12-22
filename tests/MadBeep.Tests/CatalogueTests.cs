@@ -888,6 +888,47 @@ public class CatalogueTests
     }
 
     /// <summary>
+    /// Every boat with an engine carries anchors, the kayak (paddled) none: the ships theirs, one on the Pelican (its kedge astern) and the
+    /// Dogfish, two on the Dugong and the Cetus; the small boats (Goby, Cod) a makeshift grapnel each on a rope. Each hawse stands over the
+    /// water at the design draft and outside the body's boxes, a bigger boat's line reaches deeper, and the stock fit keeps them.
+    /// </summary>
+    [Fact]
+    public void TheBoatsCarryAnchorsTheKayakNone()
+    {
+        var counts = new Dictionary<string, int>
+        {
+            [MadBeepMod.GobyId] = 1, [MadBeepMod.CodId] = 1,
+            [MadBeepMod.PelicanId] = 1, [MadBeepMod.DogfishId] = 1, [MadBeepMod.DugongId] = 2, [MadBeepMod.CetusId] = 2,
+        };
+        string[] grapnels = [MadBeepMod.GobyId, MadBeepMod.CodId];
+        Assert.Null(s_vehicles.Single(v => v.Id == MadBeepMod.KayakId).Stocked.Hull!.Anchors);
+        foreach (var v in s_vehicles)
+        {
+            var gear = v.Stocked.Hull?.Anchors;
+            if (!counts.TryGetValue(v.Id, out int count))
+            {
+                Assert.True(gear is null, $"{v.Id} has anchors");
+                continue;
+            }
+            Assert.NotNull(gear);
+            Assert.Equal(count, gear.Places.Count);
+            Assert.Equal(grapnels.Contains(v.Id), gear.Mesh == "madbeep_grapnel.mesh" && gear.Link == "madbeep_rope_link.mesh");
+            float water = v.Hull!.Draft - v.Size.Y / 2;
+            foreach (var p in gear.Places)
+            {
+                Assert.True(p.Hawse.Y > water, $"{v.Id}'s hawse at y {p.Hawse.Y} is under the water at {water}");
+                Assert.Equal(1, p.StowedRotation.Length(), 3);
+                Assert.All(v.Boxes, b => Assert.False(Vector3.Abs(p.Hawse - b.Centre) is var d && d.X < b.Size.X / 2 && d.Y < b.Size.Y / 2
+                    && d.Z < b.Size.Z / 2, $"{v.Id}'s hawse is inside a body box"));
+            }
+        }
+        string[] bySize = [MadBeepMod.GobyId, MadBeepMod.CodId, MadBeepMod.PelicanId, MadBeepMod.DogfishId, MadBeepMod.DugongId, MadBeepMod.CetusId];
+        float[] chains = [.. bySize
+            .Select(id => s_vehicles.Single(v => v.Id == id).Hull!.Anchors!.ChainLength)];
+        Assert.Equal(chains.Order(), chains);
+    }
+
+    /// <summary>
     /// The ships take side thrusters in two sizes, each in two versions: the Dogfish the medium ones (its slot empty on a new one), the
     /// Dugong and the Cetus the large ones and the medium ones too (they come with the large standard set); nothing else takes them, and none
     /// needs them. Their power is a share of the engines' as fitted, following a changed or tuned engine, the large ones' a larger share,
