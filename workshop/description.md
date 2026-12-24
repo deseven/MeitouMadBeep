@@ -8,7 +8,7 @@
 ## Vehicles
 ### Ground
 - **Rat**: a light dune buggy with a bay for two more seats, a trunk or a turret
-- **Foxhound**: a motorcycle that leans, falls and gets up again, with or without a sidecar
+- **Foxhound**: a motorcycle, with or without a sidecar
 - **Geep**: a one-seat scout car that takes the most parts
 - **Puma**: a muscle pickup with a bed for seats, cargo or a turret
 - **Mule**: a medium truck: a hauler, a troop carrier, a gun truck or a fuel truck
@@ -32,13 +32,13 @@
 - **Cicada**: an airship with an open deck and four places for turrets
 
 ## Parts
-Most of them are built from parts that are in-game items: engines and their upgrades, gearboxes, fuel tanks, tires and tracks, suspensions, armor, propellers, rotors, seats, cargo bodies and turrets. Drag them in and out in the vehicle's window (Vehicle info in its menu); a part's tooltip has its figures and lists the vehicles it fits. The common ones are shared, so a buggy's engine drives a skiff and a helicopter's makes a buggy very quick.
+Most of the vehicles are built from parts that are in-game items: engines and their upgrades, gearboxes, fuel tanks, tires and tracks, suspensions, armor, propellers, rotors, seats, cargo bodies and turrets. Drag them in and out in the vehicle's window (Vehicle info in its menu); a part's tooltip has its figures and lists the vehicles it fits. The common ones are shared.
 
 What you build has to work: an engine too weak for the weight doesn't move it, and a helicopter lifts only what its power allows.
 
 ## Fuel, electricity and weapons
-- **Fuel**: engines burn the game's own Fuel item, 40 liters each. Choose Refuel in the vehicle's menu (with Shift held it becomes a job), and characters fill it up from what they carry, the vehicle's storage or another vehicle nearby. A Mule with a fuel tank on its frame is a fuel truck.
-- **Electricity**: a running engine powers the lamps, the harpoon turrets, the Gatling gun, the rocket launcher and the buildings on a deck. What it can't supply is switched off; generator upgrades make more.
+- **Fuel**: engines burn the game's own Fuel item, 40 liters each. Choose Refuel in the vehicle's menu (with Shift held it becomes a job), and characters fill it up from what they carry, the vehicle's storage or another vehicle nearby.
+- **Electricity**: a running engine powers whatever requires the electricity. What it can't supply is switched off; generator upgrades or beefier engines make more.
 - **Weapons**: turret mounts take the game's mounted crossbows and harpoon turrets, a heavy machine gun or a Gatling gun. Gunners fire the ammunition they carry, then what is in the vehicle's ammo store: bolts for the game's turrets, cans and crates of rounds for the guns.
 
 ## Window and HUD
@@ -46,7 +46,11 @@ What you build has to work: an engine too weak for the weight doesn't move it, a
 - **The HUD** (in the Meitou interface) shows the health, fuel and ammunition of the vehicles you drive, with a toolbar for speed limit, flying height, combat AI, anchors, ramps and lights. Move, change or hide both in HUD Edit Mode.
 
 ## Getting one
-Vehicles are not part of the world yet. Open the console and type `vehicle-spawn` for the list, then `vehicle-spawn rat` (or any other) to put one in front of the camera. `vehicle-spawn rat:` lists ready-made sets of parts, and `vehicle-spawn rat:max` spawns one with the best. `give "<part>"` gives a single part. The debug menu (F10) has the same under Mods.
+Vehicles are not part of the world yet, so they have to be spawned:
+- **The Vehicles window** (recommended): press Ctrl+Shift+D (rebindable), or open it from Mods in the debug menu (F10). Pick a vehicle and one of its ready-made sets of parts, and Spawn puts it at the middle of the view. The Debug tab has cheats such as free fuel, and copies, recovers, refits or removes the selected vehicle.
+- **The console**: `vehicle-spawn` lists the vehicles and `vehicle-spawn rat` spawns one. `vehicle-spawn rat:` lists its sets of parts, and `vehicle-spawn rat:max` spawns it with the best.
+
+Single parts are under MadBeep in the debug menu's Items window, or come from the console with `give "<part>"`.
 
 ## State of things
 Everything drives, floats, flies, carries, fights and blows up, but much of the look is a stand-in: riders sit in a few shared poses and most surfaces use the game's own textures. Models, textures and animations are where help is most welcome.
