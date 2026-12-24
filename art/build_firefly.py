@@ -486,7 +486,7 @@ def build_armour(m, tier):
         # The open side's back panel and its bare window frame, above the fuel cans.
         ak.panel(add, m, tier, f"quarter{side}", ak.rect("x", x, (-2.7, -11.8), (6.9, -6.6)), out)
         # The fuselage's flank behind the cabin, drawn in toward the boom.
-        flank = [(side * (12.0 - (z + 13.0) * 3.4 / 9.0), y, z) for z, y in ((-13.6, -7.2), (-13.6, 6.6), (-20.6, 6.3), (-20.6, -5.1))]
+        flank = [(side * (12.0 + (z + 13.0) * 3.4 / 9.0), y, z) for z, y in ((-13.6, -7.2), (-13.6, 6.6), (-20.6, 6.3), (-20.6, -5.1))]
         ak.panel(add, m, tier, f"flank{side}", flank, out)
     return parts
 
