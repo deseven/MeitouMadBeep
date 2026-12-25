@@ -80,7 +80,7 @@ public sealed partial class MadBeepMod : IMod, IModDataPhase
     }
 
     /// <summary>
-    /// The poses linked to every race of people, the ones mods below add in their data phase too.
+    /// The poses linked to every race that has them, the ones mods below add in their data phase too.
     /// </summary>
     public void EditLateData(ModDataContext context) => Poses.LinkRaces(context);
 

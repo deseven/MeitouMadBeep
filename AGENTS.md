@@ -17,7 +17,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) first (balance, style, art). What a defi
 | `art/build_<vehicle>.py` | A vehicle's model, one Blender script each |
 | `art/build_<parts>.py`, `art/*kit.py` | Parts as loose items with their icons (engines, tyres, guns, ...), and the models scripts share |
 | `art/blendkit.py`, `boatkit.py`, `make_assets.py`, `icons.py` | Common helpers, the mesh writer, what each icon shows |
-| `art/build_poses.py`, `posekit.py`, `ogre_*.py` | The riders' poses (plain Python, no Blender) |
+| `art/build_poses.py`, `build_animal_poses.py`, `posekit.py`, `ogre_*.py` | The riders' poses, people's and animals' (plain Python, no Blender) |
 | `art/seatcheck.py`, `art/zcheck.py` | Checks: how riders sit, z-fighting |
 | `workshop.py`, `workshop/` | The Steam Workshop page. `create`, `upload` and `page` publish: the owner runs them |
 
@@ -51,6 +51,7 @@ Don't "fix" these. Decisions about a single vehicle or part are in its comment, 
 - **Side thrusters** take a larger share of the engines' power on slow, big hulls than on fast ones, as real ones do.
 - **Anchors** (owner's decision): small boats have a grapnel on a rope, with no chain or hawse pipe; the kayak has none.
 - **Seats** (owner's decision): `Secured` means protected in every sense. Set `Animals` or `Sheltered` apart from it only for a reason the seat itself gives, as in the Kayak.
+- **Animals on seats** (owner's decision): any animal may have an open seat, whatever its size. Only those that look right there sit (`Poses.AnimalBodies`), the others stand as the game has them.
 - **The MWP1** (owner's decisions): the legs' paces and resistances are balanced by the owner, don't retune them. The spider set has six legs. Its arm aims with a plain turret at the elbow: no arm kinematics in the framework. It has no gearbox.
 - **The rocket launcher** (owner's decisions): twenty tubes, at least six hostiles, and it puts itself away. Its behaviour stays in this mod. Keep decisions out of `SalvoTick`, the one part the tests can't reach.
 
@@ -72,7 +73,7 @@ Saves keep the ids of vehicles, components and slots, and a weapon's memory by i
 ## Building and testing
 - `./build.sh build` compiles this mod and the framework (found among the sibling folders) against the engine's built Release assemblies. `./build.sh test` also runs the tests. Plain `./build.sh` installs both mods into the game.
 - A model: `KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python art/build_<vehicle>.py -- art/textures mod [--preview <png>] [--picture <png>] [--icons mod/icons]`. Blender exits with 0 even when the script fails: look for `Traceback` in its output.
-- The poses: `KENSHI_PATH=<Kenshi> python3 art/build_poses.py mod`.
+- The poses: `KENSHI_PATH=<Kenshi> python3 art/build_poses.py mod`, the animals' with `art/build_animal_poses.py`.
 - In the game's console `vehicle-spawn <name>` puts a vehicle at the camera's target and `vehicles` lists them with their state.
 
 ## Rules
