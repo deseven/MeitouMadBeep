@@ -21,9 +21,10 @@ public sealed partial class MadBeepMod
         Size = new Vector3(100, 20, 300),
         // Its built-in tanks' 8 t of fuel came out of the chassis, which keeps its speed and its climb on the V10 diesel's low gears.
         Mass = 26800,
-        // Two tanks built into the hull under the deck: two days' driving on its stock engine at full power.
+        // Two tanks built into the hull under the deck: some 1,200 km on its stock engine at full power.
         FuelCapacity = Litres(DromedaryTanks),
         BuiltInTanks = DromedaryTanks,
+        FuelShared = true,
         // A crew and some cargo; a full deck sits it lower.
         DesignLoad = 2000,
         Health = 4000,

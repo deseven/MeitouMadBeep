@@ -77,9 +77,8 @@ static partial class Components
         CargoBox = Kit(Carriage, "cargo", "Rickshaw cargo box", 8, 8, 40, 400, Chest, storage: new InventoryDefinition(12, 12));
 
     /// <summary>
-    /// A truck's bodies, 12 by 20 cells. The covered bed's storage is four grids; the fuel tank carries 4,000 l of fuel as cargo (a hundred of the
-    /// game's fuel items, a 5 t truck's tanker), giving and taking fuel and any number of workers at it: the tanker the others are refuelled
-    /// from, filled with spare fuel.
+    /// A truck's bodies, 12 by 20 cells. The covered bed's storage is four grids; the fuel tank carries fuel as cargo, giving and taking it and
+    /// any number of workers at it: the tanker the others are refuelled from, filled with spare fuel.
     /// </summary>
     public static readonly ComponentDefinition
         CoveredBed = Kit(Body, "bed", "Mule covered bed", 12, 20, 1200, 3000, Materials, storage: new InventoryDefinition(20, 20) { Count = 4 }),
@@ -91,9 +90,10 @@ static partial class Components
         };
 
     /// <summary>
-    /// The litres the Mule's fuel tank carries.
+    /// The litres the Mule's fuel tank carries: what the vessel in the cage holds as modelled (art/build_mule.py: 1.76 by 1.16 m oval, 3.68 m
+    /// long, 5,865 l outside), less its shell and some 4% left free for the fuel to expand.
     /// </summary>
-    const float TankerLitres = 4000;
+    const float TankerLitres = 5600;
 
     /// <summary>
     /// A half-track's bodies, 12 by 16 cells.

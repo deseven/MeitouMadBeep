@@ -6,9 +6,10 @@ namespace MadBeep;
 /// The fuel tanks of the vehicles with an engine (the framework's <see cref="ComponentDefinition.Fuel"/>): three sizes (light, medium,
 /// heavy, by the engine tiers' names) of three types each, the stock tank, an enlarged one and a long-range one, each holding more and
 /// weighing more than the one before. A tank bay is of one size and takes the smaller sizes too; how many a vehicle has, of which
-/// size and how many come stocked is its chassis'. The sizes hold what real vehicles of their kind ran on for their hours at the engines'
-/// full burn (<see cref="Burned"/>): a light car's or a motorcycle's 60 l (a jeep carried 57), a truck's or a helicopter's 250, a land
-/// barge's, a walker's or a small ship's 2,000. A tank isn't drawn on the vehicle: its mesh is the loose item's, and the blast that destroys the vehicle throws it.
+/// size and how many come stocked is its chassis'. The sizes hold what one tank of the period's real vehicles did: the light one a
+/// motorcycle's (13 to 24 l), the medium one a truck's (68 to 114), the heavy one a tank's or a landing craft's (450 to 760: a T-34, an
+/// LCVP). At full power (<see cref="Burned"/>) the stock ones take a ground vehicle 130 to 410 km, the MWP1 100, a boat 55 to 270, the
+/// airship 150 and a helicopter 50 to 65. A tank isn't drawn on the vehicle: its mesh is the loose item's, and the blast that destroys the vehicle throws it.
 /// </summary>
 static partial class Components
 {
@@ -18,9 +19,9 @@ static partial class Components
     /// </summary>
     static readonly Dictionary<string, (float[] Litres, float[] Kg, int Value)> TankFigures = new()
     {
-        [StockTank] = ([60, 250, 2000], [13, 46, 280], 300),
-        [EnlargedTank] = ([80, 325, 2600], [19, 70, 430], 700),
-        [LongRangeTank] = ([90, 375, 3000], [25, 92, 580], 1200),
+        [StockTank] = ([20, 80, 500], [5, 20, 110], 300),
+        [EnlargedTank] = ([27, 105, 650], [8, 31, 170], 700),
+        [LongRangeTank] = ([30, 120, 750], [11, 40, 230], 1200),
     };
 
     public static readonly ComponentDefinition

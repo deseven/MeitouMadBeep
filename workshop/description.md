@@ -37,7 +37,7 @@ Most of the vehicles are built from parts that are in-game items: engines and th
 What you build has to work: an engine too weak for the weight doesn't move it, and a helicopter lifts only what its power allows.
 
 ## Fuel, electricity and weapons
-- **Fuel**: engines burn the game's own Fuel item, 40 liters each. Choose Refuel in the vehicle's menu (with Shift held it becomes a job), and characters fill it up from what they carry, the vehicle's storage or another vehicle nearby.
+- **Fuel**: engines burn the game's own Fuel item, 1 liter each. Choose Refuel in the vehicle's menu (with Shift held it becomes a job), and characters fill it up from what they carry, the vehicle's storage or another vehicle nearby.
 - **Electricity**: a running engine powers whatever requires the electricity. What it can't supply is switched off; generator upgrades or beefier engines make more.
 - **Weapons**: turret mounts take the game's mounted crossbows and harpoon turrets, a heavy machine gun or a Gatling gun. Gunners fire the ammunition they carry, then what is in the vehicle's ammo store: bolts for the game's turrets, cans and crates of rounds for the guns.
 

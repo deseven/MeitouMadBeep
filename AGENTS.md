@@ -30,7 +30,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) first (balance, style, art). What a defi
 - **Order matters**: slots apply in the order they are listed (tyres after the suspension), and a component's `Apply` runs before its slot's `Fit`.
 - **Kind and footprint decide what fits.** A bigger bay takes smaller tiers too, except gearboxes and engine upgrades, which fit their own tier only.
 - **A new component is added once** and then fitted to every vehicle that has its slot. A shared part never names a vehicle; a part for one vehicle carries that vehicle's name and is listed in `VehicleGroups` and `Owners` in `Components.cs`.
-- **`Mass` is the chassis without components.** The stock total is the tuned figure, so when a stock part (or its fuel) gets heavier, take the difference out of the chassis.
+- **`Mass` is the chassis without components.** The stock total is the tuned figure, so when a stock part gets heavier, take the difference out of the chassis.
 - **The vehicle's window**: a slot's `Point` is over the thing itself, its `Box` is placed with `Beside`. The boxes have to fit with the longest translated names (a test checks it).
 - **Missing looks are fine**: where a combination has no mesh of its own, the vehicle draws the nearest one or nothing.
 
@@ -44,7 +44,8 @@ Don't "fix" these. Decisions about a single vehicle or part are in its comment, 
 - **A light vehicle with an aircraft engine outruns everything.**
 - **No road tyres**: the game's ground has no use for them. All-terrain tyres are the baseline and the fastest on dirt; a tyre changes rolling, grip and steering, never drag.
 - **Gauges and tyre widths differ** between vehicles so that their ruts differ.
-- **Fuel**: tanks are sized for a real vehicle's hours at full burn, and no chassis sets a `FuelUse` (the framework already burns by the load).
+- **Fuel** (owner's decisions): a Fuel item is 1 litre, and a vehicle burns about twice what a real one of its kind did, from tanks of the size real ones had. The Dromedary, the Dugong and the Cetus are mobile bases: their built-in tanks stay huge, take any number of workers at once (`FuelShared`, as the Mule's tanker does), and alone paid for their fuel's weight out of the chassis. The Mule's tanker holds what its modelled vessel would.
+- **No chassis sets a `FuelUse`**: the framework already burns by the load.
 - **Guns**: any mount takes any gun (the MWP1's arm only the mod's own); weight and electricity are the limit. No light turrets and no autoturrets. A new vehicle comes with empty mounts and no engine upgrades.
 - **Side-grades stay side-grades**: the Hog's full track and the MWP1's leg sets each pay for what they do better.
 - **The Firefly is a transport, not a gunship**: what it can lift is held by a test.

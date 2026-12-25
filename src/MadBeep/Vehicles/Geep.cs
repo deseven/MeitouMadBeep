@@ -9,15 +9,15 @@ public sealed partial class MadBeepMod
     /// The Geep: a one-seat scout cobbled from scrap on the lines of the quarter-ton field car, a stubby 2.4 m body round a full-size cockpit
     /// (its physics box 15 by 6 by 24), four wheels of 0.3 m radius 1.52 m apart, all driven, the front ones steering. Its seat is on the
     /// centreline behind the cowl, open unless it has a hardtop; two headlamps in its grille; behind it the load bed, a 5 by 5
-    /// inventory without stacking (art/build_geep.py makes its meshes). It hits the characters it runs into. A 332 kg chassis that
+    /// inventory without stacking (art/build_geep.py makes its meshes). It hits the characters it runs into. A 337 kg chassis that
     /// needs an engine, springs and tyres (<see cref="GeepSlots"/>: its stock inline-four, springs and all-terrain tyres make it
-    /// 585 kg, 30 kW, 100 km/h), and takes a hardtop and armour.
+    /// 582 kg, 30 kW, 100 km/h), and takes a hardtop and armour.
     /// </summary>
     static VehicleDefinition Geep(string id, string name) => new(id)
     {
         Name = name,
         Size = new Vector3(15, 6, 24),
-        Mass = 332,
+        Mass = 337,
         DesignLoad = OneRider,
         Health = 400,
         CentreOfMass = new Vector3(0, -2, 0),

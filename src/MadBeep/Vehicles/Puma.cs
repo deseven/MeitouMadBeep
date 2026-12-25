@@ -9,14 +9,14 @@ public sealed partial class MadBeepMod
     /// The Puma: a muscle car's front on a pickup's back, cobbled from scrap, 4.7 m long (its physics box 19 by 8 by 48); its rear wheels of
     /// 0.36 m radius driven (or all four), the front ones steering, 2.8 m apart. A bonnet with a scoop, two round headlamps in the grille's ends, a two-seat
     /// cab and a pickup bed behind it that takes a bay's kit; a 5 by 5 inventory of its own (art/build_puma.py makes its meshes). It
-    /// hits the characters it runs into. A 884 kg chassis that needs an engine, springs and tyres (<see cref="PumaSlots"/>: its stock
-    /// V6, springs and all-terrain tyres make it 1320 kg, 80 kW, 85 km/h).
+    /// hits the characters it runs into. A 905 kg chassis that needs an engine, springs and tyres (<see cref="PumaSlots"/>: its stock
+    /// V6, springs and all-terrain tyres make it 1315 kg, 80 kW, 85 km/h).
     /// </summary>
     static VehicleDefinition Puma(string id, string name) => new(id)
     {
         Name = name,
         Size = new Vector3(19, 8, 48),
-        Mass = 884,
+        Mass = 905,
         DesignLoad = OneRider,
         Health = 900,
         // The engine's weight up front.

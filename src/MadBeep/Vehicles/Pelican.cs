@@ -7,8 +7,8 @@ public sealed partial class MadBeepMod
 {
     /// <summary>
     /// The Pelican, a landing craft after the D-day LCVP: a 4.4 by 13 m flat-bottomed hull (its physics box 44 by 14 by 130), 12.8 t laden, floating
-    /// 0.9 m deep; a 9.6 t hull that needs an engine and a screw (<see cref="PelicanSlots"/>: its stock V6 diesel, screw and 2,000 l tank make it
-    /// 10.6 t, 12.2 t with the tank full, 110 kW, about 15 km/h; a second engine fits beside the first); a well deck at y 7 between high sides, the coxswain's open armoured station across the stern under an awning (a body box),
+    /// 0.9 m deep; an 11 t hull that needs an engine and a screw (<see cref="PelicanSlots"/>: its stock V6 diesel, screw and 500 l tank make it
+    /// 11.8 t, 12.2 t with the tank full, 110 kW, about 15 km/h; a second engine fits beside the first); a well deck at y 7 between high sides, the coxswain's open armoured station across the stern under an awning (a body box),
     /// a lamp on each bow post and a 3 by 2.2 m bow ramp, lowered at the shore or in the water at anchor (to 1 m under it, for swimmers); it runs onto
     /// the beach and stops there, its kedge anchor astern (art/build_pelican.py makes the meshes).
     /// </summary>
@@ -17,7 +17,7 @@ public sealed partial class MadBeepMod
         Name = name,
         Medium = VehicleMedium.Water,
         Size = new Vector3(44, 14, 130),
-        Mass = 9600,
+        Mass = 10970,
         // The coxswain and a few aboard; a full well deck sits it deeper.
         DesignLoad = 600,
         Health = 2000,
@@ -80,7 +80,7 @@ public sealed partial class MadBeepMod
             // The screw's hub on the shaft's end (art/build_pelican.py's SCREW), the item drawn there turning.
             Mount = new Vector3(0, -8.7f, -63), Point = OnTop("pelican", 0, -62), Box = Beside("pelican", 1, -63.4f), Adapt = Screwed(2.3f),
         },
-        // Under the well deck ahead of the station: two and a half days of its stock engine at full power.
+        // Under the well deck ahead of the station.
         .. Tanked(EngineTier.Heavy, ("Fuel tank", new Vector3(-8, 2, -35), OnTop("pelican", -8, -35), Beside("pelican", -1, -28.2f))),
         Armoured("pelican", OnTop("pelican", 0, 0), Beside("pelican", -1, 0), 600, 1500),
     ];

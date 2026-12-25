@@ -12,7 +12,7 @@ public sealed partial class MadBeepMod
     /// light and two floodlights, ten turret mounts on the decks. A 9 by 14 m ramp across the square bow is stowed under the deck behind a gate:
     /// it slides out and tilts down to the shore the barge has run onto, or to 1 m under the water at anchor (art/build_dugong.py makes the
     /// meshes). Four tanks built into the bottom of the hull, port and starboard amidships and aft, between the ramp's stowage and the
-    /// engine room: 45,000 l, a week of its stock engine at full power; no tank or armour slots. Its hull displaces
+    /// engine room: 45,000 l, some 3,000 km on its stock engine at full power; no tank or armour slots. Its hull displaces
     /// 701.1 t at its draft, with its stock V16 diesel (<see cref="DugongSlots"/>: 900 kW), its screw, its side thrusters, its fuel and its
     /// design load.
     /// </summary>
@@ -30,6 +30,7 @@ public sealed partial class MadBeepMod
         Power = VehiclePower.Engine(0),
         FuelCapacity = Litres(DugongTanks),
         BuiltInTanks = DugongTanks,
+        FuelShared = true,
         // A blunt box pushed through the water: its stock V16 diesel makes about 18 km/h, both bays filled about 22, under its hull
         // speed.
         Hull = new WaterHull

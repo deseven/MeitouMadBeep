@@ -48,11 +48,11 @@ Most vehicles are built from parts: real items with a weight and a size, dragged
 - **Bodies** for a vehicle's bays: seats, cabins, cargo and turret mounts.
 
 ## Fuel
-Engines burn the game's own Fuel item, 40 liters each, by the work they do: a diesel less than a petrol engine, a big one more than a small one. A tankful lasts about as long as a real vehicle's of that kind, most of a day for a car and two hours for a helicopter.
+Engines burn the game's own Fuel item, 1 liter each, by the work they do: a diesel less than a petrol engine, a big one more than a small one, and about twice what a real vehicle of that kind would. At full throttle a tankful takes a car or a truck 130 to 400 kilometers and a helicopter 50 to 65.
 
 - **To refuel**, choose Refuel in the vehicle's menu (with Shift held it becomes a permanent job). The fuel comes from what the character carries, the vehicle's storage or another vehicle nearby.
 - **Tanks** are parts in three sizes, each also as a bigger and heavier version. A tank keeps its fuel when it is taken out. The barges have theirs built in.
-- **A Mule with a fuel tank on its frame** is a fuel truck: characters fill the vehicles around it from its 4,000 liters.
+- **A Mule with a fuel tank on its frame** is a fuel truck: characters fill the vehicles around it from its 5,600 liters.
 
 ## Electricity
 A running engine makes electricity, a bigger one more, and a generator upgrade adds as much again. It powers the lamps, the turrets that need it while somebody mans them, and the buildings on a deck. What it can't supply is switched off, buildings first and lamps last. Only the driver starts and stops the engine, so leave it running if a parked gun truck needs its turrets.

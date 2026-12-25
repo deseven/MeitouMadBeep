@@ -9,8 +9,8 @@ public sealed partial class MadBeepMod
     /// The Goby: a 5.5 m flat-bottomed plank skiff patched with steel, a fast scout (its physics box 18 by 6 by 55), floating 15 cm deep. A
     /// bench for two behind a console on the driver's side, a 5 by 5 inventory without stacking, a lantern on a post and a grapnel's winch on
     /// its foredeck, a scrap engine clamped on its transom; the space ahead of the console takes a bay's kit (art/build_goby.py makes its meshes). A
-    /// 326 kg hull that needs an engine and a screw (<see cref="GobySlots"/>: its stock twin 2-stroke and screw make it 395 kg, 16 kW,
-    /// about 30 km/h); without either it only floats.
+    /// 326 kg hull that needs an engine and a screw (<see cref="GobySlots"/>: its stock twin 2-stroke and screw make it 387 kg, 16 kW,
+    /// about 31 km/h); without either it only floats.
     /// </summary>
     static VehicleDefinition Goby(string id, string name) => new(id)
     {
@@ -23,7 +23,7 @@ public sealed partial class MadBeepMod
         Health = 350,
         CentreOfMass = new Vector3(0, -1.5f, -3),
         Power = VehiclePower.Engine(0),
-        // A light skiff: the twin 2-stroke pushes it to about 30 km/h, over the hump toward planing (its mass, length and form give it).
+        // A light skiff: the twin 2-stroke pushes it to about 31 km/h, over the hump toward planing (its mass, length and form give it).
         Hull = new WaterHull
         {
             Draft = 1.5f, SideDrag = 25, TurnRate = 0.9f,
@@ -99,7 +99,7 @@ public sealed partial class MadBeepMod
                 // No mount of its own yet: the turret stands over the floor ahead of the console, its gunner behind it.
                 (Components.GobyTurret, [], [Gunner("Gunner", new Vector3(0, 8.3f, 4.5f), 0, 0, s => s with { Secured = false })])),
         },
-        // Under the bench, either side; one comes stocked, a skiff's half day.
+        // Under the bench, either side; one comes stocked, for some 55 km.
         .. Tanked(EngineTier.Light, 1, ("Right tank", new Vector3(-5, 1, -18), OnTop("goby", -5, -18), Beside("goby", -1, -13.4f)),
             ("Left tank", new Vector3(5, 1, -18), OnTop("goby", 5, -18), Beside("goby", 1, -13.4f))),
         Armoured("goby", OnTop("goby", 0, -10), Beside("goby", 1, -5), 40),

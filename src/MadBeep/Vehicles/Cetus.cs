@@ -13,7 +13,7 @@ public sealed partial class MadBeepMod
     /// their posts); fifteen turret mounts. A 15 by 16 m ramp either side amidships is stowed under the deck behind a gate that sinks into
     /// the hull's side: it slides out, telescoping, and tilts down to the shore or the water, each side on its own (art/build_cetus.py makes
     /// the meshes). Six tanks built into the bottom of the hull, port and starboard forward, amidships (under the ramps' stowage) and aft
-    /// (ahead of the engine room): 117,000 l, a week of its stock engines at full power; no tank or armour slots; four engine
+    /// (ahead of the engine room): 117,000 l, some 2,600 km on its stock engines at full power; no tank or armour slots; four engine
     /// places and two screws. Its hull displaces 6,246.9 t at its draft, with its two stock V20 diesels (<see cref="CetusSlots"/>: 2300 kW),
     /// its two screws, its side thrusters, its fuel and its design load.
     /// </summary>
@@ -31,6 +31,7 @@ public sealed partial class MadBeepMod
         Power = VehiclePower.Engine(0),
         FuelCapacity = Litres(CetusTanks),
         BuiltInTanks = CetusTanks,
+        FuelShared = true,
         // A long box pushed slowly through the water: two V20 diesels on two screws make about 15 km/h, four about 19.
         Hull = new WaterHull
         {

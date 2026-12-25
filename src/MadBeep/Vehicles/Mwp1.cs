@@ -15,8 +15,7 @@ public sealed partial class MadBeepMod
     /// Recover stands it up.
     /// A pod hangs on each shoulder and on its back (a cargo box, or on a shoulder a weapon arm its pilot aims, <see cref="Mwp1Pod"/>): its
     /// cargo is in the boxes it carries, none without. No gearbox on purpose: its legs are its gears, and its combustion engine is a
-    /// stand-in. A 10.3 t chassis: its stock V12 diesel, legs, cargo box on its back and fuel tank make it 18.4 t, 20 t with the tank full (its fuel
-    /// beyond the 500 l it first carried came out of the chassis, which keeps its lines).
+    /// stand-in. An 11.7 t chassis: its stock V12 diesel, legs, cargo box on its back and fuel tank make it 19.6 t, 20 t with the tank full.
     /// </summary>
     static VehicleDefinition Mwp1(string id, string name)
     {
@@ -24,7 +23,7 @@ public sealed partial class MadBeepMod
         {
             Name = name,
             Size = new Vector3(36, 24, 30),
-            Mass = 10320,
+            Mass = 11690,
             DesignLoad = 100,
             Health = 6000,
             // The legs' weight under the torso.

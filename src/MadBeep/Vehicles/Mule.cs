@@ -10,14 +10,14 @@ public sealed partial class MadBeepMod
     /// and the bonnet boxes of their own over it); four wheels of 0.5 m radius 4.3 m apart, the rear ones driven (or all four), the front ones
     /// steering. A tall bonnet between round fenders, a headlamp on a bracket either side of the grille, a three-seat cab (the bench's riders
     /// held in) with a 5 by 5 inventory, and behind it a bare frame that takes a body (art/build_mule.py makes its meshes). It
-    /// runs over the characters it hits (past the impacts' heavy mass). A 3098 kg chassis that needs an engine, springs and tyres
+    /// runs over the characters it hits (past the impacts' heavy mass). A 3140 kg chassis that needs an engine, springs and tyres
     /// (<see cref="MuleSlots"/>: its stock V6 diesel, stock suspension and medium all-terrain tires make it 4.2 t, 110 kW, 85 km/h).
     /// </summary>
     static VehicleDefinition Mule(string id, string name) => new(id)
     {
         Name = name,
         Size = new Vector3(24, 10, 78),
-        Mass = 3098,
+        Mass = 3140,
         // Its crew and some gear; a full bed sits it lower.
         DesignLoad = 600,
         Health = 2500,

@@ -21,7 +21,7 @@ public sealed partial class MadBeepMod
     /// unit a side under the bed, each on two sprung bogies (two wheels on the ground a side, its belt drawn over them), which drive it.
     /// A covered three-seat cab (held in) with a 5 by 5 inventory without stacking, and behind it a flat bed that takes a body
     /// (art/build_hog.py makes its meshes). Heavier, tougher and slower than the trucks, and it runs over the characters it
-    /// hits. A 3298 kg chassis that needs an engine, running gear and springs (<see cref="HogSlots"/>: its stock V6 diesel,
+    /// hits. A 3340 kg chassis that needs an engine, running gear and springs (<see cref="HogSlots"/>: its stock V6 diesel,
     /// Hog half-track and stock suspension make it 5.3 t, 110 kW, 45 km/h; the full track takes the front wheels off and steers by
     /// its sides' drive), and takes armour.
     /// </summary>
@@ -29,7 +29,7 @@ public sealed partial class MadBeepMod
     {
         Name = name,
         Size = new Vector3(24, 10, 62),
-        Mass = 3298,
+        Mass = 3340,
         // Its crew and an attachment's riders.
         DesignLoad = 700,
         Health = 3500,

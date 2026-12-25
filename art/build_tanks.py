@@ -8,7 +8,7 @@ the middle of its underside) and madbeep_tanks.material (the materials MadBeepTa
 (path with -<type>_<size>) and all of them in a row (path), as build_engines does; --icons draws their icons (icons.py:
 madbeep-tank-<type>-<size>.png at the size's footprint).
 
-The types (x across, y up, z along; units of 10 cm, the light size's: 60, 80 and 90 l):
+The types (x across, y up, z along; units of 10 cm, the light size's):
     stock       a plain welded drum lying along x on two cradle feet: rolled ribs, the filler cap on top, the outlet's stub low at one end.
     enlarged    a longer drum held down on a base frame by two straps with their bolts, the cap and a float gauge on top.
     longrange   a saddle tank: two drums side by side bridged by a bent plate over them, a crossover hose under, a cap on each.

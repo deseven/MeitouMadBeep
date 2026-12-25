@@ -10,16 +10,16 @@ public sealed partial class MadBeepMod
     /// 1.4 m deep: a fighter, or a trader and a boarding vessel, by what its two decks take (the main deck aft, the forecastle).
     /// The bridge at the forecastle's break seats the helmsman and two more on a bench, a lookout sits on each wing; a 5 by 5 inventory
     /// without stacking; a searchlight on the bridge's roof and a lamp either side of the bow; navigation lights (a sidelight on each wing,
-    /// masthead and stern lights); a raked funnel (art/build_dogfish.py makes its meshes). A 66.4 t hull (74 t, what its lines displace at
+    /// masthead and stern lights); a raked funnel (art/build_dogfish.py makes its meshes). A 69.2 t hull (74 t, what its lines displace at
     /// its draft, with its stock fit, its full tanks and its design load) that needs an engine and a screw (<see cref="DogfishSlots"/>: its stock V12
-    /// diesel, screw and tanks make it 68.8 t, 700 kW, about 21 km/h).
+    /// diesel, screw and tanks make it 71.2 t, 700 kW, about 21 km/h).
     /// </summary>
     static VehicleDefinition Dogfish(string id, string name) => new(id)
     {
         Name = name,
         Medium = VehicleMedium.Water,
         Size = new Vector3(50, 24, 220),
-        Mass = 66440,
+        Mass = 69180,
         // Its crew, their gear and some stores.
         DesignLoad = 2000,
         Health = 3500,

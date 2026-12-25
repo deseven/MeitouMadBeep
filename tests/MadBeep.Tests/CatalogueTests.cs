@@ -24,11 +24,11 @@ public class CatalogueTests
     /// </summary>
     static readonly Dictionary<string, Speed> s_stockSpeeds = new()
     {
-        [MadBeepMod.RatId] = Speed.About(65.4f), [MadBeepMod.FoxhoundId] = Speed.About(100), [MadBeepMod.GeepId] = Speed.About(100),
+        [MadBeepMod.RatId] = Speed.About(66.5f), [MadBeepMod.FoxhoundId] = Speed.About(100), [MadBeepMod.GeepId] = Speed.About(100),
         [MadBeepMod.PumaId] = Speed.About(85), [MadBeepMod.MuleId] = Speed.About(85), [MadBeepMod.HogId] = Speed.About(45),
-        [MadBeepMod.DromedaryId] = Speed.About(25), [MadBeepMod.GobyId] = Speed.About(30.5f),
-        [MadBeepMod.CodId] = Speed.About(15f), [MadBeepMod.PelicanId] = Speed.About(14.8f), [MadBeepMod.DogfishId] = Speed.About(21.4f),
-        [MadBeepMod.DugongId] = Speed.About(18.4f), [MadBeepMod.FlyId] = Speed.About(80), [MadBeepMod.FireflyId] = Speed.About(130.1f),
+        [MadBeepMod.DromedaryId] = Speed.About(25), [MadBeepMod.GobyId] = Speed.About(31.4f),
+        [MadBeepMod.CodId] = Speed.About(15.1f), [MadBeepMod.PelicanId] = Speed.About(14.8f), [MadBeepMod.DogfishId] = Speed.About(21.4f),
+        [MadBeepMod.DugongId] = Speed.About(18.4f), [MadBeepMod.FlyId] = Speed.About(86.6f), [MadBeepMod.FireflyId] = Speed.About(131.8f),
         [MadBeepMod.CicadaId] = Speed.About(30), [MadBeepMod.Mwp1Id] = Speed.About(40.2f), [MadBeepMod.CetusId] = Speed.About(15.2f),
     };
 
@@ -733,7 +733,7 @@ public class CatalogueTests
 
     /// <summary>
     /// The tank bays each vehicle with an engine has (their size and how many), the first required; a new one comes with the stock tank
-    /// of its size in each, or in the first few only (where the bays would carry far more than the vehicle's hours); the stock capacity is
+    /// of its size in each, or in the first few only; the stock capacity is
     /// theirs.
     /// </summary>
     static readonly Dictionary<string, (EngineTier Size, int Count, int Stocked)> s_tankBays = new()
@@ -748,12 +748,12 @@ public class CatalogueTests
     };
 
     /// <summary>
-    /// The fuel built into a chassis (litres, the chassis' own capacity, no tank bays) and how many hours its stock engines run on it at full
-    /// power: the barges a week, the land barge two days.
+    /// The fuel built into a chassis (litres, the chassis' own capacity, no tank bays) and how many kilometres its stock engines take it on
+    /// that at full power.
     /// </summary>
-    static readonly Dictionary<string, (float Litres, float Hours)> s_builtInTanks = new()
+    static readonly Dictionary<string, (float Litres, float Km)> s_builtInTanks = new()
     {
-        [MadBeepMod.DromedaryId] = (10000, 48), [MadBeepMod.DugongId] = (45000, 168), [MadBeepMod.CetusId] = (117000, 168),
+        [MadBeepMod.DromedaryId] = (10000, 1200), [MadBeepMod.DugongId] = (45000, 3000), [MadBeepMod.CetusId] = (117000, 2600),
     };
 
     /// <summary>
@@ -782,7 +782,7 @@ public class CatalogueTests
                 Assert.Empty(bays);
                 Assert.Equal(builtIn.Litres, v.FuelCapacity);
                 Assert.Equal(builtIn.Litres, stock.FuelCapacity);
-                Assert.InRange(builtIn.Litres / stock.Burn, 0.95f * builtIn.Hours, 1.05f * builtIn.Hours);
+                Assert.InRange(builtIn.Litres / stock.Burn * stock.TopSpeed / KmH, 0.95f * builtIn.Km, 1.05f * builtIn.Km);
                 continue;
             }
 
@@ -1051,7 +1051,7 @@ public class CatalogueTests
     }
 
     /// <summary>
-    /// The Mule's fuel tank carries 4,000 l of fuel as cargo, giving and taking fuel and any number of workers at it, and brings no storage of its own
+    /// The Mule's fuel tank carries 5,600 l of fuel as cargo, giving and taking fuel, and brings no storage of its own
     /// (the Mule keeps its cab's); the Mule's own tanks are as with any other body.
     /// </summary>
     [Fact]
@@ -1062,15 +1062,25 @@ public class CatalogueTests
         var tanker = mule.With("body", Components.MuleTanker);
         var bed = mule.With("body", Components.CoveredBed);
 
-        Assert.Equal((4000f, 0f), (tanker.FuelCargoCapacity, bed.FuelCargoCapacity));
+        Assert.Equal((5600f, 0f), (tanker.FuelCargoCapacity, bed.FuelCargoCapacity));
         Assert.Null(Components.MuleTanker.Inventory);
         Assert.Equal(mule.Bare.Inventory, tanker.Inventory);
         Assert.Equal(bed.FuelCapacity, tanker.FuelCapacity);
-        Assert.True(tanker.FuelCargoShared);
-        Assert.False(tanker.FuelShared);
-        Assert.Contains(tanker.FuelSlots, s => s.Slot == "body" && s.Cargo == 4000 && s.Default == new FuelTap(Use: false, Gives: true, Takes: true));
+        Assert.Contains(tanker.FuelSlots, s => s.Slot == "body" && s.Cargo == 5600 && s.Default == new FuelTap(Use: false, Gives: true, Takes: true));
         // Nothing else carries fuel as cargo, starts with other than the usual switches or takes several workers.
         Assert.All(Components.All.Where(c => c.Id != Components.MuleTanker.Id), c => Assert.False(c.FuelCargo > 0 || c.FuelGives || !c.FuelTakes || !c.FuelUsed || c.FuelShared, c.Id));
+    }
+
+    /// <summary>
+    /// Any number of workers at once fill and draw from the tanks built into a chassis and the Mule's tanker, and from no other tank: the
+    /// Mule's own stay regular ones with the tanker on.
+    /// </summary>
+    [Fact]
+    public void OnlyBuiltInTanksAndTheMulesTankerTakeSeveralWorkers()
+    {
+        Assert.All(s_vehicles, v => Assert.Equal((s_builtInTanks.ContainsKey(v.Id), false), (v.Stocked.FuelShared, v.Stocked.FuelCargoShared)));
+        var tanker = s_vehicles.Single(v => v.Id == MadBeepMod.MuleId).Stocked.With("body", Components.MuleTanker);
+        Assert.Equal((false, true), (tanker.FuelShared, tanker.FuelCargoShared));
     }
 
     /// <summary>
@@ -1182,7 +1192,8 @@ public class CatalogueTests
     }
 
     /// <summary>
-    /// The stock Firefly is a transport: it lifts its five seats filled. Its full kit (both door guns, the cargo and armour
+    /// The stock Firefly is a transport: it lifts its five seats filled, but not both door guns with the cargo, nor heavy plating, which
+    /// need a twin turbo. Its full kit (both door guns, the cargo and armour
     /// plates) is more than the stock engine moves, and flies on a V12 with a twin turbo (a supercharger alone weighs too much); with
     /// heavy plating instead of the plates it needs the twin turbo, the intercooler and the supercharger.
     /// </summary>
@@ -1193,7 +1204,14 @@ public class CatalogueTests
         Assert.Equal(5, stock.Seats.Count);
         Assert.True(stock.Flight!.TakesOff(stock.Power.Watts, stock.Mass + stock.Seats.Count * Rider));
 
-        var kitted = stock.With("left", Components.DoorGun).With("right", Components.DoorGun).With("bay", Components.LashedCargo).With("armour", Components.ArmourPlates);
+        var armed = stock.With("left", Components.DoorGun).With("right", Components.DoorGun).With("bay", Components.LashedCargo);
+        Assert.All([armed, stock.With("armour", Components.HeavyPlating)], v =>
+        {
+            Assert.True(v.Powerless);
+            Assert.False(v.With("engine/upgrade-1", EngineUpgrades.HeavyTwinTurbo).Powerless);
+        });
+
+        var kitted = armed.With("armour", Components.ArmourPlates);
         Assert.True(kitted.Powerless);
         Assert.True(kitted.With("engine/upgrade-1", EngineUpgrades.HeavySupercharger).Powerless);
         var tuned = kitted.With("engine/upgrade-1", EngineUpgrades.HeavyTwinTurbo);

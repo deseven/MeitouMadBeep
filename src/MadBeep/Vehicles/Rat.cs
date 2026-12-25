@@ -8,16 +8,16 @@ public sealed partial class MadBeepMod
     /// <summary>
     /// The Rat: a 4.4 m buggy frame (its physics box 18 by 6 by 44) under a roll cage, a short bonnet, four wheels 3.2 m
     /// apart (a narrow front pair of 0.33 m radius, a wider rear one of 0.42 m on fat tyres), the rear ones driven (an AWD kit drives all), the front ones steering, two headlamps on the bonnet, two bucket seats side by side (the driver's on its -x side) and behind them an empty bay for one of its
-    /// kits, a 5 by 5 inventory of its own (art/build_rat.py makes its meshes); it hits the characters it runs into. A 642 kg chassis
+    /// kits, a 5 by 5 inventory of its own (art/build_rat.py makes its meshes); it hits the characters it runs into. A 647 kg chassis
     /// that needs an engine, a suspension and tyres (<see cref="RatSlots"/>: its stock Rattler single, springs and all-terrain tyres make it
-    /// 820 kg, 11 kW, 65 km/h); without tyres or suspension it lies on its frame.
+    /// 820 kg, 11 kW, 67 km/h); without tyres or suspension it lies on its frame.
     /// </summary>
     static VehicleDefinition Rat(string id, string name) => Frame(id, name, VehiclePower.Engine(0)) with
     {
         Size = new Vector3(18, 6, 44),
-        Mass = 642,
+        Mass = 647,
         DesignLoad = OneRider,
-        // A car's air drag for its frame, over its Resistance and so what holds it back: flat out 65 km/h on dirt with the Rattler single.
+        // A car's air drag for its frame, over its Resistance and so what holds it back: flat out 67 km/h on dirt with the Rattler single.
         Drag = 0.051f,
         Resistance = 0.04808f,
         Parts = [new VehiclePart("madbeep_rat_body.mesh")],

@@ -496,14 +496,14 @@ public sealed partial class MadBeepMod : IMod, IModDataPhase
     /// <summary>
     /// A vehicle's fuel tanks of <paramref name="size"/> (<see cref="Components.TankBays"/>), one at each of <paramref name="places"/>:
     /// its name, where the tank is in the vehicle (what a blast throws it from), its point and its box in the window. The chassis' mass is
-    /// without the stock tanks and its constant is fitted with them full.
+    /// without the stock tanks; its speed, lift and draft are with them full.
     /// </summary>
     static IEnumerable<SlotDefinition> Tanked(EngineTier size, params (string Name, Vector3 Mount, Vector2 Point, Vector2 Box)[] places) =>
         Tanked(size, places.Length, places);
 
     /// <summary>
     /// As <see cref="Tanked(EngineTier, ValueTuple{string, Vector3, Vector2, Vector2}[])"/>, the first <paramref name="stocked"/> bays coming with the
-    /// stock tank and the rest empty: where the bays would carry far more than the vehicle's hours.
+    /// stock tank and the rest empty, for whoever wants more range.
     /// </summary>
     static IEnumerable<SlotDefinition> Tanked(EngineTier size, int stocked, params (string Name, Vector3 Mount, Vector2 Point, Vector2 Box)[] places) =>
         Components.TankBays(size, places.Length, stocked).Zip(places, (bay, place) => bay with { Name = place.Name, Mount = place.Mount, Point = place.Point, Box = place.Box });

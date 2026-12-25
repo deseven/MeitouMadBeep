@@ -9,15 +9,15 @@ public sealed partial class MadBeepMod
     /// The Cod: a 9 m plank sampan, a common workhorse (its physics box 24 by 8 by 90), floating 35 cm deep. The helmsman sits on the stern
     /// deck's edge by the tiller of a scrap engine on a pivot (a long shaft over the transom), two more on a thwart under an arched straw-mat
     /// canopy; a 5 by 5 inventory without stacking, a lantern on a bamboo pole and a grapnel's windlass at the bow; the floor between the
-    /// canopy and the bow deck takes a bay's kit (art/build_cod.py makes its meshes). A 1326 kg hull that needs an engine and a screw
-    /// (<see cref="CodSlots"/>: its stock thumper single and screw and tank make it 1530 kg, 15 kW, about 15 km/h).
+    /// canopy and the bow deck takes a bay's kit (art/build_cod.py makes its meshes). A 1467 kg hull that needs an engine and a screw
+    /// (<see cref="CodSlots"/>: its stock thumper single and screw and tank make it 1645 kg, 15 kW, about 15 km/h).
     /// </summary>
     static VehicleDefinition Cod(string id, string name) => new(id)
     {
         Name = name,
         Medium = VehicleMedium.Water,
         Size = new Vector3(24, 8, 90),
-        Mass = 1326,
+        Mass = 1467,
         // Its crew and a load of goods: the floor (y 0.6) stays over the water with a full boat.
         DesignLoad = 800,
         Health = 900,

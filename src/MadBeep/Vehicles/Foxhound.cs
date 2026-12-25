@@ -11,15 +11,15 @@ public sealed partial class MadBeepMod
     /// saddle for its rider and nothing else: no inventory. It stands on two wheels only while it is ridden or left on its stand
     /// (the framework's balance): it leans into its turns, and struck or thrown off its line it goes down with its rider and lies
     /// there until somebody takes the saddle. Its right side (-x) takes a sidecar, which makes it a three-wheeler that stands by
-    /// itself (art/build_foxhound.py makes its meshes). A 70 kg chassis that needs an engine, forks and tyres
-    /// (<see cref="FoxhoundSlots"/>: its stock flat twin, forks and all-terrain tyres make it 195 kg, 14 kW, 100 km/h: the quickest
+    /// itself (art/build_foxhound.py makes its meshes). A 75 kg chassis that needs an engine, forks and tyres
+    /// (<see cref="FoxhoundSlots"/>: its stock flat twin, forks and all-terrain tyres make it 192 kg, 14 kW, 100 km/h: the quickest
     /// thing on wheels for its power).
     /// </summary>
     static VehicleDefinition Foxhound(string id, string name) => new(id)
     {
         Name = name,
         Size = new Vector3(6, 7, 20),
-        Mass = 70,
+        Mass = 75,
         DesignLoad = OneRider,
         Health = 220,
         CentreOfMass = new Vector3(0, -1.5f, -0.5f),
