@@ -258,14 +258,13 @@ static partial class Components
                 Detail("Six splayed legs, stepping in threes"), .. Changed("Steadiness under blows", SpiderLegsKnock / ForwardLegsKnock),
                 .. Changed("Balance recovery", SpiderLegsRecovery),
             ],
-            Apply = d => d with { Ground = Gripping(SpiderLegsGrip) },
         },
         QuadLegs = new("madbeep-legs-quad")
         {
             Name = "MWP1 quadruped legs", Kind = Legs, Width = 12, Height = 14, Weight = 7000, Value = 23000,
             Mesh = "madbeep_mwp1_legs_quad.mesh",
             Details = [Detail("Four legs under the body, pacing by sides"), .. Changed("Steadiness under blows", QuadLegsKnock / ForwardLegsKnock)],
-            Apply = d => d with { Resistance = d.Resistance * QuadLegsResistance, Ground = Gripping(QuadLegsGrip) },
+            Apply = d => d with { Resistance = d.Resistance * QuadLegsResistance },
         };
 
     /// <summary>
@@ -289,15 +288,14 @@ static partial class Components
             : legs.Id == SpiderLegs.Id ? walker with
             {
                 KnockSpeed = walker.KnockSpeed * SpiderLegsKnock, Recovery = walker.Recovery * SpiderLegsRecovery, Lean = walker.Lean * FourLegsLean,
-                Collapses = true, RunLift = 0.05f, AnkleTilt = SpiderLegsSlope * MathF.PI / 180, RiseSeconds = 3,
+                Collapses = true, RunLift = 0.05f, AnkleTilt = SpiderLegsAnkle * MathF.PI / 180, Dig = SpiderLegsDig, RiseSeconds = 3,
             }
             : legs.Id == QuadLegs.Id ? walker with
             {
-                KnockSpeed = walker.KnockSpeed * QuadLegsKnock, Lean = walker.Lean * FourLegsLean, RunLift = 0.15f, AnkleTilt = QuadLegsSlope * MathF.PI / 180, RiseSeconds = 4,
+                KnockSpeed = walker.KnockSpeed * QuadLegsKnock, Lean = walker.Lean * FourLegsLean, RunLift = 0.15f, Dig = QuadLegsDig, RiseSeconds = 4,
             }
             : walker with { KnockSpeed = walker.KnockSpeed * ForwardLegsKnock, RunLift = 0.18f, RiseSeconds = 5 };
-        // A foot always down, whatever the legs: made up in the air, speed its steps did not keep up with looked like sliding.
-        return (made with { Flight = 0 }).Paced((LegsPace(legs) + PaceOver) / 0.36f);
+        return (made with { Flight = LegsFlight(legs) }).Paced((LegsPace(legs) + PaceOver) / 0.36f);
     }
 
     /// <summary>
@@ -314,27 +312,24 @@ static partial class Components
         legs.Id == QuadLegs.Id ? 90 : legs.Id == ReverseLegs.Id ? 65 : legs.Id == SpiderLegs.Id ? 25 : 40;
 
     /// <summary>
+    /// The share of a running step each set may have no foot on the ground, which is what lets its legs carry it at its pace. It doesn't
+    /// leap that far: a running walker is off the ground for a moment only (the owner's wish). The spider legs always have feet down.
+    /// </summary>
+    static float LegsFlight(ComponentDefinition legs) =>
+        legs.Id == QuadLegs.Id ? 0.68f : legs.Id == ReverseLegs.Id ? 0.58f : legs.Id == SpiderLegs.Id ? 0 : 0.48f;
+
+    /// <summary>
     /// What the reverse-joint legs make of a walker's stand (art/build_mwp1.py has the MWP1's as STAND_REVERSE); what the quick
     /// sets leave of what walking costs it, so that its engine takes it to their pace; the stock legs' steadiness under blows.
     /// </summary>
     const float ReverseLegsStand = 0.96f, ReverseLegsResistance = 0.5f, QuadLegsResistance = 0.1f, ForwardLegsKnock = 1.2f;
 
     /// <summary>
-    /// The steepest ground the many-legged sets' feet hold (degrees; a walker's default is 30): its planner takes slopes up to that.
+    /// How much steeper ground the many-legged sets' feet hold on by digging into it (rise over run; a walker's default, the two-legged sets',
+    /// is 0.2: 45 degrees of dirt), and how far the spider's ankles tilt (degrees). The owner's limits: the spider's claws hold on 60 degrees
+    /// of dirt, the quadruped's hooves on 47, where its weight comes out from between its feet.
     /// </summary>
-    const float SpiderLegsSlope = 45, QuadLegsSlope = 38;
-
-    /// <summary>
-    /// How much better than a plain sole the many-legged sets' feet hold the ground (the spider's claws, the quadruped's hooves):
-    /// a slope is taken only as far as the feet's grip holds on it.
-    /// </summary>
-    const float SpiderLegsGrip = 1.5f, QuadLegsGrip = 1.2f;
-
-    /// <summary>
-    /// A walker's feet on each ground with <paramref name="grip"/> times the hold.
-    /// </summary>
-    static GroundResponse Gripping(float grip) =>
-        new([.. Enumerable.Range(0, GroundResponse.Count).Select(t => WalkerDefinition.Feet[(GroundType)t] with { Grip = WalkerDefinition.Feet[(GroundType)t].Grip * grip })]);
+    const float SpiderLegsDig = 0.93f, QuadLegsDig = 0.26f, SpiderLegsAnkle = 45;
 
     /// <summary>
     /// What four legs make of the blow that knocks a walker over (the spider legs' also of how fast its balance comes back), and of

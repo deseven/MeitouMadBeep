@@ -11,8 +11,8 @@ public sealed partial class MadBeepMod
     /// the hips, and two legs of 4.8 m on splayed feet 1.1 by 2 m, which are a component (<see cref="Mwp1Slots"/>): the stock ones bend
     /// forward at the knee, and it takes sets of six and four legs as well. It walks on the framework's legs, as fast as the set fitted
     /// goes (40 km/h on the stock one, Components.LegsPace); its engine decides how soon it gets there under its load.
-    /// It turns on the spot, and it falls over when shoved too hard, on steep or broken ground or by stepping off an edge, after which only
-    /// Recover stands it up.
+    /// It turns on the spot, and it falls over when shoved too hard, on steep or broken ground or by stepping off an edge, after which it gets up
+    /// by itself (<see cref="WalkerDefinition.RiseSeconds"/>) where the ground lets it.
     /// A pod hangs on each shoulder and on its back (a cargo box, or on a shoulder a weapon arm its pilot aims, <see cref="Mwp1Pod"/>): its
     /// cargo is in the boxes it carries, none without. No gearbox on purpose: its legs are its gears, and its combustion engine is a
     /// stand-in. An 11.7 t chassis: its stock V12 diesel, legs, cargo box on its back and fuel tank make it 19.6 t, 20 t with the tank full.
@@ -66,6 +66,7 @@ public sealed partial class MadBeepMod
             Legs = [leg with { Group = 0 }, leg with { Hip = leg.Hip with { X = -hipX }, Group = 1 }],
             Stand = 0.87f,
             StepHeight = 8,
+            AnkleTilt = 40 * MathF.PI / 180,
         };
     }
 
