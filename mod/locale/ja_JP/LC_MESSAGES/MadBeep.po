@@ -309,12 +309,6 @@ msgstr "ファイアフライ用貨物ネット"
 msgid "Firefly door gun"
 msgstr "ファイアフライ用ドアガン"
 
-msgid "Firefly long blades"
-msgstr "ファイアフライ用長翼"
-
-msgid "Firefly rotor blades"
-msgstr "ファイアフライ用ローター翼"
-
 msgid "Firefly: components"
 msgstr "ファイアフライ：部品"
 
@@ -329,15 +323,6 @@ msgstr ""
 
 msgid "Fly"
 msgstr "フライ"
-
-msgid "Fly long blades"
-msgstr "フライ用長翼"
-
-msgid "Fly rotor blades"
-msgstr "フライ用ローター翼"
-
-msgid "Fly: components"
-msgstr "フライ：部品"
 
 msgid "Fore bay"
 msgstr "前部荷室"
@@ -366,26 +351,8 @@ msgstr "フォックスハウンド用貨物サイドカー"
 msgid "Foxhound gun sidecar"
 msgstr "フォックスハウンド用銃座サイドカー"
 
-msgid "Foxhound long-travel forks"
-msgstr "フォックスハウンド用ロングトラベルフォーク"
-
-msgid "Foxhound off-road forks"
-msgstr "フォックスハウンド用オフロードフォーク"
-
-msgid "Foxhound all-terrain tires"
-msgstr "フォックスハウンド用オールテレーンタイヤ"
-
-msgid "Foxhound off-road tires"
-msgstr "フォックスハウンド用オフロードタイヤ"
-
-msgid "Foxhound sand paddles"
-msgstr "フォックスハウンド用サンドパドル"
-
 msgid "Foxhound sidecar"
 msgstr "フォックスハウンド用サイドカー"
-
-msgid "Foxhound stock forks"
-msgstr "フォックスハウンド用標準フォーク"
 
 msgid "Foxhound: components"
 msgstr "フォックスハウンド：部品"
@@ -497,9 +464,6 @@ msgstr "操舵手"
 
 msgid "Hog"
 msgstr "ホッグ"
-
-msgid "Hog full track"
-msgstr "ホッグ用全装軌"
 
 msgid "Hog gun deck"
 msgstr "ホッグ用銃座甲板"
@@ -1475,3 +1439,501 @@ msgstr "四本の脚。最も速く、斜面でも打撃にも二本脚より安
 
 msgid "Lobs twenty rockets into a crowd of six or more 30 to 150 m off, if no friends are near."
 msgstr "30〜150m先の六人以上の群れに二十発のロケットを山なりに撃ち込む。近くに味方がいれば撃たない。"
+
+msgid "A cargo box on a wheel of its own, for either side of the motorcycle."
+msgstr "専用の車輪に載った貨物箱。バイクの左右どちらにも付く。"
+
+msgid "A fuel truck's tank: workers refuel other vehicles from it. The truck's own engine doesn't use it."
+msgstr "給油車のタンク。作業員がここから他の車両に給油する。車両自身のエンジンは使わない。"
+
+msgid "A passenger's tub on a wheel of its own, for either side of the motorcycle."
+msgstr "専用の車輪に載った同乗者用の側車。バイクの左右どちらにも付く。"
+
+msgid "A second net as big as the first, lashed down ahead of the nest: with it the boat carries twice as much."
+msgstr "一つ目と同じ大きさの二つ目の網。巣の前に縛り付けてあり、これで積載量は倍になる。"
+
+msgid "Aft bench 1 middle"
+msgstr "後部ベンチ 1 中央"
+
+msgid "Aft bench 1 port"
+msgstr "後部ベンチ 1 左舷"
+
+msgid "Aft bench 1 stbd"
+msgstr "後部ベンチ 1 右舷"
+
+msgid "Aft bench 2 middle"
+msgstr "後部ベンチ 2 中央"
+
+msgid "Aft bench 2 port"
+msgstr "後部ベンチ 2 左舷"
+
+msgid "Aft bench 2 stbd"
+msgstr "後部ベンチ 2 右舷"
+
+msgid "Aft lookout port"
+msgstr "後部見張り 左舷"
+
+msgid "Aft lookout stbd"
+msgstr "後部見張り 右舷"
+
+msgid "An armored gunner's place with a turret mount. The turret itself is fitted separately."
+msgstr "装甲で守られたタレットマウント付きの銃手席。タレット本体は別に取り付ける。"
+
+msgid "An armored tub on a wheel of its own, with a turret mount, for either side of the motorcycle."
+msgstr "専用の車輪に載った装甲側車。タレットマウント付きで、バイクの左右どちらにも付く。"
+
+msgid "Bard"
+msgstr "バード"
+
+msgid "Bard bench seats"
+msgstr "バード用ベンチシート2列"
+
+msgid "Bard cargo racks"
+msgstr "バード用貨物ラック"
+
+msgid "Bard gun pedestal"
+msgstr "バード用銃架"
+
+msgid "Bard: components"
+msgstr "バード：部品"
+
+msgid "Beam"
+msgstr "ビーム"
+
+msgid "Beam cargo net"
+msgstr "ビーム用貨物ネット"
+
+msgid "Beam side gun"
+msgstr "ビーム用側面銃座"
+
+msgid "Beam: components"
+msgstr "ビーム：部品"
+
+msgid "Bear"
+msgstr "ベア"
+
+msgid "Bear cargo hold"
+msgstr "ベア用貨物室"
+
+msgid "Bear gun deck"
+msgstr "ベア用銃座甲板"
+
+msgid "Bear troop cabin"
+msgstr "ベア用兵員室"
+
+msgid "Bear: components"
+msgstr "ベア：部品"
+
+msgid "Bench 3 port"
+msgstr "ベンチ 3 左舷"
+
+msgid "Bench 3 stbd"
+msgstr "ベンチ 3 右舷"
+
+msgid "Bench front"
+msgstr "ベンチ 前"
+
+msgid "Bench rear"
+msgstr "ベンチ 後ろ"
+
+msgid "Biter"
+msgstr "バイター"
+
+msgid "Biter bench seats"
+msgstr "バイター用ベンチシート2列"
+
+msgid "Biter cargo racks"
+msgstr "バイター用貨物ラック"
+
+msgid "Biter gun deck"
+msgstr "バイター用銃座甲板"
+
+msgid "Biter: components"
+msgstr "バイター：部品"
+
+msgid "Blade"
+msgstr "ブレード"
+
+msgid "Blade bench seat"
+msgstr "ブレード用ベンチシート"
+
+msgid "Blade trunk"
+msgstr "ブレード用トランク"
+
+msgid "Blade turret mount"
+msgstr "ブレード用銃座マウント"
+
+msgid "Blade: components"
+msgstr "ブレード：部品"
+
+msgid "Bones"
+msgstr "ボーンズ"
+
+msgid "Brick"
+msgstr "ブリック"
+
+msgid "Brick covered bed"
+msgstr "ブリック用幌付き荷台"
+
+msgid "Brick gun platform"
+msgstr "ブリック用銃座台"
+
+msgid "Brick passenger box"
+msgstr "ブリック用客室"
+
+msgid "Brick: components"
+msgstr "ブリック：部品"
+
+msgid "Cabin 4 left"
+msgstr "キャビン 4 左"
+
+msgid "Cabin 4 right"
+msgstr "キャビン 4 右"
+
+msgid "Crab"
+msgstr "クラブ"
+
+msgid "Crab bench seats"
+msgstr "クラブ用ベンチシート2列"
+
+msgid "Crab bow gun tub"
+msgstr "クラブ用船首銃座"
+
+msgid "Crab cargo racks"
+msgstr "クラブ用貨物ラック"
+
+msgid "Crab roof gun tub"
+msgstr "クラブ用屋根銃座"
+
+msgid "Crab roof rack"
+msgstr "クラブ用屋根ラック"
+
+msgid "Crab: components"
+msgstr "クラブ：部品"
+
+msgid "Crayfish"
+msgstr "クレイフィッシュ"
+
+msgid "Crayfish crew cabin"
+msgstr "クレイフィッシュ用乗員室"
+
+msgid "Crayfish deck benches"
+msgstr "クレイフィッシュ用甲板ベンチ"
+
+msgid "Crayfish deck cargo"
+msgstr "クレイフィッシュ用甲板貨物"
+
+msgid "Crayfish triple gun deck"
+msgstr "クレイフィッシュ用三連銃座甲板"
+
+msgid "Crayfish twin gun deck"
+msgstr "クレイフィッシュ用連装銃座甲板"
+
+msgid "Crayfish: components"
+msgstr "クレイフィッシュ：部品"
+
+msgid "Deadhead"
+msgstr "デッドヘッド"
+
+msgid "Deadhead bench seats"
+msgstr "デッドヘッド用ベンチシート2列"
+
+msgid "Deadhead cargo racks"
+msgstr "デッドヘッド用貨物ラック"
+
+msgid "Deadhead gun pedestal"
+msgstr "デッドヘッド用銃架"
+
+msgid "Deadhead: components"
+msgstr "デッドヘッド：部品"
+
+msgid "Derrick"
+msgstr "デリック"
+
+msgid "Derrick cargo net"
+msgstr "デリック用貨物ネット"
+
+msgid "Derrick door gun"
+msgstr "デリック用ドアガン"
+
+msgid "Derrick: components"
+msgstr "デリック：部品"
+
+msgid "Doc"
+msgstr "ドク"
+
+msgid "Doc bench seats"
+msgstr "ドク用ベンチシート2列"
+
+msgid "Doc cargo crates"
+msgstr "ドク用貨物箱"
+
+msgid "Doc gun pedestal"
+msgstr "ドク用銃架"
+
+msgid "Doc: components"
+msgstr "ドク：部品"
+
+msgid "Front left gunner"
+msgstr "銃手 左前"
+
+msgid "Front right gunner"
+msgstr "銃手 右前"
+
+msgid "Full track"
+msgstr "全装軌"
+
+msgid "Furnace"
+msgstr "ファーネス"
+
+msgid "Furnace bench seats"
+msgstr "ファーネス用ベンチシート2列"
+
+msgid "Furnace cargo racks"
+msgstr "ファーネス用貨物ラック"
+
+msgid "Furnace gun deck"
+msgstr "ファーネス用銃座甲板"
+
+msgid "Furnace: components"
+msgstr "ファーネス：部品"
+
+msgid "Gunners' places in the open, each with a turret mount. The turrets are fitted separately."
+msgstr "むき出しの銃手席。それぞれにタレットマウントがある。タレットは別に取り付ける。"
+
+msgid "Halo"
+msgstr "ヘイロー"
+
+msgid "Halo bench seat"
+msgstr "ヘイロー用ベンチシート"
+
+msgid "Halo trunk"
+msgstr "ヘイロー用トランク"
+
+msgid "Halo turret mount"
+msgstr "ヘイロー用銃座マウント"
+
+msgid "Halo: components"
+msgstr "ヘイロー：部品"
+
+msgid "Heavy long rotor blades"
+msgstr "重ローター長翼"
+
+msgid "Heavy rotor blades"
+msgstr "重ローター翼"
+
+msgid "Heron"
+msgstr "ヘロン"
+
+msgid "Heron cargo net"
+msgstr "ヘロン用貨物ネット"
+
+msgid "Heron gun pedestal"
+msgstr "ヘロン用銃架"
+
+msgid "Heron thwarts"
+msgstr "ヘロン用漕ぎ座"
+
+msgid "Heron: components"
+msgstr "ヘロン：部品"
+
+msgid "Kite"
+msgstr "カイト"
+
+msgid "Knot"
+msgstr "ノット"
+
+msgid "Knot bench seat"
+msgstr "ノット用ベンチシート"
+
+msgid "Knot trunk"
+msgstr "ノット用トランク"
+
+msgid "Knot turret mount"
+msgstr "ノット用銃座マウント"
+
+msgid "Knot: components"
+msgstr "ノット：部品"
+
+msgid "Left sidecar"
+msgstr "左サイドカー"
+
+msgid "Light long rotor blades"
+msgstr "軽ローター長翼"
+
+msgid "Light rotor blades"
+msgstr "軽ローター翼"
+
+msgid "Loris"
+msgstr "ロリス"
+
+msgid "Loris bench seats"
+msgstr "ロリス用ベンチシート2列"
+
+msgid "Loris cargo deck"
+msgstr "ロリス用貨物甲板"
+
+msgid "Loris fuel tank"
+msgstr "ロリス用燃料タンク"
+
+msgid "Loris gun platform"
+msgstr "ロリス用銃座台"
+
+msgid "Loris: components"
+msgstr "ロリス：部品"
+
+msgid "Motorcycle all-terrain tires"
+msgstr "バイク用オールテレーンタイヤ"
+
+msgid "Motorcycle long-travel forks"
+msgstr "バイク用ロングトラベルフォーク"
+
+msgid "Motorcycle off-road forks"
+msgstr "バイク用オフロードフォーク"
+
+msgid "Motorcycle off-road tires"
+msgstr "バイク用オフロードタイヤ"
+
+msgid "Motorcycle sand paddles"
+msgstr "バイク用サンドパドル"
+
+msgid "Motorcycle stock forks"
+msgstr "バイク用標準フォーク"
+
+msgid "Nodder"
+msgstr "ノッダー"
+
+msgid "Nodder bench seats"
+msgstr "ノッダー用ベンチシート2列"
+
+msgid "Nodder cargo racks"
+msgstr "ノッダー用貨物ラック"
+
+msgid "Nodder gun pedestal"
+msgstr "ノッダー用銃架"
+
+msgid "Nodder: components"
+msgstr "ノッダー：部品"
+
+msgid "Ox"
+msgstr "オックス"
+
+msgid "Ox bench seats"
+msgstr "オックス用ベンチシート2列"
+
+msgid "Ox covered bed"
+msgstr "オックス用幌付き荷台"
+
+msgid "Ox gun platform"
+msgstr "オックス用銃座台"
+
+msgid "Ox: components"
+msgstr "オックス：部品"
+
+msgid "Pangolin"
+msgstr "パンゴリン"
+
+msgid "Pangolin gun deck"
+msgstr "パンゴリン用銃座甲板"
+
+msgid "Pangolin troop cabin"
+msgstr "パンゴリン用兵員室"
+
+msgid "Pangolin: components"
+msgstr "パンゴリン：部品"
+
+msgid "Rear left gunner"
+msgstr "銃手 左後ろ"
+
+msgid "Rear right gunner"
+msgstr "銃手 右後ろ"
+
+msgid "Roof gunner"
+msgstr "銃手 屋根"
+
+msgid "Rotors"
+msgstr "ローター"
+
+msgid "Scabbard"
+msgstr "スキャバード"
+
+msgid "Scabbard cargo sidecar"
+msgstr "スキャバード用貨物サイドカー"
+
+msgid "Scabbard gun sidecar"
+msgstr "スキャバード用銃座サイドカー"
+
+msgid "Scabbard sidecar"
+msgstr "スキャバード用サイドカー"
+
+msgid "Scabbard: components"
+msgstr "スキャバード：部品"
+
+msgid "Shell"
+msgstr "シェル"
+
+msgid "Shell bench seat"
+msgstr "シェル用ベンチシート"
+
+msgid "Shell cargo crates"
+msgstr "シェル用貨物箱"
+
+msgid "Shell turret mount"
+msgstr "シェル用銃座マウント"
+
+msgid "Shell: components"
+msgstr "シェル：部品"
+
+msgid "Shrimp"
+msgstr "シュリンプ"
+
+msgid "Shrimp cargo net"
+msgstr "シュリンプ用貨物ネット"
+
+msgid "Shrimp door gun"
+msgstr "シュリンプ用ドアガン"
+
+msgid "Shrimp: components"
+msgstr "シュリンプ：部品"
+
+msgid "Skull"
+msgstr "スカル"
+
+msgid "Skull cargo net"
+msgstr "スカル用貨物ネット"
+
+msgid "Skull door gun"
+msgstr "スカル用ドアガン"
+
+msgid "Skull: components"
+msgstr "スカル：部品"
+
+msgid "Strider"
+msgstr "ストライダー"
+
+msgid "Strider bench seat"
+msgstr "ストライダー用ベンチシート"
+
+msgid "Strider cargo net"
+msgstr "ストライダー用貨物ネット"
+
+msgid "Strider: components"
+msgstr "ストライダー：部品"
+
+msgid "Tar"
+msgstr "タール"
+
+msgid "Tar cargo net"
+msgstr "タール用貨物ネット"
+
+msgid "Tar thwarts"
+msgstr "タール用漕ぎ座"
+
+msgid "Tar: components"
+msgstr "タール：部品"
+
+msgid "Tracks"
+msgstr "履帯"
+
+msgid "Well"
+msgstr "ウェル"

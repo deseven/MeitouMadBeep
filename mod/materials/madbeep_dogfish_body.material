@@ -1,0 +1,473 @@
+material madbeep_dogfish_Hull
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Barge01_DIF.dds
+            }
+            texture_unit normal
+            {
+                texture Barge01_NML.dds
+            }
+        }
+    }
+}
+
+material madbeep_dogfish_Trim.001
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Corrosion_C_12.dds
+            }
+            texture_unit normal
+            {
+                texture Corrosion_C_12_n.dds
+            }
+        }
+    }
+}
+
+material madbeep_dogfish_Lining
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Scratch_C_45.dds
+            }
+            texture_unit normal
+            {
+                texture Scratch_C_45_n.dds
+            }
+        }
+    }
+}
+
+material madbeep_dogfish_Plate
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture BoneLoop_DIF.dds
+            }
+            texture_unit normal
+            {
+                texture BoneLoop_NML.dds
+            }
+        }
+    }
+}
+
+material madbeep_dogfish_Patch
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Corrosion_C_12.dds
+            }
+            texture_unit normal
+            {
+                texture Corrosion_C_12_n.dds
+            }
+        }
+    }
+}
+
+material madbeep_dogfish_House.001
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Scratch_C_45.dds
+            }
+            texture_unit normal
+            {
+                texture Scratch_C_45_n.dds
+            }
+        }
+    }
+}
+
+material madbeep_dogfish_Accent
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Scratch_C_13.dds
+            }
+            texture_unit normal
+            {
+                texture Scratch_C_13_n.dds
+            }
+        }
+    }
+}
+
+material madbeep_dogfish_Deck
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Diamondplate2.dds
+            }
+        }
+    }
+}
+
+material madbeep_dogfish_Raw
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Corrosion_C_12.dds
+            }
+            texture_unit normal
+            {
+                texture Corrosion_C_12_n.dds
+            }
+        }
+    }
+}
+
+material madbeep_dogfish_Canvas
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Tiling_Cloth_diffuse.dds
+            }
+            texture_unit normal
+            {
+                texture Tiling_Cloth_normal.dds
+            }
+        }
+    }
+}
+
+material madbeep_dogfish_Rope
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_rope_g04.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_rope_g04_n.png
+            }
+        }
+    }
+}
+
+material madbeep_dogfish_Iron.001
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Corrosion_C_12.dds
+            }
+            texture_unit normal
+            {
+                texture Corrosion_C_12_n.dds
+            }
+        }
+    }
+}
+
+material madbeep_dogfish_Pole
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Corrosion_C_12.dds
+            }
+            texture_unit normal
+            {
+                texture Corrosion_C_12_n.dds
+            }
+        }
+    }
+}
+
+material madbeep_dogfish_Frame
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Corrosion_C_12.dds
+            }
+            texture_unit normal
+            {
+                texture Corrosion_C_12_n.dds
+            }
+        }
+    }
+}
+
+material madbeep_dogfish_Leather
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_leather_g20.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_leather_g20_n.png
+            }
+        }
+    }
+}
+
+material madbeep_dogfish_Plank
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture OldTimber_DIF.dds
+            }
+            texture_unit normal
+            {
+                texture OldTimber_NML.dds
+            }
+        }
+    }
+}
+
+material madbeep_dogfish_Hole
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture wall02.dds
+            }
+            texture_unit normal
+            {
+                texture wall02_n.dds
+            }
+        }
+    }
+}
+
+material madbeep_dogfish_Wood
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture OldTimber_DIF.dds
+            }
+            texture_unit normal
+            {
+                texture OldTimber_NML.dds
+            }
+        }
+    }
+}
+
+material madbeep_dogfish_Limewash
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Scratch_C_45.dds
+            }
+            texture_unit normal
+            {
+                texture Scratch_C_45_n.dds
+            }
+        }
+    }
+}
+
+material madbeep_dogfish_Hide
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Leatheresque_DIF.dds
+            }
+            texture_unit normal
+            {
+                texture Leatheresque_NML.dds
+            }
+        }
+    }
+}
+
+material madbeep_dogfish_Burnt
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Corrosion_C_12.dds
+            }
+            texture_unit normal
+            {
+                texture Corrosion_C_12_n.dds
+            }
+        }
+    }
+}
+
+material madbeep_dogfish_Rubber
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Corrosion_C_12.dds
+            }
+            texture_unit normal
+            {
+                texture Corrosion_C_12_n.dds
+            }
+        }
+    }
+}
+
+material madbeep_dogfish_Lamp
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture HarpoonLight_DIF.dds
+            }
+        }
+    }
+}
+
+material madbeep_dogfish_Starboard
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_engine_g56.png
+            }
+        }
+    }
+}
+
+material madbeep_dogfish_Port
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_engine_g56.png
+            }
+        }
+    }
+}
+
+material madbeep_dogfish_White
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_engine_g56.png
+            }
+        }
+    }
+}

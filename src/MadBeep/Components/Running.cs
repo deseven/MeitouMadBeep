@@ -1,11 +1,12 @@
+using System.Numerics;
 using Meitou.Data.World;
 using VehicleFramework.Vehicles;
 
 namespace MadBeep;
 
 /// <summary>
-/// What a ground vehicle runs on: sets of tyres (one item is the whole set) of five types in three sizes and the Foxhound's pairs,
-/// suspensions, the AWD kit, and the Foxhound's and the Hog's own running gear and the MWP1's legs. A set of tyres brings its ground response, its
+/// What a ground vehicle runs on: sets of tyres (one item is the whole set) of five types in three sizes and the motorcycles' pairs,
+/// suspensions, the motorcycles' forks, the AWD kit, the Hog's half-track, the full track and the MWP1's legs. A set of tyres brings its ground response, its
 /// steering lock and its drag at speed; a suspension scales the travel a chassis gives its wheels (which is the off-road one's).
 /// Every type shares one model, drawn at each vehicle's size (<see cref="MadBeepMod"/>'s <c>Shod</c>); the axles' meshes, the
 /// lift, the springs' stiffness and what a suspension weighs there are each chassis' own (its slot's).
@@ -157,9 +158,9 @@ static partial class Components
         LargeOffRoadTyres = Set(OffRoadTread, LargeSet, "Large off-road tires"),
         LargePaddleTyres = Set(PaddleTread, LargeSet, "Large sand paddles"),
         LargeBalloonTyres = Set(BalloonTread, LargeSet, "Large balloon tires"),
-        BikeAllTerrainTyres = Set(AllTerrainTread, BikeSet, "Foxhound all-terrain tires"),
-        BikeOffRoadTyres = Set(OffRoadTread, BikeSet, "Foxhound off-road tires"),
-        BikePaddleTyres = Set(PaddleTread, BikeSet, "Foxhound sand paddles");
+        BikeAllTerrainTyres = Set(AllTerrainTread, BikeSet, "Motorcycle all-terrain tires"),
+        BikeOffRoadTyres = Set(OffRoadTread, BikeSet, "Motorcycle off-road tires"),
+        BikePaddleTyres = Set(PaddleTread, BikeSet, "Motorcycle sand paddles");
 
     /// <summary>
     /// Every set of tyres with its type and size.
@@ -172,12 +173,12 @@ static partial class Components
     internal static (Tread Tread, TyreSize Size)? SetOf(ComponentDefinition tyres) => Sets.TryGetValue(tyres.Id, out var set) ? set : null;
 
     /// <summary>
-    /// The Foxhound's forks and rear springs, 4 by 3 cells.
+    /// The motorcycles' forks and rear springs, 4 by 3 cells.
     /// </summary>
     public static readonly ComponentDefinition
-        StockForks = Springs("forks-stock", "Foxhound stock forks", 4, 3, 15, 300, 0.6f),
-        OffRoadForks = Springs("forks-offroad", "Foxhound off-road forks", 4, 3, 20, 700, 1),
-        LongForks = Springs("forks-long", "Foxhound long-travel forks", 4, 3, 25, 1200, 1.4f, 1.6f);
+        StockForks = Springs("forks-stock", "Motorcycle stock forks", 4, 3, 15, 300, 0.6f),
+        OffRoadForks = Springs("forks-offroad", "Motorcycle off-road forks", 4, 3, 20, 700, 1),
+        LongForks = Springs("forks-long", "Motorcycle long-travel forks", 4, 3, 25, 1200, 1.4f, 1.6f);
 
     /// <summary>
     /// The ground vehicles' suspensions, 8 by 5 cells: the stock one, the off-road one and the lifted one, each a step more
@@ -200,7 +201,7 @@ static partial class Components
     };
 
     /// <summary>
-    /// A half-track's running gear, 12 by 20 cells: bogies under the bed behind steering front wheels, or a full track, which steers
+    /// A tracked vehicle's running gear, 12 by 20 cells: the Hog's bogies under the bed behind steering front wheels, or a full track, which steers
     /// by its sides' drive and turns on the spot, holds and climbs with its whole length, and is heavier and slower for it (the long
     /// belts' rolling, and a gearing that leaves the engine enough to turn it): a side-grade on purpose. The wheels and the belts
     /// of each are the chassis'.
@@ -212,7 +213,7 @@ static partial class Components
         },
         FullTrack = new("madbeep-gear-fulltrack")
         {
-            Name = "Hog full track", Kind = Gear, Width = 12, Height = 20, Weight = 1600, Value = 9000, Mesh = "madbeep_hog_fulltrack.mesh",
+            Name = "Full track", Kind = Gear, Width = 12, Height = 20, Weight = 1600, Value = 9000, Mesh = "madbeep_hog_fulltrack.mesh",
             Details = [Detail("Turns on the spot"), Detail("Rolling on dirt", Change(FullTrackRolling))],
             Apply = d => d with { Skid = new SkidSteering { TurnRate = 0.7f }, Ground = Rolled(d.Ground ?? GroundResponse.Default, FullTrackRolling) },
         };
@@ -410,6 +411,33 @@ static partial class Components
             Details = [.. Changed("Wheel travel", travel / 0.6f)],
             Apply = d => d with { Wheels = [.. d.Wheels.Select(w => w with { Travel = w.Travel * travel, Frequency = frequency ?? w.Frequency })] },
         };
+
+    /// <summary>
+    /// How much lower a motorcycle's wheels stand at rest on <paramref name="forks"/> than on the stock ones (units): what more of the travel, 2.5 on
+    /// the off-road ones, a sprung wheel hangs down by (all of them rest at 0.4 of it).
+    /// </summary>
+    public static float ForkDrop(ComponentDefinition? forks) => forks?.Id == LongForks.Id ? 1.2f : forks?.Id == OffRoadForks.Id ? 0.6f : 0;
+
+    /// <summary>
+    /// A motorcycle's <paramref name="forks"/> as it has them: the fork's lower legs and the swing arm, two meshes modelled in place for the stock ones
+    /// (<c>madbeep_&lt;vehicle&gt;_legs.mesh</c>, <c>_arm.mesh</c>), set down to the wheels by <see cref="ForkDrop"/>. The legs slide out of the fork and turn
+    /// with it (<paramref name="steer"/>), the arm swings about its <paramref name="pivot"/>, <paramref name="reach"/> ahead of the rear axle. For a suspension
+    /// slot that draws its parts and has no mount.
+    /// </summary>
+    public static ComponentDefinition OnForks(ComponentDefinition forks, string vehicle, PartMotion steer, Vector3 pivot, float reach)
+    {
+        float drop = ForkDrop(forks);
+        var swing = Quaternion.CreateFromAxisAngle(Vector3.UnitX, -MathF.Asin(drop / reach));
+        return forks with
+        {
+            Parts =
+            [
+                // A wheel goes straight down, a raked leg ahead as well: half of that at the axle and half in the fork shows at neither.
+                new VehiclePart($"madbeep_{vehicle}_legs.mesh") { Offset = new Vector3(0, -drop, -drop * steer.Axis.Z / steer.Axis.Y / 2), Motion = steer },
+                new VehiclePart($"madbeep_{vehicle}_arm.mesh") { Offset = pivot - Vector3.Transform(pivot, swing), Rotation = swing },
+            ],
+        };
+    }
 }
 
 /// <summary>

@@ -7,11 +7,231 @@ material MadBeepMuleDark
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture basicGate.dds
+                texture wall02.dds
             }
             texture_unit normal
             {
-                texture basicGate_n.dds
+                texture wall02_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepMuleSteel
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Corrosion_C_12.dds
+            }
+            texture_unit normal
+            {
+                texture Corrosion_C_12_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepMuleBeam
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture OldTimber_DIF.dds
+            }
+            texture_unit normal
+            {
+                texture OldTimber_NML.dds
+            }
+        }
+    }
+}
+
+material MadBeepMuleIron
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Corrosion_C_12.dds
+            }
+            texture_unit normal
+            {
+                texture Corrosion_C_12_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepMuleTimber
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture OldTimber_DIF.dds
+            }
+            texture_unit normal
+            {
+                texture OldTimber_NML.dds
+            }
+        }
+    }
+}
+
+material MadBeepMuleDun
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Scratch_C_82.dds
+            }
+            texture_unit normal
+            {
+                texture Corrosion_C_12_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepMuleOld
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_armour_g04.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_armour_g04_n.png
+            }
+        }
+    }
+}
+
+material MadBeepMuleSlate
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Scratch_C_13.dds
+            }
+            texture_unit normal
+            {
+                texture Scratch_C_13_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepMuleDull
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_armour_g04.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_armour_g04_n.png
+            }
+        }
+    }
+}
+
+material MadBeepMuleHose
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Leatheresque_DIF.dds
+            }
+            texture_unit normal
+            {
+                texture Leatheresque_NML.dds
+            }
+        }
+    }
+}
+
+material MadBeepMuleRope
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_rope_g04.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_rope_g04_n.png
+            }
+        }
+    }
+}
+
+material MadBeepMuleAmber
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_engine_g32.png
+            }
+        }
+    }
+}
+
+material MadBeepMuleLens
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_engine_g32.png
             }
         }
     }
@@ -36,7 +256,7 @@ material MadBeepMuleRust
     }
 }
 
-material MadBeepMuleSalvage
+material MadBeepMuleHide
 {
     technique
     {
@@ -45,47 +265,17 @@ material MadBeepMuleSalvage
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture Severe_C_01.dds
-            }
-        }
-    }
-}
-
-material MadBeepMulePaint
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture Severe_C_01.dds
-            }
-        }
-    }
-}
-
-material MadBeepMuleChrome
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture basicGate.dds
+                texture Leatheresque_DIF.dds
             }
             texture_unit normal
             {
-                texture basicGate_n.dds
+                texture Leatheresque_NML.dds
             }
         }
     }
 }
 
-material MadBeepMulePatch
+material MadBeepMuleCloth
 {
     technique
     {
@@ -94,17 +284,17 @@ material MadBeepMulePatch
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture redpaintrust.dds
+                texture Tiling_Cloth_diffuse.dds
             }
             texture_unit normal
             {
-                texture redpaintrust_n.dds
+                texture Tiling_Cloth_normal.dds
             }
         }
     }
 }
 
-material MadBeepMuleSteel
+material MadBeepMuleCanvas
 {
     technique
     {
@@ -113,17 +303,17 @@ material MadBeepMuleSteel
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture basicGate.dds
+                texture Tiling_Cloth_diffuse.dds
             }
             texture_unit normal
             {
-                texture basicGate_n.dds
+                texture Tiling_Cloth_normal.dds
             }
         }
     }
 }
 
-material MadBeepMulePlate
+material MadBeepMuleStaves
 {
     technique
     {
@@ -132,153 +322,17 @@ material MadBeepMulePlate
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture Diamondplate2.dds
-            }
-        }
-    }
-}
-
-material MadBeepMuleGlass
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture madbeep_engine_g64.png
-            }
-        }
-    }
-}
-
-material MadBeepMuleAmber
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture madbeep_engine_g64.png
-            }
-        }
-    }
-}
-
-material MadBeepMuleLeather
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture madbeep_leather_g16.png
+                texture OldTimber_DIF.dds
             }
             texture_unit normal
             {
-                texture madbeep_leather_g16_n.png
+                texture OldTimber_NML.dds
             }
         }
     }
 }
 
-material MadBeepMuleTail
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture madbeep_engine_g64.png
-            }
-        }
-    }
-}
-
-material MadBeepMuleWood
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture madbeep_wood_g16.png
-            }
-            texture_unit normal
-            {
-                texture madbeep_wood_g16_n.png
-            }
-        }
-    }
-}
-
-material MadBeepMuleTarp
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture madbeep_hide_g08.png
-            }
-            texture_unit normal
-            {
-                texture madbeep_hide_g08_n.png
-            }
-        }
-    }
-}
-
-material MadBeepMuleTarpDark
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture madbeep_hide_g08.png
-            }
-            texture_unit normal
-            {
-                texture madbeep_hide_g08_n.png
-            }
-        }
-    }
-}
-
-material MadBeepMuleRope
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture madbeep_rope_g08.png
-            }
-            texture_unit normal
-            {
-                texture madbeep_rope_g08_n.png
-            }
-        }
-    }
-}
-
-material MadBeepMuleArmour
+material MadBeepMuleSoot
 {
     technique
     {
@@ -292,177 +346,6 @@ material MadBeepMuleArmour
             texture_unit normal
             {
                 texture Corrosion_C_12_n.dds
-            }
-        }
-    }
-}
-
-material MadBeepMuleRubber
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture madbeep_rubber_g04.png
-            }
-            texture_unit normal
-            {
-                texture madbeep_rubber_g04_n.png
-            }
-        }
-    }
-}
-
-material MadBeepMuleArmourWeld
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture basicGate.dds
-            }
-            texture_unit normal
-            {
-                texture basicGate_n.dds
-            }
-        }
-    }
-}
-
-material MadBeepMuleArmourRust
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture metal14.dds
-            }
-            texture_unit normal
-            {
-                texture metal14_NML.dds
-            }
-        }
-    }
-}
-
-material MadBeepMuleArmourGrey
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture Corrosion_C_12.dds
-            }
-            texture_unit normal
-            {
-                texture Corrosion_C_12_n.dds
-            }
-        }
-    }
-}
-
-material MadBeepMuleArmourRed
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture redpaintrust.dds
-            }
-            texture_unit normal
-            {
-                texture redpaintrust_n.dds
-            }
-        }
-    }
-}
-
-material MadBeepMuleArmourBolt
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture basicGate.dds
-            }
-            texture_unit normal
-            {
-                texture basicGate_n.dds
-            }
-        }
-    }
-}
-
-material MadBeepMuleArmourSalvage
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture MetalFloorsRusted0045_L.dds
-            }
-            texture_unit normal
-            {
-                texture MetalFloorsRusted0045_L_n.dds
-            }
-        }
-    }
-}
-
-material MadBeepMuleArmourPlates
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture Corrosion_C_12.dds
-            }
-            texture_unit normal
-            {
-                texture Corrosion_C_12_n.dds
-            }
-        }
-    }
-}
-
-material MadBeepMuleArmourSlit
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture basicGate.dds
-            }
-            texture_unit normal
-            {
-                texture basicGate_n.dds
             }
         }
     }

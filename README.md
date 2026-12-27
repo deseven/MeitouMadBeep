@@ -1,5 +1,5 @@
 # MadBeep
-A code mod for [MeitouClient](https://github.com/VlcekM/MeitouClient) (an open reimplementation of Kenshi's engine) that adds vehicles to the game: cars, trucks, boats, helicopters, an airship and a couple of things you push or pull yourself, all cobbled together from scrap as everything else in that world. Built on [VehicleFramework](https://github.com/deseven/MeitouVehicleFramework), which it needs to run.
+A code mod for [MeitouClient](https://github.com/VlcekM/MeitouClient) (an open reimplementation of Kenshi's engine) that adds vehicles to the game: cars, trucks, motorcycles, boats, helicopters, an airship and a couple of things you push or pull yourself. Some are cut out of old wrecks, some made by hand from planks, bone and hide, some put together from the standard parts of the few workshops that are left. Built on [VehicleFramework](https://github.com/deseven/MeitouVehicleFramework), which it needs to run.
 
 <p align="center"><img src="workshop/preview.png" alt="Mad Beep: Bugman Road" width="320"></p>
 
@@ -8,12 +8,27 @@ A code mod for [MeitouClient](https://github.com/VlcekM/MeitouClient) (an open r
 ### Ground
 | Vehicle | Crew | Description |
 |---|---|---|
-| **Rat** | 2–4 | A dune buggy: light, open and cheap to run, with a bay for two more seats, a trunk or a turret. |
-| **Foxhound** | 1–2 | A motorcycle, quick and with no protection at all. It leans into turns and can fall; a sidecar steadies it and takes a passenger, a turret or cargo. |
-| **Geep** | 1 | A one-seat 4x4 scout car that takes the most parts, up to a hardtop and track units. |
-| **Puma** | 2–6 | A muscle car's front on a pickup's back: a closed cab and a bed for seats, cargo or a turret. |
+| **Rat** | 2–4 | A buggy of planks and angle iron: light, open and cheap to run, with a bay for two more seats, a trunk or a turret. |
+| **Halo** | 2–4 | A buggy cut out of an ancient pod, on big rear wheels: a little heavier and tougher than the Rat. |
+| **Knot** | 2–4 | The oil drillers' buggy. A big fuel vessel behind the seats takes it over 1,000 kilometers. |
+| **Blade** | 2–4 | Two riders on an ancient casting with small wheels: the lightest car with a car's engine, quick and easily broken. |
+| **Puma** | 2–6 | The plain carrier: a closed cab and a bed for seats, cargo or a turret. |
+| **Deadhead** | 2–6 | A carrier whose cab is an ancient machine's head: heavier than the Puma, slower off the mark and much harder to break. |
+| **Nodder** | 2–6 | The oil drillers' carrier: open seats under a pump's beam that nods as the engine turns, on a frame that takes more than the Puma's. |
+| **Bard** | 2–6 | A carrier made to be armored like a war beast: two riders in the open, until laced plates shut them in. |
+| **Biter** | 2–8 | A town gate on wheels: as heavy as a truck, with a bay for the biggest engines and room for two turrets. |
 | **Mule** | 3–13 | A medium truck: a hauler, a troop carrier, a gun truck or a fuel truck by what goes on its frame. |
+| **Brick** | 3–11 | A truck with a gatehouse for a cab: heavier, sturdier and slower than the Mule, and the only truck that takes heavy plating. |
+| **Loris** | 3–11 | The oil drillers' truck: a long frame, an open crew and all of the Mule's uses, the fuel truck too. |
+| **Ox** | 3–11 | A short truck that turns in little space, its cab sawn out of an ancient ring. |
 | **Hog** | 3–9 | An armored assault half-track for a troop cabin or a gun deck. On full tracks it turns on the spot. |
+| **Pangolin** | 3–9 | An assault carrier on four big wheels, under scales of beaten plate: tougher and heavier than the Hog. |
+| **Bear** | 3–11 | A barge's tub on full tracks with a hold for cargo, troops or guns: the slowest and the toughest of the armored cars. |
+| **Furnace** | 3–9 | A six-wheeled road engine, a boiler with an open stand for its crew: heavy, strong and slow. |
+| **Foxhound** | 1–2 | A motorcycle, quick and with no protection at all. It leans into turns and can fall; a sidecar steadies it and takes a passenger, a turret or cargo. |
+| **Bones** | 1 | A motorcycle on a beast's skeleton: the lightest of all, with no sidecar. |
+| **Scabbard** | 1–3 | A heavy motorcycle that takes armor plates and a sidecar on either side, or on both. |
+| **Geep** | 1 | A one-seat 4x4 scout car that takes the most parts, up to a hardtop and track units. |
 | **Dromedary** | 3 + deck | The Dugong, a 40 m barge, put on ten big wheels: its old stern leads and the ramp is at the back. A 140 t mobile base with decks for people, vehicles, buildings and turrets. Slow to get going, and nothing stops it. |
 | **MWP1** | 1 | A 7 m tall walker (experimental) that carries weapon arms, cargo boxes or a rocket launcher. Its legs are a part too: two, four or six of them, each set with its own speed and footing. |
 | **Cart** | 1 | A hand cart with a big inventory, as fast as whoever pushes it. |
@@ -24,17 +39,30 @@ A code mod for [MeitouClient](https://github.com/VlcekM/MeitouClient) (an open r
 |---|---|---|
 | **Kayak** | 1 | Paddled by its rider: the cheapest way across water. |
 | **Goby** | 2–4 | A fast, light skiff with a bay for seats, cargo or a turret. |
+| **Shell** | 2–4 | Half a giant turtle's shell with an engine on poles: the fastest small boat, and an easy one to break. |
+| **Doc** | 2–6 | A dock on two old bodies: slower than the Goby, twice as tough, with room for four on its deck. |
+| **Strider** | 2–4 | A nest on four floats: slow, but its net holds more than any other small boat, and a second net fits ahead of it. |
 | **Cod** | 3–7 | A 9 m sampan, the common workhorse: a ferry, a cargo boat or a gunboat by what its bow takes. |
+| **Heron** | 3–7 | The swamp fishers' boat, long and low under a roof of hides: lighter than the Cod and a little quicker. |
+| **Tar** | 3–11 | A broad cargo boat of tarred skin with two bays for goods or people, and no place for a gun. |
+| **Crab** | 3–8 | A river gunboat with its crew shut in under laced boards, a turret at the bow and one on the roof. |
 | **Pelican** | 1 + deck | A landing craft with a bow ramp that runs onto the beach. |
-| **Dogfish** | 5–21 | A 22 m corvette with two decks for guns, cargo, seats or a cabin. |
+| **Dogfish** | 5–21 | A 22 m river gunboat with two decks for guns, cargo, seats or a cabin. |
+| **Crayfish** | 5–21 | A ship as long as the Dogfish, half as heavy again and much tougher: it takes heavy plating, and turns and gathers way slowly. |
 | **Dugong** | 3 + deck | A 40 m barge with a bow ramp and a flat well deck for people and vehicles. |
 | **Cetus** | 5 + deck | A 90 m barge with a ramp on either side, up to four engines and decks for people, vehicles, buildings and turrets. Very slow to get going, to turn and to stop. |
 
 ### Air
 | Vehicle | Crew | Description |
 |---|---|---|
-| **Fly** | 1 | A one-seat helicopter that barely lifts its pilot, and only with a light aero engine. |
-| **Firefly** | 5–7 | A utility helicopter for five. Door guns, a cargo bay and armor are there too, but all of it together needs a stronger engine. |
+| **Fly** | 1 | A one-seat scout helicopter: small, nimble and easily broken. |
+| **Well** | 1 | A wellhead that flies: slower and sturdier than the Fly, with a tank that takes it nearly four times as far. |
+| **Kite** | 1 | A helicopter of poles, cloth and rope: the lightest and the slowest, and a hard knock breaks it. |
+| **Firefly** | 5–7 | A transport helicopter for five between two ringed rotors. Door guns, a cargo bay and armor are there too, but all of it together needs a stronger engine. |
+| **Skull** | 5–7 | A transport in an old satellite's head: lighter and faster than the Firefly, and easier to bring down. |
+| **Derrick** | 5–7 | The plain transport, a drilling mast on its side: open seats and a frame that takes more than the Firefly's. |
+| **Shrimp** | 5–7 | The armored transport: heavier, slower and much tougher. |
+| **Beam** | 5–9 | Two heavy engines, two rotors and places for four turrets: the slowest of the transports and the hardest to bring down. |
 | **Cicada** | 3 + deck | An airship with an open deck and a stern ramp. Slow, steady and hard to miss; every heavier part comes out of what it can carry. |
 
 ## Parts
@@ -48,11 +76,11 @@ Most vehicles are built from parts: real items with a weight and a size, dragged
 - **Bodies** for a vehicle's bays: seats, cabins, cargo and turret mounts.
 
 ## Fuel
-Engines burn the game's own Fuel item, 1 liter each, by the work they do: a diesel less than a petrol engine, a big one more than a small one, and about twice what a real vehicle of that kind would. At full throttle a tankful takes a car or a truck 130 to 400 kilometers and a helicopter 50 to 65.
+Engines burn the game's own Fuel item, 1 liter each, by the work they do: a diesel less than a petrol engine, a big one more than a small one, and about twice what a real vehicle of that kind would. At full throttle a tankful takes most cars and trucks 130 to 400 kilometers and most helicopters 40 to 85; the Knot and the Well are built to go much further.
 
 - **To refuel**, choose Refuel in the vehicle's menu (with Shift held it becomes a permanent job). The fuel comes from what the character carries, the vehicle's storage or another vehicle nearby.
 - **Tanks** are parts in three sizes, each also as a bigger and heavier version. A tank keeps its fuel when it is taken out. The barges have theirs built in.
-- **A Mule with a fuel tank on its frame** is a fuel truck: characters fill the vehicles around it from its 5,600 liters.
+- **A Mule or a Loris with a fuel tank on its frame** is a fuel truck: characters fill the vehicles around it from its 5,600 or 4,500 liters.
 
 ## Electricity
 A running engine makes electricity, a bigger one more, and a generator upgrade adds as much again. It powers the lamps, the turrets that need it while somebody mans them, and the buildings on a deck. What it can't supply is switched off, buildings first and lamps last. Only the driver starts and stops the engine, so leave it running if a parked gun truck needs its turrets.
@@ -87,7 +115,7 @@ Vehicles and parts can't be bought or built in the world yet, so they come from 
 - `give "<part>"` gives a part, and the debug menu's item picker lists them all under MadBeep.
 
 ## State of things
-The vehicles drive, float, fly, carry, fight and blow up, but much of how they look is a stand-in: riders sit in a few shared poses (drivers hold their wheels and the Foxhound's rider its bars, but nobody holds a tiller or a stick), of the animals only dogs and goats sit down, whoever pushes a cart doesn't hold its bar, and most surfaces are the game's own textures tiled. Models, textures and animations are where help is most welcome, see [CONTRIBUTING.md](CONTRIBUTING.md).
+The vehicles drive, float, fly, carry, fight and blow up, but some of how they look is a stand-in: riders sit in a few shared poses (drivers hold their wheels and a motorcycle's rider its bars, but nobody holds a tiller or a stick), of the animals only dogs and goats sit down, and whoever pushes a cart doesn't hold its bar. Models, textures and animations are where help is most welcome, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Building
 You'll need the [.NET 11 SDK](https://dotnet.microsoft.com/download), checkouts of [MeitouClient](https://github.com/VlcekM/MeitouClient) (built in Release, `dotnet build -c Release`) and [VehicleFramework](https://github.com/deseven/MeitouVehicleFramework) next to this folder, and a Kenshi install.

@@ -439,8 +439,8 @@ def tangents(vertices, indices):
 def export_tiled(ob, prefix, path, grime=None):
     """The object's triangles in game space, one submesh per material (named prefix + its name), each vertex with the tiling UV of its face
     (project), a tangent and its colour: the baked ambient occlusion (bake_vertex_ao) as 60 % light in the deepest crevice to full (full
-    without one), times the material's tint, the face's shade (vary) and grime(p) (a game point's dirt factor, 1 clean; none without grime);
-    returns the materials used."""
+    without one), times the material's tint, the face's shade (vary) and grime(p) (a game point's dirt factor, 1 clean; none without grime; or
+    grime(p, the material's name) giving a factor each of red, green and blue: formkit.stain); returns the materials used."""
     me = ob.data
     me.calc_loop_triangles()
     normals = [c.vector for c in me.corner_normals]
@@ -454,9 +454,11 @@ def export_tiled(ob, prefix, path, grime=None):
         verts, idx, index = groups.setdefault(mat.name, ([], [], {}))
         fn = tri.normal
         face = (-fn.x, fn.z, fn.y)
+        # A sliver whose normals point away from its winding (a bevel or a torn edge turned over) gets its own flat normal.
+        over = sum((normals[i] for i in tri.loops), Vector()).dot(fn) <= 0.02
         for loop in tri.loops:   # (-x, z, y) is a turn, not a mirror: the winding stays, counter-clockwise seen from outside
             co = me.vertices[me.loops[loop].vertex_index].co
-            n = normals[loop]
+            n = fn if over else normals[loop]
             p, nn = (-co.x, co.z, co.y), (-n.x, n.z, n.y)
             uv = project(p, face, mat["tile"])
             if own is not None and own.data[loop].vector[2] > 0.5:
@@ -466,8 +468,8 @@ def export_tiled(ob, prefix, path, grime=None):
                 uv = (uv[0] + du, uv[1] + dv)
             shade = 1.0 if ao is None else 0.6 + 0.4 * ao.data[loop].color[0]
             shade *= 1 + (deltas.data[tri.polygon_index].value if deltas is not None else 0)
-            shade *= grime(p) if grime else 1
-            colour = tuple(int(round(255 * min(1.0, shade * t))) for t in mat["tint"]) + (255,)
+            dirt = 1 if not grime else grime(p, mat.name) if grime.__code__.co_argcount == 2 else grime(p)
+            colour = tuple(int(round(255 * min(1.0, shade * t * d))) for t, d in zip(mat["tint"], dirt if isinstance(dirt, tuple) else (dirt,) * 3)) + (255,)
             key = (round(p[0], 4), round(p[1], 4), round(p[2], 4), round(nn[0], 3), round(nn[1], 3), round(nn[2], 3),
                    round(uv[0], 5), round(uv[1], 5), colour)
             if key not in index:

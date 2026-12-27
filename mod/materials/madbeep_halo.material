@@ -1,0 +1,318 @@
+material MadBeepHaloIron
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Scratch_C_82.dds
+            }
+            texture_unit normal
+            {
+                texture wallbasic01_n_HI.dds
+            }
+        }
+    }
+}
+
+material MadBeepHaloForged
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Corrosion_C_12.dds
+            }
+            texture_unit normal
+            {
+                texture Corrosion_C_12_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepHaloDullSteel
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Scratch_C_82.dds
+            }
+            texture_unit normal
+            {
+                texture wallbasic01_n_HI.dds
+            }
+        }
+    }
+}
+
+material MadBeepHaloOldRust
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Corrosion_C_12.dds
+            }
+            texture_unit normal
+            {
+                texture Corrosion_C_12_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepHaloPodPaint
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Scratch_C_82.dds
+            }
+            texture_unit normal
+            {
+                texture BoneLoop_NML.dds
+            }
+        }
+    }
+}
+
+material MadBeepHaloPodInside
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Scratch_C_82.dds
+            }
+            texture_unit normal
+            {
+                texture BoneLoop_NML.dds
+            }
+        }
+    }
+}
+
+material MadBeepHaloOchre
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Scratch_C_82.dds
+            }
+            texture_unit normal
+            {
+                texture wallbasic01_n_HI.dds
+            }
+        }
+    }
+}
+
+material MadBeepHaloDeckPlate
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture basicGate.dds
+            }
+            texture_unit normal
+            {
+                texture basicGate_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepHaloDrum
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture basicGate.dds
+            }
+            texture_unit normal
+            {
+                texture basicGate_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepHaloHide
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Leatheresque_DIF.dds
+            }
+            texture_unit normal
+            {
+                texture Leatheresque_NML.dds
+            }
+        }
+    }
+}
+
+material MadBeepHaloHideDark
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Leatheresque_DIF.dds
+            }
+            texture_unit normal
+            {
+                texture Leatheresque_NML.dds
+            }
+        }
+    }
+}
+
+material MadBeepHaloTarp
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Tiling_Cloth_diffuse.dds
+            }
+            texture_unit normal
+            {
+                texture Tiling_Cloth_normal.dds
+            }
+        }
+    }
+}
+
+material MadBeepHaloCord
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Tiling_Cloth_diffuse.dds
+            }
+            texture_unit normal
+            {
+                texture Tiling_Cloth_normal.dds
+            }
+        }
+    }
+}
+
+material MadBeepHaloTimber
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture OldTimber_DIF.dds
+            }
+            texture_unit normal
+            {
+                texture OldTimber_NML.dds
+            }
+        }
+    }
+}
+
+material MadBeepHaloHose
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Corrosion_C_12.dds
+            }
+            texture_unit normal
+            {
+                texture Corrosion_C_12_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepHaloPipe
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Corrosion_C_12.dds
+            }
+            texture_unit normal
+            {
+                texture Corrosion_C_12_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepHaloLamp
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture HarpoonLight_DIF.dds
+            }
+        }
+    }
+}

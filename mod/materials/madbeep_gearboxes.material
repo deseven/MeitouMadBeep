@@ -93,7 +93,7 @@ material MadBeepGearboxEngineHose
     }
 }
 
-material MadBeepGearboxEngineGreen
+material MadBeepGearboxEngineSlate
 {
     technique
     {
@@ -102,13 +102,17 @@ material MadBeepGearboxEngineGreen
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture Severe_C_01.dds
+                texture basicGate.dds
+            }
+            texture_unit normal
+            {
+                texture basicGate_n.dds
             }
         }
     }
 }
 
-material MadBeepGearboxEngineRed
+material MadBeepGearboxEngineOchre
 {
     technique
     {
@@ -117,11 +121,11 @@ material MadBeepGearboxEngineRed
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture redpaintrust.dds
+                texture basicGate.dds
             }
             texture_unit normal
             {
-                texture redpaintrust_n.dds
+                texture basicGate_n.dds
             }
         }
     }

@@ -1,0 +1,412 @@
+material MadBeepPelicanYardHull
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Barge01_DIF.dds
+            }
+            texture_unit normal
+            {
+                texture Barge01_NML.dds
+            }
+        }
+    }
+}
+
+material MadBeepPelicanYardTrim
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Corrosion_C_12.dds
+            }
+            texture_unit normal
+            {
+                texture Corrosion_C_12_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepPelicanYardRaw
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Corrosion_C_12.dds
+            }
+            texture_unit normal
+            {
+                texture Corrosion_C_12_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepPelicanYardDeck
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Diamondplate2.dds
+            }
+        }
+    }
+}
+
+material MadBeepPelicanYardTimber
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture OldTimber_DIF.dds
+            }
+            texture_unit normal
+            {
+                texture OldTimber_NML.dds
+            }
+        }
+    }
+}
+
+material MadBeepPelicanYardIron
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Corrosion_C_12.dds
+            }
+            texture_unit normal
+            {
+                texture Corrosion_C_12_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepPelicanYardRope
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_rope_g04.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_rope_g04_n.png
+            }
+        }
+    }
+}
+
+material MadBeepPelicanYardRubber
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Corrosion_C_12.dds
+            }
+            texture_unit normal
+            {
+                texture Corrosion_C_12_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepPelicanYardAccent
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Scratch_C_13.dds
+            }
+            texture_unit normal
+            {
+                texture Scratch_C_13_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepPelicanYardLamp
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture HarpoonLight_DIF.dds
+            }
+        }
+    }
+}
+
+material MadBeepPelicanYardFrame
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Corrosion_C_12.dds
+            }
+            texture_unit normal
+            {
+                texture Corrosion_C_12_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepPelicanYardPanel
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture CraftPanel_DIF.dds
+            }
+            texture_unit normal
+            {
+                texture CraftPanel_NML.dds
+            }
+        }
+    }
+}
+
+material MadBeepPelicanYardHouse
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Scratch_C_82.dds
+            }
+        }
+    }
+}
+
+material MadBeepPelicanYardLeather
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_leather_g20.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_leather_g20_n.png
+            }
+        }
+    }
+}
+
+material MadBeepPelicanYardYellow
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture METAL0059.dds
+            }
+            texture_unit normal
+            {
+                texture METAL0059_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepPelicanYardHole
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture wall02.dds
+            }
+            texture_unit normal
+            {
+                texture wall02_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepPelicanYardCanvas
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Tiling_Cloth_diffuse.dds
+            }
+            texture_unit normal
+            {
+                texture Tiling_Cloth_normal.dds
+            }
+        }
+    }
+}
+
+material MadBeepPelicanYardWood
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture OldTimber_DIF.dds
+            }
+            texture_unit normal
+            {
+                texture OldTimber_NML.dds
+            }
+        }
+    }
+}
+
+material MadBeepPelicanYardPatch
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Corrosion_C_12.dds
+            }
+            texture_unit normal
+            {
+                texture Corrosion_C_12_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepPelicanYardZinc
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Scratch_C_82.dds
+            }
+        }
+    }
+}
+
+material MadBeepPelicanYardOld
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Scratch_C_82.dds
+            }
+        }
+    }
+}
+
+material MadBeepPelicanYardScrap
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Corrosion_C_12.dds
+            }
+            texture_unit normal
+            {
+                texture Corrosion_C_12_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepPelicanYardArmour
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Corrosion_C_12.dds
+            }
+        }
+    }
+}

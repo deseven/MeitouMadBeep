@@ -1,775 +1,1078 @@
-"""Builds the Firefly in Blender (headless) and writes the game meshes: a utility helicopter cobbled together from scrap on the lines of
-the single-rotor troop carrier of the 1960s: a blunt dark nose under bare windshield frames (no glass anywhere), two seats in front, an
-open cabin behind them with a sling bench across its back wall and no doors, a V12 in the open on the back behind the rotor's gearbox, a
-long tapering tail boom with a swept fin and a small rotor at its top, two skids on arched cross tubes. A two-bladed rotor with a
-stabiliser bar. The skin is mismatched sheet, patched and riveted.
+"""Builds the Firefly in Blender (headless) and writes the game meshes: a blunt riveted barrel and two deep rings hung on one beam that lies
+across over it, as two buckets hang from a yoke. The barrel is a few large painted plates between equal hoops (firefly_look), its bow a dome
+under an open gallery of ribs for the pilot, its engine under a hooped hood on the beam's middle; one climbs in through two doorways a side.
 
-    KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python build_firefly.py -- <textures dir> <out dir> [--preview <png>] [--picture <png>]
+    KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python build_firefly.py -- <textures dir> <out dir>
 
-Drawn as the Fly is (blendkit's tiled export): only the game's building textures and their normal maps, tiled, ambient occlusion and
-grime in the vertex colours. Writes madbeep_firefly_body.mesh, madbeep_firefly_rotor.mesh, madbeep_firefly_rotor_long.mesh,
-madbeep_firefly_tailrotor.mesh, the attachments' meshes (madbeep_firefly_turret_left.mesh, madbeep_firefly_turret_right.mesh,
-madbeep_firefly_cargo.mesh), the armour's madbeep_firefly_armour_scrap.mesh, madbeep_firefly_armour_plates.mesh and
-madbeep_firefly_armour_heavy.mesh (armourkit's three tiers) and madbeep_firefly.material.
+Drawn as the other vehicles are (the game's textures and their normal maps, tiled, ambient occlusion and the weather in the vertex colours).
+Writes, all as madbeep_firefly_<name>.mesh: the body; rotor and rotor_long with their mirror images (..._right: the two turn against each
+other); the gunners' places turret_left and turret_right; the cargo net's loads cargo (ahead of the hood) and cargo_aft (behind it, and the
+crates in the hull); armour_scrap, armour_plates and armour_heavy, each with a piece of its own for the front doorways (..._left, ..._right),
+and armour_guard_left and armour_guard_right, which take that piece's place where a gunner sits; and madbeep_firefly_rings.material.
 
-Geometry is in the game's vehicle space (units of 10 cm; x across, +x the left, y up, z forward, origin at the middle of the physics
-box of the cabin, 24 by 18 by 60): the ground at rest at GROUND_Y, the main rotor's hub at ROTOR_HUB, the tail rotor's at TAIL_HUB (its
-disc on the left of the fin). SEATS are the seats' places as the game has them (a sitting character's feet; its hips 4.5 above and 1.5
-ahead): the space of each is kept clear (checked on every build, as are the rotors' discs and the ground). Blender gets (-x, z, y).
+Geometry is in the game's vehicle space (units of 10 cm; x across, +x the left, y up, z forward, origin at the middle of the physics box,
+24 by 18 by 60): the ground at rest at GROUND_Y. Everything goes by the hoops, PITCH apart: the beam lies midway between two of them, the
+legs stand on two, a doorway takes the whole space between two. A ring's own angles run from 0 (outward) over 90 (forward) to 180 (the
+barrel) on both sides, so left and right are mirror images; the barrel's run from 0 (+x) over 90 (its top) to 270 (the keel).
 """
 import math
 import os
+import random
 import sys
 
 import bpy
+from mathutils import Vector
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from blendkit import (OUT_DIR, PICTURE, PREVIEW, B, bake_vertex_ao, box, cylinder, export_tiled, hull, join, picture, reset, tiled_material, torus,
-                      tube, write_tiled_materials)
-import armourkit as ak  # noqa: E402
+import firefly_look as look  # noqa: E402
+import formkit as fk  # noqa: E402
+from blendkit import B, OUT_DIR, PICTURE, bake_vertex_ao, box, hull, join, picture, placed, project, reset, tiled_material, write_tiled_materials  # noqa: E402
+from firefly_look import HOOP, along, gate, girder, hoop, hoop_rivets, panel, rivets, round_body, shade  # noqa: E402
+from formkit import Body, bar, bolts, cut, pipe, prism, revolve, sweep  # noqa: E402
 
 GROUND_Y = -15.0
-ROTOR_HUB, ROTOR_RADIUS, ROTOR_RADIUS_LONG = (0.0, 20.0, -4.0), 67.0, 73.0
-CONE = math.radians(2.2)
-TAIL_HUB, TAIL_RADIUS = (2.8, 22.0, -99.5), 12.0
-# The cabin: half its width, the floor's top, the belly, the ceiling, the roof's top; its back wall, the door posts behind the front
-# seats, the windshield's foot and the nose's tip (z).
-HALF, FLOOR, BELLY, CEIL, ROOF = 12.0, -8.0, -9.4, 7.6, 8.6
-WALL, POST, COWL, NOSE = -12.0, 10.0, 23.0, 31.0
-# The skids' tubes: their x, their middle's y, and the cross tubes' z.
-SKID_X, SKID_Y, CROSS = 13.5, -14.5, (10.0, -11.0)
-# The seats (MadBeepMod): the two in front, the bench's three, and the gunners' beside the cabin's open sides.
-FRONT_SEATS = ((-6.0, FLOOR, 12.5), (6.0, FLOOR, 12.5))
-BENCH_SEATS = ((-7.0, FLOOR, -9.5), (0.0, FLOOR, -9.5), (7.0, FLOOR, -9.5))
-GUNNER_X, GUNNER_Z = 9.0, 1.5
-# A turret's foot (MadBeepMod's turret seats), on a pylon outside the cabin's open side.
-TURRET_X, TURRET_Y, TURRET_Z = 19.0, FLOOR, 3.0
-# The exhausts' open ends (one a bank) and the way the left one points (MadBeepMod's exhaust outlets).
-EXHAUST_END, EXHAUST_DIR = (4.6, 11.4, -33.0), (0.25, 0.35, -1.0)
-# The lamp under the nose (MadBeepMod's light).
-LAMP = (0.0, -10.6, 25.5)
-SEAT_PARTS = ("seat", "cushion", "stick", "pedal", "floor", "lever", "console", "screen_wire")
-R_MAIN, R_LIGHT = 0.4, 0.26
+FLOOR = -8.0
+PITCH = 12.0
+HOOPS = tuple(38.0 - PITCH * i for i in range(7))
+# The seams between the plates: under the doorways' sills and over their heads.
+SILL_Y, SHOULDER_Y = -7.2, 7.8
+# The rings: their axes, the plane their rotors turn in, the wall's inside and outside, the lip's roll (its middle's radius and height, its own
+# radius), the lower edge.
+RING_X, RING_Z, ROTOR_Y = 30.5, -4.0, 10.4
+LINER_R, WALL_R = 14.8, 18.1
+LIP_R, LIP_Y, LIP = 17.2, 14.1, 2.5
+RING_FOOT = 4.6
+# The blades' reach: the stock ones leave a hand's breadth to the wall, the long ones fill the ring.
+BLADES, LONG_BLADES = 12.6, 14.3
+# The beam: its middle's height.
+BEAM_Y = 15.6
+# The seats (MadBeep's Firefly.cs): the pilot, the pair behind the front doorways, the pair behind the rear ones.
+PILOT = (0.0, FLOOR, 33.5)
+FRONT_PAIR, REAR_PAIR = (3.3, 4.0), (3.4, -27.0)
+# The feet: their x and z (Firefly.cs's FireflySkids); the left fuel drum's middle (its tank mounts); the exhausts' ends.
+FOOT_X, FEET = 13.5, (14.0, -22.0)
+DRUM = (11.8, -8.2, -4.0)
+STACK = (3.4, 20.6, -23.4)
 
+# The barrel: z, half width, bottom, top, squareness.
+HULL = Body([
+    (50.4, 4.9, -8.5, 1.1, 2.0), (48.4, 7.2, -9.9, 2.9, 2.0), (45.0, 8.7, -10.6, 3.8, 2.1), (38.0, 10.5, -10.9, 8.8, 2.2),
+    (32.0, 10.9, -11.0, 10.1, 2.3), (26.0, 10.9, -11.0, 10.6, 2.3), (14.0, 10.7, -11.0, 10.7, 2.3), (2.0, 10.4, -10.9, 10.7, 2.3),
+    (-10.0, 10.0, -10.7, 10.7, 2.3), (-22.0, 9.2, -10.0, 10.5, 2.3), (-34.0, 6.9, -6.4, 9.8, 2.2), (-45.0, 4.2, -1.0, 8.4, 2.0),
+    (-48.0, 3.6, 0.4, 7.7, 2.0)])
+# The engine's hood on its back: its foot is inside the barrel's roof.
+HOOD = Body([
+    (10.6, 4.4, 9.0, 17.2, 2.6), (9.0, 5.8, 7.5, 18.8, 2.6), (5.0, 6.9, 6.0, 20.2, 2.7), (-4.0, 7.2, 6.0, 20.6, 2.7), (-13.0, 6.9, 6.0, 20.2, 2.7),
+    (-17.0, 5.8, 7.5, 18.8, 2.6), (-18.6, 4.4, 9.0, 17.2, 2.6)])
 
-def pipe(name, points, radius, mat, res=2):
-    """A tube with res rings of its round (0: four-sided, for wires and thin rods)."""
-    ob = tube(name, points, radius, mat)
-    ob.data.bevel_resolution = res
-    return ob
-
-
-def wire(name, a, b, mat):
-    return pipe(name, [a, b], 0.07, mat, 0)
+rng = random.Random(41)
+V = fk.V
 
 
 def lerp(a, b, t):
     return tuple(a[k] + (b[k] - a[k]) * t for k in range(3))
 
 
-def plate(add, name, lo, hi, mat, axis):
-    """A scrap plate from game corners lo..hi riveted on, a rivet near each corner on its face across axis ("x", "y" or "z")."""
-    add(box(name, lo, hi, mat, 0.04))
-    k = "xyz".index(axis)
-    face = hi[k] if hi[k] >= 0 else lo[k]
-    others = [i for i in range(3) if i != k]
-    for n, (a, b) in enumerate(((0, 0), (0, 1), (1, 0), (1, 1))):
-        p = [0.0, 0.0, 0.0]
-        p[k] = face
-        for i, pick in zip(others, (a, b)):
-            p[i] = lo[i] + 0.5 if pick == 0 else hi[i] - 0.5
-        add(cylinder(f"{name}_rivet{n}", tuple(p), 0.16, 0.16, mat, axis=axis, segments=6, bevel=0.0))
+def block(name, lo, hi, mat, ch=0.25):
+    """A box with one flat chamfer round every edge."""
+    ob = box(name, lo, hi, mat, 0)
+    return fk.bevel(ob, ch, 1, 30) if ch else ob
 
 
-def ring(w, y0, y1, c):
-    """A fuselage section: a rectangle of half width w from y0 to y1, its corners cut by c."""
-    return [(-w + c, y0), (w - c, y0), (w, y0 + c), (w, y1 - c), (w - c, y1), (-w + c, y1), (-w, y1 - c), (-w, y0 + c)]
+def slab(name, points, mat, ch=0.2):
+    """A convex lump over game points with one flat chamfer."""
+    ob = hull(name, points, mat, 0)
+    return fk.bevel(ob, ch, 1, 30) if ch else ob
 
 
-def loft(add, name, sections, mats, bevel=0.12):
-    """A skin over sections (z, ring): one sheet between each two, of mats in turn (a seam where they meet)."""
-    for i in range(len(sections) - 1):
-        (z0, r0), (z1, r1) = sections[i], sections[i + 1]
-        add(hull(f"{name}{i}", [(x, y, z0) for x, y in r0] + [(x, y, z1) for x, y in r1], mats[i % len(mats)], bevel))
+def painted(ob, tone=(0.94, 1.05)):
+    return shade(gate(ob, rng), rng.uniform(*tone))
 
 
-# --- the body -----------------------------------------------------------------------------------------------------------------------------
-
-def build_body(m):
-    parts = []
-    add = parts.append
-    cabin(m, add)
-    nose(m, add)
-    rear(m, add)
-    tail(m, add)
-    engine(m, add)
-    mast(m, add)
-    skids(m, add)
-    cockpit(m, add)
-    bench(m, add)
-    return parts
+def laid(ob, u, v):
+    """Lays its material's picture on each face of ob from (u, v) on (shares of the picture), for a field that must not get the picture's edge."""
+    fk.apply(ob)
+    me = ob.data
+    own = me.attributes.get("uv_own") or me.attributes.new("uv_own", "FLOAT_VECTOR", "CORNER")
+    for f in me.polygons:
+        n = (-f.normal.x, f.normal.z, f.normal.y)
+        at = [project((-c.x, c.z, c.y), n, me.materials[0]["tile"]) for c in (me.vertices[me.loops[i].vertex_index].co for i in f.loop_indices)]
+        du, dv = u - min(a for a, _ in at), v - min(b for _, b in at)
+        for i, (a, b) in zip(f.loop_indices, at):
+            own.data[i].vector = (a + du, b + dv, 1.0)
+    return ob
 
 
-def cabin(m, add):
-    """The cabin's shell: a chequer floor on the belly's skin, the roof, the back wall, a post either side behind the front seats, a low
-    door of another sheet beside each front seat under an open window, a panel with a bare window frame at the back of each open side,
-    and the windshield's frames."""
-    add(box("belly", (-HALF, BELLY, WALL - 1), (HALF, FLOOR - 0.3, COWL), m["olive"], 0.3))
-    add(box("floor", (-HALF + 0.2, FLOOR - 0.3, WALL - 0.05), (HALF - 0.2, FLOOR, COWL - 0.4), m["plate"], 0.04))
-    add(box("roof", (-HALF, CEIL, WALL - 1), (HALF, ROOF, 17.0), m["olive"], 0.35))
-    plate(add, "roof_patch0", (-10.5, ROOF - 0.05, 4.0), (-3.0, ROOF + 0.1, 13.5), m["salvage"], "y")
-    plate(add, "roof_patch1", (4.5, ROOF - 0.05, -8.0), (11.0, ROOF + 0.1, 1.0), m["patch"], "y")
-    add(box("backwall", (-HALF + 0.15, BELLY + 0.15, WALL - 0.8), (HALF - 0.15, ROOF - 0.15, WALL), m["salvage"], 0.1))
+def angle(body, z, y, side):
+    """The angle at which body's section at z is at height y, on the side of +x (1) or -x (-1)."""
+    _, y0, y1, n, _ = body.station(z)
+    t = max(-1.0, min(1.0, (y - (y0 + y1) / 2) / ((y1 - y0) / 2)))
+    a = math.degrees(math.asin(math.copysign(abs(t) ** (n / 2), t)))
+    return a if side > 0 else 180 - a
+
+
+def half_width(body, z, y):
+    w, y0, y1, n, _ = body.station(z)
+    t = abs((y - (y0 + y1) / 2) / ((y1 - y0) / 2))
+    return w * (1 - t ** n) ** (1 / n) if t < 1 else 0.0
+
+
+def roof(z, x):
+    """The barrel's height over the point x beside its middle."""
+    w, y0, y1, n, _ = HULL.station(z)
+    return (y0 + y1) / 2 + (y1 - y0) / 2 * (1 - (abs(x) / w) ** n) ** (1 / n)
+
+
+def sill(z):
+    """The lower seam's height: level under the doorways, rising with the tail's belly."""
+    return max(SILL_Y, HULL.station(z)[1] + 3.0)
+
+
+def shoulder(z):
+    return min(SHOULDER_Y, HULL.station(z)[2] - 2.2)
+
+
+# --- the barrel ---------------------------------------------------------------------------------------------------------------------------
+
+# How a plate's cells lie across: narrow ones beside the hoops, for the dirt that gathers there.
+EDGED = (0.0, 0.14, 0.5, 0.86, 1.0)
+
+
+def side_plate(name, m, z0, z1, side):
+    def at(u, v):
+        z = z0 + (z1 - z0) * u
+        a0, a1 = angle(HULL, z, shoulder(z), side), angle(HULL, z, sill(z), side)
+        return HULL.at(z, a0 + (a1 - a0) * v)
+    return panel(name, at, EDGED, 7, m["paint"], rng, 0.8, (0, 0, (z0 + z1) / 2), m["steel"])
+
+
+def roof_plate(name, m, z0, z1):
+    def at(u, v):
+        z = z0 + (z1 - z0) * u
+        a0, a1 = angle(HULL, z, shoulder(z) - 0.7, -1), angle(HULL, z, shoulder(z) - 0.7, 1)
+        return HULL.at(z, a0 + (a1 - a0) * v, 0.3)
+    return panel(name, at, EDGED, 8, m["paint"], rng, 0.9, (0, 0, (z0 + z1) / 2), m["steel"])
+
+
+def lap_rivets(name, m, z0, z1, side):
+    """The row that holds a roof plate's edge down on the side plate under it."""
+    out = []
+    for k in range(4):
+        z = z0 + (z1 - z0) * (0.17 + 0.22 * k)
+        a = angle(HULL, z, shoulder(z), side)
+        out.append((HULL.at(z, a, 0.3), tuple(HULL.normal(z, a))))
+    return rivets(name, out, m["iron"], 0.3, 0.26)
+
+
+def belly_plate(name, m, z0, z1):
+    def at(u, v):
+        z = z0 + (z1 - z0) * u
+        a0, a1 = angle(HULL, z, sill(z), -1), 360 + angle(HULL, z, sill(z), 1)
+        return HULL.at(z, a0 + (a1 - a0) * v)
+    return panel(name, at, 2, 8, m["paint"], rng, 0.8, (0, 0, (z0 + z1) / 2), m["steel"], tone=(0.86, 0.95))
+
+
+# The doorways: the bays between the hoops that have one on either side.
+DOORS = (1, 4)
+
+
+def doorway(m, add, i, side):
+    """The opening of a whole bay with its corners filled: an iron frame round it, a rounded outline."""
+    z1, z0 = HOOPS[i] - 1.5, HOOPS[i + 1] + 1.5
+    low, high = sill(z0) + 0.5, SHOULDER_Y + 0.2
+    r = 2.6
+    outline = []
+    for cz, cy, a0 in ((z1 - r, high - r, 0), (z0 + r, high - r, 90), (z0 + r, low + r, 180), (z1 - r, low + r, 270)):
+        outline += [(cz + r * math.cos(math.radians(a0 + 30 * k)), cy + r * math.sin(math.radians(a0 + 30 * k))) for k in range(4)]
+    plate = side_plate(f"door{i}{side}", m, HOOPS[i + 1] + 1.0, HOOPS[i] - 1.0, side)
+    # The cutter along x: prism's across is -z for +x and +z for -x, so the outline is mirrored to match.
+    zm, ym = (z0 + z1) / 2, (low + high) / 2
+    cutter = prism(f"cut{i}{side}", (side * 10, ym, zm), (1, 0, 0), [(z - zm, y - ym) for z, y in outline], 6)
+    add(cut(plate, cutter, inside=m["steel"]))
+    add(rim(f"doorframe{i}{side}", outline, side, m["iron"], ((-0.35, -1.0), (-0.35, 0.75), (0.9, 0.75), (0.9, -0.1))))
+
+
+def rim(name, outline, side, mat, section, lift=0.0):
+    """The frame of an opening in the barrel's side: outline [(z, y)], section [(outward from the opening, over the skin)]."""
+    way = []
+    for z, y in outline:
+        a = angle(HULL, z, y, side)
+        way.append((HULL.at(z, a, lift), HULL.normal(z, a)))
+    rows = [[] for _ in section]
+    n = len(way)
+    for k, (p, nn) in enumerate(way):
+        d = (V(way[(k + 1) % n][0]) - V(way[k - 1][0])).normalized()
+        out = nn.cross(d).normalized() * side
+        for row, (u, v) in zip(rows, section):
+            row.append(tuple(V(p) + out * u + nn * v))
+    rows.append(rows[0])
+    return fk._ring_solid(name, rows, mat, True, 0)
+
+
+def barrel(m, add):
+    for i, z in enumerate(HOOPS):
+        way = round_body(HULL, z)
+        # Between two plates one looks up at its underside from within.
+        add(hoop(f"hoop{i}", way, m["iron"], under=True))
+        add(rivets(f"hoop_rivets{i}", hoop_rivets(way, keep=lambda p: p.y > -9.5 and not (abs(p.x) < 6 and p.y > 9 and -19 < p.z < 10)), m["iron"]))
+    for i in range(6):
+        z0, z1 = HOOPS[i + 1] + 1.0, HOOPS[i] - 1.0
+        # A hair longer than the side plates they lap over, so that their ends don't lie in one plane.
+        add(roof_plate(f"roof{i}", m, z0 - 0.06, z1 + 0.06))
+        add(belly_plate(f"belly{i}", m, z0 - 0.06, z1 + 0.06))
+        for side in (-1, 1):
+            if i in DOORS:
+                doorway(m, add, i, side)
+                curtain(m, add, i, side)
+            else:
+                add(side_plate(f"side{i}{side}", m, z0, z1, side))
+                add(lap_rivets(f"lap{i}{side}", m, z0, z1, side))
+    # The rails along the seams under the doorways, from the bow's hoop to the tail's.
     for side in (-1, 1):
-        left = side > 0
-
-        def across(inner, proud):
-            """A side member's x from inner to proud outside the belly's and the roof's flanks (flush, they would share their plane)."""
-            return sorted((side * inner, side * (HALF + proud)))
-
-        # The posts stand proud of the sheets, the sheets of the belly.
-        (x0, x1), (p0, p1), (q0, q1) = across(HALF - 0.6, 0.06), across(HALF - 0.8, 0.12), across(HALF - 0.7, 0.12)
-        add(box(f"post{side}", (p0, BELLY + 0.12, POST - 0.7), (p1, ROOF - 0.06, POST + 0.7), m["rust"], 0.1))
-        # The front door's lower half, of another machine's sheet on the left.
-        add(box(f"door{side}", (x0, BELLY + 0.2, POST + 0.7), (x1, -2.4, COWL - 0.05), m["paint" if left else "olive"], 0.15))
-        add(pipe(f"door_rail{side}", [(side * (HALF - 0.4), -2.3, POST + 0.7), (side * (HALF - 0.4), -2.3, COWL)], 0.3, m["steel"]))
-        plate(add, f"door_patch{side}", (min(side * HALF, side * (HALF + 0.12)), -8.6, 12.5 + 2 * left),
-              (max(side * HALF, side * (HALF + 0.12)), -4.8, 17.5 + 2 * left), m["rust" if left else "patch"], "x")
-        # The panel at the back of the open side, a bare window frame in it.
-        add(box(f"quarter_low{side}", (x0, BELLY + 0.2, WALL), (x1, -1.0, -6.4), m["olive" if left else "salvage"], 0.12))
-        add(box(f"quarter_top{side}", (x0, 5.0, WALL), (x1, CEIL, -6.4), m["olive"], 0.12))
-        add(box(f"quarter_post{side}", (q0, BELLY + 0.12, -7.0), (q1, ROOF - 0.06, -6.2), m["rust"], 0.08))
-        # The roof's edge over the open side: the rail a door once ran on.
-        add(pipe(f"roof_rail{side}", [(side * (HALF + 0.1), CEIL - 0.1, WALL), (side * (HALF + 0.1), CEIL - 0.1, POST + 0.6)], 0.28, m["dark"]))
-        # A grab strap's bar under the roof, inside the opening.
-        add(pipe(f"grab{side}", [(side * (HALF - 1.5), CEIL - 0.9, -5.0), (side * (HALF - 1.5), CEIL - 0.9, 8.5)], 0.14, m["steel"], 1))
-        for z in (-5.0, 8.5):
-            add(pipe(f"grab_end{side}{z}", [(side * (HALF - 1.5), CEIL - 0.9, z), (side * (HALF - 1.5), CEIL, z)], 0.14, m["steel"], 1))
-        # The windshield's corner post, from the door's front up and back to the roof.
-        add(pipe(f"screen_post{side}", [(side * (HALF - 0.45), -2.3, COWL - 0.1), (side * (HALF - 0.45), ROOF - 0.5, 17.0)], 0.42, m["rust" if left else "steel"]))
-    add(pipe("screen_top", [(-HALF + 0.45, ROOF - 0.5, 17.0), (HALF - 0.45, ROOF - 0.5, 17.0)], 0.4, m["steel"]))
-    add(pipe("screen_foot", [(-HALF + 0.45, -1.3, COWL + 0.1), (HALF - 0.45, -1.3, COWL + 0.1)], 0.36, m["rust"]))
-    add(pipe("screen_mid", [(0.0, -1.3, COWL + 0.1), (0.0, ROOF - 0.5, 17.0)], 0.36, m["dark"]))
-    # A bar across each empty pane, wired on where the glass was.
-    add(wire("screen_wire0", (-HALF + 0.5, 3.2, 20.2), (0.0, 3.6, 19.95), m["dark"]))
-    add(wire("screen_wire1", (HALF - 0.5, 3.6, 19.95), (0.0, 3.2, 20.2), m["dark"]))
-    # The quilted lining of the back wall over the bench.
-    add(box("quilt", (-10.8, -2.6, WALL), (10.8, 6.6, WALL + 0.18), m["tarp"], 0.0))
-    plate(add, "wall_patch", (2.0, 0.5, WALL + 0.15), (7.5, 4.5, WALL + 0.3), m["canvas"], "z")
+        zs = [38 - 6 * k for k in range(13)]
+        pts = [HULL.at(z, angle(HULL, z, sill(z), side)) for z in zs]
+        ns = [HULL.normal(z, angle(HULL, z, sill(z), side)) for z in zs]
+        way = along(pts, ns, (0, 1, 0))
+        add(hoop(f"rail{side}", way, m["iron"], closed=False, scale=0.8))
+    # The floor, planks laid across.
+    z, i = -29.0, 0
+    while z < 41:
+        w = rng.uniform(2.2, 2.8)
+        x = max(2.0, half_width(HULL, z + w / 2, FLOOR) - 0.7)
+        add(shade(box(f"plank{i}", (-x, FLOOR - 0.8, z), (x, FLOOR - rng.uniform(0, 0.1), z + w - 0.14), m["timber"], 0), rng.uniform(0.8, 1.05)))
+        z, i = z + w, i + 1
 
 
-def nose(m, add):
-    """The nose: a blunt cap of dark sheet ahead of the windshield's foot, a hood over the instrument panel, the lamp under it, a bent
-    rod of an aerial on its tip."""
-    sections = [(COWL - 0.4, ring(HALF, BELLY, -1.3, 1.6)), (27.5, ring(10.2, -9.1, -2.0, 2.2)), (NOSE, ring(5.5, -7.8, -3.4, 1.6))]
-    loft(add, "nose", sections, (m["olive"], m["dark"]), 0.35)
-    add(box("nose_band", (-HALF - 0.1, BELLY - 0.1, COWL - 0.9), (HALF + 0.1, -1.2, COWL - 0.3), m["rust"], 0.08))
-    add(box("hood", (-9.5, -1.4, 21.0), (9.5, 0.2, COWL + 0.3), m["dark"], 0.3))
-    add(box("panel", (-8.5, -5.2, 21.7), (8.5, -1.3, 22.65), m["dark"], 0.1))
-    for i, (x, y, r) in enumerate(((-6.6, -2.7, 0.75), (-4.8, -2.7, 0.75), (-6.6, -4.2, 0.55), (-4.8, -4.2, 0.55), (-2.6, -3.2, 0.9),
-                                   (5.0, -2.8, 0.75), (6.9, -2.8, 0.6), (5.9, -4.3, 0.55))):
-        add(cylinder(f"gauge{i}", (x, y, 21.66), r, 0.16, m["steel" if i % 3 else "patch"], axis="z", segments=10, bevel=0.0))
-    plate(add, "panel_patch", (0.4, -4.8, 21.56), (3.4, -2.0, 21.72), m["rust"], "z")
-    # The lamp in a bucket under the nose, on a strap.
-    lx, ly, lz = LAMP
-    add(cylinder("lamp", (lx, ly, lz - 0.9), 1.3, 1.8, m["dark"], axis="z", segments=14, bevel=0.2))
-    add(cylinder("lamp_face", (lx, ly, lz + 0.02), 1.05, 0.12, m["steel"], axis="z", segments=14, bevel=0.0))
-    add(box("lamp_strap", (lx - 0.4, ly + 1.0, lz - 1.5), (lx + 0.4, BELLY + 0.3, lz - 0.5), m["rust"], 0.0))
-    add(pipe("aerial", [(2.2, -3.6, NOSE - 1.2), (2.2, -1.0, NOSE + 0.6), (2.6, 3.6, NOSE + 1.6)], 0.09, m["dark"], 0))
+def curtain(m, add, i, side):
+    """A sheet of canvas rolled up over a doorway, tied with two hides: let down it keeps the sand out."""
+    zs = (HOOPS[i] - 1.7, HOOPS[i + 1] + 1.7)
+    zm = sum(zs) / 2
+    a = angle(HULL, zm, 9.35, side)
+    c0, c1 = (V(HULL.at(z, a, 0.75)) for z in zs)
+    d = c1 - c0
+    add(shade(revolve(f"curtain{i}{side}", tuple(c0), tuple(d), [(0, 0.5), (0.1, 0.95), (0.9, 1.12), (d.length / 2, 1.0), (d.length - 0.9, 1.12), (d.length - 0.1, 0.95), (d.length, 0.5)], m["canvas"], 9), rng.uniform(0.9, 1.05)))
+    for k, t in enumerate((0.24, 0.76)):
+        add(revolve(f"curtain_tie{i}{side}{k}", tuple(c0 + d * t), tuple(d), [(-0.4, 1.0), (-0.4, 1.24), (0.4, 1.24), (0.4, 1.0)], m["hide"], 9, caps=False))
 
 
-def rear(m, add):
-    """The fuselage behind the cabin, drawn in to the tail boom's root; the boom, its seams banded; a strut either side from the
-    fuselage's flank to the boom (it broke once); the tail rotor's shaft in bearings along its top."""
-    sections = [(WALL - 1, ring(HALF, BELLY, ROOF, 1.6)), (-22.0, ring(8.6, -6.6, 8.2, 1.6)), (-32.0, ring(3.4, 0.4, 7.2, 1.0)),
-                (-62.0, ring(2.5, 3.2, 7.7, 0.8)), (-93.0, ring(1.5, 5.4, 8.2, 0.5))]
-    loft(add, "skin", sections, (m["olive"], m["salvage"], m["olive"], m["salvage"]), 0.15)
-    add(box("boom_band0", (-3.55, 0.3, -32.5), (3.55, 7.35, -31.5), m["rust"], 0.1))
-    add(box("boom_band1", (-2.65, 3.1, -62.4), (2.65, 7.85, -61.6), m["patch"], 0.1))
-    add(box("boom_band2", (-1.65, 5.3, -93.2), (1.65, 8.3, -92.4), m["rust"], 0.06))
-    plate(add, "boom_patch", (2.75, 3.6, -52.0), (2.95, 6.6, -43.0), m["paint"], "x")
-    plate(add, "flank_patch", (-HALF - 0.1, -5.0, -12.9), (-HALF + 0.2, 3.0, -12.2), m["patch"], "x")
+# --- the bow ------------------------------------------------------------------------------------------------------------------------------
+
+# The bow's own hoop, smaller than the barrel's: between the two the pilot looks out, over the dome before it. The ribs there, the arc they
+# leave open and the collar at the dome's tip.
+BOW_HOOP = 45.0
+BOW_RIBS = (18, 66, 114, 162, 234, 306)
+SNOUT, SNOUT_WAY, SNOUT_R = (0.0, -3.7, 50.0), (0.0, -0.08, 1.0), 4.7
+
+
+def bow(m, add):
+    """Before the first hoop the barrel steps down to a smaller one: painted plates below, above them the open gallery the pilot looks through,
+    six ribs over both; then a dome in one piece with the lamp in the collar at its tip."""
+    for k, (a0, a1) in enumerate(((162, 234), (234, 306), (306, 378))):
+        add(panel(f"bow{k}", lambda u, v, a0=a0, a1=a1: HULL.at(38.8 + 5.4 * u, a0 + (a1 - a0) * v), 3, 6, m["paint"], rng, 0.9, (0, -2, 38), m["steel"]))
+    for a in BOW_RIBS:
+        # Flattened ends, riveted down on the two hoops' flanges.
+        zs = (38.7, 39.9, 41.5, 43.1, 44.3)
+        side = V(HULL.at(41.5, a + 2)) - V(HULL.at(41.5, a - 2))
+        way = along([HULL.at(z, a) for z in zs], [HULL.normal(z, a) for z in zs], side)
+        way = [(lambda u, v, at=at, k=k: at(u, v * k if v > 0.5 else v)) for at, k in zip(way, (0.75, 1, 1, 1, 0.75))]
+        add(hoop(f"bow_rib{a}", way, m["iron"], closed=False, scale=0.72, under=True))
+    way = round_body(HULL, BOW_HOOP, steps=32)
+    add(hoop("bow_hoop", way, m["iron"], under=True))
+    add(rivets("bow_hoop_rivets", hoop_rivets(way), m["iron"]))
+    add(panel("bow_dome", lambda u, v: HULL.at(45.6 + 4.8 * v, 270 - 360 * u), 32, 4, m["paint"], rng, 0, (0, -3.5, 40), tone=(1.0, 1.0)))
+    way, r = V(SNOUT_WAY).normalized(), SNOUT_R
+    add(revolve("collar", SNOUT, tuple(way), [(-0.9, r - 0.2), (-0.4, r + 0.5), (0.7, r + 0.6), (1.4, r + 0.2), (1.7, r - 0.5), (1.5, r - 1.1), (-0.2, r - 1.3)],
+                m["iron"], 24, caps=False))
+    add(revolve("collar_floor", SNOUT, tuple(way), [(-0.3, r - 1.0), (0.0, r - 1.6), (0.1, 1.0)], m["steel"], 18))
+    c = V(SNOUT) + way * 0.1
+    add(revolve("lamp", tuple(c - way * 0.55), tuple(way), [(0, 1.3), (0.6, 1.9), (1.65, 2.2), (2.05, 2.2), (2.15, 1.8)], m["iron"], 14))
+    add(revolve("lamp_face", tuple(c + way * 1.3), tuple(way), [(0, 1.9), (0.3, 1.4), (0.4, 0.4)], m["lens"], 12))
+
+
+# --- the rings ----------------------------------------------------------------------------------------------------------------------------
+
+def rp(side, r, y, a):
+    """The point at radius r, height y and angle a of a side's ring."""
+    t = math.radians(a)
+    return (side * (RING_X + r * math.cos(t)), y, RING_Z + r * math.sin(t))
+
+
+def rn(side, a, up=0.0):
+    """The direction outward from a ring's axis at angle a, tilted up."""
+    t = math.radians(a)
+    return tuple(V((side * math.cos(t), up, math.sin(t))).normalized())
+
+
+STRAPS = tuple(range(0, 360, 45))
+
+
+def ring(m, add, side):
+    """One ring: a fat rolled lip on eight plates of wall between eight straps that end under it, a hoop round its foot, a smooth wall inside."""
+    n = f"r{side}"
+    n_seg = 48
+    lip = [(LIP_R + LIP * math.cos(math.radians(a)), LIP_Y + LIP * math.sin(math.radians(a))) for a in range(-70, 206, 25)]
+    # Rolled in quarters, their joints under the struts' shoes.
+    for q in range(4):
+        rows = [[rp(side, r, y, 90 * q + 90 * i / 12) for i in range(13)] for r, y in lip]
+        add(painted(fk.grid(f"{n}lip{q}", rows, m["paint"], 0, outward=(side * RING_X, 2, RING_Z)), (0.88, 0.94)))
+    for k, a0 in enumerate(STRAPS):
+        def wall(u, v, a0=a0):
+            return rp(side, WALL_R + 0.25 - 0.4 * v, 12.4 - 6.4 * v, a0 + 45 * u)
+        add(panel(f"{n}wall{k}", wall, (0, 0.17, 0.5, 0.83, 1), 3, m["paint"], rng, 0, (side * RING_X, 9, RING_Z)))
+    way = [(lambda u, v, a=360 * i / n_seg: rp(side, WALL_R - 0.2 + v, RING_FOOT + 1.4 + u, a)) for i in range(n_seg)]
+    add(hoop(n + "foot", way, m["iron"]))
+    add(rivets(n + "foot_rivets", hoop_rivets(way, pitch=5.0), m["iron"]))
+    # The wall inside and the ring's underside.
+    ways = [i / n_seg for i in range(n_seg + 1)]
+    inner = ((WALL_R, RING_FOOT), (LINER_R + 0.5, RING_FOOT), (LINER_R, RING_FOOT + 0.6), (LINER_R, 9.4), (LINER_R, LIP_Y + 0.4))
+    rows = [[rp(side, r, y, 360 * i / n_seg) for i in range(n_seg)] for r, y in inner]
+    ob = fk.grid(n + "liner", rows, m["steel"], 0, closed=True, outward=(side * RING_X, 60, RING_Z))
+    turn_in(ob, side)
+    add(ob)
+    for a in STRAPS:
+        path = [(WALL_R - 0.1, 6.2, 0.0), (WALL_R + 0.1, 9.0, 0.0), (WALL_R + 0.15, 10.9, 0.0), (LIP_R + LIP * 0.62, LIP_Y - LIP * 0.76, -30.0)]
+        pts = [rp(side, r, y, a) for r, y, _ in path]
+        ns = [V(rn(side, a)) * math.cos(math.radians(t)) + V((0, math.sin(math.radians(t)), 0)) for _, _, t in path]
+        t = math.radians(a)
+        way = along(pts, ns, (-side * math.sin(t), 0, math.cos(t)))
+        add(hoop(f"{n}strap{a}", way, m["iron"], closed=False, scale=0.8))
+        add(rivets(f"{n}strap_rivets{a}", hoop_rivets(way, closed=False, scale=0.8, pitch=2.6, keep=lambda p: p.y > 7.2), m["iron"]))
+
+
+def turn_in(ob, side):
+    """Turns a ring's inner surface so that it faces its axis and its underside down."""
+    import bmesh
+    bm = bmesh.new()
+    bm.from_mesh(ob.data)
+    bm.normal_update()
+    for f in bm.faces:
+        c = f.calc_center_median()
+        x, y, z = -c.x, c.z, c.y
+        want = Vector((side * RING_X - x, 0, RING_Z - z)).normalized() if y > RING_FOOT + 0.1 else Vector((0, -1, 0))
+        n = Vector((-f.normal.x, f.normal.z, f.normal.y))
+        if n.dot(want) < 0:
+            f.normal_flip()
+    bm.to_mesh(ob.data)
+    bm.free()
+
+
+# --- the beam -----------------------------------------------------------------------------------------------------------------------------
+
+def beam(m, add):
+    """The beam across from hub to hub, deepest at its root in the engine's hood, a flange on the hood either side; in each ring three equal
+    struts go on from the hub to the lip, and the gear case hangs in their middle with the rotor under it."""
     for side in (-1, 1):
-        add(pipe(f"boom_strut{side}", [(side * 7.4, -5.6, -21.0), (side * 2.6, 3.4, -57.0)], 0.3, m["steel" if side < 0 else "rust"]))
-        add(box(f"strut_foot{side}", (side * 7.6 - 0.5, -6.3, -22.06), (side * 7.6 + 0.5, -4.9, -20.0), m["dark"], 0.1))
-    shaft = [(0.0, 8.0, -31.0), (0.0, 8.2, -62.0), (0.0, 8.55, -91.0)]
-    add(pipe("tail_shaft", shaft, 0.2, m["steel"], 1))
-    for i, t in enumerate((0.05, 0.5, 0.95)):
-        p = lerp(shaft[0], shaft[1], t)
-        q = lerp(shaft[1], shaft[2], t)
-        for j, c in enumerate((p, q)):
-            add(box(f"shaft_bearing{i}{j}", (c[0] - 0.5, c[1] - 0.6, c[2] - 0.35), (c[0] + 0.5, c[1] + 0.35, c[2] + 0.35), m["dark"], 0.0))
+        n = f"b{side}"
+        stops = [((side * x, y, RING_Z), w, h) for x, y, w, h in ((4.0, 15.4, 8.4, 6.6), (10.0, 15.5, 7.6, 5.8), (RING_X, BEAM_Y, 4.6, 4.0))]
+        add(girder(n, stops, (0, 0, 1), (0, 1, 0), m["iron"], 0.55))
+        # Its cover plate, riveted on.
+        pts = [(side * 6.4, 18.55, RING_Z), (side * 10.0, 18.4, RING_Z), (side * (RING_X - 3.6), 17.75, RING_Z)]
+        way = along(pts, [(0, 1, 0)] * 3, (0, 0, 1))
+        add(hoop(f"{n}cover", way, m["iron"], closed=False))
+        add(rivets(f"{n}cover_rivets", hoop_rivets(way, closed=False), m["iron"]))
+        # The flange where it leaves the hood.
+        flange = [(z, y) for z, y in ((-5.6, -3.1), (-4.6, -4.1), (4.6, -4.1), (5.6, -3.1), (5.6, 3.1), (4.6, 4.1), (-4.6, 4.1), (-5.6, 3.1))]
+        add(prism(f"{n}flange", (side * 7.7, 15.4, RING_Z), (side, 0, 0), flange, 0.7, m["iron"]))
+        add(rivets(f"{n}flange_bolts", [((side * 8.4, 15.4 + y, RING_Z + z), (side, 0, 0)) for z in (-4.7, 4.7) for y in (-2.4, 0, 2.4)], m["steel"], 0.5, 0.45, 6))
+        for a in (0, 90, 270):
+            t = math.radians(a)
+            across = (-side * math.sin(t), 0, math.cos(t))
+            add(girder(f"{n}strut{a}", [(rp(side, 2.0, BEAM_Y - 0.1, a), 3.4, 3.2), (rp(side, LIP_R - 0.4, BEAM_Y + 0.2, a), 2.6, 2.4)], across, (0, 1, 0), m["iron"], 0.4))
+            foot = V(rp(side, LIP_R, LIP_Y + LIP + 0.5, a))
+            out = V(rn(side, a))
+            add(slab(f"{n}shoe{a}", [tuple(foot + V(across) * (e * w) + out * r + V((0, y, 0))) for e in (-1, 1) for w, r, y in ((2.1, -1.9, 0), (2.1, 1.9, -0.4), (1.7, -1.6, 1.2), (1.7, 1.4, 1.0))]
+                     + [tuple(foot + V(across) * (e * 2.1) + out * r + V((0, -1.4, 0))) for e in (-1, 1) for r in (-1.9, 1.9)], m["iron"], 0.25))
+            add(rivets(f"{n}shoe_bolts{a}", [(tuple(foot + V(across) * (e * 1.15) + out * 0.2 + V((0, 1.05, 0))), (0, 1, 0)) for e in (-1, 1)], m["steel"], 0.45, 0.45, 6))
+        hub = (side * RING_X, 12.3, RING_Z)
+        add(revolve(f"{n}case", hub, (0, 1, 0), [(0, 1.6), (0.1, 2.6), (1.0, 3.6), (4.6, 3.8), (4.7, 4.5), (5.7, 4.5), (5.8, 3.7), (7.0, 3.2), (7.7, 2.0), (7.9, 0.6)], m["iron"], 18))
+        add(rivets(f"{n}case_bolts", [((hub[0] + 4.15 * math.cos(b), 18.0, hub[2] + 4.15 * math.sin(b)), (0, 1, 0)) for b in (math.tau * (k + 0.5) / 8 for k in range(8))], m["steel"], 0.42, 0.4, 6))
+        # The lugs that hold the ring's foot to the barrel's two middle hoops, so that it can't swing.
+        for z in (HOOPS[3], HOOPS[4]):
+            x0 = half_width(HULL, z, 5.6) - 0.3
+            x1 = RING_X - math.sqrt(WALL_R ** 2 - (z - RING_Z) ** 2) + 0.4
+            add(block(f"{n}lug{z}", (min(side * x0, side * x1), 4.7, z - 1.3), (max(side * x0, side * x1), 7.3, z + 1.3), m["iron"], 0.35))
 
 
-def fin_edges(y):
-    """The fin's leading and trailing edges' z at height y."""
-    t = (y - 5.6) / 19.4
-    return -84.0 - 13.0 * t, -93.5 - 9.5 * t
+# --- the engine's hood --------------------------------------------------------------------------------------------------------------------
+
+def over_hood(z, n):
+    """The hood's section at z in n steps, [(point, normal)]: from the barrel's roof straight up, over in an arc and straight down on the +x side."""
+    w = HOOD.station(z)[0]
+    foot = roof(z, w) - 0.5
+    arc = [180 - 180 * i / (n - 2) for i in range(n - 1)]
+    return [((-w, foot, z), (-1, 0, 0)), *((HOOD.at(z, a), tuple(HOOD.normal(z, a))) for a in arc), ((w, foot, z), (1, 0, 0))]
+
+
+def hood(m, add):
+    """The engine's hood: three painted plates on the barrel's roof under the same hoops, an air mouth with slats ahead, two stacks behind."""
+    for i, (z0, z1) in enumerate(((3.0, 9.6), (-9.0, 1.0), (-17.6, -11.0))):
+        def at(u, v, z0=z0, z1=z1):
+            return over_hood(z0 + (z1 - z0) * u, 12)[round(12 * v)][0]
+        add(panel(f"hood{i}", at, EDGED if i == 1 else 4, 12, m["paint"], rng, 0.8, (0, 12, (z0 + z1) / 2), m["steel"], tone=(0.98, 1.04)))
+    for i, z in enumerate((HOOPS[3], HOOPS[4])):
+        way = along(*zip(*over_hood(z, 22)), (0, 0, 1))
+        # A hair narrower than the barrel's hoops they stand on, whose sides would lie in theirs.
+        add(hoop(f"hood_hoop{i}", way, m["iron"], closed=False, scale=0.95))
+        add(rivets(f"hood_rivets{i}", hoop_rivets(way, closed=False, scale=0.95, keep=lambda p: p.y > 12), m["iron"]))
+    # The ends: a rim round each and what closes it.
+    for name, z, way in (("mouth", 9.6, 1), ("tail", -17.6, -1)):
+        loop = [p for p, _ in over_hood(z, 18)][::-1]
+        for k in (0, -1):
+            loop[k] = (loop[k][0], loop[k][1] - 0.9, z)
+        add(sweep(f"hood_{name}", loop, [(-0.9, -0.8), (0.9, -0.8), (0.9, 0.5), (0.5, 0.8), (-0.5, 0.8), (-0.9, 0.5)], m["iron"], up=(0, 0, way), edge=0))
+        rows = [p for p, _ in over_hood(z - 0.5 * way, 18)]
+        add(slab(f"hood_{name}_back", [tuple(V(p) * 1.0 + V((0, 0, e))) for p in rows for e in (-0.5, 0)], m["steel"], 0))
+    for k in range(4):
+        y = 11.2 + 1.65 * k
+        w = half_width(HOOD, 9.4, max(13.2, y + 1.0)) - 0.4
+        add(hull(f"slat{k}", [(e * w, y + yy, 9.6 + zz) for e in (-1, 1) for yy, zz in ((-0.2, 0.9), (0.15, 1.1), (1.0, -0.4), (0.6, -0.5))], m["iron"], 0))
+    for side in (-1, 1):
+        x, y, z = side * STACK[0], STACK[1], STACK[2]
+        add(pipe(f"stack{side}", [(side * 3.4, 14.4, -17.0), (side * 3.4, 15.0, -20.2), (x, y, z)], 1.35, m["steel"], bend=2.6, sides=10, steps=3))
+        d = V((0, y - 15.0, z + 20.2)).normalized()
+        add(revolve(f"stack_ring{side}", tuple(V((x, y, z)) - d * 0.5), tuple(d), [(-1.4, 1.45), (-1.3, 1.85), (0.7, 1.85), (1.1, 1.55), (1.1, 1.15), (0.3, 1.05)], m["iron"], 12, caps=False))
+
+
+# --- crew ---------------------------------------------------------------------------------------------------------------------------------
+
+def crew(m, add):
+    """Where people sit: the pilot's seat and its two levers, one a ring; two benches of a thick plank under hide, a sling of hide behind."""
+    x, y, z = PILOT
+    add(block("pilot_box", (-2.2, FLOOR, z + 0.0), (2.2, y + 3.4, z + 3.6), m["iron"], 0.2))
+    add(block("pilot_pad", (-2.6, y + 3.3, z - 0.6), (2.6, y + 4.5, z + 4.2), m["hide"], 0.35))
+    add(slab("pilot_back", [(e * 2.6, y + yy, z + zz) for e in (-1, 1) for yy, zz in ((3.6, -0.55), (11.5, -1.05), (3.6, -1.3), (11.5, -1.9))], m["hide"], 0.25))
+    for side in (-1, 1):
+        way = [(side * 0.35, FLOOR, z + 7.2), (side * 0.4, y + 6.8, z + 6.2), (side * 1.5, y + 9.2, z + 5.2), (side * 1.65, y + 11.4, z + 4.9)]
+        add(pipe(f"lever{side}", way, 0.27, m["steel"], sides=6, steps=2))
+        add(pipe(f"lever_grip{side}", [lerp(way[2], way[3], 0.15), lerp(way[2], way[3], 1.05)], 0.42, m["hide"], sides=6))
+    for name, z in (("front", FRONT_PAIR[1]), ("rear", REAR_PAIR[1])):
+        w = min(8.2, half_width(HULL, z, y + 3.0) - 1.4)
+        add(block(f"bench_{name}", (-w, y + 2.7, z - 0.4), (w, y + 3.9, z + 4.4), m["timber"], 0.15))
+        add(block(f"bench_pad_{name}", (-w + 0.5, y + 3.8, z - 0.2), (w - 0.5, y + 4.5, z + 4.2), m["hide"], 0.25))
+        for e in (-1, 1):
+            add(box(f"bench_leg_{name}{e}", (e * (w - 1.6) - 0.5, FLOOR, z + 0.4), (e * (w - 1.6) + 0.5, y + 2.8, z + 3.2), m["timber"], 0))
+        back = [(-w + 0.4, y + 5.4, z - 0.6), (w - 0.4, y + 5.4, z - 0.6), (w - 0.4, y + 11.6, z - 1.2), (-w + 0.4, y + 11.6, z - 1.2)]
+        add(slab(f"bench_back_{name}", [(p[0], p[1], p[2] - e) for p in back for e in (0, 0.5)], m["hide"], 0.15))
+
+
+# --- what it stands on, its fuel and its tail -----------------------------------------------------------------------------------------------
+
+def drums(m, add):
+    """The two fuel drums along the sills under the rings (Firefly.cs's tank mounts), each in two straps."""
+    for side in (-1, 1):
+        x, y, z = DRUM[0] * side, DRUM[1], DRUM[2]
+        shape = [(0.5, 0.8), (0.45, 2.1), (0.0, 2.4), (0.05, 2.8), (9.95, 2.8), (10.0, 2.4), (9.55, 2.1), (9.5, 0.8)]
+        add(shade(revolve(f"drum{side}", (x, y, z - 5), (0, 0, 1), shape, m["steel"], 16), rng.uniform(0.8, 0.95)))
+        for k, e in enumerate((-2.9, 2.9)):
+            ts = [math.radians(a) for a in range(-150, 151, 25)]
+            pts = [(x + side * 2.7 * math.cos(t), y + 2.7 * math.sin(t), z + e) for t in ts]
+            add(hoop(f"drum_strap{side}{k}", along(pts, [(side * math.cos(t), math.sin(t), 0) for t in ts], (0, 0, 1)), m["iron"], closed=False, scale=0.55))
+        add(revolve(f"drum_cap{side}", (x + side * 0.9, y + 2.5, z), (side * 0.3, 1, 0), [(0, 1.0), (0.7, 1.0), (0.75, 1.3), (1.25, 1.3), (1.35, 0.9)], m["iron"], 10))
+
+
+def feet(m, add):
+    """Four legs on two of the hoops, each a shoe, a thick sleeve with the bare rod in it and a round pad, a brace from under the belly, and a
+    plank to climb up by."""
+    for side in (-1, 1):
+        for i, z in enumerate(FEET):
+            hip = V((side * (half_width(HULL, z, -6.0) + 0.6), -6.0, z))
+            foot = V((side * FOOT_X, -13.6, z))
+            d = foot - hip
+            add(block(f"leg_shoe{side}{i}", (min(hip.x - side * 1.0, hip.x + side * 1.5), -8.2, z - 2.3), (max(hip.x - side * 1.0, hip.x + side * 1.5), -3.9, z + 2.3), m["iron"], 0.5))
+            add(revolve(f"leg{side}{i}", tuple(hip), tuple(d), [(0, 1.9), (d.length * 0.58, 1.9), (d.length * 0.60, 2.3), (d.length * 0.72, 2.3), (d.length * 0.74, 1.6)], m["iron"], 12))
+            add(revolve(f"leg_rod{side}{i}", tuple(hip + d * 0.7), tuple(d), [(0, 1.2), (d.length * 0.3, 1.2)], m["steel"], 10))
+            add(revolve(f"pad{side}{i}", (side * FOOT_X, GROUND_Y + 0.02, z), (0, 1, 0), [(0, 3.8), (0.7, 4.0), (1.2, 3.4), (1.7, 2.2), (2.5, 1.8), (2.7, 0.9)], m["iron"], 18))
+            add(bar(f"leg_brace{side}{i}", (side * 6.6, HULL.at(z, 270 + side * 38)[1] - 0.6, z), tuple(hip + d * 0.62), 1.6, 1.3, m["iron"], up=(0, 1, 0), edge=0))
+            z0, z1 = z + 2.4, z + 10.4
+            add(shade(block(f"step{side}{i}", (side * 12.6 - 1.7, -11.6, z0), (side * 12.6 + 1.7, -10.6, z1), m["timber"], 0.18), rng.uniform(0.85, 1.05)))
+            for zz in (z0 + 1.2, z1 - 1.2):
+                a = angle(HULL, zz, SILL_Y, side)
+                pts = [HULL.at(zz, a, 0.9), (side * 14.0, -8.6, zz), (side * 14.0, -11.9, zz), (side * 11.2, -11.9, zz)]
+                add(sweep(f"step_iron{side}{i}{zz}", pts, [(-0.6, -0.2), (0.6, -0.2), (0.6, 0.2), (-0.6, 0.2)], m["iron"], up=(0, 0.01, 1), edge=0))
+
+
+# A fin's outline, back from its post and up from the bar it stands on; its bands; the ochre field on it (the vehicle's one bright mark).
+FIN = ((0.0, -5.6), (8.6, -5.2), (11.8, -1.2), (12.2, 8.0), (10.0, 18.6), (8.2, 20.6), (0.0, 21.2))
+FIN_BANDS = (1.6, 12.4)
+MARK = (15.2, 18.0)
+
+
+def clip(outline, low, high):
+    """The part of an outline [(across, up)] between two heights."""
+    for keep, edge in ((lambda h: h >= low, low), (lambda h: h <= high, high)):
+        out = []
+        for (b0, h0), (b1, h1) in zip(outline, outline[1:] + outline[:1]):
+            if keep(h0):
+                out.append((b0, h0))
+            if keep(h0) != keep(h1):
+                out.append((b0 + (b1 - b0) * (edge - h0) / (h1 - h0), edge))
+        outline = out
+    return outline
 
 
 def tail(m, add):
-    """The tail: a stabiliser either side of the boom (one of another sheet), a swept fin with a patched tip, the tail rotor's gearbox
-    at its top on the left with the shaft up its leading edge, and a sprung skid under it."""
+    """The barrel's end: a cone of four plates into a collar with a lid, a bar across it and a whole fin on a post at each end."""
+    z0, z1 = -47.0, HOOPS[-1] - 1.0
+    for k in range(4):
+        def at(u, v, k=k):
+            return HULL.at(z0 + (z1 - z0) * u, 135 - 90 * k - 90 * v if k % 2 == 0 else 135 - 90 * k - 90 * v)
+        add(panel(f"cone{k}", at, 4, 4, m["paint"], rng, 0.8, (0, 4.5, -40), m["steel"]))
+    way = round_body(HULL, -46.6, steps=24)
+    add(hoop("tail_hoop", way, m["iron"], scale=0.8))
+    add(revolve("tail_lid", (0, HULL.station(-47)[1] / 2 + HULL.station(-47)[2] / 2, -47.0), (0, 0, -1), [(-0.5, 3.9), (0.9, 3.9), (1.5, 3.2), (1.8, 0.8)], m["steel"], 18))
+    y, z = 5.2, -41.6
     for side in (-1, 1):
-        pts = [(side * x, 5.7 + e * t, z) for x, t, z0, z1 in ((2.2, 0.3, -72.5, -64.0), (11.0, 0.16, -71.5, -66.0))
-               for z in (z0, z1) for e in (-1, 1)]
-        add(hull(f"stabiliser{side}", pts, m["olive" if side < 0 else "paint"], 0.05))
-        add(wire(f"stabiliser_wire{side}", (side * 8.5, 5.9, -68.0), (side * 0.6, 12.0, -88.5), m["dark"]))
+        add(girder(f"tailbar{side}", [((side * 1.0, y, z), 5.4, 3.4), ((side * 12.4, y + 0.6, z), 4.2, 2.6)], (0, 0, 1), (0, 1, 0), m["iron"], 0.4))
+        x = half_width(HULL, z, y) + 0.5
+        add(prism(f"tailflange{side}", (side * x, y, z), (side, 0, 0), [(a, b) for a, b in ((-3.6, -1.9), (-2.8, -2.7), (2.8, -2.7), (3.6, -1.9), (3.6, 1.9), (2.8, 2.7), (-2.8, 2.7), (-3.6, 1.9))], 0.5, m["iron"]))
+        up, back = V((side * 0.16, 1, -0.26)).normalized(), V((side * 0.02, 0.0, -1)).normalized()
+        out = back.cross(up).normalized() * side
+        origin = V((side * 12.4, y + 0.6, z + 2.6))
 
-    def slab(name, y0, y1, half, mat, grow=0.0):
-        pts = [(s * half, y, z + e * grow) for y in (y0, y1) for z, e in zip(fin_edges(y), (1, -1)) for s in (-1, 1)]
-        add(hull(name, pts, mat, 0.05))
-
-    slab("fin", 5.6, 25.0, 0.55, m["olive"])
-    slab("fin_tip", 20.6, 25.1, 0.68, m["patch"], 0.07)
-    slab("fin_foot", 5.5, 9.0, 0.72, m["rust"], 0.07)
-    hx, hy, hz = TAIL_HUB
-    add(box("tail_gearbox", (0.3, hy - 1.0, hz - 1.1), (hx - 0.9, hy + 1.0, hz + 1.1), m["dark"], 0.15))
-    add(cylinder("tail_stub", (hx - 0.6, hy, hz), 0.3, 0.7, m["steel"], axis="x", segments=8, bevel=0.0))
-    add(pipe("fin_shaft", [(0.0, 8.55, -91.0), (0.7, 9.4, fin_edges(9.4)[0] + 0.3), (0.9, hy, hz + 1.0)], 0.2, m["steel"], 1))
-    add(pipe("tail_skid", [(0.0, 5.8, -88.0), (0.0, 1.6, -97.0), (0.0, 1.3, -99.5)], 0.3, m["steel"]))
-    add(pipe("tail_skid_stay", [(0.0, 5.6, -92.5), (0.0, 3.2, -93.6)], 0.2, m["rust"]))
-
-
-def engine(m, add):
-    """The V12 in the open on the fuselage's back behind the gearbox: its crankcase on a bed, a bank either side under a valve cover,
-    six stubs a bank into a pipe that runs back to EXHAUST_END, an air box between the banks, a cooler across its back."""
-    z0, z1 = -27.0, -10.5
-    add(box("engine_bed", (-3.2, 7.0, z0 - 1.0), (3.2, 8.5, z1 + 0.5), m["rust"], 0.2))
-    add(box("crankcase", (-2.0, 8.4, z0), (2.0, 11.0, z1), m["dark"], 0.3))
-    for side in (-1, 1):
-        add(hull(f"bank{side}", [(side * x, y, z) for z in (z0 + 0.6, z1 - 0.6) for x, y in ((1.0, 10.9), (2.5, 9.5), (4.5, 11.9), (3.0, 13.2))],
-                 m["steel"], 0.15))
-        add(hull(f"valve_cover{side}", [(side * x, y, z) for z in (z0 + 0.9, z1 - 0.9) for x, y in ((3.05, 13.3), (4.55, 12.0), (5.0, 12.6), (3.6, 13.8))],
-                 m["patch"], 0.12))
-        collector = side * 5.3
-        for i in range(6):
-            z = z0 + 1.9 + i * (z1 - z0 - 3.8) / 5
-            add(pipe(f"stub{side}{i}", [(side * 3.9, 11.0, z), (collector, 10.3, z - 0.7)], 0.3, m["rust"], 1))
-        ex, ey, ez = side * EXHAUST_END[0], EXHAUST_END[1], EXHAUST_END[2]
-        length = math.sqrt(sum(c * c for c in EXHAUST_DIR))
-        before = (ex - 2.6 * side * EXHAUST_DIR[0] / length, ey - 2.6 * EXHAUST_DIR[1] / length, ez - 2.6 * EXHAUST_DIR[2] / length)
-        # Short of the tip's end: their caps would share a plane.
-        add(pipe(f"exhaust{side}", [(collector, 10.3, z1 - 1.6), (collector, 10.3, z0 - 0.5), before, lerp(before, (ex, ey, ez), 0.9)], 0.5,
-                 m["rust"]))
-        add(pipe(f"exhaust_tip{side}", [lerp(before, (ex, ey, ez), 0.5), (ex, ey, ez)], 0.62, m["dark"]))
-    add(box("air_box", (-0.95, 12.0, z0 + 2.5), (0.95, 13.5, z1 - 1.5), m["steel"], 0.2))
-    add(cylinder("air_filter", (0.0, 14.0, z1 - 4.0), 1.2, 1.0, m["paint"], axis="y", segments=12, bevel=0.15))
-    add(box("cooler", (-4.2, 8.0, z0 - 2.6), (4.2, 12.4, z0 - 1.4), m["dark"], 0.1))
-    add(box("cooler_frame", (-4.5, 7.6, z0 - 2.3), (4.5, 12.8, z0 - 1.7), m["rust"], 0.05))
-    for side in (-1, 1):
-        add(pipe(f"hose{side}", [(side * 3.4, 12.0, z0 - 1.5), (side * 2.6, 12.6, z0 + 0.4), (side * 1.6, 11.2, z0 + 0.8)], 0.26, m["dark"], 1))
-    # A drum for more fuel, strapped across the fuselage's back behind the cooler.
-    add(cylinder("drum", (0.0, 9.3, -35.5), 2.3, 6.4, m["paint"], axis="x", segments=14, bevel=0.15))
-    for x in (-2.0, 2.0):
-        add(torus(f"drum_strap{x}", (x, 9.3, -35.5), 2.36, 0.09, m["dark"], axis="x", segments=14))
-    add(box("drum_cradle", (-3.0, 6.6, -37.0), (3.0, 7.6, -34.0), m["rust"], 0.1))
+        def spot(b, h, o=0.0):
+            return tuple(origin + back * b + up * h + out * o)
+        for k, (low, high, mat) in enumerate(((-9, MARK[0], "paint"), (MARK[0], MARK[1], "ochre"), (MARK[1], 30, "paint"))):
+            fin = prism(f"fin{side}{k}", (0, 0, 0), (1, 0, 0), clip(list(FIN), low, high), 0.6, m[mat])
+            for v in fin.data.vertices:
+                gx, gy, gz = -v.co.x, v.co.z, v.co.y
+                v.co = B(spot(-gz, gy, gx))
+            add(painted(fin) if mat == "paint" else laid(fin, 0.11, 0.42 + 0.12 * side))
+        # Its post, and a band over each face from the post back.
+        add(girder(f"post{side}", [(spot(-0.2, h), w, d) for h, w, d in ((-6.4, 1.9, 2.2), (3.0, 2.3, 3.0), (21.6, 1.7, 2.0))], tuple(out), tuple(back), m["iron"], 0.35))
+        for k, h in enumerate(FIN_BANDS):
+            for o in (-1, 1):
+                way = along([spot(0.6, h, o * 0.6), spot(12.0 if k == 0 else 11.2, h, o * 0.6)], [tuple(out * o)] * 2, tuple(up))
+                add(hoop(f"finband{side}{k}{o}", way, m["iron"], closed=False, scale=0.7))
+                add(rivets(f"finband_rivets{side}{k}{o}", hoop_rivets(way, closed=False, scale=0.7), m["iron"]))
 
 
-def mast(m, add):
-    """The rotor's gearbox on the roof under a cowl open at the back, the mast up to just under the hub, the swash plate and its rods,
-    and the shaft from the engine."""
-    hx, hy, hz = ROTOR_HUB
-    base = [(x, ROOF - 0.1, z) for x in (-4.6, 4.6) for z in (-9.6, 3.0)]
-    crown = [(x, 12.6, z) for x in (-3.0, 3.0) for z in (-8.6, 0.0)]
-    add(hull("cowl", base + crown, m["olive"], 0.3))
-    plate(add, "cowl_patch", (-2.4, 12.55, -7.6), (0.6, 12.7, -5.6), m["salvage"], "y")
-    for side in (-1, 1):
-        add(box(f"cowl_vent{side}", (min(side * 4.2, side * 4.45), 9.6, -7.5), (max(side * 4.2, side * 4.45), 11.6, -2.0), m["dark"], 0.0))
-    add(cylinder("engine_shaft", (0.0, 9.8, -10.0), 0.5, 1.4, m["steel"], axis="z", segments=8, bevel=0.0))
-    add(cylinder("mast", (hx, (12.4 + hy - 0.75) / 2, hz), 0.6, hy - 0.75 - 12.4, m["steel"], axis="y", segments=10, bevel=0.0))
-    add(cylinder("mast_foot", (hx, 12.9, hz), 1.5, 0.8, m["dark"], axis="y", segments=12, bevel=0.1))
-    add(cylinder("mast_swash", (hx, 15.6, hz), 1.7, 0.4, m["dark"], axis="y", segments=12, bevel=0.0))
-    add(cylinder("mast_collar", (hx, 16.0, hz), 0.95, 0.5, m["rust"], axis="y", segments=10, bevel=0.0))
-    for i, (dx, dz) in enumerate(((1.4, 0.0), (-0.7, 1.2), (-0.7, -1.2))):
-        add(pipe(f"mast_rod{i}", [(hx + dx, 15.5, hz + dz), (hx + dx * 1.3, 12.7, hz + dz * 1.3)], 0.1, m["steel"], 0))
-    add(pipe("mast_scissor", [(hx + 0.9, 16.2, hz), (hx + 1.9, 17.3, hz), (hx + 0.7, 18.4, hz)], 0.12, m["dark"], 0))
+# --- the gunners' places --------------------------------------------------------------------------------------------------------------------
+
+# Where a door gun's foot stands and its gunner sits, on the left (Firefly.cs): in the front doorway, as over the rear one's sill the ring hangs too low for
+# a gun.
+GUN, GUNNER = (21.0, -0.8, 20.0), (7.2, -7.4, 20.0)
 
 
-def skids(m, add):
-    """The landing gear: a skid tube either side, turned up at the front, on two cross tubes arched down from the belly; a step on each
-    side's front leg."""
-    for side in (-1, 1):
-        x = side * SKID_X
-        add(pipe(f"skid{side}", [(x, -11.9, 21.0), (x, -13.6, 18.8), (x, SKID_Y, 15.8), (x, SKID_Y, -24.0), (x, SKID_Y + 0.5, -25.6)], 0.5,
-                 m["dark" if side < 0 else "rust"]))
-        for i, z in enumerate((14.0, -22.0)):
-            add(box(f"skid_shoe{side}{i}", (x - 0.75, SKID_Y - 0.48, z - 2.5), (x + 0.75, SKID_Y - 0.2, z + 2.5), m["steel"], 0.0))
-        add(box(f"step{side}", (min(x, side * 11.4), -12.0, CROSS[0] + 0.6), (max(x, side * 11.4), -11.75, CROSS[0] + 3.6), m["plate"], 0.0))
-    for i, z in enumerate(CROSS):
-        add(pipe(f"skid_cross{i}", [(-SKID_X, SKID_Y + 0.35, z), (-11.6, -10.8, z), (-7.0, BELLY - 0.35, z), (7.0, BELLY - 0.35, z),
-                                    (11.6, -10.8, z), (SKID_X, SKID_Y + 0.35, z)], 0.45, m["steel" if i else "rust"]))
-        for side in (-1, 1):
-            add(box(f"skid_saddle{i}{side}", (side * 6.0 - 1.0, BELLY - 0.9, z - 0.8), (side * 6.0 + 1.0, BELLY + 0.1, z + 0.8), m["dark"], 0.05))
+def flat(name, m, across, up, x, side, thick, corner, tone=(0.90, 0.97)):
+    """An upright plate of hull paint along the hull at x: across its z from and to, up its y from and to, its corners cut, its outer face at x."""
+    (z0, z1), (y0, y1) = across, up
+    e = corner / (y1 - y0)
+
+    def at(u, v):
+        c = corner * max(0.0, 1 - min(v, 1 - v) / e)
+        return side * x, y1 - (y1 - y0) * v, z0 + c + (z1 - z0 - 2 * c) * u
+    return panel(name, at, 2, (0, e, 1 - e, 1), m["paint"], rng, thick, (0, 0, (z0 + z1) / 2), m["steel"], tone=tone)
 
 
-def seat(m, add, name, at):
-    """A front seat at the game seat place at: a steel bucket on a box, a canvas cushion (its top 4.5 over the feet, its middle 1.5
-    ahead) and back, a plate wing either side of the shoulders."""
-    x, y, z = at
-    top, mid = y + 4.5, z + 1.5
-    add(box(f"cushion_{name}", (x - 2.3, top - 1.0, mid - 2.3), (x + 2.3, top, mid + 2.3), m["canvas"], 0.3))
-    add(box(f"seat_pan_{name}", (x - 2.5, top - 1.3, mid - 2.7), (x + 2.5, top - 0.95, mid + 2.3), m["steel"], 0.05))
-    add(box(f"seat_box_{name}", (x - 1.9, y, mid - 2.1), (x + 1.9, top - 1.3, mid + 1.2), m["rust"], 0.08))
-    back = [(xx, yy, zz) for xx in (x - 2.3, x + 2.3) for (yy, zz) in ((top - 0.2, mid - 2.75), (top + 8.2, mid - 3.9),
-                                                                         (top - 0.2, mid - 2.2), (top + 8.2, mid - 3.35))]
-    add(hull(f"seat_back_{name}", back, m["canvas"], 0.15))
-    shell = [(xx, yy, zz) for xx in (x - 2.5, x + 2.5) for (yy, zz) in ((top - 1.2, mid - 2.95), (top + 8.6, mid - 4.15),
-                                                                          (top - 1.2, mid - 2.75), (top + 8.6, mid - 3.9))]
-    add(hull(f"seat_shell_{name}", shell, m["steel"], 0.05))
-    for side in (-1, 1):
-        x0, x1 = sorted((x + side * 2.5, x + side * 2.68))
-        add(hull(f"seat_wing_{name}{side}", [(xx, yy, zz) for xx in (x0, x1) for (yy, zz) in ((top + 2.0, mid - 3.3), (top + 7.6, mid - 4.0),
-                                                                                                 (top + 2.6, mid - 1.4), (top + 7.2, mid - 2.4))],
-                 m["dark"], 0.0))
-
-
-def cockpit(m, add):
-    """The two front seats, a console between them, and for each a stick between the knees, a lever at the left of the cushion and two
-    pedals under the panel."""
-    for name, at in zip(("right", "left"), FRONT_SEATS):
-        seat(m, add, name, at)
-        x, y, z = at
-        add(pipe(f"stick_{name}", [(x, FLOOR, z + 6.0), (x, y + 6.2, z + 5.2)], 0.14, m["steel"], 1))
-        add(pipe(f"stick_grip_{name}", [(x, y + 6.0, z + 5.22), (x, y + 7.4, z + 5.05)], 0.22, m["dark"], 1))
-        add(pipe(f"lever_{name}", [(x + 3.0, FLOOR + 0.4, z - 0.6), (x + 3.0, y + 5.2, z + 3.8)], 0.14, m["steel"], 1))
-        add(pipe(f"lever_grip_{name}", [(x + 3.0, y + 4.6, z + 3.27), (x + 3.0, y + 5.5, z + 4.07)], 0.22, m["dark"], 1))
-        for side in (-1, 1):
-            add(box(f"pedal_{name}{side}", (x + side * 1.3 - 0.6, FLOOR + 0.5, z + 8.6), (x + side * 1.3 + 0.6, FLOOR + 2.2, z + 8.85), m["plate"], 0.0))
-            add(pipe(f"pedal_arm_{name}{side}", [(x + side * 1.3, FLOOR, z + 9.0), (x + side * 1.3, FLOOR + 1.4, z + 8.8)], 0.11, m["dark"], 0))
-    add(box("console", (-1.6, FLOOR, 13.5), (1.6, -4.2, 21.8), m["dark"], 0.2))
-    plate(add, "console_top", (-1.3, -4.25, 15.0), (1.3, -4.1, 20.5), m["rust"], "y")
-    for i, z in enumerate((16.0, 17.6, 19.2)):
-        add(pipe(f"console_switch{i}", [(-0.5 + 0.5 * i, -4.1, z), (-0.5 + 0.5 * i, -3.3, z + 0.3)], 0.09, m["steel"], 0))
-
-
-def bench(m, add):
-    """The sling bench across the back wall: canvas laced over a tube frame, its top 4.5 over the floor, on four legs."""
-    top, z0, z1 = FLOOR + 4.5, -10.3, -5.7
-    add(box("cushion_bench", (-10.6, top - 0.35, z0), (10.6, top, z1), m["canvas"], 0.12))
-    for z in (z0, z1):
-        add(pipe(f"seat_bench_rail{z}", [(-10.8, top - 0.3, z), (10.8, top - 0.3, z)], 0.24, m["steel"]))
-    for i, x in enumerate((-10.6, -3.5, 3.5, 10.6)):
-        add(pipe(f"seat_bench_leg{i}", [(x, top - 0.3, z1), (x, FLOOR, z1 + 0.6)], 0.2, m["rust" if i % 2 else "steel"]))
-        add(pipe(f"seat_bench_stay{i}", [(x, top - 0.3, z1), (x, FLOOR + 0.2, WALL + 0.3)], 0.14, m["dark"], 1))
-    add(box("seat_bench_back", (-10.6, top + 0.6, WALL + 0.18), (10.6, top + 7.6, WALL + 0.5), m["canvas"], 0.1))
-    for i in range(8):
-        x = -10.0 + 20.0 * i / 7
-        add(wire(f"seat_bench_lace{i}", (x, top + 7.6, WALL + 0.4), (x + 0.4, top + 8.6, WALL + 0.2), m["dark"]))
-
-
-# --- the attachments ----------------------------------------------------------------------------------------------------------------------
-
-def build_turret(m, side):
-    """A side's gun: a pylon of welded tube outside the cabin's open side (side 1: the left, +x) up to the turret's foot, braced down to
-    the skid, a splinter plate ahead of it, the gunner's stool at the cabin's edge and an ammunition box by it."""
+def door_gun(m, side):
+    """A gunner's place in a front doorway: a seat over the ammunition's chest, a foot board on the step's irons, an apron before the legs, and one spar
+    off the rail under the sill that carries the gun's post."""
     parts = []
     add = parts.append
-    fx, fy, fz = side * TURRET_X, TURRET_Y, TURRET_Z
-    gx, gz = side * GUNNER_X, GUNNER_Z + 1.5
-    top = FLOOR + 4.5
-    add(box("cushion_gunner", (gx - 2.1, top - 0.9, gz - 2.1), (gx + 2.1, top, gz + 2.1), m["canvas"], 0.3))
-    add(box("seat_gunner_pan", (gx - 2.2, top - 1.15, gz - 2.2), (gx + 2.2, top - 0.85, gz + 2.2), m["rust"], 0.04))
-    add(cylinder("seat_gunner_post", (gx, (FLOOR + 0.1 + top - 1.1) / 2, gz), 0.5, top - 1.2 - FLOOR, m["steel"], axis="y", segments=8, bevel=0.0))
-    add(cylinder("seat_gunner_foot", (gx, FLOOR + 0.12, gz), 1.6, 0.24, m["dark"], axis="y", segments=10, bevel=0.0))
-    add(pipe("seat_gunner_back", [(gx - 1.9, top - 1.0, gz - 2.1), (gx - 1.9, top + 5.2, gz - 2.9), (gx + 1.9, top + 5.2, gz - 2.9),
-                                  (gx + 1.9, top - 1.0, gz - 2.1)], 0.2, m["steel"]))
-    add(box("seat_gunner_sling", (gx - 1.8, top + 1.6, gz - 2.95), (gx + 1.8, top + 5.0, gz - 2.65), m["tarp"], 0.05))
-    # The pylon: a deck level with the cabin's floor outside the open side (the turret's foot at its middle, the gun's legs on it),
-    # on two arms out from the belly's edge and one across under its middle, a stay up from the skid.
-    under = fy - 0.75
-    for i, z in enumerate((fz - 4.2, fz + 4.2)):
-        add(pipe(f"pylon_arm{i}", [(side * (HALF - 0.3), under, z), (fx + side * 3.4, under, z * 0.75 + fz * 0.25)], R_MAIN, m["rust" if i else "steel"]))
-    add(pipe("pylon_mid", [(side * (HALF - 0.3), under, fz), (fx + side * 4.4, under, fz)], R_LIGHT, m["dark"]))
-    add(cylinder("pylon_deck", (fx, fy - 0.2, fz), 4.6, 0.4, m["plate"], axis="y", segments=12, bevel=0.0))
-    x0, x1 = sorted((side * (HALF - 0.2), fx))
-    add(box("pylon_bridge", (x0, fy - 0.46, fz - 3.2), (x1, fy - 0.06, fz + 3.2), m["plate"], 0.0))
-    add(pipe("pylon_stay", [(side * SKID_X, SKID_Y + 0.4, fz), (fx + side * 1.5, under, fz)], R_LIGHT, m["steel"]))
-    # The splinter plate, on the deck's outer edge ahead.
-    x0, x1 = sorted((fx - side * 1.5, fx + side * 4.4))
-    add(box("pylon_shield", (x0, fy - 0.6, fz + 4.3), (x1, fy + 4.6, fz + 4.55), m["armour"], 0.05))
-    x0, x1 = sorted((side * 7.0, side * 11.6))
-    add(box("ammo", (x0, FLOOR, gz + 4.6), (x1, FLOOR + 2.4, gz + 7.0), m["patch"], 0.1))
-    add(pipe("ammo_handle", [(side * 8.4, FLOOR + 2.4, gz + 5.8), (side * 8.4, FLOOR + 2.9, gz + 5.8), (side * 10.2, FLOOR + 2.9, gz + 5.8),
-                             (side * 10.2, FLOOR + 2.4, gz + 5.8)], 0.09, m["dark"], 0))
+    gz, floor = GUN[2], GUNNER[1]
+
+    def p(x, y, z=gz):
+        return side * x, y, z
+
+    add(slab("gun_shoe", [p(x, y, gz + e) for e in (-3.0, 3.0) for x, y in ((8.3, -5.95), (10.6, -6.35), (10.9, -10.4), (6.6, -10.9))], m["iron"], 0.4))
+    add(rivets("gun_shoe_bolts", [(p(10.8, y, gz + e), (side, 0, 0)) for y in (-7.6, -9.5) for e in (-2.2, 2.2)], m["steel"], 0.5, 0.45, 6))
+    add(girder("spar", [(p(9.5, -9.45), 4.4, 2.1), (p(22.9, -9.35), 2.8, 1.9)], (0, 0, 1), (0, 1, 0), m["iron"], 0.4))
+    add(revolve("post", p(GUN[0], -8.6), (0, 1, 0), [(0, 2.2), (0.7, 2.2), (0.9, 1.55), (5.6, 1.35), (6.6, 1.55), (7.0, 2.35), (7.8, 2.35)], m["iron"], 14))
+    add(slab("gusset", [p(x, y, gz + e) for e in (-0.35, 0.35) for x, y in ((18.3, -8.5), (20.2, -8.5), (20.2, -3.6), (19.6, -3.6))], m["iron"], 0))
+    # The foot board: two bearers on from the step's irons, two planks along the hull.
+    for z in (17.6, 23.2):
+        add(box(f"bearer{z}", p(11.0, -8.75, z - 0.6), p(17.0, -8.3, z + 0.6), m["iron"], 0))
+    for k, x in enumerate((11.4, 14.1)):
+        add(shade(block(f"foot_plank{k}", p(x, -8.3, gz - 3.6), p(x + 2.5, floor, gz + 3.6), m["timber"], 0.15), rng.uniform(0.85, 1.05)))
+    for z in (17.6, 23.2):
+        add(box(f"upright{z}", p(16.6, -8.5, z - 0.5), p(16.95, -4.0, z + 0.4), m["iron"], 0))
+    add(flat("apron", m, (gz - 3.7, gz + 3.7), (-9.1, -3.6), 17.5, side, 0.6, 1.3))
+    add(rivets("apron_rivets", [(p(17.5, y, z), (side, 0, 0)) for z in (17.6, 22.4) for y in (-4.8, -7.9)], m["iron"]))
+    # The seat: a plank out over the sill on the ammunition's chest, hide on it and behind.
+    x, y = GUNNER[0], floor + 4.5
+    add(shade(block("gun_seat", p(4.4, y - 1.9, gz - 2.8), p(x + 4.0, y - 1.0, gz + 2.8), m["timber"], 0.15), 0.95))
+    add(block("gun_pad", p(x - 0.9, y - 1.1, gz - 2.5), p(x + 4.0, y, gz + 2.5), m["hide"], 0.35))
+    add(block("gun_chest", p(3.4, FLOOR - 0.1, gz - 2.7), p(x + 1.2, y - 1.9, gz + 2.7), m["steel"], 0.2))
+    for z in (-1.7, 1.7):
+        add(box(f"gun_chest_band{z}", p(3.25, FLOOR, gz + z - 0.4), p(x + 1.35, y - 1.75, gz + z + 0.4), m["iron"], 0))
+    for z in (-2.2, 2.2):
+        add(bar(f"gun_back_post{z}", p(x - 1.4, y - 1.5, gz + z), p(x - 1.8, y + 7.2, gz + z), 0.7, 0.5, m["iron"], up=(1, 0, 0), edge=0))
+    add(slab("gun_back", [p(xx, yy, gz + e) for e in (-2.5, 2.5) for xx, yy in ((x - 0.55, y + 0.8), (x - 1.05, y + 0.8), (x - 0.85, y + 7.0), (x - 1.35, y + 7.0))], m["hide"], 0.2))
     return parts
 
 
-def build_cargo(m):
-    """The cargo bay's load: crates, a drum and a roll stacked down the cabin's middle between the gunners' places, lashed to rings in
-    the floor; two fuel cans strapped on the back panel either side, a long box lashed on the roof."""
+# --- the load on the roof -----------------------------------------------------------------------------------------------------------------
+
+def drape(height, xs, ss):
+    """A net pulled taut over height(x, s): the lowest surface over it that is convex along x and along s, on the grid of xs and ss."""
+    def pulled(ts, hs):
+        top = []
+        for t, h in zip(ts, hs):
+            while len(top) > 1 and (top[-1][1] - top[-2][1]) * (t - top[-2][0]) <= (h - top[-2][1]) * (top[-1][0] - top[-2][0]):
+                top.pop()
+            top.append((t, h))
+        out, i = [], 0
+        for t in ts:
+            while i < len(top) - 2 and t > top[i + 1][0]:
+                i += 1
+            (t0, h0), (t1, h1) = top[i], top[i + 1]
+            out.append(h0 + (h1 - h0) * (t - t0) / (t1 - t0))
+        return out
+    net = [[height(x, s) for s in ss] for x in xs]
+    for _ in range(10):
+        net = [pulled(ss, row) for row in net]
+        net = [list(row) for row in zip(*(pulled(xs, col) for col in zip(*net)))]
+    return net
+
+
+def load(m, name, front, back, reach, things):
+    """A load on the barrel's roof between its hoops at front and back: two bearers over the hoops, crates and sacks on them under a sheet of canvas, and
+    a rope net over that, down to a rail on either side, reach from the middle. things: ("crate", x0, x1, s0, s1, foot, height) and ("sack", x, s, half
+    width, half length, foot, height), s ahead from the bay's middle."""
     parts = []
     add = parts.append
+    a, b = V((0, roof(back, 0) + 1.3, back)), V((0, roof(front, 0) + 1.3, front))
+    t, mid, half = (b - a).normalized(), (a + b) / 2, (front - back) / 2
+    n = V((0, t.z, -t.y))
 
-    def crate(name, lo, hi, mat):
-        add(box(name, lo, hi, mat, 0.08))
-        for i, z in enumerate((lo[2] + 0.5, hi[2] - 0.5)):
-            add(box(f"{name}_band{i}", (lo[0] - 0.08, lo[1] + 0.05, z - 0.25), (hi[0] + 0.08, hi[1] + 0.08, z + 0.25), m["dark"], 0.0))
+    def on(x, h, s):
+        return tuple(mid + V((x, 0, 0)) + n * h + t * s)
 
-    crate("crate0", (-4.4, FLOOR, 0.2), (0.2, FLOOR + 4.2, 5.4), m["crate"])
-    crate("crate1", (0.5, FLOOR, 0.4), (4.4, FLOOR + 3.4, 4.6), m["patch"])
-    crate("crate2", (-4.2, FLOOR, 5.8), (4.2, FLOOR + 3.0, 10.4), m["salvage"])
-    crate("crate3", (-3.8, FLOOR + 4.2, 0.6), (-0.2, FLOOR + 7.0, 4.6), m["crate"])
-    add(cylinder("drum", (2.5, FLOOR + 3.4 + 2.6, 2.5), 1.7, 5.2, m["paint"], axis="y", segments=12, bevel=0.15))
-    add(cylinder("roll", (0.0, FLOOR + 3.0 + 1.3, 8.0), 1.3, 8.0, m["canvas"], axis="x", segments=12, bevel=0.3))
-    for x in (-2.5, 2.5):
-        add(torus(f"roll_strap{x}", (x, FLOOR + 4.3, 8.0), 1.34, 0.07, m["dark"], axis="x", segments=12))
-    for i, (a, b) in enumerate((((-4.9, FLOOR, 0.0), (-2.0, FLOOR + 7.05, 2.6)), ((4.9, FLOOR, 0.0), (2.5, FLOOR + 8.65, 2.5)),
-                                ((-4.9, FLOOR, 10.8), (-2.0, FLOOR + 7.05, 2.6)), ((4.9, FLOOR, 10.8), (2.5, FLOOR + 8.65, 2.5)),
-                                ((-4.9, FLOOR, 5.6), (0.0, FLOOR + 5.65, 8.0)), ((4.9, FLOOR, 5.6), (0.0, FLOOR + 5.65, 8.0)))):
-        add(wire(f"lash{i}", a, b, m["dark"]))
-        add(torus(f"lash_ring{i}", (a[0], FLOOR + 0.1, a[2]), 0.35, 0.08, m["steel"], axis="y", segments=8))
+    def lump(nm, x0, x1, h0, h1, s0, s1, mat, ch):
+        return slab(nm, [on(x, h, s) for x in (x0, x1) for h in (h0, h1) for s in (s0, s1)], mat, ch)
+
+    ends = {}
     for side in (-1, 1):
-        x0, x1 = sorted((side * (HALF + 0.1), side * (HALF + 1.7)))
-        add(box(f"can{side}", (x0, -8.4, -11.4), (x1, -3.6, -7.6), m["paint" if side < 0 else "olive"], 0.25))
-        add(box(f"can_cap{side}", (x0 + 0.4, -3.6, -9.0), (x1 - 0.4, -3.1, -8.0), m["dark"], 0.05))
-        add(box(f"can_strap{side}", (x0 - 0.05, -6.4, -11.5), (x1 + 0.08, -5.9, -7.5), m["dark"], 0.0))
-        add(box(f"can_shelf{side}", (x0, -8.7, -11.6), (x1 + 0.1, -8.4, -7.4), m["rust"], 0.0))
-    crate("roof_box", (-9.5, ROOF, 12.0), (-5.0, ROOF + 2.0, 16.0), m["crate"])
-    add(cylinder("roof_roll", (-7.2, ROOF + 1.0, 9.8), 1.0, 5.0, m["tarp"], axis="x", segments=10, bevel=0.25))
+        add(shade(lump(f"{name}_bearer{side}", side * 2.8 - 0.8, side * 2.8 + 0.8, -0.2, 0.7, -half - 0.6, half + 0.6, m["timber"], 0.12), 0.8))
+        ends[side] = [(side * reach, roof(z, reach) + 1.75, z) for z in (back, front)]
+        add(pipe(f"{name}_rail{side}", [lerp(*ends[side], -0.1), lerp(*ends[side], 1.1)], 0.42, m["iron"], sides=6))
+        for k, (x, y, z) in enumerate(ends[side]):
+            add(block(f"{name}_saddle{side}{k}", (x - 0.8, y - 1.5, z - 0.9), (x + 0.8, y + 0.55, z + 0.9), m["iron"], 0.2))
+    tops = []
+    for k, (kind, *q) in enumerate(things):
+        nm = f"{name}_{kind}{k}"
+        if kind == "crate":
+            x0, x1, s0, s1, h0, h1 = q
+            add(shade(lump(nm, x0, x1, h0, h1, s0, s1, m["timber"], 0.12), rng.uniform(0.9, 1.1)))
+            for e in (0.16, 0.84):
+                x = x0 + (x1 - x0) * e
+                add(hull(nm + f"band{e}", [on(x + d, h, s) for d in (-0.35, 0.35) for h in (h0 + 0.15, h1 + 0.1) for s in (s0 - 0.1, s1 + 0.1)], m["iron"], 0))
+            tops.append(lambda x, s, q=q: q[5] + 0.1 if q[0] <= x <= q[1] and q[2] <= s <= q[3] else -9)
+        else:
+            cx, cs, wx, ws, h0, h1 = q
+
+            def skin(i, j):
+                lat, lon = math.pi * (j / 6 - 0.5), math.tau * i / 12
+                c = math.cos(lat) ** 0.6 if j not in (0, 6) else 0.0
+                x, s = (math.copysign(abs(f) ** 0.7, f) * c for f in (math.cos(lon), math.sin(lon)))
+                return on(cx + wx * x, (h0 + h1) / 2 + (h1 - h0) / 2 * math.sin(lat), cs + ws * s)
+            add(shade(fk.capped(nm, [[skin(i, j) for i in range(12)] for j in range(7)], m["canvas"]), rng.uniform(1.1, 1.3)))
+            tops.append(lambda x, s, q=q: q[5] - (q[5] - q[4]) * 0.4 * r if (r := ((x - q[0]) / q[2]) ** 4 + ((s - q[1]) / q[3]) ** 4) < 1 else -9)
+
+    # What the net hangs over, pulled taut; at its foot are the rails and the hoops ahead and behind.
+    nx, ns = 36, 32
+    xs, ss = [-reach + 2 * reach * i / nx for i in range(nx + 1)], [-half + 2 * half * j / ns for j in range(ns + 1)]
+
+    def height(x, s):
+        if abs(x) > reach - 0.01:
+            return (V(lerp(*ends[1], (s + half) / (2 * half))) - mid).dot(n) + 0.3
+        z = (mid + t * s).z
+        skin = (V((x, roof(z, x), z)) - mid).dot(n)
+        return max(skin + (1.5 if abs(s) > half - 0.01 else 0.3), *(top(x, s) + 0.2 for top in tops))
+    net = drape(height, xs, ss)
+
+    # The sheet under it ends in a hem over the crates' feet and leaves their ends open.
+    s0, s1 = min(q[3] for q in things if q[0] == "crate") + 0.15, max(q[4] for q in things if q[0] == "crate") - 0.15
+    rows = []
+    for k in range(9):
+        s = s0 + (s1 - s0) * k / 8
+        j = min(range(ns + 1), key=lambda j: abs(ss[j] - s))
+        way = clip([(x, net[i][j]) for i, x in enumerate(xs)], 1.9 + 0.2 * math.sin(1.7 * k), 99)
+        far = [0.0]
+        for (x0, h0), (x1, h1) in zip(way, way[1:]):
+            far.append(far[-1] + math.hypot(x1 - x0, h1 - h0))
+        row = []
+        for e in range(15):
+            i = next(i for i in range(1, len(far)) if far[-1] * e / 14 <= far[i] + 1e-6)
+            row.append(on(*lerp((*way[i - 1], s), (*way[i], s), (far[-1] * e / 14 - far[i - 1]) / max(1e-6, far[i] - far[i - 1]))))
+        rows.append(row)
+    add(shade(fk.grid(f"{name}_sheet", rows, m["canvas"], 0.16, outward=on(0, 0, 0)), 1.15))
+
+    def rope(nm, pts):
+        keep = [pts[0]] + [q for o, q, r in zip(pts, pts[1:], pts[2:]) if (V(q) - V(o)).normalized().cross((V(r) - V(q)).normalized()).length > 0.03] + [pts[-1]]
+        add(pipe(nm, keep, 0.19, m["rope"], bend=0.4, sides=6, steps=1))
+    for j in (0, 5, 11, 16, 21, 27, 32):
+        rope(f"{name}_rope_across{j}", [on(x, net[i][j] + 0.1, ss[j]) for i, x in enumerate(xs)])
+    for i in range(3, nx, 6):
+        rope(f"{name}_rope_along{i}", [on(xs[i], net[i][j] + 0.1, s) for j, s in enumerate(ss)])
     return parts
 
 
-def windshield(f0, f1, x0, x1):
-    """The outline of a part of the windshield over its frames' tubes: across from x0 to x1, from f0 to f1 of the way from its foot up to
-    its top."""
-    def at(x, f):
-        # The frames' plane from the foot's tube up to the top's, set out by their radius along its normal (0, 0.545, 0.839).
-        return (x, -1.3 + 9.4 * f + 0.23, COWL + 0.1 - 6.1 * f + 0.35)
-    return [at(x0, f0), at(x1, f0), at(x1, f1), at(x0, f1)]
+# The cargo net's loads on the roof, one ahead of the hood and one behind it, so that they balance about the rotors: their hoops, their rails' reach, and what lies
+# there.
+LOADS = {
+    "cargo": (HOOPS[0], HOOPS[1], 6.6, (
+        ("crate", -5.3, -0.1, -4.9, 0.4, 0.7, 4.1), ("crate", 0.2, 5.3, -4.9, -0.2, 0.7, 3.6), ("crate", -5.0, 0.9, 0.7, 4.9, 0.7, 3.1),
+        ("sack", 3.2, 2.5, 2.2, 2.5, 0.7, 3.2))),
+    "cargo_aft": (HOOPS[5], HOOPS[6], 5.4, (
+        ("crate", -4.5, 1.2, -0.6, 4.6, 0.7, 4.3), ("crate", 1.5, 4.4, 0.2, 4.6, 0.7, 3.5), ("crate", -1.2, 4.2, -4.8, -0.9, 0.7, 3.2),
+        ("sack", -2.9, -2.8, 1.7, 2.1, 0.7, 3.3))),
+}
 
 
-def build_armour(m, tier):
-    """The armour of tier (armourkit), clear of the cabin's open sides (the door guns' pylons, the gunners, the way in), the cargo bay
-    and the fuel cans on the back panels, the rotor's gearbox and the rotors. The scrap plates are a sheet over the nose's front, the
-    windshield's lower part, the left front door and the engine's right side; the armour plates cover the nose's front and cheeks, both
-    front doors, the whole windshield (a slit before each front seat), the belly before and behind the skids' front cross tube, both of
-    the engine's sides, and guard its cooler with louvres; the heavy plating covers all of that thicker, and the front doors' open
-    windows (slits), the open side's back panels above the fuel cans, and the fuselage's flanks behind the cabin."""
+def hold(m):
+    """The cargo net's crates in the closed bay under the engine, between the front pair's backs and the rear doorways."""
+    parts = []
+    for k, (x0, x1, y0, y1, z0, z1) in enumerate(((-6.5, -0.2, FLOOR, -2.4, -9.0, 0.6), (0.2, 6.5, FLOOR, -2.4, -9.0, 0.6), (-6.6, 2.0, -2.4, 1.6, -8.2, -1.4))):
+        parts.append(shade(block(f"hold_crate{k}", (x0, y0, z0), (x1, y1, z1), m["timber"], 0.15), rng.uniform(0.85, 1.05)))
+        for z in (z0 + 1.6, z1 - 1.6):
+            parts.append(box(f"hold_band{k}{z}", (x0 - 0.1, y0 + 0.15, z - 0.35), (x1 + 0.1, y1 + 0.1, z + 0.35), m["iron"], 0))
+    return parts
+
+
+# --- armour -------------------------------------------------------------------------------------------------------------------------------
+
+# How high the armour lies over the skin: on the doorways' frames, on the gallery's ribs.
+ON_FRAME, ON_RIBS = 0.8, 1.0
+# The shutters over the gallery: between which angles.
+SHUTTERS = ((19.5, 64.5), (67.5, 112.5), (115.5, 160.5))
+
+
+def band(name, m, spots, scale=0.62, pitch=2.8):
+    """A strap over the barrel through spots [(z, angle, lift over the skin)], and its rivets."""
+    pts, ns = [V(HULL.at(*spot)) for spot in spots], [HULL.normal(z, a) for z, a, _ in spots]
+    d = (pts[-1] - pts[0]).normalized()
+    way = [(lambda u, v, p=p, n=n, t=n.cross(d).normalized(): tuple(p + t * u + n * v)) for p, n in zip(pts, ns)]
+    return [hoop(name, way, m["iron"], closed=False, scale=scale, under=True),
+            rivets(name + "_rivets", hoop_rivets(way, closed=False, scale=scale, pitch=pitch), m["iron"])]
+
+
+def over(z0, z1, lift, back=1.25):
+    """The z and lift of a strap from the hoop at z1 to the one at z0 that lies lift over the skin between them and ends on their backs."""
+    e = 1 if z1 > z0 else -1
+    return [(z1 + 0.5 * e, back), (z1 - 0.5 * e, back), (z1 - 1.5 * e, lift), ((z0 + z1) / 2, lift), (z0 + 1.5 * e, lift), (z0 + 0.5 * e, back), (z0 - 0.5 * e, back)]
+
+
+def leaf(name, m, zs, ys, side, lift, thick, corner=1.6, mat="paint", tone=(0.86, 0.93)):
+    """An armour plate over the barrel's side, zs and ys its ends, its corners cut, its inner face lift over the skin."""
+    (z0, z1), (y0, y1) = zs, ys
+    e = corner / (y1 - y0)
+
+    def at(u, v):
+        c = corner * max(0.0, 1 - min(v, 1 - v) / e)
+        z = z0 + c + (z1 - z0 - 2 * c) * u
+        return HULL.at(z, angle(HULL, z, y1 - (y1 - y0) * v, side), lift + thick)
+    return panel(name, at, 3, (0, e, 0.34, 0.5, 0.66, 1 - e, 1), m[mat], rng, thick, (0, 0, (z0 + z1) / 2), m["steel"], tone=tone)
+
+
+def leaf_bolts(name, m, zs, ys, side, lift, inset=1.1):
+    spots = [(z, y) for z in (zs[0] + inset, zs[1] - inset) for y in (ys[0] + 2.3, sum(ys) / 2, ys[1] - 2.3)]
+    spots = [(z, angle(HULL, z, y, side)) for z, y in spots]
+    return rivets(name, [(HULL.at(z, a, lift), HULL.normal(z, a)) for z, a in spots], m["steel"], 0.5, 0.42, 6)
+
+
+def half_door(m, i, side):
+    """Scrap: one plate over a doorway's lower half, strapped to the hoops on either side."""
+    z0, z1 = HOOPS[i + 1], HOOPS[i]
+    parts = [leaf(f"half{i}{side}", m, (z0 + 1.4, z1 - 1.4), (-6.9, 0.8), side, ON_FRAME, 0.7, 1.1)]
+    for k, y in enumerate((-1.7, -5.3)):
+        parts += band(f"half_strap{i}{side}{k}", m, [(z, angle(HULL, z, y, side), h) for z, h in over(z0, z1, ON_FRAME + 0.7)])
+    return parts
+
+
+def door(m, i, side, heavy=False):
+    """A whole door in a doorway, on two long hinges off the hoop before it, with a port to shoot from (the heavy one: a slit) and a handle."""
+    n = f"door{i}{side}"
+    zs, ys, zm = (HOOPS[i + 1] + 1.4, HOOPS[i] - 1.4), (-7.0, 8.3), (HOOPS[i] + HOOPS[i + 1]) / 2
+    thick = 1.2 if heavy else 0.75
+    top = ON_FRAME + thick
+    w, y0, y1 = (2.3, 3.0, 3.8) if heavy else (1.9, 2.3, 3.8)
+    plate = leaf(n, m, zs, ys, side, ON_FRAME, thick, 2.4)
+    slot = [(zm + z, y) for z, y in ((w, y0), (w, y1), (-w, y1), (-w, y0))]
+    # The cut's ends lie a little behind the port's frame, not flush with it.
+    cutter = prism(n + "cut", (side * 10, (y0 + y1) / 2, zm), (1, 0, 0), [((z - zm) * 1.04, y - (y0 + y1) / 2) for z, y in slot], 6)
+    parts = [cut(plate, cutter, inside=m["steel"]), rim(n + "port", slot, side, m["iron"], ((-0.05, -0.5), (-0.05, 0.5), (0.7, 0.5), (0.85, -0.2)), top)]
+    for k, y in enumerate((5.6, -4.4)):
+        far = zs[0] + (1.4 if heavy else 2.8)
+        parts += band(f"{n}hinge{k}", m, [(z, angle(HULL, z, y, side), h) for z, h in ((HOOPS[i] + 0.5, 1.25), (HOOPS[i] - 0.5, 1.25), (zs[1] - 0.2, top), (zm, top), (far, top))], 0.72 if heavy else 0.62)
+        a = angle(HULL, zs[1] - 0.1, y, side)
+        c, t = V(HULL.at(zs[1] + 0.1, a, top + 0.35)), HULL.normal(zm, a).cross(V((0, 0, 1))).normalized()
+        parts.append(revolve(f"{n}knuckle{k}", tuple(c), tuple(t), [(-1.3, 0.55), (-1.3, 0.72), (1.3, 0.72), (1.3, 0.55)], m["iron"], 8))
+    z = zs[0] + 1.5
+    grip = [V(HULL.at(z, angle(HULL, z, y, side), top + e)) for y, e in ((-1.9, 0.0), (-1.7, 0.95), (0.6, 0.95), (0.8, 0.0))]
+    parts.append(pipe(n + "handle", [tuple(p) for p in grip], 0.27, m["steel"], bend=0.4, sides=6, steps=1))
+    return parts
+
+
+def shutter(m, k, heavy=False):
+    """A shutter over one of the gallery's three openings: propped open on a stay over the pilot's view; the heavy one lies closed and leaves a slit along the
+    bow's hoop."""
+    a0, a1 = SHUTTERS[k]
+    n, am = f"shutter{k}", (a0 + a1) / 2
+    z0, z1, up, thick = (39.0, 42.9, 0.0, 1.0) if heavy else (39.0, 44.3, 2.4, 0.7)
+    lift = ON_RIBS + thick
+
+    def at(u, v):
+        c = 0.0 if heavy else 5.0 * max(0.0, (v - 0.75) * 4)
+        return HULL.at(z0 + (z1 - z0) * v, a0 + c + (a1 - a0 - 2 * c) * u, lift + up * v)
+    parts = [panel(n, at, 5, 3 if heavy else (0, 0.4, 0.75, 1), m["paint"], rng, thick, (0, -2, 38), m["steel"], tone=(0.88, 0.94))]
+    if not heavy:
+        parts.append(bar(n + "stay", HULL.at(BOW_HOOP - 0.2, am, 1.0), tuple(V(at(0.5, 0.86)) - HULL.normal(43, am) * thick), 0.7, 0.45, m["iron"], up=(0, 0, 1), edge=0))
+    return parts
+
+
+def shutters(m, heavy=False):
+    """The gallery's shutters under one long hinge; the heavy ones have a brow along their lower edge as well."""
+    parts = [part for k in range(3) for part in shutter(m, k, heavy)]
+    for name, z, lift in (("hinge", 39.35, ON_RIBS + (1.1 if heavy else 0.8)), *((("brow", 42.6, ON_RIBS + 1.0),) if heavy else ())):
+        parts += band("shutter_" + name, m, [(z, SHUTTERS[0][0] + (SHUTTERS[-1][1] - SHUTTERS[0][0]) * i / 16, lift) for i in range(17)], 0.62, 3.0)
+    return parts
+
+
+def guard(m, side):
+    """What armour gives a gunner in the place of a door: a tub round the legs up to the gun's swing, on the apron, and a hood off the doorway's head."""
+    parts = []
+    gz = GUN[2]
+    x0, x1, z0, z1, y0, y1 = 11.0, 18.6, gz - 4.6, gz + 4.6, -9.4, 0.7
+
+    def p(x, y, z):
+        return side * x, y, z
+
+    c = 2.0
+    way = [(x0, z0), (x1 - c, z0), (x1, z0 + c), (x1, z1 - c), (x1 - c, z1), (x0, z1)]
+    long = [0.0]
+    for (xa, za), (xb, zb) in zip(way, way[1:]):
+        long.append(long[-1] + math.hypot(xb - xa, zb - za))
+    us = [q / long[-1] for q in long]
+    parts.append(panel("tub", lambda u, v: p(way[us.index(u)][0], y1 - (y1 - y0) * v, way[us.index(u)][1]), us, 4, m["paint"], rng, 0.7, p(13, -4, gz), m["steel"], tone=(0.88, 0.94)))
+    parts.append(sweep("tub_rim", [p(max(x, x0 + 0.2), y1, z) for x, z in way], [(-0.65, -0.5), (0.65, -0.5), (0.65, 0.35), (-0.65, 0.35)], m["iron"], edge=0))
+    parts.append(rivets("tub_bolts", [(p(x1, y, z), (side, 0, 0)) for y in (-1.2, -4.3, -7.6) for z in (z0 + c + 0.8, z1 - c - 0.8)], m["steel"], 0.5, 0.42, 6))
+    # The hood: a roof plate sloping out from under the rolled curtain, two cheeks down to where the gun swings.
+    h0, h1, zz = (8.3, 9.6), (15.4, 7.2), (gz - 4.4, gz + 4.4)
+
+    def brow(u, v):
+        x, y = lerp((*h0, 0), (*h1, 0), min(1.0, v / 0.8))[:2]
+        if v > 0.8:
+            x, y = x + 0.5, y - 1.5
+        return p(x, y, zz[0] + (zz[1] - zz[0]) * u)
+    parts.append(panel("brow", brow, 3, (0, 0.4, 0.8, 1), m["paint"], rng, 0.7, p(9, 0, gz), m["steel"], tone=(0.90, 0.96)))
+    for e, z in ((-1, zz[0] + 0.05), (1, zz[1] - 0.05)):
+        parts.append(slab(f"brow_cheek{e}", [p(x, y, z + d) for d in (0.0, -e * 0.6) for x, y in ((8.6, 9.0), (15.2, 6.7), (15.7, 5.5), (11.0, 4.6), (9.6, 5.2))], m["steel"], 0))
+        parts += [rivets(f"brow_bolts{e}", [(p(x, y, z), (0, 0, e)) for x, y in ((10.3, 6.2), (13.2, 6.3))], m["steel"], 0.5, 0.42, 6)]
+        way = along([p(8.6, 9.75, z - e * 1.2), p(15.3, 7.45, z - e * 1.2)], [(side * 0.33, 0.94, 0)] * 2, (0, 0, 1))
+        parts += [hoop(f"brow_strap{e}", way, m["iron"], closed=False, scale=0.62), rivets(f"brow_rivets{e}", hoop_rivets(way, closed=False, scale=0.62, pitch=2.4), m["iron"])]
+    return parts
+
+
+def drum_shell(m, side, r, thick, zs, arc, mat, tone):
+    """A shell round the outside of a fuel drum: arc its angles from the top down, 0 outward."""
+    x, y, _ = DRUM
+
+    def at(u, v):
+        t = math.radians(arc[0] + (arc[1] - arc[0]) * v)
+        return side * (x + (r + thick) * math.cos(t)), y + (r + thick) * math.sin(t), zs[0] + (zs[1] - zs[0]) * u
+    return panel(f"drum_shell{side}", at, 2, 6, m[mat], rng, thick, (side * x, y, sum(zs) / 2), m["steel"], tone=tone)
+
+
+def scrap(m):
+    """Scrap plates: a few whole sheets under straps where it is hit first: the gallery's sides, the doorways' lower halves (the front
+    ones apart, as a gun may stand there), the fuel."""
+    parts = []
+    for side in (-1, 1):
+        parts += half_door(m, 4, side)
+        a0, a1 = (19.5, 48.0) if side > 0 else (160.5, 132.0)
+        parts.append(panel(f"bow_sheet{side}", lambda u, v, a0=a0, a1=a1: HULL.at(39.0 + 5.1 * v, a0 + (a1 - a0) * u, ON_RIBS + 0.7), 4, 3, m["paint"], rng, 0.7, (0, -2, 38), m["steel"],
+                           tone=(0.86, 0.93)))
+        parts += band(f"bow_strap{side}", m, [(z, (a0 + a1) / 2, h) for z, h in over(HOOPS[0], BOW_HOOP, ON_RIBS + 0.7)], pitch=2.2)
+        zs, r = (DRUM[2] - 4.6, DRUM[2] + 4.6), 4.2
+        parts.append(drum_shell(m, side, 3.5, 0.7, zs, (48, -72), "paint", (0.84, 0.90)))
+        for k, z in enumerate((DRUM[2] - 2.9, DRUM[2] + 2.9)):
+            ts = [(78, 3.2)] + [(a, r) for a in (48, 24, 0, -24, -48, -72)] + [(-100, 3.2)]
+            pts = [(side * (DRUM[0] + q * math.cos(math.radians(a))), DRUM[1] + q * math.sin(math.radians(a)), z) for a, q in ts]
+            ns = [(side * math.cos(math.radians(a)), math.sin(math.radians(a)), 0) for a, _ in ts]
+            way = along(pts, ns, (0, 0, 1))
+            parts += [hoop(f"shell_strap{side}{k}", way, m["iron"], closed=False, scale=0.62), rivets(f"shell_rivets{side}{k}", hoop_rivets(way, closed=False, scale=0.62), m["iron"])]
+    return parts
+
+
+# The barrel's closed bays that get a second skin on their sides, and how far down and up it goes.
+BAYS, BAY_YS = (0, 2, 5), (-3.4, 6.5)
+
+
+def armour_plates(m):
+    """Armor plates: doors in the doorways, shutters propped over the gallery, a second skin bolted on between the hoops."""
+    parts = []
+    for side in (-1, 1):
+        parts += door(m, 4, side)
+        for i in BAYS:
+            zs = (HOOPS[i + 1] + 1.9, HOOPS[i] - 1.9)
+            parts += [leaf(f"skin{i}{side}", m, zs, BAY_YS, side, 0.15, 0.85), leaf_bolts(f"skin_bolts{i}{side}", m, zs, BAY_YS, side, 1.0)]
+    return parts + shutters(m)
+
+
+def heavy(m):
+    """Heavy plating: everything closed. Slabs that stand over the hoops' backs, slits for windows, a shell on the bow, belts round the rings, a cap on
+    the hood and boxes round the fuel."""
     parts = []
     add = parts.append
-    ak.panel(add, m, tier, "nose", [(x, y, NOSE) for x, y in ring(5.0, -7.4, -3.8, 1.3)], "+z")
-    if tier == "scrap":
-        ak.panel(add, m, tier, "windshield", windshield(0.2, 0.48, -11.4, 11.4), (0, 0.545, 0.839))
-    else:
-        for side in (-1, 1):
-            x0, x1 = sorted((side * 0.45, side * 11.6))
-            slit = (windshield(0.62, 0.62, side * 6.0, side * 6.0)[0], 4.0)
-            ak.panel(add, m, tier, f"windshield{side}", windshield(0.2, 0.93, x0, x1), (0, 0.545, 0.839), slit=slit)
-    for side in (1,) if tier == "scrap" else (-1, 1):
-        out = "+x" if side > 0 else "-x"
-        # The front door's lower half, the rail along its top left showing.
-        ak.panel(add, m, tier, f"door{side}", ak.rect("x", side * 12.22, (-9.0, 11.0), (-2.7, 21.9)), out)
-        if tier == "scrap":
-            continue
-        # The nose's cheek, canted in as the nose narrows.
-        cheek = [(side * (12.0 - (z - 22.6) * 0.3673), y, z) for z, y in ((23.2, -7.4), (23.2, -3.4), (27.2, -4.4), (27.2, -6.7))]
-        ak.panel(add, m, tier, f"cheek{side}", cheek, out)
-    # The engine's sides on the fuselage's back, outside the exhausts, their feet let into the skin.
-    for side in (-1,) if tier == "scrap" else (-1, 1):
-        x = side * 6.2
-        ak.panel(add, m, tier, f"engine{side}", [(x, 8.1, -22.0), (x, 8.5, -11.0), (x, 13.6, -11.0), (x, 13.6, -22.0)],
-                 "+x" if side > 0 else "-x")
-    if tier == "scrap":
-        return parts
-    ak.grille(add, m, tier, "cooler", ak.rect("z", -29.65, (-3.2, 8.6), (3.2, 12.2)), "-z", 3)
-    # The belly, either side of the skids' front cross tube.
-    for i, (z0, z1) in enumerate(((-10.0, 9.0), (11.0, 22.0))):
-        ak.panel(add, m, tier, f"belly{i}", ak.rect("y", BELLY, (-HALF + 0.8, z0), (HALF - 0.8, z1)), "-y")
-    if tier != "heavy":
-        return parts
     for side in (-1, 1):
-        x, out = side * 12.2, "+x" if side > 0 else "-x"
-        # Over the front door's open window, on the post, the door's rail and the windshield's post.
-        ak.panel(add, m, tier, f"window{side}", [(x, -2.55, 11.0), (x, -2.55, 22.0), (x, 6.8, 17.3), (x, 6.8, 11.0)], out,
-                 slit=((x, 4.6, 13.6), 3.4), seams=12.0)
-        # The open side's back panel and its bare window frame, above the fuel cans.
-        ak.panel(add, m, tier, f"quarter{side}", ak.rect("x", x, (-2.7, -11.8), (6.9, -6.6)), out)
-        # The fuselage's flank behind the cabin, drawn in toward the boom.
-        flank = [(side * (12.0 + (z + 13.0) * 3.4 / 9.0), y, z) for z, y in ((-13.6, -7.2), (-13.6, 6.6), (-20.6, 6.3), (-20.6, -5.1))]
-        ak.panel(add, m, tier, f"flank{side}", flank, out)
+        parts += door(m, 4, side, True)
+        for i in (*BAYS, 3):
+            zs, ys = (HOOPS[i + 1] + 0.95, HOOPS[i] - 0.95), (BAY_YS[0], 4.0 if i == 3 else BAY_YS[1])
+            parts += [leaf(f"slab{i}{side}", m, zs, ys, side, 0.65, 1.3), leaf_bolts(f"slab_bolts{i}{side}", m, zs, ys, side, 1.95, 1.3)]
+        # The belts, all round but where the barrel is.
+        for k in range(6):
+            a0 = -135 + 45 * k
+
+            def belt(u, v, a0=a0):
+                c = 1.4 * max(0.0, 1 - min(v, 1 - v) * 5)
+                return rp(side, 20.3 - 0.25 * max(0.0, 1 - min(v, 1 - v) * 5), 12.2 - 6.6 * v, a0 + 0.8 + c * 3 + (43.4 - c * 6) * u)
+            add(panel(f"belt{side}{k}", belt, 4, (0, 0.2, 0.8, 1), m["paint"], rng, 0.95, (side * RING_X, 9, RING_Z), m["steel"], tone=(0.86, 0.93)))
+            spots = [(a0 + 45 * t, y) for t in (0.13, 0.5, 0.87) for y in (10.5, 7.3)]
+            add(rivets(f"belt_bolts{side}{k}", [(rp(side, 20.3, y, a), rn(side, a)) for a, y in spots], m["steel"], 0.5, 0.42, 6))
+        zs = (DRUM[2] - 5.8, DRUM[2] + 5.8)
+        add(drum_shell(m, side, 3.55, 1.1, zs, (54, -90), "paint", (0.84, 0.90)))
+        for z in (zs[0] + 0.6, zs[1] - 0.6):
+            way = [(side * (DRUM[0] + 4.1 * math.cos(math.radians(a))), DRUM[1] + 4.1 * math.sin(math.radians(a)), z) for a in range(54, -91, -24)]
+            way += [(side * (DRUM[0] - 1.0), DRUM[1] - 3.9, z), (side * (DRUM[0] - 0.6), DRUM[1] + 3.0, z)]
+            add(slab(f"drum_cheek{side}{z}", [(x, y, z + e) for x, y, z in way for e in (-0.35, 0.35)], m["steel"], 0))
+    parts += shutters(m, True)
+    # The bow: slabs under the gallery, a shell over the dome round the lamp's collar, two bars before the lamp.
+    for k, (a0, a1) in enumerate(((166, 230), (238, 302), (310, 374))):
+        add(panel(f"chin{k}", lambda u, v, a0=a0, a1=a1: HULL.at(39.9 + 3.3 * v, a0 + (a1 - a0) * u, 1.6), 6, 2, m["paint"], rng, 1.0, (0, -2, 38), m["steel"], tone=(0.84, 0.90)))
+    rows = [[HULL.at(z, 360 * i / 32, 1.2) for i in range(32)] for z in (46.7, 47.6, 48.5, 49.3)]
+    add(painted(fk.lined(fk.grid("bow_shell", rows, m["paint"], 0.9, closed=True, outward=(0, -3.5, 40)), m["steel"], m["steel"]), (0.88, 0.92)))
+    add(rivets("bow_shell_bolts", [(HULL.at(47.7, a, 1.2), HULL.normal(47.7, a)) for a in range(15, 375, 30)], m["steel"], 0.5, 0.42, 6))
+    c, way = V(SNOUT), V(SNOUT_WAY).normalized()
+    for y in (-1.5, 1.5):
+        add(bar(f"lamp_bar{y}", tuple(c + way * 1.95 + V((-4.4, y, 0))), tuple(c + way * 1.95 + V((4.4, y, 0))), 0.55, 0.6, m["iron"], edge=0))
+    # The roof: between the shoulders ahead and behind, between the rolled curtains over the front doorways.
+    for i in (0, 1, 5):
+        z0, z1 = HOOPS[i + 1] + 1.8, HOOPS[i] - 1.8
+
+        def top(u, v, i=i, z0=z0, z1=z1):
+            z = z0 + (z1 - z0) * u
+            a = 72 if i == 1 else angle(HULL, z, shoulder(z) + 0.9, 1)
+            return HULL.at(z, a + (180 - 2 * a) * v, 1.15)
+        add(panel(f"roof_slab{i}", top, 2, 6, m["paint"], rng, 0.8, (0, 0, (z0 + z1) / 2), m["steel"], tone=(0.90, 0.96)))
+        add(rivets(f"roof_bolts{i}", [(top(u, v), HULL.normal(z0 + (z1 - z0) * u, 90)) for u in (0.14, 0.86) for v in (0.1, 0.5, 0.9)], m["steel"], 0.5, 0.42, 6))
+    # The hood: a cap over each of its plates, three bars before its mouth.
+    for i, (z0, z1, a) in enumerate(((3.8, 8.7, 14), (-8.2, 0.2, 62), (-16.8, -11.8, 14))):
+        add(panel(f"cap{i}", lambda u, v, z0=z0, z1=z1, a=a: HOOD.at(z0 + (z1 - z0) * u, a + (180 - 2 * a) * v, 1.05), 2, 10 if a < 60 else 5, m["paint"], rng, 0.8, (0, 12, (z0 + z1) / 2), m["steel"],
+                  tone=(0.90, 0.96)))
+        add(rivets(f"cap_bolts{i}", [(HOOD.at(z0 + (z1 - z0) * u, b, 1.05), HOOD.normal(z0 + (z1 - z0) * u, b)) for u in (0.18, 0.82) for b in ((30, 62, 118, 150) if a < 60 else (75, 105))],
+                   m["steel"], 0.5, 0.42, 6))
+    for x, y in ((-3.1, 18.0), (0.0, 18.7), (3.1, 18.0)):
+        add(girder(f"mouth_bar{x}", [((x, 9.8, 11.2), 1.3, 1.0), ((x, y, 11.0), 1.3, 1.0)], (1, 0, 0), (0, 0, 1), m["iron"], 0.25))
     return parts
 
 
 # --- the rotors ---------------------------------------------------------------------------------------------------------------------------
 
-def turn(p, a):
-    """Game point p turned by a about +y (a point on +z goes toward +x)."""
-    x, y, z = p
-    return (x * math.cos(a) + z * math.sin(a), y, -x * math.sin(a) + z * math.cos(a))
+def build_rotor(m, turn, reach):
+    """A rotor about its hub: five broad blades on a boss. turn 1 is the left one, which goes from ahead (+z) towards the left (+x); -1 its mirror
+    image. A blade's thick rounded edge goes ahead and stands higher, the thin one trails."""
+    parts = [revolve("boss", (0, -1.7, 0), (0, 1, 0), [(0, 1.4), (0.3, 2.6), (2.4, 2.9), (3.1, 2.3), (3.6, 1.6)], m["iron"], 14)]
+    section = ((0.40, -0.30), (0.46, 0.02), (0.38, 0.34), (0.08, 0.40), (-0.54, 0.08), (-0.54, -0.06), (0.10, -0.26))
+    for i in range(5):
+        a = math.tau * i / 5
+        rows = [[] for _ in section]
+        for r, chord, pitch in ((2.2, 3.0, 36), (4.6, 5.2, 30), (reach * 0.72, 6.4, 22), (reach, 5.6, 17)):
+            p = math.radians(pitch)
+            for row, (c, t) in zip(rows, section):
+                c, t = c * chord, t * (1.35 - 0.5 * r / reach)
+                ahead, y = c * math.cos(p) - t * math.sin(p), c * math.sin(p) + t * math.cos(p)
+                row.append((r * math.cos(a) + turn * ahead * math.sin(a), y, r * math.sin(a) - turn * ahead * math.cos(a)))
+        rows.append(rows[0])
+        parts.append(shade(fk._ring_solid(f"blade{i}", rows, m["steel"], False, 0), rng.uniform(0.92, 1.05)))
+    return parts
 
 
-def build_rotor(m, radius, chord):
-    """The main rotor about its hub, turning about +y: two broad plank blades (of two sheets, each patched somewhere else) rising CONE
-    toward their tips, their roots in grips on a yoke, and across them over the hub the stabiliser bar with a weight at each end."""
-    parts = [box("yoke", (-1.3, -0.6, -3.4), (1.3, 0.6, 3.4), m["dark"], 0.2),
-             cylinder("hub_nut", (0, 0.9, 0), 0.9, 0.7, m["steel"], axis="y", segments=8, bevel=0.0),
-             cylinder("bar_post", (0, 1.8, 0), 0.35, 1.4, m["steel"], axis="y", segments=8, bevel=0.0),
-             pipe("bar", [(-13.0, 2.4, 0.0), (13.0, 2.4, 0.0)], 0.24, m["steel"]),
-             box("bar_block", (-0.9, 2.0, -0.6), (0.9, 2.8, 0.6), m["rust"], 0.1)]
+def standing(p):
+    """Where water stands on the paint (0 to 1): over the rails under the plates, on the roof along the hood's foot, on the rings' lower hoops."""
+    x, y, z = abs(p[0]), p[1], p[2]
+    if x > 11.5 and z > -36:
+        return max(0.0, 1 - (y - RING_FOOT - 2.6) / 1.6)
+    foot = max(0.0, 1 - abs(x - 7.6) / 2.2) if y > 7 and -20 < z < 11 and x > 5 else 0.0
+    rail = max(0.0, 1 - abs(y - sill(z) - 0.6) / 2.4) if -44 < z < 45 else 0.0
+    return max(foot, rail)
+
+
+# --- the whole ----------------------------------------------------------------------------------------------------------------------------
+
+def build_body(m):
+    parts = []
     add = parts.append
+    barrel(m, add)
+    bow(m, add)
     for side in (-1, 1):
-        add(cylinder(f"bar_weight{side}", (side * 12.6, 2.4, 0), 0.8, 2.6, m["dark"], axis="x", segments=10, bevel=0.15))
-    rise = math.tan(CONE)
-    sheets = ("blade", "blade_odd")
-    patches = ((0.4, 0.5, "rust"), (0.62, 0.7, "patch"))
-    for i in range(2):
-        a = math.pi * i
-
-        def at(r, c, dy, a=a):
-            return turn((c, r * rise + dy, r), a)
-
-        def plank(name, r0, r1, c0, c1, t, mat, proud=0.0):
-            # Thick at the leading edge (-c), thin at the trailing one; proud: how far a sheet over the blade stands off its faces.
-            pts = [at(r, s * c, e * (proud + (t / 2 if s < 0 else t / 5))) for r, c in ((r0, c0 / 2), (r1, c1 / 2)) for s in (-1, 1) for e in (-1, 1)]
-            add(hull(name, pts, m[mat], 0.0))
-
-        add(pipe(f"arm{i}", [at(2.0, 0, 0), at(8.5, 0, 0)], 0.45, m["steel"]))
-        plank(f"blade{i}", 5.5, radius, chord, chord * 0.92, 0.5, sheets[i])
-        plank(f"grip{i}", 4.6, 9.5, chord * 0.75, chord * 0.75, 0.8, "dark")
-        t0, t1, mat = patches[i]
-        plank(f"blade_patch{i}", radius * t0, radius * t1, chord + 0.16, chord + 0.16, 0.5, mat, 0.06)
-        plank(f"tip{i}", radius - 2.6, radius + 0.08, chord * 0.93 + 0.16, chord * 0.92 + 0.16, 0.5, "rust" if i else "steel", 0.06)
-        add(pipe(f"drag_stay{i}", [turn((1.2, 0.2, -1.0), a), at(radius * 0.16, chord * 0.42, 0.1)], 0.1, m["dark"], 0))
-        add(pipe(f"bar_link{i}", [turn((7.0, 2.3, 0.0), a), at(7.5, chord * 0.3, 0.4)], 0.08, m["steel"], 0))
+        ring(m, add, side)
+    beam(m, add)
+    hood(m, add)
+    crew(m, add)
+    drums(m, add)
+    feet(m, add)
+    tail(m, add)
     return parts
-
-
-def build_tail_rotor(m):
-    """The tail rotor about its hub, turning about x: two blades in the y-z plane."""
-    parts = [cylinder("hub", (0, 0, 0), 0.8, 0.9, m["dark"], axis="x", segments=10, bevel=0.0),
-             cylinder("nut", (0.5, 0, 0), 0.35, 0.3, m["steel"], axis="x", segments=6, bevel=0.0)]
-    for i, (s, mat) in enumerate(((1, "blade"), (-1, "blade_odd"))):
-        parts.append(pipe(f"arm{i}", [(0, 0, 0), (0, s * 3.0, 0)], 0.26, m["steel"]))
-        pts = [(e * (0.14 if c * s < 0 else 0.05), s * r, c * w) for r, w in ((2.2, 1.1), (TAIL_RADIUS, 0.95)) for c in (-1, 1) for e in (-1, 1)]
-        parts.append(hull(f"blade{i}", pts, m[mat], 0.0))
-        pts = [(e * 0.18, s * r, c * 1.0) for r in (TAIL_RADIUS - 1.6, TAIL_RADIUS + 0.06) for c in (-1, 1) for e in (-1, 1)]
-        parts.append(hull(f"tip{i}", pts, m["rust"], 0.0))
-    return parts
-
-
-# --- checks -------------------------------------------------------------------------------------------------------------------------------
-
-def samples(ob):
-    """Game points over ob's surface (before it is joined): its vertices and points along its edges."""
-    dg = bpy.context.evaluated_depsgraph_get()
-    ev = ob.evaluated_get(dg)
-    me = ev.to_mesh()
-    mw = ob.matrix_world
-    vs = [mw @ v.co for v in me.vertices]
-    out = [(-v.x, v.z, v.y) for v in vs]
-    for e in me.edges:
-        a, b = vs[e.vertices[0]], vs[e.vertices[1]]
-        n = min(40, int((a - b).length / 0.4))
-        for i in range(1, n):
-            v = a.lerp(b, i / n)
-            out.append((-v.x, v.z, v.y))
-    ev.to_mesh_clear()
-    return out
-
-
-def seat_spaces():
-    """Each seated character's space (lo, hi): its trunk and head over the cushion, its legs ahead."""
-    gunners = [(s * GUNNER_X, FLOOR, GUNNER_Z) for s in (-1, 1)]
-    return [((x - 2.0, y + 4.6, z - 0.4), (x + 2.0, y + 14.4, z + 8.4)) for x, y, z in (*FRONT_SEATS, *BENCH_SEATS, *gunners)]
-
-
-def check(parts, what):
-    """Names what stands where it must not: in a seated character's space, in the main rotor's disc, in the tail rotor's, under the
-    ground."""
-    bpy.context.view_layer.update()
-    spaces = seat_spaces()
-    e = 0.05
-    bad = {}
-    for ob in parts:
-        for (x, y, z) in samples(ob):
-            if not ob.name.startswith(SEAT_PARTS):
-                for (x0, y0, z0), (x1, y1, z1) in spaces:
-                    if x0 + e < x < x1 - e and y0 + e < y < y1 - e and z0 + e < z < z1 - e:
-                        bad.setdefault((ob.name, "seat's space"), (x, y, z))
-            if y > ROTOR_HUB[1] - 1.6 and z > -80 and not ob.name.startswith("mast"):
-                bad.setdefault((ob.name, "rotor's disc"), (x, y, z))
-            if y > ROTOR_HUB[1] - 0.7 and z > -80:
-                bad.setdefault((ob.name, "over the mast's top"), (x, y, z))
-            if abs(x - TAIL_HUB[0]) < 0.6 and math.hypot(y - TAIL_HUB[1], z - TAIL_HUB[2]) < TAIL_RADIUS + 0.4 and ob.name != "tail_stub":
-                bad.setdefault((ob.name, "tail rotor's disc"), (x, y, z))
-            if y < GROUND_Y - 0.02:
-                bad.setdefault((ob.name, "ground"), (x, y, z))
-    for (name, where), p in sorted(bad.items()):
-        print(f"CHECK {what}: {name} in the {where} at ({p[0]:.2f}, {p[1]:.2f}, {p[2]:.2f})")
-    print(f"CHECK {what}: {len(bad)} problems")
 
 
 def triangles(ob):
     return sum(len(p.vertices) - 2 for p in ob.data.polygons)
 
 
-def grime(p):
-    """The dirt on the Firefly (a vertex colour factor, 1 clean): darker toward the ground, soot round the engine and back along the
-    boom's top from the exhausts."""
-    low = 0.76 + 0.24 * max(0.0, min(1.0, (p[1] + 14) / 10))
-    d = math.sqrt(p[0] ** 2 + (p[1] - 10) ** 2 + (min(max(p[2], -44.0), -14.0) - p[2]) ** 2 * 0.3)
-    return low * (0.8 + 0.2 * max(0.0, min(1.0, (d - 3) / 6)))
-
-
-# --- preview ------------------------------------------------------------------------------------------------------------------------------
-
-def show_tints(materials):
-    """For the preview only: each material's colour times its tint (the game multiplies it in through the vertex colours)."""
-    for mat in materials.values():
-        nodes, links = mat.node_tree.nodes, mat.node_tree.links
-        bsdf = nodes.get("Principled BSDF")
-        image = next((n for n in nodes if n.type == "TEX_IMAGE"), None)
-        mix = nodes.new("ShaderNodeMix")
-        mix.data_type, mix.blend_type = "RGBA", "MULTIPLY"
-        mix.inputs["Factor"].default_value = 1.0
-        mix.inputs["B"].default_value = (*mat["tint"], 1.0)
-        if image:
-            links.new(image.outputs["Color"], mix.inputs["A"])
-        else:
-            mix.inputs["A"].default_value = (0.6, 0.6, 0.6, 1.0)
-        links.new(mix.outputs["Result"], bsdf.inputs["Base Color"])
-
-
-def placed(ob, at):
-    c = ob.copy()
-    c.data = ob.data
-    c.location = B(at)
-    bpy.context.collection.objects.link(c)
-    return c
-
-
-def dummy(n, at, mat):
-    """A seated figure of boxes for the preview at the game seat place at: hips on the cushion, feet ahead, head about 14 over the feet."""
-    x, y, z = at
-    parts = [box(f"torso{n}", (x - 1.9, y + 4.5, z - 0.6), (x + 1.9, y + 11.3, z + 1.7), mat, 0.4),
-             box(f"head{n}", (x - 1.0, y + 11.7, z - 0.5), (x + 1.0, y + 14.3, z + 1.5), mat, 0.5)]
-    for side in (-1, 1):
-        sx = x + side * 1.1
-        parts.append(hull(f"thigh{n}{side}", [(sx + dx, y + yy, z + zz) for dx in (-0.7, 0.7) for (yy, zz) in ((4.5, 1.0), (6.0, 1.0), (4.3, 5.7), (5.7, 6.1))], mat, 0.2))
-        parts.append(hull(f"shin{n}{side}", [(sx + dx, y + yy, z + zz) for dx in (-0.6, 0.6) for (yy, zz) in ((4.3, 5.1), (5.6, 6.2), (0.0, 6.1), (0.0, 7.3))], mat, 0.2))
-        parts.append(box(f"foot{n}{side}", (sx - 0.6, y, z + 6.1), (sx + 0.6, y + 0.7, z + 8.4), mat, 0.2))
-    return join(f"rider{n}", parts)
-
-
-def render_preview(path, groups):
-    """EEVEE renders, the tints shown: the stock machine from the front and rear three-quarter, the side, the top and the front, the
-    cabin with seated dummies, the engine, the tail, all the attachments with the upgrades (the heavy plating), and each armour tier
-    alone from the front, the rear, the left with riders and under the front."""
-    scene = bpy.context.scene
-    scene.render.engine = "BLENDER_EEVEE"
-    scene.render.resolution_x, scene.render.resolution_y = 1400, 950
-    world = bpy.data.worlds.new("sky")
-    world.use_nodes = True
-    world.node_tree.nodes["Background"].inputs["Color"].default_value = (0.55, 0.6, 0.65, 1)
-    world.node_tree.nodes["Background"].inputs["Strength"].default_value = 1.2
-    scene.world = world
-    sun = bpy.data.objects.new("sun", bpy.data.lights.new("sun", "SUN"))
-    sun.data.energy = 4
-    sun.rotation_euler = (math.radians(40), math.radians(15), math.radians(30))
-    bpy.context.collection.objects.link(sun)
-    bpy.ops.mesh.primitive_plane_add(size=1500, location=B((0, GROUND_Y, 0)))
-    cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam"))
-    bpy.context.collection.objects.link(cam)
-    cam.data.clip_end = 4000
-    scene.camera = cam
-    stock, full, riders = groups["stock"], groups["full"], groups["riders"]
-    tiers = [(tier, groups[tier]) for tier in ("scrap", "plates", "heavy")]
-    views = (
-        ("", (95, 40, 120), (0, 2, -25), 34, stock),
-        ("-rear", (-95, 45, -190), (0, 4, -35), 34, stock),
-        ("-side", (-230, 6, -35), (0, 4, -35), 40, stock),
-        ("-top", (0, 300, -34.99), (0, 0, -35), 40, stock),
-        ("-front", (0, 4, 150), (0, 2, 0), 40, stock),
-        ("-cabin", (-52, 10, 30), (0, -2, 2), 40, stock + riders),
-        ("-cockpit", (10, 9, 56), (0, -2, 14), 40, stock + riders),
-        ("-engine", (40, 34, -52), (0, 9, -18), 40, stock),
-        ("-tail", (60, 30, -135), (0, 12, -92), 40, stock),
-        ("-full", (95, 40, 120), (0, 2, -25), 34, full),
-        ("-full-left", (70, 12, 30), (0, -2, 0), 40, full + riders),
-        ("-full-right", (-70, 12, 12), (0, -2, 0), 40, full + riders),
-        ("-full-under", (-60, -9, 50), (0, -4, 0), 36, full),
-        *[view for tier, shown in tiers for view in (
-            (f"-{tier}", (95, 40, 120), (0, 2, -25), 34, shown),
-            (f"-{tier}-rear", (-80, 40, -110), (0, 4, -15), 36, shown),
-            (f"-{tier}-left", (70, 12, 30), (0, -2, 0), 40, shown + riders),
-            (f"-{tier}-under", (-60, -9, 50), (0, -4, 0), 36, shown),
-        )],
-    )
-    everything = set(stock + full + riders + [ob for _, shown in tiers for ob in shown])
-    for suffix, eye, target, lens, shown in views:
-        for ob in everything:
-            ob.hide_render = ob not in shown
-        cam.data.lens = lens
-        cam.location = B(eye)
-        cam.rotation_euler = (B(target) - cam.location).to_track_quat("-Z", "Y").to_euler()
-        scene.render.filepath = path.replace(".png", suffix + ".png")
-        bpy.ops.render.render(write_still=True)
-
-
 def main():
     reset()
     os.makedirs(OUT_DIR, exist_ok=True)
-    prefix = "MadBeepFirefly"
-    m = {
-        "olive": tiled_material("Olive", "Severe_C_01.dds", 14, rough=0.7, tint=(0.52, 0.56, 0.38)),
-        "paint": tiled_material("Paint", "horange1-cropped.dds", 14, "horange1-cropped_n.dds", rough=0.7, tint=(0.85, 0.75, 0.7)),
-        "salvage": tiled_material("Salvage", "Severe_C_01.dds", 12, rough=0.7, tint=(0.8, 0.8, 0.75)),
-        "rust": tiled_material("Rust", "Corrosion_C_12.dds", 12, "Corrosion_C_12_n.dds", rough=0.8, metal=0.4, tint=(0.52, 0.36, 0.28)),
-        "patch": tiled_material("Patch", "redpaintrust.dds", 12, "redpaintrust_n.dds", rough=0.7, tint=(0.78, 0.5, 0.42)),
-        "steel": tiled_material("Steel", "basicGate.dds", 8, "basicGate_n.dds", rough=0.5, metal=0.6, tint=(0.6, 0.62, 0.62)),
-        "dark": tiled_material("Dark", "basicGate.dds", 6, "basicGate_n.dds", rough=0.55, metal=0.5, tint=(0.36, 0.36, 0.36)),
-        "armour": tiled_material("Armour", "Corrosion_C_12.dds", 14, "Corrosion_C_12_n.dds", rough=0.7, metal=0.5, tint=(0.5, 0.5, 0.48)),
-        "plate": tiled_material("Plate", "Diamondplate2.dds", 6, rough=0.5, metal=0.6, tint=(0.6, 0.6, 0.55)),
-        "blade": tiled_material("Blade", "Severe_C_01.dds", 9, rough=0.65, tint=(0.4, 0.42, 0.36)),
-        "blade_odd": tiled_material("BladeOdd", "Scratch_C_13.dds", 20, "Scratch_C_13_n.dds", rough=0.7, metal=0.3, tint=(0.6, 0.62, 0.6)),
-        "canvas": tiled_material("Canvas", "Tiling_Cloth_diffuse.dds", 8, "Tiling_Cloth_normal.dds", rough=0.9, tint=(0.9, 0.82, 0.68)),
-        "tarp": tiled_material("Tarp", "Tiling_Cloth_diffuse.dds", 10, "Tiling_Cloth_normal.dds", rough=0.9, tint=(0.55, 0.52, 0.4)),
-        "crate": tiled_material("Crate", "ConcretePlates0097_23_M.dds", 12, "ConcretePlates0097_23_M_n.dds", rough=0.8, tint=(0.85, 0.7, 0.5)),
-    }
-    m.update(ak.materials())
-    used = []
+    prefix = "MadBeepFireflyRings"
+    m = look.materials()
+    m["rope"] = tiled_material("Rope", "Tiling_Cloth_diffuse.dds", 6, "Tiling_Cloth_normal.dds", tint=(0.40, 0.40, 0.41))
+    used, made = [], []
 
-    def write(name, parts, file, dirt=None, what=None):
-        if what:
-            check(parts, what)
-        # Tubes round, plate edges sharp: smooth only up to 62 degrees, the normals as they are.
-        ob = join(name, parts, angle=62, weighted=False)
-        bake_vertex_ao(ob)
-        used.extend(export_tiled(ob, prefix, os.path.join(OUT_DIR, file), dirt))
+    def write(name, parts, file, dirt=None, angle=50):
+        ob = join(name, parts, angle=angle)
+        # The body shades what is on it, the other parts don't: the stages of armour, the loads and the guns lie in one another's places.
+        for other in made[1:]:
+            other.hide_render = True
+        bake_vertex_ao(ob, 32)
+        for other in made[1:]:
+            other.hide_render = False
+        made.append(ob)
+        used.extend(look.export(ob, prefix, os.path.join(OUT_DIR, file), dirt))
         print(f"{file}: {triangles(ob)} triangles")
         return ob
 
-    body = write("body", build_body(m), "madbeep_firefly_body.mesh", grime, "body")
-    left = write("turret_left", build_turret(m, 1), "madbeep_firefly_turret_left.mesh", grime, "left turret")
-    right = write("turret_right", build_turret(m, -1), "madbeep_firefly_turret_right.mesh", grime, "right turret")
-    cargo = write("cargo", build_cargo(m), "madbeep_firefly_cargo.mesh", grime, "cargo")
-    armour = {tier: write(f"armour_{tier}", build_armour(m, tier), f"madbeep_firefly_armour_{tier}.mesh", grime, f"{tier} armour")
-              for tier in ak.TIERS}
-    rotor = write("rotor", build_rotor(m, ROTOR_RADIUS, 5.0), "madbeep_firefly_rotor.mesh")
-    rotor_long = write("rotor_long", build_rotor(m, ROTOR_RADIUS_LONG, 5.4), "madbeep_firefly_rotor_long.mesh")
-    tail_rotor = write("tail_rotor", build_tail_rotor(m), "madbeep_firefly_tailrotor.mesh")
-    write_tiled_materials(os.path.join(OUT_DIR, "madbeep_firefly.material"), prefix, used, OUT_DIR)
-
+    parts = build_body(m)
+    if "--count" in sys.argv:
+        count(parts)
+    body = write("body", parts, "madbeep_firefly_body.mesh", look.weather(GROUND_Y, standing))
+    rotors = [write(name, build_rotor(m, turn, reach), f"madbeep_firefly_{name}.mesh") for name, turn, reach in (
+        ("rotor", 1, BLADES), ("rotor_right", -1, BLADES), ("rotor_long", 1, LONG_BLADES), ("rotor_long_right", -1, LONG_BLADES))]
     if PICTURE:
-        picture([body], PICTURE, [placed(tail_rotor, TAIL_HUB), placed(rotor, ROTOR_HUB)])
+        picture([body], PICTURE, [placed(rotor, (side * RING_X, ROTOR_Y, RING_Z)) for rotor, side in zip(rotors, (1, -1))])
+    dirt = look.weather(GROUND_Y)
+    for side, name in ((1, "left"), (-1, "right")):
+        write("turret_" + name, door_gun(m, side), f"madbeep_firefly_turret_{name}.mesh", dirt)
+    for name, (front, back, reach, things) in LOADS.items():
+        write(name, load(m, name, front, back, reach, things) + (hold(m) if name == "cargo_aft" else []), f"madbeep_firefly_{name}.mesh", dirt, 65)
+    # The front doorways' armour is apart: a gunner there has a guard in the place of the stage's own door.
+    for stage, make in (("scrap", scrap), ("plates", armour_plates), ("heavy", heavy)):
+        write("armour_" + stage, make(m), f"madbeep_firefly_armour_{stage}.mesh", dirt)
+        for side, name in ((1, "left"), (-1, "right")):
+            write(f"armour_{stage}_{name}", half_door(m, 1, side) if stage == "scrap" else door(m, 1, side, stage == "heavy"), f"madbeep_firefly_armour_{stage}_{name}.mesh", dirt)
+    for side, name in ((1, "left"), (-1, "right")):
+        write("armour_guard_" + name, guard(m, side), f"madbeep_firefly_armour_guard_{name}.mesh", dirt)
+    write_tiled_materials(os.path.join(OUT_DIR, "madbeep_firefly_rings.material"), prefix, used, OUT_DIR)
 
-    if PREVIEW:
-        show_tints(m)
-        skin = bpy.data.materials.new("dummy")
-        skin.use_nodes = True
-        skin.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.8, 0.55, 0.15, 1)
-        skin["tint"] = (1.0, 1.0, 1.0)
-        seats = [*FRONT_SEATS, *BENCH_SEATS, (GUNNER_X, FLOOR, GUNNER_Z), (-GUNNER_X, FLOOR, GUNNER_Z)]
-        tail = placed(tail_rotor, TAIL_HUB)
-        hub = placed(rotor, ROTOR_HUB)
-        groups = {"stock": [body, tail, hub],
-                  "full": [body, tail, placed(rotor_long, ROTOR_HUB), left, right, cargo, armour["heavy"]],
-                  **{tier: [body, tail, hub, ob] for tier, ob in armour.items()},
-                  "riders": [dummy(i, at, skin) for i, at in enumerate(seats)]}
-        for ob in (rotor, rotor_long, tail_rotor):
-            bpy.data.objects.remove(ob)
-        render_preview(PREVIEW, groups)
+
+def count(parts):
+    """Prints how many triangles each kind of part takes."""
+    dg = bpy.context.evaluated_depsgraph_get()
+    total = {}
+    for ob in parts:
+        me = ob.evaluated_get(dg).to_mesh()
+        key = ob.name.rstrip("0123456789.-_")
+        total[key] = total.get(key, 0) + sum(len(p.vertices) - 2 for p in me.polygons)
+    print("COUNT " + ", ".join(f"{k} {v}" for k, v in sorted(total.items(), key=lambda kv: -kv[1])))
 
 
 main()

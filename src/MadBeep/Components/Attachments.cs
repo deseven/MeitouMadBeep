@@ -18,8 +18,10 @@ static partial class Components
     static readonly string[] OneMountNames = ["Turret mount"];
     static readonly string[] PlatformMountNames = ["Front mount", "Middle mount", "Rear mount"];
     static readonly string[] GunDeckMountNames = ["Right mount", "Left mount"];
+    static readonly string[] DeckMountNames = ["Front mount", "Rear mount"];
     static readonly string[] AftDeckMountNames = ["Stbd mount", "Port mount", "Stern mount"];
     static readonly string[] ForeDeckMountNames = ["Bandstand mount", "Bow mount"];
+    static readonly string[] BandstandMountNames = ["Bandstand mount", "Turret mount"];
 
     /// <summary>
     /// The ammo store a kit with <paramref name="turrets"/> mounts brings (none without): a crate's room (4 by 4) for one, a crate and four
@@ -90,7 +92,7 @@ static partial class Components
         };
 
     /// <summary>
-    /// The litres the Mule's fuel tank carries: what the vessel in the cage holds as modelled (art/build_mule.py: 1.76 by 1.16 m oval, 3.68 m
+    /// The litres the Mule's fuel tank carries: what the vessel holds as modelled (art/mule_bodies.py: 1.76 by 1.16 m oval, 3.68 m
     /// long, 5,865 l outside), less its shell and some 4% left free for the fuel to expand.
     /// </summary>
     const float TankerLitres = 5600;
@@ -103,27 +105,145 @@ static partial class Components
         GunDeck = Kit(Body, "gundeck", "Hog gun deck", 12, 16, 660, 6500, Plating, seats: 3, mounts: GunDeckMountNames);
 
     /// <summary>
-    /// A ship's main deck, 12 by 20 cells.
+    /// For the Dogfish's after deck, 12 by 20 cells.
     /// </summary>
     public static readonly ComponentDefinition
         CrewCabin = Kit(Deck, "cabin", "Dogfish crew cabin", 12, 20, 2500, 8000, Materials, seats: 10, held: true),
         DeckCargo = Kit(Deck, "cargo", "Dogfish deck cargo", 12, 20, 1500, 4000, Chest, storage: new InventoryDefinition(20, 20) { Count = 4 }),
-        TripleGunDeck = Kit(Deck, "guns3", "Dogfish triple gun deck", 12, 20, 1200, 10000, Plating, mounts: AftDeckMountNames, held: true);
+        TripleGunDeck = Kit(Deck, "guns3", "Dogfish triple gun deck", 12, 20, 1200, 10000, Plating, mounts: AftDeckMountNames);
 
     /// <summary>
-    /// A ship's forecastle, 12 by 12 cells.
+    /// For either of the Dogfish's raised decks, 12 by 12 cells.
     /// </summary>
     public static readonly ComponentDefinition
         DeckBenches = Kit(Deck, "benches", "Dogfish deck benches", 12, 12, 150, 1000, Materials, seats: 6),
-        TwinGunDeck = Kit(Deck, "guns2", "Dogfish twin gun deck", 12, 12, 900, 7000, Plating, mounts: ForeDeckMountNames, held: true);
+        TwinGunDeck = Kit(Deck, "guns2", "Dogfish twin gun deck", 12, 12, 900, 7000, Plating, mounts: BandstandMountNames);
 
     /// <summary>
-    /// A helicopter's door gun on its pylon with its plate and ammunition, 6 by 8 cells (one item for either side), and the racks
-    /// of its cargo bay, 8 by 8 cells.
+    /// A helicopter's door gun on its post, with its gunner's seat, foot board and ammunition, 6 by 8 cells (one item for either side), and
+    /// the crates and nets of its cargo bay, 8 by 8 cells.
     /// </summary>
     public static readonly ComponentDefinition
         DoorGun = Kit(Pylon, "gun", "Firefly door gun", 6, 8, 200, 3000, Bars, mounts: OneMountNames),
         LashedCargo = Kit(Hold, "cargo", "Firefly cargo net", 8, 8, 450, 1200, Chest, storage: new InventoryDefinition(15, 15));
+
+    /// <summary>
+    /// A small car's or skiff's bay, 8 by 6 cells, each its vehicle's own.
+    /// </summary>
+    public static readonly ComponentDefinition
+        HaloBench = Kit(Bay, "halo-bench", "Halo bench seat", 8, 6, 40, 400, Materials, seats: 2),
+        HaloTrunk = Kit(Bay, "halo-trunk", "Halo trunk", 8, 6, 40, 500, Chest, storage: new InventoryDefinition(15, 15) { Stacks = false }),
+        HaloTurret = Kit(Bay, "halo-turret", "Halo turret mount", 8, 6, 60, 2500, Bars, mounts: OneMountNames),
+        KnotBench = Kit(Bay, "knot-bench", "Knot bench seat", 8, 6, 40, 400, Materials, seats: 2),
+        KnotTrunk = Kit(Bay, "knot-trunk", "Knot trunk", 8, 6, 40, 500, Chest, storage: new InventoryDefinition(15, 15) { Stacks = false }),
+        KnotTurret = Kit(Bay, "knot-turret", "Knot turret mount", 8, 6, 60, 2500, Bars, mounts: OneMountNames),
+        BladeBench = Kit(Bay, "blade-bench", "Blade bench seat", 8, 6, 40, 500, Materials, seats: 2),
+        BladeTrunk = Kit(Bay, "blade-trunk", "Blade trunk", 8, 6, 40, 600, Chest, storage: new InventoryDefinition(15, 15) { Stacks = false }),
+        BladeTurret = Kit(Bay, "blade-turret", "Blade turret mount", 8, 6, 60, 2500, Bars, mounts: OneMountNames),
+        StriderBench = Kit(Bay, "strider-bench", "Strider bench seat", 8, 6, 30, 400, Materials, seats: 2),
+        StriderNet = Kit(Bay, "strider-net", "Strider cargo net", 8, 6, 40, 500, Chest, storage: new InventoryDefinition(20, 20) { Count = 2 }),
+        ShellBench = Kit(Bay, "shell-bench", "Shell bench seat", 8, 6, 30, 400, Materials, seats: 2),
+        ShellTrunk = Kit(Bay, "shell-trunk", "Shell cargo crates", 8, 6, 30, 500, Chest, storage: new InventoryDefinition(12, 12) { Stacks = false }),
+        ShellTurret = Kit(Bay, "shell-turret", "Shell turret mount", 8, 6, 40, 2500, Bars, mounts: OneMountNames);
+
+    /// <summary>
+    /// A car's bed or a boat's bow, 10 by 8 cells, each its vehicle's own.
+    /// </summary>
+    public static readonly ComponentDefinition
+        DeadheadBenches = Kit(Bay, "deadhead-benches", "Deadhead bench seats", 10, 8, 110, 800, Materials, seats: 4),
+        DeadheadRacks = Kit(Bay, "deadhead-racks", "Deadhead cargo racks", 10, 8, 130, 900, Bars, storage: new InventoryDefinition(20, 20)),
+        DeadheadGunTub = Kit(Bay, "deadhead-guntub", "Deadhead gun pedestal", 10, 8, 130, 3000, Plating, mounts: OneMountNames, roomy: true),
+        NodderBenches = Kit(Bay, "nodder-benches", "Nodder bench seats", 10, 8, 90, 800, Materials, seats: 4),
+        NodderRacks = Kit(Bay, "nodder-racks", "Nodder cargo racks", 10, 8, 110, 900, Bars, storage: new InventoryDefinition(20, 20)),
+        NodderGunTub = Kit(Bay, "nodder-guntub", "Nodder gun pedestal", 10, 8, 120, 3000, Plating, mounts: OneMountNames, roomy: true),
+        BardBenches = Kit(Bay, "bard-benches", "Bard bench seats", 10, 8, 90, 900, Materials, seats: 4),
+        BardRacks = Kit(Bay, "bard-racks", "Bard cargo racks", 10, 8, 110, 1000, Bars, storage: new InventoryDefinition(20, 20)),
+        BardGunTub = Kit(Bay, "bard-guntub", "Bard gun pedestal", 10, 8, 110, 3200, Plating, mounts: OneMountNames, roomy: true),
+        DocBenches = Kit(Bay, "doc-benches", "Doc bench seats", 10, 8, 80, 800, Materials, seats: 4),
+        DocCrates = Kit(Bay, "doc-crates", "Doc cargo crates", 10, 8, 90, 900, Chest, storage: new InventoryDefinition(20, 20)),
+        DocGunTub = Kit(Bay, "doc-guntub", "Doc gun pedestal", 10, 8, 90, 3000, Plating, mounts: OneMountNames, roomy: true),
+        HeronBenches = Kit(Bay, "heron-benches", "Heron thwarts", 10, 8, 80, 800, Materials, seats: 4),
+        HeronRacks = Kit(Bay, "heron-racks", "Heron cargo net", 10, 8, 100, 900, Bars, storage: new InventoryDefinition(20, 20)),
+        HeronGunTub = Kit(Bay, "heron-guntub", "Heron gun pedestal", 10, 8, 90, 3000, Plating, mounts: OneMountNames, roomy: true),
+        CrabBenches = Kit(Bay, "crab-benches", "Crab bench seats", 10, 8, 160, 1200, Materials, seats: 4),
+        CrabRacks = Kit(Bay, "crab-racks", "Crab cargo racks", 10, 8, 120, 1000, Bars, storage: new InventoryDefinition(20, 20)),
+        CrabGunTub = Kit(Bay, "crab-guntub", "Crab bow gun tub", 10, 8, 220, 4000, Plating, mounts: OneMountNames, held: true, roomy: true),
+        TarBenches = Kit(Bay, "tar-benches", "Tar thwarts", 10, 8, 70, 700, Materials, seats: 4),
+        TarRacks = Kit(Bay, "tar-racks", "Tar cargo net", 10, 8, 100, 900, Bars, storage: new InventoryDefinition(20, 20));
+
+    /// <summary>
+    /// The Crab's roof, 8 by 6 cells, and the Biter's bed, 12 by 10, each its vehicle's own.
+    /// </summary>
+    public static readonly ComponentDefinition
+        CrabRoofTub = Kit(Bay, "crab-rooftub", "Crab roof gun tub", 8, 6, 180, 3500, Plating, mounts: OneMountNames, held: true),
+        CrabRoofRack = Kit(Bay, "crab-roofrack", "Crab roof rack", 8, 6, 50, 500, Bars, storage: new InventoryDefinition(12, 12)),
+        BiterBenches = Kit(Bay, "biter-benches", "Biter bench seats", 12, 10, 200, 1500, Materials, seats: 6),
+        BiterRacks = Kit(Bay, "biter-racks", "Biter cargo racks", 12, 10, 260, 1600, Bars, storage: new InventoryDefinition(20, 20) { Count = 2 }),
+        BiterGunDeck = Kit(Bay, "biter-gundeck", "Biter gun deck", 12, 10, 420, 6000, Plating, mounts: GunDeckMountNames, held: true);
+
+    /// <summary>
+    /// The Scabbard's sidecars, 8 by 6 cells, one item for either side, each its vehicle's own.
+    /// </summary>
+    public static readonly ComponentDefinition
+        ScabbardSidecar = Kit(Sidecar, "scabbard-tub", "Scabbard sidecar", 8, 6, 110, 1400, Materials, seats: 1),
+        ScabbardGunSidecar = Kit(Sidecar, "scabbard-gun", "Scabbard gun sidecar", 8, 6, 220, 3800, Plating, mounts: OneMountNames),
+        ScabbardCargoSidecar = Kit(Sidecar, "scabbard-cargo", "Scabbard cargo sidecar", 8, 6, 120, 1500, Chest, storage: new InventoryDefinition(10, 10));
+
+    /// <summary>
+    /// The other trucks' bodies, 12 by 20 cells, each its vehicle's own.
+    /// </summary>
+    public static readonly ComponentDefinition
+        BrickBed = Kit(Body, "brick-bed", "Brick covered bed", 12, 20, 1500, 3500, Materials, storage: new InventoryDefinition(20, 20) { Count = 4 }),
+        BrickBox = Kit(Body, "brick-box", "Brick passenger box", 12, 20, 1800, 5000, Materials, seats: 8, held: true),
+        BrickGuns = Kit(Body, "brick-guns", "Brick gun platform", 12, 20, 2400, 9500, Plating, mounts: PlatformMountNames, held: true),
+        LorisBed = Kit(Body, "loris-bed", "Loris cargo deck", 12, 20, 900, 3000, Materials, storage: new InventoryDefinition(20, 20) { Count = 4 }),
+        LorisBenches = Kit(Body, "loris-benches", "Loris bench seats", 12, 20, 500, 2000, Materials, seats: 8),
+        LorisGuns = Kit(Body, "loris-guns", "Loris gun platform", 12, 20, 1300, 7000, Plating, mounts: DeckMountNames, roomy: true),
+        LorisTanker = Kit(Body, "loris-tanker", "Loris fuel tank", 12, 20, 460, 3500, "madbeep_loris_tanker_item.mesh") with { FuelCargo = LorisTankerLitres, FuelShared = true, FuelGives = true },
+        OxCover = Kit(Body, "ox-cover", "Ox covered bed", 12, 20, 700, 2600, Materials, storage: new InventoryDefinition(20, 20) { Count = 4 }),
+        OxBenches = Kit(Body, "ox-benches", "Ox bench seats", 12, 20, 400, 1800, Materials, seats: 8),
+        OxGuns = Kit(Body, "ox-guns", "Ox gun platform", 12, 20, 1600, 8000, Plating, mounts: DeckMountNames, held: true);
+
+    /// <summary>
+    /// The other heavy vehicles' bodies, 12 by 16 cells, each its vehicle's own.
+    /// </summary>
+    public static readonly ComponentDefinition
+        PangolinTroopCabin = Kit(Body, "pangolin-troops", "Pangolin troop cabin", 12, 16, 1100, 4000, Materials, seats: 6, held: true),
+        PangolinGunDeck = Kit(Body, "pangolin-guns", "Pangolin gun deck", 12, 16, 1300, 9000, Plating, mounts: ["Right mount", "Left mount", "Rear mount"], held: true),
+        BearHold = Kit(Body, "bear-hold", "Bear cargo hold", 12, 16, 700, 3000, Chest, storage: new InventoryDefinition(20, 20) { Count = 3 }),
+        BearTroopCabin = Kit(Body, "bear-troops", "Bear troop cabin", 12, 16, 1200, 4500, Materials, seats: 8, held: true),
+        BearGunDeck = Kit(Body, "bear-guns", "Bear gun deck", 12, 16, 1000, 7500, Plating, mounts: DeckMountNames, held: true),
+        FurnaceRacks = Kit(Body, "furnace-racks", "Furnace cargo racks", 12, 16, 500, 2500, Bars, storage: new InventoryDefinition(20, 20) { Count = 2 }),
+        FurnaceBenches = Kit(Body, "furnace-benches", "Furnace bench seats", 12, 16, 400, 2000, Materials, seats: 6),
+        FurnaceGunDeck = Kit(Body, "furnace-guns", "Furnace gun deck", 12, 16, 900, 7000, Plating, mounts: GunDeckMountNames, held: true);
+
+    /// <summary>
+    /// The Crayfish's main deck, 12 by 20 cells, and its forecastle, 12 by 12, each its vehicle's own.
+    /// </summary>
+    public static readonly ComponentDefinition
+        CrayfishCrewCabin = Kit(Deck, "crayfish-cabin", "Crayfish crew cabin", 12, 20, 3500, 9000, Materials, seats: 10, held: true),
+        CrayfishDeckCargo = Kit(Deck, "crayfish-cargo", "Crayfish deck cargo", 12, 20, 1800, 4500, Chest, storage: new InventoryDefinition(20, 20) { Count = 4 }),
+        CrayfishTripleGunDeck = Kit(Deck, "crayfish-guns3", "Crayfish triple gun deck", 12, 20, 2000, 12000, Plating, mounts: AftDeckMountNames, held: true),
+        CrayfishDeckBenches = Kit(Deck, "crayfish-benches", "Crayfish deck benches", 12, 12, 200, 1200, Materials, seats: 6),
+        CrayfishTwinGunDeck = Kit(Deck, "crayfish-guns2", "Crayfish twin gun deck", 12, 12, 1400, 8000, Plating, mounts: ForeDeckMountNames, held: true);
+
+    /// <summary>
+    /// The other helicopters' door guns, 6 by 8 cells (one item for either side), and cargo bays, 8 by 8, each its vehicle's own.
+    /// </summary>
+    public static readonly ComponentDefinition
+        SkullDoorGun = Kit(Pylon, "skull-gun", "Skull door gun", 6, 8, 200, 3000, Bars, mounts: OneMountNames),
+        SkullCargoNet = Kit(Hold, "skull-cargo", "Skull cargo net", 8, 8, 450, 1200, Chest, storage: new InventoryDefinition(15, 15)),
+        ShrimpDoorGun = Kit(Pylon, "shrimp-gun", "Shrimp door gun", 6, 8, 240, 3500, Bars, mounts: OneMountNames),
+        ShrimpCargoNet = Kit(Hold, "shrimp-cargo", "Shrimp cargo net", 8, 8, 450, 1200, Chest, storage: new InventoryDefinition(15, 15)),
+        DerrickDoorGun = Kit(Pylon, "derrick-gun", "Derrick door gun", 6, 8, 200, 3000, Bars, mounts: OneMountNames),
+        DerrickCargoNet = Kit(Hold, "derrick-cargo", "Derrick cargo net", 8, 8, 450, 1200, Chest, storage: new InventoryDefinition(15, 15)),
+        BeamDoorGun = Kit(Pylon, "beam-gun", "Beam side gun", 6, 8, 220, 3200, Bars, mounts: OneMountNames),
+        BeamCargoNet = Kit(Hold, "beam-cargo", "Beam cargo net", 8, 8, 600, 1600, Chest, storage: new InventoryDefinition(20, 20));
+
+    /// <summary>
+    /// The litres the Loris' fuel tank carries: about what its vessel holds as modelled (art/loris_fittings.py), less some 4% left free.
+    /// </summary>
+    const float LorisTankerLitres = 4500;
 
     /// <summary>
     /// What hangs on a walker's shoulder or back, 10 by 10 cells: a cargo box, or on a shoulder a weapon arm (<see cref="Mwp1Arm"/>).
@@ -195,6 +315,31 @@ static partial class Components
         PassengerSidecar, GunSidecar, CargoSidecar, PassengerSeat, CargoBox,
         CoveredBed, PassengerBox, GunPlatform, MuleTanker, TroopCabin, GunDeck, CrewCabin, DeckCargo, TripleGunDeck, DeckBenches, TwinGunDeck, DoorGun,
         LashedCargo, Mwp1CargoPod, Mwp1Arm,
+        HaloBench, HaloTrunk, HaloTurret,
+        KnotBench, KnotTrunk, KnotTurret,
+        DeadheadBenches, DeadheadRacks, DeadheadGunTub,
+        NodderBenches, NodderRacks, NodderGunTub,
+        BiterBenches, BiterRacks, BiterGunDeck,
+        BardBenches, BardRacks, BardGunTub,
+        BladeBench, BladeTrunk, BladeTurret,
+        BrickBed, BrickBox, BrickGuns,
+        LorisBed, LorisBenches, LorisGuns, LorisTanker,
+        OxCover, OxBenches, OxGuns,
+        PangolinTroopCabin, PangolinGunDeck,
+        BearHold, BearTroopCabin, BearGunDeck,
+        FurnaceRacks, FurnaceBenches, FurnaceGunDeck,
+        ScabbardSidecar, ScabbardGunSidecar, ScabbardCargoSidecar,
+        CrayfishCrewCabin, CrayfishDeckCargo, CrayfishTripleGunDeck, CrayfishDeckBenches, CrayfishTwinGunDeck,
+        DocBenches, DocCrates, DocGunTub,
+        StriderBench, StriderNet,
+        ShellBench, ShellTrunk, ShellTurret,
+        HeronBenches, HeronRacks, HeronGunTub,
+        CrabBenches, CrabRacks, CrabGunTub, CrabRoofTub, CrabRoofRack,
+        TarBenches, TarRacks,
+        SkullDoorGun, SkullCargoNet,
+        ShrimpDoorGun, ShrimpCargoNet,
+        DerrickDoorGun, DerrickCargoNet,
+        BeamDoorGun, BeamCargoNet,
     ];
 
     /// <summary>

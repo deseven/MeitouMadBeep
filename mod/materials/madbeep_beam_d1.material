@@ -1,0 +1,367 @@
+material madbeep_beam_d1_Soot
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Scratch_C_13.dds
+            }
+            texture_unit normal
+            {
+                texture Scratch_C_13_n.dds
+            }
+        }
+    }
+}
+
+material madbeep_beam_d1_Raw
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture BoneLoop_DIF_WHITE_HI.dds
+            }
+            texture_unit normal
+            {
+                texture BoneLoop_NML.dds
+            }
+        }
+    }
+}
+
+material madbeep_beam_d1_Frame
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_steel_g36.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_steel_g36_n.png
+            }
+        }
+    }
+}
+
+material madbeep_beam_d1_Alu
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture BoneLoop_DIF_WHITE_HI.dds
+            }
+            texture_unit normal
+            {
+                texture BoneLoop_NML.dds
+            }
+        }
+    }
+}
+
+material madbeep_beam_d1_Iron
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_steel_g36.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_steel_g36_n.png
+            }
+        }
+    }
+}
+
+material madbeep_beam_d1_Hole
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture wall02.dds
+            }
+            texture_unit normal
+            {
+                texture wall02_n.dds
+            }
+        }
+    }
+}
+
+material madbeep_beam_d1_Shell
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Scratch_C_13.dds
+            }
+            texture_unit normal
+            {
+                texture Scratch_C_13_n.dds
+            }
+        }
+    }
+}
+
+material madbeep_beam_d1_Other
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Scratch_C_13.dds
+            }
+            texture_unit normal
+            {
+                texture Scratch_C_13_n.dds
+            }
+        }
+    }
+}
+
+material madbeep_beam_d1_Core
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture metalstep.dds
+            }
+        }
+    }
+}
+
+material madbeep_beam_d1_Leather
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_leather_g20.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_leather_g20_n.png
+            }
+        }
+    }
+}
+
+material madbeep_beam_d1_Burnt
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture BoneLoop_DIF_WHITE_HI.dds
+            }
+            texture_unit normal
+            {
+                texture BoneLoop_NML.dds
+            }
+        }
+    }
+}
+
+material madbeep_beam_d1_Lamp
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture HarpoonLight_DIF.dds
+            }
+        }
+    }
+}
+
+material madbeep_beam_d1_Deck
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_steel_g36.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_steel_g36_n.png
+            }
+        }
+    }
+}
+
+material madbeep_beam_d1_Yellow
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture METAL0059.dds
+            }
+            texture_unit normal
+            {
+                texture METAL0059_n.dds
+            }
+        }
+    }
+}
+
+material madbeep_beam_d1_Wood
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture OldTimber_DIF.dds
+            }
+            texture_unit normal
+            {
+                texture OldTimber_NML.dds
+            }
+        }
+    }
+}
+
+material madbeep_beam_d1_Hide
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Leatheresque_DIF.dds
+            }
+            texture_unit normal
+            {
+                texture Leatheresque_NML.dds
+            }
+        }
+    }
+}
+
+material madbeep_beam_d1_Accent
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Scratch_C_13.dds
+            }
+            texture_unit normal
+            {
+                texture Scratch_C_13_n.dds
+            }
+        }
+    }
+}
+
+material madbeep_beam_d1_Mesh
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture metalstep.dds
+            }
+        }
+    }
+}
+
+material madbeep_beam_d1_Canvas
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Tiling_Cloth_diffuse.dds
+            }
+            texture_unit normal
+            {
+                texture Tiling_Cloth_normal.dds
+            }
+        }
+    }
+}
+
+material madbeep_beam_d1_Rope
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_rope_g04.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_rope_g04_n.png
+            }
+        }
+    }
+}

@@ -112,7 +112,7 @@ material MadBeepRunningRunningBlack
     }
 }
 
-material MadBeepRunningEngineRed
+material MadBeepRunningEngineOchre
 {
     technique
     {
@@ -121,11 +121,11 @@ material MadBeepRunningEngineRed
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture redpaintrust.dds
+                texture basicGate.dds
             }
             texture_unit normal
             {
-                texture redpaintrust_n.dds
+                texture basicGate_n.dds
             }
         }
     }
@@ -169,7 +169,7 @@ material MadBeepRunningRunningGold
     }
 }
 
-material MadBeepRunningEngineGreen
+material MadBeepRunningEngineSlate
 {
     technique
     {
@@ -178,7 +178,11 @@ material MadBeepRunningEngineGreen
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture Severe_C_01.dds
+                texture basicGate.dds
+            }
+            texture_unit normal
+            {
+                texture basicGate_n.dds
             }
         }
     }

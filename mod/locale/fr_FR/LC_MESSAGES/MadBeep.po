@@ -309,12 +309,6 @@ msgstr "Filet de fret du Firefly"
 msgid "Firefly door gun"
 msgstr "Arbalète de porte du Firefly"
 
-msgid "Firefly long blades"
-msgstr "Pales longues du Firefly"
-
-msgid "Firefly rotor blades"
-msgstr "Pales de rotor du Firefly"
-
 msgid "Firefly: components"
 msgstr "Firefly : composants"
 
@@ -329,15 +323,6 @@ msgstr ""
 
 msgid "Fly"
 msgstr ""
-
-msgid "Fly long blades"
-msgstr "Pales longues du Fly"
-
-msgid "Fly rotor blades"
-msgstr "Pales de rotor du Fly"
-
-msgid "Fly: components"
-msgstr "Fly : composants"
 
 msgid "Fore bay"
 msgstr "Baie avant"
@@ -366,26 +351,8 @@ msgstr "Side-car de fret du Foxhound"
 msgid "Foxhound gun sidecar"
 msgstr "Side-car armé du Foxhound"
 
-msgid "Foxhound long-travel forks"
-msgstr "Fourche à grand débattement du Foxhound"
-
-msgid "Foxhound off-road forks"
-msgstr "Fourche tout-terrain du Foxhound"
-
-msgid "Foxhound all-terrain tires"
-msgstr "Pneus mixtes du Foxhound"
-
-msgid "Foxhound off-road tires"
-msgstr "Pneus tout-terrain du Foxhound"
-
-msgid "Foxhound sand paddles"
-msgstr "Palettes à sable du Foxhound"
-
 msgid "Foxhound sidecar"
 msgstr "Side-car du Foxhound"
-
-msgid "Foxhound stock forks"
-msgstr "Fourche d'origine du Foxhound"
 
 msgid "Foxhound: components"
 msgstr "Foxhound : composants"
@@ -497,9 +464,6 @@ msgstr "Barreur"
 
 msgid "Hog"
 msgstr ""
-
-msgid "Hog full track"
-msgstr "Chenilles intégrales du Hog"
 
 msgid "Hog gun deck"
 msgstr "Pont de tir du Hog"
@@ -1475,3 +1439,501 @@ msgstr "Quatre pattes : le jeu le plus rapide, plus stable que deux en pente et 
 
 msgid "Lobs twenty rockets into a crowd of six or more 30 to 150 m off, if no friends are near."
 msgstr "Envoie vingt roquettes en cloche sur une foule d'au moins six, entre 30 et 150 m, sans alliés à côté."
+
+msgid "A cargo box on a wheel of its own, for either side of the motorcycle."
+msgstr "Une caisse de fret sur sa propre roue, pour l'un ou l'autre côté de la moto."
+
+msgid "A fuel truck's tank: workers refuel other vehicles from it. The truck's own engine doesn't use it."
+msgstr "La citerne d'un camion-citerne : les ouvriers y ravitaillent d'autres véhicules. Le moteur du camion ne s'en sert pas."
+
+msgid "A passenger's tub on a wheel of its own, for either side of the motorcycle."
+msgstr "Une caisse pour un passager sur sa propre roue, pour l'un ou l'autre côté de la moto."
+
+msgid "A second net as big as the first, lashed down ahead of the nest: with it the boat carries twice as much."
+msgstr "Un second filet aussi grand que le premier, arrimé devant le nid : avec lui, le bateau porte deux fois plus."
+
+msgid "Aft bench 1 middle"
+msgstr "Banc arr. 1 milieu"
+
+msgid "Aft bench 1 port"
+msgstr "Banc arr. 1 bâbord"
+
+msgid "Aft bench 1 stbd"
+msgstr "Banc arr. 1 tribord"
+
+msgid "Aft bench 2 middle"
+msgstr "Banc arr. 2 milieu"
+
+msgid "Aft bench 2 port"
+msgstr "Banc arr. 2 bâbord"
+
+msgid "Aft bench 2 stbd"
+msgstr "Banc arr. 2 tribord"
+
+msgid "Aft lookout port"
+msgstr "Vigie arr. bâbord"
+
+msgid "Aft lookout stbd"
+msgstr "Vigie arr. tribord"
+
+msgid "An armored gunner's place with a turret mount. The turret itself is fitted separately."
+msgstr "Un poste de tireur blindé avec un affût de tourelle. La tourelle elle-même s'installe à part."
+
+msgid "An armored tub on a wheel of its own, with a turret mount, for either side of the motorcycle."
+msgstr "Une caisse blindée sur sa propre roue, avec un affût de tourelle, pour l'un ou l'autre côté de la moto."
+
+msgid "Bard"
+msgstr ""
+
+msgid "Bard bench seats"
+msgstr "Banquettes du Bard"
+
+msgid "Bard cargo racks"
+msgstr "Porte-bagages du Bard"
+
+msgid "Bard gun pedestal"
+msgstr "Socle d'arme du Bard"
+
+msgid "Bard: components"
+msgstr "Bard : composants"
+
+msgid "Beam"
+msgstr ""
+
+msgid "Beam cargo net"
+msgstr "Filet de fret du Beam"
+
+msgid "Beam side gun"
+msgstr "Arbalète latérale du Beam"
+
+msgid "Beam: components"
+msgstr "Beam : composants"
+
+msgid "Bear"
+msgstr ""
+
+msgid "Bear cargo hold"
+msgstr "Cale de fret du Bear"
+
+msgid "Bear gun deck"
+msgstr "Pont de tir du Bear"
+
+msgid "Bear troop cabin"
+msgstr "Cabine de troupe du Bear"
+
+msgid "Bear: components"
+msgstr "Bear : composants"
+
+msgid "Bench 3 port"
+msgstr "Banc 3 bâbord"
+
+msgid "Bench 3 stbd"
+msgstr "Banc 3 tribord"
+
+msgid "Bench front"
+msgstr "Banc avant"
+
+msgid "Bench rear"
+msgstr "Banc arrière"
+
+msgid "Biter"
+msgstr ""
+
+msgid "Biter bench seats"
+msgstr "Banquettes du Biter"
+
+msgid "Biter cargo racks"
+msgstr "Porte-bagages du Biter"
+
+msgid "Biter gun deck"
+msgstr "Pont de tir du Biter"
+
+msgid "Biter: components"
+msgstr "Biter : composants"
+
+msgid "Blade"
+msgstr ""
+
+msgid "Blade bench seat"
+msgstr "Banquette du Blade"
+
+msgid "Blade trunk"
+msgstr "Coffre du Blade"
+
+msgid "Blade turret mount"
+msgstr "Affût de tourelle du Blade"
+
+msgid "Blade: components"
+msgstr "Blade : composants"
+
+msgid "Bones"
+msgstr ""
+
+msgid "Brick"
+msgstr ""
+
+msgid "Brick covered bed"
+msgstr "Benne bâchée du Brick"
+
+msgid "Brick gun platform"
+msgstr "Plateforme de tir du Brick"
+
+msgid "Brick passenger box"
+msgstr "Caisson passagers du Brick"
+
+msgid "Brick: components"
+msgstr "Brick : composants"
+
+msgid "Cabin 4 left"
+msgstr "Cabine 4 gauche"
+
+msgid "Cabin 4 right"
+msgstr "Cabine 4 droite"
+
+msgid "Crab"
+msgstr ""
+
+msgid "Crab bench seats"
+msgstr "Banquettes du Crab"
+
+msgid "Crab bow gun tub"
+msgstr "Cuve d'arme de proue du Crab"
+
+msgid "Crab cargo racks"
+msgstr "Porte-bagages du Crab"
+
+msgid "Crab roof gun tub"
+msgstr "Cuve d'arme de toit du Crab"
+
+msgid "Crab roof rack"
+msgstr "Galerie de toit du Crab"
+
+msgid "Crab: components"
+msgstr "Crab : composants"
+
+msgid "Crayfish"
+msgstr ""
+
+msgid "Crayfish crew cabin"
+msgstr "Cabine d'équipage du Crayfish"
+
+msgid "Crayfish deck benches"
+msgstr "Bancs de pont du Crayfish"
+
+msgid "Crayfish deck cargo"
+msgstr "Fret de pont du Crayfish"
+
+msgid "Crayfish triple gun deck"
+msgstr "Pont à trois arbalètes du Crayfish"
+
+msgid "Crayfish twin gun deck"
+msgstr "Pont à deux arbalètes du Crayfish"
+
+msgid "Crayfish: components"
+msgstr "Crayfish : composants"
+
+msgid "Deadhead"
+msgstr ""
+
+msgid "Deadhead bench seats"
+msgstr "Banquettes du Deadhead"
+
+msgid "Deadhead cargo racks"
+msgstr "Porte-bagages du Deadhead"
+
+msgid "Deadhead gun pedestal"
+msgstr "Socle d'arme du Deadhead"
+
+msgid "Deadhead: components"
+msgstr "Deadhead : composants"
+
+msgid "Derrick"
+msgstr ""
+
+msgid "Derrick cargo net"
+msgstr "Filet de fret du Derrick"
+
+msgid "Derrick door gun"
+msgstr "Arbalète de porte du Derrick"
+
+msgid "Derrick: components"
+msgstr "Derrick : composants"
+
+msgid "Doc"
+msgstr ""
+
+msgid "Doc bench seats"
+msgstr "Banquettes du Doc"
+
+msgid "Doc cargo crates"
+msgstr "Caisses de fret du Doc"
+
+msgid "Doc gun pedestal"
+msgstr "Socle d'arme du Doc"
+
+msgid "Doc: components"
+msgstr "Doc : composants"
+
+msgid "Front left gunner"
+msgstr "Tireur avant gauche"
+
+msgid "Front right gunner"
+msgstr "Tireur avant droite"
+
+msgid "Full track"
+msgstr "Chenilles intégrales"
+
+msgid "Furnace"
+msgstr ""
+
+msgid "Furnace bench seats"
+msgstr "Banquettes du Furnace"
+
+msgid "Furnace cargo racks"
+msgstr "Porte-bagages du Furnace"
+
+msgid "Furnace gun deck"
+msgstr "Pont de tir du Furnace"
+
+msgid "Furnace: components"
+msgstr "Furnace : composants"
+
+msgid "Gunners' places in the open, each with a turret mount. The turrets are fitted separately."
+msgstr "Des postes de tireur à découvert, chacun avec un affût de tourelle. Les tourelles s'installent à part."
+
+msgid "Halo"
+msgstr ""
+
+msgid "Halo bench seat"
+msgstr "Banquette du Halo"
+
+msgid "Halo trunk"
+msgstr "Coffre du Halo"
+
+msgid "Halo turret mount"
+msgstr "Affût de tourelle du Halo"
+
+msgid "Halo: components"
+msgstr "Halo : composants"
+
+msgid "Heavy long rotor blades"
+msgstr "Longues pales de rotor lourdes"
+
+msgid "Heavy rotor blades"
+msgstr "Pales de rotor lourdes"
+
+msgid "Heron"
+msgstr ""
+
+msgid "Heron cargo net"
+msgstr "Filet de fret du Heron"
+
+msgid "Heron gun pedestal"
+msgstr "Socle d'arme du Heron"
+
+msgid "Heron thwarts"
+msgstr "Bancs de nage du Heron"
+
+msgid "Heron: components"
+msgstr "Heron : composants"
+
+msgid "Kite"
+msgstr ""
+
+msgid "Knot"
+msgstr ""
+
+msgid "Knot bench seat"
+msgstr "Banquette du Knot"
+
+msgid "Knot trunk"
+msgstr "Coffre du Knot"
+
+msgid "Knot turret mount"
+msgstr "Affût de tourelle du Knot"
+
+msgid "Knot: components"
+msgstr "Knot : composants"
+
+msgid "Left sidecar"
+msgstr "Side-car gauche"
+
+msgid "Light long rotor blades"
+msgstr "Longues pales de rotor légères"
+
+msgid "Light rotor blades"
+msgstr "Pales de rotor légères"
+
+msgid "Loris"
+msgstr ""
+
+msgid "Loris bench seats"
+msgstr "Banquettes du Loris"
+
+msgid "Loris cargo deck"
+msgstr "Pont de fret du Loris"
+
+msgid "Loris fuel tank"
+msgstr "Citerne du Loris"
+
+msgid "Loris gun platform"
+msgstr "Plateforme de tir du Loris"
+
+msgid "Loris: components"
+msgstr "Loris : composants"
+
+msgid "Motorcycle all-terrain tires"
+msgstr "Pneus mixtes de moto"
+
+msgid "Motorcycle long-travel forks"
+msgstr "Fourche à grand débattement de moto"
+
+msgid "Motorcycle off-road forks"
+msgstr "Fourche tout-terrain de moto"
+
+msgid "Motorcycle off-road tires"
+msgstr "Pneus tout-terrain de moto"
+
+msgid "Motorcycle sand paddles"
+msgstr "Palettes à sable de moto"
+
+msgid "Motorcycle stock forks"
+msgstr "Fourche d'origine de moto"
+
+msgid "Nodder"
+msgstr ""
+
+msgid "Nodder bench seats"
+msgstr "Banquettes du Nodder"
+
+msgid "Nodder cargo racks"
+msgstr "Porte-bagages du Nodder"
+
+msgid "Nodder gun pedestal"
+msgstr "Socle d'arme du Nodder"
+
+msgid "Nodder: components"
+msgstr "Nodder : composants"
+
+msgid "Ox"
+msgstr ""
+
+msgid "Ox bench seats"
+msgstr "Banquettes de l'Ox"
+
+msgid "Ox covered bed"
+msgstr "Benne bâchée de l'Ox"
+
+msgid "Ox gun platform"
+msgstr "Plateforme de tir de l'Ox"
+
+msgid "Ox: components"
+msgstr "Ox : composants"
+
+msgid "Pangolin"
+msgstr ""
+
+msgid "Pangolin gun deck"
+msgstr "Pont de tir du Pangolin"
+
+msgid "Pangolin troop cabin"
+msgstr "Cabine de troupe du Pangolin"
+
+msgid "Pangolin: components"
+msgstr "Pangolin : composants"
+
+msgid "Rear left gunner"
+msgstr "Tireur arrière gauche"
+
+msgid "Rear right gunner"
+msgstr "Tireur arrière droite"
+
+msgid "Roof gunner"
+msgstr "Tireur toit"
+
+msgid "Rotors"
+msgstr "Rotors"
+
+msgid "Scabbard"
+msgstr ""
+
+msgid "Scabbard cargo sidecar"
+msgstr "Side-car de fret du Scabbard"
+
+msgid "Scabbard gun sidecar"
+msgstr "Side-car armé du Scabbard"
+
+msgid "Scabbard sidecar"
+msgstr "Side-car du Scabbard"
+
+msgid "Scabbard: components"
+msgstr "Scabbard : composants"
+
+msgid "Shell"
+msgstr ""
+
+msgid "Shell bench seat"
+msgstr "Banquette du Shell"
+
+msgid "Shell cargo crates"
+msgstr "Caisses de fret du Shell"
+
+msgid "Shell turret mount"
+msgstr "Affût de tourelle du Shell"
+
+msgid "Shell: components"
+msgstr "Shell : composants"
+
+msgid "Shrimp"
+msgstr ""
+
+msgid "Shrimp cargo net"
+msgstr "Filet de fret du Shrimp"
+
+msgid "Shrimp door gun"
+msgstr "Arbalète de porte du Shrimp"
+
+msgid "Shrimp: components"
+msgstr "Shrimp : composants"
+
+msgid "Skull"
+msgstr ""
+
+msgid "Skull cargo net"
+msgstr "Filet de fret du Skull"
+
+msgid "Skull door gun"
+msgstr "Arbalète de porte du Skull"
+
+msgid "Skull: components"
+msgstr "Skull : composants"
+
+msgid "Strider"
+msgstr ""
+
+msgid "Strider bench seat"
+msgstr "Banquette du Strider"
+
+msgid "Strider cargo net"
+msgstr "Filet de fret du Strider"
+
+msgid "Strider: components"
+msgstr "Strider : composants"
+
+msgid "Tar"
+msgstr ""
+
+msgid "Tar cargo net"
+msgstr "Filet de fret du Tar"
+
+msgid "Tar thwarts"
+msgstr "Bancs de nage du Tar"
+
+msgid "Tar: components"
+msgstr "Tar : composants"
+
+msgid "Tracks"
+msgstr "Chenilles"
+
+msgid "Well"
+msgstr ""

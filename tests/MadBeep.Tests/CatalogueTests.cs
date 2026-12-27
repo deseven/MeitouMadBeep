@@ -28,8 +28,36 @@ public class CatalogueTests
         [MadBeepMod.PumaId] = Speed.About(85), [MadBeepMod.MuleId] = Speed.About(85), [MadBeepMod.HogId] = Speed.About(45),
         [MadBeepMod.DromedaryId] = Speed.About(25), [MadBeepMod.GobyId] = Speed.About(31.4f),
         [MadBeepMod.CodId] = Speed.About(15.1f), [MadBeepMod.PelicanId] = Speed.About(14.8f), [MadBeepMod.DogfishId] = Speed.About(21.4f),
-        [MadBeepMod.DugongId] = Speed.About(18.4f), [MadBeepMod.FlyId] = Speed.About(86.6f), [MadBeepMod.FireflyId] = Speed.About(131.8f),
+        [MadBeepMod.DugongId] = Speed.About(18.4f), [MadBeepMod.FlyId] = Speed.About(89.5f), [MadBeepMod.FireflyId] = Speed.About(131.8f),
         [MadBeepMod.CicadaId] = Speed.About(30), [MadBeepMod.Mwp1Id] = Speed.About(40.2f), [MadBeepMod.CetusId] = Speed.About(15.2f),
+        [MadBeepMod.HaloId] = Speed.About(64.8f),
+        [MadBeepMod.KnotId] = Speed.About(62.5f),
+        [MadBeepMod.DeadheadId] = Speed.About(85.0f),
+        [MadBeepMod.NodderId] = Speed.About(85.0f),
+        [MadBeepMod.BiterId] = Speed.About(84.3f),
+        [MadBeepMod.BardId] = Speed.About(85.0f),
+        [MadBeepMod.BladeId] = Speed.About(105.0f),
+        [MadBeepMod.BrickId] = Speed.About(76.0f),
+        [MadBeepMod.LorisId] = Speed.About(85.0f),
+        [MadBeepMod.OxId] = Speed.About(85.0f),
+        [MadBeepMod.PangolinId] = Speed.About(45.0f),
+        [MadBeepMod.BearId] = Speed.About(35.1f),
+        [MadBeepMod.FurnaceId] = Speed.About(45.0f),
+        [MadBeepMod.BonesId] = Speed.About(100.0f),
+        [MadBeepMod.ScabbardId] = Speed.About(100.0f),
+        [MadBeepMod.CrayfishId] = Speed.About(20.1f),
+        [MadBeepMod.DocId] = Speed.About(22.2f),
+        [MadBeepMod.StriderId] = Speed.About(18.3f),
+        [MadBeepMod.ShellId] = Speed.About(40.1f),
+        [MadBeepMod.HeronId] = Speed.About(16.3f),
+        [MadBeepMod.CrabId] = Speed.About(22.4f),
+        [MadBeepMod.TarId] = Speed.About(12.9f),
+        [MadBeepMod.WellId] = Speed.About(82.1f),
+        [MadBeepMod.KiteId] = Speed.About(61.6f),
+        [MadBeepMod.SkullId] = Speed.About(137.9f),
+        [MadBeepMod.ShrimpId] = Speed.About(119.2f),
+        [MadBeepMod.DerrickId] = Speed.About(127.3f),
+        [MadBeepMod.BeamId] = Speed.About(70.5f),
     };
 
     /// <summary>
@@ -89,7 +117,7 @@ public class CatalogueTests
         ["Engines: light"] = s_engineSlots, ["Engines: medium"] = s_engineSlots, ["Engines: heavy"] = s_engineSlots, ["Engine components: light"] = s_upgradeSlots,
         ["Engine components: medium"] = s_upgradeSlots, ["Engine components: heavy"] = s_upgradeSlots, ["Wheels"] = ["Wheels"],
         ["Suspension"] = ["Suspension"], ["Optional upgrades"] = ["AWD"], ["Propellers"] = ["Propeller", "Port propeller", "Stbd propeller"], ["Armor"] = ["Armor"],
-        ["Thrusters"] = ["Thrusters"],
+        ["Thrusters"] = ["Thrusters"], ["Rotors"] = ["Rotor"], ["Tracks"] = ["Wheels"],
         ["Gearboxes: light"] = ["Gearbox"], ["Gearboxes: medium"] = ["Gearbox"], ["Gearboxes: heavy"] = ["Gearbox"],
         ["Weapons"] =
         [
@@ -129,35 +157,79 @@ public class CatalogueTests
     }
 
     /// <summary>
-    /// The light vehicles take scrap plates only, heavy plating goes on the Hog, the Firefly and the MWP1 alone, and whatever takes a heavier
-    /// tier takes the lighter ones; the stock vehicles go without.
+    /// The heaviest armour each vehicle takes: 1 scrap plates, 2 armor plates, 3 heavy plating. What is not here takes none.
+    /// </summary>
+    static readonly Dictionary<string, int> s_armourTiers = new()
+    {
+        [MadBeepMod.RatId] = 1, [MadBeepMod.GeepId] = 1, [MadBeepMod.FoxhoundId] = 1, [MadBeepMod.GobyId] = 1, [MadBeepMod.FlyId] = 1,
+        [MadBeepMod.PumaId] = 2, [MadBeepMod.MuleId] = 2, [MadBeepMod.CodId] = 2, [MadBeepMod.PelicanId] = 2, [MadBeepMod.DogfishId] = 2,
+        [MadBeepMod.DromedaryId] = 2, [MadBeepMod.CicadaId] = 2, [MadBeepMod.HogId] = 3, [MadBeepMod.FireflyId] = 3, [MadBeepMod.Mwp1Id] = 3,
+        [MadBeepMod.HaloId] = 1,
+        [MadBeepMod.KnotId] = 2,
+        [MadBeepMod.DeadheadId] = 2,
+        [MadBeepMod.NodderId] = 2,
+        [MadBeepMod.BiterId] = 3,
+        [MadBeepMod.BardId] = 2,
+        [MadBeepMod.BladeId] = 1,
+        [MadBeepMod.BrickId] = 3,
+        [MadBeepMod.LorisId] = 2,
+        [MadBeepMod.OxId] = 2,
+        [MadBeepMod.PangolinId] = 3,
+        [MadBeepMod.BearId] = 3,
+        [MadBeepMod.FurnaceId] = 3,
+        [MadBeepMod.BonesId] = 1,
+        [MadBeepMod.ScabbardId] = 2,
+        [MadBeepMod.CrayfishId] = 3,
+        [MadBeepMod.DocId] = 2,
+        [MadBeepMod.StriderId] = 1,
+        [MadBeepMod.ShellId] = 1,
+        [MadBeepMod.HeronId] = 2,
+        [MadBeepMod.CrabId] = 3,
+        [MadBeepMod.TarId] = 1,
+        [MadBeepMod.WellId] = 1,
+        [MadBeepMod.SkullId] = 3,
+        [MadBeepMod.ShrimpId] = 3,
+        [MadBeepMod.DerrickId] = 2,
+        [MadBeepMod.BeamId] = 3,
+    };
+
+    /// <summary>
+    /// The light vehicles take scrap plates only, heavy plating goes on the ones built for it, and whatever takes a heavier tier takes the
+    /// lighter ones, each covering it with more; the stock vehicles go without.
     /// </summary>
     [Fact]
     public void ArmourComesInTiersByTheVehiclesWeight()
     {
-        string[] light = [MadBeepMod.RatId, MadBeepMod.GeepId, MadBeepMod.FlyId, MadBeepMod.FoxhoundId, MadBeepMod.GobyId];
-        string[] heavy = [MadBeepMod.HogId, MadBeepMod.FireflyId, MadBeepMod.Mwp1Id];
         ComponentDefinition[] tiers = [Components.ScrapPlates, Components.ArmourPlates, Components.HeavyPlating];
         foreach (var v in s_vehicles)
         {
             var slot = v.Slots.SingleOrDefault(s => s.Kind == Components.Armour);
+            int top = s_armourTiers.GetValueOrDefault(v.Id);
+            Assert.True(slot is null == (top == 0), $"{v.Id} and its armour slot");
             if (slot is null) continue;
 
-            int top = heavy.Contains(v.Id) ? 3 : light.Contains(v.Id) ? 1 : 2;
             for (int i = 0; i < tiers.Length; i++) Assert.True(slot.Takes(tiers[i]) == i < top, $"{v.Id} and {tiers[i].Id}");
             Assert.Null(slot.Stock);
+            float[] kg = [.. tiers.Take(top).Select(tier => slot.Adapt!(tier).Weight)];
+            Assert.Equal(kg.Order(), kg);
         }
-
-        Assert.All((string[])[.. light, .. heavy], id => Assert.Contains(s_vehicles.Single(v => v.Id == id).Slots, s => s.Kind == Components.Armour));
     }
 
     /// <summary>
-    /// The lifted suspension is not for the Rat, the Geep and the Mule; an AWD kit only goes where not every wheel is driven already.
+    /// The lifted suspension is not for the lightest cars and the trucks; an AWD kit only goes where not every wheel is driven already.
     /// </summary>
     [Fact]
     public void SuspensionsAndTheAwdKitGoWhereTheyMeanSomething()
     {
-        string[] unlifted = [MadBeepMod.RatId, MadBeepMod.GeepId, MadBeepMod.MuleId];
+        string[] unlifted =
+        [
+            MadBeepMod.RatId, MadBeepMod.GeepId, MadBeepMod.MuleId,
+            MadBeepMod.HaloId,
+            MadBeepMod.KnotId,
+            MadBeepMod.BrickId,
+            MadBeepMod.LorisId,
+            MadBeepMod.OxId,
+        ];
         foreach (var v in s_vehicles)
         {
             if (v.Slots.SingleOrDefault(s => s.Takes(Components.StockSprings)) is { } springs)
@@ -223,10 +295,12 @@ public class CatalogueTests
                 Assert.True(engine.Slots.All(s => s.Takes(upgrade) == (Components.UpgradeTier(upgrade) == tier)), $"{engine.Id} and {upgrade.Id}");
         }
 
-        foreach (var bay in s_vehicles.SelectMany(v => v.Slots).Where(s => s.Kind == Components.Engine))
+        // The Biter's bay is a heavy one too short for the longest engines.
+        string[] longest = [Components.V16.Id, Components.V20.Id, Components.V16Diesel.Id, Components.V20Diesel.Id];
+        foreach (var (vehicle, bay) in s_vehicles.SelectMany(v => v.Slots.Where(s => s.Kind == Components.Engine).Select(s => (v.Id, s))))
         {
             var tier = Components.TierOf(new ComponentDefinition("bay") { Kind = Components.Engine, Width = bay.Width, Height = bay.Height });
-            Assert.All(engines, e => Assert.Equal(Components.TierOf(e) <= tier, bay.Takes(e)));
+            Assert.All(engines, e => Assert.Equal(Components.TierOf(e) <= tier && !(vehicle == MadBeepMod.BiterId && longest.Contains(e.Id)), bay.Takes(e)));
         }
     }
 
@@ -477,7 +551,7 @@ public class CatalogueTests
         Assert.Equal(8, guns.Length);
         Assert.Equal([0, 0, 3, 5, 5, 10, 0, 3], guns.Select(t => t.Weapon!.Draw));
         ComponentDefinition[] kits = [.. s_components.Where(c => c.Slots.Any(s => s.Kind == Components.Turret))];
-        Assert.Equal(11, kits.Length);
+        Assert.Equal(36, kits.Length);
         foreach (var vehicle in s_vehicles)
         {
             Assert.All(vehicle.Stocked.Stations, station => Assert.Empty(station.Weapons));
@@ -504,6 +578,34 @@ public class CatalogueTests
                 }
             }
         }
+    }
+
+    /// <summary>
+    /// A gun on the pintle fires over the head of a gunner who sits close under its mount (<see cref="Components.OnPosts"/>): its trunnions stand
+    /// 16 or more over the seat's point, on a post where the mount alone is too low. The game's harpoon guns need none, but a neck under each.
+    /// </summary>
+    [Fact]
+    public void TheModsGunsFireOverTheirGunnersHeads()
+    {
+        int posts = 0;
+        foreach (var vehicle in s_vehicles)
+            foreach (var slot in vehicle.Slots)
+                foreach (var kit in s_components.Where(c => c.Slots.Any(s => s.Kind == Components.Turret) && slot.Takes(c)))
+                    foreach (var gun in new[] { Components.MachineGun, Components.GatlingGun, Components.DoubleHarpoonTurret }.Where(g => kit.Slots.All(s => s.Takes(g))))
+                    {
+                        var armed = kit.Slots.Aggregate(vehicle.Stocked.With(slot.Id, kit), (d, mount) => d.With(SlotDefinition.FittedId(slot.Id, mount.Id), gun));
+                        int stood = armed.Parts.Count(p => p.Mesh == "madbeep_mg_post.mesh");
+                        int necks = armed.Parts.Count(p => p.Mesh == "madbeep_harpoon_neck.mesh");
+                        Assert.Equal(gun == Components.DoubleHarpoonTurret ? (0, kit.Slots.Count) : (stood, 0), (stood, necks));
+                        posts += stood;
+                        foreach (var station in armed.Stations.Where(s => s.Seat >= 0 && s.Weapons.Count > 0 && s.Carriage is not null))
+                        {
+                            var over = station.Definition.Position + station.Carriage!.Elbow - armed.Seats[station.Seat].Position;
+                            Assert.True(new Vector2(over.X, over.Z).Length() >= 6 || over.Y >= 16, $"{vehicle.Id} {kit.Id} {station.Id}: {gun.Name} stands {over} from its gunner's seat");
+                        }
+                    }
+
+        Assert.True(posts > 0);
     }
 
     /// <summary>
@@ -605,7 +707,8 @@ public class CatalogueTests
                 loaded++;
             }
 
-        Assert.Equal(14, loaded);
+        // Whatever comes with a gun comes with its rounds.
+        Assert.Equal(s_vehicles.Sum(v => v.Templates.Count(t => v.WithInstalled(v.Template(t.Name)!).Stations.Any(s => s.Weapons.Count > 0))), loaded);
         foreach (var v in s_vehicles)
             foreach (var template in v.Templates)
             {
@@ -745,6 +848,34 @@ public class CatalogueTests
         [MadBeepMod.FireflyId] = (EngineTier.Medium, 2, 2), [MadBeepMod.CicadaId] = (EngineTier.Medium, 2, 2),
         [MadBeepMod.GobyId] = (EngineTier.Light, 2, 1), [MadBeepMod.CodId] = (EngineTier.Medium, 1, 1),
         [MadBeepMod.PelicanId] = (EngineTier.Heavy, 1, 1), [MadBeepMod.DogfishId] = (EngineTier.Heavy, 2, 2),
+        [MadBeepMod.HaloId] = (EngineTier.Light, 1, 1),
+        [MadBeepMod.KnotId] = (EngineTier.Medium, 1, 1),
+        [MadBeepMod.DeadheadId] = (EngineTier.Medium, 1, 1),
+        [MadBeepMod.NodderId] = (EngineTier.Medium, 1, 1),
+        [MadBeepMod.BiterId] = (EngineTier.Medium, 1, 1),
+        [MadBeepMod.BardId] = (EngineTier.Medium, 1, 1),
+        [MadBeepMod.BladeId] = (EngineTier.Medium, 1, 1),
+        [MadBeepMod.BrickId] = (EngineTier.Medium, 2, 2),
+        [MadBeepMod.LorisId] = (EngineTier.Medium, 2, 2),
+        [MadBeepMod.OxId] = (EngineTier.Medium, 2, 2),
+        [MadBeepMod.PangolinId] = (EngineTier.Medium, 2, 2),
+        [MadBeepMod.BearId] = (EngineTier.Medium, 2, 2),
+        [MadBeepMod.FurnaceId] = (EngineTier.Medium, 2, 2),
+        [MadBeepMod.BonesId] = (EngineTier.Light, 1, 1),
+        [MadBeepMod.ScabbardId] = (EngineTier.Light, 1, 1),
+        [MadBeepMod.CrayfishId] = (EngineTier.Heavy, 2, 2),
+        [MadBeepMod.DocId] = (EngineTier.Light, 2, 1),
+        [MadBeepMod.StriderId] = (EngineTier.Light, 2, 1),
+        [MadBeepMod.ShellId] = (EngineTier.Light, 2, 1),
+        [MadBeepMod.HeronId] = (EngineTier.Medium, 1, 1),
+        [MadBeepMod.CrabId] = (EngineTier.Medium, 1, 1),
+        [MadBeepMod.TarId] = (EngineTier.Medium, 1, 1),
+        [MadBeepMod.WellId] = (EngineTier.Medium, 1, 1),
+        [MadBeepMod.KiteId] = (EngineTier.Light, 2, 1),
+        [MadBeepMod.SkullId] = (EngineTier.Medium, 2, 2),
+        [MadBeepMod.ShrimpId] = (EngineTier.Medium, 2, 2),
+        [MadBeepMod.DerrickId] = (EngineTier.Medium, 2, 2),
+        [MadBeepMod.BeamId] = (EngineTier.Heavy, 1, 1),
     };
 
     /// <summary>
@@ -906,8 +1037,8 @@ public class CatalogueTests
     }
 
     /// <summary>
-    /// Every boat with an engine carries anchors, the kayak (paddled) none: the ships theirs, one on the Pelican (its kedge astern) and the
-    /// Dogfish, two on the Dugong and the Cetus; the small boats (Goby, Cod) a makeshift grapnel each on a rope. Each hawse stands over the
+    /// Every boat with an engine carries anchors, the kayak (paddled) none: the ships theirs, one on the Pelican (its kedge astern), the
+    /// Dogfish and the Crayfish, two on the Dugong and the Cetus; the small boats a makeshift grapnel each on a rope. Each hawse stands over the
     /// water at the design draft and outside the body's boxes, a bigger boat's line reaches deeper, and the stock fit keeps them.
     /// </summary>
     [Fact]
@@ -917,8 +1048,13 @@ public class CatalogueTests
         {
             [MadBeepMod.GobyId] = 1, [MadBeepMod.CodId] = 1,
             [MadBeepMod.PelicanId] = 1, [MadBeepMod.DogfishId] = 1, [MadBeepMod.DugongId] = 2, [MadBeepMod.CetusId] = 2,
+            [MadBeepMod.DocId] = 1, [MadBeepMod.StriderId] = 1, [MadBeepMod.ShellId] = 1, [MadBeepMod.HeronId] = 1, [MadBeepMod.CrabId] = 1, [MadBeepMod.TarId] = 1,
+            [MadBeepMod.CrayfishId] = 1,
         };
-        string[] grapnels = [MadBeepMod.GobyId, MadBeepMod.CodId];
+        string[] grapnels =
+        [
+            MadBeepMod.GobyId, MadBeepMod.DocId, MadBeepMod.StriderId, MadBeepMod.ShellId, MadBeepMod.CodId, MadBeepMod.HeronId, MadBeepMod.CrabId, MadBeepMod.TarId,
+        ];
         Assert.Null(s_vehicles.Single(v => v.Id == MadBeepMod.KayakId).Stocked.Hull!.Anchors);
         foreach (var v in s_vehicles)
         {
@@ -947,7 +1083,7 @@ public class CatalogueTests
     }
 
     /// <summary>
-    /// The ships take side thrusters in two sizes, each in two versions: the Dogfish the medium ones (its slot empty on a new one), the
+    /// The ships take side thrusters in two sizes, each in two versions: the Dogfish and the Crayfish the medium ones (their slots empty on a new one), the
     /// Dugong and the Cetus the large ones and the medium ones too (they come with the large standard set); nothing else takes them, and none
     /// needs them. Their power is a share of the engines' as fitted, following a changed or tuned engine, the large ones' a larger share,
     /// the high-performance set's half as much again on every fit; taken out they leave the hull none. The large ones keep the ids the one
@@ -957,7 +1093,7 @@ public class CatalogueTests
     public void TheShipsTakeSideThrustersOfTheirSizeOfAPowerFollowingTheEngines()
     {
         string[] large = [MadBeepMod.CetusId, MadBeepMod.DugongId];
-        string[] all = [.. large, MadBeepMod.DogfishId];
+        string[] all = [.. large, MadBeepMod.DogfishId, MadBeepMod.CrayfishId];
         (ComponentDefinition Standard, ComponentDefinition Strong, string[] Takers)[] sizes =
         [
             (Components.MediumThrusters, Components.MediumHighPerformanceThrusters, all),
@@ -1056,36 +1192,49 @@ public class CatalogueTests
     }
 
     /// <summary>
-    /// The Mule's fuel tank carries 5,600 l of fuel as cargo, giving and taking fuel, and brings no storage of its own
-    /// (the Mule keeps its cab's); the Mule's own tanks are as with any other body.
+    /// A truck's fuel tank (the Mule's 5,600 l, the Loris's 4,500) carries fuel as cargo, giving and taking it, and brings no storage of its
+    /// own (the truck keeps its cab's); the truck's own tanks are as with any other body, and nothing else carries fuel as cargo.
     /// </summary>
     [Fact]
-    public void TheMulesFuelTankCarriesTransportFuelAndNoStorage()
+    public void ATrucksFuelTankCarriesTransportFuelAndNoStorage()
     {
-        var mule = s_vehicles.Single(v => v.Id == MadBeepMod.MuleId).Stocked;
-        Assert.Null(mule.Refusal("body", Components.MuleTanker));
-        var tanker = mule.With("body", Components.MuleTanker);
-        var bed = mule.With("body", Components.CoveredBed);
+        foreach (var (id, tank, body, litres) in s_tankers)
+        {
+            var truck = s_vehicles.Single(v => v.Id == id).Stocked;
+            Assert.Null(truck.Refusal("body", tank));
+            var tanker = truck.With("body", tank);
+            var bed = truck.With("body", body);
 
-        Assert.Equal((5600f, 0f), (tanker.FuelCargoCapacity, bed.FuelCargoCapacity));
-        Assert.Null(Components.MuleTanker.Inventory);
-        Assert.Equal(mule.Bare.Inventory, tanker.Inventory);
-        Assert.Equal(bed.FuelCapacity, tanker.FuelCapacity);
-        Assert.Contains(tanker.FuelSlots, s => s.Slot == "body" && s.Cargo == 5600 && s.Default == new FuelTap(Use: false, Gives: true, Takes: true));
+            Assert.Equal((litres, 0f), (tanker.FuelCargoCapacity, bed.FuelCargoCapacity));
+            Assert.Null(tank.Inventory);
+            Assert.Equal(truck.Bare.Inventory, tanker.Inventory);
+            Assert.Equal(bed.FuelCapacity, tanker.FuelCapacity);
+            Assert.Contains(tanker.FuelSlots, s => s.Slot == "body" && s.Cargo == litres && s.Default == new FuelTap(Use: false, Gives: true, Takes: true));
+        }
+
         // Nothing else carries fuel as cargo, starts with other than the usual switches or takes several workers.
-        Assert.All(Components.All.Where(c => c.Id != Components.MuleTanker.Id), c => Assert.False(c.FuelCargo > 0 || c.FuelGives || !c.FuelTakes || !c.FuelUsed || c.FuelShared, c.Id));
+        Assert.All(Components.All.Where(c => s_tankers.All(t => t.Tank.Id != c.Id)), c => Assert.False(c.FuelCargo > 0 || c.FuelGives || !c.FuelTakes || !c.FuelUsed || c.FuelShared, c.Id));
     }
 
+    static readonly (string Vehicle, ComponentDefinition Tank, ComponentDefinition Body, float Litres)[] s_tankers =
+    [
+        (MadBeepMod.MuleId, Components.MuleTanker, Components.CoveredBed, 5600),
+        (MadBeepMod.LorisId, Components.LorisTanker, Components.LorisBed, 4500),
+    ];
+
     /// <summary>
-    /// Any number of workers at once fill and draw from the tanks built into a chassis and the Mule's tanker, and from no other tank: the
-    /// Mule's own stay regular ones with the tanker on.
+    /// Any number of workers at once fill and draw from the tanks built into a chassis and a truck's tanker, and from no other tank: the
+    /// truck's own stay regular ones with the tanker on.
     /// </summary>
     [Fact]
-    public void OnlyBuiltInTanksAndTheMulesTankerTakeSeveralWorkers()
+    public void OnlyBuiltInTanksAndTheTankersTakeSeveralWorkers()
     {
         Assert.All(s_vehicles, v => Assert.Equal((s_builtInTanks.ContainsKey(v.Id), false), (v.Stocked.FuelShared, v.Stocked.FuelCargoShared)));
-        var tanker = s_vehicles.Single(v => v.Id == MadBeepMod.MuleId).Stocked.With("body", Components.MuleTanker);
-        Assert.Equal((false, true), (tanker.FuelShared, tanker.FuelCargoShared));
+        Assert.All(s_tankers, t =>
+        {
+            var tanker = s_vehicles.Single(v => v.Id == t.Vehicle).Stocked.With("body", t.Tank);
+            Assert.Equal((false, true), (tanker.FuelShared, tanker.FuelCargoShared));
+        });
     }
 
     /// <summary>

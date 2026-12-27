@@ -309,12 +309,6 @@ msgstr "法尔弗莱货网"
 msgid "Firefly door gun"
 msgstr "法尔弗莱舱门弩炮"
 
-msgid "Firefly long blades"
-msgstr "法尔弗莱长桨叶"
-
-msgid "Firefly rotor blades"
-msgstr "法尔弗莱旋翼桨叶"
-
 msgid "Firefly: components"
 msgstr "法尔弗莱：部件"
 
@@ -329,15 +323,6 @@ msgstr ""
 
 msgid "Fly"
 msgstr "弗莱"
-
-msgid "Fly long blades"
-msgstr "弗莱长桨叶"
-
-msgid "Fly rotor blades"
-msgstr "弗莱旋翼桨叶"
-
-msgid "Fly: components"
-msgstr "弗莱：部件"
 
 msgid "Fore bay"
 msgstr "前货舱"
@@ -366,26 +351,8 @@ msgstr "猎狐犬载货边车"
 msgid "Foxhound gun sidecar"
 msgstr "猎狐犬武装边车"
 
-msgid "Foxhound long-travel forks"
-msgstr "猎狐犬长行程前叉"
-
-msgid "Foxhound off-road forks"
-msgstr "猎狐犬越野前叉"
-
-msgid "Foxhound all-terrain tires"
-msgstr "猎狐犬全地形轮胎"
-
-msgid "Foxhound off-road tires"
-msgstr "猎狐犬越野轮胎"
-
-msgid "Foxhound sand paddles"
-msgstr "猎狐犬沙地桨叶胎"
-
 msgid "Foxhound sidecar"
 msgstr "猎狐犬边车"
-
-msgid "Foxhound stock forks"
-msgstr "猎狐犬标准前叉"
 
 msgid "Foxhound: components"
 msgstr "猎狐犬：部件"
@@ -497,9 +464,6 @@ msgstr "舵手"
 
 msgid "Hog"
 msgstr "霍格"
-
-msgid "Hog full track"
-msgstr "霍格全履带"
 
 msgid "Hog gun deck"
 msgstr "霍格炮位甲板"
@@ -1475,3 +1439,501 @@ msgstr "四条腿：速度最快，在坡上和受击时比两条腿更稳，但
 
 msgid "Lobs twenty rockets into a crowd of six or more 30 to 150 m off, if no friends are near."
 msgstr "向30到150米外六人以上的人群抛射二十枚火箭，附近有友军时不发射。"
+
+msgid "A cargo box on a wheel of its own, for either side of the motorcycle."
+msgstr "带独立车轮的货箱，可装在摩托车的任意一侧。"
+
+msgid "A fuel truck's tank: workers refuel other vehicles from it. The truck's own engine doesn't use it."
+msgstr "加油车的油罐：工人用它为其他载具加油。车辆自己的发动机不会用它。"
+
+msgid "A passenger's tub on a wheel of its own, for either side of the motorcycle."
+msgstr "带独立车轮的乘客斗，可装在摩托车的任意一侧。"
+
+msgid "A second net as big as the first, lashed down ahead of the nest: with it the boat carries twice as much."
+msgstr "与第一张同样大的第二张货网，捆扎在巢舱前方：装上它，船的载货量翻倍。"
+
+msgid "Aft bench 1 middle"
+msgstr "后长椅 1 中间"
+
+msgid "Aft bench 1 port"
+msgstr "后长椅 1 左舷"
+
+msgid "Aft bench 1 stbd"
+msgstr "后长椅 1 右舷"
+
+msgid "Aft bench 2 middle"
+msgstr "后长椅 2 中间"
+
+msgid "Aft bench 2 port"
+msgstr "后长椅 2 左舷"
+
+msgid "Aft bench 2 stbd"
+msgstr "后长椅 2 右舷"
+
+msgid "Aft lookout port"
+msgstr "后瞭望位 左舷"
+
+msgid "Aft lookout stbd"
+msgstr "后瞭望位 右舷"
+
+msgid "An armored gunner's place with a turret mount. The turret itself is fitted separately."
+msgstr "带炮塔座的装甲炮手位。炮塔本身需另行安装。"
+
+msgid "An armored tub on a wheel of its own, with a turret mount, for either side of the motorcycle."
+msgstr "带独立车轮的装甲斗，附炮塔座，可装在摩托车的任意一侧。"
+
+msgid "Bard"
+msgstr "巴德"
+
+msgid "Bard bench seats"
+msgstr "巴德双排长椅"
+
+msgid "Bard cargo racks"
+msgstr "巴德货架"
+
+msgid "Bard gun pedestal"
+msgstr "巴德弩炮底座"
+
+msgid "Bard: components"
+msgstr "巴德：部件"
+
+msgid "Beam"
+msgstr "比姆"
+
+msgid "Beam cargo net"
+msgstr "比姆货网"
+
+msgid "Beam side gun"
+msgstr "比姆侧舷弩炮"
+
+msgid "Beam: components"
+msgstr "比姆：部件"
+
+msgid "Bear"
+msgstr "贝尔"
+
+msgid "Bear cargo hold"
+msgstr "贝尔货舱"
+
+msgid "Bear gun deck"
+msgstr "贝尔炮位甲板"
+
+msgid "Bear troop cabin"
+msgstr "贝尔运兵舱"
+
+msgid "Bear: components"
+msgstr "贝尔：部件"
+
+msgid "Bench 3 port"
+msgstr "长椅 3 左舷"
+
+msgid "Bench 3 stbd"
+msgstr "长椅 3 右舷"
+
+msgid "Bench front"
+msgstr "长椅 前"
+
+msgid "Bench rear"
+msgstr "长椅 后"
+
+msgid "Biter"
+msgstr "拜特"
+
+msgid "Biter bench seats"
+msgstr "拜特双排长椅"
+
+msgid "Biter cargo racks"
+msgstr "拜特货架"
+
+msgid "Biter gun deck"
+msgstr "拜特炮位甲板"
+
+msgid "Biter: components"
+msgstr "拜特：部件"
+
+msgid "Blade"
+msgstr "布雷德"
+
+msgid "Blade bench seat"
+msgstr "布雷德长椅座位"
+
+msgid "Blade trunk"
+msgstr "布雷德后备箱"
+
+msgid "Blade turret mount"
+msgstr "布雷德炮塔支座"
+
+msgid "Blade: components"
+msgstr "布雷德：部件"
+
+msgid "Bones"
+msgstr "伯恩斯"
+
+msgid "Brick"
+msgstr "布里克"
+
+msgid "Brick covered bed"
+msgstr "布里克篷布货斗"
+
+msgid "Brick gun platform"
+msgstr "布里克炮台"
+
+msgid "Brick passenger box"
+msgstr "布里克乘客车厢"
+
+msgid "Brick: components"
+msgstr "布里克：部件"
+
+msgid "Cabin 4 left"
+msgstr "船舱 4 左侧"
+
+msgid "Cabin 4 right"
+msgstr "船舱 4 右侧"
+
+msgid "Crab"
+msgstr "克拉布"
+
+msgid "Crab bench seats"
+msgstr "克拉布双排长椅"
+
+msgid "Crab bow gun tub"
+msgstr "克拉布船头炮位"
+
+msgid "Crab cargo racks"
+msgstr "克拉布货架"
+
+msgid "Crab roof gun tub"
+msgstr "克拉布顶部炮位"
+
+msgid "Crab roof rack"
+msgstr "克拉布车顶货架"
+
+msgid "Crab: components"
+msgstr "克拉布：部件"
+
+msgid "Crayfish"
+msgstr "克雷菲什"
+
+msgid "Crayfish crew cabin"
+msgstr "克雷菲什乘员舱"
+
+msgid "Crayfish deck benches"
+msgstr "克雷菲什甲板长椅"
+
+msgid "Crayfish deck cargo"
+msgstr "克雷菲什甲板货物"
+
+msgid "Crayfish triple gun deck"
+msgstr "克雷菲什三联弩炮甲板"
+
+msgid "Crayfish twin gun deck"
+msgstr "克雷菲什双联弩炮甲板"
+
+msgid "Crayfish: components"
+msgstr "克雷菲什：部件"
+
+msgid "Deadhead"
+msgstr "戴德海德"
+
+msgid "Deadhead bench seats"
+msgstr "戴德海德双排长椅"
+
+msgid "Deadhead cargo racks"
+msgstr "戴德海德货架"
+
+msgid "Deadhead gun pedestal"
+msgstr "戴德海德弩炮底座"
+
+msgid "Deadhead: components"
+msgstr "戴德海德：部件"
+
+msgid "Derrick"
+msgstr "德里克"
+
+msgid "Derrick cargo net"
+msgstr "德里克货网"
+
+msgid "Derrick door gun"
+msgstr "德里克舱门弩炮"
+
+msgid "Derrick: components"
+msgstr "德里克：部件"
+
+msgid "Doc"
+msgstr "多克"
+
+msgid "Doc bench seats"
+msgstr "多克双排长椅"
+
+msgid "Doc cargo crates"
+msgstr "多克货箱"
+
+msgid "Doc gun pedestal"
+msgstr "多克弩炮底座"
+
+msgid "Doc: components"
+msgstr "多克：部件"
+
+msgid "Front left gunner"
+msgstr "炮手 左前"
+
+msgid "Front right gunner"
+msgstr "炮手 右前"
+
+msgid "Full track"
+msgstr "全履带"
+
+msgid "Furnace"
+msgstr "弗内斯"
+
+msgid "Furnace bench seats"
+msgstr "弗内斯双排长椅"
+
+msgid "Furnace cargo racks"
+msgstr "弗内斯货架"
+
+msgid "Furnace gun deck"
+msgstr "弗内斯炮位甲板"
+
+msgid "Furnace: components"
+msgstr "弗内斯：部件"
+
+msgid "Gunners' places in the open, each with a turret mount. The turrets are fitted separately."
+msgstr "露天炮手位，各带一个炮塔座。炮塔需另行安装。"
+
+msgid "Halo"
+msgstr "哈洛"
+
+msgid "Halo bench seat"
+msgstr "哈洛长椅座位"
+
+msgid "Halo trunk"
+msgstr "哈洛后备箱"
+
+msgid "Halo turret mount"
+msgstr "哈洛炮塔支座"
+
+msgid "Halo: components"
+msgstr "哈洛：部件"
+
+msgid "Heavy long rotor blades"
+msgstr "重型长旋翼桨叶"
+
+msgid "Heavy rotor blades"
+msgstr "重型旋翼桨叶"
+
+msgid "Heron"
+msgstr "赫伦"
+
+msgid "Heron cargo net"
+msgstr "赫伦货网"
+
+msgid "Heron gun pedestal"
+msgstr "赫伦弩炮底座"
+
+msgid "Heron thwarts"
+msgstr "赫伦划手座"
+
+msgid "Heron: components"
+msgstr "赫伦：部件"
+
+msgid "Kite"
+msgstr "凯特"
+
+msgid "Knot"
+msgstr "诺特"
+
+msgid "Knot bench seat"
+msgstr "诺特长椅座位"
+
+msgid "Knot trunk"
+msgstr "诺特后备箱"
+
+msgid "Knot turret mount"
+msgstr "诺特炮塔支座"
+
+msgid "Knot: components"
+msgstr "诺特：部件"
+
+msgid "Left sidecar"
+msgstr "左边车"
+
+msgid "Light long rotor blades"
+msgstr "轻型长旋翼桨叶"
+
+msgid "Light rotor blades"
+msgstr "轻型旋翼桨叶"
+
+msgid "Loris"
+msgstr "洛里斯"
+
+msgid "Loris bench seats"
+msgstr "洛里斯双排长椅"
+
+msgid "Loris cargo deck"
+msgstr "洛里斯载货甲板"
+
+msgid "Loris fuel tank"
+msgstr "洛里斯油罐"
+
+msgid "Loris gun platform"
+msgstr "洛里斯炮台"
+
+msgid "Loris: components"
+msgstr "洛里斯：部件"
+
+msgid "Motorcycle all-terrain tires"
+msgstr "摩托车全地形轮胎"
+
+msgid "Motorcycle long-travel forks"
+msgstr "摩托车长行程前叉"
+
+msgid "Motorcycle off-road forks"
+msgstr "摩托车越野前叉"
+
+msgid "Motorcycle off-road tires"
+msgstr "摩托车越野轮胎"
+
+msgid "Motorcycle sand paddles"
+msgstr "摩托车沙地桨叶胎"
+
+msgid "Motorcycle stock forks"
+msgstr "摩托车标准前叉"
+
+msgid "Nodder"
+msgstr "诺德"
+
+msgid "Nodder bench seats"
+msgstr "诺德双排长椅"
+
+msgid "Nodder cargo racks"
+msgstr "诺德货架"
+
+msgid "Nodder gun pedestal"
+msgstr "诺德弩炮底座"
+
+msgid "Nodder: components"
+msgstr "诺德：部件"
+
+msgid "Ox"
+msgstr "奥克斯"
+
+msgid "Ox bench seats"
+msgstr "奥克斯双排长椅"
+
+msgid "Ox covered bed"
+msgstr "奥克斯篷布货斗"
+
+msgid "Ox gun platform"
+msgstr "奥克斯炮台"
+
+msgid "Ox: components"
+msgstr "奥克斯：部件"
+
+msgid "Pangolin"
+msgstr "潘戈林"
+
+msgid "Pangolin gun deck"
+msgstr "潘戈林炮位甲板"
+
+msgid "Pangolin troop cabin"
+msgstr "潘戈林运兵舱"
+
+msgid "Pangolin: components"
+msgstr "潘戈林：部件"
+
+msgid "Rear left gunner"
+msgstr "炮手 左后"
+
+msgid "Rear right gunner"
+msgstr "炮手 右后"
+
+msgid "Roof gunner"
+msgstr "炮手 车顶"
+
+msgid "Rotors"
+msgstr "旋翼"
+
+msgid "Scabbard"
+msgstr "斯卡巴德"
+
+msgid "Scabbard cargo sidecar"
+msgstr "斯卡巴德载货边车"
+
+msgid "Scabbard gun sidecar"
+msgstr "斯卡巴德武装边车"
+
+msgid "Scabbard sidecar"
+msgstr "斯卡巴德边车"
+
+msgid "Scabbard: components"
+msgstr "斯卡巴德：部件"
+
+msgid "Shell"
+msgstr "谢尔"
+
+msgid "Shell bench seat"
+msgstr "谢尔长椅座位"
+
+msgid "Shell cargo crates"
+msgstr "谢尔货箱"
+
+msgid "Shell turret mount"
+msgstr "谢尔炮塔支座"
+
+msgid "Shell: components"
+msgstr "谢尔：部件"
+
+msgid "Shrimp"
+msgstr "施林普"
+
+msgid "Shrimp cargo net"
+msgstr "施林普货网"
+
+msgid "Shrimp door gun"
+msgstr "施林普舱门弩炮"
+
+msgid "Shrimp: components"
+msgstr "施林普：部件"
+
+msgid "Skull"
+msgstr "斯卡尔"
+
+msgid "Skull cargo net"
+msgstr "斯卡尔货网"
+
+msgid "Skull door gun"
+msgstr "斯卡尔舱门弩炮"
+
+msgid "Skull: components"
+msgstr "斯卡尔：部件"
+
+msgid "Strider"
+msgstr "斯特赖德"
+
+msgid "Strider bench seat"
+msgstr "斯特赖德长椅座位"
+
+msgid "Strider cargo net"
+msgstr "斯特赖德货网"
+
+msgid "Strider: components"
+msgstr "斯特赖德：部件"
+
+msgid "Tar"
+msgstr "塔尔"
+
+msgid "Tar cargo net"
+msgstr "塔尔货网"
+
+msgid "Tar thwarts"
+msgstr "塔尔划手座"
+
+msgid "Tar: components"
+msgstr "塔尔：部件"
+
+msgid "Tracks"
+msgstr "履带"
+
+msgid "Well"
+msgstr "韦尔"

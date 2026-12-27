@@ -1,0 +1,284 @@
+material madbeep_tar_Iron
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_relic_dark_g08.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_relic_dark_g08_n.png
+            }
+        }
+    }
+}
+
+material madbeep_tar_Raw
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_relic_dark_g08.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_relic_dark_g08_n.png
+            }
+        }
+    }
+}
+
+material madbeep_tar_Pole
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_bough_g02.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_bough_g02_n.png
+            }
+        }
+    }
+}
+
+material madbeep_tar_Rope
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_rope_g04.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_rope_g04_n.png
+            }
+        }
+    }
+}
+
+material madbeep_tar_Cast
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_daub_g02.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_daub_g02_n.png
+            }
+        }
+    }
+}
+
+material madbeep_tar_Inner
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_daub_g02.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_daub_g02_n.png
+            }
+        }
+    }
+}
+
+material madbeep_tar_Deck
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture OldTimber_DIF.dds
+            }
+            texture_unit normal
+            {
+                texture OldTimber_NML.dds
+            }
+        }
+    }
+}
+
+material madbeep_tar_Hood
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Leatheresque_DIF.dds
+            }
+            texture_unit normal
+            {
+                texture Leatheresque_NML.dds
+            }
+        }
+    }
+}
+
+material madbeep_tar_Hoodin
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_daub_g02.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_daub_g02_n.png
+            }
+        }
+    }
+}
+
+material madbeep_tar_Accent
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_daub_g02.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_daub_g02_n.png
+            }
+        }
+    }
+}
+
+material madbeep_tar_Hide
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Leatheresque_DIF.dds
+            }
+            texture_unit normal
+            {
+                texture Leatheresque_NML.dds
+            }
+        }
+    }
+}
+
+material madbeep_tar_Other
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_daub_g02.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_daub_g02_n.png
+            }
+        }
+    }
+}
+
+material madbeep_tar_Jar
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_daub_g02.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_daub_g02_n.png
+            }
+        }
+    }
+}
+
+material madbeep_tar_Canvas
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Tiling_Cloth_diffuse.dds
+            }
+            texture_unit normal
+            {
+                texture Tiling_Cloth_normal.dds
+            }
+        }
+    }
+}
+
+material madbeep_tar_Rubber
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_rubber_g04.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_rubber_g04_n.png
+            }
+        }
+    }
+}

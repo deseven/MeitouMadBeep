@@ -55,7 +55,7 @@ material MadBeepUpgradeEngineSteel
     }
 }
 
-material MadBeepUpgradeEngineRed
+material MadBeepUpgradeEngineOchre
 {
     technique
     {
@@ -64,17 +64,17 @@ material MadBeepUpgradeEngineRed
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture redpaintrust.dds
+                texture basicGate.dds
             }
             texture_unit normal
             {
-                texture redpaintrust_n.dds
+                texture basicGate_n.dds
             }
         }
     }
 }
 
-material MadBeepUpgradeEngineGreen
+material MadBeepUpgradeEngineSlate
 {
     technique
     {
@@ -83,7 +83,11 @@ material MadBeepUpgradeEngineGreen
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture Severe_C_01.dds
+                texture basicGate.dds
+            }
+            texture_unit normal
+            {
+                texture basicGate_n.dds
             }
         }
     }
@@ -155,11 +159,11 @@ material MadBeepUpgradeEnginePipe
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture redpaintrust.dds
+                texture Corrosion_C_12.dds
             }
             texture_unit normal
             {
-                texture redpaintrust_n.dds
+                texture Corrosion_C_12_n.dds
             }
         }
     }

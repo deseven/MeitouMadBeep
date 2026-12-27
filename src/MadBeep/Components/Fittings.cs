@@ -99,14 +99,15 @@ static partial class Components
     }
 
     /// <summary>
-    /// A light helicopter's three blades, 8 by 2 cells, and a utility helicopter's two broad ones, 12 by 2: a larger disc lifts
-    /// more with the same power, so it climbs faster and carries more; heavier and with a wider sweep to keep clear.
+    /// A light helicopter's rotor blades, 8 by 2 cells, and a heavy one's, 12 by 2: a larger disc lifts more with the same power, so it
+    /// climbs faster and carries more; heavier and with a wider sweep to keep clear. How many blades and rotors a set makes and what they
+    /// look like is each helicopter's (its rotor slot's); the items look like the Fly's and the Firefly's.
     /// </summary>
     public static readonly ComponentDefinition
-        ScrapBlades = Blades("scrap", "Fly rotor blades", 8, 45.7f, 35, 1500, "madbeep_fly_rotor.mesh"),
-        LongBlades = Blades("long", "Fly long blades", 8, 48, 60, 3000, "madbeep_fly_rotor_long.mesh"),
-        BroadScrapBlades = Blades("broad-scrap", "Firefly rotor blades", 12, 67, 180, 6000, "madbeep_firefly_rotor.mesh"),
-        BroadLongBlades = Blades("broad-long", "Firefly long blades", 12, 73, 240, 10000, "madbeep_firefly_rotor_long.mesh");
+        ScrapBlades = Blades("scrap", "Light rotor blades", 8, 45.7f, 35, 1500, "madbeep_fly_rotor.mesh"),
+        LongBlades = Blades("long", "Light long rotor blades", 8, 48, 60, 3000, "madbeep_fly_rotor_long.mesh"),
+        BroadScrapBlades = Blades("broad-scrap", "Heavy rotor blades", 12, 67, 180, 6000, "madbeep_firefly_rotor.mesh"),
+        BroadLongBlades = Blades("broad-long", "Heavy long rotor blades", 12, 73, 240, 10000, "madbeep_firefly_rotor_long.mesh");
 
     /// <summary>
     /// Armour in three tiers, each a share more of the vehicle's health and a crash harder before it breaks the vehicle: a scrap

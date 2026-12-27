@@ -1,0 +1,280 @@
+material MadBeepSkullSkullDark
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_relic_dark_g08.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_relic_dark_g08_n.png
+            }
+        }
+    }
+}
+
+material MadBeepSkullSkullInner
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_relic_dark_g08.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_relic_dark_g08_n.png
+            }
+        }
+    }
+}
+
+material MadBeepSkullSkullBone
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_relic_g04.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_relic_g04_n.png
+            }
+        }
+    }
+}
+
+material MadBeepSkullSkullSteel
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Scratch_C_13.dds
+            }
+            texture_unit normal
+            {
+                texture Scratch_C_13_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepSkullSkullIron
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture BoneLoop_DIF.dds
+            }
+            texture_unit normal
+            {
+                texture BoneLoop_NML.dds
+            }
+        }
+    }
+}
+
+material MadBeepSkullSkullHide
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Leatheresque_DIF.dds
+            }
+            texture_unit normal
+            {
+                texture Leatheresque_NML.dds
+            }
+        }
+    }
+}
+
+material MadBeepSkullSkullRope
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Tiling_Cloth_diffuse.dds
+            }
+            texture_unit normal
+            {
+                texture Tiling_Cloth_normal.dds
+            }
+        }
+    }
+}
+
+material MadBeepSkullSkullGlass
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Scratch_C_82.dds
+            }
+        }
+    }
+}
+
+material MadBeepSkullSkullPlate
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture basicGate.dds
+            }
+            texture_unit normal
+            {
+                texture basicGate_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepSkullSkullSoot
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_relic_dark_g08.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_relic_dark_g08_n.png
+            }
+        }
+    }
+}
+
+material MadBeepSkullSkullTimber
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture OldTimber_DIF.dds
+            }
+            texture_unit normal
+            {
+                texture OldTimber_NML.dds
+            }
+        }
+    }
+}
+
+material MadBeepSkullSkullRelief
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture GreeblePanel01_DIF_HI.dds
+            }
+            texture_unit normal
+            {
+                texture GreeblePanel01_NML_HI.dds
+            }
+        }
+    }
+}
+
+material MadBeepSkullSkullSack
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Tiling_Cloth_diffuse.dds
+            }
+            texture_unit normal
+            {
+                texture Tiling_Cloth_normal.dds
+            }
+        }
+    }
+}
+
+material MadBeepSkullSkullSheet
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_armour_g04.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_armour_g04_n.png
+            }
+        }
+    }
+}
+
+material MadBeepSkullSkullShell
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_relic_g04.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_relic_g04_n.png
+            }
+        }
+    }
+}

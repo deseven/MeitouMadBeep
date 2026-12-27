@@ -6,11 +6,12 @@ namespace MadBeep;
 public sealed partial class MadBeepMod
 {
     /// <summary>
-    /// The Cod: a 9 m plank sampan, a common workhorse (its physics box 24 by 8 by 90), floating 35 cm deep. The helmsman sits on the stern
-    /// deck's edge by the tiller of a scrap engine on a pivot (a long shaft over the transom), two more on a thwart under an arched straw-mat
-    /// canopy; a 5 by 5 inventory without stacking, a lantern on a bamboo pole and a grapnel's windlass at the bow; the floor between the
-    /// canopy and the bow deck takes a bay's kit (art/build_cod.py makes its meshes). A 1467 kg hull that needs an engine and a screw
-    /// (<see cref="CodSlots"/>: its stock thumper single and screw and tank make it 1645 kg, 15 kW, about 15 km/h).
+    /// The Cod: a 9 m plank sampan, a common workhorse patched with what wrecks gave (its physics box 24 by 8 by 90), floating 35 cm deep. The
+    /// helmsman sits on the stern deck's edge with the tiller of a long-tail in their hands (a light engine on a post, a long shaft over the
+    /// transom), two more on a thwart under a hide over a wreck's hoops; a 5 by 5 inventory without stacking, a lantern under the stem's hook
+    /// and a grapnel's geared winch at the bow; the floor between the shelter and the bow deck takes a bay's kit (art/build_cod.py makes its
+    /// meshes). A 1467 kg hull that needs an engine and a screw (<see cref="CodSlots"/>: its stock thumper single and screw and tank make it
+    /// 1709 kg, 15 kW, about 15 km/h).
     /// </summary>
     static VehicleDefinition Cod(string id, string name) => new(id)
     {
@@ -28,7 +29,7 @@ public sealed partial class MadBeepMod
         {
             Draft = 3.5f, SideDrag = 30, TurnRate = 0.55f,
             Form = new HullForm { Deadrise = 0.1f, Entrance = 0.35f, BowRise = 0.5f, Transom = 0.8f },
-            // A grapnel on a rope from a timber windlass on the bow deck, stowed in a roller on the bow's port side (art/build_cod.py): its
+            // A grapnel on a rope from a geared winch on the bow deck, stowed in a roller on the bow's port side (art/build_cod.py): its
             // rope reaches a river's or a shore's bed some 29 m under the water.
             Anchors = BoatAnchor(1.4f, 300, new AnchorPlace(new Vector3(3, 11.62f, 45.85f))
             {
@@ -36,61 +37,111 @@ public sealed partial class MadBeepMod
             }),
         },
         Braking = 3,
-        // The long-tail swings whole on its post with the helm (art/build_cod.py's PIVOT), its screw with it (CodSlots).
+        // The long-tail swings whole on its post with the helm (art/build_cod.py's PIVOT), its engine and its screw with it (CodSlots).
         Parts = [new VehiclePart("madbeep_cod_body.mesh"), Rudder("madbeep_cod_tail.mesh", CodPivot, CodSwing, CodTail)],
         // Everyone's feet on the floor (y 0.6), the seats' tops 4.5 over it: the stern deck's edge (its middle at z -29.5) and the thwart
-        // under the canopy (z -12); the sitting clip's hips are 1.5 ahead of the feet.
+        // under the hide (z -12); the sitting clip's hips are 1.5 ahead of the feet.
         Seats =
         [
-            new SeatDefinition(new Vector3(0, 0.6f, -31)) { Clip = Poses.Sit, Name = "Helmsman", Driver = true, Side = -1, Secured = false },
+            new SeatDefinition(new Vector3(0, 0.6f, -31)) { Clip = Poses.Drive, Name = "Helmsman", Driver = true, Side = 1, Secured = false },
             new SeatDefinition(new Vector3(-4.5f, 0.6f, -13.5f)) { Clip = Poses.Sit, Name = "Thwart right", Side = -1, Secured = false },
             new SeatDefinition(new Vector3(4.5f, 0.6f, -13.5f)) { Clip = Poses.Sit, Name = "Thwart left", Side = 1, Secured = false },
         ],
         Inventory = new InventoryDefinition(5, 5) { Stacks = false },
-        // The lantern on the bow pole (art/build_cod.py).
-        Lights = [Lantern(new Vector3(0, 13.4f, 43.2f))],
+        // The lantern under the stem's hook (art/build_cod.py).
+        Lights = [Lantern(new Vector3(0, 13.2f, 43))],
         // A work boat's horn: one low note.
         Horn = new HornDefinition { Pitch = 260, Interval = 1, Harmonics = 10, Reach = 2000 },
-        // The pipe over the engine on the stern deck, up and back (art/build_cod.py).
-        Exhausts = [new ExhaustPipe(new Vector3(3.2f, 18.4f, -41.8f), new Vector3(0, 1, -1))],
-        // The engine's head.
-        WreckFire = new Vector3(0, 14.8f, -40),
+        // The engine's middle.
+        WreckFire = CodPivot + new Vector3(0, 3, 0),
         WreckFireSize = 12,
         Slots = CodSlots(),
     };
 
     /// <summary>
-    /// The long-tail's post and its screw's hub (art/build_cod.py's PIVOT and SCREW), how fast its helmsman swings it (degrees a second) and
-    /// the share of the rudder's angle it swings by (its TAIL_SHARE: its tiller swings across the helmsman's front).
+    /// The top of the long-tail's bed over its post and its screw's hub (art/build_cod.py's PIVOT and SCREW), how far its shaft dips aft
+    /// (SHAFT_RAKE), how fast its helmsman swings it (degrees a second) and the share of the rudder's angle it swings by (its TAIL_SHARE:
+    /// no more than lets its tiller pass the helmsman hard over).
     /// </summary>
-    static readonly Vector3 CodPivot = new(0, 9.6f, -40), CodScrew = new(0, -3.11f, -64.16f);
-    const float CodSwing = 60, CodTail = 0.6f;
+    static readonly Vector3 CodPivot = new(0, 8.95f, -40), CodScrew = new(0, -3.12f, -64.16f);
+    const float CodRake = 35.58f * MathF.PI / 180, CodSwing = 60, CodTail = 0.35f;
 
     /// <summary>
-    /// The Cod's slots: its engine (the light bay; the engine on its pivot is part of the hull's mesh) and its screw, both needed,
-    /// and the floor between its canopy and its bow deck (art/build_cod.py): two thwarts for four (their middles at z 15 and 23),
-    /// cargo under a net, or a crossbow turret on a pedestal with its gunner on a stool ahead of it; and armour up to plates.
+    /// How each light engine stands on the long-tail's bed: how far along it from the bay's mount, so that its driving end meets the gearbox behind
+    /// it (art/build_cod.py's GEARBOX); whether it is turned round for that (the aero engines drive from their front, the propeller's flange);
+    /// where along the bed the lugs on its case need bearers, for one without feet; and its exhausts' ends in its own space (art/enginekit.py's
+    /// outlets).
+    /// </summary>
+    static readonly Dictionary<string, (float Along, bool Turned, float? Bearers, Vector3[] Exhausts)> CodEngines = new()
+    {
+        [Components.RattlerSingle.Id] = (-0.6f, false, null, [new(0.7f, 0.75f, -2.6f)]),
+        [Components.TwoStrokeTwin.Id] = (-0.6f, false, null, [new(-1.92f, 0.75f, -2.6f), new(1.92f, 0.75f, -2.6f)]),
+        [Components.FlatTwin.Id] = (0.85f, false, null, [new(-2.6f, 0.45f, -2.6f), new(2.6f, 0.45f, -2.6f)]),
+        [Components.ThumperSingle.Id] = (0, false, null, [new(2, 6.55f, 3.2f)]),
+        [Components.InlineFour.Id] = (-0.25f, false, null, [new(-1.5f, 0.5f, -2.95f)]),
+        [Components.FlatFour.Id] = (-0.55f, true, 1.96f, [new(-3.7f, 0.75f, -1.3f), new(3.7f, 0.75f, -0.5f)]),
+        [Components.Six.Id] = (0.28f, true, 3.6f, [new(-3.7f, 0.75f, -1.3f), new(3.7f, 0.75f, -0.5f)]),
+    };
+
+    /// <summary>
+    /// <paramref name="engine"/> on the long-tail's bed as it is, swung with it (the bay's mount is the pivot).
+    /// </summary>
+    static ComponentDefinition OnCodBed(ComponentDefinition engine) =>
+        engine.Mesh is { } mesh && CodEngines.TryGetValue(engine.Id, out var stand)
+            ? engine with
+            {
+                Parts =
+                [
+                    new VehiclePart(mesh)
+                    {
+                        Offset = new Vector3(0, 0, stand.Along), Rotation = CodTurn(stand.Turned), Motion = Helm(Vector3.Zero, CodSwing, CodTail),
+                    },
+                    .. stand.Bearers is { } bearers
+                        ? [new VehiclePart("madbeep_cod_bearers.mesh") { Offset = new Vector3(0, 0, bearers), Motion = Helm(Vector3.Zero, CodSwing, CodTail) }]
+                        : Array.Empty<VehiclePart>(),
+                ],
+            }
+            : engine;
+
+    static Quaternion CodTurn(bool turned) => turned ? Quaternion.CreateFromAxisAngle(Vector3.UnitY, MathF.PI) : Quaternion.Identity;
+
+    /// <summary>
+    /// The Cod smoking where <paramref name="engine"/>'s own exhausts end on the bed: the hot-bulb single's stack straight up, the others' stubs low
+    /// and aft.
+    /// </summary>
+    static VehicleDefinition CodSmoking(VehicleDefinition cod, ComponentDefinition engine) =>
+        CodEngines.TryGetValue(engine.Id, out var stand)
+            ? cod with
+            {
+                Exhausts = [.. stand.Exhausts.Select(end => new ExhaustPipe(CodPivot + new Vector3(0, 0, stand.Along) + Vector3.Transform(end, CodTurn(stand.Turned)),
+                    end.Y > 3 ? Vector3.UnitY : new Vector3(0, 0.3f, -1)))],
+            }
+            : cod;
+
+    /// <summary>
+    /// The Cod's slots: its engine (the light bay, open: every engine shows as it is on the long-tail's bed) and its screw, both needed,
+    /// and the floor between its shelter and its bow deck (art/build_cod.py): two thwarts for four (their middles at z 15 and 23), cargo
+    /// under a net, or any gun on a pedestal with its gunner on a stool ahead of it; and armour up to plates.
     /// </summary>
     static SlotDefinition[] CodSlots() =>
     [
         Components.EngineBay("engine", "Engine", EngineTier.Light) with
         {
             Required = true, Stock = Components.ThumperSingle,
-            Mount = new Vector3(0, 12, -40), Point = OnTop("cod", 0, -38), Box = Beside("cod", 1, -38), Draws = false,
-            Fit = (d, _) => Voiced(d, 0, 1500),
+            Mount = CodPivot, Point = OnTop("cod", 0, -38), Box = Beside("cod", -1, -36),
+            Adapt = OnCodBed, Fit = (d, engine) => Voiced(CodSmoking(d, engine), 0, 1500),
         },
         new SlotDefinition("screw")
         {
             Name = "Propeller", Kind = Components.Propeller, Width = 4, Height = 4, Required = true, Stock = Components.StockScrew,
             // The screw's hub on the long shaft's end, dipping as it does (art/build_cod.py's SCREW and SHAFT_RAKE), the item drawn there
             // turning and swung with the long-tail.
-            Mount = CodScrew, Point = OnTop("cod", 0, -46), Box = Beside("cod", -1, -46.5f),
-            Adapt = Screwed(1.5f, 0, Helm(CodPivot - CodScrew, CodSwing, CodTail), 34.58f * MathF.PI / 180),
+            Mount = CodScrew, Point = OnTop("cod", 0, -63), Box = Beside("cod", -1, -58),
+            Adapt = Screwed(1.5f, 0, Helm(CodPivot - CodScrew, CodSwing, CodTail), CodRake),
         },
         new SlotDefinition("bow")
         {
             Name = "Front bay", Kind = Components.Bay, Width = 10, Height = 8, Point = OnTop("cod", 0, 19), Box = Beside("cod", -1, 19),
-            Refuses = Only(Components.CodBenches, Components.CodRacks, Components.CodGunTub),
             Adapt = Fitted(
                 (Components.CodBenches, [new("madbeep_cod_seats.mesh")],
                 [
@@ -100,15 +151,22 @@ public sealed partial class MadBeepMod
                     new SeatDefinition(new Vector3(4, 0.6f, 21.5f)) { Clip = Poses.SitTucked, Name = "Row 2 left", Side = 1, Secured = false },
                 ]),
                 (Components.CodRacks, [new("madbeep_cod_cargo.mesh")], null),
-                // The turret's foot on the pedestal's ring, 3.5 behind and 8.3 over the gunner's feet (as the Puma's); the stool's middle at z 21.5.
+                // The gun's foot on the pedestal's head, 3.5 behind and 8.3 over the gunner's feet (as the Puma's), as far ahead as every gun needs
+                // to turn clear of the shelter's bare hoop.
                 (Components.CodGunTub, [new("madbeep_cod_turret.mesh")],
                 [
-                    Manning(new SeatDefinition(new Vector3(0, 0.6f, 20)) { Name = "Gunner", Secured = false }, new Vector3(0, 8.9f, 16.5f), 0),
+                    Manning(new SeatDefinition(new Vector3(0, 0.6f, 23.4f)) { Name = "Gunner", Secured = false }, new Vector3(0, 8.9f, 19.9f), 0),
                 ])),
         },
-        // Under the stern deck.
-        .. Tanked(EngineTier.Medium, ("Fuel tank", new Vector3(-6, 2, -28), OnTop("cod", -6, -28), Beside("cod", -1, -28.1f))),
-        Armoured("cod", OnTop("cod", 0, -15), Beside("cod", 1, -15), 120, 250),
+        // Slung outside the left quarter (art/build_cod.py's TANK).
+        .. Tanked(EngineTier.Medium, ("Fuel tank", new Vector3(10.05f, 3.5f, -35.4f), OnTop("cod", 10.05f, -35.4f), Beside("cod", 1, -36))),
+        Armoured("cod", OnTop("cod", 0, -15), Beside("cod", 1, -15), 120, 250) with
+        {
+            // The armor plates' screens and breastwork close the shelter round its thwart; the helmsman and the bay stay open.
+            Fit = (d, kit) => kit.Id == Components.ArmourPlates.Id
+                ? d with { Seats = [.. d.Seats.Select(s => s.Name is "Thwart right" or "Thwart left" ? s with { Secured = true } : s)] }
+                : d,
+        },
     ];
 
     /// <summary>

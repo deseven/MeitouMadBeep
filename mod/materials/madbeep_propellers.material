@@ -64,11 +64,11 @@ material MadBeepPropellerPropNozzle
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture redpaintrust.dds
+                texture Corrosion_C_12.dds
             }
             texture_unit normal
             {
-                texture redpaintrust_n.dds
+                texture Corrosion_C_12_n.dds
             }
         }
     }

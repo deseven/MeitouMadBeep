@@ -1,0 +1,428 @@
+material madbeep_shrimp_shrimp_Lame
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_armour_g04.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_armour_g04_n.png
+            }
+        }
+    }
+}
+
+material madbeep_shrimp_shrimp_Board
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Leatheresque_DIF.dds
+            }
+            texture_unit normal
+            {
+                texture Leatheresque_NML.dds
+            }
+        }
+    }
+}
+
+material madbeep_shrimp_shrimp_PaintBone
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_lacquer_g04.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_lacquer_g04_n.png
+            }
+        }
+    }
+}
+
+material madbeep_shrimp_shrimp_Iron
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_armour_g04.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_armour_g04_n.png
+            }
+        }
+    }
+}
+
+material madbeep_shrimp_shrimp_Edge
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_armour_g04.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_armour_g04_n.png
+            }
+        }
+    }
+}
+
+material madbeep_shrimp_shrimp_Raw
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_armour_g04.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_armour_g04_n.png
+            }
+        }
+    }
+}
+
+material madbeep_shrimp_shrimp_Lace
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_rope_g04.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_rope_g04_n.png
+            }
+        }
+    }
+}
+
+material madbeep_shrimp_shrimp_Frame
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_armour_g04.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_armour_g04_n.png
+            }
+        }
+    }
+}
+
+material madbeep_shrimp_shrimp_Deck
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_armour_g04.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_armour_g04_n.png
+            }
+        }
+    }
+}
+
+material madbeep_shrimp_shrimp_Paint
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_armour_g04.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_armour_g04_n.png
+            }
+        }
+    }
+}
+
+material madbeep_shrimp_shrimp_Hole
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture wall02.dds
+            }
+            texture_unit normal
+            {
+                texture wall02_n.dds
+            }
+        }
+    }
+}
+
+material madbeep_shrimp_shrimp_Other
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_armour_g04.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_armour_g04_n.png
+            }
+        }
+    }
+}
+
+material madbeep_shrimp_shrimp_Strap
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Leatheresque_DIF.dds
+            }
+        }
+    }
+}
+
+material madbeep_shrimp_shrimp_Cord
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_rope_g04.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_rope_g04_n.png
+            }
+        }
+    }
+}
+
+material madbeep_shrimp_shrimp_Mark
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_lacquer_g04.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_lacquer_g04_n.png
+            }
+        }
+    }
+}
+
+material madbeep_shrimp_shrimp_Wood
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture OldTimber_DIF.dds
+            }
+            texture_unit normal
+            {
+                texture OldTimber_NML.dds
+            }
+        }
+    }
+}
+
+material madbeep_shrimp_shrimp_Hide
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Leatheresque_DIF.dds
+            }
+            texture_unit normal
+            {
+                texture Leatheresque_NML.dds
+            }
+        }
+    }
+}
+
+material madbeep_shrimp_shrimp_EdgeBone
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_armour_g04.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_armour_g04_n.png
+            }
+        }
+    }
+}
+
+material madbeep_shrimp_shrimp_OtherBone
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_armour_g04.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_armour_g04_n.png
+            }
+        }
+    }
+}
+
+material madbeep_shrimp_shrimp_Lamp
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Scratch_C_82.dds
+            }
+        }
+    }
+}
+
+material madbeep_shrimp_shrimp_Accent
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_lacquer_g04.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_lacquer_g04_n.png
+            }
+        }
+    }
+}
+
+material madbeep_shrimp_shrimp_Canvas
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Tiling_Cloth_diffuse.dds
+            }
+            texture_unit normal
+            {
+                texture Tiling_Cloth_normal.dds
+            }
+        }
+    }
+}
+
+material madbeep_shrimp_shrimp_Rope
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_rope_g04.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_rope_g04_n.png
+            }
+        }
+    }
+}

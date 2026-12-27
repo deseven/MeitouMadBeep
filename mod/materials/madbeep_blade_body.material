@@ -1,0 +1,261 @@
+material madbeep_blade_Cast2
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_relic_worn_g06.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_relic_worn_g06_n.png
+            }
+        }
+    }
+}
+
+material madbeep_blade_Iron
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_relic_dark_g08.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_relic_dark_g08_n.png
+            }
+        }
+    }
+}
+
+material madbeep_blade_Raw
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_relic_dark_g08.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_relic_dark_g08_n.png
+            }
+        }
+    }
+}
+
+material madbeep_blade_Cast3
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_relic_worn_g06.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_relic_worn_g06_n.png
+            }
+        }
+    }
+}
+
+material madbeep_blade_Wood
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture OldTimber_DIF.dds
+            }
+            texture_unit normal
+            {
+                texture OldTimber_NML.dds
+            }
+        }
+    }
+}
+
+material madbeep_blade_Hide
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Leatheresque_DIF.dds
+            }
+            texture_unit normal
+            {
+                texture Leatheresque_NML.dds
+            }
+        }
+    }
+}
+
+material madbeep_blade_Copper.001
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_relic_g04.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_relic_g04_n.png
+            }
+        }
+    }
+}
+
+material madbeep_blade_Hole
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_relic_dark_g08.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_relic_dark_g08_n.png
+            }
+        }
+    }
+}
+
+material madbeep_blade_Lamp
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture HarpoonLight_DIF.dds
+            }
+        }
+    }
+}
+
+material madbeep_blade_Accent
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_relic_g04.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_relic_g04_n.png
+            }
+        }
+    }
+}
+
+material madbeep_blade_Rope
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_rope_g04.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_rope_g04_n.png
+            }
+        }
+    }
+}
+
+material madbeep_blade_Leather
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_leather_g20.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_leather_g20_n.png
+            }
+        }
+    }
+}
+
+material madbeep_blade_Canvas
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Tiling_Cloth_diffuse.dds
+            }
+            texture_unit normal
+            {
+                texture Tiling_Cloth_normal.dds
+            }
+        }
+    }
+}
+
+material madbeep_blade_Sheet
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_relic_worn_g06.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_relic_worn_g06_n.png
+            }
+        }
+    }
+}

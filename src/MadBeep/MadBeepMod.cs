@@ -8,12 +8,8 @@ using VehicleFramework;
 namespace MadBeep;
 
 /// <summary>
-/// The vehicles: the Rat (a two-seat buggy with a bay), the Geep (a one-seat scout), the Puma (a muscle pickup), the Mule (a medium
-/// truck whose frame takes a body), the Hog (an assault half-track that can be put on full tracks), the Foxhound (a motorcycle that
-/// takes a sidecar), the Cart (a hand cart, pushed by whoever walks behind its bar), the Rickshaw (a carriage pulled by up to four),
-/// the Kayak, the Dromedary (the land barge), the Pelican (the landing craft), the Goby (a fast skiff), the Cod (a sampan), the
-/// Dogfish (a corvette), the Dugong (a carrier barge), the Cetus (a 90 m barge), the Fly (a one-seat helicopter), the Firefly (a utility helicopter), the
-/// Cicada (an airship with an open deck) and the MWP1 (a two-legged walker). Each is a chassis with slots; what goes into them is the shared catalogue
+/// The vehicles: buggies, carriers, trucks and half-tracks, motorcycles, what is pushed or pulled by hand, boats, ships and barges, helicopters, an
+/// airship and a walker. Each is a chassis with slots, described in its own file under <c>Vehicles/</c>; what goes into them is the shared catalogue
 /// (<see cref="Components"/>). The framework's <c>vehicle-spawn</c> and <c>vehicle-recover</c> spawn and move them.
 /// </summary>
 public sealed partial class MadBeepMod : IMod, IModDataPhase
@@ -22,7 +18,14 @@ public sealed partial class MadBeepMod : IMod, IModDataPhase
         PelicanId = "madbeep-pelican", GeepId = "madbeep-geep", PumaId = "madbeep-puma", MuleId = "madbeep-mule", GobyId = "madbeep-goby",
         CodId = "madbeep-cod", DogfishId = "madbeep-dogfish", DugongId = "madbeep-dugong", FlyId = "madbeep-fly",
         FireflyId = "madbeep-firefly", RickshawId = "madbeep-rickshaw", CicadaId = "madbeep-cicada", HogId = "madbeep-hog",
-        FoxhoundId = "madbeep-foxhound", Mwp1Id = "madbeep-mwp1", CetusId = "madbeep-cetus";
+        FoxhoundId = "madbeep-foxhound", Mwp1Id = "madbeep-mwp1", CetusId = "madbeep-cetus",
+        HaloId = "madbeep-halo", KnotId = "madbeep-knot", DeadheadId = "madbeep-deadhead", NodderId = "madbeep-nodder",
+        BiterId = "madbeep-biter", BardId = "madbeep-bard", BladeId = "madbeep-blade", BrickId = "madbeep-brick",
+        LorisId = "madbeep-loris", OxId = "madbeep-ox", PangolinId = "madbeep-pangolin", BearId = "madbeep-bear",
+        FurnaceId = "madbeep-furnace", BonesId = "madbeep-bones", ScabbardId = "madbeep-scabbard", CrayfishId = "madbeep-crayfish",
+        DocId = "madbeep-doc", StriderId = "madbeep-strider", ShellId = "madbeep-shell", HeronId = "madbeep-heron",
+        CrabId = "madbeep-crab", TarId = "madbeep-tar", WellId = "madbeep-well", KiteId = "madbeep-kite",
+        SkullId = "madbeep-skull", ShrimpId = "madbeep-shrimp", DerrickId = "madbeep-derrick", BeamId = "madbeep-beam";
 
     /// <summary>
     /// How the Rat and the Geep hit characters: for 1000 kg at 10 m/s, 120 blunt and 15 cut (the frame's scrap edges), over two body parts;
@@ -108,8 +111,15 @@ public sealed partial class MadBeepMod : IMod, IModDataPhase
             Dromedary(DromedaryId, "Dromedary"), Pelican(PelicanId, "Pelican"), Goby(GobyId, "Goby"), Cod(CodId, "Cod"),
             Dogfish(DogfishId, "Dogfish"), Dugong(DugongId, "Dugong"), Cetus(CetusId, "Cetus"), Fly(FlyId, "Fly"), Firefly(FireflyId, "Firefly"),
             Cicada(CicadaId, "Cicada"), Mwp1(Mwp1Id, "MWP1"),
+            Halo(HaloId, "Halo"), Knot(KnotId, "Knot"), Deadhead(DeadheadId, "Deadhead"), Nodder(NodderId, "Nodder"),
+            Biter(BiterId, "Biter"), Bard(BardId, "Bard"), Blade(BladeId, "Blade"), Brick(BrickId, "Brick"),
+            Loris(LorisId, "Loris"), Ox(OxId, "Ox"), Pangolin(PangolinId, "Pangolin"), Bear(BearId, "Bear"),
+            Furnace(FurnaceId, "Furnace"), Bones(BonesId, "Bones"), Scabbard(ScabbardId, "Scabbard"), Crayfish(CrayfishId, "Crayfish"),
+            Doc(DocId, "Doc"), Strider(StriderId, "Strider"), Shell(ShellId, "Shell"), Heron(HeronId, "Heron"),
+            Crab(CrabId, "Crab"), Tar(TarId, "Tar"), Well(WellId, "Well"), Kite(KiteId, "Kite"),
+            Skull(SkullId, "Skull"), Shrimp(ShrimpId, "Shrimp"), Derrick(DerrickId, "Derrick"), Beam(BeamId, "Beam"),
         ];
-        return ([.. vehicles.Select(Pictured).Select(Powered).Select(Templated)], Components.All);
+        return ([.. vehicles.Select(Pictured).Select(Powered).Select(Owned).Select(Armed).Select(Templated)], Components.All);
     });
 
     /// <summary>
@@ -118,11 +128,39 @@ public sealed partial class MadBeepMod : IMod, IModDataPhase
     /// </summary>
     internal static readonly Dictionary<string, Vector2> Tops = new()
     {
-        ["rat"] = new(24, 50), ["goby"] = new(20, 67), ["fly"] = new(77, 115), ["cart"] = new(13, 29), ["cicada"] = new(95, 526),
-        ["cod"] = new(28, 136), ["dogfish"] = new(53, 230), ["dromedary"] = new(163, 438), ["dugong"] = new(151, 421),
-        ["firefly"] = new(30, 215), ["foxhound"] = new(9, 23), ["geep"] = new(17, 28), ["hog"] = new(30, 71), ["kayak"] = new(8, 43),
-        ["mule"] = new(28, 86), ["pelican"] = new(52, 141), ["puma"] = new(22, 50), ["rickshaw"] = new(18, 56), ["mwp1"] = new(41, 55),
+        ["rat"] = new(24, 50), ["goby"] = new(20, 67), ["fly"] = new(83, 121), ["cart"] = new(13, 29), ["cicada"] = new(98, 524),
+        ["cod"] = new(28, 136), ["dogfish"] = new(62, 235), ["dromedary"] = new(163, 438), ["dugong"] = new(151, 421),
+        ["firefly"] = new(105, 112), ["foxhound"] = new(8, 24), ["geep"] = new(17, 28), ["hog"] = new(29, 76), ["kayak"] = new(8, 43),
+        ["mule"] = new(28, 89), ["pelican"] = new(51, 157), ["puma"] = new(22, 50), ["rickshaw"] = new(18, 56), ["mwp1"] = new(41, 55),
         ["cetus"] = new(297, 949),
+        ["halo"] = new(27, 51),
+        ["knot"] = new(26, 58),
+        ["deadhead"] = new(26, 55),
+        ["nodder"] = new(27, 60),
+        ["biter"] = new(29, 67),
+        ["bard"] = new(23, 51),
+        ["blade"] = new(25, 49),
+        ["brick"] = new(28, 90),
+        ["loris"] = new(29, 91),
+        ["ox"] = new(32, 81),
+        ["pangolin"] = new(35, 80),
+        ["bear"] = new(34, 80),
+        ["furnace"] = new(30, 80),
+        ["bones"] = new(9, 24),
+        ["scabbard"] = new(9, 29),
+        ["crayfish"] = new(60, 233),
+        ["doc"] = new(24, 72),
+        ["strider"] = new(25, 61),
+        ["shell"] = new(21, 69),
+        ["heron"] = new(31, 141),
+        ["crab"] = new(36, 116),
+        ["tar"] = new(30, 138),
+        ["well"] = new(65, 89),
+        ["kite"] = new(77, 88),
+        ["skull"] = new(134, 203),
+        ["shrimp"] = new(36, 215),
+        ["derrick"] = new(103, 222),
+        ["beam"] = new(162, 135),
     };
 
     /// <summary>
@@ -140,6 +178,24 @@ public sealed partial class MadBeepMod : IMod, IModDataPhase
 
     static VehicleDefinition Powered(VehicleDefinition vehicle) =>
         vehicle.Medium == VehicleMedium.Ground && vehicle.Power.Source == PowerSource.Engine ? vehicle with { LeastClimb = LeastGroundClimb } : vehicle;
+
+    /// <summary>
+    /// <paramref name="vehicle"/> whose slots refuse the parts that are another vehicle's own (<see cref="Components.Owner"/>), beside what they
+    /// refuse themselves.
+    /// </summary>
+    static VehicleDefinition Owned(VehicleDefinition vehicle) => vehicle with
+    {
+        Slots = [.. vehicle.Slots.Select(s => s with { Refuses = part => Components.Owner(part) is { } owner && owner != vehicle.Name ? Refused : s.Refuses?.Invoke(part) })],
+    };
+
+    /// <summary>
+    /// <paramref name="vehicle"/> whose mounts keep the guns off their gunners' heads (<see cref="Components.OnPosts"/>), after what its slots make
+    /// of a component themselves.
+    /// </summary>
+    static VehicleDefinition Armed(VehicleDefinition vehicle) => vehicle with
+    {
+        Slots = [.. vehicle.Slots.Select(s => s with { AdaptBeside = (kit, installed) => Components.OnPosts(s.Id, s.AdaptBeside?.Invoke(kit, installed) ?? kit, installed) })],
+    };
 
     /// <summary>
     /// <paramref name="vehicle"/> with its picture from above (the file's path in the mod's folder: <see cref="Initialize"/> knows the folder).
@@ -160,6 +216,34 @@ public sealed partial class MadBeepMod : IMod, IModDataPhase
         ["rat"] = 450, ["goby"] = 480, ["fly"] = 480, ["cart"] = 480, ["cicada"] = 480, ["cod"] = 480, ["dogfish"] = 480, ["dromedary"] = 480,
         ["dugong"] = 440, ["firefly"] = 480, ["foxhound"] = 480, ["geep"] = 355, ["hog"] = 480, ["kayak"] = 480, ["mule"] = 480,
         ["pelican"] = 480, ["puma"] = 480, ["rickshaw"] = 480, ["mwp1"] = 345, ["cetus"] = 430,
+        ["halo"] = 405,
+        ["knot"] = 450,
+        ["deadhead"] = 455,
+        ["nodder"] = 480,
+        ["biter"] = 480,
+        ["bard"] = 480,
+        ["blade"] = 425,
+        ["brick"] = 480,
+        ["loris"] = 480,
+        ["ox"] = 480,
+        ["pangolin"] = 480,
+        ["bear"] = 480,
+        ["furnace"] = 480,
+        ["bones"] = 480,
+        ["scabbard"] = 480,
+        ["crayfish"] = 480,
+        ["doc"] = 480,
+        ["strider"] = 480,
+        ["shell"] = 480,
+        ["heron"] = 480,
+        ["crab"] = 480,
+        ["tar"] = 480,
+        ["well"] = 480,
+        ["kite"] = 480,
+        ["skull"] = 480,
+        ["shrimp"] = 480,
+        ["derrick"] = 480,
+        ["beam"] = 320,
     };
 
     /// <summary>
@@ -170,13 +254,20 @@ public sealed partial class MadBeepMod : IMod, IModDataPhase
     const float BlockWidth = 140, ColumnGap = 38;
 
     /// <summary>
-    /// The gap of the vehicles that need another one: the ships with side thrusters (blocks up to 241 wide, in Russian); the Firefly, whose
-    /// slots lie so close together that its lines need the length to spread; the MWP1, as only its pods reach the picture's sides; and the Fly,
-    /// whose blocks stand on its picture, in the free corners between the rotor's blades.
+    /// The gap of the vehicles that need another one: the ships with side thrusters (blocks up to 241 wide, in Russian); the MWP1, as only its
+    /// pods reach the picture's sides; the Shrimp, whose slots lie so close together that its lines need the length to spread; and the other
+    /// helicopters, whose blocks stand on their pictures, in the free corners beside the rotors.
     /// </summary>
     static readonly Dictionary<string, float> ColumnGaps = new()
     {
-        ["dogfish"] = 50, ["dugong"] = 50, ["cetus"] = 50, ["firefly"] = 70, ["mwp1"] = 17, ["fly"] = -75,
+        ["dogfish"] = 50, ["dugong"] = 50, ["cetus"] = 50, ["firefly"] = -80, ["mwp1"] = 17, ["fly"] = -75,
+        ["crayfish"] = 50,
+        ["well"] = -40,
+        ["kite"] = -75,
+        ["skull"] = -12,    // the widest its room leaves beside three broad blades
+        ["shrimp"] = 70,
+        ["derrick"] = 35,
+        ["beam"] = -46,
     };
 
     /// <summary>
@@ -534,6 +625,13 @@ public sealed partial class MadBeepMod : IMod, IModDataPhase
                 : kit,
         };
     }
+
+    /// <summary>
+    /// What <paramref name="vehicle"/> draws of a set of <paramref name="blades"/>: its own rotor (made by its build script), <c>_long</c> for the longer
+    /// ones, <paramref name="end"/> naming one of several (<c>_right</c>).
+    /// </summary>
+    static string RotorOf(string vehicle, ComponentDefinition blades, string end = "") =>
+        $"madbeep_{vehicle}_rotor{(blades.Id == Components.LongBlades.Id || blades.Id == Components.BroadLongBlades.Id ? "_long" : "")}{end}.mesh";
 
     /// <summary>
     /// A suspension as one chassis has it: what it weighs there, how much higher it sets the body over the stock one (for a chassis

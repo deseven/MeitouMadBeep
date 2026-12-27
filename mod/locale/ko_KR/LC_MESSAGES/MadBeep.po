@@ -309,12 +309,6 @@ msgstr "파이어플라이 화물망"
 msgid "Firefly door gun"
 msgstr "파이어플라이 도어 건"
 
-msgid "Firefly long blades"
-msgstr "파이어플라이 긴 블레이드"
-
-msgid "Firefly rotor blades"
-msgstr "파이어플라이 로터 블레이드"
-
 msgid "Firefly: components"
 msgstr "파이어플라이: 부품"
 
@@ -329,15 +323,6 @@ msgstr ""
 
 msgid "Fly"
 msgstr "플라이"
-
-msgid "Fly long blades"
-msgstr "플라이 긴 블레이드"
-
-msgid "Fly rotor blades"
-msgstr "플라이 로터 블레이드"
-
-msgid "Fly: components"
-msgstr "플라이: 부품"
 
 msgid "Fore bay"
 msgstr "전방 적재칸"
@@ -366,26 +351,8 @@ msgstr "폭스하운드 화물 사이드카"
 msgid "Foxhound gun sidecar"
 msgstr "폭스하운드 포탑 사이드카"
 
-msgid "Foxhound long-travel forks"
-msgstr "폭스하운드 롱 트래블 포크"
-
-msgid "Foxhound off-road forks"
-msgstr "폭스하운드 오프로드 포크"
-
-msgid "Foxhound all-terrain tires"
-msgstr "폭스하운드 올터레인 타이어"
-
-msgid "Foxhound off-road tires"
-msgstr "폭스하운드 오프로드 타이어"
-
-msgid "Foxhound sand paddles"
-msgstr "폭스하운드 샌드 패들"
-
 msgid "Foxhound sidecar"
 msgstr "폭스하운드 사이드카"
-
-msgid "Foxhound stock forks"
-msgstr "폭스하운드 기본 포크"
 
 msgid "Foxhound: components"
 msgstr "폭스하운드: 부품"
@@ -497,9 +464,6 @@ msgstr "조타수"
 
 msgid "Hog"
 msgstr "호그"
-
-msgid "Hog full track"
-msgstr "호그 전궤도"
 
 msgid "Hog gun deck"
 msgstr "호그 포좌 갑판"
@@ -1475,3 +1439,501 @@ msgstr "네 다리. 가장 빠르고 경사와 타격에서 두 다리보다 안
 
 msgid "Lobs twenty rockets into a crowd of six or more 30 to 150 m off, if no friends are near."
 msgstr "30~150m 떨어진 여섯 이상의 무리에 로켓 스무 발을 포물선으로 쏜다. 근처에 아군이 있으면 쏘지 않는다."
+
+msgid "A cargo box on a wheel of its own, for either side of the motorcycle."
+msgstr "전용 바퀴에 얹은 화물 상자. 오토바이의 좌우 어느 쪽에나 달 수 있다."
+
+msgid "A fuel truck's tank: workers refuel other vehicles from it. The truck's own engine doesn't use it."
+msgstr "급유차의 탱크. 일꾼이 여기서 다른 차량에 주유한다. 차량 자신의 엔진은 쓰지 않는다."
+
+msgid "A passenger's tub on a wheel of its own, for either side of the motorcycle."
+msgstr "전용 바퀴에 얹은 승객용 통. 오토바이의 좌우 어느 쪽에나 달 수 있다."
+
+msgid "A second net as big as the first, lashed down ahead of the nest: with it the boat carries twice as much."
+msgstr "첫 번째 그물만큼 큰 두 번째 그물로, 둥지 앞에 단단히 묶여 있다. 이것이 있으면 배에 두 배를 실을 수 있다."
+
+msgid "Aft bench 1 middle"
+msgstr "후방 벤치 1 가운데"
+
+msgid "Aft bench 1 port"
+msgstr "후방 벤치 1 좌현"
+
+msgid "Aft bench 1 stbd"
+msgstr "후방 벤치 1 우현"
+
+msgid "Aft bench 2 middle"
+msgstr "후방 벤치 2 가운데"
+
+msgid "Aft bench 2 port"
+msgstr "후방 벤치 2 좌현"
+
+msgid "Aft bench 2 stbd"
+msgstr "후방 벤치 2 우현"
+
+msgid "Aft lookout port"
+msgstr "후방 감시병 좌현"
+
+msgid "Aft lookout stbd"
+msgstr "후방 감시병 우현"
+
+msgid "An armored gunner's place with a turret mount. The turret itself is fitted separately."
+msgstr "포탑 거치대가 달린 장갑 사수 자리. 포탑 자체는 따로 장착한다."
+
+msgid "An armored tub on a wheel of its own, with a turret mount, for either side of the motorcycle."
+msgstr "전용 바퀴에 얹은 장갑 통. 포탑 거치대가 있으며 오토바이의 좌우 어느 쪽에나 달 수 있다."
+
+msgid "Bard"
+msgstr "바드"
+
+msgid "Bard bench seats"
+msgstr "바드 벤치 좌석 2열"
+
+msgid "Bard cargo racks"
+msgstr "바드 화물 선반"
+
+msgid "Bard gun pedestal"
+msgstr "바드 포좌 받침대"
+
+msgid "Bard: components"
+msgstr "바드: 부품"
+
+msgid "Beam"
+msgstr "빔"
+
+msgid "Beam cargo net"
+msgstr "빔 화물망"
+
+msgid "Beam side gun"
+msgstr "빔 측면 포"
+
+msgid "Beam: components"
+msgstr "빔: 부품"
+
+msgid "Bear"
+msgstr "베어"
+
+msgid "Bear cargo hold"
+msgstr "베어 화물칸"
+
+msgid "Bear gun deck"
+msgstr "베어 포좌 갑판"
+
+msgid "Bear troop cabin"
+msgstr "베어 병력 칸"
+
+msgid "Bear: components"
+msgstr "베어: 부품"
+
+msgid "Bench 3 port"
+msgstr "벤치 3 좌현"
+
+msgid "Bench 3 stbd"
+msgstr "벤치 3 우현"
+
+msgid "Bench front"
+msgstr "벤치 앞"
+
+msgid "Bench rear"
+msgstr "벤치 뒤"
+
+msgid "Biter"
+msgstr "바이터"
+
+msgid "Biter bench seats"
+msgstr "바이터 벤치 좌석 2열"
+
+msgid "Biter cargo racks"
+msgstr "바이터 화물 선반"
+
+msgid "Biter gun deck"
+msgstr "바이터 포좌 갑판"
+
+msgid "Biter: components"
+msgstr "바이터: 부품"
+
+msgid "Blade"
+msgstr "블레이드"
+
+msgid "Blade bench seat"
+msgstr "블레이드 벤치 좌석"
+
+msgid "Blade trunk"
+msgstr "블레이드 트렁크"
+
+msgid "Blade turret mount"
+msgstr "블레이드 포탑 거치대"
+
+msgid "Blade: components"
+msgstr "블레이드: 부품"
+
+msgid "Bones"
+msgstr "본즈"
+
+msgid "Brick"
+msgstr "브릭"
+
+msgid "Brick covered bed"
+msgstr "브릭 덮개 적재함"
+
+msgid "Brick gun platform"
+msgstr "브릭 포대"
+
+msgid "Brick passenger box"
+msgstr "브릭 승객 칸"
+
+msgid "Brick: components"
+msgstr "브릭: 부품"
+
+msgid "Cabin 4 left"
+msgstr "선실 4 왼쪽"
+
+msgid "Cabin 4 right"
+msgstr "선실 4 오른쪽"
+
+msgid "Crab"
+msgstr "크랩"
+
+msgid "Crab bench seats"
+msgstr "크랩 벤치 좌석 2열"
+
+msgid "Crab bow gun tub"
+msgstr "크랩 선수 포좌"
+
+msgid "Crab cargo racks"
+msgstr "크랩 화물 선반"
+
+msgid "Crab roof gun tub"
+msgstr "크랩 지붕 포좌"
+
+msgid "Crab roof rack"
+msgstr "크랩 지붕 선반"
+
+msgid "Crab: components"
+msgstr "크랩: 부품"
+
+msgid "Crayfish"
+msgstr "크레이피시"
+
+msgid "Crayfish crew cabin"
+msgstr "크레이피시 승무원 선실"
+
+msgid "Crayfish deck benches"
+msgstr "크레이피시 갑판 벤치"
+
+msgid "Crayfish deck cargo"
+msgstr "크레이피시 갑판 화물"
+
+msgid "Crayfish triple gun deck"
+msgstr "크레이피시 3연장 포갑판"
+
+msgid "Crayfish twin gun deck"
+msgstr "크레이피시 2연장 포갑판"
+
+msgid "Crayfish: components"
+msgstr "크레이피시: 부품"
+
+msgid "Deadhead"
+msgstr "데드헤드"
+
+msgid "Deadhead bench seats"
+msgstr "데드헤드 벤치 좌석 2열"
+
+msgid "Deadhead cargo racks"
+msgstr "데드헤드 화물 선반"
+
+msgid "Deadhead gun pedestal"
+msgstr "데드헤드 포좌 받침대"
+
+msgid "Deadhead: components"
+msgstr "데드헤드: 부품"
+
+msgid "Derrick"
+msgstr "데릭"
+
+msgid "Derrick cargo net"
+msgstr "데릭 화물망"
+
+msgid "Derrick door gun"
+msgstr "데릭 도어 건"
+
+msgid "Derrick: components"
+msgstr "데릭: 부품"
+
+msgid "Doc"
+msgstr "닥"
+
+msgid "Doc bench seats"
+msgstr "닥 벤치 좌석 2열"
+
+msgid "Doc cargo crates"
+msgstr "닥 화물 상자"
+
+msgid "Doc gun pedestal"
+msgstr "닥 포좌 받침대"
+
+msgid "Doc: components"
+msgstr "닥: 부품"
+
+msgid "Front left gunner"
+msgstr "사수 왼쪽 앞"
+
+msgid "Front right gunner"
+msgstr "사수 오른쪽 앞"
+
+msgid "Full track"
+msgstr "전궤도"
+
+msgid "Furnace"
+msgstr "퍼니스"
+
+msgid "Furnace bench seats"
+msgstr "퍼니스 벤치 좌석 2열"
+
+msgid "Furnace cargo racks"
+msgstr "퍼니스 화물 선반"
+
+msgid "Furnace gun deck"
+msgstr "퍼니스 포좌 갑판"
+
+msgid "Furnace: components"
+msgstr "퍼니스: 부품"
+
+msgid "Gunners' places in the open, each with a turret mount. The turrets are fitted separately."
+msgstr "개방된 사수 자리마다 포탑 거치대가 있다. 포탑은 따로 장착한다."
+
+msgid "Halo"
+msgstr "헤일로"
+
+msgid "Halo bench seat"
+msgstr "헤일로 벤치 좌석"
+
+msgid "Halo trunk"
+msgstr "헤일로 트렁크"
+
+msgid "Halo turret mount"
+msgstr "헤일로 포탑 거치대"
+
+msgid "Halo: components"
+msgstr "헤일로: 부품"
+
+msgid "Heavy long rotor blades"
+msgstr "중량 긴 로터 블레이드"
+
+msgid "Heavy rotor blades"
+msgstr "중량 로터 블레이드"
+
+msgid "Heron"
+msgstr "헤론"
+
+msgid "Heron cargo net"
+msgstr "헤론 화물망"
+
+msgid "Heron gun pedestal"
+msgstr "헤론 포좌 받침대"
+
+msgid "Heron thwarts"
+msgstr "헤론 노 젓는 자리"
+
+msgid "Heron: components"
+msgstr "헤론: 부품"
+
+msgid "Kite"
+msgstr "카이트"
+
+msgid "Knot"
+msgstr "노트"
+
+msgid "Knot bench seat"
+msgstr "노트 벤치 좌석"
+
+msgid "Knot trunk"
+msgstr "노트 트렁크"
+
+msgid "Knot turret mount"
+msgstr "노트 포탑 거치대"
+
+msgid "Knot: components"
+msgstr "노트: 부품"
+
+msgid "Left sidecar"
+msgstr "왼쪽 사이드카"
+
+msgid "Light long rotor blades"
+msgstr "경량 긴 로터 블레이드"
+
+msgid "Light rotor blades"
+msgstr "경량 로터 블레이드"
+
+msgid "Loris"
+msgstr "로리스"
+
+msgid "Loris bench seats"
+msgstr "로리스 벤치 좌석 2열"
+
+msgid "Loris cargo deck"
+msgstr "로리스 화물 갑판"
+
+msgid "Loris fuel tank"
+msgstr "로리스 연료 탱크"
+
+msgid "Loris gun platform"
+msgstr "로리스 포대"
+
+msgid "Loris: components"
+msgstr "로리스: 부품"
+
+msgid "Motorcycle all-terrain tires"
+msgstr "오토바이 올터레인 타이어"
+
+msgid "Motorcycle long-travel forks"
+msgstr "오토바이 롱 트래블 포크"
+
+msgid "Motorcycle off-road forks"
+msgstr "오토바이 오프로드 포크"
+
+msgid "Motorcycle off-road tires"
+msgstr "오토바이 오프로드 타이어"
+
+msgid "Motorcycle sand paddles"
+msgstr "오토바이 샌드 패들"
+
+msgid "Motorcycle stock forks"
+msgstr "오토바이 기본 포크"
+
+msgid "Nodder"
+msgstr "노더"
+
+msgid "Nodder bench seats"
+msgstr "노더 벤치 좌석 2열"
+
+msgid "Nodder cargo racks"
+msgstr "노더 화물 선반"
+
+msgid "Nodder gun pedestal"
+msgstr "노더 포좌 받침대"
+
+msgid "Nodder: components"
+msgstr "노더: 부품"
+
+msgid "Ox"
+msgstr "옥스"
+
+msgid "Ox bench seats"
+msgstr "옥스 벤치 좌석 2열"
+
+msgid "Ox covered bed"
+msgstr "옥스 덮개 적재함"
+
+msgid "Ox gun platform"
+msgstr "옥스 포대"
+
+msgid "Ox: components"
+msgstr "옥스: 부품"
+
+msgid "Pangolin"
+msgstr "팡골린"
+
+msgid "Pangolin gun deck"
+msgstr "팡골린 포좌 갑판"
+
+msgid "Pangolin troop cabin"
+msgstr "팡골린 병력 칸"
+
+msgid "Pangolin: components"
+msgstr "팡골린: 부품"
+
+msgid "Rear left gunner"
+msgstr "사수 왼쪽 뒤"
+
+msgid "Rear right gunner"
+msgstr "사수 오른쪽 뒤"
+
+msgid "Roof gunner"
+msgstr "사수 지붕"
+
+msgid "Rotors"
+msgstr "로터"
+
+msgid "Scabbard"
+msgstr "스캐버드"
+
+msgid "Scabbard cargo sidecar"
+msgstr "스캐버드 화물 사이드카"
+
+msgid "Scabbard gun sidecar"
+msgstr "스캐버드 포탑 사이드카"
+
+msgid "Scabbard sidecar"
+msgstr "스캐버드 사이드카"
+
+msgid "Scabbard: components"
+msgstr "스캐버드: 부품"
+
+msgid "Shell"
+msgstr "셸"
+
+msgid "Shell bench seat"
+msgstr "셸 벤치 좌석"
+
+msgid "Shell cargo crates"
+msgstr "셸 화물 상자"
+
+msgid "Shell turret mount"
+msgstr "셸 포탑 거치대"
+
+msgid "Shell: components"
+msgstr "셸: 부품"
+
+msgid "Shrimp"
+msgstr "슈림프"
+
+msgid "Shrimp cargo net"
+msgstr "슈림프 화물망"
+
+msgid "Shrimp door gun"
+msgstr "슈림프 도어 건"
+
+msgid "Shrimp: components"
+msgstr "슈림프: 부품"
+
+msgid "Skull"
+msgstr "스컬"
+
+msgid "Skull cargo net"
+msgstr "스컬 화물망"
+
+msgid "Skull door gun"
+msgstr "스컬 도어 건"
+
+msgid "Skull: components"
+msgstr "스컬: 부품"
+
+msgid "Strider"
+msgstr "스트라이더"
+
+msgid "Strider bench seat"
+msgstr "스트라이더 벤치 좌석"
+
+msgid "Strider cargo net"
+msgstr "스트라이더 화물망"
+
+msgid "Strider: components"
+msgstr "스트라이더: 부품"
+
+msgid "Tar"
+msgstr "타르"
+
+msgid "Tar cargo net"
+msgstr "타르 화물망"
+
+msgid "Tar thwarts"
+msgstr "타르 노 젓는 자리"
+
+msgid "Tar: components"
+msgstr "타르: 부품"
+
+msgid "Tracks"
+msgstr "궤도"
+
+msgid "Well"
+msgstr "웰"

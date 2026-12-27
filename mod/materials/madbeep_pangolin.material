@@ -1,0 +1,359 @@
+material MadBeepPangolinBlack
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_armour_g16.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_armour_g16_n.png
+            }
+        }
+    }
+}
+
+material MadBeepPangolinTimber
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture OldTimber_DIF.dds
+            }
+            texture_unit normal
+            {
+                texture OldTimber_NML.dds
+            }
+        }
+    }
+}
+
+material MadBeepPangolinDeck
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture OldTimber_DIF.dds
+            }
+            texture_unit normal
+            {
+                texture OldTimber_NML.dds
+            }
+        }
+    }
+}
+
+material MadBeepPangolinDusk
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_armour_g16.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_armour_g16_n.png
+            }
+        }
+    }
+}
+
+material MadBeepPangolinIron
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_armour_g16.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_armour_g16_n.png
+            }
+        }
+    }
+}
+
+material MadBeepPangolinSteel
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_armour_g16.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_armour_g16_n.png
+            }
+        }
+    }
+}
+
+material MadBeepPangolinWorn
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_relic_g04.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_relic_g04_n.png
+            }
+        }
+    }
+}
+
+material MadBeepPangolinRim
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_armour_g16.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_armour_g16_n.png
+            }
+        }
+    }
+}
+
+material MadBeepPangolinRust
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_armour_g16.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_armour_g16_n.png
+            }
+        }
+    }
+}
+
+material MadBeepPangolinBronze
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_armour_g16.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_armour_g16_n.png
+            }
+        }
+    }
+}
+
+material MadBeepPangolinPipe
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture BoneLoop_DIF.dds
+            }
+            texture_unit normal
+            {
+                texture BoneLoop_NML.dds
+            }
+        }
+    }
+}
+
+material MadBeepPangolinPit
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture wall02.dds
+            }
+        }
+    }
+}
+
+material MadBeepPangolinHide
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Leatheresque_DIF.dds
+            }
+            texture_unit normal
+            {
+                texture Leatheresque_NML.dds
+            }
+        }
+    }
+}
+
+material MadBeepPangolinCord
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_rope_g08.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_rope_g08_n.png
+            }
+        }
+    }
+}
+
+material MadBeepPangolinPelt
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Leatheresque_DIF.dds
+            }
+            texture_unit normal
+            {
+                texture Leatheresque_NML.dds
+            }
+        }
+    }
+}
+
+material MadBeepPangolinStrap
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Leatheresque_DIF.dds
+            }
+            texture_unit normal
+            {
+                texture Leatheresque_NML.dds
+            }
+        }
+    }
+}
+
+material MadBeepPangolinBone
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Scratch_C_82.dds
+            }
+        }
+    }
+}
+
+material MadBeepPangolinHorn
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Scratch_C_82.dds
+            }
+        }
+    }
+}
+
+material MadBeepPangolinPaint
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Scratch_C_82.dds
+            }
+        }
+    }
+}
+
+material MadBeepPangolinLamp
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Scratch_C_82.dds
+            }
+        }
+    }
+}

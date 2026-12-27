@@ -1,0 +1,417 @@
+material madbeep_strider_nest_Cast.001
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_daub_g02.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_daub_g02_n.png
+            }
+        }
+    }
+}
+
+material madbeep_strider_nest_Lining
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_daub_g02.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_daub_g02_n.png
+            }
+        }
+    }
+}
+
+material madbeep_strider_nest_Other.001
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_daub_g02.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_daub_g02_n.png
+            }
+        }
+    }
+}
+
+material madbeep_strider_nest_Cord
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_rope_g04.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_rope_g04_n.png
+            }
+        }
+    }
+}
+
+material madbeep_strider_nest_Bough
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_bough_g02.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_bough_g02_n.png
+            }
+        }
+    }
+}
+
+material madbeep_strider_nest_Thread.001
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_daub_g02.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_daub_g02_n.png
+            }
+        }
+    }
+}
+
+material madbeep_strider_nest_Pole.001
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_bough_g02.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_bough_g02_n.png
+            }
+        }
+    }
+}
+
+material madbeep_strider_nest_Canvas.001
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Tiling_Cloth_diffuse.dds
+            }
+            texture_unit normal
+            {
+                texture Tiling_Cloth_normal.dds
+            }
+        }
+    }
+}
+
+material madbeep_strider_nest_Burlap
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Tiling_Cloth_diffuse.dds
+            }
+            texture_unit normal
+            {
+                texture Tiling_Cloth_normal.dds
+            }
+        }
+    }
+}
+
+material madbeep_strider_nest_Clay
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_daub_g02.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_daub_g02_n.png
+            }
+        }
+    }
+}
+
+material madbeep_strider_nest_Hide.001
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Leatheresque_DIF.dds
+            }
+            texture_unit normal
+            {
+                texture Leatheresque_NML.dds
+            }
+        }
+    }
+}
+
+material madbeep_strider_nest_Wrap
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Tiling_Cloth_diffuse.dds
+            }
+            texture_unit normal
+            {
+                texture Tiling_Cloth_normal.dds
+            }
+        }
+    }
+}
+
+material madbeep_strider_nest_Black
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_relic_dark_g08.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_relic_dark_g08_n.png
+            }
+        }
+    }
+}
+
+material madbeep_strider_nest_Horn
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_daub_g02.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_daub_g02_n.png
+            }
+        }
+    }
+}
+
+material madbeep_strider_nest_Comb.001
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_daub_g02.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_daub_g02_n.png
+            }
+        }
+    }
+}
+
+material madbeep_strider_nest_Hole
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_daub_g02.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_daub_g02_n.png
+            }
+        }
+    }
+}
+
+material madbeep_strider_nest_Rope.001
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_rope_g04.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_rope_g04_n.png
+            }
+        }
+    }
+}
+
+material madbeep_strider_nest_Iron.001
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_relic_dark_g08.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_relic_dark_g08_n.png
+            }
+        }
+    }
+}
+
+material madbeep_strider_nest_Rubber
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_rubber_g04.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_rubber_g04_n.png
+            }
+        }
+    }
+}
+
+material madbeep_strider_nest_Leather.001
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_leather_g20.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_leather_g20_n.png
+            }
+        }
+    }
+}
+
+material madbeep_strider_nest_Raw.001
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_relic_dark_g08.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_relic_dark_g08_n.png
+            }
+        }
+    }
+}
+
+material madbeep_strider_nest_Skin
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Tiling_Cloth_diffuse.dds
+            }
+            texture_unit normal
+            {
+                texture Tiling_Cloth_normal.dds
+            }
+        }
+    }
+}

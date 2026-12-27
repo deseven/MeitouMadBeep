@@ -11,6 +11,8 @@ Writes, in the framework's carriage parts (src/MadBeep/Components/Turrets.cs has
     madbeep_mg_pedestal.mesh  the pintle's socket bolted to the mount's floor (fixed), its origin at the mount's foot.
     madbeep_mg_cradle.mesh    the cradle turning in the socket, up to the trunnions ELBOW over the foot, its origin at the foot.
     madbeep_mg_shield.mesh    a gun shield tilting with the gun, its origin at the trunnions.
+    madbeep_mg_post.mesh      the post that sets the pintle POST higher where the gunner sits close under it, its origin at the mount's foot.
+    madbeep_harpoon_neck.mesh what carries the column of the game's harpoon guns, which ends NECK over the mount's foot, its origin.
     madbeep_turret_mg.mesh    all of them at rest, for the item on the ground and its icon (madbeep-turret-mg).
     madbeep_ammo_hmg_can.mesh   a can of 100 rounds (the item madbeep-ammo-hmg-can), its origin the middle of its underside.
     madbeep_ammo_hmg_crate.mesh a wooden crate of 1000 rounds (the item madbeep-ammo-hmg), its origin the middle of its underside.
@@ -57,6 +59,8 @@ from build_engines import render_preview  # noqa: E402
 from build_upgrades import settle  # noqa: E402
 
 ELBOW = 3.5
+POST = 5.0
+NECK = 1.77
 MUZZLE = 12.9
 GATLING_MUZZLE = 11.8
 # The launcher: the turntable's middle in the back mount's space, the trunnions over it, the tubes' x and y in the box and their mouths.
@@ -116,6 +120,38 @@ def cradle(P):
         P.box(f"arm{s}", (s * 0.75, 2.45, -0.45), (s * 1.05, ELBOW, 0.45), "ek_dark", 0.04)
         P.cyl(f"arm_top{s}", (s * 0.9, ELBOW, 0), 0.42, 0.2, "ek_dark", axis="x", segments=12, bevel=0.04)
         P.cyl(f"cap{s}", (s * 1.12, ELBOW, 0), 0.32, 0.14, "ek_steel", axis="x", segments=8, bevel=0.02)
+
+
+def post(P):
+    """The post under the pintle where its gun has to clear the gunner's head: a tube on a flange with four gussets, a thinner one drawn out
+    of it and held by a clamp with its lever, and on top the plate the pintle's flange is bolted to, POST over the foot."""
+    P.cyl("flange", (0, 0.15, 0), 1.6, 0.3, "ek_dark", segments=16, bevel=0.05)
+    ek.bolts(P, "flange_bolt", [(1.28 * math.cos(a), 0.34, 1.28 * math.sin(a)) for a in [math.pi * k / 2 for k in range(4)]], "y", 0.12, 0.1)
+    P.cyl("tube", (0, 1.6, 0), 0.82, 2.7, "ek_dark", segments=14, bevel=0.04)
+    for k in range(4):
+        a = math.pi / 4 + k * math.pi / 2
+        across, out = (-math.sin(a) * 0.09, math.cos(a) * 0.09), (math.cos(a), math.sin(a))
+        P.hull(f"gusset{k}", [(out[0] * r + s * across[0], y, out[1] * r + s * across[1]) for r, y in ((0.7, 0.25), (1.45, 0.25), (1.45, 0.42), (0.7, 1.7))
+                              for s in (-1, 1)], "ek_dark", 0.02)
+    P.cyl("clamp", (0, 2.95, 0), 1.0, 0.6, "ek_steel", segments=14, bevel=0.05)
+    for s in (-1, 1):
+        P.box(f"clamp_ear{s}", (0.85, 2.7, min(s * 0.08, s * 0.3)), (1.5, 3.2, max(s * 0.08, s * 0.3)), "ek_steel", 0.03)
+    P.cyl("clamp_screw", (1.24, 2.95, 0), 0.13, 1.1, "ek_dark", axis="z", segments=8, bevel=0.0)
+    P.tube("clamp_lever", [(1.24, 2.95, 0.5), (1.24, 2.6, 0.62), (1.24, 1.85, 0.7)], 0.1, "ek_steel", sides=8)
+    P.cyl("inner", (0, 3.9, 0), 0.6, 1.8, "ek_steel", segments=14, bevel=0.0)
+    P.cone("neck", (0, POST - 0.4, 0), 0.6, 1.15, 0.36, "ek_dark", axis="y", segments=14)
+    P.cyl("plate", (0, POST - 0.13, 0), 1.65, 0.26, "ek_dark", segments=16, bevel=0.05)
+
+
+def neck(P):
+    """What stands under the column of the game's harpoon guns (its turretbase.mesh: a plate of 3.8 by 1.6 at its foot, NECK over the mount): a short
+    tube on a flange, a collar round it, and a plate on top bolted to the column's."""
+    P.cyl("flange", (0, 0.14, 0), 1.4, 0.28, "ek_dark", segments=16, bevel=0.05)
+    ek.bolts(P, "flange_bolt", [(1.12 * math.cos(a), 0.32, 1.12 * math.sin(a)) for a in [math.pi / 4 + math.pi * k / 2 for k in range(4)]], "y", 0.12, 0.1)
+    P.cyl("tube", (0, 0.9, 0), 0.72, 1.5, "ek_steel", segments=14, bevel=0.0)
+    P.cyl("collar", (0, 0.86, 0), 0.92, 0.36, "ek_dark", segments=14, bevel=0.05)
+    P.box("plate", (-1.75, NECK - 0.24, -0.62), (1.75, NECK + 0.05, 0.74), "ek_dark", 0.04)
+    ek.bolts(P, "plate_bolt", [(s * 1.35, NECK - 0.28, 0.06) for s in (-1, 1)], "y", 0.16, 0.12)
 
 
 def shield(P):
@@ -367,6 +403,13 @@ def main():
     os.makedirs(OUT_DIR, exist_ok=True)
     m = ek.materials()
     m["ek_wood"] = tiled_material("Wood", "ConcretePlates0097_23_M.dds", 20, "ConcretePlates0097_23_M_n.dds", rough=0.8, tint=(0.8, 0.74, 0.6))
+    # The MWP1's launcher and its rockets keep that walker's paints.
+    walker = m | {
+        "ek_green": tiled_material("LauncherGreen", "Severe_C_01.dds", 10, rough=0.7, tint=(0.46, 0.55, 0.42)),
+        "ek_red": tiled_material("LauncherRed", "redpaintrust.dds", 8, "redpaintrust_n.dds", rough=0.7, tint=(0.7, 0.36, 0.28)),
+        "ek_steel": tiled_material("LauncherSteel", ek.GATE[0], 8, ek.GATE[1], rough=0.5, metal=0.6, tint=(0.7, 0.71, 0.69)),
+        "ek_dark": tiled_material("LauncherDark", ek.GATE[0], 6, ek.GATE[1], rough=0.55, metal=0.5, tint=(0.32, 0.32, 0.32)),
+    }
     used, items = [], []
 
     def export(name, ob, ground=False):
@@ -377,7 +420,7 @@ def main():
         ob.hide_render = True
         items.append((name, ob))
 
-    for name, build in (("mg", gun), ("mg_pedestal", pedestal), ("mg_cradle", cradle), ("mg_shield", shield)):
+    for name, build in (("mg", gun), ("mg_pedestal", pedestal), ("mg_cradle", cradle), ("mg_shield", shield), ("mg_post", post), ("harpoon_neck", neck)):
         export(name, join(name, part(name, build, m)))
     elbow = (0.0, ELBOW, 0.0)
     export("turret_mg", join("turret_mg", part("item_pedestal", pedestal, m) + part("item_cradle", cradle, m)
@@ -397,16 +440,16 @@ def main():
 
     for name, build in (("mwp1_launcher", launcher_frame), ("launcher_turret", launcher_turret), ("launcher_tubes", launcher_tubes),
                         ("launcher_hatch_left", lambda P: launcher_hatch(P, 1)), ("launcher_hatch_right", lambda P: launcher_hatch(P, -1))):
-        export(name, join(name, part(name, build, m)))
+        export(name, join(name, part(name, build, walker)))
     turntable = LAUNCHER_TURNTABLE
     trunnions = (turntable[0], turntable[1] + LAUNCHER_ELBOW, turntable[2])
     hinges = {side: (turntable[0] + side * LAUNCHER_HINGE[0], turntable[1] + LAUNCHER_HINGE[1], turntable[2]) for side in (-1, 1)}
-    export("pod_launcher", join("pod_launcher", part("item_frame", launcher_frame, m) + part("item_turret", launcher_turret, m, turntable)
-                                + part("item_tubes", launcher_tubes, m, trunnions)
-                                + [p for side in (-1, 1) for p in part(f"item_hatch{side}", lambda P, s=side: launcher_hatch(P, s, True), m, hinges[side])]),
+    export("pod_launcher", join("pod_launcher", part("item_frame", launcher_frame, walker) + part("item_turret", launcher_turret, walker, turntable)
+                                + part("item_tubes", launcher_tubes, walker, trunnions)
+                                + [p for side in (-1, 1) for p in part(f"item_hatch{side}", lambda P, s=side: launcher_hatch(P, s, True), walker, hinges[side])]),
            ground=True)
-    export("rocket", join("rocket", part("rocket", rocket, m)))
-    export("ammo_rockets", join("ammo_rockets", part("crate", ammo_rockets, m)), ground=True)
+    export("rocket", join("rocket", part("rocket", rocket, walker)))
+    export("ammo_rockets", join("ammo_rockets", part("crate", ammo_rockets, walker)), ground=True)
     write_tiled_materials(os.path.join(OUT_DIR, "madbeep_guns.material"), "MadBeepGuns", used, OUT_DIR)
 
     if PREVIEW:

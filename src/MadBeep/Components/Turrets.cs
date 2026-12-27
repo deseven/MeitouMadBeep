@@ -151,8 +151,8 @@ static partial class Components
 
     /// <summary>
     /// The pintle a gun stands on by itself on an ordinary mount: the socket at the mount's foot, the cradle turning all round in it, the
-    /// trunnions 3.5 over the foot, high enough that the grips clear the mount's ring at the highest tilt (46 degrees); <paramref name="tilting"/>
-    /// tilts with the gun.
+    /// trunnions 3.5 over the foot, high enough that the grips clear the mount's ring at the highest tilt (46 degrees), and on a post where the
+    /// gunner sits close under it (<see cref="OnPosts"/>); <paramref name="tilting"/> tilts with the gun.
     /// </summary>
     static CarriageDefinition Pintle(VehiclePart[] tilting, float turnRate) => new()
     {
@@ -160,8 +160,55 @@ static partial class Components
         Fixed = [new VehiclePart("madbeep_mg_pedestal.mesh")], Turning = [new VehiclePart("madbeep_mg_cradle.mesh")], Tilting = tilting,
     };
 
-    static ComponentDefinition[] Turrets =>
-        [MountedCrossbow, MountedCrossbowMk2, HarpoonTurret, HarpoonTurretMk2, DoubleHarpoonTurret, MultiHarpoonTurret, MachineGun, GatlingGun];
+    /// <summary>
+    /// What stands between a mount and its gun (art/build_guns.py). The post sets the pintle higher on a mount whose gunner sits close under it:
+    /// its height; how high over the seat's point a gun's trunnions clear the head of the tallest gunner, and within how far of the seat its
+    /// barrel would sweep that head. The game's crossbows and harpoon guns stand high enough by themselves (12 and more over their foot), but
+    /// the harpoon guns' column ends 1.8 over it, held by four feet set wider than most mounts are: the neck carries it.
+    /// </summary>
+    const string PostMesh = "madbeep_mg_post.mesh", NeckMesh = "madbeep_harpoon_neck.mesh";
+    const float PostHeight = 5, HeadRoom = 16, HeadReach = 6;
+
+    /// <summary>
+    /// <paramref name="kit"/> in the vehicle's slot <paramref name="slot"/> beside what is <paramref name="installed"/>, with what the guns in its
+    /// mounts stand on: a post (<see cref="PostMesh"/>) under one on the pintle that would fire through its gunner's head, the neck
+    /// (<see cref="NeckMesh"/>) under the game's harpoon guns.
+    /// </summary>
+    public static ComponentDefinition OnPosts(string slot, ComponentDefinition kit, IReadOnlyDictionary<string, ComponentDefinition> installed)
+    {
+        ComponentDefinition? Gun(WeaponStationDefinition station) =>
+            station.Carriage is null && !station.Operator.IsDriver && station.Places[0].Slot is { } mount ? installed.GetValueOrDefault(SlotDefinition.FittedId(slot, mount)) : null;
+
+        bool Low(WeaponStationDefinition station)
+        {
+            if (Gun(station)?.Weapon is not { Building: null, Carriage: { } pintle }) return false;
+
+            var trunnions = station.Position + pintle.Elbow - kit.Seats[station.Operator.SeatIndex].Position;
+            return trunnions.Y < HeadRoom && new Vector2(trunnions.X, trunnions.Z).Length() < HeadReach;
+        }
+
+        VehiclePart Under(string mesh, WeaponStationDefinition station) =>
+            new(mesh) { Offset = station.Position, Rotation = Quaternion.CreateFromAxisAngle(Vector3.UnitY, station.Yaw) };
+
+        var low = kit.Weapons.Where(Low).ToHashSet();
+        VehiclePart[] feet =
+        [
+            .. low.Select(s => Under(PostMesh, s)),
+            .. kit.Weapons.Where(s => Gun(s) is { } gun && Harpoons.Any(h => h.Id == gun.Id)).Select(s => Under(NeckMesh, s)),
+        ];
+        if (feet.Length == 0) return kit;
+
+        VehiclePart[] own = kit.Parts is { } shown ? [.. shown] : kit.Mesh is { } mesh ? [new VehiclePart(mesh)] : [];
+        return kit with
+        {
+            Parts = [.. own, .. feet],
+            Weapons = [.. kit.Weapons.Select(s => low.Contains(s) ? s with { Position = s.Position + new Vector3(0, PostHeight, 0) } : s)],
+        };
+    }
+
+    static ComponentDefinition[] Harpoons => [HarpoonTurret, HarpoonTurretMk2, DoubleHarpoonTurret, MultiHarpoonTurret];
+
+    static ComponentDefinition[] Turrets => [MountedCrossbow, MountedCrossbowMk2, .. Harpoons, MachineGun, GatlingGun];
 
     /// <summary>
     /// The id of a component's mount <paramref name="index"/> (from 0), which its gunners' stations name in their order.

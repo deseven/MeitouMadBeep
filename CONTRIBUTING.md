@@ -3,13 +3,15 @@ MadBeep is a set of vehicles, so most of what matters here is whether a vehicle 
 
 ## Vehicles
 - **Balance them as well as you can.** A new vehicle or part should have its place among the others: compare its mass, power, speed, health, seats and cargo with the nearest ones and make sure it neither makes one of them pointless nor is pointless itself. Something better at one thing should pay for it with another. Take the numbers from real machines of that kind where you can, then tune them in the game.
-- **Make them fit.** The vehicles belong to one world: cobbled from scrap, worn, patched, no glass, nothing sleek or new. A new one should look and behave as if the same people built it, and be sized against a character and the other vehicles.
+- **Make them fit.** The vehicles belong to one world, centuries after its great wars: worn, mended, no glass, nothing sleek or new. Each looks like the work of one kind of people: cut out of old wrecks, made by hand from what was there, or put together from a workshop's standard parts. Take the forms from the game's own objects, not from a real vehicle, don't make everything rusty.
+- **Function before looks.** Whoever built it had a use for every part: nothing is there only for style, and nothing that would endanger its own crew. Shields hung on as armor don't belong, the game's world has none. A car has two headlamps, or one big one in the middle.
+- **Give it something of its own**: a wheelbase, a bay, a way it is armored. Two vehicles that differ only in their looks are fine now and then, not as a rule.
 - **A change to an existing vehicle** should come with the reason: what was wrong with it in play.
 - **What a vehicle needs from the framework** and doesn't get belongs in [VehicleFramework](https://github.com/deseven/MeitouVehicleFramework) as a general feature, not as a workaround here.
 
 ## Art
-Modelling, texturing and animation work is very welcome. Many of the vehicles still use stand-ins: a few shared still poses for the seats (nobody's hands on a tiller, a stick or a push bar yet), the game's own textures tiled over most surfaces.
-- **Models** are made by the Blender scripts in `art/` (`build_<vehicle>.py`, with shared helpers in `blendkit.py` and `boatkit.py`), and what they write to `mod/` is committed. Changing a script is the easy way in. A model made by hand is just as welcome: add its source (the `.blend`) to `art/`.
+Modelling, texturing and animation work is very welcome. The riders are the weakest part: a few still poses are shared by all seats, and nobody's hands are on a tiller, a stick or a push bar yet.
+- **Models** are made by the Blender scripts in `art/` (`build_<vehicle>.py`, with shared helpers in `blendkit.py`, `formkit.py` and `boatkit.py`), and what they write to `mod/` is committed. Changing a script is the easy way in. A model made by hand is just as welcome: add its source (the `.blend`) to `art/`.
 - **Look at it before you send it.** The scripts render previews (`--preview`); check them and check the model in the game, with riders in its seats.
 - **The vehicle's picture** in its window (`mod/pictures/madbeep_<vehicle>_top.png`) is drawn by the same script with `--picture <png>`: make it again when the model's outline or stock parts change, and put the size in units the script prints into `MadBeepMod.Tops` (a slot's place on the picture is given through it).
 - **Keep the model and the code in step.** What the code places (seats, wheels, lamps, exhausts, slots' mounts) is at the same spot in the model's script and in the vehicle's file in `src/MadBeep/Vehicles/`.

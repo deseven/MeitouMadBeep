@@ -115,7 +115,7 @@ def carcass(rim, top, shoulder=0.6, bead=0.35, h=H):
 
 def build_allterrain(m):
     """All-terrain tyre: three rows of square blocks staggered round the crown, the outer ones running over the shoulders, moderate gaps; a
-    steel wheel painted red long ago."""
+    bare, weathered steel wheel."""
     parts = []
     add = parts.append
     rim = 2.9
@@ -188,7 +188,7 @@ def build_paddle(m):
 
 def build_balloon(m):
     """Balloon tyre: fat and soft, round from bead to bead, its sidewalls bulging out past the beads to the full width, shallow straight
-    bars across its crown; a small steel wheel deep inside, a red disc with five nuts and a valve."""
+    bars across its crown; a small steel wheel deep inside, a disc with five nuts and a valve."""
     parts = []
     add = parts.append
     half = [(2.2, -1.55), (2.6, -2.15), (3.2, -2.45), (3.65, -2.5), (4.15, -2.38), (4.55, -2.05), (4.8, -1.4), (4.86, -0.5)]
@@ -418,15 +418,16 @@ def main():
     os.makedirs(OUT_DIR, exist_ok=True)
     prefix = "MadBeepTyres"
     gate = ("basicGate.dds", "basicGate_n.dds")
+    # The game's gate texture is a little green: the tints take that out.
     # Tiles in the unit: a quarter of the vehicles' wheels' tiles in game units (their wheels are about 4 in radius).
     m = {
-        "rubber": tiled_material("Rubber", "rubber.png", 1.25, own=True, rough=0.95, tint=(0.7, 0.7, 0.7)),
-        "smooth": tiled_material("Smooth", gate[0], 1.5, gate[1], rough=0.95, tint=(0.16, 0.16, 0.155)),
-        "rim": tiled_material("Rim", gate[0], 1.25, gate[1], rough=0.5, metal=0.6, tint=(0.8, 0.8, 0.76)),
-        "steel": tiled_material("Steel", gate[0], 2.0, gate[1], rough=0.5, metal=0.6, tint=(0.75, 0.77, 0.75)),
-        "dark": tiled_material("Dark", gate[0], 1.5, gate[1], rough=0.55, metal=0.5, tint=(0.4, 0.4, 0.4)),
-        "patch": tiled_material("Patch", "redpaintrust.dds", 2.5, "redpaintrust_n.dds", rough=0.7, tint=(0.78, 0.5, 0.42)),
-        "paint": tiled_material("Paint", "horange1-cropped.dds", 3.0, "horange1-cropped_n.dds", rough=0.7, tint=(0.85, 0.75, 0.7)),
+        "rubber": tiled_material("Rubber", "rubber.png", 1.25, own=True, rough=0.95, tint=(0.72, 0.68, 0.63)),
+        "smooth": tiled_material("Smooth", gate[0], 1.5, gate[1], rough=0.95, tint=(0.185, 0.153, 0.142)),
+        "rim": tiled_material("Rim", gate[0], 1.25, gate[1], rough=0.5, metal=0.6, tint=(0.57, 0.465, 0.41)),
+        "steel": tiled_material("Steel", gate[0], 2.0, gate[1], rough=0.5, metal=0.6, tint=(0.61, 0.50, 0.44)),
+        "dark": tiled_material("Dark", gate[0], 1.5, gate[1], rough=0.55, metal=0.5, tint=(0.44, 0.37, 0.34)),
+        "patch": tiled_material("Patch", "armour.png", 1.3, own=True, rough=0.95, tint=(0.56, 0.48, 0.41)),
+        "paint": tiled_material("Paint", "armour.png", 2.2, own=True, rough=0.95, tint=(0.68, 0.56, 0.44)),
     }
     builds = {"allterrain": build_allterrain, "offroad": build_offroad, "paddle": build_paddle, "balloon": build_balloon,
               "track": build_track_frame, "track_sprocket": lambda m: track_disc(m, "sprocket", TRACK_WHEELS[0][2] * MODEL, 6, 1.3, 0.3),

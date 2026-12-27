@@ -1,0 +1,428 @@
+material madbeep_crayfish_laced_Lame
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_armour_g04.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_armour_g04_n.png
+            }
+        }
+    }
+}
+
+material madbeep_crayfish_laced_Edge
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_armour_g04.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_armour_g04_n.png
+            }
+        }
+    }
+}
+
+material madbeep_crayfish_laced_Hole
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture wall02.dds
+            }
+            texture_unit normal
+            {
+                texture wall02_n.dds
+            }
+        }
+    }
+}
+
+material madbeep_crayfish_laced_Frame
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_armour_g04.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_armour_g04_n.png
+            }
+        }
+    }
+}
+
+material madbeep_crayfish_laced_Board
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Leatheresque_DIF.dds
+            }
+            texture_unit normal
+            {
+                texture Leatheresque_NML.dds
+            }
+        }
+    }
+}
+
+material madbeep_crayfish_laced_Paint
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_armour_g04.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_armour_g04_n.png
+            }
+        }
+    }
+}
+
+material madbeep_crayfish_laced_Other
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_armour_g04.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_armour_g04_n.png
+            }
+        }
+    }
+}
+
+material madbeep_crayfish_laced_Hemp
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_rope_g04.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_rope_g04_n.png
+            }
+        }
+    }
+}
+
+material madbeep_crayfish_laced_Planks
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture OldTimber_DIF.dds
+            }
+            texture_unit normal
+            {
+                texture OldTimber_NML.dds
+            }
+        }
+    }
+}
+
+material madbeep_crayfish_laced_Iron
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_armour_g04.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_armour_g04_n.png
+            }
+        }
+    }
+}
+
+material madbeep_crayfish_laced_Deck
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_armour_g04.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_armour_g04_n.png
+            }
+        }
+    }
+}
+
+material madbeep_crayfish_laced_Raw
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_armour_g04.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_armour_g04_n.png
+            }
+        }
+    }
+}
+
+material madbeep_crayfish_laced_Wood
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture OldTimber_DIF.dds
+            }
+            texture_unit normal
+            {
+                texture OldTimber_NML.dds
+            }
+        }
+    }
+}
+
+material madbeep_crayfish_laced_PaintGreat
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_armour_g04.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_armour_g04_n.png
+            }
+        }
+    }
+}
+
+material madbeep_crayfish_laced_Mark
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_lacquer_g04.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_lacquer_g04_n.png
+            }
+        }
+    }
+}
+
+material madbeep_crayfish_laced_Canvas
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Tiling_Cloth_diffuse.dds
+            }
+            texture_unit normal
+            {
+                texture Tiling_Cloth_normal.dds
+            }
+        }
+    }
+}
+
+material madbeep_crayfish_laced_Cord
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_rope_g04.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_rope_g04_n.png
+            }
+        }
+    }
+}
+
+material madbeep_crayfish_laced_PaintAsh
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_lacquer_g04.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_lacquer_g04_n.png
+            }
+        }
+    }
+}
+
+material madbeep_crayfish_laced_Strap
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Leatheresque_DIF.dds
+            }
+        }
+    }
+}
+
+material madbeep_crayfish_laced_PaintBone
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_lacquer_g04.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_lacquer_g04_n.png
+            }
+        }
+    }
+}
+
+material madbeep_crayfish_laced_Tie
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Leatheresque_DIF.dds
+            }
+            texture_unit normal
+            {
+                texture Leatheresque_NML.dds
+            }
+        }
+    }
+}
+
+material madbeep_crayfish_laced_Hide
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Leatheresque_DIF.dds
+            }
+            texture_unit normal
+            {
+                texture Leatheresque_NML.dds
+            }
+        }
+    }
+}
+
+material madbeep_crayfish_laced_Lamp
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Scratch_C_82.dds
+            }
+        }
+    }
+}

@@ -1,5 +1,5 @@
 # Mad Beep: Bugman Road
-**Tech preview.** Twenty vehicles for Kenshi, cobbled together from scrap as everything else in that world: cars, trucks and a walker, boats from a kayak to a 90 m barge, two helicopters and an airship.
+**Tech preview.** Forty-eight vehicles for Kenshi: cars, trucks, motorcycles and a walker, boats from a kayak to a 90 m barge, eight helicopters and an airship. Some are cut out of old wrecks, some made by hand from planks, bone and hide, some put together by the few workshops that are left.
 
 **This is a code mod for Meitou, the open reimplementation of Kenshi's engine. It does nothing in the original game.**
 
@@ -7,12 +7,27 @@
 
 ## Vehicles
 ### Ground
-- **Rat**: a light dune buggy with a bay for two more seats, a trunk or a turret
-- **Foxhound**: a motorcycle, with or without a sidecar
-- **Geep**: a one-seat scout car that takes the most parts
-- **Puma**: a muscle pickup with a bed for seats, cargo or a turret
+- **Rat**: a light buggy with a bay for two more seats, a trunk or a turret
+- **Halo**: a buggy cut out of an ancient pod, a little tougher
+- **Knot**: the oil drillers' buggy, with fuel for over 1,000 kilometers
+- **Blade**: two riders on an ancient casting, quick and easily broken
+- **Puma**: the plain carrier, with a closed cab and a bed for seats, cargo or a turret
+- **Deadhead**: a heavier, tougher carrier with an ancient machine's head for a cab
+- **Nodder**: an open carrier under a pump's nodding beam
+- **Bard**: a carrier made to be armored like a war beast
+- **Biter**: a town gate on wheels, with the biggest engines and two turrets
 - **Mule**: a medium truck: a hauler, a troop carrier, a gun truck or a fuel truck
+- **Brick**: a heavier, sturdier truck with a gatehouse for a cab
+- **Loris**: the oil drillers' long truck, a fuel truck too
+- **Ox**: a short truck that turns in little space
 - **Hog**: an armored assault half-track, or a fully tracked one that turns on the spot
+- **Pangolin**: an assault carrier on four big wheels, under scales of beaten plate
+- **Bear**: a barge's tub on full tracks, slow and very tough
+- **Furnace**: a six-wheeled road engine with a boiler for a body
+- **Foxhound**: a motorcycle, with or without a sidecar
+- **Bones**: the lightest motorcycle, on a beast's skeleton
+- **Scabbard**: a heavy motorcycle that takes a sidecar on either side, or on both
+- **Geep**: a one-seat scout car that takes the most parts
 - **Dromedary**: a 40 m barge on ten big wheels, a mobile base with decks for people, vehicles and buildings
 - **MWP1**: a walker (experimental) with weapon arms, cargo boxes or a rocket launcher, on two, four or six legs
 - **Cart** and **Rickshaw**: pushed and pulled by hand, as fast as their crew runs
@@ -20,15 +35,28 @@
 ### Water
 - **Kayak**: paddled by its rider
 - **Goby**: a fast, light skiff
+- **Shell**: half a giant turtle's shell, the fastest small boat
+- **Doc**: a dock on two old bodies, slow and tough
+- **Strider**: a nest on four floats with a big cargo net
 - **Cod**: a sampan for passengers, cargo or a turret
+- **Heron**: the swamp fishers' boat, lighter than the Cod
+- **Tar**: a broad cargo boat of tarred skin
+- **Crab**: a small river gunboat with its crew shut in
 - **Pelican**: a landing craft that runs onto the beach
-- **Dogfish**: a corvette, a warship or a trader with up to five turrets
+- **Dogfish**: a river gunboat or a trader with up to five turrets
+- **Crayfish**: a ship of the same size in laced armor, half as heavy again
 - **Dugong**: a 40 m barge with a bow ramp
 - **Cetus**: a 90 m barge with a ramp on either side and up to four engines
 
 ### Air
-- **Fly**: a one-seat helicopter that barely lifts its pilot
-- **Firefly**: a utility helicopter for five, with door guns and cargo for those who fit a stronger engine
+- **Fly**: a one-seat scout helicopter, small and nimble
+- **Well**: a wellhead that flies, slower, sturdier and with much more range
+- **Kite**: a helicopter of poles, cloth and rope, slow and very fragile
+- **Firefly**: a transport helicopter for five, with door guns and cargo for those who fit a stronger engine
+- **Skull**: a lighter, faster transport in an old satellite's head
+- **Derrick**: a transport built into a drilling mast
+- **Shrimp**: the armored transport, heavier and slower
+- **Beam**: two engines, two rotors and four turrets, very slow and very tough
 - **Cicada**: an airship with an open deck and four places for turrets
 
 ## Parts
@@ -53,7 +81,7 @@ Vehicles are not part of the world yet, so they have to be spawned:
 Single parts are under MadBeep in the debug menu's Items window, or come from the console with `give "<part>"`.
 
 ## State of things
-Everything drives, floats, flies, carries, fights and blows up, but much of the look is a stand-in: riders sit in a few shared poses and most surfaces use the game's own textures. Models, textures and animations are where help is most welcome.
+Everything drives, floats, flies, carries, fights and blows up, but riders still sit in a few shared poses. Models, textures and animations are where help is most welcome.
 
 ## Feedback
 Feedback is very welcome: in the comments here, in the repository's issues or on the MeitouClient Discord.

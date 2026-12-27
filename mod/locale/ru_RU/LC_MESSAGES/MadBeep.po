@@ -309,12 +309,6 @@ msgstr "Грузовая сетка Файрфлая"
 msgid "Firefly door gun"
 msgstr "Бортовой арбалет Файрфлая"
 
-msgid "Firefly long blades"
-msgstr "Длинные лопасти Файрфлая"
-
-msgid "Firefly rotor blades"
-msgstr "Лопасти винта Файрфлая"
-
 msgid "Firefly: components"
 msgstr "Файрфлай: детали"
 
@@ -329,15 +323,6 @@ msgstr ""
 
 msgid "Fly"
 msgstr "Флай"
-
-msgid "Fly long blades"
-msgstr "Длинные лопасти Флая"
-
-msgid "Fly rotor blades"
-msgstr "Лопасти винта Флая"
-
-msgid "Fly: components"
-msgstr "Флай: детали"
 
 msgid "Fore bay"
 msgstr "Носовой отсек"
@@ -366,26 +351,8 @@ msgstr "Грузовая коляска Фоксхаунда"
 msgid "Foxhound gun sidecar"
 msgstr "Коляска Фоксхаунда с турелью"
 
-msgid "Foxhound long-travel forks"
-msgstr "Длинноходная вилка Фоксхаунда"
-
-msgid "Foxhound off-road forks"
-msgstr "Внедорожная вилка Фоксхаунда"
-
-msgid "Foxhound all-terrain tires"
-msgstr "Универсальные шины Фоксхаунда"
-
-msgid "Foxhound off-road tires"
-msgstr "Внедорожные шины Фоксхаунда"
-
-msgid "Foxhound sand paddles"
-msgstr "Лопастные шины Фоксхаунда"
-
 msgid "Foxhound sidecar"
 msgstr "Коляска Фоксхаунда"
-
-msgid "Foxhound stock forks"
-msgstr "Штатная вилка Фоксхаунда"
 
 msgid "Foxhound: components"
 msgstr "Фоксхаунд: детали"
@@ -497,9 +464,6 @@ msgstr "Рулевой"
 
 msgid "Hog"
 msgstr "Хог"
-
-msgid "Hog full track"
-msgstr "Полный гусеничный ход Хога"
 
 msgid "Hog gun deck"
 msgstr "Орудийная палуба Хога"
@@ -1475,3 +1439,501 @@ msgstr "Четыре ноги: самые быстрые, на склонах и
 
 msgid "Lobs twenty rockets into a crowd of six or more 30 to 150 m off, if no friends are near."
 msgstr "Забрасывает двадцатью ракетами толпу от шести врагов в 30–150 м, если рядом нет своих."
+
+msgid "A cargo box on a wheel of its own, for either side of the motorcycle."
+msgstr "Грузовой ящик на собственном колесе: ставится с любой стороны мотоцикла."
+
+msgid "A fuel truck's tank: workers refuel other vehicles from it. The truck's own engine doesn't use it."
+msgstr "Цистерна топливозаправщика: рабочие заправляют из неё другие машины. Собственный двигатель её не расходует."
+
+msgid "A passenger's tub on a wheel of its own, for either side of the motorcycle."
+msgstr "Люлька для пассажира на собственном колесе: ставится с любой стороны мотоцикла."
+
+msgid "A second net as big as the first, lashed down ahead of the nest: with it the boat carries twice as much."
+msgstr "Вторая сеть, не меньше первой, увязанная перед гнездом: с ней лодка берёт вдвое больше груза."
+
+msgid "Aft bench 1 middle"
+msgstr "Корм. скамья 1 в центре"
+
+msgid "Aft bench 1 port"
+msgstr "Корм. скамья 1 слева"
+
+msgid "Aft bench 1 stbd"
+msgstr "Корм. скамья 1 справа"
+
+msgid "Aft bench 2 middle"
+msgstr "Корм. скамья 2 в центре"
+
+msgid "Aft bench 2 port"
+msgstr "Корм. скамья 2 слева"
+
+msgid "Aft bench 2 stbd"
+msgstr "Корм. скамья 2 справа"
+
+msgid "Aft lookout port"
+msgstr "Кормовой наблюдатель слева"
+
+msgid "Aft lookout stbd"
+msgstr "Кормовой наблюдатель справа"
+
+msgid "An armored gunner's place with a turret mount. The turret itself is fitted separately."
+msgstr "Бронированное место стрелка с креплением турели. Сама турель ставится отдельно."
+
+msgid "An armored tub on a wheel of its own, with a turret mount, for either side of the motorcycle."
+msgstr "Бронированная люлька на собственном колесе с креплением турели: ставится с любой стороны мотоцикла."
+
+msgid "Bard"
+msgstr "Бард"
+
+msgid "Bard bench seats"
+msgstr "Скамьи Барда"
+
+msgid "Bard cargo racks"
+msgstr "Грузовые стойки Барда"
+
+msgid "Bard gun pedestal"
+msgstr "Орудийная тумба Барда"
+
+msgid "Bard: components"
+msgstr "Бард: детали"
+
+msgid "Beam"
+msgstr "Бим"
+
+msgid "Beam cargo net"
+msgstr "Грузовая сетка Бима"
+
+msgid "Beam side gun"
+msgstr "Боковой арбалет Бима"
+
+msgid "Beam: components"
+msgstr "Бим: детали"
+
+msgid "Bear"
+msgstr "Бэр"
+
+msgid "Bear cargo hold"
+msgstr "Грузовой отсек Бэра"
+
+msgid "Bear gun deck"
+msgstr "Орудийная палуба Бэра"
+
+msgid "Bear troop cabin"
+msgstr "Десантная кабина Бэра"
+
+msgid "Bear: components"
+msgstr "Бэр: детали"
+
+msgid "Bench 3 port"
+msgstr "Скамья 3 слева"
+
+msgid "Bench 3 stbd"
+msgstr "Скамья 3 справа"
+
+msgid "Bench front"
+msgstr "Скамья спереди"
+
+msgid "Bench rear"
+msgstr "Скамья сзади"
+
+msgid "Biter"
+msgstr "Байтер"
+
+msgid "Biter bench seats"
+msgstr "Скамьи Байтера"
+
+msgid "Biter cargo racks"
+msgstr "Грузовые стойки Байтера"
+
+msgid "Biter gun deck"
+msgstr "Орудийная палуба Байтера"
+
+msgid "Biter: components"
+msgstr "Байтер: детали"
+
+msgid "Blade"
+msgstr "Блейд"
+
+msgid "Blade bench seat"
+msgstr "Скамья Блейда"
+
+msgid "Blade trunk"
+msgstr "Багажник Блейда"
+
+msgid "Blade turret mount"
+msgstr "Турельная установка Блейда"
+
+msgid "Blade: components"
+msgstr "Блейд: детали"
+
+msgid "Bones"
+msgstr "Боунс"
+
+msgid "Brick"
+msgstr "Брик"
+
+msgid "Brick covered bed"
+msgstr "Крытый кузов Брика"
+
+msgid "Brick gun platform"
+msgstr "Орудийная платформа Брика"
+
+msgid "Brick passenger box"
+msgstr "Пассажирский короб Брика"
+
+msgid "Brick: components"
+msgstr "Брик: детали"
+
+msgid "Cabin 4 left"
+msgstr "Каюта 4 слева"
+
+msgid "Cabin 4 right"
+msgstr "Каюта 4 справа"
+
+msgid "Crab"
+msgstr "Крэб"
+
+msgid "Crab bench seats"
+msgstr "Скамьи Крэба"
+
+msgid "Crab bow gun tub"
+msgstr "Носовое гнездо стрелка Крэба"
+
+msgid "Crab cargo racks"
+msgstr "Грузовые стойки Крэба"
+
+msgid "Crab roof gun tub"
+msgstr "Гнездо стрелка на крыше Крэба"
+
+msgid "Crab roof rack"
+msgstr "Багажник на крыше Крэба"
+
+msgid "Crab: components"
+msgstr "Крэб: детали"
+
+msgid "Crayfish"
+msgstr "Крейфиш"
+
+msgid "Crayfish crew cabin"
+msgstr "Кубрик экипажа Крейфиша"
+
+msgid "Crayfish deck benches"
+msgstr "Палубные скамьи Крейфиша"
+
+msgid "Crayfish deck cargo"
+msgstr "Палубный груз Крейфиша"
+
+msgid "Crayfish triple gun deck"
+msgstr "Палуба Крейфиша с тремя арбалетами"
+
+msgid "Crayfish twin gun deck"
+msgstr "Палуба Крейфиша с двумя арбалетами"
+
+msgid "Crayfish: components"
+msgstr "Крейфиш: детали"
+
+msgid "Deadhead"
+msgstr "Дедхед"
+
+msgid "Deadhead bench seats"
+msgstr "Скамьи Дедхеда"
+
+msgid "Deadhead cargo racks"
+msgstr "Грузовые стойки Дедхеда"
+
+msgid "Deadhead gun pedestal"
+msgstr "Орудийная тумба Дедхеда"
+
+msgid "Deadhead: components"
+msgstr "Дедхед: детали"
+
+msgid "Derrick"
+msgstr "Деррик"
+
+msgid "Derrick cargo net"
+msgstr "Грузовая сетка Деррика"
+
+msgid "Derrick door gun"
+msgstr "Бортовой арбалет Деррика"
+
+msgid "Derrick: components"
+msgstr "Деррик: детали"
+
+msgid "Doc"
+msgstr "Док"
+
+msgid "Doc bench seats"
+msgstr "Скамьи Дока"
+
+msgid "Doc cargo crates"
+msgstr "Грузовые ящики Дока"
+
+msgid "Doc gun pedestal"
+msgstr "Орудийная тумба Дока"
+
+msgid "Doc: components"
+msgstr "Док: детали"
+
+msgid "Front left gunner"
+msgstr "Стрелок спереди слева"
+
+msgid "Front right gunner"
+msgstr "Стрелок спереди справа"
+
+msgid "Full track"
+msgstr "Полный гусеничный ход"
+
+msgid "Furnace"
+msgstr "Фёрнес"
+
+msgid "Furnace bench seats"
+msgstr "Скамьи Фёрнеса"
+
+msgid "Furnace cargo racks"
+msgstr "Грузовые стойки Фёрнеса"
+
+msgid "Furnace gun deck"
+msgstr "Орудийная палуба Фёрнеса"
+
+msgid "Furnace: components"
+msgstr "Фёрнес: детали"
+
+msgid "Gunners' places in the open, each with a turret mount. The turrets are fitted separately."
+msgstr "Открытые места стрелков, у каждого крепление турели. Турели ставятся отдельно."
+
+msgid "Halo"
+msgstr "Хало"
+
+msgid "Halo bench seat"
+msgstr "Скамья Хало"
+
+msgid "Halo trunk"
+msgstr "Багажник Хало"
+
+msgid "Halo turret mount"
+msgstr "Турельная установка Хало"
+
+msgid "Halo: components"
+msgstr "Хало: детали"
+
+msgid "Heavy long rotor blades"
+msgstr "Длинные тяжёлые лопасти винта"
+
+msgid "Heavy rotor blades"
+msgstr "Тяжёлые лопасти винта"
+
+msgid "Heron"
+msgstr "Херон"
+
+msgid "Heron cargo net"
+msgstr "Грузовая сетка Херона"
+
+msgid "Heron gun pedestal"
+msgstr "Орудийная тумба Херона"
+
+msgid "Heron thwarts"
+msgstr "Банки Херона"
+
+msgid "Heron: components"
+msgstr "Херон: детали"
+
+msgid "Kite"
+msgstr "Кайт"
+
+msgid "Knot"
+msgstr "Нот"
+
+msgid "Knot bench seat"
+msgstr "Скамья Нота"
+
+msgid "Knot trunk"
+msgstr "Багажник Нота"
+
+msgid "Knot turret mount"
+msgstr "Турельная установка Нота"
+
+msgid "Knot: components"
+msgstr "Нот: детали"
+
+msgid "Left sidecar"
+msgstr "Левая коляска"
+
+msgid "Light long rotor blades"
+msgstr "Длинные лёгкие лопасти винта"
+
+msgid "Light rotor blades"
+msgstr "Лёгкие лопасти винта"
+
+msgid "Loris"
+msgstr "Лорис"
+
+msgid "Loris bench seats"
+msgstr "Скамьи Лориса"
+
+msgid "Loris cargo deck"
+msgstr "Грузовая палуба Лориса"
+
+msgid "Loris fuel tank"
+msgstr "Топливная цистерна Лориса"
+
+msgid "Loris gun platform"
+msgstr "Орудийная платформа Лориса"
+
+msgid "Loris: components"
+msgstr "Лорис: детали"
+
+msgid "Motorcycle all-terrain tires"
+msgstr "Универсальные мотоциклетные шины"
+
+msgid "Motorcycle long-travel forks"
+msgstr "Длинноходная мотоциклетная вилка"
+
+msgid "Motorcycle off-road forks"
+msgstr "Внедорожная мотоциклетная вилка"
+
+msgid "Motorcycle off-road tires"
+msgstr "Внедорожные мотоциклетные шины"
+
+msgid "Motorcycle sand paddles"
+msgstr "Лопастные мотоциклетные шины"
+
+msgid "Motorcycle stock forks"
+msgstr "Штатная мотоциклетная вилка"
+
+msgid "Nodder"
+msgstr "Ноддер"
+
+msgid "Nodder bench seats"
+msgstr "Скамьи Ноддера"
+
+msgid "Nodder cargo racks"
+msgstr "Грузовые стойки Ноддера"
+
+msgid "Nodder gun pedestal"
+msgstr "Орудийная тумба Ноддера"
+
+msgid "Nodder: components"
+msgstr "Ноддер: детали"
+
+msgid "Ox"
+msgstr "Окс"
+
+msgid "Ox bench seats"
+msgstr "Скамьи Окса"
+
+msgid "Ox covered bed"
+msgstr "Крытый кузов Окса"
+
+msgid "Ox gun platform"
+msgstr "Орудийная платформа Окса"
+
+msgid "Ox: components"
+msgstr "Окс: детали"
+
+msgid "Pangolin"
+msgstr "Панголин"
+
+msgid "Pangolin gun deck"
+msgstr "Орудийная палуба Панголина"
+
+msgid "Pangolin troop cabin"
+msgstr "Десантная кабина Панголина"
+
+msgid "Pangolin: components"
+msgstr "Панголин: детали"
+
+msgid "Rear left gunner"
+msgstr "Стрелок сзади слева"
+
+msgid "Rear right gunner"
+msgstr "Стрелок сзади справа"
+
+msgid "Roof gunner"
+msgstr "Стрелок на крыше"
+
+msgid "Rotors"
+msgstr "Винты"
+
+msgid "Scabbard"
+msgstr "Скаббард"
+
+msgid "Scabbard cargo sidecar"
+msgstr "Грузовая коляска Скаббарда"
+
+msgid "Scabbard gun sidecar"
+msgstr "Коляска Скаббарда с турелью"
+
+msgid "Scabbard sidecar"
+msgstr "Коляска Скаббарда"
+
+msgid "Scabbard: components"
+msgstr "Скаббард: детали"
+
+msgid "Shell"
+msgstr "Шелл"
+
+msgid "Shell bench seat"
+msgstr "Скамья Шелла"
+
+msgid "Shell cargo crates"
+msgstr "Грузовые ящики Шелла"
+
+msgid "Shell turret mount"
+msgstr "Турельная установка Шелла"
+
+msgid "Shell: components"
+msgstr "Шелл: детали"
+
+msgid "Shrimp"
+msgstr "Шримп"
+
+msgid "Shrimp cargo net"
+msgstr "Грузовая сетка Шримпа"
+
+msgid "Shrimp door gun"
+msgstr "Бортовой арбалет Шримпа"
+
+msgid "Shrimp: components"
+msgstr "Шримп: детали"
+
+msgid "Skull"
+msgstr "Скалл"
+
+msgid "Skull cargo net"
+msgstr "Грузовая сетка Скалла"
+
+msgid "Skull door gun"
+msgstr "Бортовой арбалет Скалла"
+
+msgid "Skull: components"
+msgstr "Скалл: детали"
+
+msgid "Strider"
+msgstr "Страйдер"
+
+msgid "Strider bench seat"
+msgstr "Скамья Страйдера"
+
+msgid "Strider cargo net"
+msgstr "Грузовая сетка Страйдера"
+
+msgid "Strider: components"
+msgstr "Страйдер: детали"
+
+msgid "Tar"
+msgstr "Тар"
+
+msgid "Tar cargo net"
+msgstr "Грузовая сетка Тара"
+
+msgid "Tar thwarts"
+msgstr "Банки Тара"
+
+msgid "Tar: components"
+msgstr "Тар: детали"
+
+msgid "Tracks"
+msgstr "Гусеницы"
+
+msgid "Well"
+msgstr "Уэлл"

@@ -14,9 +14,10 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) first (balance, style, art). What a defi
 | `mod/` | Installed as is. The art is generated, don't edit it by hand (but the `.pu` particle scripts are written by hand) |
 | `mod/locale/`, `tools/texts.py` | Translations, and the script that lists every translatable text in the sources |
 | `tests/MadBeep.Tests` | The catalogue, templates, weapons, clearances of the MWP1's arm, the launcher's behaviour |
-| `art/build_<vehicle>.py` | A vehicle's model, one Blender script each |
+| `art/build_<vehicle>.py` | A vehicle's model, one Blender script each; what gets too long for it is in `art/<vehicle>_*.py` |
 | `art/build_<parts>.py`, `art/*kit.py` | Parts as loose items with their icons (engines, tyres, guns, ...), and the models scripts share |
-| `art/blendkit.py`, `boatkit.py`, `make_assets.py`, `icons.py` | Common helpers, the mesh writer, what each icon shows |
+| `art/blendkit.py`, `formkit.py`, `boatkit.py`, `make_assets.py`, `icons.py` | Common helpers (`formkit`: thick, bent and torn plates), the mesh writer, what each icon shows |
+| `art/bargekit.py`, `dieselkit.py`, `lacedkit.py`, `nestkit.py`, `relickit.py`, `rigkit.py` | The standard parts of one kind of builders each, for the vehicles that are theirs; its docstring says how they build |
 | `art/build_poses.py`, `build_animal_poses.py`, `posekit.py`, `ogre_*.py` | The riders' poses, people's and animals' (plain Python, no Blender) |
 | `art/seatcheck.py`, `art/zcheck.py` | Checks: how riders sit, z-fighting |
 | `workshop.py`, `workshop/` | The Steam Workshop page. `create`, `upload` and `page` publish: the owner runs them |
@@ -47,6 +48,9 @@ Don't "fix" these. Decisions about a single vehicle or part are in its comment, 
 - **Fuel** (owner's decisions): a Fuel item is 1 litre, and a vehicle burns about twice what a real one of its kind did, from tanks of the size real ones had. The Dromedary, the Dugong and the Cetus are mobile bases: their built-in tanks stay huge, take any number of workers at once (`FuelShared`, as the Mule's tanker does), and alone paid for their fuel's weight out of the chassis. The Mule's tanker holds what its modelled vessel would.
 - **No chassis sets a `FuelUse`**: the framework already burns by the load.
 - **Guns**: any mount takes any gun (the MWP1's arm only the mod's own); weight and electricity are the limit. No light turrets and no autoturrets. A new vehicle comes with empty mounts and no engine upgrades.
+- **Alike vehicles** (owner's decision): several of one kind, such as the Puma, the Deadhead and the Nodder, are the base for the vehicles of different factions later. They may be close in their figures.
+- **Engines on the model** (owner's decision): one is drawn as it is where the vehicle has an open place for it. Elsewhere it is inside, and its slot draws nothing.
+- **Paint** (owner's decision): no green and no red but on the Geep.
 - **Side-grades stay side-grades**: the Hog's full track and the MWP1's leg sets each pay for what they do better.
 - **The Firefly is a transport, not a gunship**: what it can lift is held by a test.
 - **Side thrusters** take a larger share of the engines' power on slow, big hulls than on fast ones, as real ones do.
@@ -67,7 +71,7 @@ Saves keep the ids of vehicles, components and slots, and a weapon's memory by i
 
 ## Art
 - **Seats** use the shared poses. Place a seat by its point, with the backrest just behind the pose's back (`Poses.cs`). After moving a seat or changing a pose run `art/seatcheck.py` for both sexes. The steering wheel follows the driver's seat, so build the mesh again.
-- **A new component** needs a mesh that stands on its own, with its origin at its slot's mount, and an entry in `art/icons.py`. Armour is made with `armourkit`.
+- **A new component** needs a mesh that stands on its own, with its origin at its slot's mount, and an entry in `art/icons.py`. Armour is made with `armourkit`, or in the manner of the vehicle's builders where they have one.
 - **Own textures** are shared between the models: `blendkit.own_texture_name` names them, so there is no copy per vehicle.
 - **Look at the result**: render a `--preview`, and run `art/zcheck.py`.
 

@@ -308,12 +308,6 @@ msgstr ""
 msgid "Firefly door gun"
 msgstr ""
 
-msgid "Firefly long blades"
-msgstr ""
-
-msgid "Firefly rotor blades"
-msgstr ""
-
 msgid "Firefly: components"
 msgstr ""
 
@@ -327,15 +321,6 @@ msgid "Flat-four"
 msgstr ""
 
 msgid "Fly"
-msgstr ""
-
-msgid "Fly long blades"
-msgstr ""
-
-msgid "Fly rotor blades"
-msgstr ""
-
-msgid "Fly: components"
 msgstr ""
 
 msgid "Fore bay"
@@ -365,25 +350,7 @@ msgstr ""
 msgid "Foxhound gun sidecar"
 msgstr ""
 
-msgid "Foxhound long-travel forks"
-msgstr ""
-
-msgid "Foxhound off-road forks"
-msgstr ""
-
-msgid "Foxhound all-terrain tires"
-msgstr ""
-
-msgid "Foxhound off-road tires"
-msgstr ""
-
-msgid "Foxhound sand paddles"
-msgstr ""
-
 msgid "Foxhound sidecar"
-msgstr ""
-
-msgid "Foxhound stock forks"
 msgstr ""
 
 msgid "Foxhound: components"
@@ -495,9 +462,6 @@ msgid "Helmsman"
 msgstr ""
 
 msgid "Hog"
-msgstr ""
-
-msgid "Hog full track"
 msgstr ""
 
 msgid "Hog gun deck"
@@ -1473,4 +1437,502 @@ msgid "Four legs: the fastest set, and steadier than two on slopes and under blo
 msgstr ""
 
 msgid "Lobs twenty rockets into a crowd of six or more 30 to 150 m off, if no friends are near."
+msgstr ""
+
+msgid "A cargo box on a wheel of its own, for either side of the motorcycle."
+msgstr ""
+
+msgid "A fuel truck's tank: workers refuel other vehicles from it. The truck's own engine doesn't use it."
+msgstr ""
+
+msgid "A passenger's tub on a wheel of its own, for either side of the motorcycle."
+msgstr ""
+
+msgid "A second net as big as the first, lashed down ahead of the nest: with it the boat carries twice as much."
+msgstr ""
+
+msgid "Aft bench 1 middle"
+msgstr ""
+
+msgid "Aft bench 1 port"
+msgstr ""
+
+msgid "Aft bench 1 stbd"
+msgstr ""
+
+msgid "Aft bench 2 middle"
+msgstr ""
+
+msgid "Aft bench 2 port"
+msgstr ""
+
+msgid "Aft bench 2 stbd"
+msgstr ""
+
+msgid "Aft lookout port"
+msgstr ""
+
+msgid "Aft lookout stbd"
+msgstr ""
+
+msgid "An armored gunner's place with a turret mount. The turret itself is fitted separately."
+msgstr ""
+
+msgid "An armored tub on a wheel of its own, with a turret mount, for either side of the motorcycle."
+msgstr ""
+
+msgid "Bard"
+msgstr ""
+
+msgid "Bard bench seats"
+msgstr ""
+
+msgid "Bard cargo racks"
+msgstr ""
+
+msgid "Bard gun pedestal"
+msgstr ""
+
+msgid "Bard: components"
+msgstr ""
+
+msgid "Beam"
+msgstr ""
+
+msgid "Beam cargo net"
+msgstr ""
+
+msgid "Beam side gun"
+msgstr ""
+
+msgid "Beam: components"
+msgstr ""
+
+msgid "Bear"
+msgstr ""
+
+msgid "Bear cargo hold"
+msgstr ""
+
+msgid "Bear gun deck"
+msgstr ""
+
+msgid "Bear troop cabin"
+msgstr ""
+
+msgid "Bear: components"
+msgstr ""
+
+msgid "Bench 3 port"
+msgstr ""
+
+msgid "Bench 3 stbd"
+msgstr ""
+
+msgid "Bench front"
+msgstr ""
+
+msgid "Bench rear"
+msgstr ""
+
+msgid "Biter"
+msgstr ""
+
+msgid "Biter bench seats"
+msgstr ""
+
+msgid "Biter cargo racks"
+msgstr ""
+
+msgid "Biter gun deck"
+msgstr ""
+
+msgid "Biter: components"
+msgstr ""
+
+msgid "Blade"
+msgstr ""
+
+msgid "Blade bench seat"
+msgstr ""
+
+msgid "Blade trunk"
+msgstr ""
+
+msgid "Blade turret mount"
+msgstr ""
+
+msgid "Blade: components"
+msgstr ""
+
+msgid "Bones"
+msgstr ""
+
+msgid "Brick"
+msgstr ""
+
+msgid "Brick covered bed"
+msgstr ""
+
+msgid "Brick gun platform"
+msgstr ""
+
+msgid "Brick passenger box"
+msgstr ""
+
+msgid "Brick: components"
+msgstr ""
+
+msgid "Cabin 4 left"
+msgstr ""
+
+msgid "Cabin 4 right"
+msgstr ""
+
+msgid "Crab"
+msgstr ""
+
+msgid "Crab bench seats"
+msgstr ""
+
+msgid "Crab bow gun tub"
+msgstr ""
+
+msgid "Crab cargo racks"
+msgstr ""
+
+msgid "Crab roof gun tub"
+msgstr ""
+
+msgid "Crab roof rack"
+msgstr ""
+
+msgid "Crab: components"
+msgstr ""
+
+msgid "Crayfish"
+msgstr ""
+
+msgid "Crayfish crew cabin"
+msgstr ""
+
+msgid "Crayfish deck benches"
+msgstr ""
+
+msgid "Crayfish deck cargo"
+msgstr ""
+
+msgid "Crayfish triple gun deck"
+msgstr ""
+
+msgid "Crayfish twin gun deck"
+msgstr ""
+
+msgid "Crayfish: components"
+msgstr ""
+
+msgid "Deadhead"
+msgstr ""
+
+msgid "Deadhead bench seats"
+msgstr ""
+
+msgid "Deadhead cargo racks"
+msgstr ""
+
+msgid "Deadhead gun pedestal"
+msgstr ""
+
+msgid "Deadhead: components"
+msgstr ""
+
+msgid "Derrick"
+msgstr ""
+
+msgid "Derrick cargo net"
+msgstr ""
+
+msgid "Derrick door gun"
+msgstr ""
+
+msgid "Derrick: components"
+msgstr ""
+
+msgid "Doc"
+msgstr ""
+
+msgid "Doc bench seats"
+msgstr ""
+
+msgid "Doc cargo crates"
+msgstr ""
+
+msgid "Doc gun pedestal"
+msgstr ""
+
+msgid "Doc: components"
+msgstr ""
+
+msgid "Front left gunner"
+msgstr ""
+
+msgid "Front right gunner"
+msgstr ""
+
+msgid "Full track"
+msgstr ""
+
+msgid "Furnace"
+msgstr ""
+
+msgid "Furnace bench seats"
+msgstr ""
+
+msgid "Furnace cargo racks"
+msgstr ""
+
+msgid "Furnace gun deck"
+msgstr ""
+
+msgid "Furnace: components"
+msgstr ""
+
+msgid "Gunners' places in the open, each with a turret mount. The turrets are fitted separately."
+msgstr ""
+
+msgid "Halo"
+msgstr ""
+
+msgid "Halo bench seat"
+msgstr ""
+
+msgid "Halo trunk"
+msgstr ""
+
+msgid "Halo turret mount"
+msgstr ""
+
+msgid "Halo: components"
+msgstr ""
+
+msgid "Heavy long rotor blades"
+msgstr ""
+
+msgid "Heavy rotor blades"
+msgstr ""
+
+msgid "Heron"
+msgstr ""
+
+msgid "Heron cargo net"
+msgstr ""
+
+msgid "Heron gun pedestal"
+msgstr ""
+
+msgid "Heron thwarts"
+msgstr ""
+
+msgid "Heron: components"
+msgstr ""
+
+msgid "Kite"
+msgstr ""
+
+msgid "Knot"
+msgstr ""
+
+msgid "Knot bench seat"
+msgstr ""
+
+msgid "Knot trunk"
+msgstr ""
+
+msgid "Knot turret mount"
+msgstr ""
+
+msgid "Knot: components"
+msgstr ""
+
+msgid "Left sidecar"
+msgstr ""
+
+msgid "Light long rotor blades"
+msgstr ""
+
+msgid "Light rotor blades"
+msgstr ""
+
+msgid "Loris"
+msgstr ""
+
+msgid "Loris bench seats"
+msgstr ""
+
+msgid "Loris cargo deck"
+msgstr ""
+
+msgid "Loris fuel tank"
+msgstr ""
+
+msgid "Loris gun platform"
+msgstr ""
+
+msgid "Loris: components"
+msgstr ""
+
+msgid "Motorcycle all-terrain tires"
+msgstr ""
+
+msgid "Motorcycle long-travel forks"
+msgstr ""
+
+msgid "Motorcycle off-road forks"
+msgstr ""
+
+msgid "Motorcycle off-road tires"
+msgstr ""
+
+msgid "Motorcycle sand paddles"
+msgstr ""
+
+msgid "Motorcycle stock forks"
+msgstr ""
+
+msgid "Nodder"
+msgstr ""
+
+msgid "Nodder bench seats"
+msgstr ""
+
+msgid "Nodder cargo racks"
+msgstr ""
+
+msgid "Nodder gun pedestal"
+msgstr ""
+
+msgid "Nodder: components"
+msgstr ""
+
+msgid "Ox"
+msgstr ""
+
+msgid "Ox bench seats"
+msgstr ""
+
+msgid "Ox covered bed"
+msgstr ""
+
+msgid "Ox gun platform"
+msgstr ""
+
+msgid "Ox: components"
+msgstr ""
+
+msgid "Pangolin"
+msgstr ""
+
+msgid "Pangolin gun deck"
+msgstr ""
+
+msgid "Pangolin troop cabin"
+msgstr ""
+
+msgid "Pangolin: components"
+msgstr ""
+
+msgid "Rear left gunner"
+msgstr ""
+
+msgid "Rear right gunner"
+msgstr ""
+
+msgid "Roof gunner"
+msgstr ""
+
+msgid "Rotors"
+msgstr ""
+
+msgid "Scabbard"
+msgstr ""
+
+msgid "Scabbard cargo sidecar"
+msgstr ""
+
+msgid "Scabbard gun sidecar"
+msgstr ""
+
+msgid "Scabbard sidecar"
+msgstr ""
+
+msgid "Scabbard: components"
+msgstr ""
+
+msgid "Shell"
+msgstr ""
+
+msgid "Shell bench seat"
+msgstr ""
+
+msgid "Shell cargo crates"
+msgstr ""
+
+msgid "Shell turret mount"
+msgstr ""
+
+msgid "Shell: components"
+msgstr ""
+
+msgid "Shrimp"
+msgstr ""
+
+msgid "Shrimp cargo net"
+msgstr ""
+
+msgid "Shrimp door gun"
+msgstr ""
+
+msgid "Shrimp: components"
+msgstr ""
+
+msgid "Skull"
+msgstr ""
+
+msgid "Skull cargo net"
+msgstr ""
+
+msgid "Skull door gun"
+msgstr ""
+
+msgid "Skull: components"
+msgstr ""
+
+msgid "Strider"
+msgstr ""
+
+msgid "Strider bench seat"
+msgstr ""
+
+msgid "Strider cargo net"
+msgstr ""
+
+msgid "Strider: components"
+msgstr ""
+
+msgid "Tar"
+msgstr ""
+
+msgid "Tar cargo net"
+msgstr ""
+
+msgid "Tar thwarts"
+msgstr ""
+
+msgid "Tar: components"
+msgstr ""
+
+msgid "Tracks"
+msgstr ""
+
+msgid "Well"
 msgstr ""

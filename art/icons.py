@@ -73,8 +73,8 @@ COMPONENT_ICONS = {
     "madbeep-suspension-forks-offroad": (4, 3, ["madbeep_suspension_forks_offroad.mesh"]),
     "madbeep-suspension-forks-long": (4, 3, ["madbeep_suspension_forks_long.mesh"]),
     "madbeep-drive-transfer": (6, 4, ["madbeep_drive_transfer.mesh"]),
-    "madbeep-gear-halftrack": (12, 20, ["madbeep_hog_halftrack.mesh"]),
-    "madbeep-gear-fulltrack": (12, 20, ["madbeep_hog_fulltrack.mesh"]),
+    "madbeep-gear-halftrack": (12, 20, ["madbeep_hog_halftrack_rolling"]),
+    "madbeep-gear-fulltrack": (12, 20, ["madbeep_hog_fulltrack_rolling"]),
     "madbeep-legs-forward": (12, 14, ["madbeep_mwp1_legs.mesh"]),
     "madbeep-legs-reverse": (12, 14, ["madbeep_mwp1_legs_reverse.mesh"]),
     "madbeep-legs-spider": (12, 14, ["madbeep_mwp1_legs_spider.mesh"]),
@@ -99,8 +99,8 @@ COMPONENT_ICONS = {
     "madbeep-thrusters-hp": (8, 6, ["madbeep_thruster_hp.mesh"]),
     "madbeep-thrusters-medium": (6, 4, ["madbeep_thruster_medium.mesh"]),
     "madbeep-thrusters-medium-hp": (6, 4, ["madbeep_thruster_medium_hp.mesh"]),
-    "madbeep-rotor-scrap": (8, 2, ["madbeep_fly_rotor.mesh"]),
-    "madbeep-rotor-long": (8, 2, ["madbeep_fly_rotor_long.mesh"]),
+    "madbeep-rotor-scrap": (8, 2, ["madbeep_fly_rotor_blades"]),
+    "madbeep-rotor-long": (8, 2, ["madbeep_fly_rotor_long_blades"]),
     "madbeep-rotor-broad-scrap": (12, 2, ["madbeep_firefly_rotor.mesh"]),
     "madbeep-rotor-broad-long": (12, 2, ["madbeep_firefly_rotor_long.mesh"]),
     "madbeep-armour-scrap": (5, 5, ["madbeep_armour_scrap.mesh"]),
@@ -110,6 +110,7 @@ COMPONENT_ICONS = {
     "madbeep-gas-cells": (12, 20, ["madbeep_cicada_cells.mesh"]),
     "madbeep-steering-fins": (8, 8, ["madbeep_cicada_fins.mesh"]),
     "madbeep-bay-bench": (8, 6, ["madbeep_rat_seats.mesh"]),
+    "madbeep-bay-trunk": (8, 6, ["madbeep_rat_cargo.mesh"]),
     "madbeep-bay-goby-bench": (8, 6, ["madbeep_goby_seats.mesh"]),
     "madbeep-bay-goby-trunk": (8, 6, ["madbeep_goby_cargo.mesh"]),
     "madbeep-bay-turret": (8, 6, ["madbeep_rat_gunmount.mesh"]),
@@ -119,9 +120,9 @@ COMPONENT_ICONS = {
     "madbeep-bay-cod-benches": (10, 8, ["madbeep_cod_seats.mesh"]),
     "madbeep-bay-cod-racks": (10, 8, ["madbeep_cod_cargo.mesh"]),
     "madbeep-bay-cod-guntub": (10, 8, ["madbeep_cod_turret.mesh"]),
-    "madbeep-sidecar-tub": (8, 6, ["madbeep_foxhound_sidecar.mesh", "madbeep_foxhound_tub.mesh"]),
-    "madbeep-sidecar-gun": (8, 6, ["madbeep_foxhound_sidecar.mesh", "madbeep_foxhound_gun.mesh"]),
-    "madbeep-sidecar-cargo": (8, 6, ["madbeep_foxhound_sidecar.mesh", "madbeep_foxhound_cargo.mesh"]),
+    "madbeep-sidecar-tub": (8, 6, ["madbeep_foxhound_sidecar.mesh", "madbeep_foxhound_axle.mesh", "madbeep_foxhound_tub.mesh"]),
+    "madbeep-sidecar-gun": (8, 6, ["madbeep_foxhound_sidecar.mesh", "madbeep_foxhound_axle.mesh", "madbeep_foxhound_gun.mesh"]),
+    "madbeep-sidecar-cargo": (8, 6, ["madbeep_foxhound_sidecar.mesh", "madbeep_foxhound_axle.mesh", "madbeep_foxhound_cargo.mesh"]),
     "madbeep-carriage-seat": (8, 8, ["madbeep_rickshaw_seat.mesh"]),
     "madbeep-carriage-cargo": (8, 8, ["madbeep_rickshaw_cargo.mesh"]),
     "madbeep-body-bed": (12, 20, ["madbeep_mule_cargo.mesh"]),
@@ -137,6 +138,79 @@ COMPONENT_ICONS = {
     "madbeep-deck-guns2": (12, 12, ["madbeep_dogfish_fore_turrets.mesh"]),
     "madbeep-pylon-gun": (6, 8, ["madbeep_firefly_turret_left.mesh"]),
     "madbeep-hold-cargo": (8, 8, ["madbeep_firefly_cargo.mesh"]),
+    "madbeep-bay-halo-bench": (8, 6, ["madbeep_halo_seats.mesh"]),
+    "madbeep-bay-halo-trunk": (8, 6, ["madbeep_halo_cargo.mesh"]),
+    "madbeep-bay-halo-turret": (8, 6, ["madbeep_halo_gunmount.mesh"]),
+    "madbeep-bay-knot-bench": (8, 6, ["madbeep_knot_seats.mesh"]),
+    "madbeep-bay-knot-trunk": (8, 6, ["madbeep_knot_cargo.mesh"]),
+    "madbeep-bay-knot-turret": (8, 6, ["madbeep_knot_gunmount.mesh"]),
+    "madbeep-bay-blade-bench": (8, 6, ["madbeep_blade_seats.mesh"]),
+    "madbeep-bay-blade-trunk": (8, 6, ["madbeep_blade_cargo.mesh"]),
+    "madbeep-bay-blade-turret": (8, 6, ["madbeep_blade_turret.mesh"]),
+    "madbeep-bay-strider-bench": (8, 6, ["madbeep_strider_seats.mesh"]),
+    "madbeep-bay-strider-net": (8, 6, ["madbeep_strider_cargo.mesh"]),
+    "madbeep-bay-shell-bench": (8, 6, ["madbeep_shell_seats.mesh"]),
+    "madbeep-bay-shell-trunk": (8, 6, ["madbeep_shell_cargo.mesh"]),
+    "madbeep-bay-shell-turret": (8, 6, ["madbeep_shell_turret.mesh"]),
+    "madbeep-bay-deadhead-benches": (10, 8, ["madbeep_deadhead_seats.mesh"]),
+    "madbeep-bay-deadhead-racks": (10, 8, ["madbeep_deadhead_cargo.mesh"]),
+    "madbeep-bay-deadhead-guntub": (10, 8, ["madbeep_deadhead_turret.mesh"]),
+    "madbeep-bay-nodder-benches": (10, 8, ["madbeep_nodder_seats.mesh"]),
+    "madbeep-bay-nodder-racks": (10, 8, ["madbeep_nodder_cargo.mesh"]),
+    "madbeep-bay-nodder-guntub": (10, 8, ["madbeep_nodder_turret.mesh"]),
+    "madbeep-bay-bard-benches": (10, 8, ["madbeep_bard_seats.mesh"]),
+    "madbeep-bay-bard-racks": (10, 8, ["madbeep_bard_cargo.mesh"]),
+    "madbeep-bay-bard-guntub": (10, 8, ["madbeep_bard_turret.mesh"]),
+    "madbeep-bay-doc-benches": (10, 8, ["madbeep_doc_seats.mesh"]),
+    "madbeep-bay-doc-crates": (10, 8, ["madbeep_doc_cargo.mesh"]),
+    "madbeep-bay-doc-guntub": (10, 8, ["madbeep_doc_turret.mesh"]),
+    "madbeep-bay-heron-benches": (10, 8, ["madbeep_heron_seats.mesh"]),
+    "madbeep-bay-heron-racks": (10, 8, ["madbeep_heron_cargo.mesh"]),
+    "madbeep-bay-heron-guntub": (10, 8, ["madbeep_heron_turret.mesh"]),
+    "madbeep-bay-crab-benches": (10, 8, ["madbeep_crab_seats.mesh"]),
+    "madbeep-bay-crab-racks": (10, 8, ["madbeep_crab_cargo.mesh"]),
+    "madbeep-bay-crab-guntub": (10, 8, ["madbeep_crab_turret.mesh"]),
+    "madbeep-bay-tar-benches": (10, 8, ["madbeep_tar_seats.mesh"]),
+    "madbeep-bay-tar-racks": (10, 8, ["madbeep_tar_cargo.mesh"]),
+    "madbeep-bay-crab-rooftub": (8, 6, ["madbeep_crab_roofgun.mesh"]),
+    "madbeep-bay-crab-roofrack": (8, 6, ["madbeep_crab_roofcargo.mesh"]),
+    "madbeep-bay-biter-benches": (12, 10, ["madbeep_biter_seats.mesh"]),
+    "madbeep-bay-biter-racks": (12, 10, ["madbeep_biter_cargo.mesh"]),
+    "madbeep-bay-biter-gundeck": (12, 10, ["madbeep_biter_turret.mesh"]),
+    "madbeep-sidecar-scabbard-tub": (8, 6, ["madbeep_scabbard_sidecar.mesh", "madbeep_scabbard_axle.mesh", "madbeep_scabbard_tub.mesh"]),
+    "madbeep-sidecar-scabbard-gun": (8, 6, ["madbeep_scabbard_sidecar.mesh", "madbeep_scabbard_axle.mesh", "madbeep_scabbard_gun.mesh"]),
+    "madbeep-sidecar-scabbard-cargo": (8, 6, ["madbeep_scabbard_sidecar.mesh", "madbeep_scabbard_axle.mesh", "madbeep_scabbard_cargo.mesh"]),
+    "madbeep-body-brick-bed": (12, 20, ["madbeep_brick_cargo.mesh"]),
+    "madbeep-body-brick-box": (12, 20, ["madbeep_brick_bus.mesh"]),
+    "madbeep-body-brick-guns": (12, 20, ["madbeep_brick_turrets.mesh"]),
+    "madbeep-body-loris-bed": (12, 20, ["madbeep_loris_cargo.mesh"]),
+    "madbeep-body-loris-benches": (12, 20, ["madbeep_loris_seats.mesh"]),
+    "madbeep-body-loris-guns": (12, 20, ["madbeep_loris_turrets.mesh"]),
+    "madbeep-body-loris-tanker": (12, 20, ["madbeep_loris_tanker.mesh"]),
+    "madbeep-body-ox-cover": (12, 20, ["madbeep_ox_cargo.mesh"]),
+    "madbeep-body-ox-benches": (12, 20, ["madbeep_ox_seats.mesh"]),
+    "madbeep-body-ox-guns": (12, 20, ["madbeep_ox_turrets.mesh"]),
+    "madbeep-body-pangolin-troops": (12, 16, ["madbeep_pangolin_cabin.mesh"]),
+    "madbeep-body-pangolin-guns": (12, 16, ["madbeep_pangolin_guns.mesh"]),
+    "madbeep-body-bear-hold": (12, 16, ["madbeep_bear_hold.mesh"]),
+    "madbeep-body-bear-troops": (12, 16, ["madbeep_bear_cabin.mesh"]),
+    "madbeep-body-bear-guns": (12, 16, ["madbeep_bear_guns.mesh"]),
+    "madbeep-body-furnace-racks": (12, 16, ["madbeep_furnace_racks.mesh"]),
+    "madbeep-body-furnace-benches": (12, 16, ["madbeep_furnace_benches.mesh"]),
+    "madbeep-body-furnace-guns": (12, 16, ["madbeep_furnace_guns.mesh"]),
+    "madbeep-deck-crayfish-cabin": (12, 20, ["madbeep_crayfish_aft_cabin.mesh"]),
+    "madbeep-deck-crayfish-cargo": (12, 20, ["madbeep_crayfish_aft_cargo.mesh"]),
+    "madbeep-deck-crayfish-guns3": (12, 20, ["madbeep_crayfish_aft_turrets.mesh"]),
+    "madbeep-deck-crayfish-benches": (12, 12, ["madbeep_crayfish_fore_seats.mesh"]),
+    "madbeep-deck-crayfish-guns2": (12, 12, ["madbeep_crayfish_fore_turrets.mesh"]),
+    "madbeep-pylon-skull-gun": (6, 8, ["madbeep_skull_turret_left.mesh"]),
+    "madbeep-hold-skull-cargo": (8, 8, ["madbeep_skull_cargo.mesh"]),
+    "madbeep-pylon-shrimp-gun": (6, 8, ["madbeep_shrimp_turret_left.mesh"]),
+    "madbeep-hold-shrimp-cargo": (8, 8, ["madbeep_shrimp_cargo.mesh"]),
+    "madbeep-pylon-derrick-gun": (6, 8, ["madbeep_derrick_turret_left.mesh"]),
+    "madbeep-hold-derrick-cargo": (8, 8, ["madbeep_derrick_cargo.mesh"]),
+    "madbeep-pylon-beam-gun": (6, 8, ["madbeep_beam_turret_left.mesh"]),
+    "madbeep-hold-beam-cargo": (8, 8, ["madbeep_beam_cargo.mesh"]),
 }
 
 # The guns are seen as the heavy machine gun is, from ahead and to one side, well above, whatever their outline.
@@ -149,6 +223,26 @@ COMPONENT_VIEWS.update({f"madbeep-armour-{t}": ((35, 45, 0),) for t in ("scrap",
 # The AWD kit from the shafts' side, well above, so the case doesn't hide them.
 COMPONENT_VIEWS["madbeep-drive-transfer"] = ((70, 45, 0),)
 COMPONENT_VIEWS.update({f"madbeep-thrusters{s}": ((150, 22, 0),) for s in ("", "-hp", "-medium", "-medium-hp")})
+# The Firefly's rotor from hardly over its plane, its footprint being so flat; its gunner's place and its load from outside and ahead.
+COMPONENT_VIEWS.update({f"madbeep-rotor-broad-{t}": ((18, 8, 0),) for t in ("scrap", "long")})
+COMPONENT_VIEWS.update({"madbeep-pylon-gun": ((142, 36, 0),), "madbeep-hold-cargo": ((125, 34, 0),)})
+# What the Knot's bay takes looks back.
+COMPONENT_VIEWS.update({f"madbeep-bay-knot-{t}": ((235, 28, 0),) for t in ("bench", "trunk", "turret")})
+# The Pangolin's bodies from behind: the cabin's door, the deck's three posts.
+COMPONENT_VIEWS.update({"madbeep-body-pangolin-troops": ((250, 36, 0),), "madbeep-body-pangolin-guns": ((246, 42, 0),)})
+# The Blade's gun column from the side, so the stool stands beside it.
+COMPONENT_VIEWS["madbeep-bay-blade-turret"] = ((115, 28, 0),)
+COMPONENT_VIEWS["madbeep-body-troops"] = ((238, 32, 0),)  # the Hog's troop cabin from the corner beside its doorway
+COMPONENT_VIEWS.update({f"madbeep-gear-{t}track": ((106, 44, 0),) for t in ("half", "full")})  # the Hog's running gears where their belts show
+# The Bear's cabin from behind, where its door is: its front is open below, the strongbox closes it.
+COMPONENT_VIEWS["madbeep-body-bear-troops"] = ((292, 42, 0),)
+# The Strider's bench from its open side: from the other ones its back hides it.
+COMPONENT_VIEWS["madbeep-bay-strider-bench"] = ((30, 30, 0),)
+# The Crayfish's benches from a corner, so that both read.
+COMPONENT_VIEWS["madbeep-deck-crayfish-benches"] = ((40, 40, 0),)
+COMPONENT_VIEWS["madbeep-pylon-shrimp-gun"] = ((150, 26, 0),)
+# The Fly's blades lie side by side for their icon (build_fly.py: no mesh of the mod) and are seen steeply from above, across their length.
+COMPONENT_VIEWS.update({f"madbeep-rotor-{t}": ((0, 62, 0),) for t in ("scrap", "long")})
 
 # The game's own turrets offered as items (src/MadBeep/Components/Turrets.cs), which have no model of their own: their footprint, the game's
 # mesh of the gun (the item's) and its diffuse texture, which build_stock_turrets.py draws them from. Only the picture goes into the mod.

@@ -17,7 +17,7 @@ for f in sorted(files):
     for m in re.finditer(r'\bPylon\((?:[^()"]|' + lit + r')*,\s*' + lit + r'\)', src): add(m.group(m.lastindex), base)
     for m in re.finditer(r'\bGunner\(\s*' + lit, src): add(m.group(1), base)
     for m in re.finditer(r'\bGun\(\s*' + lit + r',\s*' + lit, src): add(m.group(2), base)
-    for m in re.finditer(r'\bEngineBay\(\s*' + lit + r',\s*' + lit, src): add(m.group(2), base)
+    for m in re.finditer(r'\b\w+(?:Bay|Side)\(\s*' + lit + r',\s*' + lit, src): add(m.group(2), base)
     for m in re.finditer(r'\b\w*Ramp\(\s*RampSide\.\w+,\s*' + lit, src): add(m.group(1), base)
     for m in re.finditer(r'\bUpgrade\(\s*EngineTier\.\w+,\s*\w+,\s*' + lit, src): add(m.group(1), base)
     for m in re.finditer(r'\byield return new\(\s*' + lit, src): add(m.group(1), base)

@@ -93,7 +93,6 @@ public sealed partial class MadBeepMod
             new SlotDefinition("bed")
             {
                 Name = "Bed", Kind = Components.Bay, Width = 10, Height = 8, Point = OnTop("puma", 0, -12), Box = Beside("puma", -1, -12),
-                Refuses = Only(Components.PumaBenches, Components.PumaRacks, Components.PumaGunTub),
                 Adapt = Fitted(
                     (Components.PumaBenches, [new("madbeep_puma_seats.mesh")],
                     [

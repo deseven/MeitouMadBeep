@@ -17,7 +17,7 @@ material MadBeepTyresSmooth
     }
 }
 
-material MadBeepTyresRim
+material MadBeepTyresRubber
 {
     technique
     {
@@ -26,11 +26,30 @@ material MadBeepTyresRim
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture basicGate.dds
+                texture madbeep_rubber_g04.png
             }
             texture_unit normal
             {
-                texture basicGate_n.dds
+                texture madbeep_rubber_g04_n.png
+            }
+        }
+    }
+}
+
+material MadBeepTyresPatch
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_armour_g04.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_armour_g04_n.png
             }
         }
     }
@@ -74,7 +93,7 @@ material MadBeepTyresSteel
     }
 }
 
-material MadBeepTyresRubber
+material MadBeepTyresRim
 {
     technique
     {
@@ -83,30 +102,11 @@ material MadBeepTyresRubber
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture madbeep_rubber_g04.png
+                texture basicGate.dds
             }
             texture_unit normal
             {
-                texture madbeep_rubber_g04_n.png
-            }
-        }
-    }
-}
-
-material MadBeepTyresPatch
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture redpaintrust.dds
-            }
-            texture_unit normal
-            {
-                texture redpaintrust_n.dds
+                texture basicGate_n.dds
             }
         }
     }
@@ -121,11 +121,11 @@ material MadBeepTyresPaint
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture horange1-cropped.dds
+                texture madbeep_armour_g04.png
             }
             texture_unit normal
             {
-                texture horange1-cropped_n.dds
+                texture madbeep_armour_g04_n.png
             }
         }
     }

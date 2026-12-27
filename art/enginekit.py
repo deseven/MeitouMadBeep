@@ -36,22 +36,22 @@ GATE = ("basicGate.dds", "basicGate_n.dds")
 
 
 def materials():
-    """The engines' materials, the same on every engine: cast iron, alloy, fins, bare and dark steel, rust, burnt pipe, two mismatched
-    paints, hose, copper, chrome, the plugs' porcelain and still water."""
+    """The engines' materials, the same on every engine: cast iron, alloy, fins, bare and dark steel, rust, burnt pipe, a dull ochre and a
+    slate paint worn to the metal, hose, copper, chrome, the plugs' porcelain and still water. All muted: the engines show on the vehicles."""
     g, gn = GATE
     return {
-        "ek_block": tiled_material("EngineBlock", "engine.png", 8, own=True, rough=0.6, metal=0.4, tint=(0.8, 0.78, 0.74)),
-        "ek_alloy": tiled_material("EngineAlloy", g, 6, gn, rough=0.45, metal=0.6, tint=(0.8, 0.8, 0.76)),
-        "ek_fins": tiled_material("EngineFins", g, 4, gn, rough=0.45, metal=0.7, tint=(0.62, 0.62, 0.6)),
-        "ek_steel": tiled_material("EngineSteel", g, 8, gn, rough=0.5, metal=0.6, tint=(0.7, 0.71, 0.69)),
-        "ek_dark": tiled_material("EngineDark", g, 6, gn, rough=0.55, metal=0.5, tint=(0.32, 0.32, 0.32)),
-        "ek_rust": tiled_material("EngineRust", "Corrosion_C_12.dds", 8, "Corrosion_C_12_n.dds", rough=0.8, metal=0.4, tint=(0.75, 0.68, 0.6)),
-        "ek_pipe": tiled_material("EnginePipe", "redpaintrust.dds", 6, "redpaintrust_n.dds", rough=0.7, metal=0.4, tint=(0.58, 0.42, 0.32)),
-        "ek_red": tiled_material("EngineRed", "redpaintrust.dds", 8, "redpaintrust_n.dds", rough=0.7, tint=(0.7, 0.36, 0.28)),
-        "ek_green": tiled_material("EngineGreen", "Severe_C_01.dds", 10, rough=0.7, tint=(0.46, 0.55, 0.42)),
+        "ek_block": tiled_material("EngineBlock", "engine.png", 8, own=True, rough=0.6, metal=0.4, tint=(0.66, 0.62, 0.58)),
+        "ek_alloy": tiled_material("EngineAlloy", g, 6, gn, rough=0.5, metal=0.6, tint=(0.50, 0.445, 0.41)),
+        "ek_fins": tiled_material("EngineFins", g, 4, gn, rough=0.5, metal=0.7, tint=(0.40, 0.36, 0.335)),
+        "ek_steel": tiled_material("EngineSteel", g, 8, gn, rough=0.5, metal=0.6, tint=(0.44, 0.395, 0.365)),
+        "ek_dark": tiled_material("EngineDark", g, 6, gn, rough=0.55, metal=0.5, tint=(0.27, 0.245, 0.235)),
+        "ek_rust": tiled_material("EngineRust", "Corrosion_C_12.dds", 8, "Corrosion_C_12_n.dds", rough=0.8, metal=0.4, tint=(0.26, 0.225, 0.20)),
+        "ek_pipe": tiled_material("EnginePipe", "Corrosion_C_12.dds", 5, "Corrosion_C_12_n.dds", rough=0.75, metal=0.4, tint=(0.17, 0.145, 0.13)),
+        "ek_red": tiled_material("EngineOchre", g, 7, gn, rough=0.7, metal=0.2, tint=(0.46, 0.325, 0.20)),
+        "ek_green": tiled_material("EngineSlate", g, 9, gn, rough=0.65, metal=0.3, tint=(0.285, 0.275, 0.275)),
         "ek_hose": tiled_material("EngineHose", g, 6, gn, rough=0.9, tint=(0.14, 0.14, 0.14)),
-        "ek_copper": tiled_material("EngineCopper", g, 4, gn, rough=0.4, metal=0.8, tint=(0.85, 0.5, 0.3)),
-        "ek_chrome": tiled_material("EngineChrome", g, 8, gn, rough=0.3, metal=0.8, tint=(0.92, 0.92, 0.88)),
+        "ek_copper": tiled_material("EngineCopper", g, 4, gn, rough=0.45, metal=0.8, tint=(0.50, 0.32, 0.22)),
+        "ek_chrome": tiled_material("EngineChrome", g, 8, gn, rough=0.35, metal=0.8, tint=(0.60, 0.545, 0.50)),
         "ek_plug": tiled_material("EnginePlug", "engine.png", 30, own=True, rough=0.2, bump=False, tint=(0.9, 0.88, 0.8)),
         "ek_water": tiled_material("EngineWater", g, 6, gn, rough=0.15, metal=0.2, tint=(0.08, 0.1, 0.1)),
     }

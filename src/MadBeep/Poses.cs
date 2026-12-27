@@ -46,7 +46,7 @@ static class Poses
     public const string DriveLow = "madbeep drive low";
 
     /// <summary>
-    /// The Foxhound's rider over its tank, the hands on its grips and the feet on its pegs.
+    /// A motorcycle's rider over its tank, the hands on the grips and the feet on the steps, which every motorcycle has in the same places.
     /// </summary>
     public const string Handlebars = "madbeep handlebars";
 

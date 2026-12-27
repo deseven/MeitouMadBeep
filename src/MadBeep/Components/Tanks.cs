@@ -9,7 +9,7 @@ namespace MadBeep;
 /// size and how many come stocked is its chassis'. The sizes hold what one tank of the period's real vehicles did: the light one a
 /// motorcycle's (13 to 24 l), the medium one a truck's (68 to 114), the heavy one a tank's or a landing craft's (450 to 760: a T-34, an
 /// LCVP). At full power (<see cref="Burned"/>) the stock ones take a ground vehicle 130 to 410 km, the MWP1 100, a boat 55 to 270, the
-/// airship 150 and a helicopter 50 to 65. A tank isn't drawn on the vehicle: its mesh is the loose item's, and the blast that destroys the vehicle throws it.
+/// airship 150 and a helicopter 50 to 85. A tank isn't drawn on the vehicle: its mesh is the loose item's, and the blast that destroys the vehicle throws it.
 /// </summary>
 static partial class Components
 {

@@ -37,12 +37,12 @@ ROPE_RADIUS, ROPE_PITCH, ROPE_PIECE = 0.1, 0.6, 0.7
 
 
 def materials():
-    """Rusted iron as the barges' fittings have it: a darker one for the anchors' castings and the chain, a lighter for shackles and pins."""
+    """Old brown iron (the tints take the orange out of the rust texture): a darker one for the anchors' castings and the chain, a lighter for shackles and pins."""
     return {
         "anchor_rope": tiled_material("AnchorRope", "rope.png", 3, own=True, rough=0.9),
-        "iron": tiled_material("AnchorIron", "Corrosion_C_12.dds", 10, "Corrosion_C_12_n.dds", rough=0.8, metal=0.4, tint=(0.34, 0.26, 0.22)),
+        "iron": tiled_material("AnchorIron", "Corrosion_C_12.dds", 10, "Corrosion_C_12_n.dds", rough=0.8, metal=0.4, tint=(0.29, 0.265, 0.245)),
         "ironwork": tiled_material("AnchorIronwork", "Corrosion_C_12.dds", 8, "Corrosion_C_12_n.dds", rough=0.7, metal=0.5,
-                                   tint=(0.48, 0.38, 0.32)),
+                                   tint=(0.39, 0.36, 0.335)),
     }
 
 

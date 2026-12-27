@@ -1,4 +1,4 @@
-material MadBeepFoxhoundSteel
+material MadBeepFoxhoundBare
 {
     technique
     {
@@ -7,17 +7,17 @@ material MadBeepFoxhoundSteel
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture basicGate.dds
+                texture BoneLoop_DIF_WHITE_HI.dds
             }
             texture_unit normal
             {
-                texture basicGate_n.dds
+                texture wallbasic01_n_HI.dds
             }
         }
     }
 }
 
-material MadBeepFoxhoundRust
+material MadBeepFoxhoundForged
 {
     technique
     {
@@ -26,17 +26,17 @@ material MadBeepFoxhoundRust
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture Corrosion_C_12.dds
+                texture BoneLoop_DIF_WHITE_HI.dds
             }
             texture_unit normal
             {
-                texture Corrosion_C_12_n.dds
+                texture BoneLoop_NML.dds
             }
         }
     }
 }
 
-material MadBeepFoxhoundDark
+material MadBeepFoxhoundIron
 {
     technique
     {
@@ -45,17 +45,17 @@ material MadBeepFoxhoundDark
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture basicGate.dds
+                texture BoneLoop_DIF_WHITE_HI.dds
             }
             texture_unit normal
             {
-                texture basicGate_n.dds
+                texture wallbasic01_n_HI.dds
             }
         }
     }
 }
 
-material MadBeepFoxhoundRope
+material MadBeepFoxhoundGaiterHide
 {
     technique
     {
@@ -64,17 +64,17 @@ material MadBeepFoxhoundRope
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture madbeep_rope_g08.png
+                texture Leatheresque_DIF.dds
             }
             texture_unit normal
             {
-                texture madbeep_rope_g08_n.png
+                texture Leatheresque_NML.dds
             }
         }
     }
 }
 
-material MadBeepFoxhoundOlive
+material MadBeepFoxhoundSawnTimber
 {
     technique
     {
@@ -83,13 +83,112 @@ material MadBeepFoxhoundOlive
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture Severe_C_01.dds
+                texture OldTimber_DIF.dds
+            }
+            texture_unit normal
+            {
+                texture OldTimber_NML.dds
             }
         }
     }
 }
 
-material MadBeepFoxhoundStrap
+material MadBeepFoxhoundOldPlate
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture BoneLoop_DIF_WHITE_HI.dds
+            }
+            texture_unit normal
+            {
+                texture wallbasic01_n_HI.dds
+            }
+        }
+    }
+}
+
+material MadBeepFoxhoundBottlePaint
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Scratch_C_13.dds
+            }
+            texture_unit normal
+            {
+                texture Scratch_C_13_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepFoxhoundBottleBand
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Severe_C_25.dds
+            }
+            texture_unit normal
+            {
+                texture Severe_C_25_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepFoxhoundHideDark
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Leatheresque_DIF.dds
+            }
+            texture_unit normal
+            {
+                texture Leatheresque_NML.dds
+            }
+        }
+    }
+}
+
+material MadBeepFoxhoundHidePale
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Leatheresque_DIF.dds
+            }
+            texture_unit normal
+            {
+                texture Leatheresque_NML.dds
+            }
+        }
+    }
+}
+
+material MadBeepFoxhoundThong
 {
     technique
     {
@@ -108,7 +207,7 @@ material MadBeepFoxhoundStrap
     }
 }
 
-material MadBeepFoxhoundHose
+material MadBeepFoxhoundStrapHide
 {
     technique
     {
@@ -117,104 +216,17 @@ material MadBeepFoxhoundHose
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture basicGate.dds
+                texture Leatheresque_DIF.dds
             }
             texture_unit normal
             {
-                texture basicGate_n.dds
+                texture Leatheresque_NML.dds
             }
         }
     }
 }
 
-material MadBeepFoxhoundRed
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture redpaintrust.dds
-            }
-            texture_unit normal
-            {
-                texture redpaintrust_n.dds
-            }
-        }
-    }
-}
-
-material MadBeepFoxhoundLeather
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture madbeep_leather_g16.png
-            }
-            texture_unit normal
-            {
-                texture madbeep_leather_g16_n.png
-            }
-        }
-    }
-}
-
-material MadBeepFoxhoundHide
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture madbeep_hide_g08.png
-            }
-            texture_unit normal
-            {
-                texture madbeep_hide_g08_n.png
-            }
-        }
-    }
-}
-
-material MadBeepFoxhoundGalv
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture GalvRoof.dds
-            }
-        }
-    }
-}
-
-material MadBeepFoxhoundPaint
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture Severe_C_01.dds
-            }
-        }
-    }
-}
-
-material MadBeepFoxhoundCanvas
+material MadBeepFoxhoundBedroll
 {
     technique
     {
@@ -233,7 +245,7 @@ material MadBeepFoxhoundCanvas
     }
 }
 
-material MadBeepFoxhoundEngine
+material MadBeepFoxhoundBurnt
 {
     technique
     {
@@ -242,49 +254,11 @@ material MadBeepFoxhoundEngine
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture basicGate.dds
+                texture BoneLoop_DIF_WHITE_HI.dds
             }
             texture_unit normal
             {
-                texture basicGate_n.dds
-            }
-        }
-    }
-}
-
-material MadBeepFoxhoundFins
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture basicGate.dds
-            }
-            texture_unit normal
-            {
-                texture basicGate_n.dds
-            }
-        }
-    }
-}
-
-material MadBeepFoxhoundPipe
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture redpaintrust.dds
-            }
-            texture_unit normal
-            {
-                texture redpaintrust_n.dds
+                texture BoneLoop_NML.dds
             }
         }
     }
@@ -309,7 +283,7 @@ material MadBeepFoxhoundBlack
     }
 }
 
-material MadBeepFoxhoundRubber
+material MadBeepFoxhoundLens
 {
     technique
     {
@@ -318,104 +292,17 @@ material MadBeepFoxhoundRubber
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture madbeep_rubber_g04.png
+                texture HarpoonLight_DIF.dds
             }
             texture_unit normal
             {
-                texture madbeep_rubber_g04_n.png
+                texture HarpoonLight_NML.dds
             }
         }
     }
 }
 
-material MadBeepFoxhoundGlass
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture madbeep_engine_g64.png
-            }
-        }
-    }
-}
-
-material MadBeepFoxhoundPlate
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture Diamondplate2.dds
-            }
-        }
-    }
-}
-
-material MadBeepFoxhoundGrey
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture Scratch_C_13.dds
-            }
-            texture_unit normal
-            {
-                texture Scratch_C_13_n.dds
-            }
-        }
-    }
-}
-
-material MadBeepFoxhoundDeck
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture ConcretePlates0097_23_M.dds
-            }
-            texture_unit normal
-            {
-                texture ConcretePlates0097_23_M_n.dds
-            }
-        }
-    }
-}
-
-material MadBeepFoxhoundCrate
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture ConcretePlates0097_23_M.dds
-            }
-            texture_unit normal
-            {
-                texture ConcretePlates0097_23_M_n.dds
-            }
-        }
-    }
-}
-
-material MadBeepFoxhoundPost
+material MadBeepFoxhoundPlank
 {
     technique
     {
@@ -434,7 +321,7 @@ material MadBeepFoxhoundPost
     }
 }
 
-material MadBeepFoxhoundRim
+material MadBeepFoxhoundCoverHidePale
 {
     technique
     {
@@ -443,17 +330,17 @@ material MadBeepFoxhoundRim
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture basicGate.dds
+                texture Leatheresque_DIF.dds
             }
             texture_unit normal
             {
-                texture basicGate_n.dds
+                texture Leatheresque_NML.dds
             }
         }
     }
 }
 
-material MadBeepFoxhoundPlating
+material MadBeepFoxhoundCoverHide
 {
     technique
     {
@@ -462,131 +349,17 @@ material MadBeepFoxhoundPlating
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture metalplates01.dds
+                texture Leatheresque_DIF.dds
             }
             texture_unit normal
             {
-                texture metalplates01_n.dds
+                texture Leatheresque_NML.dds
             }
         }
     }
 }
 
-material MadBeepFoxhoundWood
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture ConcretePlates0097_23_M.dds
-            }
-            texture_unit normal
-            {
-                texture ConcretePlates0097_23_M_n.dds
-            }
-        }
-    }
-}
-
-material MadBeepFoxhoundMat
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture Tiling_Cloth_diffuse.dds
-            }
-            texture_unit normal
-            {
-                texture Tiling_Cloth_normal.dds
-            }
-        }
-    }
-}
-
-material MadBeepFoxhoundArmourRust
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture metal14.dds
-            }
-            texture_unit normal
-            {
-                texture metal14_NML.dds
-            }
-        }
-    }
-}
-
-material MadBeepFoxhoundArmourWeld
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture basicGate.dds
-            }
-            texture_unit normal
-            {
-                texture basicGate_n.dds
-            }
-        }
-    }
-}
-
-material MadBeepFoxhoundArmourRed
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture redpaintrust.dds
-            }
-            texture_unit normal
-            {
-                texture redpaintrust_n.dds
-            }
-        }
-    }
-}
-
-material MadBeepFoxhoundArmourBolt
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture basicGate.dds
-            }
-            texture_unit normal
-            {
-                texture basicGate_n.dds
-            }
-        }
-    }
-}
-
-material MadBeepFoxhoundArmourGrey
+material MadBeepFoxhoundSpareRubber
 {
     technique
     {
@@ -605,7 +378,7 @@ material MadBeepFoxhoundArmourGrey
     }
 }
 
-material MadBeepFoxhoundArmourSalvage
+material MadBeepFoxhoundScrapPaint
 {
     technique
     {
@@ -614,11 +387,30 @@ material MadBeepFoxhoundArmourSalvage
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture MetalFloorsRusted0045_L.dds
+                texture Scratch_C_13.dds
             }
             texture_unit normal
             {
-                texture MetalFloorsRusted0045_L_n.dds
+                texture Scratch_C_13_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepFoxhoundScrapBand
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Severe_C_25.dds
+            }
+            texture_unit normal
+            {
+                texture Severe_C_25_n.dds
             }
         }
     }

@@ -1,4 +1,4 @@
-material MadBeepTankEngineRed
+material MadBeepTankEngineOchre
 {
     technique
     {
@@ -7,11 +7,11 @@ material MadBeepTankEngineRed
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture redpaintrust.dds
+                texture basicGate.dds
             }
             texture_unit normal
             {
-                texture redpaintrust_n.dds
+                texture basicGate_n.dds
             }
         }
     }
@@ -93,7 +93,7 @@ material MadBeepTankEngineChrome
     }
 }
 
-material MadBeepTankEngineGreen
+material MadBeepTankEngineSlate
 {
     technique
     {
@@ -102,7 +102,11 @@ material MadBeepTankEngineGreen
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture Severe_C_01.dds
+                texture basicGate.dds
+            }
+            texture_unit normal
+            {
+                texture basicGate_n.dds
             }
         }
     }

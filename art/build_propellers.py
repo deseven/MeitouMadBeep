@@ -111,9 +111,9 @@ def screw(P, m, kind, R, extra):
 def materials():
     """enginekit's materials and the screws' own."""
     m = ek.materials()
-    m["pb_bronze"] = tiled_material("PropBronze", "Scratch_C_13.dds", 8, "Scratch_C_13_n.dds", rough=0.4, metal=0.85, tint=(0.86, 0.6, 0.3))
-    m["pb_polished"] = tiled_material("PropPolished", "Scratch_C_13.dds", 8, "Scratch_C_13_n.dds", rough=0.25, metal=0.9, tint=(0.82, 0.84, 0.84))
-    m["pb_nozzle"] = tiled_material("PropNozzle", "redpaintrust.dds", 4, "redpaintrust_n.dds", rough=0.7, tint=(0.5, 0.22, 0.17))
+    m["pb_bronze"] = tiled_material("PropBronze", "Scratch_C_13.dds", 8, "Scratch_C_13_n.dds", rough=0.4, metal=0.85, tint=(0.50, 0.41, 0.28))
+    m["pb_polished"] = tiled_material("PropPolished", "Scratch_C_13.dds", 8, "Scratch_C_13_n.dds", rough=0.25, metal=0.9, tint=(0.56, 0.56, 0.55))
+    m["pb_nozzle"] = tiled_material("PropNozzle", "Corrosion_C_12.dds", 6, "Corrosion_C_12_n.dds", rough=0.8, tint=(0.29, 0.265, 0.245))
     return m
 
 

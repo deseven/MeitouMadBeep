@@ -6,12 +6,13 @@ namespace MadBeep;
 public sealed partial class MadBeepMod
 {
     /// <summary>
-    /// The Mule: a bonneted medium truck cobbled from scrap on the lines of the 1950s ones, 7.8 m long (its physics box 24 by 10 by 78, the cab
-    /// and the bonnet boxes of their own over it); four wheels of 0.5 m radius 4.3 m apart, the rear ones driven (or all four), the front ones
-    /// steering. A tall bonnet between round fenders, a headlamp on a bracket either side of the grille, a three-seat cab (the bench's riders
-    /// held in) with a 5 by 5 inventory, and behind it a bare frame that takes a body (art/build_mule.py makes its meshes). It
-    /// runs over the characters it hits (past the impacts' heavy mass). A 3140 kg chassis that needs an engine, springs and tyres
-    /// (<see cref="MuleSlots"/>: its stock V6 diesel, stock suspension and medium all-terrain tires make it 4.2 t, 110 kW, 85 km/h).
+    /// The Mule: a hauler built like a house on a truck's frame, 7.8 m long (its physics box 24 by 10 by 78, the cab and the engine's stall
+    /// boxes of their own over it); four wheels of 0.5 m radius 4.3 m apart, the rear ones driven (or all four), the front ones steering. The
+    /// engine stands under a lean-to of bent sheets, open on the left, behind a crooked cooler; the cab of posts, planks and lapped plates
+    /// seats three behind a slit and a shutter (held in) and has a 5 by 5 inventory, its crew's household is roped onto its roof, and behind
+    /// it a bare frame takes a body (art/build_mule.py makes its meshes). It runs over the characters it hits (past the impacts' heavy mass).
+    /// A 3140 kg chassis that needs an engine, springs and tyres (<see cref="MuleSlots"/>: its stock V6 diesel, stock suspension and medium
+    /// all-terrain tires make it 4.3 t, 110 kW, 85 km/h).
     /// </summary>
     static VehicleDefinition Mule(string id, string name) => new(id)
     {
@@ -21,7 +22,7 @@ public sealed partial class MadBeepMod
         // Its crew and some gear; a full bed sits it lower.
         DesignLoad = 600,
         Health = 2500,
-        // The engine's weight under the bonnet, the frame low.
+        // The engine's weight ahead of the cab, the frame low.
         CentreOfMass = new Vector3(0, -1, 6),
         Power = VehiclePower.Engine(0),
         MaxSteer = 0.5f,
@@ -33,9 +34,9 @@ public sealed partial class MadBeepMod
         Wheels = MuleWheels(),
         // The stock springs' differentials (the lifted axles' are lower), the rods as thick for the wheels as the Puma's.
         Drivetrain = Drivetrain with { Height = -3, Radius = 0.45f },
-        // The cab and the bonnet over the main box.
-        Boxes = [new BodyBox(new Vector3(0, 12, 10), new Vector3(21, 16, 16)), new BodyBox(new Vector3(0, 8, 27.5f), new Vector3(12.4f, 6, 19))],
-        // The bench's cushions' tops at y 8.5, their middles at z 6: the sitting clip's hips 4.5 above and 1.5 ahead of the feet. In the cab, so
+        // The cab and the engine's stall over the main box.
+        Boxes = [new BodyBox(new Vector3(0, 12, 10), new Vector3(21, 16, 16)), new BodyBox(new Vector3(0, 9, 27), new Vector3(15, 8, 18))],
+        // The bench's cushions' tops at y 8.5, their middles at z 9.5: the sitting clip's hips 4.5 above and 1.5 ahead of the feet. In the cab, so
         // held in.
         Seats =
         [
@@ -44,64 +45,62 @@ public sealed partial class MadBeepMod
             new SeatDefinition(new Vector3(6, 4, 8)) { Clip = Poses.Sit, Name = "Passenger", Side = 1 },
         ],
         Inventory = new InventoryDefinition(5, 5) { Stacks = false },
-        // The headlamps on their brackets by the grille, their glass at z 35.6 (art/build_mule.py).
-        Lights = HeadLights(8.9f, 6, 36.1f),
+        // One lamp over the stall's left front corner, clear of the cooler, and the lantern on its pole on the bumper's right end
+        // (art/build_mule.py).
+        Lights = [new VehicleLight(new Vector3(7, 16, 36.8f), new Vector3(0, -0.15f, 1)) { Draw = LampDraw }, Lantern(new Vector3(-9.4f, 11.6f, 41))],
         // A truck's air horn: two low, brassy notes a major third apart, heard far.
         Horn = new HornDefinition { Pitch = 180, Interval = 1.26f, Harmonics = 14, VolumeDb = 4, Reach = 2500 },
-        // The pipe out under the right side behind the tool box, back, out and down (art/build_mule.py).
-        Exhausts = [new ExhaustPipe(new Vector3(9.6f, -1.6f, -12.2f), new Vector3(0.3f, -0.3f, -1))],
-        // The bonnet's top over the engine.
+        // The stovepipe up the cab's back left corner, out behind from under its hat (art/build_mule.py).
+        Exhausts = [new ExhaustPipe(new Vector3(9.4f, 24.2f, 0), new Vector3(0, 1, -0.4f))],
+        // Over the engine, under its roof.
         WreckFire = new Vector3(0, 11.3f, 27),
         WreckFireSize = 18,
         Slots = MuleSlots(),
     };
 
     /// <summary>
-    /// The Mule's slots: its engine (the medium bay; the V8s and the V10s show through its bonnet and breathe out of a stack up the cab's back
-    /// right corner), its suspension (the off-road one on its lifted axles, the body 15 cm higher) and its tyres (twins behind),
-    /// all three needed, a place for an AWD kit (without one only the rear wheels are driven), and the frame behind the cab
-    /// (each body with its own floor, its top at y 5.5 from z 0.6 to -38.8; art/build_mule.py): a covered bed (four stacking grids of 20 by
-    /// 20), a passenger box (ten seats facing ahead in five rows either side of an aisle, held in), a gun platform (three crossbow turrets down its middle
-    /// on tiers stepping up toward the back, each gunner on a stool in front of theirs behind armour, held in), or a fuel tank (a tank
-    /// lying along the bed in a scrap frame that carries fuel for others, who refuel from it), all heavy (the tank once full): the
-    /// truck's springs are set for its chassis with a body on; and armour up to plates.
+    /// The Mule's slots: its engine (the medium bay: any of them stands as it is on its bearers under the stall's roof), its suspension (the
+    /// off-road one on its lifted axles, the body 15 cm higher) and its tyres (twins behind), all three needed, a place for an AWD kit
+    /// (without one only the rear wheels are driven), and the frame behind the cab
+    /// (each body with its own floor, its top at y 5.5 from z 0.6 to -38.8; art/mule_bodies.py): a covered bed (four stacking grids of 20 by
+    /// 20), a passenger box (ten seats facing ahead in five rows either side of an aisle, held in), a gun platform (three crossbow turrets
+    /// down its middle on tiers stepping up toward the back, each gunner on a stump ahead of theirs behind a wall of thick planks, held in),
+    /// or a fuel tank (lying along the frame between posts and poles, for others, who refuel from it), all heavy (the tank once full): the
+    /// truck's springs are set for its chassis with a body on; and armour up to plates (art/mule_armour.py).
     /// </summary>
     static SlotDefinition[] MuleSlots()
     {
-        var engine = new Vector3(0, 6, 27);
-        float[] rows = [-4.6f, -11.6f, -18.6f, -25.6f, -32.6f];
+        // The passengers' cushions' middles: the first row's toes just clear the box's front.
+        float[] rows = [-6, -13, -20, -27, -34];
         // The tiers' floors and their gunners' cushions' middles (the turrets' feet 3.5 behind and 8.3 over the gunners' feet, as the Puma's).
         (float Floor, float Z)[] gunners = [(5.5f, -3.6f), (8, -16.6f), (10.5f, -29.6f)];
         string[] rowNames = ["Row 1 right", "Row 1 left", "Row 2 right", "Row 2 left", "Row 3 right", "Row 3 left", "Row 4 right", "Row 4 left", "Row 5 right", "Row 5 left"];
         string[] gunnerNames = ["Front gunner", "Middle gunner", "Rear gunner"];
-        // Up the cab's back right corner (art/build_mule.py), up and back.
-        ExhaustPipe[] stack = [new(new Vector3(9.4f, 24, 0.8f), new Vector3(0, 1, -0.4f))];
         return
         [
             Components.EngineBay("engine", "Engine", EngineTier.Medium) with
             {
                 Required = true, Stock = Components.V6Diesel,
-                Mount = engine, Point = OnTop("mule", 0, 27), Box = Beside("mule", 1, 30.5f),
-                Adapt = Shown(engine, (Components.V8, "madbeep_mule_engine_v8.mesh"), (Components.V10, "madbeep_mule_engine_v8.mesh"),
-                    (Components.V8Diesel, "madbeep_mule_engine_v8.mesh"), (Components.V10Diesel, "madbeep_mule_engine_v8.mesh")),
-                Fit = (d, fitted) => Voiced(d, 2, 2000) with { Exhausts = fitted.Parts is { Count: > 0 } ? stack : d.Exhausts },
+                // Low between the frame's rails, its manifolds clear over them.
+                Mount = new Vector3(0, 2.4f, 26.5f), Point = OnTop("mule", 0, 27), Box = Beside("mule", 1, 30),
+                Fit = (d, _) => Voiced(d, 2, 2000),
             },
-            Components.GearboxBay(EngineTier.Medium, Components.StockGearbox(EngineTier.Medium)) with { Point = OnTop("mule", 0, 20), Box = Beside("mule", 1, 19.7f) },
+            Components.GearboxBay(EngineTier.Medium, Components.StockGearbox(EngineTier.Medium)) with { Point = OnTop("mule", 0, 20), Box = Beside("mule", 1, 18.8f) },
             // Saddle tanks on the frame's sides behind the cab.
             .. Tanked(EngineTier.Medium, ("Right tank", new Vector3(-9, -1, -3), OnTop("mule", -9, -3), Beside("mule", -1, -3)),
-                ("Left tank", new Vector3(9, -1, -3), OnTop("mule", 9, -3), Beside("mule", 1, -3))),
-            Sprung(new SlotDefinition("suspension") { Point = OnTop("mule", -6.8f, 25), Box = Beside("mule", -1, 25.1f) },
+                ("Left tank", new Vector3(9, -1, -3), OnTop("mule", 9, -3), Beside("mule", 1, -3.4f))),
+            Sprung(new SlotDefinition("suspension") { Point = OnTop("mule", -6.8f, 25), Box = Beside("mule", -1, 25) },
                 [new(Components.StockSprings, 200), new(Components.OffRoadSprings, 280, 1.5f, 1.3f)], MuleRest,
                 kit => [new(kit.Id == Components.StockSprings.Id ? "madbeep_mule_axles.mesh" : "madbeep_mule_axles_lifted.mesh")]),
             new SlotDefinition("tyres")
             {
                 Name = "Wheels", Kind = Components.Tyres, Width = 8, Height = 8, Required = true, Stock = Components.MediumAllTerrainTyres,
-                Mount = new Vector3(8.9f, -3, -18), Point = OnTop("mule", 8.9f, -18), Box = Beside("mule", 1, -17.9f), Draws = false, Empty = SlotDefinition.NoWheels,
+                Mount = new Vector3(8.9f, -3, -18), Point = OnTop("mule", 8.9f, -18), Box = Beside("mule", 1, -18), Draws = false, Empty = SlotDefinition.NoWheels,
                 Fit = (d, tyres) => Shod(d, tyres, twin: w => !w.Steers),
             },
             new SlotDefinition("drive")
             {
-                Name = "AWD", Kind = Components.Drive, Width = 6, Height = 4, Mount = new Vector3(0, -3, 4), Point = OnTop("mule", 0, 9), Box = Beside("mule", 1, 8.6f), Draws = false,
+                Name = "AWD", Kind = Components.Drive, Width = 6, Height = 4, Mount = new Vector3(0, -3, 4), Point = OnTop("mule", 0, 9), Box = Beside("mule", 1, 7.7f), Draws = false,
                 // A truck's heavier transfer case and shafts.
                 Adapt = kit => kit with { Weight = 90 },
             },
@@ -126,7 +125,13 @@ public sealed partial class MadBeepMod
                             Manning(new SeatDefinition(new Vector3(0, g.Floor, g.Z - 1.5f)) { Name = gunnerNames[i] }, new Vector3(0, g.Floor + 8.3f, g.Z - 5), 0)),
                     ])),
             },
-            Armoured("mule", OnTop("mule", 0, 14), Beside("mule", -1, 14), 250, 600),
+            Armoured("mule", OnTop("mule", 0, 14), Beside("mule", -1, 14), 250, 600) with
+            {
+                // The plates' skirts outside the rear wheels: the balloon tires' twins stand out past them.
+                AdaptBeside = (kit, installed) => kit.Id == Components.ArmourPlates.Id && installed.GetValueOrDefault("tyres")?.Id != Components.MediumBalloonTyres.Id
+                    ? kit with { Parts = [.. kit.Parts ?? [], new VehiclePart("madbeep_mule_armour_skirts.mesh")] }
+                    : kit,
+            },
         ];
     }
 
