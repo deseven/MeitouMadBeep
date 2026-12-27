@@ -1200,12 +1200,6 @@ msgstr "후방 좌현"
 msgid "Aft stbd"
 msgstr "후방 우현"
 
-msgid "Main tank"
-msgstr "주 탱크"
-
-msgid "Reserve tank"
-msgstr "예비 탱크"
-
 msgid "Fuel tanks: light"
 msgstr "연료 탱크: 경량"
 

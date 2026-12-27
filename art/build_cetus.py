@@ -56,13 +56,15 @@ HOUSE = (-50.0, 50.0, -345.0, -285.0)
 BRIDGE, HOUSE_TOP, SEAT_Z = 66.0, 94.0, -298.0
 SEATS_X = (0.0, -16.0, 16.0, -32.0, 32.0)
 # What the code places (Cetus.cs): lamps, navigation lights, exhausts, screws.
-MASTHEAD, AFTER_MASTHEAD, STERN_LIGHT = (0.0, 177.0, 1.0), (0.0, 225.0, -318.0), (0.0, 54.0, -452.0)
+MASTHEAD, AFTER_MASTHEAD, STERN_LIGHT = (0.0, 177.0, 1.0), (0.0, 225.0, -318.0), (0.0, 46.2, -454.4)
 SIDELIGHT = (51.0, 78.0, -290.0)
 FLOODS = (((0.0, 168.0, 3.0), (0.0, -0.8, 1.0)), ((0.0, 168.0, -3.0), (0.0, -0.8, -1.0)))
 SEARCHLIGHT = (0.0, 97.0, -290.0)
 RAMP_LAMP = ((128.0, 50.0, 82.0), (1.0, -0.5, -0.4))
 STACK_X, STACK_TOP, STACK_Z = 30.0, 115.0, -350.0
 SCREW_X, SCREW_Y, SCREW_Z = 50.0, -17.0, -432.0
+# The turret nodes (x, z) at the bulwark (Cetus.cs), port side's and the stern's.
+MOUNTS = ((134.0, 100.0), (134.0, -100.0), (134.0, 290.0), (123.7, 437.7), (82.0, 448.0), (134.0, -300.0), (126.7, -440.7), (0.0, -448.0))
 # The screws' blades' length (the stock large one's: MadBeepMod's screw slots) and the rudders' stocks (+-SCREW_X, RUDDER_Y, RUDDER_Z), in
 # the middle of their chord (MadBeepMod's rudder parts turn about them).
 SCREW_RADIUS, RUDDER_Y, RUDDER_Z = 11.0, -6.0, -444.5
@@ -165,6 +167,17 @@ def band(top_y, rows=PLATING, tile=TILE, bottom_y=None):
     return rule
 
 
+def shell_band(p, n):
+    """own_uvs' rule for the hull's shell, which keeps it off the atlas' other things: band(DECK), over the well deck's height the rail strip and
+    the corrugated plate above PLATING, drawn out where the deck's edge stands higher than they reach; the bottom in PLATING to and fro."""
+    uv = band(DECK)(p, n)
+    if uv is None:
+        return p[0] / TILE, PLATING[0] + 0.02 + abs((p[2] / TILE) % 0.68 - 0.34)
+    if p[1] <= DECK:
+        return uv
+    return uv[0], PLATING[0] - (p[1] - DECK) * min(1.0 / TILE, (PLATING[0] - CORRUGATED[0]) / max(0.1, sheer(p[2]) - DECK))
+
+
 def banded(add, rule):
     """An add that gives each part rule's own UVs first."""
     return lambda ob: add(own_uvs(ob, rule))
@@ -228,7 +241,7 @@ def build_hull(m):
     parts = []
     add = parts.append
     shell = HULL.shell("hull", m["barge"])
-    add(own_uvs(shell, band(DECK)))
+    add(own_uvs(shell, shell_band))
     # The bulwark: plating from 1 under the deck's edge to under the cap rail, the cap rail (the atlas' rail strip) over it.
     plate = [(-0.15, -1.0), (-0.15, RIM - 1.8), (1.1, RIM - 1.8), (1.1, -1.0)]
     cap = [(0.45 + 1.6 * math.cos(a), RIM - 1.5 + 1.5 * math.sin(a)) for a in (2 * math.pi * i / 14 for i in range(14))]
@@ -241,9 +254,9 @@ def build_hull(m):
         add(sweep(f"cap_{name}", rim_path(bow, GAP - 1.2), cap, m["barge"], cap_uv))
         # The waterway along the deck's edge inside it, a dark iron strip as the wrecks show.
         add(sweep(f"waterway_{name}", rim_path(bow, GAP - 0.4), [(1.0, -0.1), (5.0, -0.1), (5.0, 0.12), (1.0, 0.12)], m["dark"]))
-        # Knees inside the bulwark every 4 m.
+        # Knees inside the bulwark every 4 m, none where a turret stands.
         for i, (x, y, z, nx, nz) in enumerate(path[1:-1]):
-            if i % 2:
+            if i % 2 or any(math.dist((abs(x), z), mount) < 9.0 for mount in MOUNTS):
                 continue
             ix, iz = x - nx * 0.9, z - nz * 0.9
             add(hull(f"knee_{name}{i}", [(ix - nx * dd + nz * t, yy, iz - nz * dd - nx * t) for t in (-0.3, 0.3) for dd, yy in
@@ -285,14 +298,15 @@ def build_hull(m):
 def build_deck(m):
     """The decks: the well's plating, the raised fore deck (its top rising 1.2 m toward the bow) and aft deck as blocks on it with a
     bulkhead toward the well, the slopes up to them along the bulwark, rails where a drop is more than a step, the hatches' coamings in the
-    well, bollards, mushroom vents, the windlass with the anchors' chains from its gypsies to their deck pipes and a jack staff at the bow, the ensign staff at the stern with the stern light on the rail
-    beside it, and the lamps lighting the ramps."""
+    well, bollards, mushroom vents, the windlass with the anchors' chains from its gypsies to their deck pipes and a jack staff at the bow, the ensign
+    staff at the stern beside the gun there and the stern light on the hull's face under it, and the lamps lighting the ramps."""
     parts = []
     add = parts.append
     deck = [m["panel"], m["barge"]]
     add(box("well", (-SIDE + 0.1, 26.8, AFT_Z1 + 1.0), (SIDE - 0.1, DECK, FORE_Z0 - 1.0), m["panel"], 0.0))
-    add(own_uvs(plan_slab("fore_deck", FORE_Z0, HALF_Z - 0.5, lambda z: beam(z) - 0.1, fore_floor, 26.8, deck), band(DECK)))
-    add(own_uvs(plan_slab("aft_deck", -HALF_Z + 0.5, AFT_Z1, lambda z: beam(z) - 0.1, lambda z: AFT_FLOOR, 26.8, deck), band(DECK)))
+    # The raised decks end at the hull's last stations: nearer the ends their corners would stand out through its round ones.
+    add(own_uvs(plan_slab("fore_deck", FORE_Z0, HULL.zs[-2], lambda z: beam(z) - 0.1, fore_floor, 26.8, deck), band(DECK)))
+    add(own_uvs(plan_slab("aft_deck", HULL.zs[1], AFT_Z1, lambda z: beam(z) - 0.1, lambda z: AFT_FLOOR, 26.8, deck), band(DECK)))
     for side in (-1, 1):
         x0, x1 = side * SLOPE_X0, side * (SIDE - 1.15)
         for name, (za, zb), (ya, yb) in (("fore", FORE_SLOPE, (DECK, FORE_AFT)), ("aft", AFT_SLOPE, (AFT_FLOOR, DECK))):
@@ -325,7 +339,7 @@ def build_deck(m):
                 add(box(f"coaming{i}{k}{j}", lo, hi, m["dark"], 0.1))
     for side in (-1, 1):
         for i, (z, y) in enumerate(((-150.0, DECK), (230.0, fore_floor(230.0)), (340.0, fore_floor(340.0)), (-360.0, AFT_FLOOR),
-                                    (-438.0, AFT_FLOOR))):
+                                    (-405.0, AFT_FLOOR))):
             x = side * 126.0
             bollard(add, f"bollard{side}{i}", x, y, z, m)
         for i, (x, z) in enumerate(((70.0, -385.0), (70.0, 360.0))):
@@ -351,12 +365,11 @@ def build_deck(m):
         anchorkit.chain(add, f"chain{side}", (deck.x - side * 1.5, wy + lift, deck.z), (side * (GYPSY_X + 2.0), wy + lift, 437.0), "heavy",
                         m["dark"], ANCHOR_SCALE)
     add(tube("jack_staff", [(0.0, wy + 11.0, 448.5), (0.0, wy + 38.0, 448.5)], 0.35, m["post"]))
-    add(tube("ensign_staff", [(-10.0, AFT_FLOOR, -449.6), (-10.0, AFT_FLOOR + 45.0, -449.6)], 0.4, m["post"]))
-    add(hull("ensign", [(x, y, -449.6 + dz) for dz in (-0.06, 0.06) for (x, y) in ((-10.4, AFT_FLOOR + 44.0), (-10.4, AFT_FLOOR + 33.0),
-                                                                                  (-30.0, AFT_FLOOR + 44.0), (-30.0, AFT_FLOOR + 33.0))],
+    add(tube("ensign_staff", [(-40.0, AFT_FLOOR, -449.6), (-40.0, AFT_FLOOR + 45.0, -449.6)], 0.4, m["post"]))
+    add(hull("ensign", [(x, y, -449.6 + dz) for dz in (-0.06, 0.06) for (x, y) in ((-40.4, AFT_FLOOR + 44.0), (-40.4, AFT_FLOOR + 33.0),
+                                                                                  (-60.0, AFT_FLOOR + 44.0), (-60.0, AFT_FLOOR + 33.0))],
              m["red"], 0.0))
     white_light(add, "stern_light", STERN_LIGHT, -1, m)
-    add(tube("stern_light_post", [(0.0, AFT_FLOOR + RIM - 0.2, STERN_LIGHT[2] + 0.4), (0.0, STERN_LIGHT[1] - 0.95, STERN_LIGHT[2])], 0.3, m["dark"]))
     return parts
 
 

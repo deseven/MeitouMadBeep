@@ -24,12 +24,14 @@ import os
 import sys
 
 import bmesh
+import bpy
+from mathutils import Vector
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from blendkit import (OUT_DIR, PICTURE, PREVIEW, B, bake_vertex_ao, box, cylinder, export_tiled, hull, join, mesh_object, picture, placed,
-                      reset, steering_wheel, tiled_material, torus, tube, write_tiled_materials)
+                      project, reset, steering_wheel, tiled_material, torus, tube, write_tiled_materials)
 import anchorkit  # noqa: E402
-from boatkit import (Lofted, export_part, fender, fitted_screw, headlamp, house, materials, rails, render, render_helm, render_setup, show_tiling,
+from boatkit import (Lofted, export_part, fender, fitted_screw, headlamp, house, materials, own_uvs, rails, render, render_helm, render_setup, show_tiling,
                      show_tints, sidelight, taken, tunnel_port, views, white_light)
 
 HALF_X, HALF_Z, BOTTOM, WATER, DECK = 69.0, 200.0, -16.0, 0.0, 16.0
@@ -156,11 +158,76 @@ def shifted(ob, du, dv):
 # The barge's texture (Barge01) one tile every BAND units up the side, shifted so that its riveted plating covers the hull under the rim and
 # its bands the rim, the rail's bright line just over the deck.
 BAND, BAND_SHIFT = 80.0, 0.795
+# The rows of that plating (parts of the image from its top); and the columns and rows of a pale block in the image that is no rust.
+PLATING, PALE = (0.625, 1.0), ((0.0, 0.1), (0.29, 0.455))
+
+
+def hull_uvs(p, n):
+    """own_uvs' rule for the hull's skin: the plating at its height on the sides, to and fro over the bottom."""
+    if abs(n[1]) > max(abs(n[0]), abs(n[2])):
+        rows = PLATING[1] - PLATING[0]
+        return p[0] / BAND, PLATING[0] + abs(p[2] / BAND % (2 * rows) - rows)
+    u, v = project(p, n, BAND)
+    return u, v + BAND_SHIFT
+
+
+def without_pale(ob):
+    """Keeps the barge texture's pale block off a part where it stands (its modifiers applied): a face that would show it is cut along the block's
+    columns, and the piece between them shows the strip beside the block, mirrored."""
+    tiles = [slot.material["tile"] if slot.material["ogre_diffuse"] == "Barge01_DIF.dds" else 0 for slot in ob.material_slots]
+    if not any(tiles):
+        return ob
+    bpy.ops.object.select_all(action="DESELECT")
+    ob.select_set(True)
+    bpy.context.view_layer.objects.active = ob
+    bpy.ops.object.convert(target="MESH")
+    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+    shift = ob.data.attributes.get("uv_shift")
+    shifts = [tuple(face.vector) for face in shift.data] if shift else [(0.0, 0.0)] * len(ob.data.polygons)
+    bm = bmesh.new()
+    bm.from_mesh(ob.data)
+    layers = bm.loops.layers.float_vector
+    own = layers.get("uv_own") or layers.new("uv_own")
+    todo = [face for face in bm.faces if tiles[face.material_index]]
+    for face in todo:
+        n, (du, dv) = face.normal, shifts[face.index]
+        for loop in face.loops:
+            co = loop.vert.co
+            u, v = loop[own].xy if loop[own].z else project((-co.x, co.z, co.y), (-n.x, n.z, n.y), tiles[face.material_index])
+            loop[own] = (u + du, v + dv, 1.0)
+    (left, right), (first, last) = PALE
+    near, found = 1e-3, False
+    while todo:
+        face = todo.pop()
+        us, vs, _ = zip(*(loop[own] for loop in face.loops))
+        blocks = [k for k in range(math.floor(min(us)), math.ceil(max(us))) if min(us) < k + right - near and max(us) > k + left + near]
+        if not blocks or not any(min(vs) < k + last and max(vs) > k + first for k in range(math.floor(min(vs)), math.ceil(max(vs)))):
+            continue
+        found = True
+        edge = next((c for k in blocks for c in (k + left, k + right) if min(us) + near < c < max(us) - near), None)
+        if edge is None:
+            for loop in face.loops:
+                u, v, _ = loop[own]
+                loop[own] = (2 * (blocks[0] + right) - u, v, 1.0)
+            continue
+        # u runs along one axis of a projected face: the cut goes across it, where u is at the edge.
+        a, b = (pick(face.loops, key=lambda loop: loop[own].x) for pick in (min, max))
+        axis = 1 if abs(face.normal.x) >= max(abs(face.normal.y), abs(face.normal.z)) else 0
+        at = a.vert.co[axis] + (b.vert.co[axis] - a.vert.co[axis]) * (edge - a[own].x) / (b[own].x - a[own].x)
+        across = Vector((1.0 - axis, float(axis), 0.0))
+        cut = bmesh.ops.bisect_plane(bm, geom=[face, *face.edges, *face.verts], dist=1e-4, plane_co=across * at, plane_no=across)
+        todo += [piece for piece in cut["geom"] if isinstance(piece, bmesh.types.BMFace)]
+    if found:
+        bm.to_mesh(ob.data)
+        if shift:
+            ob.data.attributes.remove(ob.data.attributes["uv_shift"])
+    bm.free()
+    return ob
 
 
 def build_hull(m):
     """The hull's skin lofted from section along the stations, closed at the ends (the decks cover its top)."""
-    return shifted(HULL.shell("hull", m["barge"]), 0.0, BAND_SHIFT)
+    return own_uvs(HULL.shell("hull", m["barge"]), hull_uvs)
 
 
 def swept(path, profile, mats):
@@ -217,12 +284,12 @@ def build_body(m):
     hull_fittings(m, add)
     mast(m, add)
     wheelhouse(m, add)
-    return parts
+    return [without_pale(ob) for ob in parts]
 
 
-def decks(m, add):
-    """The well deck of steel panels with its hatches' frames and mount plates, the bow's slot the ramp slides out of, the raised aft deck
-    and its front wall, the slopes up to it with cleats across, rails where a floor drops more than a step."""
+def decks(m, add, mounts=MOUNTS):
+    """The well deck of steel panels with its hatches' frames, a plate at each of the turret mounts, the bow's slot the ramp slides out of,
+    the raised aft deck and its front wall, the slopes up to it with cleats across, rails where a floor drops more than a step."""
     add(slab("deck", AFT_Z - 1.0, HALF_Z - 0.5, 1.5, 15.2, DECK, m["panel"]))
     add(slab("aft_deck", -HALF_Z + 0.5, AFT_Z, 1.5, AFT - 0.8, AFT, m["panel"]))
     add(box("aft_front", (-SLOPE_X, DECK - 0.1, AFT_Z - 1.6), (SLOPE_X, AFT - 0.4, AFT_Z - 0.4), m["barge"], 0.15))
@@ -248,7 +315,7 @@ def decks(m, add):
         for k, (a, b, c, d) in enumerate(((x0, x1, z0, z0 + 1.2), (x0, x1, z1 - 1.2, z1), (x0, x0 + 1.2, z0 + 1.2, z1 - 1.2),
                                           (x1 - 1.2, x1, z0 + 1.2, z1 - 1.2))):
             add(box(f"hatch{i}_{k}", (a, DECK - 0.1, c), (b, DECK + 0.12, d), m["rail"], 0.03))
-    for i, (x, y, z) in enumerate(MOUNTS):
+    for i, (x, y, z) in enumerate(mounts):
         add(cylinder(f"mount{i}", (x, y + 0.04, z), 4.0, 0.3, m["plate"], axis="y", segments=16, bevel=0.08))
         for k in range(6):
             a = math.pi / 3 * k
@@ -403,19 +470,19 @@ def wheelhouse(m, add):
         add(cylinder(f"stack_band{side}", (side * ex, HOUSE_TOP + 2.0, z0), 2.3, 1.4, m["rail"], axis="y", segments=14, bevel=0.1))
 
 
-def build_ramp(m):
-    """The ramp's plate, its origin on its inner end's middle, lying flat along -z, RAMP_L long: a plated deck with side beams, a chequer
+def build_ramp(m, length=RAMP_L):
+    """The ramp's plate, its origin on its inner end's middle, lying flat along -z, length long: a plated deck with side beams, a chequer
     plate walkway and cleats across, a roller at the hinge."""
-    parts = [box("plate", (-RAMP_W / 2, -1.5, -RAMP_L), (RAMP_W / 2, -0.2, 0), m["barge"], 0.3)]
+    parts = [box("plate", (-RAMP_W / 2, -1.5, -length), (RAMP_W / 2, -0.2, 0), m["barge"], 0.3)]
     add = parts.append
-    add(box("tread", (-RAMP_W / 2 + 1.4, -0.25, -RAMP_L + 0.5), (RAMP_W / 2 - 1.4, 0.0, -0.8), m["panel"], 0.05))
+    add(box("tread", (-RAMP_W / 2 + 1.4, -0.25, -length + 0.5), (RAMP_W / 2 - 1.4, 0.0, -0.8), m["panel"], 0.05))
     for side in (-1, 1):
-        add(box(f"beam{side}", (side * RAMP_W / 2 - 1.2, -2.5, -RAMP_L - 0.1), (side * RAMP_W / 2 + 1.2, 0.6, 0.1), m["rail"], 0.3))
-    for i in range(int((RAMP_L - 6) // 8) + 1):
+        add(box(f"beam{side}", (side * RAMP_W / 2 - 1.2, -2.5, -length - 0.1), (side * RAMP_W / 2 + 1.2, 0.6, 0.1), m["rail"], 0.3))
+    for i in range(int((length - 6) // 8) + 1):
         z = -4 - 8 * i
         add(box(f"cleat{i}", (-RAMP_W / 2 + 1.5, 0, z - 0.5), (RAMP_W / 2 - 1.5, 0.5, z + 0.5), m["steel"], 0.1))
     add(cylinder("roller", (0, -1.0, -0.6), 1.0, RAMP_W - 3, m["dark"], axis="x", segments=12))
-    return parts
+    return [without_pale(ob) for ob in parts]
 
 
 def build_gate(m):
@@ -503,4 +570,5 @@ def main():
                     (60, -45, -250), (0, -9, -193))
 
 
-main()
+if __name__ == "__main__":
+    main()

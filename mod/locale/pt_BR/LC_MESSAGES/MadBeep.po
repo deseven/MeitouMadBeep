@@ -1200,12 +1200,6 @@ msgstr "Popa BB"
 msgid "Aft stbd"
 msgstr "Popa BE"
 
-msgid "Main tank"
-msgstr "Principal"
-
-msgid "Reserve tank"
-msgstr "Reserva"
-
 msgid "Fuel tanks: light"
 msgstr "Tanques de combustível: leves"
 

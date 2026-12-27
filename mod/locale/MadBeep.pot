@@ -1199,12 +1199,6 @@ msgstr ""
 msgid "Aft stbd"
 msgstr ""
 
-msgid "Main tank"
-msgstr ""
-
-msgid "Reserve tank"
-msgstr ""
-
 msgid "Fuel tanks: light"
 msgstr ""
 

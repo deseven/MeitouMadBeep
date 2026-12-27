@@ -1200,12 +1200,6 @@ msgstr "Poppa sinistra"
 msgid "Aft stbd"
 msgstr "Poppa dritta"
 
-msgid "Main tank"
-msgstr "Principale"
-
-msgid "Reserve tank"
-msgstr "Riserva"
-
 msgid "Fuel tanks: light"
 msgstr "Serbatoi: leggeri"
 

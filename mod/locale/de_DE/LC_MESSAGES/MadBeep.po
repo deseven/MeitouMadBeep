@@ -1200,12 +1200,6 @@ msgstr "Achtern Bb."
 msgid "Aft stbd"
 msgstr "Achtern Stb."
 
-msgid "Main tank"
-msgstr "Haupttank"
-
-msgid "Reserve tank"
-msgstr "Reservetank"
-
 msgid "Fuel tanks: light"
 msgstr "Kraftstofftanks: leicht"
 

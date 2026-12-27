@@ -13,7 +13,7 @@
 - **Puma**: a muscle pickup with a bed for seats, cargo or a turret
 - **Mule**: a medium truck: a hauler, a troop carrier, a gun truck or a fuel truck
 - **Hog**: an armored assault half-track, or a fully tracked one that turns on the spot
-- **Dromedary**: a land barge with a deck for people, vehicles and buildings
+- **Dromedary**: a 40 m barge on ten big wheels, a mobile base with decks for people, vehicles and buildings
 - **MWP1**: a walker (experimental) with weapon arms, cargo boxes or a rocket launcher, on two, four or six legs
 - **Cart** and **Rickshaw**: pushed and pulled by hand, as fast as their crew runs
 

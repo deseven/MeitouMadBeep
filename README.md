@@ -14,7 +14,7 @@ A code mod for [MeitouClient](https://github.com/VlcekM/MeitouClient) (an open r
 | **Puma** | 2–6 | A muscle car's front on a pickup's back: a closed cab and a bed for seats, cargo or a turret. |
 | **Mule** | 3–13 | A medium truck: a hauler, a troop carrier, a gun truck or a fuel truck by what goes on its frame. |
 | **Hog** | 3–9 | An armored assault half-track for a troop cabin or a gun deck. On full tracks it turns on the spot. |
-| **Dromedary** | 1 + deck | A 40 t land barge: a fenced deck for people, vehicles, buildings and turrets, with a stern ramp. Slow to get going, and nothing stops it. |
+| **Dromedary** | 3 + deck | The Dugong, a 40 m barge, put on ten big wheels: its old stern leads and the ramp is at the back. A 140 t mobile base with decks for people, vehicles, buildings and turrets. Slow to get going, and nothing stops it. |
 | **MWP1** | 1 | A 7 m tall walker (experimental) that carries weapon arms, cargo boxes or a rocket launcher. Its legs are a part too: two, four or six of them, each set with its own speed and footing. |
 | **Cart** | 1 | A hand cart with a big inventory, as fast as whoever pushes it. |
 | **Rickshaw** | 1–4 pullers + 1 | A carriage for a passenger or cargo; each puller adds their strength. |

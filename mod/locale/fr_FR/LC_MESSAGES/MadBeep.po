@@ -1200,12 +1200,6 @@ msgstr "Arr. bâbord"
 msgid "Aft stbd"
 msgstr "Arr. tribord"
 
-msgid "Main tank"
-msgstr "Principal"
-
-msgid "Reserve tank"
-msgstr "Réserve"
-
 msgid "Fuel tanks: light"
 msgstr "Réservoirs de carburant : légers"
 

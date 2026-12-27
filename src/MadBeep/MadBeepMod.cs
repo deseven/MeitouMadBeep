@@ -119,7 +119,7 @@ public sealed partial class MadBeepMod : IMod, IModDataPhase
     internal static readonly Dictionary<string, Vector2> Tops = new()
     {
         ["rat"] = new(24, 50), ["goby"] = new(20, 67), ["fly"] = new(77, 115), ["cart"] = new(13, 29), ["cicada"] = new(95, 526),
-        ["cod"] = new(28, 136), ["dogfish"] = new(53, 230), ["dromedary"] = new(139, 332), ["dugong"] = new(151, 421),
+        ["cod"] = new(28, 136), ["dogfish"] = new(53, 230), ["dromedary"] = new(163, 438), ["dugong"] = new(151, 421),
         ["firefly"] = new(30, 215), ["foxhound"] = new(9, 23), ["geep"] = new(17, 28), ["hog"] = new(30, 71), ["kayak"] = new(8, 43),
         ["mule"] = new(28, 86), ["pelican"] = new(52, 141), ["puma"] = new(22, 50), ["rickshaw"] = new(18, 56), ["mwp1"] = new(41, 55),
         ["cetus"] = new(297, 949),
@@ -463,10 +463,10 @@ public sealed partial class MadBeepMod : IMod, IModDataPhase
     }
 
     /// <summary>
-    /// Where a built-in tank lies, which sizes it (<see cref="StationShare"/>): a hull's wing tanks forward, where the bow rakes in, amidships
-    /// and aft, beside the engine room; a land barge's main tank and its reserve.
+    /// Where a built-in tank lies in its hull, which sizes it (<see cref="StationShare"/>): the wing tanks forward, where the bow rakes in,
+    /// amidships and aft, beside the engine room.
     /// </summary>
-    internal enum TankStation { Forward, Midship, Aft, Main, Reserve }
+    internal enum TankStation { Forward, Midship, Aft }
 
     /// <summary>
     /// What a tank at <paramref name="station"/> holds against the others: the full section amidships the most, the fine bow the least.
@@ -475,7 +475,6 @@ public sealed partial class MadBeepMod : IMod, IModDataPhase
     {
         TankStation.Forward => 0.6f,
         TankStation.Aft => 0.8f,
-        TankStation.Reserve => 0.25f,
         _ => 1,
     };
 

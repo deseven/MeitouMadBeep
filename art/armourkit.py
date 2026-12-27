@@ -3,15 +3,16 @@ vehicle's script makes its own armour meshes (madbeep_<vehicle>_armour_<tier>.me
 (all three) and build_geep.py (scrap) show how. Import it as a module (import armourkit as ak): its names are common ones (grille, panel).
 
     m.update(armourkit.materials())             the tiers' materials (keys below), added to the script's own before any of these is called
-    panel(add, m, tier, name, outline, out, gap=GAP, slit=None, brackets=None, seams=None)
+    panel(add, m, tier, name, outline, out, gap=GAP, slit=None, brackets=None, seams=None, scale=1)
                                                 a plate of tier over a flat area: outline is its corners on the surface it covers (three or
                                                 more coplanar game points, convex, in order round it), out the side it stands out to ("+x",
                                                 "-z"... or a game vector); it stands gap off the surface, on stand-off brackets when gap is
                                                 over BRACKET_GAP (at the given surface points, else near its corners); slit=(game point,
                                                 length) adds a horizontal vision slit there; seams (units) splits a long plates or heavy
-                                                panel into sections no longer than that (defaults SEAMS[tier]). Returns its outer face's
-                                                distance off the surface.
-    grille(add, m, tier, name, outline, out, count, gap=GAP)
+                                                panel into sections no longer than that (defaults SEAMS[tier]); scale draws the bolts and
+                                                welds that much bigger and as much further apart (a vehicle many times a car's size).
+                                                Returns its outer face's distance off the surface.
+    grille(add, m, tier, name, outline, out, count, gap=GAP, scale=1)
                                                 a guard of count horizontal slats over an area that must breathe (a radiator) on two
                                                 uprights: odd scrap bars, bolted steel louvres, or heavy shutters leaning out at the top
                                                 (they stand out about 0.7, 1.2 and 2.1 units with the default gap).
@@ -242,7 +243,7 @@ def slit_at(add, name, f, tier, m, centre, length, face):
 
 # --- the tiers ----------------------------------------------------------------------------------------------------------------------------
 
-def scrap_sheets(add, name, f, poly, gap, m):
+def scrap_sheets(add, name, f, poly, gap, m, scale=1.0):
     """Two to four overlapping odd sheets over the area, welded or bolted on; returns the outer face's height."""
     rng = random.Random(zlib.crc32(name.encode()))
     s0, s1, t0, t1 = bounds(poly)
@@ -284,7 +285,7 @@ def scrap_sheets(add, name, f, poly, gap, m):
         if len(sheet) < 3:
             continue
         layer = order[i]
-        # One thickness, layers 7 mm apart and bolts 10.5 mm tall: no two faces of the pile end up in one plane.
+        # One thickness, layers 7 mm apart and bolts 10.5 mm tall: no two faces of the pile end up in one plane (nor at a scale of 5/3, 7/3 or 3).
         h0 = gap + 0.07 * layer
         thick = THICK["scrap"]
         mat = m[SCRAP_SHEETS[(start + i) % len(SCRAP_SHEETS)]]
@@ -297,22 +298,22 @@ def scrap_sheets(add, name, f, poly, gap, m):
                 continue
             roll = rng.random()
             if roll < 0.7:
-                n = max(2, int(length / 0.8))
+                n = max(2, int(length / (0.8 * scale)))
                 pts = []
                 for j in range(n + 1):
                     x = j / n
                     jit = rng.uniform(-0.02, 0.02)
                     pts.append(f.at(p[0] + (q[0] - p[0]) * x, p[1] + (q[1] - p[1]) * x, h0 + 0.02 + jit))
-                add(tube(f"{name}_weld{i}_{k}", pts, 0.1, m["weld"], sides=6))
+                add(tube(f"{name}_weld{i}_{k}", pts, 0.1 * scale, m["weld"], sides=6))
             else:
                 ex, ey = (q[0] - p[0]) / length, (q[1] - p[1]) / length
                 nx, ny = -ey, ex
-                n = max(2, int(length / 1.6))
+                n = max(2, int(length / (1.6 * scale)))
                 for j in range(n):
                     x = (j + 0.5) / n * length
-                    ps, pt = p[0] + ex * x + nx * 0.3, p[1] + ey * x + ny * 0.3
+                    ps, pt = p[0] + ex * x + nx * 0.3 * scale, p[1] + ey * x + ny * 0.3 * scale
                     if roll < 0.85:
-                        stud(add, f"{name}_bolt{i}_{k}_{j}", f, ps, pt, h0 + thick, 0.12, 0.105, m["bolt"])
+                        stud(add, f"{name}_bolt{i}_{k}_{j}", f, ps, pt, h0 + thick, 0.12 * scale, 0.105 * scale, m["bolt"])
                     else:
                         # A twist of wire through a hole and round behind the sheet's edge.
                         add(tube(f"{name}_wire{i}_{k}_{j}", [f.at(ps, pt, h0 + thick + 0.05), f.at(ps - nx * 0.4, pt - ny * 0.4, h0 + thick + 0.05),
@@ -320,7 +321,7 @@ def scrap_sheets(add, name, f, poly, gap, m):
     return top
 
 
-def sectioned(add, name, tier, f, poly, gap, m, seams, keep_clear=None):
+def sectioned(add, name, tier, f, poly, gap, m, seams, keep_clear=None, scale=1.0):
     """The plates and the heavy plating: sections of one slab each, a row of bolts or rivets round each (none inside keep_clear, a
     (s0, s1, t0, t1) box); returns the outer face's height."""
     def clear(s, t):
@@ -337,26 +338,26 @@ def sectioned(add, name, tier, f, poly, gap, m, seams, keep_clear=None):
             continue
         if tier == "plates":
             slab(add, f"{name}_{i}", f, part, gap, face, m["plates"], 0.06)
-            for k, (s, t) in enumerate(p for p in stud_points(part, 0.38, 1.25) if clear(*p)):
-                stud(add, f"{name}_{i}_bolt{k}", f, s, t, face, 0.15, 0.15, m["bolt"])
+            for k, (s, t) in enumerate(p for p in stud_points(part, 0.38 * scale, 1.25 * scale) if clear(*p)):
+                stud(add, f"{name}_{i}_bolt{k}", f, s, t, face, 0.15 * scale, 0.15 * scale, m["bolt"])
         else:
             slab(add, f"{name}_{i}", f, part, gap, face, m["heavy"], 0.05, chamfer=0.4)
-            for k, (s, t) in enumerate(p for p in stud_points(part, 0.75, 1.7) if clear(*p)):
-                stud(add, f"{name}_{i}_rivet{k}", f, s, t, face, 0.26, 0.2, m["rivet"], sides=10, dome=True)
+            for k, (s, t) in enumerate(p for p in stud_points(part, 0.75 * scale, 1.7 * scale) if clear(*p)):
+                stud(add, f"{name}_{i}_rivet{k}", f, s, t, face, 0.26 * scale, 0.2 * scale, m["rivet"], sides=10, dome=True)
     return face
 
 
-def panel(add, m, tier, name, outline, out, gap=GAP, slit=None, brackets=None, seams=None):
+def panel(add, m, tier, name, outline, out, gap=GAP, slit=None, brackets=None, seams=None, scale=1.0):
     """A plate of tier over a flat area (see the module's docstring); returns its outer face's distance off the surface."""
     f = Frame(outline, out)
     if tier == "scrap":
-        face = scrap_sheets(add, name, f, f.poly, gap, m)
+        face = scrap_sheets(add, name, f, f.poly, gap, m, scale)
     else:
         keep = None
         if slit:
             s, t = f.flat(slit[0])
             keep = (s - slit[1] / 2 - 0.9, s + slit[1] / 2 + 0.9, t - 0.8, t + 1.2)
-        face = sectioned(add, name, tier, f, f.poly, gap, m, seams if seams is not None else SEAMS[tier], keep)
+        face = sectioned(add, name, tier, f, f.poly, gap, m, seams if seams is not None else SEAMS[tier], keep, scale)
     if gap > BRACKET_GAP:
         brackets_for(add, name, f, f.poly, gap, brackets, m["weld"] if tier == "scrap" else m["bolt"])
     if slit:
@@ -364,7 +365,7 @@ def panel(add, m, tier, name, outline, out, gap=GAP, slit=None, brackets=None, s
     return face
 
 
-def grille(add, m, tier, name, outline, out, count, gap=GAP):
+def grille(add, m, tier, name, outline, out, count, gap=GAP, scale=1.0):
     """A guard of count horizontal slats over an area on two uprights (see the module's docstring)."""
     f = Frame(outline, out)
     poly = f.poly
@@ -374,7 +375,7 @@ def grille(add, m, tier, name, outline, out, count, gap=GAP):
     upright = {"scrap": m["weld"], "plates": m["bolt"], "heavy": m["heavy"]}[tier]
     posts = (s0 + (s1 - s0) * 0.18, s1 - (s1 - s0) * 0.18)
     for k, s in enumerate(posts):
-        pw = 0.3 if tier != "heavy" else 0.5
+        pw = (0.3 if tier != "heavy" else 0.5) * scale
         slab(add, f"{name}_post{k}", f, band(poly, s - pw, s + pw), gap, gap + thick, upright, 0.04)
     pitch = (t1 - t0) / count
     for i in range(count):
@@ -388,7 +389,7 @@ def grille(add, m, tier, name, outline, out, count, gap=GAP):
             h0 = gap + thick + 0.01
             slab(add, f"{name}_slat{i}", f, bar, h0, h0 + 0.3, mat, 0.03)
             for k, s in enumerate(posts):
-                add(tube(f"{name}_weld{i}_{k}", [f.at(s + d, ta - 0.02, h0 + 0.02) for d in (-0.4, 0.4)], 0.08, m["weld"], sides=6))
+                add(tube(f"{name}_weld{i}_{k}", [f.at(s + d * scale, ta - 0.02, h0 + 0.02) for d in (-0.4, 0.4)], 0.08 * scale, m["weld"], sides=6))
             continue
         # Louvres: each slat's top edge leans out, so that the air comes in and a shot from ahead meets steel.
         tall, lean = pitch * (0.62 if tier == "plates" else 0.85), (0.5 if tier == "plates" else 0.9)
@@ -401,6 +402,6 @@ def grille(add, m, tier, name, outline, out, count, gap=GAP):
         face = h0 + depth + lean * at / tall
         for k, s in enumerate(posts):
             if tier == "plates":
-                stud(add, f"{name}_bolt{i}_{k}", f, s, ta + at, face, 0.13, 0.13, m["bolt"])
+                stud(add, f"{name}_bolt{i}_{k}", f, s, ta + at, face, 0.13 * scale, 0.13 * scale, m["bolt"])
             else:
-                stud(add, f"{name}_rivet{i}_{k}", f, s, ta + at, face, 0.22, 0.16, m["rivet"], sides=10, dome=True)
+                stud(add, f"{name}_rivet{i}_{k}", f, s, ta + at, face, 0.22 * scale, 0.16 * scale, m["rivet"], sides=10, dome=True)

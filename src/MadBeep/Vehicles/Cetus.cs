@@ -10,7 +10,7 @@ public sealed partial class MadBeepMod
     /// 906), floating 3.2 m deep. A raised rim round a flat well deck amidships for people and vehicles, a raised fore deck rising a little
     /// toward the bow and an aft deck, each reached by a slope either side; a mast structure amidships with two poles, a yard and shrouds
     /// (the masthead light and two floodlights); the bridge house on the aft deck with its two stacks (a captain who steers and four more at
-    /// their posts); fifteen turret mounts. A 15 by 16 m ramp either side amidships is stowed under the deck behind a gate that sinks into
+    /// their posts); fifteen turret mounts round the rim. A 15 by 16 m ramp either side amidships is stowed under the deck behind a gate that sinks into
     /// the hull's side: it slides out, telescoping, and tilts down to the shore or the water, each side on its own (art/build_cetus.py makes
     /// the meshes). Six tanks built into the bottom of the hull, port and starboard forward, amidships (under the ramps' stowage) and aft
     /// (ahead of the engine room): 117,000 l, some 2,600 km on its stock engines at full power; no tank or armour slots; four engine
@@ -63,19 +63,33 @@ public sealed partial class MadBeepMod
             new VehiclePart("madbeep_cetus_house.mesh"), new VehiclePart("madbeep_cetus_mast.mesh"),
             Rudder("madbeep_cetus_rudder.mesh", new Vector3(50, -6, -444.5f), 3), Rudder("madbeep_cetus_rudder.mesh", new Vector3(-50, -6, -444.5f), 3),
         ],
-        // The mast structure's pedestal amidships and the bridge house with its stacks on the aft deck.
-        Boxes = [new BodyBox(new Vector3(0, 44, 0), new Vector3(50, 33, 12)), new BodyBox(new Vector3(0, 67, -320), new Vector3(100, 54, 70))],
+        // The mast structure's pedestal amidships, the bridge house with its stacks on the aft deck, the windlass at the bow. The decks are
+        // rectangles and the hull's corners round (art/build_cetus.py's BOW_R and STERN_R): the rest fills what lies outside the rim there.
+        Boxes =
+        [
+            new BodyBox(new Vector3(0, 44, 0), new Vector3(50, 33, 12)),
+            new BodyBox(new Vector3(0, 67, -320), new Vector3(100, 54, 70)),
+            new BodyBox(new Vector3(0, 56.5f, 437), new Vector3(40, 9, 10)),
+            .. new[] { 1, -1 }.SelectMany(side => new[]
+            {
+                new BodyBox(new Vector3(side * 132, 58, 439.5f), new Vector3(8, 12, 19)),
+                new BodyBox(new Vector3(side * 122.75f, 58, 445.5f), new Vector3(10.5f, 12, 7)),
+                new BodyBox(new Vector3(side * 133.25f, 46, -443), new Vector3(5.5f, 12, 12)),
+                new BodyBox(new Vector3(side * 127.75f, 46, -446.85f), new Vector3(5.5f, 12, 4.3f)),
+            }),
+        ],
         // A 16 m plate each side stowed under the deck (its hinge 1 m under it): it slides out and tilts down about 20 degrees, its inner
         // section telescoping out of the outer one. The gate closes the side's opening while it is stowed, as high as the rim.
         Ramps = [CetusRamp(RampSide.Port, "Port ramp"), CetusRamp(RampSide.Starboard, "Starboard ramp")],
-        // The well deck between the decks; the fore deck rising 1.2 m to the bow; the aft deck; a slope up to each either side, between the
-        // rim and a rail (art/build_cetus.py).
+        // The well deck between the decks; the fore deck rising 1.2 m toward the bow, level at the bow itself; the aft deck; a slope up to each
+        // either side, between the rim and a rail (art/build_cetus.py).
         Deck = new DeckDefinition(new Vector2(-136, -262), new Vector2(136, 200), 27.5f)
         {
             Levels =
             [
                 new DeckLevel(new Vector2(-136, 200), new Vector2(136, 430), 40, 52),
-                new DeckLevel(new Vector2(-136, -430), new Vector2(136, -262), 40, 40),
+                new DeckLevel(new Vector2(-136, 430), new Vector2(136, 449), 52, 52),
+                new DeckLevel(new Vector2(-136, -449), new Vector2(136, -262), 40, 40),
                 new DeckLevel(new Vector2(76, 125), new Vector2(136, 200), 27.5f, 40),
                 new DeckLevel(new Vector2(-136, 125), new Vector2(-76, 200), 27.5f, 40),
                 new DeckLevel(new Vector2(76, -262), new Vector2(136, -187), 40, 27.5f),
@@ -104,10 +118,11 @@ public sealed partial class MadBeepMod
             new VehicleLight(new Vector3(-128, 50, 82), new Vector3(-1, -0.5f, -0.4f)) { Draw = LampDraw },
         ],
         // A sidelight on a shelf at each fore corner of the bridge house, the masthead light over the mast's yard, a second masthead light on
-        // the after mast over the bridge house (a ship this long carries two), the stern light on the rim (art/build_cetus.py).
+        // the after mast over the bridge house (a ship this long carries two), the stern light on the stern's face under the rim, where the
+        // stern gun shoots over it (art/build_cetus.py).
         NavigationLights =
         [
-            .. ShipLights(new Vector3(51, 78, -290), new Vector3(0, 177, 1), new Vector3(0, 54, -452)),
+            .. ShipLights(new Vector3(51, 78, -290), new Vector3(0, 177, 1), new Vector3(0, 46.2f, -454.4f)),
             NavigationLight.Masthead(new Vector3(0, 225, -318 + 1.2f)),
         ],
         // The bridge, its floor at y 66: the captain at the wheel in the middle, the first mate at the telegraph and the navigator at the
@@ -217,27 +232,28 @@ public sealed partial class MadBeepMod
     }
 
     /// <summary>
-    /// The Cetus' turret nodes: two beside each ramp on the well deck facing out, two on the fore deck's sides facing out, two on its fore
-    /// corners and one at the bow facing ahead, one on the fore deck's middle facing ahead; on the aft deck one either side facing out, two
-    /// on its back corners and one at the stern facing astern.
+    /// The Cetus' turret nodes, all 0.5 m inside the hull's side: the game's guns then stand with their muzzles 0.25 to 0.5 m out past the rim
+    /// and shoot down over the side, with nobody on deck before them. On the well deck two beside each ramp facing out; on the fore deck one
+    /// either side facing out, one on each corner and two at the bow facing ahead, either side of the windlass and its chains; on the aft deck
+    /// one either side facing out, one on each corner and one at the stern facing astern.
     /// </summary>
     static VehicleMount[] CetusMounts() =>
     [
-        new VehicleMount(new Vector3(118, 27.5f, 100), MathF.PI / 2),
-        new VehicleMount(new Vector3(118, 27.5f, -100), MathF.PI / 2),
-        new VehicleMount(new Vector3(-118, 27.5f, 100), -MathF.PI / 2),
-        new VehicleMount(new Vector3(-118, 27.5f, -100), -MathF.PI / 2),
-        new VehicleMount(new Vector3(118, 44.7f, 290), MathF.PI / 2),
-        new VehicleMount(new Vector3(-118, 44.7f, 290), -MathF.PI / 2),
-        new VehicleMount(new Vector3(100, 50.4f, 400), MathF.PI / 4),
-        new VehicleMount(new Vector3(-100, 50.4f, 400), -MathF.PI / 4),
-        new VehicleMount(new Vector3(0, 51, 410), 0),
-        new VehicleMount(new Vector3(0, 45.2f, 300), 0),
-        new VehicleMount(new Vector3(118, 40, -300), MathF.PI / 2),
-        new VehicleMount(new Vector3(-118, 40, -300), -MathF.PI / 2),
-        new VehicleMount(new Vector3(105, 40, -415), 3 * MathF.PI / 4),
-        new VehicleMount(new Vector3(-105, 40, -415), -3 * MathF.PI / 4),
-        new VehicleMount(new Vector3(0, 40, -420), MathF.PI),
+        new VehicleMount(new Vector3(134, 27.5f, 100), MathF.PI / 2),
+        new VehicleMount(new Vector3(134, 27.5f, -100), MathF.PI / 2),
+        new VehicleMount(new Vector3(-134, 27.5f, 100), -MathF.PI / 2),
+        new VehicleMount(new Vector3(-134, 27.5f, -100), -MathF.PI / 2),
+        new VehicleMount(new Vector3(134, 44.7f, 290), MathF.PI / 2),
+        new VehicleMount(new Vector3(-134, 44.7f, 290), -MathF.PI / 2),
+        new VehicleMount(new Vector3(123.7f, 52, 437.7f), MathF.PI / 4),
+        new VehicleMount(new Vector3(-123.7f, 52, 437.7f), -MathF.PI / 4),
+        new VehicleMount(new Vector3(82, 52, 448), 0),
+        new VehicleMount(new Vector3(-82, 52, 448), 0),
+        new VehicleMount(new Vector3(134, 40, -300), MathF.PI / 2),
+        new VehicleMount(new Vector3(-134, 40, -300), -MathF.PI / 2),
+        new VehicleMount(new Vector3(126.7f, 40, -440.7f), 3 * MathF.PI / 4),
+        new VehicleMount(new Vector3(-126.7f, 40, -440.7f), -3 * MathF.PI / 4),
+        new VehicleMount(new Vector3(0, 40, -448), MathF.PI),
     ];
 
     /// <summary>

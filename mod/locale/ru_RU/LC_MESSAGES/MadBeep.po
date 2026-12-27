@@ -1200,12 +1200,6 @@ msgstr "Корм. лев."
 msgid "Aft stbd"
 msgstr "Корм. пр."
 
-msgid "Main tank"
-msgstr "Основной"
-
-msgid "Reserve tank"
-msgstr "Резервный"
-
 msgid "Fuel tanks: light"
 msgstr "Топливные баки: лёгкие"
 

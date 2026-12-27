@@ -1200,12 +1200,6 @@ msgstr "后左舷"
 msgid "Aft stbd"
 msgstr "后右舷"
 
-msgid "Main tank"
-msgstr "主油箱"
-
-msgid "Reserve tank"
-msgstr "备用油箱"
-
 msgid "Fuel tanks: light"
 msgstr "油箱：轻型"
 

@@ -312,7 +312,7 @@ public class CatalogueTests
 
     /// <summary>
     /// A ground vehicle moves only when its engine pulls it up 15 degrees through its gearbox's first gear: the Hog not on a light
-    /// twin whatever the gearbox, on the inline four only with low gears, the Dromedary on a V10 diesel only with low gears; an
+    /// twin whatever the gearbox, on the inline four only with low gears, the Dromedary on one of its two engines only with low gears; an
     /// overdrive box wants a strong engine (the Rat's stock single does not move on it). The gearbox caps the top speed, the power
     /// decides under it: the Rat with a Six is held by the standard box and goes much faster on the overdrive, the stock Hog is held
     /// by its low-range box and goes about as fast on the standard box as on the overdrive.
@@ -327,8 +327,8 @@ public class CatalogueTests
         Assert.All(medium, g => Assert.True(On(MadBeepMod.HogId, Components.FlatTwin, g).Powerless));
         Assert.True(On(MadBeepMod.HogId, Components.InlineFour, Components.MediumGearbox).Powerless);
         Assert.False(On(MadBeepMod.HogId, Components.InlineFour, Components.MediumLowGearbox).Powerless);
-        Assert.True(On(MadBeepMod.DromedaryId, Components.V10Diesel, Components.HeavyGearbox).Powerless);
-        Assert.False(On(MadBeepMod.DromedaryId, Components.V10Diesel, Components.HeavyLowGearbox).Powerless);
+        Assert.True(On(MadBeepMod.DromedaryId, Components.V16Diesel, Components.HeavyGearbox).With("engine2", null).Powerless);
+        Assert.False(On(MadBeepMod.DromedaryId, Components.V16Diesel, Components.HeavyLowGearbox).With("engine2", null).Powerless);
         Assert.True(On(MadBeepMod.RatId, Components.RattlerSingle, Components.LightOverdriveGearbox).Powerless);
 
         var held = On(MadBeepMod.RatId, Components.Six, Components.LightGearbox);
@@ -753,7 +753,7 @@ public class CatalogueTests
     /// </summary>
     static readonly Dictionary<string, (float Litres, float Km)> s_builtInTanks = new()
     {
-        [MadBeepMod.DromedaryId] = (10000, 1200), [MadBeepMod.DugongId] = (45000, 3000), [MadBeepMod.CetusId] = (117000, 2600),
+        [MadBeepMod.DromedaryId] = (45000, 2100), [MadBeepMod.DugongId] = (45000, 3000), [MadBeepMod.CetusId] = (117000, 2600),
     };
 
     /// <summary>
@@ -802,9 +802,9 @@ public class CatalogueTests
 
     /// <summary>
     /// Fuel built into a chassis is shared out over named tanks by where each lies (<see cref="MadBeepMod.StationShare"/>), names unique on
-    /// the vehicle and all inside the chassis' box and under its middle: a hull's wing tanks in pairs, a port tank (x over 0) and its
-    /// starboard mirror holding as much, the pair amidships the largest and the one forward, where the bow rakes in, the smallest; a land
-    /// barge's main tank and a smaller reserve on its middle line.
+    /// the vehicle and all inside the chassis' box and under its middle: a hull's wing tanks in pairs, a port tank (x over 0; on the land barge a
+    /// left one) and its starboard mirror holding as much, the pair amidships the largest and the one forward, where the bow rakes in, the
+    /// smallest; the land barge has the tanks of the ship it was made of.
     /// </summary>
     [Fact]
     public void BuiltInFuelIsSharedOverNamedTanksByWhereTheyLie()
@@ -818,23 +818,24 @@ public class CatalogueTests
             Assert.All(tanks, t => Assert.Equal(0, t.Capacity % 500));
             Assert.Equal(tanks.Count, tanks.Select(t => t.Name).Distinct().Count());
             Assert.All(tanks, t => Assert.True(MathF.Abs(t.Position.X) < v.Size.X / 2 && MathF.Abs(t.Position.Z) < v.Size.Z / 2 && t.Position.Y > -v.Size.Y / 2 && t.Position.Y < 0, $"{id} {t.Name}"));
-            if (v.Medium != VehicleMedium.Water)
-            {
-                Assert.Equal(["Main tank", "Reserve tank"], tanks.Select(t => t.Name));
-                Assert.All(tanks, t => Assert.Equal(0, t.Position.X));
-                Assert.True(tanks[0].Capacity > tanks[1].Capacity, id);
-                continue;
-            }
-
+            bool ship = v.Medium == VehicleMedium.Water;
             var pairs = tanks.Chunk(2).ToArray();
             Assert.All(pairs, pair =>
             {
-                Assert.EndsWith(" port", pair[0].Name);
-                Assert.EndsWith(" stbd", pair[1].Name);
+                Assert.EndsWith(ship ? " port" : " left", pair[0].Name);
+                Assert.EndsWith(ship ? " stbd" : " right", pair[1].Name);
                 Assert.True(pair[0].Position.X > 0);
                 Assert.Equal(pair[0].Position with { X = -pair[0].Position.X }, pair[1].Position);
                 Assert.Equal(pair[0].Capacity, pair[1].Capacity);
             });
+            if (!ship)
+            {
+                // The Dugong's own, its stern the front now.
+                var turned = s_vehicles.Single(x => x.Id == MadBeepMod.DugongId).BuiltInTanks.Select(t => (t.Capacity, new Vector3(-t.Position.X, t.Position.Y, -t.Position.Z)));
+                Assert.Equal(turned.ToHashSet(), tanks.Select(t => (t.Capacity, t.Position)).ToHashSet());
+                continue;
+            }
+
             var midship = pairs.Single(p => p[0].Name.StartsWith("Midship", StringComparison.Ordinal))[0].Capacity;
             Assert.All(pairs, p => Assert.True(p[0].Capacity <= midship, $"{id} {p[0].Name}"));
             if (pairs.FirstOrDefault(p => p[0].Name.StartsWith("Forward", StringComparison.Ordinal)) is { } forward
@@ -844,23 +845,27 @@ public class CatalogueTests
     }
 
     /// <summary>
-    /// A slot or a built-in tank named for a side of the vehicle lies on it: port is +x, starboard -x, and a slot's point in the window
-    /// is on its side of the picture, port on the left (<see cref="VehicleDefinition.OnPicture"/>).
+    /// A slot or a built-in tank named for a side of the vehicle lies on it: port and left are +x, starboard and right -x, and a slot's point
+    /// in the window is on its side of the picture, port on the left (<see cref="VehicleDefinition.OnPicture"/>). Only off the water a slot's
+    /// mount may lie on the middle line (the Cicada's engines in one nacelle, the Firefly's doors drawn in its own space).
     /// </summary>
     [Fact]
     public void WhatIsNamedForASideLiesOnIt()
     {
-        static int Side(string name) =>
-            name.Split(' ').Contains("port") || name.StartsWith("Port ", StringComparison.Ordinal) ? 1
-            : name.Split(' ').Contains("stbd") || name.StartsWith("Stbd ", StringComparison.Ordinal) ? -1 : 0;
+        static int Side(string name)
+        {
+            string[] words = name.ToLowerInvariant().Split(' ');
+            return words.Contains("port") || words.Contains("left") ? 1 : words.Contains("stbd") || words.Contains("right") ? -1 : 0;
+        }
+
         int named = 0;
         foreach (var v in s_vehicles)
         {
             foreach (var slot in v.Slots.Where(s => Side(s.Name) != 0))
             {
                 named++;
-                Assert.Equal(Side(slot.Name), Math.Sign(slot.Mount.X));
-                if (slot.Point is { } point) Assert.Equal(-Side(slot.Name), Math.Sign(point.X - 0.5f));
+                Assert.True(Math.Sign(slot.Mount.X) == Side(slot.Name) || slot.Mount.X == 0 && v.Medium != VehicleMedium.Water, $"{v.Id}'s {slot.Name} is at {slot.Mount}");
+                if (slot.Point is { } point) Assert.True(Math.Sign(point.X - 0.5f) == -Side(slot.Name), $"{v.Id}'s {slot.Name} is at {point} of the picture");
             }
             foreach (var tank in v.BuiltInTanks.Where(t => Side(t.Name) != 0))
             {
@@ -868,7 +873,7 @@ public class CatalogueTests
                 Assert.Equal(Side(tank.Name), Math.Sign(tank.Position.X));
             }
         }
-        Assert.True(named >= 18, $"{named}");
+        Assert.True(named >= 42, $"{named}");
     }
 
     /// <summary>
