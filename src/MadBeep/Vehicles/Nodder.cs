@@ -6,12 +6,14 @@ namespace MadBeep;
 public sealed partial class MadBeepMod
 {
     /// <summary>
-    /// The Nodder: the drillers' carrier, a well's pump on wheels, 5.6 m long (its physics box 20 by 8 by 54): two deep lattice girders, two riders in the
-    /// open between them behind the front axle, over their heads the walking beam that nods as the engine turns, its curved head hanging before them, and
-    /// behind the engine and the cranks a free bed that takes a bay's kit; one tank on the right. Its wheels of 0.36 m radius are 3.7 m apart, the
-    /// rear ones twins, driven (or all of them), the front ones steering; a 5 by 5 inventory of its own (art/build_nodder.py makes its meshes). It hits the
-    /// characters it runs into. A 1626 kg chassis that needs an engine, springs and tyres (<see cref="NodderSlots"/>: its stock V6, springs and
-    /// all-terrain tyres make it 2100 kg, 80 kW, 85 km/h).
+    /// The Keg (nodder in every id, mesh and name in the code: saves keep them): the drillers' field car, which takes their men, tools and spares out to the
+    /// wells, 5.6 m long (its physics box 20 by 8 by 54): two deep lattice girders, two riders in the open between them behind the front axle, a breast of plate
+    /// before their legs and a bent pipe to hold on to; behind them on the right the boiler, an upright tank with an oil fire in its foot, its chimney after it
+    /// and the steam engine beside it, and behind a headboard a free bed that takes a bay's kit. Its wheels of 0.36 m radius are 3.7 m apart, the rear ones
+    /// twins, driven (or all of them), the front ones steering; a 5 by 5 inventory of its own (art/build_nodder.py makes its meshes). It is built for steam:
+    /// until the mod has steam engines a motor of today goes into its bay unseen and smokes through the boiler's chimney. It hits the characters it runs into. A
+    /// 1626 kg chassis that needs an engine, springs and tyres (<see cref="NodderSlots"/>: its stock V6, springs and all-terrain tyres make it 2100 kg, 80 kW,
+    /// 85 km/h).
     /// </summary>
     static VehicleDefinition Nodder(string id, string name) => new(id)
     {
@@ -20,89 +22,62 @@ public sealed partial class MadBeepMod
         Mass = 1626,
         DesignLoad = OneRider,
         Health = 1300,
-        // The engine and the post in the middle, the riders and the beam's head ahead, the cranks and the bed behind; the girders low, the beam high.
+        // The boiler and the engine in the middle, the riders ahead of them, fuel, water and the bed behind; the girders and the tanks low, the boiler high.
         CentreOfMass = new Vector3(0, -2, 2),
         Power = VehiclePower.Engine(0),
-        // An open frame's air drag, its riders, beam and tank (about 2 m²): flat out it runs to its gearbox's redline, 85 km/h on the V6.
+        // An open frame's air drag, its breast, riders, boiler and headboard (about 2 m²): flat out it runs to its gearbox's redline, 85 km/h on the V6.
         Drag = 0.12f,
         Resistance = 0.12f,
         Impacts = Impacts,
-        Parts = [new VehiclePart("madbeep_nodder_body.mesh"), .. NodderPump()],
-        // The tank and the post, up to the beam's bearing: overturned, it lies on them. The beam and its head, which nod, have none.
-        Boxes = [new BodyBox(new Vector3(-2.2f, 7.5f, 3.4f), new Vector3(18.6f, 7.8f, 9))],
+        Parts = [new VehiclePart("madbeep_nodder_body.mesh"), .. SteamEngine(new Vector3(0.2f, 0.35f, -2.1f))],
+        // The boiler from the main box up, the headboard, and the chimney to its mouth (no thing for the fallen to lie on): overturned, it lies on them.
+        Boxes =
+        [
+            new BodyBox(new Vector3(-7.6f, 7.2f, 3.2f), new Vector3(7.8f, 7.2f, 7.8f)), new BodyBox(new Vector3(0, 6.2f, -8.9f), new Vector3(16, 4.4f, 1.2f)),
+            new BodyBox(new Vector3(-9.4f, 9.5f, -4.9f), new Vector3(2, 11.8f, 2)) { Carries = false },
+        ],
         Wheels = NodderWheels(),
-        // The stock springs' differentials (the lifted axles' are lower).
+        // The stock springs' axles (the lifted ones are lower).
         Drivetrain = Drivetrain with { Height = -3 },
-        // The cushions' tops at y -1.4, the grating under the feet at -3.4: the knees between the front wheels, the heads clear of the beam on both sides.
+        // The cushions' tops at y -1.4, the grating under the feet at -3.4: the knees between the front wheels, the heads in the open.
         Seats =
         [
             new SeatDefinition(new Vector3(-3.05f, -5.9f, 11.6f)) { Clip = Poses.DriveLow, Name = "Driver", Driver = true, Side = -1, Secured = false },
             new SeatDefinition(new Vector3(3.05f, -5.9f, 11.6f)) { Clip = Poses.SitLow, Name = "Passenger", Side = 1, Secured = false },
         ],
         Inventory = new InventoryDefinition(5, 5) { Stacks = false },
-        // One lamp on the bar before the passenger's knees (art/build_nodder.py).
-        Lights = [new VehicleLight(new Vector3(5.35f, 3, 22.1f), new Vector3(0, -0.1f, 1)) { Draw = LampDraw }],
+        // Let into the breast.
+        Lights = HeadLights(5.05f, 1.75f, 26.2f),
         // A car's twin horn (the framework's).
         Horn = new HornDefinition(),
-        // The flare at the end of the tank's line, which takes the engine's exhaust too (art/build_nodder.py).
-        Exhausts = [new ExhaustPipe(new Vector3(-9.6f, 10.6f, -25.4f), new Vector3(0, 1, -0.1f))],
-        // The engine between the post's legs.
-        WreckFire = new Vector3(1.9f, 2.5f, 3.2f),
+        // The boiler's chimney, over the heads on the bed (art/nodder_steam.py): every engine's smoke leaves through it.
+        Exhausts = [new ExhaustPipe(new Vector3(-9.4f, 15.3f, -4.9f), new Vector3(0, 1, -0.1f)) { Scale = 1.5f }],
+        // The fire in the boiler's foot.
+        WreckFire = new Vector3(-7, 2, 3.2f),
         WreckFireSize = 16,
         Slots = NodderSlots(),
     };
 
     /// <summary>
-    /// The Nodder's pump: its beam, cranks, rods and bridle, made as they stand half way through a stroke (art/nodder_plan.py), up and down once in 120
-    /// turns of the engine. A part's motion only turns, and evenly: what rocks or slides here turns there and back about axes a little apart, which
-    /// leaves the swing between them.
-    /// </summary>
-    static VehiclePart[] NodderPump()
-    {
-        Vector3 pin = new(2.2f, 11.4f, 5.8f), shaft = new(2.2f, 3.7f, -5.75f), across = Vector3.UnitX, ahead = Vector3.UnitZ;
-        // The eccentrics' throw, the rods' length, the beam's behind its pin and ahead of it.
-        const float thrown = 0.65f, rod = 7.42f, tail = 10.9f, reach = 18;
-        const float nod = thrown / tail / 2, rock = thrown / rod / 2;
-        Vector3 eye = shaft + thrown * ahead, rise = reach * nod * ahead;
-        return
-        [
-            new("madbeep_nodder_beam.mesh") { Motion = Turns((pin, ahead, -1), (pin, new(-nod, 0, 1), 1), (pin, ahead, 1), (pin, new(nod, 0, 1), -1)) },
-            new("madbeep_nodder_cranks.mesh") { Motion = Turns((shaft, across, 1)) },
-            // Their feet go round with the eccentrics, their heads follow the beam's tail.
-            new("madbeep_nodder_rods.mesh")
-            {
-                Motion = Turns((eye, ahead, -1), (eye, new(0, -rock, 1), 1), (eye, ahead, 1), (eye, new(0, -rock, 1), -1), (eye, across, -1), (shaft, across, 1)),
-            },
-            // Straight up and down with the head's face.
-            new("madbeep_nodder_bridle.mesh") { Motion = Turns((pin - rise, across, -1), (pin, across, 1), (pin + rise, across, 1), (pin, across, -1)) },
-        ];
-
-        static PartMotion Turns(params ReadOnlySpan<(Vector3 Pivot, Vector3 Axis, float Way)> steps) =>
-            new(PartInput.Engine)
-            {
-                Pivot = steps[0].Pivot, Axis = steps[0].Axis, Turn = steps[0].Way * MathF.Tau / 120, Then = steps.Length > 1 ? Turns(steps[1..]) : null,
-            };
-    }
-
-    /// <summary>
-    /// The Nodder's slots: its engine (the medium bay; whichever it gets stands as it is between the post's legs), its suspension (the off-road springs set
-    /// the body 10 cm higher, the long ones 18) and its tyres (twins behind), all three needed, a place for an AWD kit (without one only the rear wheels are
-    /// driven), and its bed (its floor at y 0.9, z -8.9 to -26.4; art/nodder_kits.py): two benches for four who look ahead, a cargo basket, or a gun on a
-    /// well's head, its foot 1.9 m over the ground; and armour, scrap or plates.
+    /// The Keg's slots: its engine (the medium bay, any of them out of sight), its suspension (the off-road springs set the body 10 cm higher, the long ones 18) and
+    /// its tyres (twins behind), all three needed, a place for an AWD kit (without one only the rear wheels are driven), and its bed (its floor at y 0.9, z -9.4 to
+    /// -26.4; art/nodder_kits.py): two benches for four who look ahead, a cargo basket, or a gun on a stand, its foot 1.7 m over the ground; and armour, scrap
+    /// or plates.
     /// </summary>
     static SlotDefinition[] NodderSlots()
     {
         return
         [
+            // The steam engine is all that shows, whatever is fitted.
             Components.EngineBay("engine", "Engine", EngineTier.Medium) with
             {
                 Required = true, Stock = Components.V6,
-                Mount = new Vector3(1.9f, -0.9f, 3.2f), Point = OnTop("nodder", 1.9f, 3.2f), Box = Beside("nodder", 1, 4.1f),
+                Mount = new Vector3(0.2f, 0.4f, 5), Point = OnTop("nodder", 0.2f, 4.5f), Box = Beside("nodder", 1, 4.1f), Draws = false,
                 Fit = (d, _) => Voiced(d, 0, 1500),
             },
-            Components.GearboxBay(EngineTier.Medium, Components.StockGearbox(EngineTier.Medium)) with { Point = OnTop("nodder", 0, -2.5f), Box = Beside("nodder", 1, -3.4f) },
-            // The round tank behind the driver.
-            .. Tanked(EngineTier.Medium, ("Fuel tank", new Vector3(-7.7f, 4.5f, 3.2f), OnTop("nodder", -7.7f, 3.2f), Beside("nodder", -1, 3.2f))),
+            Components.GearboxBay(EngineTier.Medium, Components.StockGearbox(EngineTier.Medium)) with { Point = OnTop("nodder", 0.2f, -2.1f), Box = Beside("nodder", 1, -3.4f) },
+            // The right one of the two flat tanks between the girders, its filler before the headboard (the left one holds the water).
+            .. Tanked(EngineTier.Medium, ("Fuel tank", new Vector3(-2.95f, -2.1f, -8.35f), OnTop("nodder", -3.75f, -6.95f), Beside("nodder", -1, -5.75f))),
             // Each on axles of its own, which hang as much lower as it sets the body higher, their springs more bent and on longer shackles.
             Sprung(new SlotDefinition("suspension") { Point = OnTop("nodder", -4.9f, 21.6f), Box = Beside("nodder", -1, 21.6f) },
                 [new(Components.StockSprings, 40), new(Components.OffRoadSprings, 55, 1), new(Components.LongSprings, 70, 1.8f, 1.2f)], NodderRest,
@@ -118,7 +93,7 @@ public sealed partial class MadBeepMod
             },
             new SlotDefinition("drive")
             {
-                Name = "AWD", Kind = Components.Drive, Width = 6, Height = 4, Mount = new Vector3(0, -3, 2), Point = OnTop("nodder", 0, -6.5f), Box = Beside("nodder", -1, -6.5f), Draws = false,
+                Name = "AWD", Kind = Components.Drive, Width = 6, Height = 4, Mount = new Vector3(0, -3, 2), Point = OnTop("nodder", 0, 12), Box = Beside("nodder", 1, 12), Draws = false,
             },
             new SlotDefinition("bed")
             {
@@ -132,21 +107,21 @@ public sealed partial class MadBeepMod
                         new SeatDefinition(new Vector3(3.2f, 0.9f, -24.7f)) { Clip = Poses.SitTucked, Name = "Bed rear left", Side = 1, Secured = false },
                     ]),
                     (Components.NodderRacks, [new("madbeep_nodder_cargo.mesh")], null),
-                    // High enough for every gun to turn full circle over the beam's tail, the flare and the head of its gunner, who sits low behind the left arm of the
-                    // well's head and has its wheel in both hands.
+                    // As low as the lowest barrel, the machine gun's on its post (8.5 over the foot), passes over the chimney's cage (17.8), and so over all else. The
+                    // gunner sits low beside the stand, its wheel in both hands.
                     (Components.NodderGunTub, [new("madbeep_nodder_turret.mesh")],
                     [
-                        Manning(new SeatDefinition(new Vector3(3.2f, -1.6f, -24)) { Clip = Poses.DriveLow, Name = "Gunner", Side = 1, Secured = false }, new Vector3(-2, 12.3f, -16), 0),
+                        Manning(new SeatDefinition(new Vector3(3.2f, -1.6f, -24)) { Clip = Poses.DriveLow, Name = "Gunner", Side = 1, Secured = false }, new Vector3(-2.4f, 10, -22), 0),
                     ])),
             },
-            // The plates make a closed cabin of the riders' place, with a slit for the driver and a solid box of its own. What they hang before the tyres has no
-            // room beside balloon tyres.
+            // The plates make a closed cabin of the riders' place, with an opening under a flap for each and a solid box of its own. What they hang before the tyres
+            // has no room beside balloon tyres.
             Armoured("nodder", OnTop("nodder", -5.95f, 12), Beside("nodder", -1, 12), 160, 400) with
             {
                 Fit = (d, kit) => kit.Id != Components.ArmourPlates.Id ? d : d with
                 {
                     Seats = [.. d.Seats.Select(s => s.Name is "Driver" or "Passenger" ? s with { Secured = true } : s)],
-                    Boxes = [.. d.Boxes, new BodyBox(new Vector3(0, 6.8f, 14.4f), new Vector3(13, 6.4f, 7.8f))],
+                    Boxes = [.. d.Boxes, new BodyBox(new Vector3(0, 6.95f, 14.95f), new Vector3(14, 5.9f, 10.9f))],
                     Parts = d.Wheels.Any(w => w.Radius > 4) ? d.Parts : [.. d.Parts, new VehiclePart("madbeep_nodder_armour_skirts.mesh")],
                 },
             },
@@ -154,12 +129,12 @@ public sealed partial class MadBeepMod
     }
 
     /// <summary>
-    /// Where the Nodder's hubs rest under its stock axles.
+    /// Where the Keg's hubs rest under its stock axles.
     /// </summary>
     const float NodderRest = -3;
 
     /// <summary>
-    /// The Nodder's wheels resting at (+-10, -3, 21.6) and, twins on one hub (drawn with the twin models), (+-9.4, -3, -15.1) outside its frame, under the drawn axles
+    /// The Keg's wheels resting at (+-10, -3, 21.6) and, twins on one hub (drawn with the twin models), (+-9.4, -3, -15.1) outside its frame, under the drawn axles
     /// (its suspension's slot sets their mounts over that by their travel), radius 3.6: the rear ones driven (an AWD kit drives
     /// all), the front ones steering, the left ones mirrored. Their travel is the off-road springs' (the stock ones have 0.6 of it: 2).
     /// </summary>
@@ -178,7 +153,7 @@ public sealed partial class MadBeepMod
     }
 
     /// <summary>
-    /// The Nodder's templates: the upgraded fit on a V8, lifted, with all wheels driven and scrap on it, which the benches, the racks and the lighter two of the
+    /// The Keg's templates: the upgraded fit on a V8, lifted, with all wheels driven and scrap on it, which the benches, the racks and the lighter two of the
     /// gun trucks are built on; the top one, a V10 with everything there is for it under plates; and an off-road one that climbs, a V8 diesel on low gears and
     /// the longest springs. The gun trucks: a double-barrel harpoon under plates, on the V10 with twin turbos and the generator its electricity comes from;
     /// a heavy machine gun, spawned with a crate and four cans of its rounds; and a Gatling gun, whose drive takes no more than the V8 gives, with as much of

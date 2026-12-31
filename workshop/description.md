@@ -9,16 +9,16 @@
 ### Ground
 - **Rat**: a light buggy with a bay for two more seats, a trunk or a turret
 - **Halo**: a buggy cut out of an ancient pod, a little tougher
-- **Knot**: the oil drillers' buggy, with fuel for over 1,000 kilometers
+- **Knot**: the oil drillers' buggy with a steam boiler behind its seats, and fuel for over 1,000 kilometers
 - **Blade**: two riders on an ancient casting, quick and easily broken
 - **Puma**: the plain carrier, with a closed cab and a bed for seats, cargo or a turret
 - **Deadhead**: a heavier, tougher carrier with an ancient machine's head for a cab
-- **Nodder**: an open carrier under a pump's nodding beam
+- **Keg**: the oil drillers' open carrier with an upright steam boiler behind its seats, on a frame that takes more than the Puma's
 - **Bard**: a carrier made to be armored like a war beast
 - **Biter**: a town gate on wheels, with the biggest engines and two turrets
 - **Mule**: a medium truck: a hauler, a troop carrier, a gun truck or a fuel truck
 - **Brick**: a heavier, sturdier truck with a gatehouse for a cab
-- **Loris**: the oil drillers' long truck, a fuel truck too
+- **Loris**: a long truck with a steam boiler behind its cab, a fuel truck too, with room for a turret ahead of the driver
 - **Ox**: a short truck that turns in little space
 - **Hog**: an armored assault half-track, or a fully tracked one that turns on the spot
 - **Pangolin**: an assault carrier on four big wheels, under scales of beaten plate
@@ -34,7 +34,7 @@
 
 ### Water
 - **Kayak**: paddled by its rider
-- **Goby**: a fast, light skiff
+- **Goby**: a fast skiff of riveted iron
 - **Shell**: half a giant turtle's shell, the fastest small boat
 - **Doc**: a dock on two old bodies, slow and tough
 - **Strider**: a nest on four floats with a big cargo net
@@ -53,7 +53,7 @@
 - **Well**: a wellhead that flies, slower, sturdier and with much more range
 - **Kite**: a helicopter of poles, cloth and rope, slow and very fragile
 - **Firefly**: a transport helicopter for five, with door guns and cargo for those who fit a stronger engine
-- **Skull**: a lighter, faster transport in an old satellite's head
+- **Skull**: a lighter, faster transport riveted from scrap sheets
 - **Derrick**: a transport built into a drilling mast
 - **Shrimp**: the armored transport, heavier and slower
 - **Beam**: two engines, two rotors and four turrets, very slow and very tough

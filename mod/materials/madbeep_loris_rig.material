@@ -1,4 +1,4 @@
-material madbeep_loris_p_FrameLight
+material madbeep_loris_p_Beams
 {
     technique
     {
@@ -7,17 +7,17 @@ material madbeep_loris_p_FrameLight
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture greywall02.dds
+                texture BoneLoop_DIF_WHITE_HI.dds
             }
             texture_unit normal
             {
-                texture wallbasic01_n_HI.dds
+                texture Scratch_C_45_n.dds
             }
         }
     }
 }
 
-material madbeep_loris_p_Flange
+material madbeep_loris_p_Bars
 {
     technique
     {
@@ -27,91 +27,251 @@ material madbeep_loris_p_Flange
             texture_unit diffuse
             {
                 texture BoneLoop_DIF_WHITE_HI.dds
-            }
-        }
-    }
-}
-
-material madbeep_loris_p_Iron
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture BoneLoop_DIF_WHITE_HI.dds
-            }
-        }
-    }
-}
-
-material madbeep_loris_p_Raw
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture BoneLoop_DIF_WHITE_HI.dds
-            }
-        }
-    }
-}
-
-material madbeep_loris_p_Lead
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture BoneLoop_DIF_WHITE_HI.dds
-            }
-        }
-    }
-}
-
-material madbeep_loris_p_Deck
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture BoneLoop_DIF_WHITE_HI.dds
-            }
-        }
-    }
-}
-
-material madbeep_loris_p_Frame
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture greywall02.dds
             }
             texture_unit normal
             {
-                texture wallbasic01_n_HI.dds
+                texture Scratch_C_45_n.dds
             }
         }
     }
 }
 
-material madbeep_loris_p_Hole
+material madbeep_loris_p_Bare
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture BoneLoop_DIF_WHITE_HI.dds
+            }
+            texture_unit normal
+            {
+                texture Scratch_C_13_n.dds
+            }
+        }
+    }
+}
+
+material madbeep_loris_p_Boards
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture OldTimber_DIF.dds
+            }
+            texture_unit normal
+            {
+                texture OldTimber_NML.dds
+            }
+        }
+    }
+}
+
+material madbeep_loris_p_Lens
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Scratch_C_82.dds
+            }
+        }
+    }
+}
+
+material madbeep_loris_p_Paint
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Scratch_C_82.dds
+            }
+            texture_unit normal
+            {
+                texture Scratch_C_45_n.dds
+            }
+        }
+    }
+}
+
+material madbeep_loris_p_Pit
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture wall02.dds
+            }
+        }
+    }
+}
+
+material madbeep_loris_p_Door
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Scratch_C_82.dds
+            }
+            texture_unit normal
+            {
+                texture Scratch_C_45_n.dds
+            }
+        }
+    }
+}
+
+material madbeep_loris_p_Scale
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Corrosion_C_12.dds
+            }
+            texture_unit normal
+            {
+                texture Corrosion_C_12_n.dds
+            }
+        }
+    }
+}
+
+material madbeep_loris_p_Cushion
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Leatheresque_DIF.dds
+            }
+            texture_unit normal
+            {
+                texture Leatheresque_NML.dds
+            }
+        }
+    }
+}
+
+material madbeep_loris_p_Roof
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Scratch_C_82.dds
+            }
+            texture_unit normal
+            {
+                texture Scratch_C_45_n.dds
+            }
+        }
+    }
+}
+
+material madbeep_loris_p_Tread
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Diamondplate2.dds
+            }
+        }
+    }
+}
+
+material madbeep_loris_p_Tin
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture BoneLoop_DIF_WHITE_HI.dds
+            }
+            texture_unit normal
+            {
+                texture Scratch_C_13_n.dds
+            }
+        }
+    }
+}
+
+material madbeep_loris_p_Firebox
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture BoneLoop_DIF_WHITE_HI.dds
+            }
+            texture_unit normal
+            {
+                texture Scratch_C_13_n.dds
+            }
+        }
+    }
+}
+
+material madbeep_loris_p_Cladding
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Scratch_C_82.dds
+            }
+            texture_unit normal
+            {
+                texture Scratch_C_45_n.dds
+            }
+        }
+    }
+}
+
+material madbeep_loris_p_Soot
 {
     technique
     {
@@ -130,7 +290,7 @@ material madbeep_loris_p_Hole
     }
 }
 
-material madbeep_loris_p_Ochre
+material madbeep_loris_p_Lagging
 {
     technique
     {
@@ -139,17 +299,17 @@ material madbeep_loris_p_Ochre
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture greywall02.dds
+                texture Tiling_Cloth_diffuse.dds
             }
             texture_unit normal
             {
-                texture Scratch_C_13_n.dds
+                texture Tiling_Cloth_normal.dds
             }
         }
     }
 }
 
-material madbeep_loris_p_Cable
+material madbeep_loris_p_Hose
 {
     technique
     {
@@ -158,17 +318,17 @@ material madbeep_loris_p_Cable
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture madbeep_rope_g08.png
+                texture Leatheresque_DIF.dds
             }
             texture_unit normal
             {
-                texture madbeep_rope_g08_n.png
+                texture Leatheresque_NML.dds
             }
         }
     }
 }
 
-material madbeep_loris_p_Lamp
+material madbeep_loris_p_Bark
 {
     technique
     {
@@ -177,32 +337,17 @@ material madbeep_loris_p_Lamp
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture HarpoonLight_DIF.dds
-            }
-        }
-    }
-}
-
-material madbeep_loris_p_Rubber
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture madbeep_rubber_g04.png
+                texture OldTimber_DIF.dds
             }
             texture_unit normal
             {
-                texture madbeep_rubber_g04_n.png
+                texture OldTimber_NML.dds
             }
         }
     }
 }
 
-material madbeep_loris_p_Sheet
+material madbeep_loris_p_Billets
 {
     technique
     {
@@ -211,117 +356,11 @@ material madbeep_loris_p_Sheet
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture basicGate.dds
+                texture OldTimber_DIF.dds
             }
             texture_unit normal
             {
-                texture basicGate_n.dds
-            }
-        }
-    }
-}
-
-material madbeep_loris_p_Burnt
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture BoneLoop_DIF_WHITE_HI.dds
-            }
-        }
-    }
-}
-
-material madbeep_loris_p_Accent
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture Scratch_C_13.dds
-            }
-            texture_unit normal
-            {
-                texture Scratch_C_13_n.dds
-            }
-        }
-    }
-}
-
-material madbeep_loris_p_Tank
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture greywall02.dds
-            }
-            texture_unit normal
-            {
-                texture Scratch_C_13_n.dds
-            }
-        }
-    }
-}
-
-material madbeep_loris_p_Oil
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture wall02.dds
-            }
-            texture_unit normal
-            {
-                texture wall02_n.dds
-            }
-        }
-    }
-}
-
-material madbeep_loris_p_Glass
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture madbeep_steel_g24.png
-            }
-        }
-    }
-}
-
-material madbeep_loris_p_Second
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture greywall02.dds
-            }
-            texture_unit normal
-            {
-                texture Scratch_C_13_n.dds
+                texture OldTimber_NML.dds
             }
         }
     }
@@ -346,44 +385,6 @@ material madbeep_loris_p_Canvas
     }
 }
 
-material madbeep_loris_p_Hide
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture Leatheresque_DIF.dds
-            }
-            texture_unit normal
-            {
-                texture Leatheresque_NML.dds
-            }
-        }
-    }
-}
-
-material madbeep_loris_p_Leather
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture madbeep_leather_g16.png
-            }
-            texture_unit normal
-            {
-                texture madbeep_leather_g16_n.png
-            }
-        }
-    }
-}
-
 material madbeep_loris_p_Rope
 {
     technique
@@ -403,25 +404,6 @@ material madbeep_loris_p_Rope
     }
 }
 
-material madbeep_loris_p_Wood.001
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture OldTimber_DIF.dds
-            }
-            texture_unit normal
-            {
-                texture OldTimber_NML.dds
-            }
-        }
-    }
-}
-
 material madbeep_loris_p_Plate
 {
     technique
@@ -431,11 +413,7 @@ material madbeep_loris_p_Plate
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture greywall02.dds
-            }
-            texture_unit normal
-            {
-                texture Scratch_C_13_n.dds
+                texture Scratch_C_45.dds
             }
         }
     }

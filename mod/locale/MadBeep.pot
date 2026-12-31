@@ -1736,6 +1736,21 @@ msgstr ""
 msgid "Heron: components"
 msgstr ""
 
+msgid "Keg"
+msgstr ""
+
+msgid "Keg bench seats"
+msgstr ""
+
+msgid "Keg cargo racks"
+msgstr ""
+
+msgid "Keg gun pedestal"
+msgstr ""
+
+msgid "Keg: components"
+msgstr ""
+
 msgid "Kite"
 msgstr ""
 
@@ -1772,6 +1787,9 @@ msgstr ""
 msgid "Loris cargo deck"
 msgstr ""
 
+msgid "Loris front turret mount"
+msgstr ""
+
 msgid "Loris fuel tank"
 msgstr ""
 
@@ -1797,21 +1815,6 @@ msgid "Motorcycle sand paddles"
 msgstr ""
 
 msgid "Motorcycle stock forks"
-msgstr ""
-
-msgid "Nodder"
-msgstr ""
-
-msgid "Nodder bench seats"
-msgstr ""
-
-msgid "Nodder cargo racks"
-msgstr ""
-
-msgid "Nodder gun pedestal"
-msgstr ""
-
-msgid "Nodder: components"
 msgstr ""
 
 msgid "Ox"

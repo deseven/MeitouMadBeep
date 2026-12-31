@@ -1,6 +1,6 @@
 """The Heron's fitted parts (build_heron.py exports them), made of what the boat itself is made of: the two thwarts for four, the goods under their
-net, the gun's post, and the armour: scrap is shields and loose boards hung out where bolts come in first, plates are walls of split boards
-from the stern to the bow deck that shut the roof's sides and ends but for slits. The hull and the roof they stand and hang on are heron_hull.py's.
+net, the gun's post, and the armour: scrap is panels of boards, framed hides and loose boards hung out where bolts come in first, plates are walls
+of split boards from the stern to the bow deck that shut the roof's sides and ends but for slits. The hull and the roof they stand and hang on are heron_hull.py's.
 """
 import math
 import random
@@ -267,43 +267,52 @@ def turned(out, degrees):
     return Quaternion(V(out).normalized(), math.radians(degrees)) @ V((0, 1, 0))
 
 
-def round_shield(m, add, rng, name, at, out, r, turn=0.0, wood="sole", n=5):
-    """A round shield of split boards bound with rawhide, an iron boss on it, a grip across its back."""
+def panel(m, add, rng, name, at, out, w, h, turn=0.0, wood="sole", n=4):
+    """Split boards side by side on two battens behind them, nailed through: w to each side of its middle and h up and down."""
     p = frame(at, out, turned(out, turn))
-    cuts = [-r] + [lerp(-r, r, (i + 1) / n) + rng.uniform(-0.3, 0.3) for i in range(n - 1)] + [r]
-
-    def h(x):
-        return math.sqrt(max(0.3, r * r - x * x))
-
-    def dome(x, y):
-        return 0.6 * (1 - (x * x + y * y) / (r * r))
+    cuts = [-w] + [lerp(-w, w, (i + 1) / n) + rng.uniform(-0.22, 0.22) for i in range(n - 1)] + [w]
+    nails = []
     for i, (a, b) in enumerate(zip(cuts, cuts[1:])):
-        xs, off, rings = (a + 0.05, (a + b) / 2, b - 0.05), rng.uniform(-0.07, 0.07), []
-        for s in (-1, -0.35, 0.35, 1):
-            row = [(x, s * h(x)) for x in xs]
-            rings.append([p(x, y, dome(x, y) + 0.24 + off) for x, y in row] + [p(x, y, dome(x, y) - 0.22) for x, y in reversed(row)])
+        foot, head, off, lean, rings = -h * rng.uniform(0.88, 1.03), h * rng.uniform(0.88, 1.03), rng.uniform(-0.07, 0.07), rng.uniform(-0.07, 0.07), []
+        ends = rng.uniform(-0.22, 0.22), rng.uniform(-0.22, 0.22)
+        for t in (0, 0.35, 0.7, 1):
+            askew = lerp(*ends, t) if t in (0, 1) else 0.0
+            row = [(x + lean * (2 * t - 1), lerp(foot, head, t) + askew * e) for x, e in ((a + 0.06, -1), ((a + b) / 2, 0), (b - 0.06, 1))]
+            rings.append([p(x, y, 0.30 + off) for x, y in row] + [p(x, y, -0.16) for x, y in reversed(row)])
         add(loft(f"{name}_b{i}", rings, m[wood], rng, (0.74, 1.0)))
-    ring = [p(r * math.cos(c), r * math.sin(c), 0.04) for c in (math.tau * k / 16 for k in range(16))]
-    add(fk.sweep(name + "_rim", ring, [(-0.24, -0.34), (0.24, -0.34), (0.24, 0.38), (-0.24, 0.38)], m["pelt"], closed=True, up=tuple(out)))
-    add(fk.revolve(name + "_boss", p(0, 0, 0.72), tuple(out), [(0.0, 1.3), (0.16, 1.3), (0.2, 0.98), (0.62, 0.8), (0.86, 0.28)], m["iron"], 10))
-    add(fk.bolts(name + "_nails", [(p(r * 0.8 * math.cos(c), r * 0.8 * math.sin(c), dome(r * 0.8, 0) + 0.24), tuple(out)) for c in (math.tau * (k + 0.4) / 6 for k in range(6))], m["iron"], 0.21, 0.14, 4))
-    add(log(name + "_grip", [p(-r * 0.9, 0.3, -0.45), p(r * 0.9, 0.1, -0.45)], 0.3, m["pole"], rng, 5, step=9))
+        nails += [(p((a + b) / 2 + dx, y + 0.1 * dx, 0.30 + off), tuple(out)) for y in (-0.56 * h, 0.58 * h) for dx in ((-0.25 * (b - a), 0.25 * (b - a)) if b - a > 1.5 else (0,))]
+    for i, y in enumerate((-0.56 * h, 0.58 * h)):
+        add(hewn(f"{name}_batten{i}", [p(-w * 0.97, y - 0.06, -0.36), p(w * 0.97, y + 0.06, -0.36)], (0.42, 0.85), m["beam"], rng, side=tuple(out), chamfer=0.1, rough=0.03, step=9))
+    add(fk.bolts(name + "_nails", nails, m["iron"], 0.19, 0.12, 4))
 
 
-def hide_shield(m, add, rng, name, at, out, a, b, turn=0.0, hide="hide"):
-    """A hide laced into an oval hoop, a pole down its front; a across and b up."""
-    p, out = frame(at, out, turned(out, turn)), tuple(out)
-    seed, n = rng.random() * 40, 14
-    around = [math.tau * k / n for k in range(n)]
-    add(fk.sweep(name + "_hoop", [p(a * math.cos(c), b * math.sin(c), 0.12 * math.sin(2 * c + seed)) for c in around], [(0.37 * math.cos(math.tau * k / 5), 0.37 * math.sin(math.tau * k / 5)) for k in range(5)], m["pole"], closed=True, up=out))
-    rows = [[p(a * q * w * math.cos(c), b * q * w * math.sin(c), 0.2 + 0.75 * (1 - q * q) + 0.16 * noisy(math.cos(c) * 2 * q, math.sin(c) * 2 * q, seed)) for c in around for w in ((1 + 0.05 * noisy(math.cos(c) * 3, math.sin(c) * 3, seed)) if q > 0.8 else 1,)]
-            for q in (0.88, 0.5, 0.04)]
-    add(shaded(fk.grid(name, rows, m[hide], 0.14, closed=True, outward=p(0, 0, -30)), rng.uniform(0.9, 1.0)))
-    lace = [p(a * q * math.cos(c), b * q * math.sin(c), z) for k in range(2 * n) for c in (math.tau * k / (2 * n),) for q, z in (((0.84, 0.5) if k % 2 else (1.04, 0.32)),)]
-    add(fk.sweep(name + "_lace", lace, [(0.13 * math.cos(math.tau * k / 3), 0.13 * math.sin(math.tau * k / 3)) for k in range(3)], m["cord"], closed=True, up=out))
-    add(log(name + "_spine", [p(0, -b * 1.2, 0.6), p(0.1, 0, 1.3), p(-0.1, b * 1.22, 0.6)], [0.26, 0.34, 0.26], m["pole"], rng, 6, step=4))
-    for i, y in enumerate((-b, b)):
-        add(lash(f"{name}_tie{i}", p(0, y, 0.45), tuple(turned(out, turn)), 0.6, m["cord"], 2, 0.2, 7))
+def stretched(m, add, rng, name, at, out, w, h, turn=0.0, hide="hide"):
+    """A hide laced into a frame of four poles tied where they cross, w to each side of its middle and h up and down."""
+    way = turned(out, turn)
+    p, across = frame(at, out, way), V(way).cross(V(out)).normalized()
+    for i, e in enumerate((-1, 1)):
+        d = [rng.uniform(-0.12, 0.12) for _ in range(4)]
+        add(log(f"{name}_side{i}", [p(e * w + d[0], -h - rng.uniform(0.5, 0.9), 0), p(e * w - d[0], h + rng.uniform(0.5, 1.0), 0)], [0.36, 0.29], m["pole"], rng, 6, step=5))
+        add(log(f"{name}_bar{i}", [p(-w - rng.uniform(0.5, 0.9), e * h + d[1], 0.52), p(w + rng.uniform(0.5, 0.9), e * h - d[1], 0.52)], [0.33, 0.28], m["pole"], rng, 6, step=5))
+    for i, e in enumerate((-1, 1)):
+        for j, f in enumerate((-1, 1)):
+            add(lash(f"{name}_tie{i}{j}", p(e * w, f * h, 0.24), tuple((V(way) + across * (0.9 if i == j else -0.9)).normalized()), 0.56, m["cord"], 2, 0.17, 7))
+    seed, nu, nv = rng.random() * 40, 3 * max(2, round(w * 2 / 2.2)), 3 * max(2, round(h * 2 / 2.2))
+    inset = lambda i, q: 0.44 + (0.05 if i % 3 == 0 else 0.34) + 0.08 * noisy(i * 0.7, q, seed)  # noqa: E731
+
+    def at_(i, j, more=0.0):
+        """Where the hide's point i of nu across and j of nv up is, more further in from the frame."""
+        x0, x1, y0, y1 = -w + inset(j, 0) + more, w - inset(j, 3) - more, -h + inset(i, 6) + more, h - inset(i, 9) - more
+        s, t = i / nu, j / nv
+        return lerp(x0, x1, s), lerp(y0, y1, t), 0.12 + 0.42 * math.sin(math.pi * s) * math.sin(math.pi * t) + 0.1 * noisy(s * 3, t * 3, seed)
+    rows = [[p(*at_(i, j)) for i in range(nu + 1)] for j in range(nv + 1)]
+    add(shaded(fk.grid(name, rows, m[hide], 0.14, outward=p(0, 0, -30)), rng.uniform(0.92, 1.0)))
+    k = 0
+    for i, j, dx, dy in [(i, j, e, 0) for i, e in ((0, -1), (nu, 1)) for j in range(0, nv + 1, 3)] + [(i, j, 0, e) for j, e in ((0, -1), (nv, 1)) for i in range(3, nu, 3)]:
+        (x0, y0, z0), (x1, y1, z1) = at_(i, j, 0.42), at_(i, j)
+        q, z = (dx * w if dx else x1, dy * h if dy else y1), 0.52 if dy else 0.0
+        add(cord(f"{name}_lace{k}", [p(x0, y0, z0 + 0.08), p(x1, y1, z1 + 0.2), p(q[0], q[1], z + 0.42), p(q[0] + dx * 0.44, q[1] + dy * 0.44, z)], m["cord"], 0.11, 3))
+        k += 1
 
 
 def hung(side, z, y, off=0.5):
@@ -359,44 +368,44 @@ def quarter(m, add, rng, side, name, **kw):
 
 
 def build_scrap(m):
-    """The scrap: shields hung on the rail where the roof is open, one of them beside the helmsman, and along the bay; loose boards on two poles beside
-    the engine, two on stakes on its other side."""
+    """The scrap: panels of boards and framed hides hung on the rail where the roof is open, one of them beside the helmsman, and along the bay; loose
+    boards on two poles beside the engine, two on stakes on its other side."""
     parts, rng = [], random.Random(31)
     add = parts.append
     at, out = hung(1, -30.4, 10.7)
-    hide_shield(m, add, rng, "helm_shield", at, out, 3.35, 3.0, 4, "hide")
+    stretched(m, add, rng, "helm_hide", at, out, 3.0, 2.6, 2, "hide")
     at, out = hung(1, -19.2, 8.7)
-    round_shield(m, add, rng, "shield_a", at, out, 3.35, 12, "sole")
+    panel(m, add, rng, "panel_a", at, out, 3.3, 3.2, 1.5, "sole", 5)
     at, out = hung(1, -10.6, 8.9)
-    hide_shield(m, add, rng, "shield_b", at, out, 2.9, 3.9, -7, "pelt")
+    stretched(m, add, rng, "hide_b", at, out, 3.0, 3.2, -2, "pelt")
     at, out = hung(1, -1.8, 8.4)
-    round_shield(m, add, rng, "shield_c", at, out, 3.15, -20, "plank", 4)
+    panel(m, add, rng, "panel_c", at, out, 3.4, 3.0, -2, "plank", 4)
     for side, z, up, kind in ((1, 18.4, 0.6, 0), (-1, 17.2, 0.5, 1), (-1, 25.4, 0.4, 0)):
         at, out = on_rail(side, z, up)
         if kind:
-            round_shield(m, add, rng, f"bay_shield{z}", at, out, 3.15, 30 * side, "sole")
+            panel(m, add, rng, f"bay_panel{z}", at, out, 3.2, 2.7, 2 * side, "sole")
         else:
-            hide_shield(m, add, rng, f"bay_shield{z}", at, out, 3.4, 2.75, 5 * side, "pelt" if side > 0 else "hide")
+            stretched(m, add, rng, f"bay_hide{z}", at, out, 3.2, 2.4, 2 * side, "pelt" if side > 0 else "hide")
     # On the roof's shoulders, two tied to one another over the ridge, the third to the rolled hides on the other side.
     for z, a, r, name in ((-14.0, 128, 3.3, "sole"), (-14.0, 50, 3.1, ""), (8.6, 129, 3.1, "")):
         c = over(z, a)
         out = (over(z, a, 1.0) - c).normalized()
         if name:
-            round_shield(m, add, rng, f"roof_shield{z}{a}", c + out * 0.95, out, r, 20, name)
+            panel(m, add, rng, f"roof_panel{z}{a}", c + out * 0.95, out, r, r * 0.86, 3, name, 5)
         else:
-            hide_shield(m, add, rng, f"roof_shield{z}{a}", c + out * 0.95, out, r * 1.08, r * 0.85, 8 if a < 90 else -8, "pelt")
+            stretched(m, add, rng, f"roof_hide{z}{a}", c + out * 0.95, out, r, r * 0.8, 3 if a < 90 else -3, "pelt")
     for z, up, end in ((-14.9, 0.88, ((71, 0.95), (66, 1.3))), (-13.0, 0.88, ((70, 0.95), (65, 1.3))), (7.9, 0.62, ((40, 0.66), (34, 1.0), (28, 1.25), (22, 0.95))), (9.5, 0.62, ((40, 0.66), (34, 1.0), (28, 1.25), (22, 0.95)))):
         line = [(112, 1.3), (106, up + 0.2)] + [(a, up) for a in range(98, end[0][0] + 4, -8)] + list(end)
         add(cord(f"roof_tie{z}", [tuple(over(z + 0.2 * noisy(a / 9, z), a, lift)) for a, lift in line], m["cord"], 0.2, 5))
     # One hung from the drying rack's pole, ahead of its aft post and clear of the fish.
-    round_shield(m, add, rng, "rack_shield", (-14.25, 10.6, -26.3), (-1, 0.04, 0), 2.75, 16, "plank", 4)
+    panel(m, add, rng, "rack_panel", (-14.25, 10.6, -26.3), (-1, 0.04, 0), 2.6, 2.5, 2, "plank", 4)
     for i, z in enumerate((-27.2, -25.3)):
         add(cord(f"rack_rope{i}", [(-13.9, 12.9, z), (-13.6, 14.6, z), (-13.0, 15.75, z), (-12.3, 15.0, z), (-13.1, 13.4, z)], m["cord"], 0.2, 5))
-    for name, z, y, r in (("a", -19.2, 8.7, 3.35), ("c", -1.8, 8.4, 3.15)):      # hung from the rolled hides
+    for name, z, y, r in (("a", -19.2, 8.7, 3.2), ("c", -1.8, 8.4, 3.0)):      # hung from the rolled hides
         c, out = hung(1, z, y + r - 0.2)
         q = over(z, 27.5)
         for i, dz in enumerate((-1.2, 1.3)):
-            add(cord(f"shield_rope_{name}{i}", [tuple(c + V((0.15, -0.1, dz))), tuple(q + V((0.9, 0.95, dz * 0.9))), tuple(q + V((-0.4, 1.1, dz * 0.8)))], m["cord"], 0.2, 5))
+            add(cord(f"panel_rope_{name}{i}", [tuple(c + V((0.15, -0.1, dz))), tuple(q + V((0.9, 0.95, dz * 0.9))), tuple(q + V((-0.4, 1.1, dz * 0.8)))], m["cord"], 0.2, 5))
     quarter(m, add, rng, 1, "loose", width=(2.0, 2.6), gap=(0.7, 1.3), uneven=1.0, shade=(0.7, 1.0))
     for i, y in enumerate((8.9, 11.2)):
         pts = [(rail(1, z).x + 1.95 + 0.05 * i, y + 0.15 * (z + 41), z) for z in (-47.2, -41.5, -35.6)]
@@ -480,8 +489,8 @@ def build_plates(m):
         way = [(33, 0.2), (31.2, 0.75), (33.5, 1.4), (40, 1.35), (47, 1.3), (53, 1.35), (59.5, 1.35)], [(120.5, 1.35), (127, 1.35), (133.5, 1.3), (140, 1.35), (146.5, 1.3), (153, 1.35), (159, 1.4), (161.2, 0.75), (159.5, 0.2)]
         across = [V(over(z, a, 0.85)) for a in (68, 79, 90, 101, 112)]
         add(cord(f"roof_rope{i}", [tuple(p + V((0, 0, 0.35 * noisy(k / 2, i)))) for k, p in enumerate([plank(z, *q) for q in way[0]] + across + [plank(z, *q) for q in way[1]])], m["cord"], 0.24, 5))
-    # The fishers' shields on the breastworks.
+    # A second layer on the breastworks, where the riders of the bay sit.
     for side, z in ((1, 16.2), (1, 24.2), (-1, 16.8), (-1, 24.8)):
         at, out = on_rail(side, z, 0.4, 1.45)
-        round_shield(m, add, rng, f"shield{side}{z}", at, out, 2.75, 40 * noisy(z, side), "plank" if z < 20 else "sole", 4)
+        panel(m, add, rng, f"panel{side}{z}", at, out, 3.1, 2.3, 3 * noisy(z, side), "plank" if z < 20 else "sole", 4)
     return parts

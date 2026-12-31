@@ -259,14 +259,12 @@ def scrap(m):
                        [[(-7.3, y, z) for y, z in bent], [(-10.6, y + 0.12, z) for y, z in bent], [(-11.9, y - 0.2, z) for y, z in bent]], m["plate"],
                        outward=(-9, -20, FRONT_Z)), m["iron"], 0.42, 0.1))
     guard_irons(add, m, 0.68, 1.05)
-    # The driver's side: the lid of another socket hung on the door, a shard over the outer end of the slit.
-    c = V(door_at(2.75, 2.5, 0.95))
-    add(revolve("shield", tuple(c), tuple(DOOR_OUT), [(0, 2.3), (0.3, 2.3), (0.45, 1.95), (0.85, 1.1), (1.0, 0.2)], m["bone"], 22))
-    add(revolve("shield_rim", tuple(c), tuple(DOOR_OUT), [(-0.08, 2.15), (-0.06, 2.62), (0.34, 2.62), (0.42, 2.2)], m["iron"], 22, 0.3))
-    for k in range(4):
-        a = math.radians(45 + 90 * k)
-        d = DOOR_BACK * math.cos(a) + Vector((0, 1, 0)) * math.sin(a)
-        add(block(f"shield_lug{k}", c + d * 2.7, (d, DOOR_OUT.cross(d), DOOR_OUT), (-0.5, -0.32, -0.42), (0.5, 0.32, 0.36), m["frame"], 0.06))
+    # The driver's side: a sheet bolted to the door, a shard over the outer end of the slit.
+    ends = ((0.35, 0.6), (0.2, 1.0), (0.2, 1.0), (0.2, 1.0), (0.45, 0.8))
+    rows = [[door_at(0.35 + 4.75 * (a + (1 - a - b) * i / 6), 0.5 + 4.1 * j / 4 + 0.05 * i, 1.12 + 0.22 * math.sin(math.pi * i / 6) + rng.uniform(-0.05, 0.05)) for i in range(7)]
+            for j, (a, b) in enumerate((q[0] * 0.3, (1 - q[1]) * 0.3) for q in ends)]
+    add(two_faced(grid("door_sheet", rows, m["grey"], outward=door_at(2.7, 2.5, -20)), m["iron"], 0.34, 0.08))
+    add(bolts("door_bolts", [(tuple(V(rows[j][i]) + DOOR_OUT * 0.02), tuple(DOOR_OUT)) for j, i in ((0, 1), (0, 5), (2, 0), (2, 6), (4, 1), (4, 5))], m["frame"], 0.26, 0.2))
     end = Raised(POD, 1.05)
     shard(add, "slit_end", end, [(8.3, 119, 0.0), (8.6, 137, 0.1), (10.4, 141, 0.2), (11.4, 132, 0.15), (11.2, 121, 0.2), (9.9, 116, 0.1)], 2, m)
     cramp(add, "slit_cramp", Raised(POD, lambda z, a: 1.0 if z > 8.4 else 0.92), (7.9, 128), (10.2, 128), m, 0.4)

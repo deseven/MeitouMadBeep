@@ -1,9 +1,9 @@
 """Builds the Bard in Blender (headless) from the armourers' standard parts (lacedkit, bard_parts): a car to be armoured like a war beast. All of it
 hangs on two forged rails as thick as a thigh, from the tail to over the front wheels, and on the thinner bar bent from one to the other round the
 front. Stripped, as it comes, there is hide laced to them where the beast's skin would be: over the breast, along the footwell and the bed; two riders in
-the open, the engine at their backs under a ribbed shell, then a low bed. Scrap plates hang a first row on the rails' hooks, slats and shields with gaps
+the open, the engine at their backs under a ribbed shell, then a low bed. Scrap plates hang a first row on the rails' hooks, slats and boards with gaps
 between. The barding (the armor plates) covers it all: a breast of three broad boards from rail to rail, a skirt of slats whose hem rises over each
-wheel, and round the riders two shields at their shoulders and a screen on the dash.
+wheel, and round the riders two guards at their shoulders and a screen on the dash.
 
     KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python art/build_bard.py -- <textures dir> <out dir> [--picture <png>] [--icons <dir>]
 
@@ -24,7 +24,7 @@ import bpy
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from blendkit import PICTURE, picture, reset, suspension_frame  # noqa: E402
 import lacedkit as wk  # noqa: E402
-from bard_parts import (bedroll, between, boards, buckler, bundle, cap, clamp, cushion, disc, eye, forged, hang, laced, leaves, ribbon, rnd,  # noqa: E402
+from bard_parts import (bedroll, between, boards, bundle, cap, clamp, cushion, disc, eye, forged, hang, laced, leaves, ribbon, rnd,  # noqa: E402
                         roll, sheet, slab, stretched, surface, tarp)
 from lacedkit import (UP, Frame, Shape, V, beam, crate, deck, drum, finish, lamp, materials, node, pipe, seat, seed, stack, wheel,  # noqa: E402
                       write_tiled_materials, T, _arch, _facing, _over, _rows, _turned)
@@ -33,7 +33,7 @@ SIDES = (-1, 1)
 FRONT_Z, REAR_Z, HUB = 16.0, -13.25, -3.0                      # Bard.cs: the wheels at rest, at x +-9.5 and +-8.9, radius 3.9 (their tyres 4.02)
 LIFT = 1.0                                                     # Bard.cs: how much lower the off-road springs hold them (the lifted ones 0.8 more, on the same axles)
 SEATS, SEAT_Y, SEAT_Z = (-3.6, 3.6), -3.2, 11.0                # Bard.cs: the seats' points, the driver at -x
-LAMP = (-4.3, -1.65, 23.5)                                     # Bard.cs: its lens
+LAMP = (4.3, -1.65, 23.5)                                      # Bard.cs: the left lens; the right one at -x
 ENGINE = (0.0, -3.0, 2.9)                                      # Bard.cs: the bay's mount, the middle of an engine's foot
 JOINT, FLANGE = (4.9, -0.9, -2.6), 0.55                        # the corner where each engine's own pipe ends, turned up; its flange that much over it
 FUEL = (7.5, -1.75, -5.25)                                     # Bard.cs: the middle of the drum
@@ -152,7 +152,7 @@ def crew(m):
 
 
 def breast(m):
-    """The bare breast: a hide laced under the bar round the front and drawn down to the frame's foremost one, the lamp under it."""
+    """The bare breast: a hide laced under the bar round the front and drawn down to the frame's foremost one, the lamps under it."""
     n = 14
     us = [-1 + 2 * k / n for k in range(n + 1)]
     foot = lambda x: (x, -1.35, 21.9 - 0.9 * abs(x / 5.9) ** 3)  # noqa: E731
@@ -160,8 +160,11 @@ def breast(m):
     for x in STRAPS:          # it hangs in them
         a, b = V(nose(x, -0.4, 0.5)), V(foot(x)) + V((0, 0.1, 0.12))
         p += ribbon(f"breaststrap{x}", m, [a.lerp(b, t) + V((0, 0, 0.62 * math.sin(math.pi * t ** 0.8))) for t in (0, 0.2, 0.45, 0.75, 1)], (0, 0.05, 1), side=(1, 0, 0), width=1.5)
-    p += lamp("lamp", m, LAMP, (0, -0.05, 1), size=2.6, foot=0)
-    p += node("lampplate", m, (LAMP[0], LAMP[1], 21.65), 1.3, (0, 0, 1), wedge=False)
+    start = wk._rng.getstate()
+    for s in (-1, 1):         # a pair, worn alike
+        wk._rng.setstate(start)
+        p += lamp(f"lamp{s}", m, (s * LAMP[0], LAMP[1], LAMP[2]), (0, -0.05, 1), size=2.6, foot=0)
+        p += node(f"lampplate{s}", m, (s * LAMP[0], LAMP[1], 21.65), 1.3, (0, 0, 1), wedge=False)
     return p
 
 
@@ -357,8 +360,8 @@ def awd_shaft(m):
 # --- a first row on the hooks ---------------------------------------------------------------------------------------------------------------
 
 def scrap(m):
-    """Scrap plates: what was at hand, hung over the rails by straps: a few slats laced together here and there, a round shield a side, a pair of boards at
-    the breast and one lashed upright at the driver's shoulder; gaps between them all."""
+    """Scrap plates: what was at hand, hung over the rails by straps: a few slats laced together here and there, some boards laced one under the other on
+    either side and at the breast, and a pair lashed upright at the driver's shoulder; gaps between them all."""
     p = []
 
     def loop(name, s, z, foot=0.4):          # over the rail, from what hangs to its inner side
@@ -371,10 +374,17 @@ def scrap(m):
         p += hang(f"scrap{i}", m, [(s * 9.2, rail_y(z) + 0.45, z + w), (s * 9.2, rail_y(z) + 0.45, z - w)], [lean] * 2, [length * rnd(0.97, 1.03), length], s, mats=mats, ties=1)
         for e in ((-0.62, 0.62) if n > 2 else (0,)):
             p += loop(f"scraploop{i}{e}", s, z + e * w)
-    for i, (s, z, y, r, face) in enumerate(((1, -8.0, 2.5, 2.45, "hide"), (-1, 3.7, 1.9, 2.7, "wood"))):
-        out = V((s, 0.16, 0)).normalized()
-        p += buckler(f"shield{i}", m, (s * 9.75, y, z), out, r, face) + loop(f"shieldloop{i}", s, z, -0.7)
-    # at the breast, on two of the bar's hooks, clear of the lamp
+    for i, (s, z, half, n, mats) in enumerate(((1, -7.7, 2.25, 2, {0: "other"}), (-1, 3.7, 2.7, 3, {1: "other"}))):
+        y, side = rail_y(z) + 0.35, V((s, 0.1, 0)).normalized()
+        lines = [[V((s * (9.5 + 0.13 * j), y - 1.55 * j + 0.09 * (i - 0.5) * k, z + half * (1 - k / 2))) for k in range(5)] for j in range(n + 1)]
+        q, outs = boards(f"scrapboards{i}", m, lines, lambda p: V((0, p.y, p.z)), thick=0.6, lift=0.36, mats=mats)
+        on = surface(q)
+        p += q + laced(f"boardlace{i}", m, on, [(lines[j][k] - UP * 0.5, V((0, 0, 1)), -UP, outs[j][k]) for j in range(1, n) for k in (1, 3)], 0.95)
+        for e in (-0.62, 0.62):
+            at, over = V((s * 9.6, y - 0.25, z + e * half)), rail_y(z + e * half)
+            p += ribbon(f"boardloop{i}{e}", m, [on(at - UP * 0.75, side), on(at, side), (s * 9.35, over + 1.2, at.z), (s * 8.55, over + 1.5, at.z), (s * 7.1, over + 1.5, at.z), (s * 6.42, over + 0.7, at.z), (s * 6.36, over - 0.4, at.z)],
+                        [side, side, (s * 0.7, 0.7, 0), (s * 0.2, 1, 0), (-s * 0.2, 1, 0), (-s, 0.4, 0), (-s, 0, 0)], side=(0, 0, 1), width=1.1, thick=0.16, stitch=False, rivets="first")
+    # at the breast, on two of the bar's hooks, clear of the lamps
     back = lambda x: 0.022 * x * x  # noqa: E731
     xs = [-1.7 + 7.0 * k / 5 for k in range(6)]
     q, _ = boards("scrapbreast", m, [[(x, y + 0.05 * x, z - back(x)) for x in xs] for y, z in ((3.3, 23.35), (1.75, 23.5), (0.2, 23.75))], lambda p: V((p.x * 0.3, p.y - 0.8, 14)), lift=0.42, mats={1: "other"})
@@ -443,8 +453,8 @@ def skirts(m):
     return p + hang("tail", m, [(6.7, -0.3, -23.0), (-6.7, -0.3, -23.0)], [8, 8], [4.4, 4.4])
 
 
-def shields(m):
-    """At each rider's shoulder a shield of three boards, lined with hide, that falls from the shell's height towards the front. It stands on a rod along
+def guards(m):
+    """At each rider's shoulder a guard of three boards, lined with hide, that falls from the shell's height towards the front. It stands on a rod along
     the rail, on which it folds down over the skirt to let the rider in, and is held up by a strap to the shell."""
     p, n = [], 6
     for s in SIDES:
@@ -457,14 +467,14 @@ def shields(m):
                 foot, top = rail_y(z) + 1.55, 9.5 - 2.2 * ((z - 7.4) / 7.0) ** 1.7
                 line.append(V((s * (x - turn * (z - 10.6) ** 2), top + (foot - top) * j / 3, z)))
             lines.append(line)
-        q, outs = boards(f"shield{s}", m, lines, lambda p: V((0, p.y, p.z)), thick=0.65, lift=0.36, lining="skin")
+        q, outs = boards(f"guard{s}", m, lines, lambda p: V((0, p.y, p.z)), thick=0.65, lift=0.36, lining="skin")
         on, spots = surface(q), []
         p += q + roll(f"rim{s}", m, [a + o * 0.12 + UP * 0.05 for a, o in zip(lines[0], outs[0])], 0.27)
         for i in (1, 2):
             for k in (2, 5):          # clear of the strap at its back
                 down = (lines[i + 1][k] - lines[i][k]).normalized()
                 spots.append((lines[i][k] + down * 0.5, V((0, 0, 1)), down, outs[i][k]))
-        p += laced(f"shieldlace{s}", m, on, spots, 0.95)
+        p += laced(f"guardlace{s}", m, on, spots, 0.95)
         p += forged(f"rod{s}", m, [rod(7.5), rod(11.4), rod(15.4)], 0.6, mat="raw", ends=False)
         for k in (1, 5):          # its battens turn on the rod
             z = lines[3][k].z
@@ -474,7 +484,7 @@ def shields(m):
             p += slab(f"bracket{s}{z}", m, (s * 7.9, rail_y(z) + 0.9, z), rod(z), (0, 0, 0.42), (0, 0.16, 0), "iron")
         side, over, shell = V((s, 0.12, 0)).normalized(), V((s * 0.25, 1, 0)).normalized(), ON["shell"]
         way = [on(V((s * 8.5, 7.7, 8.1)), side), on(V((s * 8.5, 8.8, 8.1)), side), V((s * 7.7, 9.85, 8.1))] + [shell(V((s * x, 9.8, 8.0)), over) + over * 0.3 for x in (3.8, 2.6)]
-        p += ribbon(f"shieldstrap{s}", m, way, [side, side, (s * 0.7, 1, 0), over, over], side=(0, 0, 1), width=1.25, deep=0.12)
+        p += ribbon(f"guardstrap{s}", m, way, [side, side, (s * 0.7, 1, 0), over, over], side=(0, 0, 1), width=1.25, deep=0.12)
     return p
 
 
@@ -598,7 +608,7 @@ def main():
                       ("deck", (0.45, 0.43, 0.40)), ("wood", (0.57, 0.52, 0.45)), ("canvas", (0.46, 0.465, 0.46))):
         m[key]["tint"] = tint
     meshes = {"body": (rail, frame, tub, crew, breast, shell, bay, bed, flanks), "axles": (axles,), "axles_lifted": (partial(axles, lift=LIFT),), "awd": (awd,), "awd_shaft": (awd_shaft,),
-              **{f"pipes_{e}": (partial(exhaust, engine=e),) for e in OUTLETS}, "armour_scrap": (scrap,), "armour_plates": (breastplate, skirts, shields, screen),
+              **{f"pipes_{e}": (partial(exhaust, engine=e),) for e in OUTLETS}, "armour_scrap": (scrap,), "armour_plates": (breastplate, skirts, guards, screen),
               "seats": (benches,), "cargo": (racks,), "turret": (pedestal,)}
     used = []
     for name, builds in meshes.items():

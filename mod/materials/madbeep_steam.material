@@ -1,0 +1,101 @@
+material madbeep_steam_Frame
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture greywall02.dds
+            }
+            texture_unit normal
+            {
+                texture wallbasic01_n_HI.dds
+            }
+        }
+    }
+}
+
+material madbeep_steam_Iron
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture BoneLoop_DIF_WHITE_HI.dds
+            }
+        }
+    }
+}
+
+material madbeep_steam_Raw
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture BoneLoop_DIF_WHITE_HI.dds
+            }
+        }
+    }
+}
+
+material madbeep_steam_Accent
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Scratch_C_13.dds
+            }
+            texture_unit normal
+            {
+                texture Scratch_C_13_n.dds
+            }
+        }
+    }
+}
+
+material madbeep_steam_Stave
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture OldTimber_DIF.dds
+            }
+            texture_unit normal
+            {
+                texture OldTimber_NML.dds
+            }
+        }
+    }
+}
+
+material madbeep_steam_Flange
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture BoneLoop_DIF_WHITE_HI.dds
+            }
+        }
+    }
+}

@@ -9,9 +9,8 @@ public sealed partial class MadBeepMod
     /// The Blade: a long low drop with thin walls, nose down, that the Ancients poured in one piece, 4.5 m long; small wheels of 0.32 m radius
     /// far out on slim axles, the hind ones driven (or all four), the front ones steering, 3.1 m apart. In its back are a hollow for two riders,
     /// a bay with the old winding round today's engine, and a ring whose deck of boards takes a small bay's kit; between riders and engine lies a
-    /// thick round arm with a tall blade standing on each end, one of them broken; a 5 by 5 inventory of its own (art/build_blade.py makes its
-    /// meshes). It hits the characters it runs into. The lightest carrier: a 590 kg chassis that needs an engine, springs and tyres
-    /// (<see cref="BladeSlots"/>).
+    /// thick round arm; a 5 by 5 inventory of its own (art/build_blade.py makes its meshes). It hits the characters it runs into. The lightest
+    /// carrier: a 590 kg chassis that needs an engine, springs and tyres (<see cref="BladeSlots"/>).
     /// </summary>
     static VehicleDefinition Blade(string id, string name) => new(id)
     {
@@ -23,11 +22,11 @@ public sealed partial class MadBeepMod
         // The riders over the middle, the engine behind it, both low in the casting.
         CentreOfMass = new Vector3(0, -2.6f, 0.5f),
         Power = VehiclePower.Engine(0),
-        // Low and light, but open, and the blades stand in the wind: the stock V6 makes 105 km/h, only the tuned engines its gearbox's 130.
+        // Low and light, but open, and the arm lies across the wind: the stock V6 makes 105 km/h, only the tuned engines its gearbox's 130.
         Drag = 0.26f,
         Resistance = 0.10f,
         Impacts = Impacts,
-        // The arm; the blades have none, they would catch on everything.
+        // The arm.
         Boxes = [new BodyBox(new Vector3(0, 6.2f, 2.6f), new Vector3(19.6f, 3, 3))],
         Parts = [new VehiclePart("madbeep_blade_body.mesh")],
         Wheels = BladeWheels(),
@@ -40,8 +39,8 @@ public sealed partial class MadBeepMod
             new SeatDefinition(new Vector3(3.05f, -5.6f, 4.8f)) { Clip = Poses.SitLow, Name = "Passenger", Side = 1, Secured = false },
         ],
         Inventory = new InventoryDefinition(5, 5) { Stacks = false },
-        // The one lamp, clamped to the arm beside the left blade (art/build_blade.py), as strong as two headlamps.
-        Lights = [new VehicleLight(new Vector3(8.95f, 9.35f, 4.4f), new Vector3(0, -0.10f, 1)) { Draw = 2 * LampDraw }],
+        // Clamped to the arm's ends (art/build_blade.py).
+        Lights = HeadLights(8.95f, 9.35f, 4.4f),
         // A car's twin horn (the framework's).
         Horn = new HornDefinition(),
         // Out through the right window of the engine's bay and back along the flank (art/build_blade.py).
@@ -100,8 +99,7 @@ public sealed partial class MadBeepMod
                         new SeatDefinition(new Vector3(3.1f, deck - 2.5f, -18.1f)) { Clip = Poses.SitLowTucked, Name = "Rear left", Side = 1, Secured = false },
                     ]),
                     (Components.BladeTrunk, [new("madbeep_blade_cargo.mesh")], null),
-                    // On its column behind the radiator, where even the longest barrel turns 6 short of the blades. The mod's guns have them in
-                    // their line of fire, 30 degrees to either side of straight ahead; the game's tall turrets shoot over them.
+                    // On its column behind the radiator, where even the longest barrel turns short of the arm.
                     (Components.BladeTurret, [new("madbeep_blade_turret.mesh")],
                         [Gunner("Gunner", new Vector3(0, deck + 8.3f, -18), deck, 0, s => s with { Secured = false })])),
             },

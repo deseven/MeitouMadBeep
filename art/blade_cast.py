@@ -1,4 +1,4 @@
-"""The Blade's castings: the long drop with its thin walls (its field, its openings, its chips) and the two blades, skinned and aged with relickit's
+"""The Blade's casting: the long drop with its thin walls (its field, its openings, its chips) and the caps of its arm, skinned and aged with relickit's
 tools. The game's space, as in build_blade.py; what the code shares is there.
 
 A field gives how far points (an array, one a row) are from a skin, negative inside. Drop is the whole of it; its skin(P) is the
@@ -220,53 +220,18 @@ def wk_capsule(P, a, b, r0, r1):
     return np.sqrt(((P - a - t[:, None] * d) ** 2).sum(1)) - (r0 + (r1 - r0) * t)
 
 
-# --- the blades --------------------------------------------------------------------------------------------------------------------------------
-RAKE, BLADE_X = 0.27, 10.35                                                     # how far they lean back for each unit up; their middle
-"""Their outlines in rows from the foot up, round the arm's middle before they lean: up, the cutting edge, the back, whether the front is ground."""
-FOOT = [(-8.7, 1.5, -1.5, 1), (-8.4, 1.8, -1.9, 1), (-6.8, 2.75, -1.95, 1), (-6.3, 3.0, -1.95, 1), (-6.25, 3.0, 0.2, 1), (-5.1, 3.0, 0.2, 1)]
-FINGER = [(-5.05, 3.0, -2.85, 1), (-3.75, 3.0, -2.9, 1)]
-MIDDLE = [(-3.7, 3.0, -0.1, 1), (-2.6, 3.0, -0.1, 1), (-2.55, 3.0, -2.9, 1), (-1.9, 3.0, -2.9, 1), (-1.65, 2.62, -2.9, 1), (-1.2, 3.0, -2.88, 1), (0.6, 3.0, -2.84, 1), (2.7, 3.0, -2.78, 1)]
-WHOLE = FOOT + FINGER + MIDDLE + [(4.4, 3.0, -2.55, 1), (4.45, 3.0, -1.85, 1), (6.3, 3.0, -1.45, 1), (6.55, 2.6, -1.4, 1), (7.0, 3.0, -1.3, 1), (8.8, 3.0, -0.9, 1), (9.4, 3.0, 0.1, 1), (9.7, 3.0, 0.3, 1),
-                                 (9.95, 2.98, 1.05, 1), (10.8, 2.96, 1.5, 1), (11.8, 2.93, 2.2, 1), (12.5, 2.9, 2.62, 1)]
-STUMP = FOOT + [(-5.05, 3.0, -0.9, 1), (-4.6, 3.0, -1.5, 1), (-3.75, 3.0, -1.1, 1)] + MIDDLE + [(3.1, 2.3, -2.76, 0), (3.8, 1.75, -2.74, 0), (4.0, 1.2, -2.73, 0), (4.7, 0.5, -2.7, 0), (4.9, -0.35, -2.7, 0),
-                                                                                              (5.8, -0.9, -2.66, 0), (6.3, -1.75, -2.6, 0), (6.9, -2.2, -2.5, 0)]
+# --- the arm's ends ----------------------------------------------------------------------------------------------------------------------------
 
-
-def blade(name, m, s, rows, seed):
-    """One of them, on the side s (1 left): a plate as thick as a hand, flat, with a wide ground to the edge in front, bare and nicked, and its other corners taken off."""
-    x, small, rng = wk.Mould(name), wk._waves(seed, 3.0), np.random.default_rng(seed)
-    rings, tones, nick = [], [], 0.0
-    for i, (v, front, back, ground) in enumerate(close(rows, 0.75)):
-        wide, t = front - back, 0.50 * (1 - 0.35 * float(ramp(v, 2, 12)))
-        b, c = min(1.9 if ground else 0.12, 0.62 * wide), min(0.28, 0.2 * wide)
-        nick = rng.choice((0.0, 0.0, 0.10, 0.22)) if ground and nick == 0 else 0.0
-        e = nick + min(rng.uniform(0.18, 0.85) if ground else 0.1, 0.45 * b)
-        flat = lambda u: 0.03 + (t - 0.03) * u / b if ground else t * (0.75 + 0.25 * u / b)          # half its thickness, u behind the edge
-        half = [(front - nick, flat(nick)), (front - e, flat(e)), (front - b, t), (back + c, t), (back, t - min(0.24, c))]
-        rings.append([V((s * (BLADE_X + 0.045 * v + k * w), ARM_Y + v, ARM_Z + u - RAKE * v)) for u, w, k in [(u, w, 1) for u, w in half] + [(u, w, -1) for u, w in half[::-1]]])
-        tones.append((0.86 + 0.16 * float(small(np.array([(0.0, v * 1.0, back)]))[0]) + 0.10 * float(ramp(v, -8, 10))) * (1.0 if ground else 0.8))
-    x.soft = False
-    x.loft(rings, m["blade"], tones=tones, side=[1.16, 0.70, 0.50, 0.85, 0.48, 0.85, 0.50, 0.70, 1.16, 0.60], caps_tone=(0.48, 0.48), wrap=False)
-    at = V((s * BLADE_X, ARM_Y, ARM_Z))
-    x.turned(at, (s, 0, 0), [(-0.95, 1.5), (-0.95, 2.1), (-0.80, 2.3), (-0.44, 2.35)], m["blade"], 20, (True, False), tones=[0.3, 0.55, 0.62, 0.4], wrap=False)
-    x.turned(at, (s, 0, 0), [(0.42, 2.38), (0.74, 2.32), (0.86, 2.18), (0.86, 1.60), (1.24, 1.52), (1.36, 1.38), (1.36, 0.92), (1.10, 0.84), (1.10, 0.52), (0.35, 0.50)], m["blade"], 20, (False, True),
-             tones=[0.32, 0.52, 0.75, 0.32, 0.52, 0.8, 0.65, 0.3, 0.3, 0.12], wrap=False)
-    x.soft = True
+def cap(name, m, s):
+    """What closes the arm on the side s (1 left): a turned boss with a hole in its middle."""
+    x, small = wk.Mould(name), wk._waves(51 if s > 0 else 61, 3.0)
+    profile = [(0, 1.5), (0, 2.1), (0.15, 2.3), (0.55, 2.38), (0.87, 2.32), (0.99, 2.18), (0.99, 1.60), (1.37, 1.52), (1.49, 1.38), (1.49, 0.92), (1.23, 0.84), (1.23, 0.52), (0.48, 0.50)]
+    x.turned(V((s * 9.4, ARM_Y, ARM_Z)), (s, 0, 0), profile, m["cast"], 20, (True, True), tones=[0.3, 0.55, 0.7, 0.8, 0.8, 0.85, 0.4, 0.6, 0.9, 0.75, 0.35, 0.35, 0.12], wrap=False)
 
     def rust(P, N, names):
-        round_ = np.hypot(P[:, 1] - ARM_Y, P[:, 2] - ARM_Z)
-        k = np.clip(np.maximum(ramp(P[:, 1], ARM_Y - 4.0, ARM_Y - 8.5), ramp(round_, 4.4, 2.3)) * (0.7 + 0.5 * small(P)), 0, 1)[:, None]
+        k = np.clip(ramp(np.hypot(P[:, 1] - ARM_Y, P[:, 2] - ARM_Z), 4.4, 2.3) * (0.7 + 0.5 * small(P)), 0, 1)[:, None]
         return 1 + (np.array((1.0, 0.81, 0.66)) - 1) * k
     return shaded(x.done(), rust)
-
-
-def close(rows, step):
-    """The rows of an outline with more between them where they are further apart than step."""
-    out = [rows[0]]
-    for a, b in zip(rows, rows[1:]):
-        n = max(1, round((b[0] - a[0]) / step))
-        out += [tuple(p + (q - p) * j / n for p, q in zip(a[:3], b[:3])) + (b[3] if j == n else min(a[3], b[3]),) for j in range(1, n + 1)]
-    return out
 
 
 # --- skinning and ageing -----------------------------------------------------------------------------------------------------------------------

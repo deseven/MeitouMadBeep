@@ -32,7 +32,7 @@ material madbeep_nodder_rig_Raw
     }
 }
 
-material madbeep_nodder_rig_Iron
+material madbeep_nodder_rig_Lead
 {
     technique
     {
@@ -42,25 +42,6 @@ material madbeep_nodder_rig_Iron
             texture_unit diffuse
             {
                 texture BoneLoop_DIF_WHITE_HI.dds
-            }
-        }
-    }
-}
-
-material madbeep_nodder_rig_Tank
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture greywall02.dds
-            }
-            texture_unit normal
-            {
-                texture Scratch_C_13_n.dds
             }
         }
     }
@@ -81,26 +62,7 @@ material madbeep_nodder_rig_Flange
     }
 }
 
-material madbeep_nodder_rig_Accent
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture Scratch_C_13.dds
-            }
-            texture_unit normal
-            {
-                texture Scratch_C_13_n.dds
-            }
-        }
-    }
-}
-
-material madbeep_nodder_rig_Lead
+material madbeep_nodder_rig_Iron
 {
     technique
     {
@@ -110,6 +72,70 @@ material madbeep_nodder_rig_Lead
             texture_unit diffuse
             {
                 texture BoneLoop_DIF_WHITE_HI.dds
+            }
+        }
+    }
+}
+
+material madbeep_nodder_rig_Lamp
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture HarpoonLight_DIF.dds
+            }
+        }
+    }
+}
+
+material madbeep_nodder_rig_Plate
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Scratch_C_82.dds
+            }
+        }
+    }
+}
+
+material madbeep_nodder_rig_Deck
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture BoneLoop_DIF_WHITE_HI.dds
+            }
+        }
+    }
+}
+
+material madbeep_nodder_rig_Rope
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_rope_g04.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_rope_g04_n.png
             }
         }
     }
@@ -153,7 +179,7 @@ material madbeep_nodder_rig_Leather
     }
 }
 
-material madbeep_nodder_rig_Deck
+material madbeep_nodder_rig_Wood
 {
     technique
     {
@@ -162,13 +188,17 @@ material madbeep_nodder_rig_Deck
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture BoneLoop_DIF_WHITE_HI.dds
+                texture OldTimber_DIF.dds
+            }
+            texture_unit normal
+            {
+                texture OldTimber_NML.dds
             }
         }
     }
 }
 
-material madbeep_nodder_rig_Lamp
+material madbeep_nodder_rig_Accent
 {
     technique
     {
@@ -177,13 +207,17 @@ material madbeep_nodder_rig_Lamp
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture HarpoonLight_DIF.dds
+                texture Scratch_C_13.dds
+            }
+            texture_unit normal
+            {
+                texture Scratch_C_13_n.dds
             }
         }
     }
 }
 
-material madbeep_nodder_rig_Burnt
+material madbeep_nodder_rig_Tank
 {
     technique
     {
@@ -192,7 +226,11 @@ material madbeep_nodder_rig_Burnt
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture BoneLoop_DIF_WHITE_HI.dds
+                texture greywall02.dds
+            }
+            texture_unit normal
+            {
+                texture Scratch_C_13_n.dds
             }
         }
     }
@@ -217,6 +255,55 @@ material madbeep_nodder_rig_Hole
     }
 }
 
+material madbeep_nodder_rig_Oil
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture wall02.dds
+            }
+            texture_unit normal
+            {
+                texture wall02_n.dds
+            }
+        }
+    }
+}
+
+material madbeep_nodder_rig_Glass
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_steel_g24.png
+            }
+        }
+    }
+}
+
+material madbeep_nodder_rig_Burnt
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture BoneLoop_DIF_WHITE_HI.dds
+            }
+        }
+    }
+}
+
 material madbeep_nodder_rig_Canvas
 {
     technique
@@ -231,101 +318,6 @@ material madbeep_nodder_rig_Canvas
             texture_unit normal
             {
                 texture Tiling_Cloth_normal.dds
-            }
-        }
-    }
-}
-
-material madbeep_nodder_rig_Rope
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture madbeep_rope_g04.png
-            }
-            texture_unit normal
-            {
-                texture madbeep_rope_g04_n.png
-            }
-        }
-    }
-}
-
-material madbeep_nodder_rig_Beam
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture greywall02.dds
-            }
-            texture_unit normal
-            {
-                texture wallbasic01_n_HI.dds
-            }
-        }
-    }
-}
-
-material madbeep_nodder_rig_Bone
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture greywall02.dds
-            }
-            texture_unit normal
-            {
-                texture Scratch_C_13_n.dds
-            }
-        }
-    }
-}
-
-material madbeep_nodder_rig_Cable
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture madbeep_rope_g08.png
-            }
-            texture_unit normal
-            {
-                texture madbeep_rope_g08_n.png
-            }
-        }
-    }
-}
-
-material madbeep_nodder_rig_Wood
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture OldTimber_DIF.dds
-            }
-            texture_unit normal
-            {
-                texture OldTimber_NML.dds
             }
         }
     }
@@ -364,21 +356,6 @@ material madbeep_nodder_rig_Sheet
             texture_unit normal
             {
                 texture basicGate_n.dds
-            }
-        }
-    }
-}
-
-material madbeep_nodder_rig_Plate
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture Scratch_C_82.dds
             }
         }
     }

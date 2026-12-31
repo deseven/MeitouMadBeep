@@ -332,25 +332,6 @@ material madbeep_bard_Canvas
     }
 }
 
-material madbeep_bard_Wood
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture OldTimber_DIF.dds
-            }
-            texture_unit normal
-            {
-                texture OldTimber_NML.dds
-            }
-        }
-    }
-}
-
 material madbeep_bard_Rope
 {
     technique

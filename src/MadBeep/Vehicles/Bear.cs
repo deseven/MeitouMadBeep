@@ -49,8 +49,8 @@ public sealed partial class MadBeepMod
             new SeatDefinition(new Vector3(5.7f, -2.6f, 18.6f)) { Clip = Poses.Sit, Name = "Passenger", Side = 1 },
         ],
         Inventory = new InventoryDefinition(5, 5) { Stacks = false },
-        // The one lamp over the shield's left corner.
-        Lights = [new VehicleLight(new Vector3(8, 17.2f, 27.2f), new Vector3(0, -0.1f, 1)) { Draw = LampDraw }],
+        // Over the shield's corners.
+        Lights = HeadLights(8, 17.2f, 27.2f),
         // Lower and rougher than the Mule's: one flat blast.
         Horn = new HornDefinition { Pitch = 150, Interval = 1.19f, Harmonics = 16, VolumeDb = 4, Reach = 2500 },
         // The funnel's mouth over the engine room, bent back.

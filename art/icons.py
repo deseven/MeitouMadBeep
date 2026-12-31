@@ -113,6 +113,7 @@ COMPONENT_ICONS = {
     "madbeep-bay-trunk": (8, 6, ["madbeep_rat_cargo.mesh"]),
     "madbeep-bay-goby-bench": (8, 6, ["madbeep_goby_seats.mesh"]),
     "madbeep-bay-goby-trunk": (8, 6, ["madbeep_goby_cargo.mesh"]),
+    "madbeep-bay-goby-turret": (8, 6, ["madbeep_goby_turret.mesh"]),
     "madbeep-bay-turret": (8, 6, ["madbeep_rat_gunmount.mesh"]),
     "madbeep-bay-benches": (10, 8, ["madbeep_puma_seats.mesh"]),
     "madbeep-bay-racks": (10, 8, ["madbeep_puma_cargo.mesh"]),
@@ -187,6 +188,7 @@ COMPONENT_ICONS = {
     "madbeep-body-loris-benches": (12, 20, ["madbeep_loris_seats.mesh"]),
     "madbeep-body-loris-guns": (12, 20, ["madbeep_loris_turrets.mesh"]),
     "madbeep-body-loris-tanker": (12, 20, ["madbeep_loris_tanker.mesh"]),
+    "madbeep-bay-loris-frontgun": (8, 6, ["madbeep_loris_frontgun.mesh"]),
     "madbeep-body-ox-cover": (12, 20, ["madbeep_ox_cargo.mesh"]),
     "madbeep-body-ox-benches": (12, 20, ["madbeep_ox_seats.mesh"]),
     "madbeep-body-ox-guns": (12, 20, ["madbeep_ox_turrets.mesh"]),
@@ -226,8 +228,9 @@ COMPONENT_VIEWS.update({f"madbeep-thrusters{s}": ((150, 22, 0),) for s in ("", "
 # The Firefly's rotor from hardly over its plane, its footprint being so flat; its gunner's place and its load from outside and ahead.
 COMPONENT_VIEWS.update({f"madbeep-rotor-broad-{t}": ((18, 8, 0),) for t in ("scrap", "long")})
 COMPONENT_VIEWS.update({"madbeep-pylon-gun": ((142, 36, 0),), "madbeep-hold-cargo": ((125, 34, 0),)})
-# What the Knot's bay takes looks back.
-COMPONENT_VIEWS.update({f"madbeep-bay-knot-{t}": ((235, 28, 0),) for t in ("bench", "trunk", "turret")})
+# What the Knot's bay takes looks back; its gun's stand more from the side, so the seat shows beside a leg.
+COMPONENT_VIEWS.update({f"madbeep-bay-knot-{t}": ((235, 28, 0),) for t in ("bench", "trunk")})
+COMPONENT_VIEWS["madbeep-bay-knot-turret"] = ((200, 22, 0),)
 # The Pangolin's bodies from behind: the cabin's door, the deck's three posts.
 COMPONENT_VIEWS.update({"madbeep-body-pangolin-troops": ((250, 36, 0),), "madbeep-body-pangolin-guns": ((246, 42, 0),)})
 # The Blade's gun column from the side, so the stool stands beside it.
@@ -241,6 +244,8 @@ COMPONENT_VIEWS["madbeep-bay-strider-bench"] = ((30, 30, 0),)
 # The Crayfish's benches from a corner, so that both read.
 COMPONENT_VIEWS["madbeep-deck-crayfish-benches"] = ((40, 40, 0),)
 COMPONENT_VIEWS["madbeep-pylon-shrimp-gun"] = ((150, 26, 0),)
+# The Loris' gun plate from a front corner and well above, so that one looks into the gunner's well beside it.
+COMPONENT_VIEWS["madbeep-bay-loris-frontgun"] = ((55, 50, 0),)
 # The Fly's blades lie side by side for their icon (build_fly.py: no mesh of the mod) and are seen steeply from above, across their length.
 COMPONENT_VIEWS.update({f"madbeep-rotor-{t}": ((0, 62, 0),) for t in ("scrap", "long")})
 

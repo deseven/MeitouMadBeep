@@ -1079,6 +1079,32 @@ def hook(name, m, a, b, size=1.0, lines=4, spread=None, axis="+x", band=True):
 
 # --- people's places ------------------------------------------------------------------------------------------------------------------------
 
+def case(name, m, a, b, ra=1.2, rb=1.5, wide=0.8, mat=None):
+    """The closed sheet case of a chain between two shafts that lie across, from a (its end's radius ra) to b (rb): two halves on a seam, a collar on
+    each side of both ends."""
+    x, mat = Mould(name), mat or m["iron"]
+    a, b, X = V(a), V(b), V((1, 0, 0))
+    d = (b - a).normalized()
+    n = X.cross(d).normalized()
+    lean = math.asin((ra - rb) / (b - a).length)
+
+    def outline(w, g, steps=6):
+        ends = []
+        for c, r, way in ((a, ra + g, -1), (b, rb + g, 1)):                   # round each end from one of the two common tangents to the other
+            half = math.pi / 2 - way * lean
+            ends += [c + X * w + (d * way * math.cos(t) + n * way * math.sin(t)) * r for t in (-half + 2 * half * i / steps for i in range(steps + 1))]
+        return ends
+    w = wide / 2
+    x.loft([outline(t, g) for t, g in ((-w, -0.12), (-w + 0.1, 0), (-0.06, 0), (-0.06, 0.16), (0.06, 0.16), (0.06, 0), (w - 0.1, 0), (w, -0.12))], mat, tones=[1.15, 1.0, 0.85, 1.2, 1.2, 0.85, 1.0, 1.15])
+    spots = outline(0, -0.3, 2)
+    for s in (-1, 1):
+        for c, r in ((a, ra), (b, rb)):
+            x.turned(c + X * s * w, X * s, [(-0.05, r * 0.52), (0.07, r * 0.52), (0.1, r * 0.46)], m["raw"], 9, (False, True), tones=[0.7, 1.1, 1.3])
+        for p in spots + [(spots[2] + spots[3]) / 2, (spots[5] + spots[0]) / 2]:
+            x.rivet(p + X * s * w, X * s, m["raw"], 0.17, 1.3)
+    return [x.done()]
+
+
 def seat(name, m, at, floor=None, width=5.6, back=True, height=7.0, facing=(0, 0, 1), mat=None):
     """The driller's seat for the rider whose seat's point (the vehicle's file) is at: two bent pipes, a sheet between them, hide cushions strapped on, the
     cushion's top 4.5 over the point. floor: the height its feet stand on (default the seat's point; up to 3 over it, for the low poses)."""

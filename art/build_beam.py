@@ -4,7 +4,7 @@ by a band round its belly, in the saddle of either arm a cradle of two bearers f
 feet), in their raised ends a gear pot with a rotor on its cone. Each engine turns its own rotor through a flywheel and a short shaft, breathes through
 its own radiator in the front frame and blows out of one pipe behind; the two rotors turn against each other, so there is no tail rotor. Under the arms
 stand the lugs the gun pylons hang on. The pilots sit behind a cast visor in the dished plate bolted on the boiler's fore end, the bench behind the
-hinder pair of doors, the fuel in the stern; a boom of the same cut plate carries the one thick rudder.
+hinder pair of doors, the fuel in the stern; a boom of the same cut plate carries the rudder.
 
     KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python build_beam.py -- <textures dir> <out dir>
 
@@ -324,8 +324,8 @@ def boiler_end(m):
 # --- the tail -----------------------------------------------------------------------------------------------------------------------------------
 
 def tail(m):
-    """The tail: a boom of two cut plates from the hinder frame back over the stern, a third pot clasped in its end, and on it the one thick rudder: a slab of
-    riveted plate on a post, in two cast straps, as a sluice's gate hangs."""
+    """The tail: a boom of two cut plates from the hinder frame back over the stern, a third pot clasped in its end, and on it the rudder: a riveted plate on
+    a post, in two cast straps, as a sluice's gate hangs."""
     parts, x = [], Mould("boom")
     shape = smooth([(FRAMES[1] - 0.4, DIP - 0.2), (POST - 6.4, DIP - 0.8), (POST - 6.4, 11.4), (STERN - 6, 11.1), (FRAMES[1] - 0.4, 11.5)], [0.8, 0.8, 4], 2)
     holes = [(z, 13.25, 1.35) for z in (-20.5, -26.5, -32.5, -38.5)]
@@ -340,20 +340,20 @@ def tail(m):
     x.turned(c, "+y", [(7.8, 1.6), (8.3, 3.4), (9.4, 4.6), (15.8, 4.8), (15.8, 6.6), (17.0, 6.6), (17.3, 5.9), (18.4, 4.9), (19.0, 3.4)], m["iron"], 16, (True, True),
              tones=[0.8, 0.95, 1.05, 0.9, 1.0, 1.25, 1.15, 1.1, 1.1])
     f = Frame((0, 19.0, POST), "+x")       # u runs aft, v up
-    x.turned((0, 18.6, POST), "+y", [(0, 2.4), (18.6, 2.4), (18.6, 3.0), (19.8, 3.0), (20.3, 2.3)], m["iron"], 14, (False, True), tones=[1.1, 1.1, 1.2, 1.4, 1.35])
+    x.turned((0, 18.6, POST), "+y", [(0, 1.45), (18.6, 1.45), (18.6, 1.95), (19.6, 1.95), (20.0, 1.4)], m["iron"], 14, (False, True), tones=[1.1, 1.1, 1.2, 1.4, 1.35])
     slab = [(8.6 + a, 9.2 + b) for a, b in rrect(14.6, 16.4, 2.6, 2)]
     ring = lambda w, g: [f.p(8.6 + (a - 8.6) * (1 - g / 7.3), 9.2 + (b - 9.2) * (1 - g / 8.2), w) for a, b in slab]
-    x.loft([ring(-2.0, 1.0), ring(-1.2, 0.0), ring(1.2, 0.0), ring(2.0, 1.0)], m["paint"], tones=[1.0, 1.15, 1.15, 1.0], caps_tone=(1.0, 1.0))
+    x.loft([ring(-0.7, 0.6), ring(-0.35, 0.0), ring(0.35, 0.0), ring(0.7, 0.6)], m["paint"], tones=[1.0, 1.15, 1.15, 1.0], caps_tone=(1.0, 1.0))
     for v in (3.8, 14.4):
-        x.turned(f.p(0, v - 1.6, 0), "+y", [(0, 2.4), (0, 3.1), (0.25, 3.35), (2.95, 3.35), (3.2, 3.1), (3.2, 2.4)], m["iron"], 14, (False, False), tones=[0.8, 1.1, 1.3, 1.4, 1.45, 1.2])
+        x.turned(f.p(0, v - 1.6, 0), "+y", [(0, 1.45), (0, 2.0), (0.25, 2.25), (2.95, 2.25), (3.2, 2.0), (3.2, 1.45)], m["iron"], 14, (False, False), tones=[0.8, 1.1, 1.3, 1.4, 1.45, 1.2])
         for s in (-1, 1):
-            x.bar(f.p(0.6, v, s * 2.45), f.p(13.0, v, s * 2.2), 1.2, 3.0, m["iron"], (0, 1, 0), tones=[1.3, 1.35], w1=0.9, h1=1.7)
+            x.bar(f.p(0.6, v, s * 1.2), f.p(13.0, v, s * 0.9), 0.75, 3.0, m["iron"], (0, 1, 0), tones=[1.3, 1.35], w1=0.5, h1=1.7)
             for u in (4.6, 11.0):
-                x.bolt(f.p(u, v, s * 2.8), f.out * s, m["raw"], 0.62)
+                x.bolt(f.p(u, v, s * (1.5 - 0.03 * u)), f.out * s, m["raw"], 0.62)
     for s in (-1, 1):
         for k in range(5):
             for u, ph in ((3.6, 0.0), (4.5, 0.5)):
-                x.rivet(f.p(u, 6.6 + 5.4 * (k + ph) / 5, s * 2.0), f.out * s, m["paint"], 0.32, 1.3)
+                x.rivet(f.p(u, 6.6 + 5.4 * (k + ph) / 5, s * 0.7), f.out * s, m["paint"], 0.32, 1.3)
     parts.append(x.done())
     return parts
 
@@ -399,7 +399,7 @@ def places(m):
 
 # --- the rotors ---------------------------------------------------------------------------------------------------------------------------------
 
-def rotor(m, radius, chord=10.4):
+def rotor(m, radius, chord=11.6):
     """The left rotor about its hub, turning about +y: three broad riveted blades in the forks of a thick cast boss, one pointing ahead at rest."""
     x, parts = Mould("boss"), []
     x.turned((0, 0, 0), "+y", [(-2.2, 3.2), (-2.0, 4.8), (-1.4, 5.7), (1.4, 5.7), (2.3, 4.7), (2.6, 3.2), (3.9, 2.9), (4.5, 1.9)], m["iron"], 14, tones=[0.8, 0.95, 1.1, 1.15, 1.2, 1.0, 1.1, 1.1],

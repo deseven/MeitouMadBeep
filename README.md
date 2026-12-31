@@ -10,16 +10,16 @@ A code mod for [MeitouClient](https://github.com/VlcekM/MeitouClient) (an open r
 |---|---|---|
 | **Rat** | 2–4 | A buggy of planks and angle iron: light, open and cheap to run, with a bay for two more seats, a trunk or a turret. |
 | **Halo** | 2–4 | A buggy cut out of an ancient pod, on big rear wheels: a little heavier and tougher than the Rat. |
-| **Knot** | 2–4 | The oil drillers' buggy. A big fuel vessel behind the seats takes it over 1,000 kilometers. |
+| **Knot** | 2–4 | The oil drillers' buggy, with a big steam boiler behind its seats and fuel for over 1,000 kilometers. |
 | **Blade** | 2–4 | Two riders on an ancient casting with small wheels: the lightest car with a car's engine, quick and easily broken. |
 | **Puma** | 2–6 | The plain carrier: a closed cab and a bed for seats, cargo or a turret. |
 | **Deadhead** | 2–6 | A carrier whose cab is an ancient machine's head: heavier than the Puma, slower off the mark and much harder to break. |
-| **Nodder** | 2–6 | The oil drillers' carrier: open seats under a pump's beam that nods as the engine turns, on a frame that takes more than the Puma's. |
+| **Keg** | 2–6 | The oil drillers' carrier: open seats before an upright steam boiler, on a frame that takes more than the Puma's. |
 | **Bard** | 2–6 | A carrier made to be armored like a war beast: two riders in the open, until laced plates shut them in. |
 | **Biter** | 2–8 | A town gate on wheels: as heavy as a truck, with a bay for the biggest engines and room for two turrets. |
 | **Mule** | 3–13 | A medium truck: a hauler, a troop carrier, a gun truck or a fuel truck by what goes on its frame. |
 | **Brick** | 3–11 | A truck with a gatehouse for a cab: heavier, sturdier and slower than the Mule, and the only truck that takes heavy plating. |
-| **Loris** | 3–11 | The oil drillers' truck: a long frame, an open crew and all of the Mule's uses, the fuel truck too. |
+| **Loris** | 3–12 | A long truck with a steam boiler behind its cab and all of the Mule's uses, the fuel truck too. A turret fits on the deck ahead of the driver. |
 | **Ox** | 3–11 | A short truck that turns in little space, its cab sawn out of an ancient ring. |
 | **Hog** | 3–9 | An armored assault half-track for a troop cabin or a gun deck. On full tracks it turns on the spot. |
 | **Pangolin** | 3–9 | An assault carrier on four big wheels, under scales of beaten plate: tougher and heavier than the Hog. |
@@ -38,9 +38,9 @@ A code mod for [MeitouClient](https://github.com/VlcekM/MeitouClient) (an open r
 | Vehicle | Crew | Description |
 |---|---|---|
 | **Kayak** | 1 | Paddled by its rider: the cheapest way across water. |
-| **Goby** | 2–4 | A fast, light skiff with a bay for seats, cargo or a turret. |
+| **Goby** | 2–4 | A fast skiff of riveted iron with a bay for seats, cargo or a turret. |
 | **Shell** | 2–4 | Half a giant turtle's shell with an engine on poles: the fastest small boat, and an easy one to break. |
-| **Doc** | 2–6 | A dock on two old bodies: slower than the Goby, twice as tough, with room for four on its deck. |
+| **Doc** | 2–6 | A dock on two old bodies: slower than the Goby but tougher, with room for four on its deck. |
 | **Strider** | 2–4 | A nest on four floats: slow, but its net holds more than any other small boat, and a second net fits ahead of it. |
 | **Cod** | 3–7 | A 9 m sampan, the common workhorse: a ferry, a cargo boat or a gunboat by what its bow takes. |
 | **Heron** | 3–7 | The swamp fishers' boat, long and low under a roof of hides: lighter than the Cod and a little quicker. |
@@ -59,7 +59,7 @@ A code mod for [MeitouClient](https://github.com/VlcekM/MeitouClient) (an open r
 | **Well** | 1 | A wellhead that flies: slower and sturdier than the Fly, with a tank that takes it nearly four times as far. |
 | **Kite** | 1 | A helicopter of poles, cloth and rope: the lightest and the slowest, and a hard knock breaks it. |
 | **Firefly** | 5–7 | A transport helicopter for five between two ringed rotors. Door guns, a cargo bay and armor are there too, but all of it together needs a stronger engine. |
-| **Skull** | 5–7 | A transport in an old satellite's head: lighter and faster than the Firefly, and easier to bring down. |
+| **Skull** | 5–7 | A transport with a skull's face, riveted from scrap sheets: lighter and faster than the Firefly, and easier to bring down. |
 | **Derrick** | 5–7 | The plain transport, a drilling mast on its side: open seats and a frame that takes more than the Firefly's. |
 | **Shrimp** | 5–7 | The armored transport: heavier, slower and much tougher. |
 | **Beam** | 5–9 | Two heavy engines, two rotors and places for four turrets: the slowest of the transports and the hardest to bring down. |

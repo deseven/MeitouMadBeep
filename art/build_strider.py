@@ -6,7 +6,7 @@ load is slung from. Ahead of the nest is an empty floor of boughs, the place of 
     KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python build_strider.py -- <textures dir> <out dir> [--rough] [--count] [--picture <png>]
         [--icons <dir>]
 
-Made with the hives' kit (nestkit) and strider_rig (ropes, nets, load, shields). Writes madbeep_strider_body.mesh, the swinging leg's madbeep_strider_motor.mesh
+Made with the hives' kit (nestkit) and strider_rig (ropes, nets, load, screens). Writes madbeep_strider_body.mesh, the swinging leg's madbeep_strider_motor.mesh
 (its origin on its swivel, MOTOR), the kits of the floor ahead, madbeep_strider_seats.mesh (a bench) and madbeep_strider_cargo.mesh (a second net), the
 madbeep_strider_armour_scrap.mesh, all in the vehicle's space, and madbeep_strider_nest.material.
 
@@ -605,12 +605,12 @@ def flap(name, m, skin, a0, a1, drop, n=7):
 
 
 def scrap(m, skin):
-    """Scrap armour: a hide shield and a hurdle leaning over the rim ahead of the two, boards along the passenger's side and a raw hide over the driver's, a
-    shield, boards and wrappings tied to the legs, and a hurdle and a shield hung on the long poles beside the motor and its fuel."""
+    """Scrap armour: a framed hide and a hurdle leaning over the rim ahead of the two, boards along the passenger's side and a raw hide over the driver's, another
+    framed hide, boards and wrappings tied to the legs, and a hurdle and a third hide on the long poles beside the motor and its fuel."""
     parts = []
-    f = Frame((3.4, 16.1, 14.25), (0.16, 0.52, 0.84))      # its hoop clear of the shoulder of whoever sits on the bench's rear seat
-    parts += rig.targe("targe0", m, f.p, 6.1, 6.5, 0.9, mark="dip")
-    parts += pole("strut", m, f.p(-0.6, 1.0, -0.75), (2.7, 13.1, 12.6), 0.42, 0.34, 0.01, mat=m["bough"], sides=6, knots=False)
+    f = Frame((3.4, 16.1, 14.25), (0.16, 0.52, 0.84))      # its frame clear of the shoulder of whoever sits on the bench's rear seat
+    parts += rig.framed("hide0", m, f.p, 5.8, 5.6, 0.7, dip=0.36)
+    parts += pole("strut", m, f.p(-0.6, 2.8, -0.1), (2.7, 13.1, 12.6), 0.42, 0.34, 0.01, mat=m["bough"], sides=6, knots=False)
     g = Frame((-3.7, 13.2, 17.3), (-0.28, 0.32, 0.90))
     h = rig.bowed(g, 10.0)
     parts += rig.hurdle("hurdle0", m, h, 4.4, 4.9, 5, 0.14, over=(0.3, 0.9), under=(0.2, 0.5))
@@ -619,21 +619,21 @@ def scrap(m, skin):
         a = h(u, 1.6, 0.5)
         b, c = wk.on([skin], (a.x * 0.96, 12.6, a.z - 2.6), "+y").at, wk.on([skin], (a.x * 0.90, 12.2, a.z - 5.5), (0, 0.45, -1)).at
         cord(x, [h(u, 1.0, 0.55), a, h(u, 2.0, 0.1), b + V((0, 0.1, 0)), c + V((0, 0.1, -0.05))], 0.2, m["cord"], 4)
-    for v in (-0.5, 1.4):                                 # and from the shield's hoop to the left knee
-        p, q = f.p(3.05, v, 0.1), along(PATHS["fl"], THIGH["fl"] * (0.90 + 0.05 * v))
+    for v in (-0.5, 1.4):                                 # and from the hide's frame to the left knee
+        p, q = f.p(3.2, v, -0.3), along(PATHS["fl"], THIGH["fl"] * (0.90 + 0.05 * v))
         cord(x, slack(p, q - V((0.8, 0, 0)), 0.1, 3), 0.2, m["cord"], 4)
     q = along(PATHS["fl"], THIGH["fl"] * 0.92)
     rig.bind(x, m["cord"], q, way(PATHS["fl"], THIGH["fl"] * 0.9), [(q, way(PATHS["fl"], THIGH["fl"] * 0.9), thick("fl", 0.4) + 0.06)], 3, 0.3, 0.52, 12)
     s = Frame((7.35, 13.3, 4.9), (0.98, -0.21, 0.0))
     parts += rig.slabs("slabs0", m, s.p, [(1.75, 0.52, -4.4, 2.6), (0.62, 0.56, -4.0, 3.9), (-0.55, 0.55, -4.6, 3.2), (-1.7, 0.50, -4.2, 4.3)], (-0.2, 2.0))
     parts += flap("flap0", m, skin, 177, 204, 2.6)
-    # The legs ahead: a round shield on the left one, split boughs down the right one's shin.
+    # The legs ahead: a framed hide on the left one, split boughs down the right one's shin.
     k = V((9.0, 9.0, 20.6))
     e = Frame((10.60, 8.9, 20.9), (1, 0.06, 0.12))
-    parts += rig.targe("targe1", m, e.p, 5.0, 6.4, 0.5, 12, sticks=False, mark="")
+    parts += rig.framed("hide1", m, e.p, 4.7, 6.2, 0.5)
     for v in (-1.7, 1.6):
         p = along(PATHS["fl"], rig.nearest(PATHS["fl"], k + V((0, v, 0))))
-        rig.bind(x, m["cord"], p, "+y", [(p, (0, 1, 0), 1.16), (e.p(2.2, v, -0.3), (0, 1, 0), 0.2), (e.p(-2.2, v, -0.3), (0, 1, 0), 0.2)], 2, 0.24, 0.44, 16)
+        rig.bind(x, m["cord"], p, "+y", [(p, (0, 1, 0), 1.16), (e.p(2.35, v, -0.3), (0, 1, 0), 0.36), (e.p(-2.35, v, -0.3), (0, 1, 0), 0.36)], 2, 0.24, 0.44, 16)
     e = Frame((-9.35, 7.0, 20.75), (-0.60, 0.02, 0.80), (0.10, 1, 0))
     parts += rig.slabs("slabs1", m, e.p, [(-1.05, 0.50, -4.7, 3.6), (0.0, 0.55, -4.1, 4.7), (1.05, 0.48, -4.9, 3.0)], ())
     for v in (-2.7, 2.0):
@@ -657,7 +657,7 @@ def scrap(m, skin):
     e = Frame((8.35, 8.3, -17.8), (1, 0.10, 0))
     parts += rig.hurdle("hurdle1", m, e.p, 8.2, 5.8, 7, 0.10)
     e1 = Frame((-8.35, 8.2, -18.5), (-1, 0.12, 0))
-    parts += rig.targe("targe2", m, e1.p, 7.2, 6.4, 0.8, sticks=False)
+    parts += rig.framed("hide2", m, e1.p, 7.4, 5.4, 0.7)
     for side, f, us, r in ((1, e, (-2.4, 2.5), 0.72), (-1, e1, (-2.1, 2.3), 0.30)):
         path = smooth(SIDES[side], 4, 3.5)
         for u in us:
@@ -665,9 +665,8 @@ def scrap(m, skin):
             p = min((along(path, t / 100) for t in range(101)), key=lambda q: abs(q.z - z))
             if side > 0:                                  # round the hurdle and the pole
                 rig.bind(x, m["cord"], p, "+z", [(p, (0, 0, 1), 0.86), (f.p(u, p.y - f.at.y, 0), (0, 0, 1), r)], 3, 0.26, 0.48, 14)
-            else:                                         # from the shield's hoop over the pole
-                top = f.p(u, 3.2 * math.sqrt(1 - (u / 3.6) ** 2), 0.05)
-                rig.bind(x, m["cord"], p, "+z", [(p, (0, 0, 1), 0.86), (top, (0, 0, 1), 0.42)], 2, 0.24, 0.44, 14)
+            else:                                         # from the hide's upper bough over the pole
+                rig.bind(x, m["cord"], p, "+z", [(p, (0, 0, 1), 0.86), (f.p(u, 2.7, 0.30), (0, 0, 1), 0.33)], 2, 0.24, 0.44, 14)
     return parts + [x.done()]
 
 

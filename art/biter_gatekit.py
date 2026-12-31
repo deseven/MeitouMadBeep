@@ -245,12 +245,16 @@ def cross_mark(name, face, cx, cy, size, width, m, mat="yellow", lift=0.05):
 
 
 def chain(name, a, b, m, mat="steel", pitch=0.72, wire=0.1, width=0.3, sag=0.0):
-    """A chain between two game points, its links by turns flat and upright."""
+    """A chain between two game points."""
     a, b = V(a), V(b)
     n = max(2, round((b - a).length / pitch))
-    pts = [a.lerp(b, i / n) - Vector((0, sag * 4 * (i / n) * (1 - i / n), 0)) for i in range(n + 1)]
+    return links(name, [a.lerp(b, i / n) - Vector((0, sag * 4 * (i / n) * (1 - i / n), 0)) for i in range(n + 1)], m, mat, wire, width)
+
+
+def links(name, pts, m, mat, wire, width):
+    """A chain's links from each game point to the next, by turns flat and upright."""
     bm = bmesh.new()
-    for i in range(n):
+    for i in range(len(pts) - 1):
         p, q = pts[i], pts[i + 1]
         d = (q - p).normalized()
         s = d.cross(Vector((0, 1, 0)))

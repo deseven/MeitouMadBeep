@@ -11,7 +11,7 @@ frames, the struts under the shelves, the axles) and what turns or runs in it: m
 madbeep_bear_hold, _cabin and _guns.mesh; the armour's stages: madbeep_bear_armour_scrap, _plates and _heavy.mesh; and madbeep_bear_barge.material.
 
 Geometry is in the game's vehicle space (units of 10 cm; x across, -x the driver's side, y up, z forward), the ground at GROUND. Vehicles/Bear.cs has the seats, the
-lamp, the funnel's mouth, the wheels, the belts and the boxes at the constants below.
+lamps, the funnel's mouth, the wheels, the belts and the boxes at the constants below.
 """
 import math
 import os
@@ -394,7 +394,11 @@ def lid(m):
         x.bar((gx - gw / 2 + 0.4, y1 + 0.42, z), (gx + gw / 2 - 0.4, y1 + 0.42, z), 0.62, 0.2, m["iron"], (0, 1, -0.55), (False, False), tones=[1.15, 1.15])
     parts.append(x.done())
     parts += stack("funnel", m, (FUNNEL[0], y1 + 0.15, FUNNEL[1]), FUNNEL_TOP - y1 - 0.15, FUNNEL_R, "-z")
-    return parts + lamp("lamp", m, LAMP, "+z", (LAMP[0], y1 + 0.1, LAMP[2] - 2.6), 1.15)
+    start = RNG.getstate()
+    for s in (-1, 1):                                                    # a pair, worn alike
+        RNG.setstate(start)
+        parts += lamp(f"lamp{s}", m, (s * LAMP[0], LAMP[1], LAMP[2]), "+z", (s * LAMP[0], y1 + 0.1, LAMP[2] - 2.6), 1.15)
+    return parts
 
 
 # --- the shield ------------------------------------------------------------------------------------------------------------------------------

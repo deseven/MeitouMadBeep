@@ -1,14 +1,14 @@
-"""The Skull's rotors, each about its own hub (build_skull.py makes the rest). The lifting one: a cast ring with three lugs round a boss, a
-forged arm through each lug to a hinge just outside it, and on the hinge a blade of one beam with hides stretched from it to a rod behind,
+"""The Skull's rotors, each about its own hub (build_skull.py makes the rest). The lifting one: a forged ring with three eyes round a boss, an
+arm through each eye to a hinge just outside it, and on the hinge a blade of one beam with hides stretched from it to a rod behind,
 over wooden ribs. It turns from +z toward +x, so the beam, the thick rounded edge, lies on the blade's +c side (at) and goes ahead.
 """
 import math
 import random
 
-import skull_cast as fc
 from blendkit import hull, vary
-from formkit import bolts, grid, pipe, revolve
-from skull_cast import grain, lean, turn
+from formkit import _ring_solid, bolts, grid, pipe, revolve
+from skull_form import turn
+from skull_sheet import grain, lean, rod
 
 RING_R = 7.2                                    # the ring's middle
 RISE, PITCH = math.tan(math.radians(1.2)), math.tan(math.radians(4.5))     # the blades' cone, and their beam's side held higher
@@ -42,33 +42,30 @@ def blade_at(i):
 
 def head(m, add):
     """The ring, the boss with its cap, the arms, the plate below and its three links."""
-    g = fc.Grid((-10.6, -2.6, -10.6), (10.6, 2.8, 10.6), 0.2)
-    p = g.p
-    d = fc.hoop(p, (0, 0.1, 0), (0, 1, 0), RING_R, 1.25, 1.0, 0.55)
-    for i in range(3):
+    n = 24
+    way = [math.tau * k / n for k in range(n)]
+    ring = [[((RING_R + x) * math.sin(a), 0.1 + y, (RING_R + x) * math.cos(a)) for a in way] for x, y in
+            ((-0.85, -0.85), (-1.1, -0.5), (-1.1, 0.5), (-0.85, 0.85), (0.85, 0.85), (1.1, 0.5), (1.1, -0.5), (0.85, -0.85))]
+    add(_ring_solid("ring", ring + ring[:1], m["iron"], True, 0))
+    for i in range(3):      # the eyes the arms go through
         a = math.radians(10 + 120 * i)
-        out, side = (math.sin(a), 0, math.cos(a)), (math.cos(a), 0, -math.sin(a))
-        c = (out[0] * RING_R, 0.1, out[2] * RING_R)
-        d = fc.join_(d, fc.block(p, c, (2.5, 1.75, 1.75), 0.5, (side, (0, 1, 0), out)), 0.6)
-        d = fc.cut_(d, fc.block(p, c, (1.35, 0.95, 4.0), 0.25, (side, (0, 1, 0), out)), 0.15)
-        # Between the lugs a flat worked into the ring's top, as the ancients' rings have them.
-        b = a + math.radians(60)
-        d = fc.cut_(d, fc.block(p, (math.sin(b) * RING_R, 1.75, math.cos(b) * RING_R), (1.9, 0.75, 0.62), 0.2, ((math.cos(b), 0, -math.sin(b)), (0, 1, 0), (math.sin(b), 0, math.cos(b)))), 0.2)
-    # A piece broken off its rim.
-    d = fc.cut_(d, fc.ball(p, (-8.6, 1.5, 1.9), 1.35), 0.3)
-    add(g.mesh("ring", d + 0.05 * fc.bumps(p, 3.0, 9), m["bone"], 1200))
-    add(revolve("boss", (0, 0, 0), (0, 1, 0), [(-2.2, 1.5), (-2.15, 2.5), (-1.5, 2.5), (-1.4, 3.1), (1.25, 3.1), (1.4, 2.7), (1.45, 2.3), (2.2, 2.2), (2.9, 1.5), (3.15, 0.3)], m["dark"], 14))
-    add(bolts("boss_bolts", [((2.68 * math.sin(k * math.tau / 9 + 0.3), 1.2, 2.68 * math.cos(k * math.tau / 9 + 0.3)), (0, 1, 0)) for k in range(9)], m["steel"], 0.3, 0.45))
-    add(revolve("swash", (0, SWASH_Y, 0), (0, 1, 0), [(-0.3, 2.9), (-0.25, SWASH_R + 0.35), (0.3, SWASH_R + 0.35), (0.4, 3.1), (0.75, 1.75)], m["dark"], 16))
+        out, across = (math.sin(a), math.cos(a)), (math.cos(a), -math.sin(a))
+        for s in (-1, 1):
+            add(hull(f"eye{i}{s}", [((RING_R + r) * out[0] + s * c * across[0], y, (RING_R + r) * out[1] + s * c * across[1]) for r in (-1.6, 1.6) for c in (1.3, 2.3) for y in (-1.35, 1.55)], m["iron"], 0.0))
+        for y0, y1 in ((-1.75, -0.95), (1.05, 1.9)):
+            add(hull(f"eye_cap{i}{y0}", [((RING_R + r) * out[0] + c * across[0], y, (RING_R + r) * out[1] + c * across[1]) for r in (-1.75, 1.75) for c in (-2.1, 2.1) for y in (y0, y1)], m["iron"], 0.0))
+    add(revolve("boss", (0, 0, 0), (0, 1, 0), [(-2.2, 1.5), (-2.15, 2.5), (-1.5, 2.5), (-1.4, 3.1), (1.25, 3.1), (1.4, 2.7), (1.45, 2.3), (2.2, 2.2), (2.9, 1.5), (3.15, 0.3)], m["iron"], 14))
+    add(bolts("boss_bolts", [((2.68 * math.sin(k * math.tau / 9 + 0.3), 1.2, 2.68 * math.cos(k * math.tau / 9 + 0.3)), (0, 1, 0)) for k in range(9)], m["rivet"], 0.3, 0.45))
+    add(revolve("swash", (0, SWASH_Y, 0), (0, 1, 0), [(-0.3, 2.9), (-0.25, SWASH_R + 0.35), (0.3, SWASH_R + 0.35), (0.4, 3.1), (0.75, 1.75)], m["iron"], 16))
     for i in range(3):
         at, a = blade_at(i)
         # The arm: from the boss through the lug to the hinge's fork, a horn on it that the link tilts.
         add(hull(f"arm{i}", [at(r, s * w, e * h) for r, w, h in ((2.0, 1.25, 0.9), (9.0, 1.15, 0.8)) for s in (-1, 1) for e in (-1, 1)], m["steel"], 0.22))
-        add(hull(f"horn{i}", [at(4.35 + o, c, y) for o in (-0.5, 0.5) for c, y in ((0.6, 0.55), (0.6, -0.55), (3.2, 0.3), (3.2, -0.35))], m["dark"], 0.1))
-        add(fc.rod(f"link{i}", at(4.35, 2.75, -0.3 - 0.09), at(3.5, 1.5, SWASH_Y + 0.25), 0.3, m["steel"], 6))
+        add(hull(f"horn{i}", [at(4.35 + o, c, y) for o in (-0.5, 0.5) for c, y in ((0.6, 0.55), (0.6, -0.55), (3.2, 0.3), (3.2, -0.35))], m["iron"], 0.1))
+        add(rod(f"link{i}", at(4.35, 2.75, -0.3 - 0.09), at(3.5, 1.5, SWASH_Y + 0.25), 0.3, m["steel"], 6))
         for s in (-1, 1):
-            add(hull(f"fork{i}{s}", [at(r, c, s * 0.75 + e * 0.32) for e in (-1, 1) for r, c in ((8.3, 1.45), (8.3, -1.45), (10.7, 1.1), (10.7, -1.1), (11.3, 0.4), (11.3, -0.4))], m["dark"], 0.08))
-        add(fc.rod(f"pin{i}", at(10.2, 0, -1.65), at(10.2, 0, 1.65), 0.52, m["steel"], 8))
+            add(hull(f"fork{i}{s}", [at(r, c, s * 0.75 + e * 0.32) for e in (-1, 1) for r, c in ((8.3, 1.45), (8.3, -1.45), (10.7, 1.1), (10.7, -1.1), (11.3, 0.4), (11.3, -0.4))], m["iron"], 0.08))
+        add(rod(f"pin{i}", at(10.2, 0, -1.65), at(10.2, 0, 1.65), 0.52, m["steel"], 8))
 
 
 def beam(name, at, stations, mat, shade, rng):
@@ -99,12 +96,12 @@ def blade(m, add, i, radius, ribs, rng, shades):
         return 2.2 - 1.1 * (r - 9.4) / (radius - 9.4)
 
     # The iron the beam is held in, on the hinge's pin.
-    chunk(f"shoe{i}", 9.5, 13.4, 0.15, middle(13.4), 2.3, 3.2, 0.95, 2.5, "dark", edge=0.15)
+    chunk(f"shoe{i}", 9.5, 13.4, 0.15, middle(13.4), 2.3, 3.2, 0.95, 2.5, "iron", edge=0.15)
     for k, r in enumerate((11.9, 13.0)):
-        add(bolts(f"shoe_bolts{i}{k}", [(at(r, middle(r) + s * 0.75 - 0.1, 0.9 + 0.32 * (r - 11.9)), (0, 1, 0)) for s in (-1, 1)], m["steel"], 0.26, 0.4))
+        add(bolts(f"shoe_bolts{i}{k}", [(at(r, middle(r) + s * 0.75 - 0.1, 0.9 + 0.32 * (r - 11.9)), (0, 1, 0)) for s in (-1, 1)], m["rivet"], 0.26, 0.4))
     for ob in beam(f"beam{i}", at, [(r, middle(r), 2.7 - 0.9 * (r - 11) / (radius - 11), deep(r)) for r in (11.0, 36.0, radius - 0.7)], m["timber"], (0.52, 0.6), shades):
         add(grain(ob, out))
-    add(pipe(f"rod{i}", [at(13.0, -0.6), at(ribs[0], TRAIL), at(ribs[-1], TRAIL + 0.3)], 0.36, m["dark"], sides=5, steps=2))
+    add(pipe(f"rod{i}", [at(13.0, -0.6), at(ribs[0], TRAIL), at(ribs[-1], TRAIL + 0.3)], 0.36, m["iron"], sides=5, steps=2))
     ends = []
     for k, r in enumerate(ribs):
         ends.append(-7.6 + rng.uniform(-0.45, 0.45))
@@ -112,19 +109,19 @@ def blade(m, add, i, radius, ribs, rng, shades):
         wood = hull(f"rib{i}{k}", [at(r + s * w, c, 0.2 + e * h) for c, h, w in ((front, 0.5, 0.6), (ends[-1], 0.3, 0.42)) for s in (-1, 1) for e in (-1, 1)], m["timber"], 0.0)
         vary(wood, shades, (0.82, 1.0))
         add(grain(wood, turn((1, 0, 0), a)))
-        w = 2.7 - 0.9 * (r - 11) / (radius - 11)
-        chunk(f"lash{i}{k}", r - 0.75, r + 0.75, middle(r), middle(r), w + 0.34, w + 0.34, deep(r) + 0.3, deep(r) + 0.3, "rope", edge=0.1)
+        w, h = 1.52 - 0.45 * (r - 11) / (radius - 11), deep(r) / 2 + 0.15
+        add(hull(f"lash{i}{k}", [at(r + e, middle(r) + s * c, y) for e in (-0.75, 0.75) for s in (-1, 1) for c, y in ((w, -h), (w, h - 0.3), (w - 0.3, h))], m["rope"], 0.0))
     for k in range(len(ribs) - 1):
         r0, r1 = ribs[k], ribs[k + 1]
         if (i, k) == (1, 2):    # a sheet riveted on where the hide went
-            chunk(f"sheet{i}{k}", r0 + 0.4, r1 - 0.4, -1.4, -1.4, 10.4, 10.4, 0.4, 0.4, "plate", 0.62)
-            add(bolts(f"sheet_bolts{i}{k}", [(at(r0 + (r1 - r0) * t, c, 0.82), (0, 1, 0)) for t in (0.12, 0.5, 0.88) for c in (3.0, -5.6)], m["dark"], 0.3, 0.25))
+            chunk(f"sheet{i}{k}", r0 + 0.65, r1 - 0.65, -1.4, -1.4, 10.4, 10.4, 0.4, 0.4, "blade", 0.62)
+            add(bolts(f"sheet_bolts{i}{k}", [(at(r0 + (r1 - r0) * t, c, 0.82), (0, 1, 0)) for t in (0.12, 0.5, 0.88) for c in (3.0, -5.6)], m["rivet"], 0.3, 0.25))
             continue
         sheet = hide(f"hide{i}{k}", at, r0, r1, middle(r0) + 0.75, middle(r1) + 0.75, ends[k] + 0.5, ends[k + 1] + 0.5, m["hide"], rng)
         vary(sheet, rng, (0.80, 1.0))
         add(sheet)
     # The tip: iron bent round the beam's end, the last rib let into it.
-    chunk(f"tip{i}", radius - 3.6, radius - 0.1, 0.15, 0.9, 9.6, 7.4, 0.95, 0.6, "dark", 0.12, 0.12)
+    chunk(f"tip{i}", radius - 3.6, radius - 0.1, 0.15, 0.9, 9.6, 7.4, 0.95, 0.6, "iron", 0.12, 0.12)
 
 
 def hide(name, at, r0, r1, c0, c1, back0, back1, mat, rng):
@@ -152,5 +149,5 @@ def tail(m, radius):
             for w in (w0, w1):
                 for e in ((-0.09, 0.09) if w < 0 else (-0.2, 0.2)):
                     pts.append(tuple(u[k] * r + v[k] * w + (-w * tw + e if k == 0 else 0) for k in range(3)))
-        parts.append(hull(f"paddle{i}", pts, m["plate"], 0.0))
+        parts.append(hull(f"paddle{i}", pts, m["blade"], 0.0))
     return parts

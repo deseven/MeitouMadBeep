@@ -1737,6 +1737,21 @@ msgstr "Bancs de nage du Heron"
 msgid "Heron: components"
 msgstr "Heron : composants"
 
+msgid "Keg"
+msgstr ""
+
+msgid "Keg bench seats"
+msgstr "Banquettes du Keg"
+
+msgid "Keg cargo racks"
+msgstr "Porte-bagages du Keg"
+
+msgid "Keg gun pedestal"
+msgstr "Socle d'arme du Keg"
+
+msgid "Keg: components"
+msgstr "Keg : composants"
+
 msgid "Kite"
 msgstr ""
 
@@ -1773,6 +1788,9 @@ msgstr "Banquettes du Loris"
 msgid "Loris cargo deck"
 msgstr "Pont de fret du Loris"
 
+msgid "Loris front turret mount"
+msgstr "Affût de tourelle avant du Loris"
+
 msgid "Loris fuel tank"
 msgstr "Citerne du Loris"
 
@@ -1799,21 +1817,6 @@ msgstr "Palettes à sable de moto"
 
 msgid "Motorcycle stock forks"
 msgstr "Fourche d'origine de moto"
-
-msgid "Nodder"
-msgstr ""
-
-msgid "Nodder bench seats"
-msgstr "Banquettes du Nodder"
-
-msgid "Nodder cargo racks"
-msgstr "Porte-bagages du Nodder"
-
-msgid "Nodder gun pedestal"
-msgstr "Socle d'arme du Nodder"
-
-msgid "Nodder: components"
-msgstr "Nodder : composants"
 
 msgid "Ox"
 msgstr ""

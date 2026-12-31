@@ -26,8 +26,8 @@ from pangolin_beds import build_cabin, build_guns  # noqa: E402
 from pangolin_hide import build_heavy, build_plates, build_scrap  # noqa: E402
 from pangolin_scales import Smith, Wall, worn_coat  # noqa: E402
 from pangolin_shape import (  # noqa: E402
-    BED_BACK, BED_FRONT, BED_SIDE, BED_TOP, BENCH, CHIMNEY, EYE, FEET, FLOOR, GROUND, HAUNCH_R, HAUNCH_X, HAUNCH_Y, LANTERN, RIM_X, RIM_Z, SEAT_Z, SEATS, SNOUT_ROWS,
-    flank_at, knee_at, lay, rear_wall, rim_at, shield, sided, yard)
+    BED_BACK, BED_FRONT, BED_SIDE, BED_TOP, BENCH, CHIMNEY, EYE, FEET, FLOOR, GROUND, HAUNCH_R, HAUNCH_X, HAUNCH_Y, RIM_X, RIM_Z, SEAT_Z, SEATS, SNOUT_ROWS,
+    flank_at, knee_at, lay, rear_wall, rim_at, sided, yard)
 
 V = Vector
 
@@ -36,7 +36,7 @@ ODD = {0: (1, "rust"), 1: (3, "bronze"), 3: (0, "rust")}
 
 
 def materials():
-    """Beaten iron in three shades, two plates of other metal, timber of two ages, hide, horn; no paint but the shield's."""
+    """Beaten iron in three shades, two plates of other metal, timber of two ages, hide, horn; no paint."""
     iron = lambda name, tile, tint: tiled_material(name, "armour.png", tile, own=True, rough=0.8, metal=0.3, tint=tint)      # noqa: E731
     timber = lambda name, tint: tiled_material(name, "OldTimber_DIF.dds", 24, "OldTimber_NML.dds", rough=0.9, tint=tint)       # noqa: E731
     hide = lambda name, tile, tint: tiled_material(name, "Leatheresque_DIF.dds", tile, "Leatheresque_NML.dds", rough=0.95, tint=tint)     # noqa: E731
@@ -60,7 +60,6 @@ def materials():
         "pipe": tiled_material("Pipe", "BoneLoop_DIF.dds", 13, "BoneLoop_NML.dds", rough=0.9, tint=(0.86, 0.86, 0.88)),
         "pit": tiled_material("Pit", "wall02.dds", 9, None, rough=1.0, tint=(0.5, 0.5, 0.5)),
         "lamp": tiled_material("Lamp", "Scratch_C_82.dds", 7, None, rough=0.3, tint=(0.80, 0.71, 0.54)),
-        "paint": tiled_material("Paint", "Scratch_C_82.dds", 9, None, rough=0.9, tint=(0.56, 0.53, 0.475)),
     }
 
 
@@ -355,14 +354,6 @@ def chain(y, name, a, b, sag, mat, long=1.9, r=0.21):
 
 # --- what it carries --------------------------------------------------------------------------------------------------------------------------
 
-def trophies(y, m):
-    """The shield on its left flank, held off the rim by two irons."""
-    claws = [((-0.74, 0.30), (-0.50, -0.10), (-0.10, -0.78), 0.075), ((-0.42, 0.76), (0.10, 0.20), (0.36, -0.76), 0.095), ((0.16, 0.80), (0.56, 0.34), (0.78, -0.22), 0.075)]
-    shield(y, m, "shield", (14.95, 3.2, -6.5), (1.0, 0.10, 0.0), 4.2, m["deck"], slashes=claws)
-    for z in (-8.1, -4.9):
-        y.beam(f"shield_iron{z}", [(12.8, 4.6, z), (14.8, 4.4, z)], (0.6, 0.9), m["black"], 0.08)
-
-
 def prow(y, m):
     """The front: a hewn ram under iron bands on the frame's ends, a low tusk in a collar at each end of it, bars before the engine's cooler over it."""
     y.log("ram", [(-12.6, -2.6, 31.7), (-5.0, -2.7, 32.4), (5.0, -2.7, 32.5), (12.7, -2.5, 31.8)], 3.3, 3.5, m["timber"], rough=0.12, cut=0.2, step=4)
@@ -397,25 +388,19 @@ def horn(y, m, name, path, radii, sides=12):
 
 
 def lamps(y, m):
-    """One big lamp in the left end of the look-out, a lantern on a crook at the ram's right end."""
-    x, h, z = EYE
-    y.turned("eye", (x, h, z - 2.2), (0, 0, 1), [(0, 0.5), (0.3, 1.15), (1.8, 1.45), (2.2, 1.5), (2.45, 1.4)], m["dusk"], 13)
-    y.turned("eye_glass", (x, h, z), (0, 0, 1), [(0, 1.2), (0.3, 1.1), (0.42, 0.5)], m["lamp"], 13)
-    y.beam("eye_arm", [(x - 0.2, 6.6, z - 2.6), (x, h - 1.0, z - 1.3)], (0.8, 0.8), m["black"], 0.08, up=(0, 0, 1))
-    x, h, z = LANTERN
-    y.turned("lantern", (x, h - 1.1, z), (0, 1, 0), [(0, 0.85), (0.25, 0.95), (0.3, 0.72), (1.8, 0.72), (1.85, 1.0), (2.3, 0.6), (2.6, 0.25)], m["dusk"], 9)
-    y.turned("lantern_glass", (x, h - 0.8, z), (0, 1, 0), [(0, 0.8), (1.5, 0.8)], m["lamp"], 9)
-    for i in range(5):
-        a = math.tau * (i + 0.25) / 5
-        c, si = math.cos(a), math.sin(a)
-        y.beam(f"lantern_bar{i}", [(x + 0.86 * c, h - 0.95, z + 0.86 * si), (x + 0.92 * c, h - 0.05, z + 0.92 * si), (x + 0.8 * c, h + 0.95, z + 0.8 * si)], (0.2, 0.26), m["black"], 0.04, up=(c, 0, si))
-    y.pipe("crook", [(-11.9, -1.0, 31.4), (-11.9, 4.6, 31.6), (-13.2, 5.6, 32.4), (x, 4.4, z), (x, h + 1.4, z)], 0.3, m["black"], bend=1.4, sides=6)
+    """A big lamp in either end of the look-out, clear over the scales."""
+    h, z = EYE[1:]
+    for side in (-1, 1):
+        x = side * EYE[0]
+        y.turned(f"eye{side}", (x, h, z - 2.2), (0, 0, 1), [(0, 0.5), (0.3, 1.15), (1.8, 1.45), (2.2, 1.5), (2.45, 1.4)], m["dusk"], 13)
+        y.turned(f"eye_glass{side}", (x, h, z), (0, 0, 1), [(0, 1.2), (0.3, 1.1), (0.42, 0.5)], m["lamp"], 13)
+        y.beam(f"eye_arm{side}", [(x - side * 0.2, 6.6, z - 2.6), (x, h - 1.0, z - 1.3)], (0.8, 0.8), m["black"], 0.08, up=(0, 0, 1))
 
 
 def build_body(m):
     y, parts = yard(m, 5)
     run.under_frame(y, m)
-    for part in (bed, tail, tanks, snout, hump, back, cab, crew, prow, trophies, lamps):
+    for part in (bed, tail, tanks, snout, hump, back, cab, crew, prow, lamps):
         part(y, m)
     y.drive("rivets", m["iron"])
     return parts

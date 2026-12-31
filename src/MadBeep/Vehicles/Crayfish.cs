@@ -92,7 +92,7 @@ public sealed partial class MadBeepMod
     /// The Crayfish's slots: its engine (the heavy bay, hidden in its casing) and its screw, both needed; its main deck aft (its top at
     /// y 13; art/crayfish_kits.py): a crew cabin (ten seats in five rows either side of an aisle, held in), cargo under a derrick,
     /// or three gunners' tubs, one each side facing out and one facing astern, all 6 over the deck so that a gun swings clear of the rails and the
-    /// shields on them; and its fore deck (its top at y 17): a bench of three along each side, facing inboard, or two gunners' tubs facing
+    /// plates on them; and its fore deck (its top at y 17): a bench of three along each side, facing inboard, or two gunners' tubs facing
     /// ahead, the front one high enough to fire over the head, the rear one on a bandstand 4 higher; armour; and side thrusters, which a new one goes without.
     /// </summary>
     static SlotDefinition[] CrayfishSlots()

@@ -30,8 +30,8 @@ LAPS = ((18.0, 27.9, 0.0), (27.1, 36.2, 0.3))
 # The nose gate's posts and the plane its portcullis runs in; an engine's foot (Brick.cs has it).
 NOSE_X, NOSE_Z, NOSE_TOP = 8.3, 37.4, 12.5
 ENGINE = (0.0, 2.6, 26.4)
-# The lamp (Brick.cs' light stands just ahead of its glass) and the exhaust's end (Brick.cs' outlet).
-LAMP, EXHAUST_END = (-10.9, 5.3, 38.7), (12.0, -2.0, -10.0)
+# The left lamp, the other its mirror image (Brick.cs' lights stand just ahead of their glasses), and the exhaust's end (Brick.cs' outlet).
+LAMP, EXHAUST_END = (10.9, 6.5, 38.7), (12.0, -2.0, -10.0)
 # The bodies: their sides' outer face, their floor's top, their front and back. Over the hind wheels nothing of them is lower than y 4.5: the
 # off-road tyres' tops on the hardest bump.
 BED_X, BED_TOP, BED_FRONT, BED_BACK = 12.1, 5.5, 0.6, -38.8

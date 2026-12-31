@@ -1,6 +1,6 @@
 """Builds the Mule in Blender (headless) and writes the game meshes: the plain hauler of its land, loaded like the animal it is named after. Ahead
 an engine in an open stall: a lean-to of bent sheets on iron posts, one flank bare, the other closed halfway with slats, a crooked cooler tank with its
-coil before it and a hewn beam as a bumper with a lantern on a pole; a square hut of timber and hand-cut sheets for three, with a slit and a
+coil before it and a hewn beam as a bumper with a lantern on a pole at either end; a square hut of timber and hand-cut sheets for three, with a slit and a
 shuttered opening ahead under an awning, a stovepipe at its back and the crew's household roped down on its roof; behind it a bare ladder frame
 that takes one of the attachments.
 
@@ -220,8 +220,8 @@ def cooler(m, parts):
 
 
 def bumper(m, add):
-    """The bumper: a beam hewn out of one trunk, in two irons round it from the rails' ends; a ring to be towed by; the lantern on its crooked
-    pole, lashed to the beam; the lamp on the end of the stall's left pole."""
+    """The bumper: a beam hewn out of one trunk, in two irons round it from the rails' ends; a ring to be towed by; at either end a
+    lantern with a tin reflector on a crooked pole lashed to the beam."""
     y, z = 0.25, NOSE_Z - 0.75
     add(mp.timber("bumper", (-12.6, y - 0.25, z - 0.3), (12.5, y - 0.1, z - 0.2), 2.6, 2.75, m["beam"], chamfer=0.55, rough=0.045, bow=0.45, ends=0.3, steps=9, shade=(0.9, 1.0)))
     for side in (-1, 1):
@@ -230,19 +230,14 @@ def bumper(m, add):
         add(mp.nails(f"bumper_bolts{side}", [(x, y + dy, z + 1.78) for dy in (-0.75, 1.0)], Z, m["steel"], 0.3, 0.26))
     add(box("tow_eye", (7.9, y - 0.45, z + 1.1), (8.6, y + 0.45, z + 1.75), m["dark"], 0.08))
     add(torus("tow_ring", (8.25, y - 0.75, z + 1.85), 0.85, 0.22, m["steel"], axis="x", segments=14))
-    # The lantern.
+    # The lanterns.
     lx, ly, lz = LANTERN
-    add(mp.wrap("lantern_lashing", (-10.9, y - 0.2, z - 0.55), X, Y, (1.42, 1.62), 7, 0.17, m["rope"]))
-    add(mp.pole("lantern_pole", [(-10.95, y - 2.4, z - 1.95), (-11.1, 5.2, z - 1.5), (-10.75, 9.4, z - 0.5), (-10.9, 12.9, z + 0.4), (-10.3, 14.1, z + 1.6), (lx, 14.0, lz)], 0.34, m["beam"], bend=1.6, sides=7, steps=3))
-    lantern(add, "lantern", (lx, 13.75, lz), m, 1.45)
-    # The lamp: a deep box of sheet with a hood, on an iron foot strapped to the end of the stall's left pole, clear over the cooler.
-    x, y, z = LAMP
-    add(mp.flat("lamp_foot", [(x, y - 1.3, z - 3.0), (x, y - 1.3, z - 0.1)], 1.0, 0.28, m["dark"], X))
-    add(mp.flat("lamp_strap", [(x - 0.62, y - 2.7, z - 1.9), (x - 0.62, y - 1.2, z - 1.9), (x + 0.62, y - 1.2, z - 1.9), (x + 0.62, y - 2.7, z - 1.9)], 0.7, 0.18, m["dark"]))
-    add(fk.sweep("lamp", [(x, y, z - 2.3), (x, y, z)], [(-1.15, -1.15), (1.15, -1.15), (1.15, 1.15), (-1.15, 1.15)], m["iron"], up=Y, edge=0.12))
-    add(box("lamp_glass", (x - 0.85, y - 0.85, z - 0.1), (x + 0.85, y + 0.85, z + 0.06), m["lens"], 0.04))
-    add(mp.sheet("lamp_hood", (x - 1.35, y + 1.4, z - 2.4), X, (0, -0.1, 1), 2.7, 3.5, m["dull"], 0.2, jag=0.05, nx=2, ny=2))
-    add(box("lamp_bar", (x - 0.14, y - 1.1, z + 0.05), (x + 0.14, y + 1.1, z + 0.3), m["dark"], 0.03))
+    for s, low, elbow, high in ((-1, 11.1, 10.75, 10.9), (1, 11.0, 11.05, 10.7)):
+        add(mp.wrap(f"lantern_lashing{s}", (s * 10.9, y - 0.2, z - 0.55), X, Y, (1.42, 1.62), 7, 0.17, m["rope"]))
+        path = [(s * 10.95, y - 2.4, z - 1.95), (s * low, 5.2, z - 1.5), (s * elbow, 9.4, z - 0.5), (s * high, 12.9, z + 0.4), (s * 10.3, 14.1, z + 1.6), (s * lx, 14.0, lz)]
+        add(mp.pole(f"lantern_pole{s}", path, 0.34, m["beam"], bend=1.6, sides=7, steps=3))
+        lantern(add, f"lantern{s}", (s * lx, 13.75, lz), m, 1.45)
+        add(fk.revolve(f"lantern_tin{s}", (s * lx, ly + 0.55, lz - 0.55), (0, 0, 1), [(-0.62, 0.02), (-0.55, 0.9), (-0.2, 1.6), (0.1, 1.9), (0.2, 1.88), (-0.08, 1.52), (-0.42, 0.85), (-0.5, 0.02)], m["tin"], 16))
 
 
 def lantern(add, name, at, m, size=1.0):
@@ -665,6 +660,7 @@ def main():
         "dark": tiled_material("Dark", "wall02.dds", 12, "wall02_n.dds", rough=0.85, metal=0.3, tint=(0.95, 0.88, 0.82)),
         "rope": tiled_material("Rope", "rope.png", 3, own=True, rough=0.95, tint=(0.467, 0.456, 0.45)),
         "amber": tiled_material("Amber", "engine.png", 30, own=True, rough=0.6, bump=False, tint=(0.85, 0.58, 0.26)),
+        "tin": tiled_material("Tin", "Scratch_C_82.dds", 9, None, rough=0.5, metal=0.3, tint=(0.60, 0.56, 0.50)),
         # Only the picture's wheels.
         "rubber": tiled_material("Rubber", "rubber.png", 5, own=True, rough=0.95, tint=(0.6, 0.6, 0.6)),
     }

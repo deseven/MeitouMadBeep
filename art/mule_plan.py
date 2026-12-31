@@ -23,8 +23,8 @@ SEATS, SEAT_Z, SEAT_TOP = (-6.0, 0.0, 6.0), 9.5, 8.5
 BED_TOP, BED_FRONT, BED_BACK, BED_X = 5.5, 0.6, TAIL_Z, 11.6
 # How much lower the lifted suspension holds the wheels at rest.
 LIFT = 1.5
-# The lamp's glass over the stall's left front corner, the lantern's light on its pole.
-LAMP, LANTERN = (7.0, 16.0, 36.4), (-9.4, 11.0, 41.0)
+# The left lantern's light on its pole; the other is its mirror image.
+LANTERN = (9.6, 11.0, 41.0)
 # The stovepipe up the cab's back left corner: its middle (x, z) and its mouth's height under its hat.
 STACK_X, STACK_Z, STACK_TOP = 9.4, 1.3, 24.0
 # The mudguards: the undersides of the front ones' and the rear ones' tops (a balloon tyre at rest reaches y 3.25), and how far out they reach.

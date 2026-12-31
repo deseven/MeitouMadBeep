@@ -1,5 +1,5 @@
 """Where things are on the Biter, for everything that draws it: its body (build_biter.py), the kits of its bed (biter_bed.py) and its armour
-(biter_armour.py). Space as in build_biter.py; Biter.cs places the seats, the engine, the lamp, the exhausts and the guns by the same numbers."""
+(biter_armour.py). Space as in build_biter.py; Biter.cs places the seats, the engine, the lamps, the exhausts and the guns by the same numbers."""
 import random
 
 from blendkit import vary
@@ -17,7 +17,9 @@ POST_X, POST_TOP, HEAD_Y, GATE_Z, LEAN = 10.1, {-1: 13.9, 1: 13.4}, 11.95, 5.9, 
 UP = (0, 1, LEAN)
 # The cradle's rails: x, their section and their middle's height at both ends; the bearers' top, on which every engine stands.
 RAIL_X, RAIL_W, RAIL_H, RAIL_Z, BED = 5.75, 1.7, 3.2, ((7.0, -0.75), (30.0, 0.15)), -1.2
-LAMP, PIPE = (-12.35, 7.7, 8.9), (10.3, 5.35, 10.35)
+LAMP, PIPE = (12.35, 8.1, 9.4), (10.3, 5.35, 10.35)
+# The left one of the chains that hold the ram up: from its turn round the head beam's end, wide about the beam's middle, to the ring on the ram.
+STAY, TURN = ((12.2, 13.4, 8.37), (6.05, 3.47, 25.75)), 1.7
 RIBS = (-4.7, -0.7, 3.3)
 DECK, DECK_FRONT, DECK_BACK = 0.5, -5.9, -29.0
 # The rear wheels' boxes, from z to z, and their top: a wheel comes up 1.4 on the stock springs.
@@ -33,6 +35,13 @@ GUN_FLOOR, GUNS = 4.2, (6.7, 12.5, -16.5)
 def G(x, y, ahead=0.0):
     """A point of the leaning gate."""
     return x, y, GATE_Z + (y + 4) * LEAN + ahead
+
+
+def stay_at(z, side=1):
+    """The chain's line at z, without its sag."""
+    (x0, y0, z0), (x1, y1, z1) = STAY
+    t = (z - z0) / (z1 - z0)
+    return side * (x0 + (x1 - x0) * t), y0 + (y1 - y0) * t, z
 
 
 def roof_y(z):

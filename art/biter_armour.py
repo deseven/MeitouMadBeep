@@ -12,7 +12,7 @@ from blendkit import box, hull
 from formkit import V, bolts, cut, revolve
 from biter_gatekit import (Face, band, beam, corner_bolts, cutter, frame_rim, hoop, lashing, panel, portcullis, rect, ring, rod, slot_window, strap_hinge,
                            worn)
-from biter_plan import DECK, DECK_BACK, EYES, G, RAIL_H, SIDES, UP, collector, rail_y, side_face
+from biter_plan import DECK, DECK_BACK, EYES, G, RAIL_H, SIDES, UP, collector, rail_y, side_face, stay_at
 
 
 def between(s, a, b):
@@ -86,7 +86,7 @@ def build_scrap(m):
     shape = [(-3.4, 0.0), (3.3, 0.0), (3.3, 2.3), (1.6, 3.6), (-2.6, 3.9), (-3.4, 3.0)]
     add(panel("flank", lean, shape, 0.32, m, "blue", border=0, edge=0.1))
     for z, y in ((16.6, 4.7), (19.4, 4.4)):
-        add(rod(f"flank_tie{z}", (-7.25, y - 0.4, z), (-(11.4 - 5.35 * (z - 7.4) / 18.7), 10.2 - 6.8 * (z - 7.4) / 18.7 - 0.5, z + 0.1), 0.13, m["rope"], 5))
+        add(rod(f"flank_tie{z}", (-7.25, y - 0.4, z), tuple(V(stay_at(z, -1)) - V((0, 0.35, 0))), 0.13, m["rope"], 5))
         add(ring(f"flank_knot{z}", (-7.25, y - 0.45, z), (0, 0.4, 1), 0.36, 0.13, m["rope"], 8, 5))
     # On the bed's timber a sheet on two bent irons, above the reach of the widest tyre.
     over = tilted(side_face(-1, 12.8, -15.6), (0, 7.05), -4)

@@ -39,8 +39,8 @@ public sealed partial class MadBeepMod
             new SeatDefinition(new Vector3(3.6f, -3.2f, 11)) { Clip = Poses.SitLow, Name = "Passenger", Side = 1, Secured = false },
         ],
         Inventory = new InventoryDefinition(5, 5) { Stacks = false },
-        // The one lamp, under the breast on the driver's side, its glass at z 23.5 (art/build_bard.py's LAMP).
-        Lights = [new VehicleLight(new Vector3(-4.3f, -1.65f, 23.9f), new Vector3(0, -0.05f, 1)) { Draw = LampDraw }],
+        // Under the breast, their glass at z 23.5 (art/build_bard.py's LAMP).
+        Lights = HeadLights(4.3f, -1.65f, 23.9f),
         // A car's twin horn (the framework's).
         Horn = new HornDefinition(),
         // The stack on the left rail, behind the engine, low enough for the bed's gun to swing over it (art/build_bard.py's STACK).
@@ -118,7 +118,7 @@ public sealed partial class MadBeepMod
                     (Components.BardRacks, [new("madbeep_bard_cargo.mesh")], null),
                     (Components.BardGunTub, [new("madbeep_bard_turret.mesh")], [Gunner("Gunner", new Vector3(0, 8.3f, -13.4f), 0, 0, s => s with { Secured = false })])),
             },
-            // Plates close the riders in: shields at their shoulders, a screen on the dash.
+            // Plates close the riders in: guards at their shoulders, a screen on the dash.
             Armoured("bard", OnTop("bard", -9, 1), Beside("bard", -1, 0.5f), 160, 400) with
             {
                 Fit = (d, kit) => kit.Id == Components.ArmourPlates.Id

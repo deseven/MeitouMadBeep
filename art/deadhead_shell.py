@@ -18,7 +18,7 @@ from formkit import Body, V, bolts, capped, grid, revolve
 # --- the numbers the code has too -----------------------------------------------------------------------------------------------------------
 SEAT = (3.8, -5.9, 1.6)            # the riders' seat points (+-x, y, z): the driver at -x
 WHEEL_X, FRONT_Z, REAR_Z, HUB_Y = 9.5, 15.8, -13.5, -4.6
-LAMP = (-5.2, -0.3, 25.0)          # the one lamp's glass, in the barrel on the nose's right cheek
+LAMP = (5.2, -0.3, 25.0)           # the left lamp's glass, in the barrel on the nose's cheek; the right one at -x
 POT = (-9.0, 10.0, -5.5)           # the mouth of the pot on the arm's stump: the exhaust's end
 ENGINE = (0.0, -3.7, 16.8)         # the middle of the engine's underside
 BENCH = (3.35, -2.9, -12.25)       # the four on the bed: +-x, y, and the z they sit 1.05 before and behind, back to back
@@ -634,9 +634,8 @@ LOW = flank(POD, 3.0, SILL, 1)      # where the shell ends over the sills
 # the largest engine needs, whose top reaches out of it.
 GASH = [(21.3, 13, 0.5), (22.1, 38, 1.7), (21.5, 70, 0.6), (21.2, 84, 1.3), (19.5, 121, 0.5), (18.9, 133, 1.0), (17.7, 161, 0.6), (15.8, 174, 0.7),
         (13.7, 168, 1.2), (13.3, 140, 0.4), (12.9, 124, 0.9), (13.0, 80, 0.4), (13.7, 59, 0.8), (17.3, 45, 0.5), (19.0, 21, 0.9), (20.1, 8, 0.2)]
-# The louvres on the left flank (z), and the crack that runs on from the tear's lower end round the cheek.
+# The louvres on the left flank (z).
 LOUVRES = (11.45, 12.5, 13.55, 14.6)
-CRACK = [(21.2, 2.5, 0.0), (22.3, -4, 0.0), (23.3, -17, 0.0), (22.5, 0, 0.0)]
 # The passenger's window (z, angle, bend), torn too.
 WINDOW = [(z, flank(POD, z, y, 1), h) for z, y, h in ((0.6, 6.9, 0.3), (1.6, 5.8, 0.5), (4.6, 5.4, 0.7), (5.7, 6.6, 0.3), (5.0, 7.9, 0.6), (2.0, 8.6, 0.4))]
 # The slit to look out by, from above (x, z); the driver's doorway from the side (z, y); the passenger's hatch, its middle and half width and height.

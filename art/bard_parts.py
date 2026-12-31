@@ -408,23 +408,6 @@ def roll(name, m, points, radius, mat="strap", sides=6):
     return [s.build()]
 
 
-def buckler(name, m, at, out, radius, face="hide", up=(0, 1, 0)):
-    """A round shield, the middle of its back at `at`: a dished board under hide, an iron rim and boss, two straps crossed over it."""
-    s, r, n = Shape(name, Frame(at, out, up)), radius, 14
-    s.new(rnd(0.95, 1.05))
-    dish = lambda q: 0.2 * r * (1 - q * q)  # noqa: E731
-    _turned(s, [(0, 0.94 * r), (0.02, 1.03 * r), (0.34, 1.03 * r), (0.38, 0.9 * r), (0.32 + dish(0.62), 0.62 * r), (0.32 + dish(0.3), 0.3 * r)],
-            [m["board"], m["iron"], m["iron"], _mat(m, face), _mat(m, face)], n, [0.9, 1.0, 1.15, 1.0, 1.0])
-    _turned(s, [(0.3 + dish(0.3), 0.33 * r), (0.42 + dish(0.3), 0.31 * r), (0.6 + dish(0), 0.2 * r), (0.72 + dish(0), 0.08 * r)], m["iron"], 10)
-    for a in (28, 118):
-        d = V((math.cos(math.radians(a)), math.sin(math.radians(a)), 0))
-        for e in (-1, 1):
-            pts = [d * (e * q * r) + V((0, 0, 0.36 + dish(q))) for q in (0.29, 0.6, 0.9)]
-            _band(s, m, pts, [(V((0, 0, 1)) + d * (e * 0.4 * q)).normalized() for q in (0.29, 0.6, 0.9)], d.cross(V((0, 0, 1))), 0.26 * r, 0.12, stitch=False, deep=0.1)
-            s.stud(d * (e * 0.94 * r) + V((0, 0, 0.38)), V((0, 0, 1)), m["iron"], 0.09 * r)
-    return [s.build()]
-
-
 # --- running gear ---------------------------------------------------------------------------------------------------------------------------
 
 def leaves(name, m, at, half, rise, count=4, width=1.25, thick=0.28, mat="raw"):

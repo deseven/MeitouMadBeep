@@ -44,8 +44,8 @@ public sealed partial class MadBeepMod
             new SeatDefinition(new Vector3(6, 4, 8)) { Clip = Poses.Sit, Name = "Passenger", Side = 1 },
         ],
         Inventory = new InventoryDefinition(5, 5) { Stacks = false },
-        // The one lamp at the front beam's right end, beside the portcullis (art/build_brick.py).
-        Lights = [new VehicleLight(new Vector3(-10.9f, 5.3f, 39.8f), new Vector3(0, -0.1f, 1)) { Draw = LampDraw }],
+        // On either side of the portcullis, on its posts (art/build_brick.py).
+        Lights = HeadLights(10.9f, 6.5f, 39.8f),
         // A truck's air horn: two low, brassy notes a major third apart, heard far.
         Horn = new HornDefinition { Pitch = 180, Interval = 1.26f, Harmonics = 14, VolumeDb = 4, Reach = 2500 },
         // The pipe out to the left between the tank and the rear wheel (art/build_brick.py).

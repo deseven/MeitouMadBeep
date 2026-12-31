@@ -1,5 +1,5 @@
 """What the Strider is tied together with, what it carries and what it hides behind, for build_strider.py: thick rope drawn round any crossing of poles, taut
-cords, the net hung under a frame or drawn over a heap, the load in it (sacks, a bale, a crock), and shields of hide, of withies and of split boughs. Made with
+cords, the net hung under a frame or drawn over a heap, the load in it (sacks, a bale, a crock), and screens of hide, of withies and of split boughs. Made with
 the hives' kit (nestkit); lists of Blender objects, or parts of a Mould (x)."""
 import math
 
@@ -343,39 +343,52 @@ def drape(name, m, load, at, half, y, strands=12, r=0.19, cell=0.3):
     return [x.done()]
 
 
-# --- shields: all of them take a place g(across, up, out) -----------------------------------------------------------------------------------
+# --- screens: all of them take a place g(across, up, out) -----------------------------------------------------------------------------------
 
 def bowed(f, r=None):
     """The place on a frame bent round an upright axis r behind it (None: flat)."""
     return f.p if r is None else lambda u, v, w: f.p((r + w) * math.sin(u / r), v, (r + w) * math.cos(u / r) - r)
 
 
-def targe(name, m, g, w, h, belly=0.8, n=14, mat="hide", sticks=True, mark="ring"):
-    """A shield, w by h: a hide laced into a hoop of bent bough, swelling out by belly, two sticks bound across its back; mark: "ring" (one of soot on it),
-    "dip" (its lower third dipped in tar) or none."""
-    x, phase = Mould(name), wk.RNG.uniform(0, 6)
-    way_ = [(math.cos(math.tau * i / n) * (1 + 0.04 * math.sin(2 * math.tau * i / n + phase)), math.sin(math.tau * i / n) * (1 + 0.05 * math.sin(3 * math.tau * i / n + phase))) for i in range(n)]
-    ring = lambda k, out, o=0.0: [g(o + w / 2 * a * k, h / 2 * b * k, out) for a, b in way_]  # noqa: E731
-    swell = lambda k: belly * (1 - k * k)  # noqa: E731
-    first, dark = len(x.faces), 0.42 if mark == "ring" else 0.98
-    x.loft([ring(0.25, swell(0.25) - 0.25), ring(0.85, swell(0.85) - 0.25), ring(0.95, 0.0), ring(0.87, swell(0.87)), ring(0.70, swell(0.70)), ring(0.62, swell(0.62)), ring(0.47, swell(0.47)), ring(0.40, swell(0.40)), ring(0.16, belly * 1.12)],
-           m[mat], tones=[0.5, 0.45, 0.6, 1.0, 1.06 * _off(0.06), dark, dark, 1.02, 1.2], caps_tone=(0.5, 1.2))
-    if mark == "dip":
-        o, down = g(0, 0, 0), (g(0.35, -1, 0) - g(0, 0, 0)).normalized()
-        for ids, _, _, tones, *_ in x.faces[first:]:
-            tones[:] = [wk._mul(t, 1 - 0.60 * min(1.0, max(0.0, ((x.points[i] - o).dot(down) / h - 0.08) / 0.10))) for t, i in zip(tones, ids)]
-    hoop = [g(w / 2 * a, h / 2 * b, 0.05) for a, b in way_]
-    rings, _ = wk._sweep(hoop + hoop[:2], [0.40 * _off(0.10) for _ in range(n)] + [0.40, 0.40], 6)
-    rings[n] = rings[0]
-    x.loft(rings[:n + 1], m["bough"], caps=(False, False), tones=[_off(0.12) for _ in range(n + 1)])
-    for a, b in way_:
-        k = wk.RNG.uniform(0.80, 0.86)
-        x.loft(wk._sweep([g(w / 2 * a * q, h / 2 * b * q, o) for q, o in ((k, swell(k) - 0.05), (0.97, 0.52), (1.09, 0.30), (1.08, -0.2))], [0.12] * 4, 3)[0], m["cord"], caps=(False, False), tones=[1.0, 1.1, 1.0, 0.7])
-    parts = [x.done()]
-    if sticks:
-        for s, lean in ((-1, 0.10), (1, -0.13)):
-            parts += wk.pole(f"{name}_{s}", m, g(s * w * 0.24, -h * 0.60, -0.62 - 0.1 * s), g(s * w * (0.24 + lean), h * wk.RNG.uniform(0.58, 0.68), -0.62 - 0.1 * s), 0.40, 0.30, 0.02, mat=m["bough"], sides=6, knots=False)
-    return parts
+def framed(name, m, g, w, h, belly=0.5, mat="hide", dip=0.0, over=(0.5, 1.2)):
+    """A hide laced into a frame of four boughs bound where they cross, w by h between their middles, swelling out by belly; dip: how much of it from below
+    was dipped in tar (a share of its height)."""
+    a, b, parts, more = w / 2, h / 2, [], lambda: wk.RNG.uniform(*over)
+    way_ = lambda p, q: (g(*q) - g(*p)).normalized()  # noqa: E731
+    lean = [wk.RNG.uniform(-0.16, 0.16) for _ in range(4)]
+    for s, e, f in ((-1, *lean[:2]), (1, *lean[2:])):
+        parts += wk.pole(f"{name}_side{s}", m, g(s * a - e, -b - more(), -0.3), g(s * a + e, b + more(), -0.3), 0.38, 0.29, 0.012, mat=m["bough"], sides=6, knots=False)
+        parts += wk.pole(f"{name}_bar{s}", m, g(-a - more(), s * b - f, 0.30), g(a + more(), s * b + f, 0.30), 0.34, 0.27, 0.012, mat=m["bough"], sides=6, knots=False)
+    for i in (-1, 1):
+        for j in (-1, 1):
+            parts += crossed(f"{name}_tie{i}{j}", m, g(i * a, j * b, -0.3), way_((0, 0, 0), (0, 1, 0)), 0.34, g(i * a, j * b, 0.30), way_((0, 0, 0), (i * j, 0, 0)), 0.31, 2, both=False, thick=0.13)
+    nu, nv = (3 * max(2, round(q / 2.1)) for q in (w, h))
+    edge = lambda n: [0.42 + (wk.RNG.uniform(0.20, 0.36) if i % 3 else wk.RNG.uniform(-0.04, 0.06)) for i in range(n + 1)]  # noqa: E731
+    left, right, foot, head = edge(nv), edge(nv), edge(nu), edge(nu)
+
+    def at(i, j, more=0.0):
+        """Where the hide's point i of nu across and j of nv up is, more further in from the frame."""
+        u0, u1, v0, v1 = left[j] - a + more, a - right[j] - more, foot[i] - b + more, b - head[i] - more
+        return u0 + (u1 - u0) * i / nu, v0 + (v1 - v0) * j / nv, 0.1 + belly * math.sin(math.pi * i / nu) * math.sin(math.pi * j / nv)
+    x = Mould(name)
+    skin = lambda i, j, o: g(*(lambda u, v, d: (u, v, d + o))(*at(i, j)))  # noqa: E731
+    x.loft([[skin(i, j, 0.12) for j in range(nv + 1)] + [skin(i, j, -0.12) for j in range(nv, -1, -1)] for i in range(nu + 1)], m[mat],
+           tones=[0.7] + [_off(0.06) for _ in range(nu - 1)] + [0.7], side=[0.75] + [1.0] * (nv - 1) + [0.75] + [0.6] * (nv + 1))
+    if dip:
+        o, down = g(0, -b, 0), way_((0, 0, 0), (0, -1, 0))
+        for ids, _, _, tones, *_ in x.faces:
+            tones[:] = [wk._mul(t, 1 - 0.58 * min(1.0, max(0.0, ((x.points[i] - o).dot(down) / h + dip) / 0.08))) for t, i in zip(tones, ids)]
+    for j in range(0, nv + 1, 3):                         # laced to the uprights, and between them to the bars
+        for i, s in ((0, -1), (nu, 1)):
+            u, v, d = at(i, j)
+            p, q, e = at(i, j, 0.4)
+            cord(x, [g(p, q, e + 0.12), g(u, v, d + 0.26), g(s * a, v + 0.05, 0.16), g(s * (a + 0.42), v + 0.1, -0.3), g(s * a, v + 0.12, -0.70)], 0.10, m["cord"], 3)
+    for i in range(3, nu, 3):
+        for j, s in ((0, -1), (nv, 1)):
+            u, v, d = at(i, j)
+            p, q, e = at(i, j, 0.4)
+            cord(x, [g(p, q, e + 0.12), g(u, v, d + 0.24), g(u + 0.05, s * b, 0.70), g(u + 0.1, s * (b + 0.38), 0.30), g(u + 0.12, s * b, -0.05)], 0.10, m["cord"], 3)
+    return parts + [x.done()]
 
 
 def hurdle(name, m, g, w, h, uprights=6, arch=0.22, mat="pole", over=(0.5, 1.4), under=(0.3, 0.8)):

@@ -39,7 +39,7 @@ public sealed partial class MadBeepMod
             // The boiler's bolted end, the boom and its rudder.
             new BodyBox(new Vector3(0, -0.8f, 34.5f), new Vector3(26, 21, 5)),
             new BodyBox(new Vector3(0, 13.2f, -35), new Vector3(15, 5.5f, 41)),
-            new BodyBox(new Vector3(0, 28, -56), new Vector3(5, 19, 19)),
+            new BodyBox(new Vector3(0, 28, -56), new Vector3(3, 19, 19)),
             // The frames' legs and arms, the engines in the saddle, the gear pots in the arms' ends and their cones.
             new BodyBox(new Vector3(20.2f, -3.5f, 6), new Vector3(6, 19, 4.6f)), new BodyBox(new Vector3(-20.2f, -3.5f, 6), new Vector3(6, 19, 4.6f)),
             new BodyBox(new Vector3(20.2f, -3.5f, -14), new Vector3(6, 19, 4.6f)), new BodyBox(new Vector3(-20.2f, -3.5f, -14), new Vector3(6, 19, 4.6f)),
@@ -102,7 +102,7 @@ public sealed partial class MadBeepMod
     /// <summary>
     /// The radius of each of the two rotors with <paramref name="blades"/>.
     /// </summary>
-    static float BeamTwinRadius(ComponentDefinition blades) => blades.Id == Components.BroadLongBlades.Id ? 35 : 33;
+    static float BeamTwinRadius(ComponentDefinition blades) => blades.Id == Components.BroadLongBlades.Id ? 45.5f : 43;
 
     /// <summary>
     /// The flywheel and the shaft of the engine on <paramref name="side"/>, turning with it; they turn against each other as the rotors do.

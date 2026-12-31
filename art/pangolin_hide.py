@@ -1,5 +1,5 @@
 """The Pangolin's armour (build_pangolin.py): its hide of lapped plates in three stages, each over the stock body. Scrap: what there was, hung where it is
-hit first: odd plates on the doors, before the cooler, on the front wheels' shoulders and beside the riders' heads, round shields along the bed. Plates: the
+hit first: odd plates on the doors, before the cooler, on the front wheels' shoulders and beside the riders' heads, over the tanks and the hind wheels. Plates: the
 bonnet and the hump scaled to their eaves, the doors, the front wheels. Heavy: the whole hide, a third layer over the riders with blades on its ridge, the
 knees, skirts from the rims to the hubs."""
 import math
@@ -7,7 +7,7 @@ import math
 from mathutils import Vector
 
 from pangolin_scales import Wall, curve_at, ease
-from pangolin_shape import KNEE, SNOUT, SNOUT_ROWS, knee_at, lay, rear_wall, rim_at, shield, sided, yard
+from pangolin_shape import KNEE, SNOUT, SNOUT_ROWS, knee_at, lay, rear_wall, rim_at, sided, yard
 
 V = Vector
 METALS = ("iron", "iron", "steel", "dusk")
@@ -83,15 +83,16 @@ def build_scrap(m):
     front = Wall(lambda q, s: (s, 2.75 - q, 30.95 + 0.10 * q), (0, 0, 1))
     y.scale("cooler_plate", front, 0.0, -0.5, 9.0, 3.5, m["dusk"], lift=0.1, rise=0.05, turn=1.5, tip=0.06, blunt=4, dome=0.3, beat=0.2, ragged=0.25, shut=True,
             rivets=((-0.75, 0.2, 0.42), (0.75, 0.2, 0.42)))
-    # Round shields lashed to the rims, over the tanks and the hind wheels: a row of three on each side, with the body's own on the left.
-    for side, z, r, mat in ((-1, -7.2, 3.5, "hide"), (-1, -14.9, 4.0, "deck"), (-1, -22.7, 3.6, "pelt"), (1, -14.7, 3.7, "hide"), (1, -22.2, 3.5, "deck")):
-        h = 3.3 + y.rng.uniform(-0.25, 0.25)
-        shield(y, m, f"shield{side}{z}", (side * 14.95, h, z), (side, 0.10, 0.0), r, m[mat])
-        for dz in (-0.34 * r, 0.34 * r):
-            up, on = rim_at(z + dz), h + 0.72 * r
-            ring = [(side * 14.75, on - 0.3, z + dz), (side * 14.6, on, z + dz), (side * 13.4, up + 1.3, z + dz + 0.1), (side * 10.7, up + 1.32, z + dz + 0.2), (side * 10.6, up - 1.3, z + dz),
-                    (side * 13.2, up - 1.4, z + dz - 0.1), (side * 14.6, on - 0.7, z + dz)]
-            y.pipe(f"lash{side}{z}{dz}", ring, 0.2, m["rope"], bend=0.5, sides=6, steps=2)
+    # Over the tanks and the hind wheels, each on two straps nailed to the rim.
+    for name, side, z, w, long, mat, turn in (("tank_right", -1, -7.9, 7.6, 6.6, "rust", -2.5), ("tank_left", 1, -7.4, 6.6, 7.2, "steel", 3), ("hind_right", -1, -18.6, 9.0, 4.6, "iron", 3.5),
+                                              ("hind_left", 1, -17.3, 8.2, 4.9, "dusk", -4)):
+        over, q, lift = skirt(side), 1.5, 0.2
+        y.scale(name, over, q, z, w, long, m[mat], lift=lift, rise=0.03, turn=turn, tip=0.14, blunt=3.2, dome=0.4, beat=0.2, ragged=0.3, shut=True, rivets=((-0.05, 0.8, 0.42),))
+        for s in (z - 0.27 * w, z + 0.27 * w):
+            up = rim_at(s)
+            pts = [(side * 13.15, up + 0.8, s), (side * 13.2, up + 0.1, s), over.at(q + 0.1, s, lift + 0.85), over.at(q + 1.7, s, lift + 0.95)]
+            strap(f"{name}_strap{s}", pts, [(side, 0.1, 0), (side, 0.4, 0), (side, 0.5, 0), (side, 0.1, 0)])
+            y.spots += [((side * 13.4, up + 0.5, s), (side, 0, 0), 0.36), (tuple(over.at(q + 1.3, s, lift + 1.15)), (side, 0.1, 0), 0.4)]
     y.drive("rivets", m["iron"])
     return parts
 

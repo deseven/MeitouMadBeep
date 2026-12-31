@@ -40,7 +40,7 @@ def hook(s, m, e, z, face, foot, head, width=1.25):
 
 def door_gun(m, bone, e):
     """An outrigger on the side e, so long that a harpoon gun's or a crossbow's tail clears the belts however it turns: two arms from the sill, held by a
-    strut from the runner; on them the gunner's low seat, right outside the doorway, a footboard behind a shield of laced boards for the shins, and a raked
+    strut from the runner; on them the gunner's low seat, right outside the doorway, a footboard behind a screen of laced boards for the shins, and a raked
     post. The gun stands on the post's plate, whose three toes are for the crossbows' tripod. The chest of rounds stands behind the seat."""
     on = lambda x, y, z: V((e * x, y, z))  # noqa: E731
     gx, gy, gz = GUN
@@ -73,8 +73,8 @@ def door_gun(m, bone, e):
         for x in (20.0, 22.25):
             s.stud(on(x, -8.12, z), UP, m["raw"], 0.26, 0.14)
     parts.append(s.build())
-    parts += boards("legshield", m, *sided(e, (23.95, -9.2, 6.6), (23.95, -9.2, -2.9), (24.65, -3.3, -2.2), (24.65, -3.3, 5.9)), 5, "lame", odd={1 if e > 0 else 3: bone["paint"]})
-    parts += bent("shieldtop", m, [on(24.6, -3.15, 6.6), on(24.75, -3.0, 4.3), on(24.75, -3.0, -0.6), on(24.6, -3.15, -2.9)], 1.3, (1, 0, 0))
+    parts += boards("shinscreen", m, *sided(e, (23.95, -9.2, 6.6), (23.95, -9.2, -2.9), (24.65, -3.3, -2.2), (24.65, -3.3, 5.9)), 5, "lame", odd={1 if e > 0 else 3: bone["paint"]})
+    parts += bent("screentop", m, [on(24.6, -3.15, 6.6), on(24.75, -3.0, 4.3), on(24.75, -3.0, -0.6), on(24.6, -3.15, -2.9)], 1.3, (1, 0, 0))
     s = Shape("head", Frame(on(gx, gy - 1.75, gz), UP, (0, 0, 1)))
     wk._turned(s, [(0.0, 1.25), (0.55, 1.6), (0.85, 2.9), (1.35, 3.2), (1.6, 3.05), (1.75, 2.8)], [m["frame"]] * 3 + [m["edge"], m["frame"]], 12)
     for k in range(6):
@@ -307,34 +307,6 @@ def heavy_doorway(m, bone, e):
     return parts
 
 
-def shield(name, m, at, out, r, mats, turn=0.0):
-    """A round shield of five boards in an iron rim, a boss in its middle."""
-    s = Shape(name, Frame(at, out, (0, 1, 0)))
-    ct, st = math.cos(turn), math.sin(turn)
-    spin = lambda x, y, w: V((x * ct - y * st, x * st + y * ct, w))  # noqa: E731
-    dome = lambda x, y: 0.16 * r * (1 - x * x - y * y)  # noqa: E731
-    edge = (-0.97, -0.6, -0.2, 0.2, 0.6, 0.97)
-    for i, (a, b) in enumerate(zip(edge, edge[1:])):
-        s.new(wk._rng.uniform(0.8, 1.1))
-        h = [(x, 0.96 * math.sqrt(max(0.05, 1 - x * x))) for x in (a + 0.02, (a + b) / 2, b - 0.02)]
-        pts, lift = [(x, -y) for x, y in h] + [(x, y) for x, y in h[::-1]], 0.08 * (i % 2)
-        lo = s.add([spin(x * r, y * r, dome(x, y) - 0.25 + lift) for x, y in pts], 0.8)
-        hi = s.add([spin(x * r, y * r, dome(x, y) + 0.22 + lift) for x, y in pts])
-        mid = s.add([spin(h[1][0] * r, 0, dome(h[1][0], 0) + 0.3 + lift)])[0]
-        c = wk._mat(m, mats[i % len(mats)])
-        s.loft(lo, hi, c, 1.05)
-        s.cap(lo, c, 0.7, back=True)
-        for p, q in zip(hi, hi[1:] + hi[:1]):
-            s.face((p, q, mid), c)
-    ring = [spin(r * math.cos(a), r * math.sin(a), 0) for a in (math.tau * i / 16 for i in range(16))]
-    wk._band(s, m, ring, [p.normalized() for p in ring], V((0, 0, 1)), 0.95, 0.24, m["iron"], stitch=False, closed=True, deep=0.25)
-    wk._turned(s, [(0.2, 1.45), (0.75, 1.4), (1.25, 0.95), (1.5, 0.35)], [m["iron"], m["edge"], m["iron"]], 10)
-    for i in range(6):
-        a = math.tau * (i + 0.5) / 6
-        s.stud(spin(0.8 * r * math.cos(a), 0.8 * r * math.sin(a), 0.4), V((0, 0, 1)), m["raw"], 0.26, 0.3)
-    return [s.build()]
-
-
 def tied(name, m, p, along, r=1.05, length=1.6):
     """A few turns of cord round a bar at p, where a board is lashed to it."""
     d = V(along).normalized() * (length / 2)
@@ -342,7 +314,7 @@ def tied(name, m, p, along, r=1.05, length=1.6):
 
 
 def scrap_left(m, bone):
-    """What a crew hangs up for itself, on the left: two boards leaning in the sill's hook, one further back, a round shield on the rail."""
+    """What a crew hangs up for itself, on the left: two boards leaning in the sill's hook, one further back, a panel of three hung on the rail."""
     way, s = rail(0) - rail(-1), Shape("props")
     plank(s, m, (15.5, -9.3, 6.4), (17.3, 6.6, 4.3), (1, 0.1, 0), 2.1, "lame")
     plank(s, m, (15.6, -9.3, 4.0), (17.4, 4.7, 2.3), (1, 0.1, 0), 2.0, "other")
@@ -352,10 +324,13 @@ def scrap_left(m, bone):
     parts = [s.build()]
     for i, z in enumerate((4.4, -7.6)):
         parts += tied(f"lash{i}", m, rail(z) + V((0.55, 0, 0)), way, 1.35, 1.5)
-    parts += shield("shield", m, (17.5, 0.9, -2.6), (1, 0.08, 0.05), 3.7, ("lame", "other"), 0.3)
+    field = ((17.0, -3.7, 0.3), (17.0, -3.4, -5.6), (17.5, 3.3, -5.3), (17.5, 3.7, 0.1))
+    parts += boards("hung", m, *sided(1, *field), 3, "other", odd={2: "lame"})
+    a, b = (V(field[k]).lerp(V(field[j]), 0.84) + V((0.95, 0, 0)) for k, j in ((0, 3), (1, 2)))
+    parts += bent("hungbar", m, [a, b], 1.2, (0, 1, 0), high=0.5)
     s = Shape("cords")
     for z in (-0.9, -4.1):
-        rod(s, rail(z) + V((0.6, 0.3, 0)), (17.7, 3.9, z * 0.9 - 0.2), 0.24, m["rope"], 5)
+        rod(s, rail(z) + V((0.6, 0.3, 0)), a.lerp(b, (z - a.z) / (b.z - a.z)) + V((0.1, 0.1, 0)), 0.24, m["rope"], 5)
     parts.append(s.build())
     for i, z in enumerate((-0.9, -4.1)):
         parts += tied(f"cord{i}", m, rail(z), way, 0.95, 0.9)
@@ -363,7 +338,7 @@ def scrap_left(m, bone):
 
 
 def scrap_right(m, bone):
-    """And on the right: a tall shield of three boards beside the pilot, two long boards lashed across the rear half."""
+    """And on the right: a tall panel of three boards beside the pilot, two long boards lashed across the rear half."""
     field = ((16.7, -7.4, 5.2), (16.7, -7.8, -1.0), (17.1, 4.0, -0.8), (17.1, 4.5, 4.4))
     turn = lambda x, y, z: V((-x, y, z))  # noqa: E731
     parts = boards("tower", m, *sided(-1, *field), 3, "lame", odd={1: m["other"]})

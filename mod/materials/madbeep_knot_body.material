@@ -1,3 +1,18 @@
+material madbeep_knot_Lead
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture BoneLoop_DIF_WHITE_HI.dds
+            }
+        }
+    }
+}
+
 material madbeep_knot_Flange
 {
     technique
@@ -13,7 +28,26 @@ material madbeep_knot_Flange
     }
 }
 
-material madbeep_knot_Lead
+material madbeep_knot_Hole
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture wall02.dds
+            }
+            texture_unit normal
+            {
+                texture wall02_n.dds
+            }
+        }
+    }
+}
+
+material madbeep_knot_Iron
 {
     technique
     {
@@ -43,7 +77,7 @@ material madbeep_knot_Raw
     }
 }
 
-material madbeep_knot_Accent
+material madbeep_knot_Blue
 {
     technique
     {
@@ -62,25 +96,6 @@ material madbeep_knot_Accent
     }
 }
 
-material madbeep_knot_Rope
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture madbeep_rope_g04.png
-            }
-            texture_unit normal
-            {
-                texture madbeep_rope_g04_n.png
-            }
-        }
-    }
-}
-
 material madbeep_knot_Tank
 {
     technique
@@ -91,6 +106,25 @@ material madbeep_knot_Tank
             texture_unit diffuse
             {
                 texture greywall02.dds
+            }
+            texture_unit normal
+            {
+                texture Scratch_C_13_n.dds
+            }
+        }
+    }
+}
+
+material madbeep_knot_Accent
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Scratch_C_13.dds
             }
             texture_unit normal
             {
@@ -119,7 +153,7 @@ material madbeep_knot_Frame
     }
 }
 
-material madbeep_knot_Iron
+material madbeep_knot_Plain
 {
     technique
     {
@@ -128,13 +162,17 @@ material madbeep_knot_Iron
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture BoneLoop_DIF_WHITE_HI.dds
+                texture Scratch_C_45.dds
+            }
+            texture_unit normal
+            {
+                texture Scratch_C_45_n.dds
             }
         }
     }
 }
 
-material madbeep_knot_Oil
+material madbeep_knot_Sheet
 {
     technique
     {
@@ -143,11 +181,30 @@ material madbeep_knot_Oil
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture wall02.dds
+                texture basicGate.dds
             }
             texture_unit normal
             {
-                texture wall02_n.dds
+                texture basicGate_n.dds
+            }
+        }
+    }
+}
+
+material madbeep_knot_Brown
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Corrosion_C_12.dds
+            }
+            texture_unit normal
+            {
+                texture Corrosion_C_12_n.dds
             }
         }
     }
@@ -163,25 +220,6 @@ material madbeep_knot_Deck
             texture_unit diffuse
             {
                 texture BoneLoop_DIF_WHITE_HI.dds
-            }
-        }
-    }
-}
-
-material madbeep_knot_Hole
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture wall02.dds
-            }
-            texture_unit normal
-            {
-                texture wall02_n.dds
             }
         }
     }
@@ -221,22 +259,7 @@ material madbeep_knot_Burnt
     }
 }
 
-material madbeep_knot_Lamp
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture HarpoonLight_DIF.dds
-            }
-        }
-    }
-}
-
-material madbeep_knot_Canvas
+material madbeep_knot_Lagging
 {
     technique
     {
@@ -255,7 +278,7 @@ material madbeep_knot_Canvas
     }
 }
 
-material madbeep_knot_Sheet
+material madbeep_knot_Lamp
 {
     technique
     {
@@ -264,17 +287,13 @@ material madbeep_knot_Sheet
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture basicGate.dds
-            }
-            texture_unit normal
-            {
-                texture basicGate_n.dds
+                texture HarpoonLight_DIF.dds
             }
         }
     }
 }
 
-material madbeep_knot_Second
+material madbeep_knot_Oil
 {
     technique
     {
@@ -283,11 +302,11 @@ material madbeep_knot_Second
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture greywall02.dds
+                texture wall02.dds
             }
             texture_unit normal
             {
-                texture Scratch_C_13_n.dds
+                texture wall02_n.dds
             }
         }
     }

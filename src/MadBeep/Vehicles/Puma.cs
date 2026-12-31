@@ -6,11 +6,11 @@ namespace MadBeep;
 public sealed partial class MadBeepMod
 {
     /// <summary>
-    /// The Puma: a muscle car's front on a pickup's back, cobbled from scrap, 4.7 m long (its physics box 19 by 8 by 48); its rear wheels of
-    /// 0.36 m radius driven (or all four), the front ones steering, 2.8 m apart. A bonnet with a scoop, two round headlamps in the grille's ends, a two-seat
-    /// cab and a pickup bed behind it that takes a bay's kit; a 5 by 5 inventory of its own (art/build_puma.py makes its meshes). It
-    /// hits the characters it runs into. A 905 kg chassis that needs an engine, springs and tyres (<see cref="PumaSlots"/>: its stock
-    /// V6, springs and all-terrain tyres make it 1315 kg, 80 kW, 85 km/h).
+    /// The Puma: a small pickup a smith made after one that had worn out, of heavy plates bolted to angle iron, 4.7 m long (its physics box 19 by 8
+    /// by 48); its rear wheels of 0.36 m radius driven (or all four), the front ones steering, 2.8 m apart. The engine under a closed bonnet
+    /// with a grate for its heat, two deep headlamps in the grille's ends, a two-seat cab, and behind it a bed of boards that takes a bay's kit; a 5
+    /// by 5 inventory of its own (art/build_puma.py makes its meshes). It hits the characters it runs into. A 905 kg chassis that needs
+    /// an engine, springs and tyres (<see cref="PumaSlots"/>: its stock V6, springs and all-terrain tyres make it 1315 kg, 80 kW, 85 km/h).
     /// </summary>
     static VehicleDefinition Puma(string id, string name) => new(id)
     {
@@ -22,7 +22,7 @@ public sealed partial class MadBeepMod
         // The engine's weight up front.
         CentreOfMass = new Vector3(0, -2.5f, 2),
         Power = VehiclePower.Engine(0),
-        // A boxy armoured pickup's air drag (about 2 m²): flat out it runs to its gearbox's redline, 85 km/h on the V6.
+        // A small boxy pickup's air drag (about 2 m²): flat out it runs to its gearbox's redline, 85 km/h on the V6.
         Drag = 0.12f,
         Resistance = 0.12f,
         Impacts = Impacts,
@@ -30,7 +30,7 @@ public sealed partial class MadBeepMod
         Wheels = PumaWheels(),
         // The stock springs' differentials (the lifted axles' are lower).
         Drivetrain = Drivetrain with { Height = -3 },
-        // The cushions' tops at y -1.7 (low, the heads under the roof; the legs reach below the floor), their middles at z 2.85: the
+        // The cushions' tops at y -1.7 (low, the heads under the roof; the feet in wells below the floor), their middles at z 2.85: the
         // sitting clip's hips 4.5 above and 1.5 ahead of the feet. In the cab, so held in.
         Seats =
         [
@@ -38,48 +38,43 @@ public sealed partial class MadBeepMod
             new SeatDefinition(new Vector3(3.8f, -6.2f, 1.35f)) { Clip = Poses.SitLow, Name = "Passenger", Side = 1 },
         ],
         Inventory = new InventoryDefinition(5, 5) { Stacks = false },
-        // The headlamps in the grille's ends, their glass at z 22.8 (art/build_puma.py).
+        // The headlamps in the grille's ends, their glass at z 22.8 (art/puma_form.py).
         Lights = HeadLights(6.9f, 0.9f, 23.25f),
         // A car's twin horn (the framework's).
         Horn = new HornDefinition(),
-        // One pipe a bank, out under the rear bumper (art/build_puma.py).
+        // One pipe a bank, out under the tail beam (art/puma_form.py).
         Exhausts = Pair(5.4f, -3.6f, -23.15f, new Vector3(0, 0.1f, -1)),
-        // The bonnet's scoop over the engine (art/build_puma.py, 3.25 ahead in the vehicle's space).
+        // Over the grate in the bonnet (art/puma_skin.py, 3.25 ahead in the vehicle's space).
         WreckFire = new Vector3(0, 5.3f, 15.5f),
         WreckFireSize = 15,
         Slots = PumaSlots(),
     };
 
     /// <summary>
-    /// The Puma's slots: its engine (the medium bay; the V8 and the V10 show an air cleaner through its scoop, the diesels a pre-cleaner), its suspension (the off-road and the
-    /// lifted ones on its lifted axles, the body 10 and 18 cm higher) and its tyres, all three needed, a place for an AWD kit
-    /// (without one only the rear wheels are driven), and its bed (its floor at y -0.4, z -1.55 to -21.35; art/build_puma.py): four
-    /// seats in two rows (their cushions' tops at y 2, their middles at z -6.35 and -14.95), cargo racks, or a crossbow turret on a
-    /// pedestal over the rear axle, tall enough to fire over the cab, its gunner on a stool in front of it; and armour up to plates.
+    /// The Puma's slots: its engine (the medium bay; whichever it is, nothing of it shows under the closed bonnet), its suspension (the off-road and
+    /// the lifted ones set the body 10 and 18 cm higher, each drawn with the axles where its wheels rest) and its tyres, all three needed, a
+    /// place for an AWD kit (without one only the rear wheels are driven), and its bed (its floor at y -0.4, z -1.55 to -21.35;
+    /// art/puma_kits.py): four seats on two benches (their cushions' tops at y 1.6, their middles at z -7.15 and -16.35), cargo racks as high as
+    /// the roof, or a pedestal over the rear axle, tall enough for any gun to fire over the cab, its gunner on a seat in front of it; and armour
+    /// up to plates (art/puma_armour.py).
     /// </summary>
     static SlotDefinition[] PumaSlots()
     {
-        var engine = new Vector3(0, 2, 15.5f);
+        // The legs of whoever rides in the bed are drawn up: the headboard or the bench before them is close.
+        static SeatDefinition Riding(float x, float z, int side = -1) => new(new Vector3(x, -2.9f, z)) { Clip = Poses.SitLowTucked, Side = side, Secured = false };
         return
         [
             Components.EngineBay("engine", "Engine", EngineTier.Medium) with
             {
-                Required = true, Stock = Components.V6,
-                Mount = engine, Point = OnTop("puma", 0, 16), Box = Beside("puma", 1, 15.2f),
-                Adapt = Shown(engine, (Components.V8, "madbeep_puma_engine_v8.mesh"), (Components.V10, "madbeep_puma_engine_v8.mesh"),
-                    (Components.V6Diesel, "madbeep_puma_engine_diesel.mesh"), (Components.V8Diesel, "madbeep_puma_engine_diesel.mesh"),
-                    (Components.V10Diesel, "madbeep_puma_engine_diesel.mesh")),
+                Required = true, Stock = Components.V6, Mount = new Vector3(0, 2, 15.5f), Point = OnTop("puma", 0, 16), Box = Beside("puma", 1, 15.2f), Draws = false,
                 Fit = (d, _) => Voiced(d, 0, 1500),
             },
             Components.GearboxBay(EngineTier.Medium, Components.StockGearbox(EngineTier.Medium)) with { Point = OnTop("puma", 0, 9), Box = Beside("puma", -1, 9) },
             // Under the bed, behind the cab.
             .. Tanked(EngineTier.Medium, ("Fuel tank", new Vector3(4, -3, -5), OnTop("puma", 4, -5), Beside("puma", 1, -5))),
-            // The lifted suspension on the off-road one's axles, set 8 cm lower under longer springs.
             Sprung(new SlotDefinition("suspension") { Point = OnTop("puma", -4.9f, 15.2f), Box = Beside("puma", -1, 15.2f) },
                 [new(Components.StockSprings, 40), new(Components.OffRoadSprings, 55, 1), new(Components.LongSprings, 70, 1.8f, 1.2f)], PumaRest,
-                kit => kit.Id == Components.StockSprings.Id ? [new("madbeep_puma_axles.mesh")]
-                    : kit.Id == Components.LongSprings.Id ? [new("madbeep_puma_axles_lifted.mesh") { Offset = new Vector3(0, -0.8f, 0) }]
-                    : [new("madbeep_puma_axles_lifted.mesh")]),
+                kit => [new(kit.Id == Components.StockSprings.Id ? "madbeep_puma_axles.mesh" : kit.Id == Components.LongSprings.Id ? "madbeep_puma_axles_long.mesh" : "madbeep_puma_axles_lifted.mesh")]),
             new SlotDefinition("tyres")
             {
                 Name = "Wheels", Kind = Components.Tyres, Width = 6, Height = 6, Required = true, Stock = Components.AllTerrainTyres,
@@ -96,19 +91,23 @@ public sealed partial class MadBeepMod
                 Adapt = Fitted(
                     (Components.PumaBenches, [new("madbeep_puma_seats.mesh")],
                     [
-                        new SeatDefinition(new Vector3(-3.2f, -2.5f, -8.65f)) { Clip = Poses.SitLowTucked, Name = "Bed front right", Side = -1, Secured = false },
-                        new SeatDefinition(new Vector3(3.2f, -2.5f, -8.65f)) { Clip = Poses.SitLowTucked, Name = "Bed front left", Side = 1, Secured = false },
-                        new SeatDefinition(new Vector3(-3.2f, -2.5f, -17.85f)) { Clip = Poses.SitLowTucked, Name = "Bed rear right", Side = -1, Secured = false },
-                        new SeatDefinition(new Vector3(3.2f, -2.5f, -17.85f)) { Clip = Poses.SitLowTucked, Name = "Bed rear left", Side = 1, Secured = false },
+                        Riding(-3.35f, -8.65f) with { Name = "Bed front right" }, Riding(3.35f, -8.65f, 1) with { Name = "Bed front left" },
+                        Riding(-3.35f, -17.85f) with { Name = "Bed rear right" }, Riding(3.35f, -17.85f, 1) with { Name = "Bed rear left" },
                     ]),
                     (Components.PumaRacks, [new("madbeep_puma_cargo.mesh")], null),
-                    // The turret's foot on the pedestal's ring; the gunner's stool's top at y 1.
+                    // The gun's foot on the pedestal's top plate.
                     (Components.PumaGunTub, [new("madbeep_puma_turret.mesh")],
                     [
-                        Manning(new SeatDefinition(new Vector3(0, -3.5f, -8.65f)) { Name = "Gunner", Secured = false }, new Vector3(0, 6.8f, -12.75f), 0),
+                        Manning(Riding(0, -8.65f) with { Name = "Gunner" }, new Vector3(0, 6.8f, -12.75f), 0),
                     ])),
             },
-            Armoured("puma", OnTop("puma", 0, 1), Beside("puma", -1, 1), 150, 350),
+            Armoured("puma", OnTop("puma", 0, 1), Beside("puma", -1, 1), 150, 350) with
+            {
+                // What hangs over the rear wheels: the balloon tyres stand out past it.
+                AdaptBeside = (kit, installed) => installed.GetValueOrDefault("tyres")?.Id == Components.BalloonTyres.Id
+                    ? kit
+                    : kit with { Parts = [.. kit.Parts ?? [], new VehiclePart(kit.Id == Components.ScrapPlates.Id ? "madbeep_puma_skirts_scrap.mesh" : "madbeep_puma_skirts_plates.mesh")] },
+            },
         ];
     }
 
@@ -118,9 +117,9 @@ public sealed partial class MadBeepMod
     const float PumaRest = -3;
 
     /// <summary>
-    /// The Puma's four wheels resting at (+-7.8, -3, 15.25) and, wider under the bed's flares, (+-8.7, -3, -12.75) under the drawn axles
-    /// (its suspension's slot sets their mounts over that by their travel), radius 3.6: the rear ones driven (an AWD kit drives
-    /// all), the front ones steering, the left ones mirrored. Their travel is the off-road springs' (the stock ones have 0.6 of it: 2).
+    /// The Puma's four wheels as they rest on its stock axles: inside the wings at (+-7.8, -3, 15.25) and wider, under the guards on the bed's sides,
+    /// at (+-8.7, -3, -12.75) (its suspension's slot sets their mounts over that by their travel), radius 3.6: the rear ones driven (an AWD kit
+    /// drives all), the front ones steering, the left ones mirrored. Their travel is the off-road springs' (the stock ones have 0.6 of it: 2).
     /// </summary>
     static WheelDefinition[] PumaWheels()
     {

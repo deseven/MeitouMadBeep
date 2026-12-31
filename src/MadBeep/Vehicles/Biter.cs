@@ -43,8 +43,8 @@ public sealed partial class MadBeepMod
             new SeatDefinition(new Vector3(4.7f, -4.1f, -2.2f)) { Clip = Poses.SitLow, Name = "Passenger", Side = 1 },
         ],
         Inventory = new InventoryDefinition(5, 5) { Stacks = false },
-        // The one caged lamp, on an arm out of the gate's right post (art/build_biter.py).
-        Lights = [new VehicleLight(new Vector3(-12.35f, 7.7f, 9.2f), new Vector3(0, -0.12f, 1)) { Draw = LampDraw }],
+        // On arms out of the gate's posts (art/build_biter.py).
+        Lights = HeadLights(12.35f, 8.1f, 9.8f),
         // A car's twin horn (the framework's).
         Horn = new HornDefinition(),
         // A fat pipe a side, out of the plate knees that hold the gate to the rails, over the front wheels' backs: every engine blows into

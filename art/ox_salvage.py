@@ -7,7 +7,7 @@ build_ox.py exports what is made here: build_body (pod, shell, rack, frame, the 
 body is fitted) and build_axles (each suspension's).
 
 Game points: units of 10 cm, x across (+x the vehicle's left, the driver at -6), y up, z forward, the origin in the middle of the physics box
-(24 x 10 x 74). Ox.cs has the same places: the wheels, seats, lamp, exhaust, engine mount and tanks.
+(24 x 10 x 74). Ox.cs has the same places: the wheels, seats, lamps, exhaust, engine mount and tanks.
 """
 import math
 import os
@@ -532,14 +532,17 @@ def rack(m, add):
         for yy in (-1.65, 1.65):
             add(lump(f"ear{side}{yy}", [(x + dx, y + yy + dy, zz) for dy in (-0.3, 0.3) for dx, zz in ((-1.7, 35.8), (1.7, 35.8), (-1.3, 34.0), (1.3, 34.0), (-0.6, 33.4), (0.6, 33.4))], m["iron"], 0.1))
         add(cylinder(f"pin{side}", (x, y + 0.2, 34.6), 0.62, 5.0, m["worn"], axis="y", segments=10, bevel=0.15))
-    # The one lamp, on a bracket off the rack's left end: a deep bucket with two bars across.
-    lx, ly, lz = LAMP
-    add(sweep("lamp_post", [(lx, y + 1.2, z - 0.2), (lx, ly - 2.2, z - 0.4), (lx, ly - 1.2, lz - 0.9)], [(-0.5, -0.35), (0.5, -0.35), (0.5, 0.35), (-0.5, 0.35)], m["iron"], up=(1, 0, 0), edge=0.08))
-    add(revolve("lamp", LAMP, (0, -0.06, 1), [(-2.2, 0.05), (-2.2, 0.9), (-1.6, 1.5), (-0.4, 1.85), (0.9, 1.85), (0.9, 0.1)], m["iron"], 18))
-    add(lathe("lamp_rim", LAMP, (0, -0.06, 1), [(0.5, 1.55), (0.5, 2.15), (1.2, 2.15), (1.4, 1.9), (1.4, 1.55)], m["worn"], 18))
-    add(revolve("lamp_lens", LAMP, (0, -0.06, 1), [(0.85, 1.6), (1.1, 1.3), (1.2, 0.6), (1.22, 0.05)], m["lens"], 16))
-    for dx in (-0.6, 0.6):
-        add(bar(f"lamp_bar{dx}", (lx + dx, ly - 1.8, lz + 1.55), (lx + dx, ly + 1.7, lz + 1.35), 0.32, 0.3, m["iron"], up=(0, 0, 1), edge=0))
+    # The two lamps, each on a bracket off the rack: deep buckets with two bars across.
+    ly, lz = LAMP[1:]
+    for side in (-1, 1):
+        lx = side * LAMP[0]
+        at = (lx, ly, lz)
+        add(sweep(f"lamp_post{side}", [(lx, y + 1.2, z - 0.2), (lx, ly - 2.2, z - 0.4), (lx, ly - 1.2, lz - 0.9)], [(-0.5, -0.35), (0.5, -0.35), (0.5, 0.35), (-0.5, 0.35)], m["iron"], up=(1, 0, 0), edge=0.08))
+        add(revolve(f"lamp{side}", at, (0, -0.06, 1), [(-2.2, 0.05), (-2.2, 0.9), (-1.6, 1.5), (-0.4, 1.85), (0.9, 1.85), (0.9, 0.1)], m["iron"], 18))
+        add(lathe(f"lamp_rim{side}", at, (0, -0.06, 1), [(0.5, 1.55), (0.5, 2.15), (1.2, 2.15), (1.4, 1.9), (1.4, 1.55)], m["worn"], 18))
+        add(revolve(f"lamp_lens{side}", at, (0, -0.06, 1), [(0.85, 1.6), (1.1, 1.3), (1.2, 0.6), (1.22, 0.05)], m["lens"], 16))
+        for dx in (-0.6, 0.6):
+            add(bar(f"lamp_bar{side}{dx}", (lx + dx, ly - 1.8, lz + 1.55), (lx + dx, ly + 1.7, lz + 1.35), 0.32, 0.3, m["iron"], up=(0, 0, 1), edge=0))
 
 
 def girders(m, add):

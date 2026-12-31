@@ -1,7 +1,7 @@
 """Builds the Biter in Blender (headless): a town's gate taken apart and driven away. The gate's frame, two square posts and a head beam with a
 hazard board in each corner, is the front wall of a closed cab: before the driver one leaf with a slit, before the passenger a piece of the
 portcullis. Ahead of it two heavy rails make an open cradle in which the engine stands on its bearers as it is; the stubs of two more posts end
-them as a ram, and the gate's chains hold it up. The walkway behind is the load bed, a tall leaf of the gate on its left, a lashed timber on its
+them as a ram, held up by the gate's chains from the head beam's ends. The walkway behind is the load bed, a tall leaf of the gate on its left, a lashed timber on its
 right, the ribbed ramp for a tail gate.
 
     KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python art/build_biter.py -- art/textures mod [--no-ao] [--picture <png>] [--icons mod/icons]
@@ -13,7 +13,7 @@ from biter_gatekit.py, the measures from biter_plan.py.
 
 Drawn in the vehicle's space (units of 10 cm; x across, +x the left, y up, z forward; the physics box 25 by 9 by 62 round the origin): the wheels
 rest at (+-10.6, -3) and z 18 and -17, radius 4.84, the ground is at y -7.84. What the code places too: SEATS, the engines' underside BED (their
-middles at z 14, the V12s' at 16.2), the lamp LAMP, the exhausts PIPE, the bed's floor DECK from z -5.9 to -29, the benches' riders BENCH_X and
+middles at z 14, the V12s' at 16.2), the lamps LAMP, the exhausts PIPE, the bed's floor DECK from z -5.9 to -29, the benches' riders BENCH_X and
 BENCH_ZS, the guns GUNS over GUN_FLOOR.
 """
 import math
@@ -27,10 +27,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from blendkit import (ARGS, OUT_DIR, PICTURE, bake_vertex_ao, box, cylinder, export_tiled, hull, join, picture, placed, reset, steering_wheel,  # noqa: E402
                       suspension_frame, tiled_material, vary, write_tiled_materials)
 from formkit import V, bolts, cut, grid, grime, revolve, sweep  # noqa: E402
-from biter_gatekit import (Face, ball, beam, chain, corner_bolts, cross_lashing, cross_mark, curve, cutter, hbeam, hoop, horn, lashing, panel, portcullis,  # noqa: E402
+from biter_gatekit import (Face, ball, beam, chain, corner_bolts, cross_lashing, cross_mark, curve, cutter, hbeam, hoop, horn, lashing, links, panel, portcullis,  # noqa: E402
                            post_cap, rect, ring, rod, slot_window, stirrup, strap_hinge, stripes, worn)
 from biter_plan import (BED, CUSHION_Z, DECK, DECK_BACK, DECK_FRONT, EYES, FLOOR, FRONT_Z, G, HEAD_Y, HUB, LAMP, PIPE, POST_TOP, POST_X, RAIL_H, RAIL_W, RAIL_X,  # noqa: E402
-                        REAR_Z, RIBS, SEAT_TOP, SEATS, SIDES, TALL, UP, WELL, collector, rail_y, roof_y, side_face)
+                        REAR_Z, RIBS, SEAT_TOP, SEATS, SIDES, STAY, TALL, TURN, UP, WELL, collector, rail_y, roof_y, side_face)
 from biter_armour import build_heavy, build_plates, build_scrap  # noqa: E402
 from biter_bed import build_cargo, build_seats, build_turret  # noqa: E402
 
@@ -154,8 +154,8 @@ def airbox(m, add, more):
 # --- the ram ------------------------------------------------------------------------------------------------------------------------------
 
 def ram(m, add, more):
-    """The stubs of two of the gate's posts on the rails' ends, a forged head on each, and the gate's threshold hung across under them. The chains
-    from the head beam's ends hold it all up."""
+    """The stubs of two of the gate's posts on the rails' ends, a forged head on each, and the gate's threshold hung across under them. A
+    chain on either side holds it up: once round the head beam's end, shackled on itself, and down to the ram."""
     z0, z1, w, h = 25.5, 30.35, 3.5, 4.2
     y = rail_y(28.0) - 0.05
     for s in SIDES:
@@ -172,9 +172,13 @@ def ram(m, add, more):
         add(worn(hull(f"ram_lug{s}", [(lug[0] + a_, lug[1] + b_, lug[2] + c_) for a_ in (-0.3, 0.3) for b_, c in ((-0.1, 1.0), (1.0, 0.45)) for c_ in (-c, c)], m["iron"], 0.1), m))
         eye = (lug[0], lug[1] + 1.05, lug[2] - 0.25)
         add(ring(f"ram_ring{s}", eye, (1, 0, 0.0), 0.55, 0.17, m["steel"], 12, 6))
-        top = G(s * 11.75, HEAD_Y - 1.75, 0.3)
-        add(ring(f"beam_ring{s}", (top[0], top[1] + 0.35, top[2]), (1, 0, 0), 0.55, 0.17, m["steel"], 12, 6))
-        add(chain(f"stay{s}", top, (eye[0], eye[1] + 0.3, eye[2] - 0.35), m, "iron", pitch=1.36, wire=0.21, width=0.6, sag=0.55))
+        top, foot = (V((s * p[0], *p[1:])) for p in STAY)
+        add(chain(f"stay{s}", top, foot, m, "iron", pitch=1.36, wire=0.21, width=0.6, sag=0.35))
+        mid, high = V(G(s * STAY[0][0], HEAD_Y, 0.15)), V(UP).normalized()
+        ahead = V((1, 0, 0)).cross(high)
+        start = math.atan2((top - mid).dot(high), (top - mid).dot(ahead))
+        add(links(f"turn{s}", [mid + (ahead * math.cos(a) + high * math.sin(a)) * TURN for a in (start + math.tau * k / 8 for k in range(9))], m, "iron", 0.21, 0.6))
+        add(ring(f"shackle{s}", top + (foot - top).normalized() * 0.45, (1, 0, 0), 0.62, 0.2, m["steel"], 12, 6))
     low = y - h / 2 - 1.42
     add(hbeam("threshold", [(-10.6, low, 27.4), (10.6, low, 27.4)], 2.7, 2.7, m, "iron", flange=0.62, web=0.7, edge=0.16))
     for s in SIDES:
@@ -196,7 +200,7 @@ def gate(m, add, more):
         add(worn(hull(f"post_foot{s}", [(x + a, y + b, z + d) for b, a0, d0 in ((-0.9, 1.75, 1.85), (1.3, 1.75, 1.85), (2.1, 1.4, 1.4)) for a in (-a0, a0) for d in (-d0, d0)],
                       m["iron"], 0.2), m))
         add(bolts(f"foot_bolts{s}", [((x + a, y + 0.6 * b + 0.25, z + 1.85), (0, 0, 1)) for a in (-1.15, 1.15) for b in SIDES], m["steel"], 0.27, 0.22))
-    add(hbeam("head", [G(-12.6, HEAD_Y, 0.15), G(12.3, HEAD_Y, 0.15)], 2.1, 2.3, m, "iron", up=UP, flange=0.56, web=0.65, edge=0.16))
+    add(hbeam("head", [G(-13.1, HEAD_Y, 0.15), G(13.0, HEAD_Y, 0.15)], 2.1, 2.3, m, "iron", up=UP, flange=0.56, web=0.65, edge=0.16))
     for s in SIDES:
         board = Face(G(s * 7.05, HEAD_Y + 0.05, 1.5), (1, 0, 0), UP)
         outline = rect(-1.95, 1.95, -1.7, 1.7)
@@ -228,18 +232,20 @@ def gate(m, add, more):
     # The wall under them, between the engine and the crew's feet.
     low = Face(G(0, 0, 0.35), (1, 0, 0), UP)
     add(panel("fire_wall", low, rect(-8.8, 8.8, -0.8, 1.9), 0.6, m, "iron", border=0, edge=0.1))
-    lamp(m, add)
+    lamps(m, add)
 
 
-def lamp(m, add):
-    """The one lamp, a box with a slit for the light in a cage, on an arm out of the driver's post."""
-    x, y, z = LAMP
-    face = Face((x, y, z), (1, 0, 0), (0, 1, 0))
-    add(panel("lamp", face, rect(-1.2, 1.2, -1.05, 1.05, 0.35), 1.8, m, "iron", field="glow", border=0.32, sink=0.24, slope=0.06, edge=0.1))
-    for dy in (-0.32, 0.32):
-        add(beam(f"lamp_bar{dy}", (x - 1.0, y + dy, z + 0.03), (x + 1.0, y + dy, z + 0.03), 0.18, 0.2, m, "dark", edge=0.03))
-    add(worn(hull("lamp_hood", [(x + a, y + 0.98 + b, z + c) for a in (-1.35, 1.35) for b, c in ((0.0, 0.9), (0.22, 0.9), (0.0, -1.9), (0.3, -1.9))], m["iron"], 0.06), m))
-    add(beam("lamp_arm", (-10.2, y - 0.1, G(0, y)[2] + 0.3), (x + 0.2, y - 0.1, z - 1.0), 0.9, 0.9, m, "iron"))
+def lamps(m, add):
+    """The two lamps, each a caged box with a hood on an arm out of its post."""
+    y, z = LAMP[1:]
+    for s in SIDES:
+        x = s * LAMP[0]
+        face = Face((x, y, z), (1, 0, 0), (0, 1, 0))
+        add(panel(f"lamp{s}", face, rect(-1.35, 1.35, -1.2, 1.2, 0.35), 1.8, m, "iron", field="glow", border=0.32, sink=0.24, slope=0.06, edge=0.1))
+        for dy in (-0.36, 0.36):
+            add(beam(f"lamp_bar{s}{dy}", (x - 1.15, y + dy, z + 0.03), (x + 1.15, y + dy, z + 0.03), 0.18, 0.2, m, "dark", edge=0.03))
+        add(worn(hull(f"lamp_hood{s}", [(x + a, y + 1.13 + b, z + c) for a in (-1.5, 1.5) for b, c in ((0.0, 0.7), (0.22, 0.7), (0.0, -1.9), (0.3, -1.9))], m["iron"], 0.06), m))
+        add(beam(f"lamp_arm{s}", (s * 10.2, y - 0.1, G(0, y)[2] + 0.3), (x - s * 0.2, y - 0.1, z - 1.0), 0.9, 0.9, m, "iron"))
 
 
 # --- the cab ------------------------------------------------------------------------------------------------------------------------------

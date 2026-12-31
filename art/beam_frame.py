@@ -18,7 +18,7 @@ V = Vector
 # --- the measures -------------------------------------------------------------------------------------------------------------------------------
 GROUND, FLOOR = -16.5, -8.0
 HUB = (47.0, 32.5, -4.0)                # the left rotor's hub (Beam.cs's BeamTwin)
-RADIUS, RADIUS_LONG = 33.0, 35.0
+RADIUS, RADIUS_LONG = 43.0, 45.5
 PILOTS = ((-6.0, FLOOR, 18.0), (6.0, FLOOR, 18.0))
 BENCH = ((-7.0, FLOOR, -9.5), (0.0, FLOOR, -9.5), (7.0, FLOOR, -9.5))
 FRAMES = (6.0, -14.0)                   # the two frames' z

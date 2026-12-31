@@ -328,21 +328,6 @@ material MadBeepPangolinHorn
     }
 }
 
-material MadBeepPangolinPaint
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture Scratch_C_82.dds
-            }
-        }
-    }
-}
-
 material MadBeepPangolinLamp
 {
     technique

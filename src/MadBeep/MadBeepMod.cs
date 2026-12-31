@@ -111,7 +111,7 @@ public sealed partial class MadBeepMod : IMod, IModDataPhase
             Dromedary(DromedaryId, "Dromedary"), Pelican(PelicanId, "Pelican"), Goby(GobyId, "Goby"), Cod(CodId, "Cod"),
             Dogfish(DogfishId, "Dogfish"), Dugong(DugongId, "Dugong"), Cetus(CetusId, "Cetus"), Fly(FlyId, "Fly"), Firefly(FireflyId, "Firefly"),
             Cicada(CicadaId, "Cicada"), Mwp1(Mwp1Id, "MWP1"),
-            Halo(HaloId, "Halo"), Knot(KnotId, "Knot"), Deadhead(DeadheadId, "Deadhead"), Nodder(NodderId, "Nodder"),
+            Halo(HaloId, "Halo"), Knot(KnotId, "Knot"), Deadhead(DeadheadId, "Deadhead"), Nodder(NodderId, "Keg"),
             Biter(BiterId, "Biter"), Bard(BardId, "Bard"), Blade(BladeId, "Blade"), Brick(BrickId, "Brick"),
             Loris(LorisId, "Loris"), Ox(OxId, "Ox"), Pangolin(PangolinId, "Pangolin"), Bear(BearId, "Bear"),
             Furnace(FurnaceId, "Furnace"), Bones(BonesId, "Bones"), Scabbard(ScabbardId, "Scabbard"), Crayfish(CrayfishId, "Crayfish"),
@@ -128,22 +128,22 @@ public sealed partial class MadBeepMod : IMod, IModDataPhase
     /// </summary>
     internal static readonly Dictionary<string, Vector2> Tops = new()
     {
-        ["rat"] = new(24, 50), ["goby"] = new(20, 67), ["fly"] = new(83, 121), ["cart"] = new(13, 29), ["cicada"] = new(98, 524),
+        ["rat"] = new(24, 50), ["goby"] = new(20, 68), ["fly"] = new(83, 121), ["cart"] = new(13, 29), ["cicada"] = new(98, 524),
         ["cod"] = new(28, 136), ["dogfish"] = new(62, 235), ["dromedary"] = new(163, 438), ["dugong"] = new(151, 421),
         ["firefly"] = new(105, 112), ["foxhound"] = new(8, 24), ["geep"] = new(17, 28), ["hog"] = new(29, 76), ["kayak"] = new(8, 43),
         ["mule"] = new(28, 89), ["pelican"] = new(51, 157), ["puma"] = new(22, 50), ["rickshaw"] = new(18, 56), ["mwp1"] = new(41, 55),
         ["cetus"] = new(297, 949),
         ["halo"] = new(27, 51),
-        ["knot"] = new(26, 58),
+        ["knot"] = new(26, 50),
         ["deadhead"] = new(26, 55),
         ["nodder"] = new(27, 60),
         ["biter"] = new(29, 67),
         ["bard"] = new(23, 51),
         ["blade"] = new(25, 49),
         ["brick"] = new(28, 90),
-        ["loris"] = new(29, 91),
+        ["loris"] = new(27, 92),
         ["ox"] = new(32, 81),
-        ["pangolin"] = new(35, 80),
+        ["pangolin"] = new(32, 80),
         ["bear"] = new(34, 80),
         ["furnace"] = new(30, 80),
         ["bones"] = new(9, 24),
@@ -157,10 +157,10 @@ public sealed partial class MadBeepMod : IMod, IModDataPhase
         ["tar"] = new(30, 138),
         ["well"] = new(65, 89),
         ["kite"] = new(77, 88),
-        ["skull"] = new(134, 203),
+        ["skull"] = new(134, 196),
         ["shrimp"] = new(36, 215),
         ["derrick"] = new(103, 222),
-        ["beam"] = new(162, 135),
+        ["beam"] = new(181, 135),
     };
 
     /// <summary>
@@ -217,7 +217,7 @@ public sealed partial class MadBeepMod : IMod, IModDataPhase
         ["dugong"] = 440, ["firefly"] = 480, ["foxhound"] = 480, ["geep"] = 355, ["hog"] = 480, ["kayak"] = 480, ["mule"] = 480,
         ["pelican"] = 480, ["puma"] = 480, ["rickshaw"] = 480, ["mwp1"] = 345, ["cetus"] = 430,
         ["halo"] = 405,
-        ["knot"] = 450,
+        ["knot"] = 415,
         ["deadhead"] = 455,
         ["nodder"] = 480,
         ["biter"] = 480,
@@ -264,10 +264,10 @@ public sealed partial class MadBeepMod : IMod, IModDataPhase
         ["crayfish"] = 50,
         ["well"] = -40,
         ["kite"] = -75,
-        ["skull"] = -12,    // the widest its room leaves beside three broad blades
+        ["skull"] = -18,    // the widest its room leaves beside three broad blades
         ["shrimp"] = 70,
         ["derrick"] = 35,
-        ["beam"] = -46,
+        ["beam"] = -69,
     };
 
     /// <summary>
@@ -387,8 +387,7 @@ public sealed partial class MadBeepMod : IMod, IModDataPhase
 
     /// <summary>
     /// A gunner's seat on a deck at <paramref name="floor"/>: its feet 8.3 under its mount's foot <paramref name="foot"/> and 3.5
-    /// ahead of it the way it faces (<paramref name="yaw"/>: 0 ahead, pi/2 toward +x), as the Puma's; <paramref name="seat"/> changes
-    /// the seat further.
+    /// ahead of it the way it faces (<paramref name="yaw"/>: 0 ahead, pi/2 toward +x); <paramref name="seat"/> changes the seat further.
     /// </summary>
     static Seated Gunner(string name, Vector3 foot, float floor, float yaw, Func<SeatDefinition, SeatDefinition>? seat = null)
     {

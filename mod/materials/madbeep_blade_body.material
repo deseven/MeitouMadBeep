@@ -55,25 +55,6 @@ material madbeep_blade_Raw
     }
 }
 
-material madbeep_blade_Cast3
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture madbeep_relic_worn_g06.png
-            }
-            texture_unit normal
-            {
-                texture madbeep_relic_worn_g06_n.png
-            }
-        }
-    }
-}
-
 material madbeep_blade_Wood
 {
     technique
@@ -160,25 +141,6 @@ material madbeep_blade_Lamp
             texture_unit diffuse
             {
                 texture HarpoonLight_DIF.dds
-            }
-        }
-    }
-}
-
-material madbeep_blade_Accent
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture madbeep_relic_g04.png
-            }
-            texture_unit normal
-            {
-                texture madbeep_relic_g04_n.png
             }
         }
     }

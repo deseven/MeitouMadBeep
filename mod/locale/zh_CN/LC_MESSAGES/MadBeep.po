@@ -1737,6 +1737,21 @@ msgstr "赫伦划手座"
 msgid "Heron: components"
 msgstr "赫伦：部件"
 
+msgid "Keg"
+msgstr "凯格"
+
+msgid "Keg bench seats"
+msgstr "凯格双排长椅"
+
+msgid "Keg cargo racks"
+msgstr "凯格货架"
+
+msgid "Keg gun pedestal"
+msgstr "凯格弩炮底座"
+
+msgid "Keg: components"
+msgstr "凯格：部件"
+
 msgid "Kite"
 msgstr "凯特"
 
@@ -1773,6 +1788,9 @@ msgstr "洛里斯双排长椅"
 msgid "Loris cargo deck"
 msgstr "洛里斯载货甲板"
 
+msgid "Loris front turret mount"
+msgstr "洛里斯前部炮塔支座"
+
 msgid "Loris fuel tank"
 msgstr "洛里斯油罐"
 
@@ -1799,21 +1817,6 @@ msgstr "摩托车沙地桨叶胎"
 
 msgid "Motorcycle stock forks"
 msgstr "摩托车标准前叉"
-
-msgid "Nodder"
-msgstr "诺德"
-
-msgid "Nodder bench seats"
-msgstr "诺德双排长椅"
-
-msgid "Nodder cargo racks"
-msgstr "诺德货架"
-
-msgid "Nodder gun pedestal"
-msgstr "诺德弩炮底座"
-
-msgid "Nodder: components"
-msgstr "诺德：部件"
 
 msgid "Ox"
 msgstr "奥克斯"

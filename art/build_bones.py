@@ -11,7 +11,7 @@ front wheel.
 Writes madbeep_bones_body.mesh, madbeep_bones_fork.mesh (what turns with the steering), what goes down with the wheels on longer forks:
 madbeep_bones_legs.mesh (the shanks with the front axle) and madbeep_bones_arm.mesh (the shins with the rear one, turned about KNEE),
 madbeep_bones_fitting_<engine>.mesh (what joins each engine to the frame: its exhaust, its drive, the blocks under it), the scrap armour's
-madbeep_bones_armour_scrap.mesh (the leg shields) and _armour_scrap_fork.mesh (the shoulder blades beside the front wheel, on the shanks) and
+madbeep_bones_armour_scrap.mesh (the leg guards) and _armour_scrap_fork.mesh (the shoulder blades beside the front wheel, on the shanks) and
 madbeep_bones_bone.material. All are modelled in place, for the stock forks. --picture draws the vehicle's window's picture, as it stands with
 its stock parts.
 
@@ -791,14 +791,14 @@ def build_fitting(m, key):
 
 # --- the scrap armour ---------------------------------------------------------------------------------------------------------------------
 
-# A leg shield's two ribs in its own plane: across (+ outward), up, half width, half thickness; they cross at the tips.
-SHIELD_IN = [(0.62, 3.42, 0.15, 0.12), (0.08, 2.84, 0.23, 0.17), (-0.82, 1.7, 0.28, 0.2), (-1.2, 0.2, 0.3, 0.21), (-1.0, -1.4, 0.28, 0.2), (-0.32, -2.72, 0.23, 0.17), (0.3, -3.35, 0.15, 0.12)]
-SHIELD_OUT = [(-0.5, 3.24, 0.15, 0.12), (0.12, 2.86, 0.23, 0.17), (1.08, 1.8, 0.28, 0.2), (1.52, 0.3, 0.3, 0.21), (1.26, -1.35, 0.28, 0.2), (0.4, -2.68, 0.23, 0.17), (-0.32, -3.22, 0.15, 0.12)]
+# A leg guard's two ribs in its own plane: across (+ outward), up, half width, half thickness.
+GUARD_IN = [(-1.02, 3.2, 0.17, 0.14), (-1.12, 2.5, 0.22, 0.17), (-1.2, 1.3, 0.26, 0.2), (-1.22, 0.0, 0.27, 0.2), (-1.16, -1.4, 0.26, 0.2), (-1.04, -2.5, 0.22, 0.17), (-0.92, -3.15, 0.17, 0.14)]
+GUARD_OUT = [(1.2, 3.12, 0.17, 0.14), (1.32, 2.5, 0.22, 0.17), (1.42, 1.3, 0.26, 0.2), (1.44, 0.0, 0.27, 0.2), (1.34, -1.4, 0.26, 0.2), (1.14, -2.5, 0.22, 0.17), (1.0, -3.1, 0.17, 0.14)]
 
 
-def shield(m, add, s):
-    """What shields a leg: two ribs crossed and lashed at their ends, a hide laced in between, a pole for its back; it stands before the knee
-    and the engine's head on a stay from the frame's first rib and one from the bough."""
+def leg_guard(m, add, s):
+    """What keeps bolts off a leg: a hide laced between two ribs that two bars hold apart; it stands before the knee and the engine's head on a stay
+    from the frame's first rib and one from the bough."""
     middle = Vector((s * 3.36, -0.42, 2.92))
     across = Vector((s * 0.87, 0, -0.49)).normalized()
     up = Vector((0, 0.98, -0.2))
@@ -809,10 +809,9 @@ def shield(m, add, s):
     def at(a, b, h=0.0):
         return middle + across * a + up * b + out * (h - 0.16 * a * a)
     ribs = []
-    for name, way, over in (("in", SHIELD_IN, -0.14), ("out", SHIELD_OUT, 0.14)):
-        pts = [(a, b + RNG.uniform(-0.06, 0.06), w, h) for a, b, w, h in way]
-        lift = lambda b: over * min(1.0, max(0.0, abs(b) - 1.9) / 0.9)
-        ob = limb(f"shield_{name}{s}", [(*at(a, b, lift(b)), w, h) for a, b, w, h in pts], m["bone"], 7, 3, up=tuple(out), rough=0.05, size=0.7, seed=9.0 + over * 10 + 3 * s, round_=0.5)
+    for name, way in (("in", GUARD_IN), ("out", GUARD_OUT)):
+        pts = [(a, b + RNG.uniform(-0.08, 0.08), w, h) for a, b, w, h in way]
+        ob = limb(f"guard_{name}{s}", [(*at(a, b), w, h) for a, b, w, h in pts], m["bone"], 7, 3, up=tuple(out), rough=0.05, size=0.7, seed=(7.6 if name == "in" else 10.4) + 3 * s, round_=0.5)
         vary(ob, RNG, (0.92, 1.0))
         add(ob)
         ribs.append(spline(pts, 8))
@@ -822,22 +821,26 @@ def shield(m, add, s):
         (a0, b0, *_), (a1, b1, *_) = next((p, q) for p, q in zip(ribs[k], ribs[k][1:]) if q[1] <= b <= p[1])
         return a0 + (a1 - a0) * (b0 - b) / max(1e-6, b0 - b1)
     # The hide: drawn to the ribs at its holes, slack between them.
-    holes = [2.05, 1.3, 0.5, -0.3, -1.1, -1.85]
-    rows, lines = [], [2.42] + [b for pair in zip(holes, [(p + q) / 2 for p, q in zip(holes, holes[1:])] + [-2.2]) for b in pair]
+    holes = [1.9, 1.15, 0.4, -0.35, -1.1, -1.85]
+    rows, lines = [], [2.28] + [b for pair in zip(holes, [(p + q) / 2 for p, q in zip(holes, holes[1:])] + [-2.25]) for b in pair]
     for b in lines:
-        gap = 0.29 if b in holes else 0.42
+        gap = 0.24 if b in holes else 0.36
         a0, a1 = edge(0, b) + gap, edge(1, b) - gap
         rows.append([tuple(at(a0 + (a1 - a0) * f, b, 0.08 + 0.42 * (1 - (2 * f - 1) ** 2) * min(1.0, (a1 - a0) / 1.6) + 0.05 * noise.noise(Vector((f * 2.2, b * 0.9, s * 3))))) for f in (0, 0.12, 0.3, 0.5, 0.7, 0.88, 1)])
-    add(lined(grid(f"shield_hide{s}", rows, m["pelt"], 0.09, outward=tuple(at(0, 0, -3))), m["raw"], m["raw"]))
+    add(lined(grid(f"guard_hide{s}", rows, m["pelt"], 0.09, outward=tuple(at(0, 0, -3))), m["raw"], m["raw"]))
     for b in holes:
         for k, side in ((0, -1), (1, 1)):
             a = edge(k, b)
             way = [(-0.52, 0.02), (-0.4, 0.21), (-0.06, 0.27), (0.2, 0.2), (0.32, 0.06), (0.3, -0.1), (0.1, -0.24), (-0.28, -0.2)]
             add(limb(f"lace{k}{s}", [(*at(a + side * x, b + 0.02 * i + RNG.uniform(-0.02, 0.02), h), 0.10, 0.04) for i, (x, h) in enumerate(way)], m["raw"], 4, 1, up=tuple(out), round_=0.0))
-    # Its ends, the pole on its back and the two stays.
-    for b in (2.86, -2.7):
-        add(wrap(f"shield_tie{b}{s}", tuple(at(0.1, b, 0)), tuple(across), 0.36, m["raw"], 2, 0.24, 8, squash=1.1, rng=RNG, up=tuple(up)))
-    add(limb(f"shield_pole{s}", [(*at(0.12, 3.1, -0.42), 0.14), (*at(0.05, 0.4, -0.3), 0.17), (*at(0.12, -3.05, -0.42), 0.15)], m["pole"], 6, 2, rough=0.05, size=0.6, seed=s, round_=0.0))
+    # The bars that hold the ribs apart, the pole on its back and the two stays.
+    for i, b in enumerate((2.66, -2.62)):
+        tilt = RNG.uniform(-0.07, 0.07)
+        add(limb(f"guard_bar{i}{s}", [(*at(-1.62, b - tilt, 0.36), 0.15), (*at(0.1, b + 0.03, 0.34), 0.17), (*at(1.86, b + tilt, 0.36), 0.14)], m["pole"], 6, 2, rough=0.05, size=0.6, seed=4 * s + i, round_=0.0))
+        for k in (0, 1):
+            slant = (up + across * (0.8 if i == k else -0.8)).normalized()
+            add(wrap(f"guard_tie{i}{k}{s}", tuple(at(edge(k, b), b, 0.17)), tuple(slant), 0.36, m["raw"], 3, 0.17, 8, squash=1.12, rng=RNG, up=tuple(out)))
+    add(limb(f"guard_pole{s}", [(*at(0.12, 3.1, -0.42), 0.14), (*at(0.05, 0.4, -0.3), 0.17), (*at(0.12, -3.05, -0.42), 0.15)], m["pole"], 6, 2, rough=0.05, size=0.6, seed=s, round_=0.0))
     for name, a, b, bow in (("stay_up", (s * 1.45, 1.12, 3.55), at(0.62, 1.35, -0.62), 0.0), ("stay_low", (s * 1.5, -3.98, 3.72), at(0.42, -3.08, -0.38), 0.14)):
         add(limb(f"{name}{s}", [(*a, 0.17), (*(V(a).lerp(V(b), 0.5) + Vector((0, 0.05, bow))), 0.18), (*b, 0.15)], m["pole"], 7, 2, rough=0.05, size=0.6, seed=2 * s, round_=0.0))
     for part in crossing(f"stay_tie_rib{s}", (s * 1.9, 1.12, 3.76), (-s * 0.1, 1, 0.1), 0.29, (s * 1.9, 1.12, 3.3), (s * 2.2, 0, -1.2), 0.17, m["raw"]) + crossing(
@@ -848,7 +851,7 @@ def shield(m, add, s):
 def build_armour(m):
     parts = []
     for s in (-1, 1):
-        shield(m, parts.append, s)
+        leg_guard(m, parts.append, s)
     return parts
 
 

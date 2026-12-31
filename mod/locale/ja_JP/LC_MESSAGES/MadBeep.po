@@ -1737,6 +1737,21 @@ msgstr "ヘロン用漕ぎ座"
 msgid "Heron: components"
 msgstr "ヘロン：部品"
 
+msgid "Keg"
+msgstr "ケグ"
+
+msgid "Keg bench seats"
+msgstr "ケグ用ベンチシート2列"
+
+msgid "Keg cargo racks"
+msgstr "ケグ用貨物ラック"
+
+msgid "Keg gun pedestal"
+msgstr "ケグ用銃架"
+
+msgid "Keg: components"
+msgstr "ケグ：部品"
+
 msgid "Kite"
 msgstr "カイト"
 
@@ -1773,6 +1788,9 @@ msgstr "ロリス用ベンチシート2列"
 msgid "Loris cargo deck"
 msgstr "ロリス用貨物甲板"
 
+msgid "Loris front turret mount"
+msgstr "ロリス用前部銃座マウント"
+
 msgid "Loris fuel tank"
 msgstr "ロリス用燃料タンク"
 
@@ -1799,21 +1817,6 @@ msgstr "バイク用サンドパドル"
 
 msgid "Motorcycle stock forks"
 msgstr "バイク用標準フォーク"
-
-msgid "Nodder"
-msgstr "ノッダー"
-
-msgid "Nodder bench seats"
-msgstr "ノッダー用ベンチシート2列"
-
-msgid "Nodder cargo racks"
-msgstr "ノッダー用貨物ラック"
-
-msgid "Nodder gun pedestal"
-msgstr "ノッダー用銃架"
-
-msgid "Nodder: components"
-msgstr "ノッダー：部品"
 
 msgid "Ox"
 msgstr "オックス"

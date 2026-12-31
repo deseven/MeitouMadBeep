@@ -41,12 +41,8 @@ public sealed partial class MadBeepMod
             new SeatDefinition(new Vector3(6.3f, -2, 5.1f)) { Clip = Poses.Sit, Name = "Passenger", Side = 1 },
         ],
         Inventory = new InventoryDefinition(5, 5) { Stacks = false },
-        // A lantern on a crook at the ram's right end, one big lamp in the left end of the look-out over the bonnet (art/build_pangolin.py).
-        Lights =
-        [
-            new VehicleLight(new Vector3(-13.7f, 1.9f, 33.6f), new Vector3(0, -0.1f, 1)) { Draw = LampDraw },
-            new VehicleLight(new Vector3(9.9f, 10.3f, 18), new Vector3(0, -0.12f, 1)) { Draw = LampDraw },
-        ],
+        // In the ends of the look-out over the bonnet (art/build_pangolin.py).
+        Lights = HeadLights(9.9f, 10.9f, 18.4f),
         // Lower and rougher than the Mule's: one flat blast.
         Horn = new HornDefinition { Pitch = 150, Interval = 1.19f, Harmonics = 16, VolumeDb = 4, Reach = 2500 },
         // The chimney through the back of the hump, over the riders' roof.

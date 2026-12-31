@@ -151,7 +151,7 @@ public sealed partial class MadBeepMod
                     new SeatDefinition(new Vector3(4, 0.6f, 21.5f)) { Clip = Poses.SitTucked, Name = "Row 2 left", Side = 1, Secured = false },
                 ]),
                 (Components.CodRacks, [new("madbeep_cod_cargo.mesh")], null),
-                // The gun's foot on the pedestal's head, 3.5 behind and 8.3 over the gunner's feet (as the Puma's), as far ahead as every gun needs
+                // The gun's foot on the pedestal's head, 3.5 behind and 8.3 over the gunner's feet, as far ahead as every gun needs
                 // to turn clear of the shelter's bare hoop.
                 (Components.CodGunTub, [new("madbeep_cod_turret.mesh")],
                 [

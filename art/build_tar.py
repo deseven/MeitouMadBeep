@@ -26,7 +26,7 @@ import nestkit as K  # noqa: E402
 from blendkit import B, PICTURE, picture, reset, write_tiled_materials  # noqa: E402
 from nestkit import *  # noqa: E402,F403
 from tar_cradle import (Cast, Ribs, Skin, binding, board, bough, cord, curve, cut_down, drape, framed, goods, hold, leaning, net, painted, patch, shape,  # noqa: E402
-                        shield, sling, stays, through)
+                        sling, stays, through)
 
 OUT = sys.argv[sys.argv.index("--") + 1:][1]
 V = Vector
@@ -324,8 +324,8 @@ def build_cargo(m):
 # --- armour ---------------------------------------------------------------------------------------------------------------------------------------
 
 def build_scrap(m, wood):
-    """What its people hang on it when they expect arrows: hides laced into frames, split boughs on end and a few shields, along the rail with gaps to climb in
-    through. They stand beside the helmsman, the motor and those who sit in the bays."""
+    """What its people put up when they expect arrows: hides laced into frames and split boughs on end, along the rail with gaps to climb in through. They
+    stand beside the helmsman, the motor and those who sit in the bays."""
     parts, rail, timber = [], wood.rail, m["deck"]
 
     def hide(name, side, z0, z1, top, mat, lean=0.5):
@@ -356,17 +356,12 @@ def build_scrap(m, wood):
             got += bough(f"{name}_prop{j}", m, [r + V((-side * 1.7, -2.6, 0)), r + V((-side * 0.9, -0.6, 0)), r + V((-side * 0.2, 4.9, 0))], 0.5, 0.38, 2, 6, wild=0.04)
         return got
 
-    def hung(name, side, z, up, size, mat, tilt=0.0, turn=0.0):
-        """A shield tied to the rail outside."""
-        r = rail(z, side)
-        return shield(name, m, r + V((side * 1.2, up, 0)), (side, 0.2, turn), (0, 1, tilt), size, mat, hang=[r + V((-side * 0.4, -0.2, d)) for d in (-0.8, 0.8)])
-    pale, brown, dark = m["hood"], m["hide"], m["hoodin"]
+    pale, brown = m["hood"], m["hide"]
     parts += framed("motor", m, [(-6.8, 4.0, -47.0), (-7.3, 4.2, -41.3)], [(-8.2, 13.6, -47.4), (-8.5, 13.0, -41.2)], (-1, 0.1, -0.1), brown, low=0.2)
-    parts += hide("helm_r", -1, -36.2, -30.2, 10.5, pale, 2.0) + hung("hood_r", -1, -19.8, 1.4, (4.8, 7.8), dark, 0.16)
-    parts += screen("waist_r", -1, -6.8, 2.6, (11.2, 12.0, 11.0, 11.8, 11.1, 11.9)) + hung("mid_r", -1, 4.4, 2.2, (4.8, 8.0), pale, -0.16) + hide("bow_r", -1, 7.6, 16.4, 12.4, brown)
-    parts += shield("staff", m, (11.9, 13.0, -44.9), (1, 0.1, -0.35), (0.2, 0.9, -0.4), (4.6, 7.8), dark, hang=[(10.2, 13.6, -45.3), (10.6, 14.6, -45.8)])
+    parts += hide("helm_r", -1, -36.2, -30.2, 10.5, pale, 2.0)
+    parts += screen("waist_r", -1, -6.8, 2.6, (11.2, 12.0, 11.0, 11.8, 11.1, 11.9)) + hide("bow_r", -1, 6.9, 16.4, 12.4, brown)
     parts += screen("helm_l", 1, -36.4, -29.8, (13.9, 14.6, 13.4, 14.1)) + hide("waist_l", 1, -5.6, 3.4, 11.6, pale)
-    parts += hung("mid_l", 1, 5.4, 2.2, (4.8, 8.0), brown, 0.14) + screen("bow_l", 1, 7.6, 16.0, (11.8, 12.6, 11.6, 12.5, 12.0))
+    parts += screen("bow_l", 1, 7.2, 17.2, (11.8, 12.6, 11.6, 12.5, 12.0, 12.7))
     return parts
 
 

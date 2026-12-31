@@ -1737,6 +1737,21 @@ msgstr "Банки Херона"
 msgid "Heron: components"
 msgstr "Херон: детали"
 
+msgid "Keg"
+msgstr "Кег"
+
+msgid "Keg bench seats"
+msgstr "Скамьи Кега"
+
+msgid "Keg cargo racks"
+msgstr "Грузовые стойки Кега"
+
+msgid "Keg gun pedestal"
+msgstr "Орудийная тумба Кега"
+
+msgid "Keg: components"
+msgstr "Кег: детали"
+
 msgid "Kite"
 msgstr "Кайт"
 
@@ -1773,6 +1788,9 @@ msgstr "Скамьи Лориса"
 msgid "Loris cargo deck"
 msgstr "Грузовая палуба Лориса"
 
+msgid "Loris front turret mount"
+msgstr "Передняя турельная установка Лориса"
+
 msgid "Loris fuel tank"
 msgstr "Топливная цистерна Лориса"
 
@@ -1799,21 +1817,6 @@ msgstr "Лопастные мотоциклетные шины"
 
 msgid "Motorcycle stock forks"
 msgstr "Штатная мотоциклетная вилка"
-
-msgid "Nodder"
-msgstr "Ноддер"
-
-msgid "Nodder bench seats"
-msgstr "Скамьи Ноддера"
-
-msgid "Nodder cargo racks"
-msgstr "Грузовые стойки Ноддера"
-
-msgid "Nodder gun pedestal"
-msgstr "Орудийная тумба Ноддера"
-
-msgid "Nodder: components"
-msgstr "Ноддер: детали"
 
 msgid "Ox"
 msgstr "Окс"

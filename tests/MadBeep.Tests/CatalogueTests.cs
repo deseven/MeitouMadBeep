@@ -26,7 +26,7 @@ public class CatalogueTests
     {
         [MadBeepMod.RatId] = Speed.About(66.5f), [MadBeepMod.FoxhoundId] = Speed.About(100), [MadBeepMod.GeepId] = Speed.About(100),
         [MadBeepMod.PumaId] = Speed.About(85), [MadBeepMod.MuleId] = Speed.About(85), [MadBeepMod.HogId] = Speed.About(45),
-        [MadBeepMod.DromedaryId] = Speed.About(25), [MadBeepMod.GobyId] = Speed.About(31.4f),
+        [MadBeepMod.DromedaryId] = Speed.About(25), [MadBeepMod.GobyId] = Speed.About(26.9f),
         [MadBeepMod.CodId] = Speed.About(15.1f), [MadBeepMod.PelicanId] = Speed.About(14.8f), [MadBeepMod.DogfishId] = Speed.About(21.4f),
         [MadBeepMod.DugongId] = Speed.About(18.4f), [MadBeepMod.FlyId] = Speed.About(89.5f), [MadBeepMod.FireflyId] = Speed.About(131.8f),
         [MadBeepMod.CicadaId] = Speed.About(30), [MadBeepMod.Mwp1Id] = Speed.About(40.2f), [MadBeepMod.CetusId] = Speed.About(15.2f),
@@ -57,7 +57,7 @@ public class CatalogueTests
         [MadBeepMod.SkullId] = Speed.About(137.9f),
         [MadBeepMod.ShrimpId] = Speed.About(119.2f),
         [MadBeepMod.DerrickId] = Speed.About(127.3f),
-        [MadBeepMod.BeamId] = Speed.About(70.5f),
+        [MadBeepMod.BeamId] = Speed.About(67.8f),
     };
 
     /// <summary>
@@ -551,7 +551,7 @@ public class CatalogueTests
         Assert.Equal(8, guns.Length);
         Assert.Equal([0, 0, 3, 5, 5, 10, 0, 3], guns.Select(t => t.Weapon!.Draw));
         ComponentDefinition[] kits = [.. s_components.Where(c => c.Slots.Any(s => s.Kind == Components.Turret))];
-        Assert.Equal(36, kits.Length);
+        Assert.Equal(37, kits.Length);
         foreach (var vehicle in s_vehicles)
         {
             Assert.All(vehicle.Stocked.Stations, station => Assert.Empty(station.Weapons));

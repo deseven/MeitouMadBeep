@@ -204,19 +204,20 @@ def nose(m, add, more):
     add(worn(sweep("hook", [(hx, -3.9, hz), (hx, -4.7, hz), (hx + 0.4, -5.3, hz), (hx + 1.05, -5.2, hz), (hx + 1.25, -4.55, hz)], [(-0.2, -0.2), (0.2, -0.2), (0.2, 0.2), (-0.2, 0.2)], m["steel"], up=(0, 0, 1), edge=0.05), m))
 
 
-def lamp(m, add, more):
-    """The one lamp, on a stalk at the beam's right end, tied to the post: a deep bucket with its glass behind bars."""
-    x, y, z = LAMP
-    r = 0.86
-    add(worn(revolve("lamp_foot", (x, BEAM_Y + BEAM_H, z - 1.0), (0, 1, 0), [(-0.05, 1.1), (0.35, 1.1), (0.45, 0.6), (2.4, 0.5)], m["iron"], 10), m, width=0.05))
-    add(beam("lamp_arm", (-NOSE_X - 0.9, y + 0.1, NOSE_Z), (x + 0.6, y + 0.1, NOSE_Z), 0.8, 0.9, m, "iron"))
-    profile = [(-2.7, 0.3), (-2.6, 0.9), (-1.9, 1.5), (-1.3, 1.85), (-1.25, 2.2), (-0.95, 2.2), (-0.9, 1.95), (-0.3, 2.0), (-0.25, 2.3), (0.15, 2.3), (0.15, 1.8), (-0.1, 1.7)]
-    add(worn(revolve("lamp_bucket", (x, y, z), (0, 0, 1), [(a, b * r) for a, b in profile], m["steel"], 14), m))
-    add(revolve("lamp_glass", (x, y, z), (0, 0, 1), [(-0.3, 1.8 * r), (-0.05, 1.7 * r), (0.15, 1.1 * r), (0.22, 0.02)], m["glow"], 16))
-    for i, dx in enumerate((-1.05 * r, 0.0, 1.05 * r)):
-        h = math.sqrt((2.15 * r) ** 2 - dx ** 2)
-        add(pipe(f"lamp_bar{i}", [(x + dx, y - h, z - 0.1), (x + dx, y - h * 0.8, z + 0.7), (x + dx, y + h * 0.8, z + 0.7), (x + dx, y + h, z - 0.1)], 0.15, m["dark"], sides=6, steps=2))
-    add(pipe("lamp_bar_across", [(x - 2.1 * r, y, z), (x - 1.7 * r, y, z + 0.9), (x + 1.7 * r, y, z + 0.9), (x + 2.1 * r, y, z)], 0.15, m["dark"], sides=6, steps=2))
+def lamps(m, add, more):
+    """A lamp on either side of the gate, on an arm off its post with a strut under it: a deep bucket with its glass behind bars."""
+    r, (y, z) = 0.86, LAMP[1:]
+    for s in SIDES:
+        x = s * LAMP[0]
+        add(beam(f"lamp_arm{s}", (s * (NOSE_X + 0.9), y + 0.1, NOSE_Z), (x - s * 0.6, y + 0.1, NOSE_Z), 0.8, 0.9, m, "iron"))
+        add(beam(f"lamp_strut{s}", (s * (NOSE_X + 0.8), y - 2.9, NOSE_Z), (x - s * 0.3, y - 1.3, NOSE_Z), 0.5, 0.7, m, "iron"))
+        profile = [(-2.7, 0.3), (-2.6, 0.9), (-1.9, 1.5), (-1.3, 1.85), (-1.25, 2.2), (-0.95, 2.2), (-0.9, 1.95), (-0.3, 2.0), (-0.25, 2.3), (0.15, 2.3), (0.15, 1.8), (-0.1, 1.7)]
+        add(worn(revolve(f"lamp_bucket{s}", (x, y, z), (0, 0, 1), [(a, b * r) for a, b in profile], m["steel"], 14), m))
+        add(revolve(f"lamp_glass{s}", (x, y, z), (0, 0, 1), [(-0.3, 1.8 * r), (-0.05, 1.7 * r), (0.15, 1.1 * r), (0.22, 0.02)], m["glow"], 16))
+        for i, dx in enumerate((-1.05 * r, 0.0, 1.05 * r)):
+            h = math.sqrt((2.15 * r) ** 2 - dx ** 2)
+            add(pipe(f"lamp_bar{s}{i}", [(x + dx, y - h, z - 0.1), (x + dx, y - h * 0.8, z + 0.7), (x + dx, y + h * 0.8, z + 0.7), (x + dx, y + h, z - 0.1)], 0.15, m["dark"], sides=6, steps=2))
+        add(pipe(f"lamp_bar_across{s}", [(x - 2.1 * r, y, z), (x - 1.7 * r, y, z + 0.9), (x + 1.7 * r, y, z + 0.9), (x + 2.1 * r, y, z)], 0.15, m["dark"], sides=6, steps=2))
 
 
 def lid(m, add, more):
@@ -438,7 +439,7 @@ def inside(m, add, more):
 def build_body(m):
     parts = []
     add, more = collector(parts, rng)
-    for build in (frame, tail, under, nose, lamp, lid, wheel_plates, posts, walls, doors, roof, inside):
+    for build in (frame, tail, under, nose, lamps, lid, wheel_plates, posts, walls, doors, roof, inside):
         build(m, add, more)
     return parts
 

@@ -45,9 +45,8 @@ public sealed partial class MadBeepMod
             new SeatDefinition(new Vector3(6, 4, 8)) { Clip = Poses.Sit, Name = "Passenger", Side = 1 },
         ],
         Inventory = new InventoryDefinition(5, 5) { Stacks = false },
-        // One lamp over the stall's left front corner, clear of the cooler, and the lantern on its pole on the bumper's right end
-        // (art/build_mule.py).
-        Lights = [new VehicleLight(new Vector3(7, 16, 36.8f), new Vector3(0, -0.15f, 1)) { Draw = LampDraw }, Lantern(new Vector3(-9.4f, 11.6f, 41))],
+        // The lanterns on their poles at the bumper's ends, with reflectors behind them (art/build_mule.py).
+        Lights = HeadLights(9.6f, 11.4f, 42.2f),
         // A truck's air horn: two low, brassy notes a major third apart, heard far.
         Horn = new HornDefinition { Pitch = 180, Interval = 1.26f, Harmonics = 14, VolumeDb = 4, Reach = 2500 },
         // The stovepipe up the cab's back left corner, out behind from under its hat (art/build_mule.py).
@@ -72,7 +71,7 @@ public sealed partial class MadBeepMod
     {
         // The passengers' cushions' middles: the first row's toes just clear the box's front.
         float[] rows = [-6, -13, -20, -27, -34];
-        // The tiers' floors and their gunners' cushions' middles (the turrets' feet 3.5 behind and 8.3 over the gunners' feet, as the Puma's).
+        // The tiers' floors and their gunners' cushions' middles (the turrets' feet 3.5 behind and 8.3 over the gunners' feet).
         (float Floor, float Z)[] gunners = [(5.5f, -3.6f), (8, -16.6f), (10.5f, -29.6f)];
         string[] rowNames = ["Row 1 right", "Row 1 left", "Row 2 right", "Row 2 left", "Row 3 right", "Row 3 left", "Row 4 right", "Row 4 left", "Row 5 right", "Row 5 left"];
         string[] gunnerNames = ["Front gunner", "Middle gunner", "Rear gunner"];

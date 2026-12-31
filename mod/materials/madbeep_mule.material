@@ -222,7 +222,7 @@ material MadBeepMuleAmber
     }
 }
 
-material MadBeepMuleLens
+material MadBeepMuleTin
 {
     technique
     {
@@ -231,7 +231,7 @@ material MadBeepMuleLens
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture madbeep_engine_g32.png
+                texture Scratch_C_82.dds
             }
         }
     }

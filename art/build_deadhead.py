@@ -27,9 +27,9 @@ import enginekit as ek  # noqa: E402
 import formkit as fk  # noqa: E402
 from blendkit import (OUT_DIR, PICTURE, bake_vertex_ao, box, cylinder, export_tiled, hull, join, picture, reset, steering_wheel,  # noqa: E402
                       suspension_frame, tiled_material, vary, write_tiled_materials)
-from deadhead_shell import (BED_BACK, BED_FRONT, BED_X, BED_Y, COLLAR_Z, CRACK, DOORWAY, ENGINE, FLOOR_Y, FRONT_Z, GASH, GIRDER_X, HATCH, HUB_Y,  # noqa: E402
+from deadhead_shell import (BED_BACK, BED_FRONT, BED_X, BED_Y, COLLAR_Z, DOORWAY, ENGINE, FLOOR_Y, FRONT_Z, GASH, GIRDER_X, HATCH, HUB_Y,  # noqa: E402
                             LAMP, LOUVRES, LOW, POD, POT, REAR_Z, SEAT, SILL, SLIT, TORN, WHEEL_X, WINDOW, DOOR_BACK, DOOR_OUT, DOOR_PIN,
-                            _hoop, along, brow, collar, cramp, crown, cut_path, door_at, flank, grained, joint, lashing, lifted, lip,
+                            _hoop, along, brow, collar, crown, cut_path, door_at, flank, grained, joint, lashing, lifted, lip,
                             mend_uvs, neck, over, patch, peg, projected, ray, rim, ring, ripped, rounded, sawn, skin, smooth, socket, soft_roll,
                             solve, straighten, two_faced)
 from formkit import V, bar, bolts, capped, grid, pipe, revolve, sweep  # noqa: E402
@@ -50,7 +50,7 @@ def head(m, parts, rng):
     slots = [[(z, flank(POD, z, y, 1)) for z, y in rounded([(z - 0.28, 0.6), (z + 0.28, 0.6), (z + 0.7, 3.2), (z + 0.14, 3.2)], 0.26, 3, 0.6)] for z in LOUVRES]
     gash = [(z, a, h * min(1.0, max(0.15, abs(z - COLLAR_Z) - 0.9))) for z, a, h in GASH]
     add(skin("pod", POD, [(z, a, 0.0) for z, a, _ in sawn(POD, outer, 0.8)],
-             [(ripped(POD, gash, 5)[1:] + CRACK, True), (ripped(POD, WINDOW, 2, bite=(0.10, 0.2)), True), sawn(POD, slit, 0.5), sawn(POD, doorway),
+             [(ripped(POD, gash, 5), True), (ripped(POD, WINDOW, 2, bite=(0.10, 0.2)), True), sawn(POD, slit, 0.5), sawn(POD, doorway),
               sawn(POD, socket()), *[sawn(POD, s, 0.5) for s in slots]],
              0.9, (m["bone"], iron), tip=COLLAR_Z))
     # Three hoops hold it: at the neck, over the brow and round the collar, where one spans the tear. Each is two halves, bolted.
@@ -102,11 +102,8 @@ def head(m, parts, rng):
 
 
 def nose(m, add):
-    """What is on the closed nose: the cramps over the crack, a band aslant under the chin, the lamp's barrel."""
+    """What is on the closed nose: a band aslant under the chin, the lamps' barrels."""
     iron, frame_ = m["iron"], m["frame"]
-    # Two cramps keep the crack from running on: a straight bar over it, a foot bolted down on each side.
-    cramp(add, "cramp1", POD, (21.2, -13), (22.8, 5), m)
-    cramp(add, "cramp2", POD, (22.0, -27), (23.6, -9), m)
     # A band from the tear's front lip aslant over the nose and under the chin.
     tilt = math.radians(-24)
     path = []
@@ -115,18 +112,19 @@ def nose(m, add):
         path.append(ray(POD, (0.4, -0.6, 19.6), (math.sin(r) * math.sin(tilt), math.sin(r) * math.cos(tilt), math.cos(r))))
     add(rim("band", path, lip(1.5, 0.55, 0.5), iron, closed=False))
     add(bolts("band_bolts", [(tuple(p + n * 0.54), tuple(n)) for p, n in path[1::3]], frame_, 0.24, 0.18))
-    # The lamp: a barrel of the old machine with a mouth as thick as a fist, strapped to the cheek.
-    lamp = Vector(LAMP)
-    axis = Vector((-0.07, -0.05, 1)).normalized()
-    foot = tuple(lamp - axis * 5.0)
-    add(revolve("lobe", foot, tuple(axis), [(0, 0.3), (0.25, 1.05), (0.8, 1.6), (1.6, 1.85), (4.6, 1.9)], m["bone"], 22))
-    add(revolve("lobe_band", foot, tuple(axis), [(1.9, 2.0), (2.0, 2.1), (2.6, 2.1), (2.7, 2.0)], frame_, 22, 0.3))
-    add(revolve("lamp_ring", foot, tuple(axis), [(3.8, 1.95), (4.05, 2.4), (5.25, 2.4), (5.6, 2.2)], iron, 22, 0.6))
-    add(revolve("lamp", foot, tuple(axis), [(4.6, 1.65), (4.9, 1.6), (5.02, 1.25), (5.08, 0.1)], m["glass"], 22))
-    u, v, w = fk._frame(tuple(axis))
-    for k in (-1, 1):
-        add(bar(f"lamp_guard{k}", tuple(lamp + u * (0.6 * k) - v * 1.85 + w * 0.45), tuple(lamp + u * (0.6 * k) + v * 1.85 + w * 0.45), 0.24, 0.24,
-                frame_, up=tuple(w), edge=0.03))
+    # The lamps: two barrels of the old machine with mouths as thick as a fist, strapped to the cheeks; the left one closes the tear's lower end.
+    for s in (-1, 1):
+        lamp = Vector((s * LAMP[0], LAMP[1], LAMP[2]))
+        axis = Vector((s * 0.07, -0.05, 1)).normalized()
+        foot = tuple(lamp - axis * 5.0)
+        add(revolve(f"lobe{s}", foot, tuple(axis), [(0, 0.3), (0.25, 1.05), (0.8, 1.6), (1.6, 1.85), (4.6, 1.9)], m["bone"], 22))
+        add(revolve(f"lobe_band{s}", foot, tuple(axis), [(1.9, 2.0), (2.0, 2.1), (2.6, 2.1), (2.7, 2.0)], frame_, 22, 0.3))
+        add(revolve(f"lamp_ring{s}", foot, tuple(axis), [(3.8, 1.95), (4.05, 2.4), (5.25, 2.4), (5.6, 2.2)], iron, 22, 0.6))
+        add(revolve(f"lamp{s}", foot, tuple(axis), [(4.6, 1.65), (4.9, 1.6), (5.02, 1.25), (5.08, 0.1)], m["glass"], 22))
+        u, v, w = fk._frame(tuple(axis))
+        for k in (-1, 1):
+            add(bar(f"lamp_guard{s}{k}", tuple(lamp + u * (0.6 * k) - v * 1.85 + w * 0.45), tuple(lamp + u * (0.6 * k) + v * 1.85 + w * 0.45), 0.24, 0.24,
+                    frame_, up=tuple(w), edge=0.03))
 
 
 def door(m, add, rng):

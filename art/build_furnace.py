@@ -13,7 +13,7 @@ armour_plates, armour_heavy>.mesh, all in the vehicle's space (the game turns th
 (madbeep_furnace_diesel.material).
 
 Geometry is in the game's vehicle space (units of 10 cm; x across, -x the driver's side, y up, z forward), the physics box (24 by 10 by 62) round the
-origin, the ground at GROUND. Vehicles/Furnace.cs has the seats, the lamp, the funnel's mouth, the flywheel, the bed's floor and the boxes at the
+origin, the ground at GROUND. Vehicles/Furnace.cs has the seats, the lamps, the funnel's mouth, the flywheel, the bed's floor and the boxes at the
 constants below.
 """
 import math
@@ -55,7 +55,7 @@ FLOOR, SEATS, SEAT_Z = 9.0, (-5.8, 0.0, 5.8), -1.6
 CUT = [(-3.4, 22, 22), (-1.2, 22, 22), (1.0, 22, 22), (2.6, 22, 21), (3.2, 23, 12), (3.7, 24, 3), (5.9, 32, 3), (6.4, 38, 14), (6.9, 45, 36), (7.4, 53, 52), (7.95, 62, 62)]
 FLY, FLY_R = (11.55, 5.4, 1.9), 6.2                 # the flywheel
 COAL = (-10.0, -13.7, -3.9, 3.2)                    # the coal box at its rim: x, x, z, z
-LAMP = (-9.3, 4.7, 33.6)
+LAMP = (9.3, 4.7, 33.6)
 BED_TOP, BED_FRONT, BED_BACK = 4.0, -4.7, -30.5
 ROWS = (-9.0, -17.0, -25.0)                         # the benches' rows, their seats at x +-9
 # The gunners' tubs: their middles (x to a side, z of the right and of the left one), their radius, how far inboard of it the gun stands.
@@ -634,9 +634,9 @@ def bed(m, wood, grey):
 
 
 def front(m):
-    """The frame's front: a beam across the girders' ends, two cheeks ahead of it and the tow drum between them, its rope wound on it; the one lamp on
-    the beam's right end."""
-    parts, x, mat = beam("bumper", m, (-10.6, -0.9, 32.9), (9.0, -0.9, 32.9), "L", ends=(False, False)), Mould("drum"), m["iron"]
+    """The frame's front: a beam across the girders' ends, two cheeks ahead of it and the tow drum between them, its rope wound on it; a lamp on
+    each end of the beam."""
+    parts, x, mat = beam("bumper", m, (-10.6, -0.9, 32.9), (10.6, -0.9, 32.9), "L", ends=(False, False)), Mould("drum"), m["iron"]
     y, z, n, r0 = -1.3, 36.1, 9, 1.55
     rope = [(-3.7 + 7.4 * i / (2 * n), r0 + (0.17 if i % 2 else -0.05)) for i in range(2 * n + 1)]
     x.turned((0, y, z), "+x", rope, m["rope"], 12, (False, False), tones=[1.0 if i % 2 else 0.55 for i in range(2 * n + 1)])
@@ -647,12 +647,15 @@ def front(m):
         x.turned((s * 5.6, y, z), (s, 0, 0), [(0, 1.15), (0.4, 1.15), (0.55, 0.95), (0.55, 0.5), (0.95, 0.5)], m["raw"], 9, (False, True), tones=[0.8, 1.1, 1.1, 0.8, 1.0])
     x.pipe([(2.4, y + 1.6, z - 0.2), (3.0, y + 1.9, z - 1.0), (3.4, y + 0.6, 34.6)], 0.28, m["rope"], 6, 0.9, 2)
     x.pipe([(0, y - 1.5, z + 1.3), (0.2, y - 2.2, z + 1.8), (0.1, y - 3.1, z + 1.7), (-0.3, y - 3.2, z + 1.0)], 0.34, m["raw"], 6, 0.8, 2, tones=[1.0, 1.1])
-    for s, u in ((-1, -10.4), (1, 8.8)):            # its ends: black blocks, two bolts through each
-        x.rect(Frame((u, -0.9, 32.9), (s, 0, 0), (0, 1, 0)), 3.7, 3.7, [(-1.6, 0), (0.5, 0), (0.75, -0.3)], m["paint"], 0.6, 1, (True, True), tones=[0.9, 1.1, 1.2])
+    for s in (-1, 1):            # its ends: black blocks, two bolts through each
+        x.rect(Frame((s * 10.4, -0.9, 32.9), (s, 0, 0), (0, 1, 0)), 3.7, 3.7, [(-1.6, 0), (0.5, 0), (0.75, -0.3)], m["paint"], 0.6, 1, (True, True), tones=[0.9, 1.1, 1.2])
         for v in (-0.85, 0.85):
-            x.bolt((u - s * 0.55, -0.9 + v, 34.75), "+z", m["raw"], 0.5)
+            x.bolt((s * 9.85, -0.9 + v, 34.75), "+z", m["raw"], 0.5)
     parts.append(x.done())
-    parts += search("lamp", m, LAMP, "+z", 1.7, 1.15)
+    start = RNG.getstate()
+    for s in (-1, 1):            # a pair, worn alike
+        RNG.setstate(start)
+        parts += search(f"lamp{s}", m, (s * LAMP[0], LAMP[1], LAMP[2]), "+z", 1.7, 1.15)
     return parts
 
 

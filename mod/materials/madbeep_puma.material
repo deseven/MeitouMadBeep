@@ -7,51 +7,17 @@ material MadBeepPumaDark
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture basicGate.dds
+                texture wall02.dds
             }
             texture_unit normal
             {
-                texture basicGate_n.dds
+                texture wall02_n.dds
             }
         }
     }
 }
 
-material MadBeepPumaChrome
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture basicGate.dds
-            }
-            texture_unit normal
-            {
-                texture basicGate_n.dds
-            }
-        }
-    }
-}
-
-material MadBeepPumaPaint
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture Severe_C_01.dds
-            }
-        }
-    }
-}
-
-material MadBeepPumaRust
+material MadBeepPumaBurnt
 {
     technique
     {
@@ -70,7 +36,7 @@ material MadBeepPumaRust
     }
 }
 
-material MadBeepPumaSalvage
+material MadBeepPumaPit
 {
     technique
     {
@@ -79,13 +45,32 @@ material MadBeepPumaSalvage
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture Severe_C_01.dds
+                texture wall02.dds
             }
         }
     }
 }
 
-material MadBeepPumaSteel
+material MadBeepPumaDash
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture wall02.dds
+            }
+            texture_unit normal
+            {
+                texture wall02_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepPumaDull
 {
     technique
     {
@@ -104,7 +89,7 @@ material MadBeepPumaSteel
     }
 }
 
-material MadBeepPumaGlass
+material MadBeepPumaLamp
 {
     technique
     {
@@ -113,13 +98,13 @@ material MadBeepPumaGlass
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture madbeep_engine_g64.png
+                texture Scratch_C_82.dds
             }
         }
     }
 }
 
-material MadBeepPumaAmber
+material MadBeepPumaHide
 {
     technique
     {
@@ -128,26 +113,30 @@ material MadBeepPumaAmber
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture madbeep_engine_g64.png
-            }
-        }
-    }
-}
-
-material MadBeepPumaPatch
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture redpaintrust.dds
+                texture Leatheresque_DIF.dds
             }
             texture_unit normal
             {
-                texture redpaintrust_n.dds
+                texture Leatheresque_NML.dds
+            }
+        }
+    }
+}
+
+material MadBeepPumaTimber
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture OldTimber_DIF.dds
+            }
+            texture_unit normal
+            {
+                texture OldTimber_NML.dds
             }
         }
     }
@@ -162,32 +151,17 @@ material MadBeepPumaPlate
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture Diamondplate2.dds
-            }
-        }
-    }
-}
-
-material MadBeepPumaLeather
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture madbeep_leather_g16.png
+                texture Scratch_C_45.dds
             }
             texture_unit normal
             {
-                texture madbeep_leather_g16_n.png
+                texture Scratch_C_45_n.dds
             }
         }
     }
 }
 
-material MadBeepPumaTail
+material MadBeepPumaIron
 {
     technique
     {
@@ -196,32 +170,93 @@ material MadBeepPumaTail
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture madbeep_engine_g64.png
-            }
-        }
-    }
-}
-
-material MadBeepPumaWood
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture madbeep_wood_g16.png
+                texture wall02.dds
             }
             texture_unit normal
             {
-                texture madbeep_wood_g16_n.png
+                texture wall02_n.dds
             }
         }
     }
 }
 
-material MadBeepPumaTarp
+material MadBeepPumaSkin
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture BoneLoop_DIF_WHITE_HI.dds
+            }
+            texture_unit normal
+            {
+                texture Scratch_C_45_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepPumaSlab
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Scratch_C_45.dds
+            }
+            texture_unit normal
+            {
+                texture Scratch_C_45_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepPumaWorks
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture RefineryStem_Panel_DIF_HI.dds
+            }
+            texture_unit normal
+            {
+                texture RefineryStem_Panel_NML_HI.dds
+            }
+        }
+    }
+}
+
+material MadBeepPumaOchre
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Scratch_C_13.dds
+            }
+            texture_unit normal
+            {
+                texture Scratch_C_13_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepPumaStrap
 {
     technique
     {
@@ -259,7 +294,7 @@ material MadBeepPumaCanvas
     }
 }
 
-material MadBeepPumaArmourWeld
+material MadBeepPumaCrate
 {
     technique
     {
@@ -268,17 +303,17 @@ material MadBeepPumaArmourWeld
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture basicGate.dds
+                texture OldTimber_DIF.dds
             }
             texture_unit normal
             {
-                texture basicGate_n.dds
+                texture OldTimber_NML.dds
             }
         }
     }
 }
 
-material MadBeepPumaArmourRust
+material MadBeepPumaCord
 {
     technique
     {
@@ -287,17 +322,17 @@ material MadBeepPumaArmourRust
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture metal14.dds
+                texture madbeep_rope_g04.png
             }
             texture_unit normal
             {
-                texture metal14_NML.dds
+                texture madbeep_rope_g04_n.png
             }
         }
     }
 }
 
-material MadBeepPumaArmourGrey
+material MadBeepPumaOldIron
 {
     technique
     {
@@ -306,106 +341,11 @@ material MadBeepPumaArmourGrey
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture Corrosion_C_12.dds
+                texture BoneLoop_DIF.dds
             }
             texture_unit normal
             {
                 texture Corrosion_C_12_n.dds
-            }
-        }
-    }
-}
-
-material MadBeepPumaArmourRed
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture redpaintrust.dds
-            }
-            texture_unit normal
-            {
-                texture redpaintrust_n.dds
-            }
-        }
-    }
-}
-
-material MadBeepPumaArmourSalvage
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture MetalFloorsRusted0045_L.dds
-            }
-            texture_unit normal
-            {
-                texture MetalFloorsRusted0045_L_n.dds
-            }
-        }
-    }
-}
-
-material MadBeepPumaArmourBolt
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture basicGate.dds
-            }
-            texture_unit normal
-            {
-                texture basicGate_n.dds
-            }
-        }
-    }
-}
-
-material MadBeepPumaArmourPlates
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture Corrosion_C_12.dds
-            }
-            texture_unit normal
-            {
-                texture Corrosion_C_12_n.dds
-            }
-        }
-    }
-}
-
-material MadBeepPumaArmourSlit
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture basicGate.dds
-            }
-            texture_unit normal
-            {
-                texture basicGate_n.dds
             }
         }
     }

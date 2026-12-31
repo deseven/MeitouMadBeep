@@ -124,7 +124,7 @@ public sealed partial class MadBeepMod
     /// <summary>
     /// The Strider's slots: an engine's place on the two bearers behind the net (the light bay, as the Rat's; it needs one, and it stands there as
     /// it is), its screw, and the floor of boughs ahead of the nest (art/build_strider.py's BAY): a bench for two, or one more net; and scrap
-    /// armour, single shields and hides with gaps between them, behind which nobody counts as protected.
+    /// armour, single screens and hides with gaps between them, behind which nobody counts as protected.
     /// </summary>
     static SlotDefinition[] StriderSlots() =>
     [

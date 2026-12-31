@@ -1737,6 +1737,21 @@ msgstr "Bancos de remo do Heron"
 msgid "Heron: components"
 msgstr "Heron: componentes"
 
+msgid "Keg"
+msgstr ""
+
+msgid "Keg bench seats"
+msgstr "Bancos do Keg"
+
+msgid "Keg cargo racks"
+msgstr "Bagageiro do Keg"
+
+msgid "Keg gun pedestal"
+msgstr "Pedestal de arma do Keg"
+
+msgid "Keg: components"
+msgstr "Keg: componentes"
+
 msgid "Kite"
 msgstr ""
 
@@ -1773,6 +1788,9 @@ msgstr "Bancos do Loris"
 msgid "Loris cargo deck"
 msgstr "Convés de carga do Loris"
 
+msgid "Loris front turret mount"
+msgstr "Suporte de torreta dianteiro do Loris"
+
 msgid "Loris fuel tank"
 msgstr "Tanque de combustível do Loris"
 
@@ -1799,21 +1817,6 @@ msgstr "Pás de areia de moto"
 
 msgid "Motorcycle stock forks"
 msgstr "Garfo original de moto"
-
-msgid "Nodder"
-msgstr ""
-
-msgid "Nodder bench seats"
-msgstr "Bancos do Nodder"
-
-msgid "Nodder cargo racks"
-msgstr "Bagageiro do Nodder"
-
-msgid "Nodder gun pedestal"
-msgstr "Pedestal de arma do Nodder"
-
-msgid "Nodder: components"
-msgstr "Nodder: componentes"
 
 msgid "Ox"
 msgstr ""

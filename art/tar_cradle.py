@@ -1,6 +1,6 @@
 """What the Tar (build_tar.py) needs beside the hives' kit, in its manner: a hull whose skin is drawn over ribs, its hold (a mouth as long as a boat), a hood of
-skin drawn over boughs and pinned down at its corners, boughs along a path of their own, nets over goods, hides slung over bars, laced into frames or drawn
-stiff for shields, and paint: where the years left a skin paler or darker.
+skin drawn over boughs and pinned down at its corners, boughs along a path of their own, nets over goods, hides slung over bars or laced into frames, and
+paint: where the years left a skin paler or darker.
 """
 import contextlib
 import math
@@ -498,25 +498,3 @@ def framed(name, m, feet, tops, out, mat, low=0.3, by=0.5):
         q = q + o * (0.38 if j in (0, nv) else 0.0)
         cord(x, [inner, e + o * 0.2, q - d * 0.1 + o * 0.5, q + d * 0.5 + o * 0.05], 0.085, m["rope"], 0.8, 4)
     return parts + [x.done()]
-
-
-def shield(name, m, at, out, up, size, mat, hang=()):
-    """A shield: a long hide drawn stiff over one stick that goes past both its ends, the thread that holds it across the stick at four places; hang: the
-    points it is tied to, behind it."""
-    ex, ey, o = K._axes(out, up)
-    (w, h), p, x = size, V(at), Mould(name)
-    dome = lambda s, t: 0.55 * (1 - 0.7 * s * s) * (1 - 0.6 * t * t)
-    half = lambda t: w / 2 * max(0.06, 1 - abs(t) ** 2.3) ** 0.55
-    rows, across = [-1 + 2 * i / 9 for i in range(10)], (-1, -0.55, 0, 0.55, 1)
-    rings = []
-    for t in rows:
-        q = half(t) * K.RNG.uniform(0.95, 1.05)
-        line = [(s * q, t * h / 2, dome(s, t)) for s in across]
-        rings.append([p + ex * a + ey * b + o * (c + 0.13) for a, b, c in line] + [p + ex * a + ey * b + o * (c - 0.13) for a, b, c in reversed(line)])
-    x.loft(rings, mat, tones=[0.65] + [K._off(0.1) for _ in range(8)] + [0.65], side=[0.8, 1.05, 1.05, 0.8, 0.55] + [0.65] * 5)
-    for t in (-0.66, -0.24, 0.2, 0.62):
-        c = p + ey * (t * h / 2) + o * dome(0, t)
-        cord(x, [c - ex * 0.75 + o * 0.1, c - ex * 0.4 + o * 0.5, c + ey * 0.12 + o * 0.86, c + ex * 0.4 + o * 0.5, c + ex * 0.75 + o * 0.1], 0.1, m["rope"], 0.8, 4)
-    for q in hang:
-        cord(x, [p + ey * h * 0.22, V(q)], 0.11, m["rope"], 0.75, 4)
-    return [x.done()] + bough(f"{name}_stick", m, [p - ey * (h / 2 + 1.0) + o * 0.3, p + o * 0.92, p + ey * (h / 2 + 1.4) + o * 0.3], 0.36, 0.26, 3, 6, wild=0.03)

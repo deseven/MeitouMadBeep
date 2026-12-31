@@ -153,9 +153,9 @@ static partial class Components
         DeadheadBenches = Kit(Bay, "deadhead-benches", "Deadhead bench seats", 10, 8, 110, 800, Materials, seats: 4),
         DeadheadRacks = Kit(Bay, "deadhead-racks", "Deadhead cargo racks", 10, 8, 130, 900, Bars, storage: new InventoryDefinition(20, 20)),
         DeadheadGunTub = Kit(Bay, "deadhead-guntub", "Deadhead gun pedestal", 10, 8, 130, 3000, Plating, mounts: OneMountNames, roomy: true),
-        NodderBenches = Kit(Bay, "nodder-benches", "Nodder bench seats", 10, 8, 90, 800, Materials, seats: 4),
-        NodderRacks = Kit(Bay, "nodder-racks", "Nodder cargo racks", 10, 8, 110, 900, Bars, storage: new InventoryDefinition(20, 20)),
-        NodderGunTub = Kit(Bay, "nodder-guntub", "Nodder gun pedestal", 10, 8, 120, 3000, Plating, mounts: OneMountNames, roomy: true),
+        NodderBenches = Kit(Bay, "nodder-benches", "Keg bench seats", 10, 8, 90, 800, Materials, seats: 4),
+        NodderRacks = Kit(Bay, "nodder-racks", "Keg cargo racks", 10, 8, 110, 900, Bars, storage: new InventoryDefinition(20, 20)),
+        NodderGunTub = Kit(Bay, "nodder-guntub", "Keg gun pedestal", 10, 8, 120, 3000, Plating, mounts: OneMountNames, roomy: true),
         BardBenches = Kit(Bay, "bard-benches", "Bard bench seats", 10, 8, 90, 900, Materials, seats: 4),
         BardRacks = Kit(Bay, "bard-racks", "Bard cargo racks", 10, 8, 110, 1000, Bars, storage: new InventoryDefinition(20, 20)),
         BardGunTub = Kit(Bay, "bard-guntub", "Bard gun pedestal", 10, 8, 110, 3200, Plating, mounts: OneMountNames, roomy: true),
@@ -203,6 +203,12 @@ static partial class Components
         OxCover = Kit(Body, "ox-cover", "Ox covered bed", 12, 20, 700, 2600, Materials, storage: new InventoryDefinition(20, 20) { Count = 4 }),
         OxBenches = Kit(Body, "ox-benches", "Ox bench seats", 12, 20, 400, 1800, Materials, seats: 8),
         OxGuns = Kit(Body, "ox-guns", "Ox gun platform", 12, 20, 1600, 8000, Plating, mounts: DeckMountNames, held: true);
+
+    /// <summary>
+    /// A gun and its gunner before the Loris' cab, 8 by 6 cells.
+    /// </summary>
+    public static readonly ComponentDefinition
+        LorisFrontGun = Kit(Bay, "loris-frontgun", "Loris front turret mount", 8, 6, 120, 3000, Plating, mounts: OneMountNames);
 
     /// <summary>
     /// The other heavy vehicles' bodies, 12 by 16 cells, each its vehicle's own.
@@ -323,7 +329,7 @@ static partial class Components
         BardBenches, BardRacks, BardGunTub,
         BladeBench, BladeTrunk, BladeTurret,
         BrickBed, BrickBox, BrickGuns,
-        LorisBed, LorisBenches, LorisGuns, LorisTanker,
+        LorisBed, LorisBenches, LorisGuns, LorisTanker, LorisFrontGun,
         OxCover, OxBenches, OxGuns,
         PangolinTroopCabin, PangolinGunDeck,
         BearHold, BearTroopCabin, BearGunDeck,

@@ -473,6 +473,6 @@ def heavy(m):
     parts.append(x.done())
     x = Mould("heavy_rudder")
     for s in (-1, 1):
-        flat_plate(x, m, Frame((s * 1.9, 28.1, POST - 8.6), (s, 0, 0)), 11.6, 6.8, 0.7, m["soot"], 1.4, 2.6, 1.2, rim=False)
+        flat_plate(x, m, Frame((s * 0.6, 28.1, POST - 8.6), (s, 0, 0)), 11.6, 6.8, 0.7, m["soot"], 1.4, 2.6, 1.2, rim=False)
     parts.append(x.done())
     return parts

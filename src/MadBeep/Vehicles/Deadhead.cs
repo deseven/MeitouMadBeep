@@ -8,8 +8,8 @@ public sealed partial class MadBeepMod
     /// <summary>
     /// The Deadhead: the head of an ancient machine, closed over its driver and passenger and carried on two girders, 5.2 m long (its physics box
     /// 21 by 8 by 50, the dome over the riders a box of its own); its rear wheels of 0.41 m radius driven (or all four), the front ones steering,
-    /// 2.9 m apart. The engine stands in the head's waist between the front wheels, in view through the tear over it; one lamp sits in a barrel
-    /// on the nose's right cheek, and the plank bed behind takes a bay's kit; a 5 by 5 inventory of its own (art/build_deadhead.py makes its
+    /// 2.9 m apart. The engine stands in the head's waist between the front wheels, in view through the tear over it; a lamp sits in a barrel
+    /// on each cheek of the nose, and the plank bed behind takes a bay's kit; a 5 by 5 inventory of its own (art/build_deadhead.py makes its
     /// meshes). It hits the characters it runs into. A 1420 kg chassis that needs an engine, springs and tyres (<see cref="DeadheadSlots"/>: its
     /// stock V6, springs and all-terrain tyres make it 1894 kg, 80 kW, 85 km/h): the shell is as thick as a hand, so it is hard to break and slow
     /// off the mark.
@@ -42,8 +42,8 @@ public sealed partial class MadBeepMod
             new SeatDefinition(new Vector3(3.8f, -5.9f, 1.6f)) { Clip = Poses.SitLow, Name = "Passenger", Side = 1 },
         ],
         Inventory = new InventoryDefinition(5, 5) { Stacks = false },
-        // The one lamp in its barrel on the nose's right cheek (art/deadhead_shell.py's LAMP, just ahead of the glass).
-        Lights = [new VehicleLight(new Vector3(-5.25f, -0.35f, 25.7f), new Vector3(-0.07f, -0.1f, 1)) { Draw = LampDraw }],
+        // In the barrels on the nose's cheeks (art/deadhead_shell.py's LAMP, just ahead of the glass).
+        Lights = HeadLights(5.25f, -0.35f, 25.7f),
         // A car's twin horn (the framework's).
         Horn = new HornDefinition(),
         // Along under the doorway and up into the pot on the stump of the machine's arm (art/deadhead_shell.py's POT).

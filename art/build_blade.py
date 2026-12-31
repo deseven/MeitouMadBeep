@@ -1,6 +1,6 @@
-"""Builds the Blade in Blender (headless): a long thin-walled drop the Ancients poured in one piece, nose down, with a hollow for two riders, a thick arm
-across it and a tall blade standing on each end of the arm (blade_cast.py), and what people of today put on it: axles hung on iron bands, seats of slats
-and hide, a deck of boards on the tail's ring, and the kits and the scrap armour strapped to it (blade_fit.py).
+"""Builds the Blade in Blender (headless): a long thin-walled drop the Ancients poured in one piece, nose down, with a hollow for two riders and a thick
+arm across it (blade_cast.py), and what people of today put on it: axles hung on iron bands, seats of slats and hide, a lamp on each end of the arm, a deck
+of boards on the tail's ring, and the kits and the scrap armour strapped to it (blade_fit.py).
 
     KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python art/build_blade.py -- <textures dir> <out dir> [--picture <png>] [--icons <dir>]
 
@@ -32,7 +32,7 @@ from relickit import Frame, finish, graft, lamp, materials, reseed  # noqa: E402
 FRONT_X, REAR_X, FRONT_Z, REAR_Z, HUB = 10.4, 10.0, 16.9, -13.8, -3.0          # Blade.cs: the wheels at rest
 SEATS, SEAT_Y, SEAT_Z = (-3.05, 3.05), -5.6, 4.8                              # Blade.cs: the seats' points, the driver at -x
 ENGINE = (0, -2.0, -3.4)                                                     # Blade.cs: the engine's underside
-LAMP = (8.95, 9.35, 4.4)                                                      # Blade.cs
+LAMP = (8.95, 9.35, 4.4)                                                      # Blade.cs: the left one, the other its mirror image
 OUTLET = (-8.9, 1.5, -10.2)                                                   # Blade.cs: the exhaust's end
 DECK = 0.75                                                                   # Blade.cs: the boards' top on the tail's ring
 BENCH = ((-3.1, -1.75, -18.1), (3.1, -1.75, -18.1))                             # Blade.cs: the bench's seats' points
@@ -120,8 +120,8 @@ def edge(d):
     return flank + tail + over(flank)
 
 
-def blades(m):
-    return [bc.blade("blade1", m, 1, bc.WHOLE, 51), bc.blade("blade2", m, -1, bc.STUMP, 61)]
+def caps(m):
+    return [bc.cap(f"cap{s}", m, s) for s in SIDES]
 
 
 # --- today's work ------------------------------------------------------------------------------------------------------------------------------
@@ -240,19 +240,20 @@ def deck(m):
 
 
 def tack(m, d):
-    """Exhaust, filler, lamp, lantern, the ropes on the arm, the step."""
+    """Exhaust, lamps, the ropes on the arm."""
     x, parts = wk.Mould("tack"), []
     x.pipe([(-4.6, 0.0, -5.6), (-7.4, 0.55, -5.9), (-8.55, 0.7, -6.3), (-8.75, 1.0, -8.6), OUTLET], 0.46, m["raw"], 9, bend=1.1, steps=3, caps=(False, False), tones=[0.7, 1.0])
     o = (V(OUTLET) - V((-8.75, 1.0, -8.6))).normalized()
     x.turned(V(OUTLET) - o * 0.5, o, [(0, 0.5), (0.1, 0.62), (0.75, 0.66), (0.8, 0.5), (0.2, 0.42)], m["iron"], 10, (False, True), tones=[0.9, 1.1, 1.3, 0.8, 0.3])
     parts += [x.done()]
-    parts += lamp("lamp", m, LAMP, (0, -0.10, 1), mount="none", size=0.82, mat=m["raw"])
-    y = wk.Mould("clamp")
-    r = 2.43                                                                                   # round the ring the arm's end lies in
-    belt(y, [(LAMP[0] - 0.4, ARM_Y + r * math.cos(a), ARM_Z + r * math.sin(a)) for a in (math.tau * i / 16 for i in range(16))], (1, 0, 0), 0.62, 0.18, m["raw"])
-    y.pipe([(LAMP[0] - 0.4, ARM_Y + r - 0.1, ARM_Z + 0.2), (LAMP[0] - 0.1, LAMP[1], LAMP[2] - 1.5), (LAMP[0], LAMP[1], LAMP[2] - 0.9)], 0.28, m["raw"], 7)
-    parts += [y.done()]
-    parts += graft("lantern", m, "lantern", (-8.95, ARM_Y - ARM + 0.1, ARM_Z + 0.4), size=0.95)
+    r, (h, z) = 2.43, LAMP[1:]                                                                 # r: round the ring the arm's end lies in
+    for s in SIDES:
+        at, inner = s * LAMP[0], s * (LAMP[0] - 0.4)
+        parts += lamp(f"lamp{s}", m, (at, h, z), (0, -0.10, 1), mount="none", size=0.82, mat=m["raw"])
+        y = wk.Mould(f"clamp{s}")
+        belt(y, [(inner, ARM_Y + r * math.cos(a), ARM_Z + r * math.sin(a)) for a in (math.tau * i / 16 for i in range(16))], (1, 0, 0), 0.62, 0.18, m["raw"])
+        y.pipe([(inner, ARM_Y + r - 0.1, ARM_Z + 0.2), (at - s * 0.1, h, z - 1.5), (at, h, z - 0.9)], 0.28, m["raw"], 7)
+        parts += [y.done()]
     for u in (-3.05, 3.05):
         parts += graft("lash", m, "lash", (u, ARM_Y, ARM_Z), axis="+x", r=ARM + 0.02, size=0.9)
     return parts
@@ -421,11 +422,11 @@ def main():
         m[key]["tint"] = tint
     m["sheet"] = wk.T("Sheet", "relic_worn.png", 22, own=True, rough=0.93, tint=(0.165, 0.128, 0.102))                  # today's iron, rusted through
     m["copper"] = wk.T("Copper", "relic.png", 11, own=True, rough=0.95, tint=(0.235, 0.138, 0.084))
-    m["cast"], m["blade"] = bc.cast_iron("Cast2", (0.290, 0.281, 0.266)), bc.cast_iron("Cast3", (0.270, 0.283, 0.302))
+    m["cast"] = bc.cast_iron("Cast2", (0.290, 0.281, 0.266))
     d, body = drop(m)
     parts = [body]
     print(f"PART drop {time.time() - clock:.1f} s")
-    for build in (lambda m: lips(m, d), lambda m: mounts(m, d), blades, seats, engine_bay, deck, lambda m: tack(m, d), lambda m: fittings(m, d), helm):
+    for build in (lambda m: lips(m, d), lambda m: mounts(m, d), caps, seats, engine_bay, deck, lambda m: tack(m, d), lambda m: fittings(m, d), helm):
         made = wk.flat(build(m))
         print(f"PART {build.__name__}: {sum(len(q.vertices) - 2 for ob in made if ob.type == 'MESH' for q in ob.data.polygons)} triangles, {time.time() - clock:.1f} s")
         parts += made

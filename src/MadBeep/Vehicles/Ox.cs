@@ -45,8 +45,8 @@ public sealed partial class MadBeepMod
             new SeatDefinition(new Vector3(6, 6.7f, 6.7f)) { Clip = Poses.Sit, Name = "Passenger", Side = 1 },
         ],
         Inventory = new InventoryDefinition(5, 5) { Stacks = false },
-        // Its one lamp, on the rack's left end.
-        Lights = [new VehicleLight(new Vector3(8.6f, 3.9f, 37.4f), new Vector3(0, -0.1f, 1)) { Draw = LampDraw }],
+        // On brackets off the rack (art/ox_salvage.py).
+        Lights = HeadLights(8.6f, 3.9f, 37.4f),
         // A truck's air horn: two low, brassy notes a major third apart, heard far.
         Horn = new HornDefinition { Pitch = 180, Interval = 1.26f, Harmonics = 14, VolumeDb = 4, Reach = 2500 },
         // The stack's mouth behind the pod's left end.

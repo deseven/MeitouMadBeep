@@ -1737,6 +1737,21 @@ msgstr "Heron-Ruderbänke"
 msgid "Heron: components"
 msgstr "Heron: Teile"
 
+msgid "Keg"
+msgstr ""
+
+msgid "Keg bench seats"
+msgstr "Keg-Sitzbänke"
+
+msgid "Keg cargo racks"
+msgstr "Keg-Gepäckträger"
+
+msgid "Keg gun pedestal"
+msgstr "Keg-Geschützsockel"
+
+msgid "Keg: components"
+msgstr "Keg: Teile"
+
 msgid "Kite"
 msgstr ""
 
@@ -1773,6 +1788,9 @@ msgstr "Loris-Sitzbänke"
 msgid "Loris cargo deck"
 msgstr "Loris-Ladedeck"
 
+msgid "Loris front turret mount"
+msgstr "Vordere Loris-Geschützlafette"
+
 msgid "Loris fuel tank"
 msgstr "Loris-Kraftstofftank"
 
@@ -1799,21 +1817,6 @@ msgstr "Motorrad-Sandschaufeln"
 
 msgid "Motorcycle stock forks"
 msgstr "Motorrad-Seriengabel"
-
-msgid "Nodder"
-msgstr ""
-
-msgid "Nodder bench seats"
-msgstr "Nodder-Sitzbänke"
-
-msgid "Nodder cargo racks"
-msgstr "Nodder-Gepäckträger"
-
-msgid "Nodder gun pedestal"
-msgstr "Nodder-Geschützsockel"
-
-msgid "Nodder: components"
-msgstr "Nodder: Teile"
 
 msgid "Ox"
 msgstr ""

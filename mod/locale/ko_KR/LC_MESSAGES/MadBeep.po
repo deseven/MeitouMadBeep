@@ -1737,6 +1737,21 @@ msgstr "헤론 노 젓는 자리"
 msgid "Heron: components"
 msgstr "헤론: 부품"
 
+msgid "Keg"
+msgstr "케그"
+
+msgid "Keg bench seats"
+msgstr "케그 벤치 좌석 2열"
+
+msgid "Keg cargo racks"
+msgstr "케그 화물 선반"
+
+msgid "Keg gun pedestal"
+msgstr "케그 포좌 받침대"
+
+msgid "Keg: components"
+msgstr "케그: 부품"
+
 msgid "Kite"
 msgstr "카이트"
 
@@ -1773,6 +1788,9 @@ msgstr "로리스 벤치 좌석 2열"
 msgid "Loris cargo deck"
 msgstr "로리스 화물 갑판"
 
+msgid "Loris front turret mount"
+msgstr "로리스 전방 포탑 거치대"
+
 msgid "Loris fuel tank"
 msgstr "로리스 연료 탱크"
 
@@ -1799,21 +1817,6 @@ msgstr "오토바이 샌드 패들"
 
 msgid "Motorcycle stock forks"
 msgstr "오토바이 기본 포크"
-
-msgid "Nodder"
-msgstr "노더"
-
-msgid "Nodder bench seats"
-msgstr "노더 벤치 좌석 2열"
-
-msgid "Nodder cargo racks"
-msgstr "노더 화물 선반"
-
-msgid "Nodder gun pedestal"
-msgstr "노더 포좌 받침대"
-
-msgid "Nodder: components"
-msgstr "노더: 부품"
 
 msgid "Ox"
 msgstr "옥스"

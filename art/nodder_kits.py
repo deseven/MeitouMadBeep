@@ -1,5 +1,5 @@
-"""What the Nodder is fitted with, made in the vehicle's space: the benches, the racks and the well's head with its gun on the free bed, and the two stages of
-armour. All of it is the drillers' own stuff: rolled iron with a big X in it, pipe with its flanges, a tank's sheet, oiled planks."""
+"""What the Keg is fitted with, made in the vehicle's space: on its bed the benches, the racks or the gun's pedestal, and the two stages of armour. All of it is
+what lies about at the wells: rolled and flat iron, floor gratings, boards, a tank's plate."""
 import math
 
 import rigkit as wk
@@ -20,14 +20,6 @@ def cross(x, m, a, b, c, d, out, w=0.95, t=0.24, lift=0.0, tone=1.15, mat=None):
     u, v = c - a, d - b                                                          # the crossing, seen from out
     k = (b - a).cross(v).dot(out) / u.cross(v).dot(out)
     nut(x, a + u * k + out * (lift + 2 * t), out, m["raw"], 0.42, 0.28)
-
-
-def plank(x, m, a, b, up, w, t, tone=1.0):
-    """A thick plank from a to b, w wide and t thick towards up, its long edges worn."""
-    a, b = V(a), V(b)
-    ex, ey, _ = wk._axes(b - a, up)
-    ring = lambda p: [p + ex * u + ey * v for u, v in ((-w / 2, 0), (w / 2, 0), (w / 2, t - 0.1), (w / 2 - 0.12, t), (-w / 2 + 0.12, t), (-w / 2, t - 0.1))]
-    x.loft([ring(p) for p in (a, a.lerp(b, 0.5), b)], m["wood"], points=[0.8, 0.8, 1.0, 1.2, 1.2, 1.0], tones=[tone * wk._off(0.08) for _ in range(3)], caps_tone=(0.8, 0.8))
 
 
 def chest(name, m, at, w, d, h, turn=0.0, bands=(-0.3, 0.3)):
@@ -59,8 +51,8 @@ def chest(name, m, at, w, d, h, turn=0.0, bands=(-0.3, 0.3)):
 # --- the bed's kits -----------------------------------------------------------------------------------------------------------------------------
 
 def benches(m):
-    """Two benches across the bed that look ahead: thick planks between frames of angle iron, a big X in each end, and before the first one a guard that
-    keeps the feet out of the cranks and gives the hands something to hold."""
+    """Two benches across the bed that look ahead: thick planks between frames of angle iron, a big X in each end. Those on the first one have the headboard to
+    brace their feet against."""
     x, ends = Mould("benches"), 5.95
     for z in ROWS:
         top = BENCH_Y + 4.42
@@ -71,7 +63,7 @@ def benches(m):
             s = math.copysign(1, px) if px else 0
             if s:                                                                # an end: two posts and the X between them; the hind one is flat, the feet of those behind go past it
                 x.bar((px - s * 0.17, FLOOR_TOP, z - 1.17), (px - s * 0.17, BENCH_Y + 10.7, z - 1.17), 0.34, 0.9, m["frame"], "+z", tones=[0.95, 1.1])
-                wk._angle(x, (px, FLOOR_TOP, z + 4.1), (px, top - 0.5, z + 4.1), X * s, Z, 0.95, 0.28, m["frame"], tone=0.78)
+                wk._angle(x, (px, FLOOR_TOP, z + 4.1), (px, top - 0.55, z + 4.1), X * s, Z, 0.95, 0.28, m["frame"], tone=0.78)
                 cross(x, m, (px, FLOOR_TOP + 0.45, z - 1.2), (px, FLOOR_TOP + 0.45, z + 3.7), (px, top - 1.25, z + 3.7), (px, top - 1.25, z - 1.2), X * s, 0.85, 0.2, 0.0, 0.95)
             else:
                 x.bar((0, FLOOR_TOP - 0.02, z - 1.55), (0, BENCH_Y + 10.7, z - 1.55), 1.0, 0.45, m["frame"], "+z", tones=[1.0, 1.15])
@@ -79,17 +71,7 @@ def benches(m):
             x.bar((px - s * 0.53, top - 0.8, z - 1.5), (px - s * 0.53, top - 0.8, z + 3.9), 0.9, 0.5, m["frame"], tones=[1.05, 1.15])       # what the planks lie on
             for w in (0.42, 2.92):
                 nut(x, (px - s * 0.5, top, z + w), "+y", m["raw"], 0.26, 0.12)
-    parts, z = [x.done()], BED_Z1 - 0.42
-    x = Mould("crankguard")
-    x.pipe([(-ends, FLOOR_TOP, z), (-ends, 6.6, z), (ends, 6.6, z), (ends, FLOOR_TOP, z)], 0.4, m["lead"], 8, 1.3, 3, tones=[0.95, 0.95])
-    for s in (-1, 1):
-        x.turned((s * ends, FLOOR_TOP - 0.02, z), "+y", [(0, 0.85), (0.27, 0.85), (0.34, 0.55)], m["flange"], 8, tones=[0.8, 1.2, 1.1])
-    x.bar((-ends, 4.6, z), (ends, 4.6, z), 0.3, 0.8, m["frame"], tones=[1.1, 1.1])
-    n = 8
-    for i in range(n):
-        u = -ends + 2 * ends * (i + 0.5) / n
-        x.bar((u, FLOOR_TOP - 0.03, z), (u, 4.7, z), 0.62, 0.2, m["frame"], "+z", (False, False), tones=[1.0, 1.15])
-    return parts + [x.done()]
+    return [x.done()]
 
 
 def heap(name, m, spots, x0, x1, z0, z1, y, ropes=(), along=(), seed=3):
@@ -162,277 +144,337 @@ def racks(m):
     return parts
 
 
-def wellhead(m):
-    """The head of a well that stays behind where the Nodder has pumped: its pipe on two beams along the bed, propped by three legs, the gun's bed on its top flange. From its
-    left arm, through a gear case, the gunner turns the gun with a valve's wheel; the gun swings over their head. On the right the rounds in their chest."""
-    x, c, arm = Mould("wellhead"), V((GUN.x, FLOOR_TOP, GUN.z)), 5.17
-    for s in (-1, 1):                                                            # what spreads its weight over the gratings
-        ibeam(x, m["frame"], (c.x + s * 1.75, c.y + 0.45, c.z - 5.3), (c.x + s * 1.75, c.y + 0.45, c.z + 5.2), Y, 1.25, 0.9, f=0.24, e=0.18, tone=1.15)
-    for z in (-4.7, 4.5):
-        x.box(Frame((c.x, c.y + 0.9, c.z + z), "+y", "+z"), 5.0, 1.3, 0.36, m["frame"], 0.1, tone=1.1)
-    base = c.y + 0.88
-    x.box(Frame((c.x, base, c.z), "+y", "+z"), 5.2, 4.7, 0.5, m["iron"], 0.12, tone=1.1)
-    for u in (-2.05, 2.05):
-        for v in (-1.8, 1.8):
-            nut(x, (c.x + u, base + 0.5, c.z + v), "+y", m["raw"], 0.36, 0.3)
-    foot = base + 0.48
-    y = lambda h: h - foot                                                       # heights in the vehicle's space along the pipe
-    x.turned((c.x, foot, c.z), "+y", [(0, 1.95), (0.28, 1.95), (0.42, 1.5), (y(arm - 1.35), 1.32), (y(arm - 0.95), 1.85), (y(arm + 0.95), 1.85), (y(arm + 1.35), 1.32), (y(8.0), 1.2), (y(GUN.y - 0.75), 1.2)], m["lead"], 12, (False, False),
-             tones=[0.8, 1.1, 0.85, 0.95, 1.12, 1.12, 0.95, 1.0, 0.85])
-    x.flange((c.x, 7.35, c.z), "+y", 1.28, m["flange"], 12, studs=6)
-    x.turned((c.x, GUN.y - 0.82, c.z), "+y", [(0, 1.15), (0.04, 2.3), (0.78, 2.4), (0.82, 2.3)], m["flange"], 12, (False, True), tones=[0.6, 1.0, 1.25, 1.1], caps_tone=(1, 0.95))
-    for i in range(6):
-        a = math.tau * (i + 0.5) / 6
-        nut(x, (c.x + math.cos(a) * 1.75, GUN.y - 0.78, c.z + math.sin(a) * 1.75), "-y", m["raw"], 0.3, 0.3)
-    x.oil.append(((c.x, 7.3, c.z), 3.2))
-    # three legs hold it against the gun's kick: two ahead, one behind
-    ring = 9.55
-    x.turned((c.x, ring - 0.45, c.z), "+y", [(0, 1.15), (0.02, 1.6), (0.9, 1.6), (0.92, 1.15)], m["iron"], 12, (False, False), tones=[0.7, 1.15, 1.25, 0.8])
-    for a, o in (((c.x + 1.9, c.y + 1.2, c.z + 4.5), V((0.62, 0, 1.0))), ((c.x - 1.9, c.y + 1.2, c.z + 4.5), V((-0.62, 0, 1.0))), ((c.x, c.y + 1.2, c.z - 4.7), V((0, 0, -1.0)))):
-        o = o.normalized()
-        b = V((c.x, ring, c.z)) + o * 1.35
-        ibeam(x, m["frame"], a, b, o, 1.0, 1.15, f=0.24, e=0.17, tone=1.15)
-        x.box(Frame(V(a) - Y * 0.08, "+y", o), 1.5, 1.7, 0.3, m["frame"], 0.08, tone=1.2)
-    # the arms: a long one to the gunner's gear case, a short one shut by a blind flange
-    g = V((GUNNER.x, arm, c.z))
-    x.turned((c.x + 1.6, arm, c.z), X, [(0, 0.95), (0.25, 0.68), (g.x - 0.8 - c.x - 1.6, 0.68)], m["lead"], 9, (False, False), tones=[0.75, 1.0, 1.0])
-    x.flange((c.x + 3.05, arm, c.z), X, 0.68, m["flange"], 9, studs=5)
-    x.turned((g.x - 1.0, arm, c.z), X, [(0, 0.85), (0.12, 1.1), (1.85, 1.1), (2.0, 0.85), (2.25, 0.4)], m["iron"], 10, tones=[0.85, 1.15, 1.15, 1.2, 1.25])
-    x.turned((c.x - 1.6, arm, c.z), -X, [(0, 0.95), (0.25, 0.68), (1.5, 0.68)], m["lead"], 9, (False, False), tones=[0.75, 1.0, 1.0])
-    x.flange((c.x - 3.2, arm, c.z), -X, 0.68, m["flange"], 9, studs=5, blind=True)
+def pedestal(m):
+    """The gun's stand beside its gunner: three legs on two light beams across from girder to girder, so that the gratings carry neither its weight nor its kick. A rolled
+    one ahead, in the middle: a harpoon gun has a plate for a foot on either side of it. Two of angle iron behind, a big X between them, a flat iron from each to the front
+    one; on top the plate the gun is bolted on. The gunner sits low, under the gun's swing, and turns the gun by the wheel: its column goes into a gear case before
+    their knees, from there one shaft leads across and another back into the case in the stand's middle, from which one goes up to the gun. Ahead of their feet the
+    rounds in their chest."""
+    x, c, g = Mould("pedestal"), V((GUN.x, FLOOR_TOP, GUN.z)), V((GUNNER.x, 5.2, GUNNER.z + 6.75))
+    beam, head = 0.72, GUN.y - 0.4
+    foot = c.y + beam
+    up = lambda y: (y - foot) / (head - foot)
+    leg = lambda s, y: V((c.x + s * (2.5 - 1.3 * up(y)), y, c.z - 3.98 + 3.1 * up(y)))          # a hind leg's outer corner at a height
+    fore = lambda y: V((c.x, y, c.z + 3.75 - 2.8 * up(y)))                         # the front one's middle
+    for k in (-1, 1):
+        z = c.z + k * 3.7                                                        # before and behind the seat's feet
+        ibeam(x, m["frame"], (-6.05, c.y + beam / 2, z), (6.05, c.y + beam / 2, z), Y, 0.68, beam, f=0.2, e=0.15, tone=1.2)
+        for s in (-1, 1):
+            nut(x, (s * 5.7, foot, z), "+y", m["raw"], 0.26, 0.18)
+    ibeam(x, m["frame"], fore(foot - 0.02), fore(head), Z, 0.78, 0.85, f=0.2, e=0.14, tone=1.1)
+    x.box(Frame(fore(foot) - Y * 0.03, "+y", "+z"), 1.9, 0.74, 0.24, m["frame"], 0.0, tone=1.15)
+    for s in (-1, 1):
+        nut(x, fore(foot) + V((s * 0.68, 0.2, -0.05)), "+y", m["raw"], 0.24, 0.18)
+        wk._angle(x, leg(s, foot - 0.02), leg(s, head), X * s, -Z, 0.95, 0.27, m["frame"], (0.45,), tone=1.05)
+        nut(x, leg(s, foot) + V((-s * 0.6, 0, 0.28)), "+y", m["raw"], 0.24, 0.3)
+        p, q = fore(2.25) + V((s * 0.5, 0, 0.3)), leg(s, 5.0) + V((s * 0.11, 0, 0.05))
+        x.bar(p, q, 0.22, 0.85, m["frame"], tones=[1.15, 1.1])
+        for e, d in ((p, q - p), (q, p - q)):
+            nut(x, e + d.normalized() * 0.42 + X * s * 0.11, X * s, m["raw"], 0.26, 0.18)
+    a, b = leg(-1, 5.9), leg(1, 5.9)
+    x.bar(a - Z * 0.11, b - Z * 0.11, 0.22, 0.85, m["frame"], tones=[1.1, 1.15])
+    for q in (a + X * 0.45, b - X * 0.45):
+        nut(x, q - Z * 0.22, -Z, m["raw"], 0.26, 0.18)
+    a, b, d, e = leg(-1, foot + 0.4) + X * 0.5, leg(1, foot + 0.4) - X * 0.5, leg(1, 5.15) - X * 0.5, leg(-1, 5.15) + X * 0.5
+    out = (b - a).cross(e - a)
+    cross(x, m, a, b, d, e, out if out.z < 0 else -out, 0.85, 0.18, 0.0, 1.0)
+    x.turned((c.x, head - 0.02, c.z), Y, [(0, 1.7), (0.1, 1.8), (0.34, 1.8), (0.42, 1.72)], m["iron"], 8, tones=[0.8, 1.1, 1.25, 1.2], caps_tone=(0.8, 1.2), start=math.pi / 8)           # what the gun stands on
+    for u, v in ((-1.25, 0.3), (1.25, 0.3), (-0.75, 1.1), (0.75, 1.1)):
+        nut(x, (c.x + u, head - 0.02, c.z + v), "-y", m["raw"], 0.26, 0.24)
+    # From the wheel to the gun: the gunner's gear case, the shaft across, the one back beside the front leg, the case in the stand's middle, the one up.
+    side = c.x + 1.0
+    x.turned((g.x - 0.85, g.y + 0.08, g.z), X, [(0, 0.6), (0.1, 0.8), (1.6, 0.8), (1.7, 0.6)], m["iron"], 10, tones=[0.85, 1.15, 1.2, 1.1])
+    x.turned((side - 0.7, g.y, g.z), X, [(0, 0.46), (0.1, 0.66), (1.3, 0.66), (1.4, 0.3), (g.x - 0.05 - side, 0.3)], m["iron"], 9, (True, False), tones=[0.9, 1.2, 1.15, 0.95, 1.05])
+    x.turned((side, g.y, g.z - 0.5), -Z, [(0, 0.27), (g.z - c.z - 1.0, 0.27)], m["iron"], 8, (False, False), tones=[1.05, 0.95])
+    x.bar((c.x - 1.4, 4.54, c.z), (c.x + 1.4, 4.54, c.z), 1.0, 0.24, m["frame"], tones=[1.0, 1.0])
+    x.box(Frame((c.x + 0.45, 4.64, c.z), "+y", "+z"), 2.0, 1.05, 1.1, m["iron"], 0.14, tone=1.15)
+    x.turned((c.x, 5.7, c.z), Y, [(0, 0.48), (0.2, 0.48), (0.24, 0.27), (head - 5.7, 0.27)], m["iron"], 9, (False, False), tones=[0.9, 1.15, 1.0, 1.0])
+    for u in (g.x, side):
+        strap(x, m["frame"], [(u, g.y - 0.55, g.z + 0.3), (u, c.y + 0.02, g.z + 0.3), (u, c.y + 0.02, g.z + 1.35)], -X, 0.8, 0.22, 1.1)
+        nut(x, (u, c.y + 0.24, g.z + 0.98), "+y", m["raw"], 0.26, 0.18)
     parts = [x.done()]
-    parts += helm("traverse", m, tuple(GUNNER), g.z - 0.95)
+    parts += helm("traverse", m, tuple(GUNNER), g.z - 0.55)
     parts += seat("gunner", m, tuple(GUNNER), FLOOR_TOP, 4.4, height=4.9)
-    parts += chest("rounds", m, (-4.6, FLOOR_TOP, -23.95), 2.9, 4.4, 3.3)
+    parts += chest("rounds", m, (3.3, FLOOR_TOP, -11.9), 4.4, 2.9, 3.3)
     return parts
 
 
 # --- the armour ---------------------------------------------------------------------------------------------------------------------------------
 
+def cut(x, mat, at, out, us, vs, holes=(), thick=0.28, tone=1.0, rim=0.74, worn=0.3):
+    """A flat plate, its back on the surface at(u, v) over the grid of us and vs but for the cells (i, j) of holes; thick towards out, along its edges and round its
+    holes a narrow dark rim, uneven over its middle."""
+    out, middle, k = V(out).normalized(), lambda q: (q[0] + q[-1]) / 2, 1 / mat["tile"]
+
+    def finer(q, line, unit):
+        """The grid's lines, and one close to each edge and each side of a hole; unit: how long one of its steps is."""
+        n, e = len(q) - 1, worn / unit
+        ends = {0, n} | {i + d for i in line for d in (0, 1)}
+        return sorted([*q, *(q[i] + d * e for i in ends for d in (-1, 1) if 0 <= i + d <= n and abs(q[i + d] - q[i]) > 2.2 * e)])
+    fu = finer(us, {i for i, _ in holes}, (V(at(us[-1], middle(vs))) - V(at(us[0], middle(vs)))).length / (us[-1] - us[0]))
+    fv = finer(vs, {j for _, j in holes}, (V(at(middle(us), vs[-1])) - V(at(middle(us), vs[0]))).length / (vs[-1] - vs[0]))
+    nu, nv, lift = len(fu) - 1, len(fv) - 1, out * thick
+    cell = lambda q, f, i: sum(c <= middle(f[i:i + 2]) for c in q) - 1
+    solid = lambda i, j: 0 <= i < nu and 0 <= j < nv and (cell(us, fu, i), cell(vs, fv, j)) not in holes
+    p = [[V(at(u, v)) for u in fu] for v in fv]
+    run = lambda line: [sum((b - a).length for a, b in zip(line[:i], line[1:i + 1])) * k for i in range(len(line))]
+    lu, lv = run(p[nv // 2]), run([row[nu // 2] for row in p])
+    t = [[tone * wk._off(0.07) * (1.0 if all(solid(a, b) for a in (i - 1, i) for b in (j - 1, j)) else rim) for i in range(nu + 1)] for j in range(nv + 1)]
+    x.new()
+    for j in range(nv):
+        for i in range(nu):
+            if not solid(i, j):
+                continue
+            ids = ((j, i), (j, i + 1), (j + 1, i + 1), (j + 1, i))
+            uv, mid = [(lu[b], -lv[a]) for a, b in ids], sum((p[a][b] for a, b in ids), V((0, 0, 0))) / 4
+            x.face([p[a][b] + lift for a, b in ids], mat, uv, [t[a][b] for a, b in ids], out)
+            x.face([p[a][b] for a, b in ids], mat, uv, 0.62 * tone, -out)
+            for q, (di, dj) in enumerate(((0, -1), (1, 0), (0, 1), (-1, 0))):
+                if not solid(i + di, j + dj):
+                    a, b = (p[c][d] for c, d in (ids[q], ids[(q + 1) % 4]))
+                    x.face([a, b, b + lift, a + lift], mat, None, 1.15 * tone, (a + b) / 2 - mid)
+
+
 def scrap(m):
-    """The first stage: whatever lay about, hung on what is hit first, with gaps everywhere: a corrugated sheet before the driver's shins and an old tank's
-    lid beside it, a piece of a tank's wall at the driver's side, a grating at the passenger's, another sheet tied on the post beside the engine."""
-    parts, x = [], Mould("shins")
-    bar = V((0, 1.0, SEAT_Z + 9.6))
-    f = Frame((-3.35, 2.35, bar.z + 0.62), (0, 0.16, 1))
-    wk._corrugated(x, f, 6.3, 6.0, m["sheet"], ragged=0.55)
-    for u in (-2.0, 1.9):                                                        # two straps over the bar
-        x.box(f, 0.75, 1.7, 0.18, m["frame"], 0.0, z=0.45, u=u, v=-1.1, tone=1.2)
-        for v in (-1.65, -0.55):
-            x.rivet(f.p(u, v, 0.62), f.out, m["raw"], 0.3, 1.2)
-        x.box(Frame((f.at.x + u, 1.55, bar.z), "+y", "+z"), 0.75, 1.5, 0.18, m["frame"], 0.0, tone=1.2)
-    parts.append(x.done())
-    x, f = Mould("oldlid"), Frame((1.95, 2.35, bar.z + 0.6), (0.05, 0.1, 1))
-    x.turned(f.at, f.out, [(-0.1, 1.95), (0.0, 2.15), (0.4, 2.15), (0.5, 1.9), (0.78, 1.2), (0.9, 0.4)], m["paint"], 14, (True, True), up=f.up, tones=[0.7, 0.9, 1.1, 0.95, 0.9, 0.85], caps_tone=(0.6, 0.85))
-    for i in range(7):                                                           # one bolt of eight is missing
-        a = math.tau * (i + 0.5) / 8
-        x.rivet(f.p(math.cos(a) * 1.95, math.sin(a) * 1.95, 0.42), f.out, m["raw"], 0.26, 1.2)
-    for u in (-1.0, 1.0):
-        x.pipe([f.p(u, -0.6, -0.1), f.p(u * 1.05, -1.4, -1.15), f.p(u, -0.3, -1.25), f.p(u, 0.3, -0.15)], 0.16, m["rope"], 5, 0.4, 1)
+    """The first stage: whatever lay about, over what is hit first, with gaps everywhere: two boards on the rail before the riders' chests, a piece of plate at the
+    driver's side and a floor grating at the passenger's, both short enough to climb in before them; a corrugated sheet beside the cylinders, open above and short of the
+    flywheel; and before the boiler, as high as its fire and its water, a piece cut out of an old tank's wall, which leaves its door free."""
+    x, parts = Mould("railboards"), []
+    front = RAIL.z + 0.44
+    for y, w, a, b, tone in ((3.82, 1.4, -6.05, 5.6, 1.0), (5.28, 1.3, -5.5, 6.15, 1.12)):
+        plank(x, m, (a, y, front), (b, y + 0.06, front), Z, w, 0.42, tone)
+    for u in (-3.7, 3.6):                                                        # a flat iron over them, bolted round the pipe
+        x.box(Frame((u, 4.5, front + 0.42), "+z", "+y"), 0.8, 2.75, 0.2, m["frame"], 0.0, tone=1.2)
+        wk._band(x, m, (u, RAIL.y, RAIL.z), "+x", 0.42)
+        for y in (3.7, RAIL.y - 0.55, RAIL.y + 0.55):
+            nut(x, (u, y, front + 0.62), "+z", m["raw"], 0.26, 0.18)
     parts.append(x.done())
 
-    # the piece of a tank's wall: a shallow curve seen from above, its upper edge as the torch left it, its paint clear of the picture's dark foot
-    x, zs = Mould("tankwall"), [SEAT_Z - 1.6 + 7.6 * i / 8 for i in range(9)]
-    bulge = lambda i: -(GIRDER_X + 0.95) - 0.95 * math.sin(math.pi * (i + 0.6) / 9.6)
-    tops = [4.4, 4.9, 5.2, 5.4, 5.3, 5.5, 5.1, 4.6, 3.5]
-    x.new().shift = (0.0, 0.0)
-    levels = [-1.0, 1.0, 3.0, None]
-    at = lambda j, i, e: V((bulge(i) - e, levels[j] if levels[j] is not None else tops[i], zs[i]))
-    for i in range(8):
-        for j in range(3):
-            for e, way in ((0.3, -1), (0.0, 1)):
-                four = [at(j, i, e), at(j, i + 1, e), at(j + 1, i + 1, e), at(j + 1, i, e)]
-                t = [(0.55 if q == 2 else 1.0) * (1.0 if way < 0 else 0.7) * wk._off(0.05) for q in (j, j, j + 1, j + 1)]
-                x.face(four, m["paint"], [(0.23 + p.z / 24, 0.10 + (5.6 - p.y) / 24) for p in four], t, X * way)
-        for j in (0, 3):
-            x.face([at(j, i, 0.0), at(j, i + 1, 0.0), at(j, i + 1, 0.3), at(j, i, 0.3)], m["burnt" if j else "raw"], None, 0.9, Y * (1 if j else -1))
-    for i, way in ((0, -1), (8, 1)):
-        for j in range(3):
-            x.face([at(j, i, 0.0), at(j + 1, i, 0.0), at(j + 1, i, 0.3), at(j, i, 0.3)], m["burnt"], None, 0.9, Z * way)
-    for i in (1, 6):                                                             # on two posts that stand on the girder
-        z = zs[i] + 0.4
-        x.bar((-GIRDER_X - 0.45, TOP - 0.9, z), (-GIRDER_X - 0.95, 3.9, z), 0.9, 0.5, m["frame"], "+x", tones=[1.0, 1.15])
-        for y in (0.4, 2.9):
-            nut(x, (bulge(i) - 0.32, y, z), "-x", m["raw"], 0.36, 0.24)
+    x, foot = Mould("sidepiece"), -0.12                                           # the plate at the driver's side, a corner burnt off it
+    top = lambda z: min(5.25 - (z - 9.9) * 0.116, 4.75 - (z - 14.2) * 1.37)
+    cut(x, m["plate"], lambda z, v: V((-6.81, foot + (top(z) - foot) * v, z)), -X, [10.1, 14.2, 15.7], [0, 1], tone=0.86)
+    for z in (10.8, 14.6):                                                       # on two flat irons that stand on the girder's chord
+        strap(x, m["frame"], [(-5.5, TOP + 0.01, z), (-6.8, TOP + 0.01, z), (-6.8, 3.7, z)], -Z, 0.85, 0.24, 1.1)
+        nut(x, (-5.95, TOP + 0.25, z), "+y", m["raw"], 0.26, 0.18)
+        for y in (0.6, 3.1):
+            nut(x, (-7.09, y, z), "-x", m["raw"], 0.34, 0.22)
     parts.append(x.done())
 
-    # at the passenger's side a piece of floor grating, and on the post's left legs the other sheet
-    g = Frame((GIRDER_X + 0.75, 1.75, SEAT_Z + 2.3), (1, 0.12, 0))
-    parts += upright_grating("oldgrating", m, g, 7.0, 4.6)
-    x = Mould("engineside")
-    hind, front, n, up = post_side(1)
-    mid = hind(3.9).lerp(front(3.9), 0.5)
-    f = Frame(mid + n * 0.95, n, up + Z * 0.05)
-    wk._corrugated(x, f, 8.6, 5.3, m["sheet"], ragged=0.6)
+    g = Frame((GIRDER_X + 0.85, 2.05, 12.8), (1, 0.08, 0))                         # hung on the girder's chord by two hooks
+    parts += upright_grating("oldgrating", m, g, 5.8, 4.3)
+    x = Mould("hooks")
+    for u in (-1.9, 1.9):
+        c = g.p(u, -1.75, -0.05)
+        x.box(Frame((GIRDER_X + 0.45, TOP + 0.02, c.z), "+y", "+x"), 0.8, 1.4, 0.18, m["frame"], 0.0, tone=1.2)
+        x.box(g, 0.8, 1.6, 0.16, m["frame"], 0.0, u=u, v=-1.4, z=-0.2, tone=1.1)
     parts.append(x.done())
-    x = Mould("ties")
-    for h, u, v in ((g, -2.4, -1.45), (g, 2.4, -1.4)):                            # hung on the girder's chord by two hooks
-        c = h.p(u, v, -0.05)
-        x.box(Frame((GIRDER_X + 0.55, TOP + 0.02, c.z), "+y", "+x"), 0.8, 1.6, 0.18, m["frame"], 0.0, tone=1.2)
-        x.box(h, 0.8, 1.6, 0.16, m["frame"], 0.0, u=u, v=v + 0.28, z=-0.2, tone=1.1)
-    for leg, y, u in ((hind, 5.6, 1.7), (front, 5.6, -1.7), (hind, 2.7, 1.2), (front, 2.7, -1.2)):       # a turn of rope through the sheet and round the leg
-        c = leg(y) + n * 1.32
-        k = Z * math.copysign(0.75, u)
-        x.pipe([c - k + up * 0.25, c - k * 0.8 + n * 0.12, c + k * 0.8 + n * 0.12, c + k - up * 0.2, c + k - n * 1.5 - up * 0.2, c - k - n * 1.5 + up * 0.25, c - k + up * 0.25], 0.18, m["rope"], 5, 0.3, 1)
+
+    x = Mould("sheet")                                                           # the sheet, tied with rope to two irons on the chord
+    wk._corrugated(x, Frame((6.1, 2.25, 5.75), "+x", (0, 1, 0.03)), 6.3, 4.5, m["sheet"], ragged=0.5)
+    for z in (3.6, 8.1):
+        wk._angle(x, (6.05, TOP, z), (6.05, 4.15, z), X, Z, 0.75, 0.24, m["frame"], tone=1.0)
+        x.box(Frame((5.7, TOP - 0.01, z - 0.35), "+y", "+z"), 1.3, 1.2, 0.22, m["frame"], 0.0, tone=1.15)
+        nut(x, (5.35, TOP + 0.2, z - 0.35), "+y", m["raw"], 0.24, 0.18)
+        for y in (1.0, 3.4):
+            c = V((6.52, y, z - 0.35))
+            x.pipe([c - Z * 0.7 + Y * 0.2, c - Z * 0.55 + X * 0.12, c + Z * 0.55 + X * 0.12, c + Z * 0.7 - Y * 0.2, c + Z * 0.7 - X * 1.35 - Y * 0.2, c - Z * 0.7 - X * 1.35 + Y * 0.2, c - Z * 0.7 + Y * 0.2], 0.16, m["rope"], 5, 0.3, 1)
+    parts.append(x.done())
+
+    # A piece of a tank's wall, a wider tank than the boiler: from its front edge to its hind one, each on an iron that stands on the bearer, clear of the fire's door.
+    x, p, q, big = Mould("tankwall"), V((BEARER_X - 0.72, 0, 7.0)), V((BEARER_X - 0.2, 0, -0.8)), 9.0
+    mid, half, along = (p + q) / 2, (p - q).length / 2, (p - q).normalized()
+    out, deep = along.cross(Y) if along.cross(Y).x < 0 else Y.cross(along), math.sqrt(big * big - half * half)
+    way = lambda u: (along * u + out * math.sqrt(big * big - u * u)) / big
+    on = lambda u, y, w=0.0: mid - out * deep + way(u) * (big + w) + Y * y
+    line = [(half, 0.62, 3.15), (half - 0.35, 0.6, 3.1), (2.2, 0.58, 2.95), (1.65, 0.55, 4.75), (0.4, 0.5, 5.05), (-0.9, 0.62, 4.55), (-1.5, 0.66, 5.45), (0.35 - half, 0.6, 5.3), (-half, 0.6, 5.25)]
+    skin(x, m["other"], [[on(u, low + (high - low) * t) for u, low, high in line] for t in (0.0, 0.09, 0.5, 0.91, 1.0)], 0.3, out)
+    for e, k, high in ((p, 1, 2.95), (q, -1, 5.0)):
+        wk._angle(x, (e.x + 0.03, TOP, e.z + k * 0.25), (e.x + 0.03, high, e.z + k * 0.25), -X, Z * k, 0.62, 0.22, m["frame"], tone=1.0)
+        x.box(Frame((BEARER_X - 0.18, TOP - 0.01, e.z - k * 0.1), "+y", "+z"), 1.1, 0.95, 0.22, m["frame"], 0.0, tone=1.15)
+        nut(x, (BEARER_X + 0.1, TOP + 0.2, e.z - k * 0.1), "+y", m["raw"], 0.26, 0.18)
+        for y in (1.05, high - 0.4):
+            nut(x, on(k * (half - 0.25), y, 0.3), way(k * half), m["raw"], 0.32, 0.22)
+    for i in range(6):                                                           # its old seam, and a branch that was closed long ago
+        x.rivet(on(-1.95, 1.05 + 0.72 * i, 0.3), way(-1.95), m["other"], 0.2, 1.3)
+    o, c = way(0.6), on(0.6, 2.35, 0.3)
+    x.turned(c, o, [(-0.05, 1.15), (0.14, 1.15), (0.2, 1.05), (0.34, 1.05), (0.4, 0.92)], m["flange"], 12, (False, True), tones=[0.7, 1.05, 0.6, 1.2, 1.3])
+    for i in range(6):
+        t = math.tau * (i + 0.5) / 6
+        nut(x, c + Y * math.sin(t) * 0.72 + o.cross(Y) * math.cos(t) * 0.72 + o * 0.4, o, m["raw"], 0.2, 0.13)
     parts.append(x.done())
     return parts
 
 
-def wall(x, mat, corners, out, thick=0.3, nu=4, nv=4, tone=1.0, rim=0.74, raw=None):
-    """A painted plate over four corners (below: two, then above: two, in order round), thick towards out, fine enough for its paint to be worn: dark at its rim,
-    uneven over its middle."""
-    a, b, c, d = (V(p) for p in corners)
-    out = V(out).normalized()
-    p = [[a.lerp(b, i / nu).lerp(d.lerp(c, i / nu), j / nv) for i in range(nu + 1)] for j in range(nv + 1)]
-    along, top = (b - a).normalized(), max(q.y for q in (a, b, c, d))
-    t = [[tone * wk._off(0.07) * (rim if i in (0, nu) or j in (0, nv) else 1.0) for i in range(nu + 1)] for j in range(nv + 1)]
-    x.new().shift, place = (0.0, 0.0), (wk.RNG.random(), wk.RNG.random())
-    for j in range(nv):
-        for i in range(nu):
-            ids = ((j, i), (j, i + 1), (j + 1, i + 1), (j + 1, i))
-            four = [p[q][r] + out * thick for q, r in ids]
-            x.face(four, mat, [(place[0] + q.dot(along) / mat["tile"], place[1] + (top - q.y) / mat["tile"]) for q in four], [t[q][r] for q, r in ids], out)
-    x.face([a, b, c, d], mat, None, 0.6 * tone, -out)
-    mid = (a + b + c + d) / 4
-    for q, r in ((a, b), (b, c), (c, d), (d, a)):
-        x.face([q, r, r + out * thick, q + out * thick], raw or mat, None, 1.15, (q + r) / 2 - mid)
-
-
-def post_side(s):
-    """The post's side s (1 left) for what is fixed on it: its hind and its front leg's middle as functions of the height, the way it looks, its up along the slope."""
-    foot, head = ([V((PUMP_X + s * q, h, z)) for z in reversed(zs)] for q, h, zs in ((FOOT_X, FOOT_Y, FOOT_Z), (HEAD_X, HEAD_Y, HEAD_Z)))
-    n = (head[0] + head[1] - foot[0] - foot[1]).cross(Z).normalized()
-    n = n if n.x * s > 0 else -n
-    up = Z.cross(n) if Z.cross(n).y > 0 else n.cross(Z)
-    leg = lambda i: lambda y: foot[i].lerp(head[i], (y - FOOT_Y) / (HEAD_Y - FOOT_Y))
-    return leg(0), leg(1), n, up
-
-
-def upright_grating(name, m, f, w, h, pitch=1.3):
-    """A piece of floor grating on edge: a frame of flat iron, its bars upright, a tie across."""
-    x = Mould(name)
-    for v in (-h / 2 + 0.25, h / 2 - 0.25):
-        x.box(f, w, 0.5, 0.62, m["frame"], 0.06, v=v, tone=1.2)
-    for u in (-w / 2 + 0.25, w / 2 - 0.25):
-        x.box(f, 0.5, h - 1.0, 0.62, m["frame"], 0.06, u=u, tone=1.2)
-    n = round((w - 1.0) / pitch)
-    for i in range(n):
-        x.box(f, 0.4, h - 0.9, 0.42, m["deck"], 0.0, (False, False), z=0.1, u=-w / 2 + 0.5 + (w - 1.0) * (i + 0.5) / n, tone=wk._off(0.12) * 1.1)
-    x.box(f, w - 0.9, 0.4, 0.2, m["deck"], 0.0, (True, False), z=0.0, tone=0.95)
-    return [x.done()]
-
-
-# The doghouse, the drillers' cabin, which the plates make of the riders' place: half its width, its back, its front (upright up to KNEE, from there leaning back
-# to the roof's edge at BROW), the roof's underside. It stays under the beam at the bottom of its swing and behind the horse head's tip.
-CAB_X, CAB_BACK, CAB_FRONT, KNEE, BROW = 6.45, 10.55, 19.05, 5.0, 17.5
-ROOF = lambda z: 9.45 + (z - CAB_BACK) * 0.07
+# The cabin the plates make of the riders' place: the inner face of its sides, its back, its front (upright on the dash's plank to over the rail, from there leaning
+# back to the roof's edge), its doors' ends, the roof's underside, clear of the tallest heads.
+CAB_X, CAB_BACK, CAB_FRONT, KNEE, BROW, DOOR = 6.78, 9.75, 20.95, 5.65, 18.8, (10.95, 17.7)
+ROOF = lambda z: 9.65 + (z - CAB_BACK) * 0.035
+FOOT = TOP + 1.35                                                                # over the boiler's brackets: what crosses one is notched or stands on it
 
 
 def plates(m):
-    """The second stage: the doghouse over both seats, tank plate on angle iron with the big X on its doors, a slit under a flap for the driver, a corrugated roof;
-    and a plate with louvres on the post beside the engine."""
-    parts, x = [], Mould("doghouse_frame")
-    brow, knee, high = V((0, ROOF(BROW), BROW)), V((0, KNEE, CAB_FRONT)), ROOF(CAB_BACK)
-    lean = (brow - knee).normalized()                                             # the front's upper half
-    look = X.cross(lean) if X.cross(lean).z > 0 else lean.cross(X)
+    """The second stage: tank plate all round: a cabin over both seats, plates round the boiler, beside the engine, before the tanks and on the headboard."""
+    return cabin(m) + sides(m) + mantle(m)
+
+
+def cabin(m):
+    """The cabin: a door on each side on strap hinges, an opening under a flap for each rider, and one behind the driver, who sees the boiler's glass through it and reaches the
+    steam's wheel. On the right it stands on the boiler's front bracket."""
+    x, tank = Mould("cabin"), m["plate"]
+    brow, knee = V((0, ROOF(BROW), BROW)), V((0, KNEE, CAB_FRONT))
+    lean, long = (brow - knee).normalized(), (brow - knee).length                 # the front's upper half
+    look, e = X.cross(lean), CAB_X - 0.02
+    on = lambda u, v, w=0.0: knee + X * u + lean * v + look * w
+    low, high = (6.75 - KNEE) / lean.y, (8.45 - KNEE) / lean.y                    # the openings, over and under the eyes
+    cut(x, tank, lambda u, y: V((u, y, CAB_FRONT)), Z, [-e, 0, e], [3.06, KNEE], tone=0.96)
+    cut(x, tank, on, look, [-e, -5.75, -0.8, 0.8, 5.75, e], [0.02, low, high, long], ((1, 1), (3, 1)))
+    strap(x, m["frame"], [(0, 3.1, CAB_FRONT + 0.29), on(0, 0, 0.29) + Z * 0.02, on(0, low + 0.1, 0.29)], X, 1.0, 0.2, 1.15)
+    for p, o in (((0, 3.7, CAB_FRONT + 0.49), Z), ((0, KNEE - 0.5, CAB_FRONT + 0.49), Z), (on(0, 0.6, 0.49), look)):
+        nut(x, p, o, m["raw"], 0.3, 0.2)
+    for s, up in ((-1, 74), (1, 38)):                                             # the flaps, the driver's wide open, each on two stays
+        a, mid = math.radians(up), s * 3.27
+        away, hinge = look * math.sin(a) - lean * math.cos(a), on(mid, high + 0.12, 0.42)
+        cut(x, tank, lambda u, v: hinge + X * u + away * v, look * math.cos(a) + lean * math.sin(a), [-2.65, 2.65], [0.05, 1.95], thick=0.22, tone=1.05)
+        x.turned(hinge - X * 2.5, X, [(0, 0.24), (5.0, 0.24)], m["frame"], 6, tones=[1.1, 1.1])
+        for u in (-2.3, 2.3):
+            x.pipe([hinge + X * u + away * 1.6, on(mid + u * 1.13, low + 0.25, 0.32)], 0.13, m["raw"], 5, tones=[1.1, 1.0])
+    back = CAB_BACK - 0.3
+    cut(x, tank, lambda u, v: V((u, 5.05 + (ROOF(CAB_BACK) - 5.05) * v, CAB_BACK)), -Z, [-e, -5.0, -0.6, e], [0, 0.08, 0.7, 1.0], ((1, 1),), tone=0.9)
+    cut(x, tank, lambda u, y: V((u, y, back + 0.01)), -Z, [-CAB_X, 1.2 - GIRDER_X, CAB_X], [TOP + 0.02, FOOT + 0.25, 5.35], ((0, 0),), tone=0.85)          # behind the seats' backs
+    for u in (-6.45, -3.2, 0, 3.2, 6.45):
+        nut(x, (u, 5.18, back - 0.27), -Z, m["raw"], 0.26, 0.16)
     for s in (-1, 1):
-        c, o = X * s * (CAB_X - 0.08), X * s
-        wk._angle(x, c + V((0, TOP, CAB_BACK)), c + V((0, high, CAB_BACK)), o, -Z, 0.9, 0.3, m["frame"], (0.5,), tone=0.85)
-        wk._angle(x, c + V((0, TOP, CAB_FRONT + 0.36)), c + knee + Z * 0.36 - Y * 0.06, o, Z, 0.9, 0.3, m["frame"], tone=0.85)
-        wk._angle(x, c + knee + look * 0.36, c + brow + look * 0.36 - lean * 0.06, o, look, 0.9, 0.3, m["frame"], tone=0.85)
-        x.bar(c + V((-s * 0.5, high - 0.4, CAB_BACK)), c + brow + V((-s * 0.5, -0.4, 0)), 0.6, 0.8, m["frame"], tones=[1.0, 1.0])
-    x.bar((-CAB_X + 0.3, high - 0.46, CAB_BACK + 0.36), (CAB_X - 0.3, high - 0.46, CAB_BACK + 0.36), 0.6, 0.8, m["frame"], tones=[1.0, 1.0])
-    x.bar(brow + V((-CAB_X + 0.3, -0.45, -0.1)), brow + V((CAB_X - 0.3, -0.45, -0.1)), 0.6, 0.8, m["frame"], tones=[1.0, 1.0])
-    parts.append(x.done())
-
-    x, e = Mould("doghouse"), CAB_X - 0.15
-    on = lambda u, v: knee + X * u + lean * v                                     # a point of the front's upper half
-    long = (brow - knee).length
-    slit = (-5.3, -0.75, (6.55 - KNEE) / lean.y, (7.95 - KNEE) / lean.y)           # from the driver's right to the middle, over and under the eyes
-    wall(x, m["plate"], [(-e, TOP + 0.05, CAB_FRONT), (0.05, TOP + 0.05, CAB_FRONT), (0.05, KNEE, CAB_FRONT), (-e, KNEE, CAB_FRONT)], Z, nu=4, nv=3)
-    wall(x, m["plate"], [(0.13, TOP + 0.05, CAB_FRONT), (e, TOP + 0.05, CAB_FRONT), (e, KNEE, CAB_FRONT), (0.13, KNEE, CAB_FRONT)], Z, nu=4, nv=3, tone=0.94)
-    wall(x, m["plate"], [on(0.13, 0.05), on(e, 0.05), on(e, long), on(0.13, long)], look, nu=4, nv=3)                      # the passenger's half is closed
-    wall(x, m["plate"], [on(-e, 0.05), on(0.05, 0.05), on(0.05, slit[2]), on(-e, slit[2])], look, nu=4, nv=1, rim=0.85)
-    wall(x, m["plate"], [on(-e, slit[3]), on(0.05, slit[3]), on(0.05, long), on(-e, long)], look, nu=4, nv=1, rim=0.85, tone=0.92)
-    for u0, u1 in ((-e, slit[0]), (slit[1], 0.05)):
-        wall(x, m["plate"], [on(u0, slit[2]), on(u1, slit[2]), on(u1, slit[3]), on(u0, slit[3])], look, nu=1, nv=1, rim=0.9)
-    front = Frame(knee, look, lean)
-    for v in (slit[2] - 0.2, slit[3] + 0.2):                                      # the slit's frame
-        x.box(front, slit[1] - slit[0] + 1.0, 0.45, 0.3, m["frame"], 0.0, u=(slit[0] + slit[1]) / 2, v=v, z=0.28, tone=1.15)
-    g = Frame(front.p((slit[0] + slit[1]) / 2, slit[3] + 0.42, 0.62), (0, 1, -0.32), (0, 0.32, 1))                     # its flap, propped open
-    wall(x, m["plate"], [g.p(-2.6, 0.0), g.p(2.6, 0.0), g.p(2.6, 2.1), g.p(-2.6, 2.1)], g.out, 0.24, 3, 1, rim=0.85)
-    x.turned(g.p(-2.4, -0.05, 0.05), X * math.copysign(1, g.across.x), [(0, 0.28), (4.8, 0.28)], m["frame"], 6, tones=[1.1, 1.1])
-    for u in (-2.2, 2.2):
-        x.pipe([g.p(u, 1.75, -0.05), front.p((slit[0] + slit[1]) / 2 + u * math.copysign(1, g.across.x), slit[2] - 0.2, 0.5)], 0.17, m["raw"], 5, tones=[1.1, 1.1])
-    x.box(Frame((0.09, (TOP + KNEE) / 2, CAB_FRONT + 0.28), "+z"), 0.9, KNEE - TOP - 0.3, 0.2, m["frame"], 0.0, tone=1.15)                       # the strap over the joint in the middle
-    x.box(front, 0.9, long - 0.2, 0.2, m["frame"], 0.0, u=0.09, v=long / 2, z=0.28, tone=1.15)
-    x.box(front, 2 * e, 0.8, 0.2, m["frame"], 0.0, v=0.0, z=0.3, tone=1.2)
-    for u in (-5.3, -3.6, -1.7, 1.9, 3.7, 5.3):
-        nut(x, front.p(u, 0.0, 0.5), look, m["raw"], 0.3, 0.2)
-    for u, v in ((1.0, long - 0.7), (5.2, long - 0.7), (1.0, 2.2), (5.2, 2.2)):
-        nut(x, front.p(u, v, 0.3), look, m["raw"], 0.3, 0.2)
-    x.turned((-SEAT_X, 1.05, CAB_FRONT + 0.25), (0, -0.42, 0.91), [(0, 0.95), (0.35, 0.95), (0.45, 0.5)], m["flange"], 8, tones=[0.8, 1.2, 1.1])              # the wheel's column goes through here
-
-    for s in (-1, 1):                                                            # the sides: a door between two fixed pieces, all under the roof
-        o, at = X * s, lambda y, z: V((s * CAB_X, y, z))
-        z0, z1 = CAB_BACK + 0.95, 17.0
-        corners = lambda a, b: [at(TOP + 0.1, a), at(TOP + 0.1, b), at(ROOF(b) - 0.1, b), at(ROOF(a) - 0.1, a)]
-        wall(x, m["plate"], corners(z0, z1), o, 0.3, 4, 5)
-        wall(x, m["plate"], [at(TOP + 0.1, z1 + 0.08), at(TOP + 0.1, CAB_FRONT + 0.2), at(KNEE, CAB_FRONT + 0.2), at(KNEE, z1 + 0.08)], o, 0.24, 1, 2, tone=0.92, rim=0.9)
-        wall(x, m["plate"], [at(KNEE, z1 + 0.08), at(KNEE, CAB_FRONT + 0.2), at(ROOF(BROW) - 0.1, BROW + 0.1), at(ROOF(BROW) - 0.1, z1 + 0.08)], o, 0.24, 1, 2, tone=0.92, rim=0.9)
-        w = 0.32
-        cross(x, m, at(0.75, z0 + 0.4) + o * w, at(0.75, z1 - 0.4) + o * w, at(6.0, z1 - 0.4) + o * w, at(6.0, z0 + 0.4) + o * w, o, 1.0, 0.24, 0.0, 1.0)
-        x.box(Frame(at(6.55, (z0 + z1) / 2) + o * w, o, "+y"), z1 - z0 - 0.2, 0.75, 0.24, m["frame"], 0.0, tone=1.05)
-        x.box(Frame(at(7.95, (z0 + z1) / 2 + 0.5) + o * w, o, "+y"), 2.6, 1.15, 0.22, m["frame"], 0.06, tone=1.15)                               # a shutter over the side's sight hole
-        for y in (1.2, 5.6):                                                     # its hinges
-            x.turned(at(y - 0.75, z0 - 0.02) + o * 0.42, Y, [(0, 0.34), (1.5, 0.34)], m["raw"], 7, tones=[0.9, 1.15])
-        x.pipe([at(3.0, z1 - 0.5) + o * 0.5, at(3.0, z1 - 0.5) + o * 1.0, at(4.8, z1 - 0.5) + o * 1.0, at(4.8, z1 - 0.5) + o * 0.5], 0.17, m["raw"], 5, 0.3, 1, tones=[1.2, 1.2])
-    x.box(Frame((0, (6.95 + high) / 2, CAB_BACK - 0.05), "-z", "+y"), 2 * CAB_X - 1.6, high - 6.95, 0.26, m["frame"], 0.08, tone=0.95)                   # behind the heads, over the radiator
-    parts.append(x.done())
-
-    x = Mould("doghouse_roof")
-    a, b = V((0, ROOF(CAB_BACK) + 0.02, CAB_BACK)), brow + Y * 0.02
-    along = (b - a).normalized()
-    f = Frame(a.lerp(b, 0.5) + along * 0.15, along.cross(X) if along.cross(X).y > 0 else X.cross(along), along)
-    wk._corrugated(x, f, 2 * CAB_X + 1.1, (b - a).length + 1.5, m["sheet"], ragged=0.25)
-    for v in (-2.4, 2.5):
-        x.box(f, 2 * CAB_X + 0.7, 0.75, 0.22, m["frame"], 0.0, z=0.45, v=v, tone=1.1)
-        for u in (-5.6, 0.0, 5.6):
-            nut(x, f.p(u, v, 0.66), f.out, m["raw"], 0.3, 0.2)
-    parts.append(x.done())
-
-    x = Mould("engineplate")                                                     # on the post's left side
-    hind, fore, n, up = post_side(1)
-    low, tall, off = 1.75, 6.9, n * 1.02
-    corners = [hind(low) - Z * 0.55, fore(low) + Z * 0.55, fore(tall) + Z * 0.55, hind(tall) - Z * 0.55]
-    plate(x, m["frame"], [c + off for c in corners], n, 0.3, [hind(low + 0.6) + off, fore(low + 0.6) + off, hind(tall - 0.7) + off, fore(tall - 0.7) + off], 0.0, 1.0, m["raw"], 0.36)
-    for i in range(3):
-        y = 2.75 + 1.15 * i
-        c = hind(y).lerp(fore(y), 0.5) + off + n * 0.3
-        half = (fore(y).z - hind(y).z) / 2 - 1.15
-        x.loft([[c + Z * k * half + up * v + n * w for v, w in ((-0.28, -0.02), (0.34, -0.02), (0.26, 0.1), (-0.28, 0.5))] for k in (-1, 1)], m["frame"], points=[0.5, 0.95, 1.05, 1.15])
-        x.new().face([c + Z * k * (half - 0.06) + up * -0.3 + n * w for k, w in ((-1, 0.02), (1, 0.02), (1, 0.42), (-1, 0.42))], m["hole"], None, 0.6, -up)
-    return parts + [x.done()]
-
-
-def skirts(m):
-    """What the second stage has before the tyres (balloon tyres leave no room for it): a skirt outside the twins, clear of the widest others, and a length of casing pushed over
-    each end of the drill pipe, behind which the front ones turn."""
-    x, (wx, wz) = Mould("skirts"), REAR
-    out = wx + 3.55
-    for s in (-1, 1):                                                            # on two arms ahead of the twins and behind
-        o = X * s
-        shape = [(-5.6, -1.6), (-4.4, -3.1), (4.2, -3.1), (5.4, -1.6), (5.4, 0.75), (-5.6, 0.75)]
-        plate(x, m["frame"], [V((s * out, TOP + 0.3 + v, wz + u)) for u, v in shape], o, 0.3, [], 0.0, 1.0)
-        for u in (-5.05, 4.85):
-            x.bar((s * (GIRDER_X + 0.7), TOP - 0.75, wz + u), (s * (out + 0.02), TOP - 0.2, wz + u), 0.8, 0.8, m["frame"], tones=[1.0, 1.1])
-            for v in (-0.35, 0.45):
-                nut(x, (s * (out + 0.3), TOP - 0.2 + v, wz + u), o, m["raw"], 0.32, 0.22)
-        c = V((s * 7.0, -3.05, Z1 + 2.24))                                        # the casing
-        x.turned(c, o, [(0.3, 1.15), (0, 1.3), (0, 1.6), (4.1, 1.6), (4.1, 1.2)], m["lead"], 12, (False, True), tones=[0.4, 0.9, 0.95, 0.95, 0.9], caps_tone=(1, 0.45))
-        for u in (0.55, 3.55):
-            x.turned(c + o * u, o, [(-0.4, 1.58), (-0.38, 1.72), (0.38, 1.72), (0.4, 1.58)], m["flange"], 12, (False, False), tones=[0.7, 1.2, 1.2, 0.7])
+        o, (z0, z1) = X * s, DOOR
+        side = lambda z, y, w=0.0: V((s * (CAB_X + w), y, z))
+        nose = lambda y: CAB_FRONT + 0.3 - max(0.0, y - KNEE) * (CAB_FRONT - BROW) / (ROOF(BROW) - KNEE)          # the front's edge at a height
+        cut(x, tank, lambda z, v: side(z, -0.42 + (ROOF(z) + 0.42) * v), o, [back, BRACKETS[0] + 1.02, z0 - 0.1], [0, (FOOT + 0.42) / (ROOF(back) + 0.42), 1], ((0, 0),) if s < 0 else (), tone=0.9)
+        cut(x, tank, lambda z, v: side(z, 0.02 + (ROOF(z) - 0.1) * v, 0.06), o, [z0, 12.9, 15.9, z1], [0, 0.68, 0.83, 1], ((1, 1),), tone=1.02)
+        cut(x, tank, lambda u, y: side(z1 + 0.1 + (nose(y) - z1 - 0.1) * u, y), o, [0, 1], [-0.42, KNEE, ROOF(BROW)], tone=0.9)
+        for y in (1.35, 6.0):                                                    # the hinges: long straps, their pins behind the door
+            strap(x, m["frame"], [side(back + 0.6, y, 0.29), side(z0 - 0.35, y, 0.29), side(z0 + 0.15, y, 0.35), side(16.6, y, 0.35)], Y * s, 0.8, 0.2, 1.15)
+            x.turned(side(z0 - 0.05, y - 0.55, 0.5), Y, [(0, 0.27), (1.1, 0.27)], m["raw"], 7, tones=[0.9, 1.15])
+            for z, w in ((back + 0.75, 0.49), (12.2, 0.55), (14.2, 0.55), (16.1, 0.55)):
+                nut(x, side(z, y, w), o, m["raw"], 0.26, 0.16)
+        x.pipe([side(17.1, y, w) for y, w in ((3.3, 0.3), (3.3, 0.85), (4.9, 0.85), (4.9, 0.3))], 0.15, m["raw"], 5, 0.3, 1, tones=[1.2, 1.2])
+        # The irons in the corners.
+        wk._angle(x, side(CAB_FRONT + 0.34, 2.3, 0.32), side(CAB_FRONT + 0.34, KNEE + 0.05, 0.32), o, Z, 0.75, 0.24, m["frame"], tone=1.0)
+        wk._angle(x, on(s * (CAB_X + 0.32), 0, 0.34), on(s * (CAB_X + 0.32), long, 0.34), o, look, 0.75, 0.24, m["frame"], tone=1.0)
+        wk._angle(x, side(back - 0.04, FOOT + 0.2 if s < 0 else TOP + 0.02, 0.32), side(back - 0.04, ROOF(back), 0.32), o, -Z, 0.75, 0.24, m["frame"], tone=1.0)
+    # The roof: two plates, the left one lapping over the other, on two irons.
+    w, lap = CAB_X + 0.45, lambda u: 0.36 - 0.34 * (u + 0.55) / (CAB_X + 0.55)
+    for a, b, lift, tone in ((-w, 0.55, lambda u: 0.02, 0.86), (-0.55, w, lap, 0.94)):
+        cut(x, tank, lambda u, z: V((u, ROOF(z) + lift(u), z)), Y, [a, b], [back - 0.35, BROW + 0.75], tone=tone)
+    for z in (10.4, 12.9, 15.4, 17.9):
+        nut(x, (0.0, ROOF(z) + lap(0) + 0.28, z), "+y", m["raw"], 0.28, 0.16)
+    for z in (CAB_BACK + 0.5, BROW - 0.45):
+        x.bar((-CAB_X + 0.1, ROOF(z) - 0.3, z), (CAB_X - 0.1, ROOF(z) - 0.3, z), 0.6, 0.6, m["frame"], tones=[0.9, 0.9])
     return [x.done()]
 
 
-__all__ = ["benches", "racks", "wellhead", "scrap", "plates", "skirts"]
+def sides(m):
+    """Beside the engine two plates, open above and hooked on so that they lift off: one with louvres at the cylinders, one with a slot over the flywheel, to turn it by hand,
+    which falls towards the headboard, so that one can fill the tanks over its end. One behind the lattice before each tank, and one on the headboard."""
+    x, tank, at = Mould("sideplates"), m["plate"], lambda z, y, w=0.0: V((6.45 + w, y, z))          # outside the flywheel's bar
+    z0, z1, high, slots = 2.8, CAB_BACK - 0.55, 4.3, [(0.95, 1.35), (1.95, 2.35), (2.95, 3.35)]
+    cut(x, tank, at, X, [z0, z0 + 1.1, z1 - 1.1, z1], [TOP + 0.03, *(v for q in slots for v in q), high], [(1, j) for j in (1, 3, 5)], tone=0.94)
+    for a, b in slots:                                                           # the louvres' lips
+        x.loft([[at(z, b + 0.05, 0.26), at(z, b + 0.2, 0.26), at(z, a + 0.12, 0.74), at(z, a, 0.68)] for z in (z0 + 0.95, z1 - 0.95)], tank, points=[0.7, 0.95, 1.0, 0.8])
+    for z in (z0 + 0.85, z1 - 0.35):                                             # hooked over an angle iron that stands on the chord
+        wk._angle(x, (6.43, TOP, z), (6.43, high - 0.25, z), X, Z, 0.7, 0.22, m["frame"], tone=1.0)
+        strap(x, m["frame"], [at(z - 0.3, 3.5, -0.35), at(z - 0.3, high + 0.02, -0.35), at(z - 0.3, high + 0.02, 0.29), at(z - 0.3, 3.4, 0.29)], Z, 0.75, 0.16, 1.2)
+        nut(x, at(z - 0.3, 3.75, 0.45), X, m["raw"], 0.24, 0.14)
+    foot, tail, bend = TOP + 0.03, SHAFT.z - 4.8, SHAFT.z - 1.7
+    share, edge = lambda y: (y - foot) / (high - foot), lambda z: high - max(0.0, bend - z) * 0.86
+    cut(x, tank, lambda z, v: at(z, foot + (edge(z) - foot) * v), X, [tail, bend, bend + 0.35, SHAFT.z + 1.25, z0 - 0.1], [0, share(2.62), share(3.6), 1], ((2, 1),), tone=0.98)
+    for z in (bend - 0.6, SHAFT.z + 2.6):                                        # hung on the bar by two hooks
+        strap(x, m["frame"], [at(z, 1.45, -0.02), at(z, 2.62, -0.02), at(z, 2.62, -0.95), at(z, 1.85, -0.95)], Z, 0.8, 0.16, 1.2)
+        nut(x, at(z, 1.75, 0.28), X, m["raw"], 0.28, 0.18)
+    for s in (-1, 1):                                                            # before the tanks, bolted to the upper chord's stem from within
+        cut(x, tank, lambda z, y: V((s * 5.44, y, z)), X * s, [NODES[2] + 0.68, NODES[3] - 0.68], [LOW + 1.1, TOP - 0.5], thick=0.25, tone=1.1)
+        for z in (NODES[2] + 1.4, (NODES[2] + NODES[3]) / 2, NODES[3] - 1.4):
+            nut(x, (s * 5.69, LOW + 1.6, z), X * s, m["raw"], 0.26, 0.16)
+    z = BED_Z1 + 0.43                                                            # on the headboard, towards the bed
+    cut(x, tank, lambda u, y: V((u, y, z)), -Z, [-6.6, -3.3, 0, 3.3, 6.6], [1.5, 6.7], tone=0.9)
+    for u in (-6.1, -0.45, 0.45, 6.1):
+        for y in (2.0, 6.2):
+            nut(x, (u, y, z - 0.28), "-z", m["raw"], 0.28, 0.16)
+    return [x.done()]
+
+
+def mantle(m):
+    """Round the boiler, as high as its fire and its water: a plate from the cabin's corner out to the bearer, with a hatch before the fire's door, two along the bearer, one
+    in towards the chimney; bent irons over their corners, behind these a post on the bearer. Open above, and below for the fire's air."""
+    x, tank, t = Mould("mantle"), m["plate"], 0.28
+    c, d, y0, y1 = V((BEARER_X - 0.8, 0, 7.2)), V((BEARER_X - 0.8, 0, -1.1)), 0.65, 6.2
+    a, p = V((0.9063, 0, 0.4226)), V((0.671, 0, -0.7415))                          # the ways along the first and the last
+    b, q = a.cross(Y), Y.cross(p)                                                # and out of them
+    ahead = lambda u, y, w=0.0: c + a * u + b * w + Y * y
+    beside = lambda u, y, w=0.0: c - Z * u - X * w + Y * y
+    behind = lambda u, y, w=0.0: d + p * u + q * w + Y * y
+    cut(x, tank, ahead, b, [0.02, 0.95, 3.3, 5.0, 5.9], [FOOT, 4.55, y1], ((1, 0),), t, 0.95)
+    cut(x, tank, lambda u, y: ahead(u, y, 0.06), b, [1.03, 3.22], [FOOT + 0.05, 4.47], (), t, 1.04)          # the hatch, on hinges like the doors'
+    for y in (2.0, 3.8):
+        strap(x, m["frame"], [ahead(5.0, y, 0.29), ahead(3.55, y, 0.29), ahead(3.05, y, 0.35), ahead(1.4, y, 0.35)], Y, 0.7, 0.2, 1.15)
+        x.turned(ahead(3.3, y - 0.5, 0.5), Y, [(0, 0.25), (1.0, 0.25)], m["raw"], 7, tones=[0.9, 1.15])
+        for u, w in ((4.65, 0.49), (2.6, 0.55), (1.75, 0.55)):
+            nut(x, ahead(u, y, w), b, m["raw"], 0.24, 0.15)
+    x.pipe([ahead(1.35, y, w) for y, w in ((2.5, 0.3), (2.5, 0.8), (3.3, 0.8), (3.3, 0.3))], 0.13, m["raw"], 5, 0.3, 1, tones=[1.2, 1.2])
+    long, mid = c.z - d.z, c.z - BOILER.z
+    for u0, u1, tone in ((0.02, mid - 0.04, 1.0), (mid + 0.04, long - 0.02, 0.92)):                          # finer, else the shade under the irons darkens all of it
+        cut(x, tank, beside, -X, [u0, u0 + 0.95, (u0 + u1) / 2, u1 - 0.95, u1], [y0, (y0 + y1) / 2, y1], (), t, tone)
+    low, z, u = TOP - 1.11, BOILER.z, BEARER_X - 0.81                              # over their joint a flat iron that goes down before the bearer and is bolted under it
+    strap(x, m["frame"], [(BEARER_X - 0.1, low, z), (u, low, z), (u, TOP - 0.1, z), (c.x - 0.29, y0 + 0.1, z), (c.x - 0.29, y1 - 0.25, z)], Z, 1.4, 0.2, 1.1)
+    nut(x, (BEARER_X - 0.4, low - 0.2, z), -Y, m["raw"], 0.3, 0.2)
+    for y in (1.35, 3.4, 5.45):
+        for u in (-0.4, 0.4):
+            nut(x, beside(mid + u, y, 0.49), -X, m["raw"], 0.26, 0.16)
+    plate(x, tank, [behind(u, y) for u, y in ((0.02, FOOT + 0.25), (2.83, FOOT + 0.25), (2.83, 4.6), (1.4, y1), (0.02, y1))], q, t, [], 0.0, 0.95)
+
+    def corner(e, f, g, h):
+        """Where the level lines from e along f and from g along h meet."""
+        return e + f * ((g - e).cross(h).dot(Y) / f.cross(h).dot(Y))
+    k = corner(ahead(0, 0, t), a, V((-CAB_X - t, 0, 0)), Z)                        # the first of the bent irons comes from the cabin's side
+    for foot, top, line, out in ((2.0, 5.35, (k + Z * 0.55, k, ahead(5.3, 0, t)), b - X),
+                                 (y0, y1, (ahead(0.72, 0, t), corner(ahead(0, 0, t), a, beside(0, 0, t), Z), beside(0.72, 0, t)), b - X),
+                                 (FOOT + 0.25, y1, (beside(long - 0.65, 0, t), corner(beside(0, 0, t), Z, behind(0, 0, t), p), behind(0.72, 0, t)), q - X)):
+        skin(x, m["frame"], [[e + Y * h for e in line] for h in (foot, (foot + top) / 2, top)], 0.2, out, 1.15, 0.9)
+        for h in (foot + 0.6, top - 0.6):
+            for e in (line[0], line[2]):
+                o = (line[1] - e).cross(Y).normalized()
+                o = o if o.dot(out) > 0 else -o
+                nut(x, e.lerp(line[1], 0.42) + Y * h + o * 0.2, o, m["raw"], 0.24, 0.15)
+    for z, k in ((c.z - 0.1, 1), (d.z + 0.1, -1)):
+        wk._angle(x, (c.x + 0.02, TOP, z), (c.x + 0.02, y1 - 0.3, z), -X, Z * k, 0.75, 0.24, m["frame"], tone=1.0)
+        x.box(Frame((BEARER_X - 0.17, TOP - 0.01, z - k * 0.3), "+y", "+z"), 1.1, 0.9, 0.22, m["frame"], 0.0, tone=1.15)
+        nut(x, (BEARER_X + 0.1, TOP + 0.2, z - k * 0.35), "+y", m["raw"], 0.26, 0.18)
+    wk._angle(x, behind(2.75, FOOT - 0.15, -0.02), behind(2.75, 4.5, -0.02), q, p, 0.75, 0.24, m["frame"], tone=1.0)          # the last one's end stands on the hind bracket
+    for y in (1.9, 4.0):
+        nut(x, behind(2.4, y, t), q, m["raw"], 0.28, 0.18)
+    return [x.done()]
+
+
+def skirts(m):
+    """What the second stage has before the tyres (balloon tyres leave no room for it): a skirt outside the twins, clear of the widest others, hung from the mudguard's
+    edge, and a plate before each front one, bent back beside it, on two clamps round the drill pipe's joint."""
+    x, (wx, wz), top = Mould("skirts"), REAR, GUARD_Y + 0.35
+    out = wx + 3.5
+    for s in (-1, 1):
+        o = X * s
+        shape = [(-5.3, -1.0), (-4.0, -2.9), (4.0, -2.9), (5.3, -1.0), (5.3, top - 0.9), (4.4, top), (-4.4, top), (-5.3, top - 0.9)]
+        plate(x, m["plate"], [V((s * out, y, wz + u)) for u, y in shape], o, 0.28, [], 0.0, 0.95)
+        for u in (-2.98, 0.62, 4.22):                                            # on irons from the guard
+            strap(x, m["frame"], [(s * (GUARD_X[1] - 1.6), GUARD_Y + 0.33, wz + u), (s * (out + 0.29), GUARD_Y + 0.33, wz + u), (s * (out + 0.29), 0.1, wz + u)], Z * s, 0.8, 0.2, 1.15)
+            for p, q in (((s * (GUARD_X[1] - 1.1), GUARD_Y + 0.53, wz + u), Y), ((s * (out + 0.49), 1.6, wz + u), o), ((s * (out + 0.49), 0.6, wz + u), o)):
+                nut(x, p, q, m["raw"], 0.26, 0.16)
+        y, z, r = -3.05, Z1 + 1.95, 1.24                                         # the pipe's joint
+        plan = [(7.0, r, 0.3), (7.4, r, 0.0), (9.9, r, 0.0), (11.7, r - 1.5, 0.0), (12.2, r - 2.0, 0.7)]
+        skin(x, m["frame"], [[V((s * u, y + 0.1 + (1.95 - trim) * h, z + w)) for u, w, trim in plan] for h in (-1, -0.8, 0, 0.8, 1)], 0.28, Z, 1.25)
+        for u in (7.55, 8.5):
+            round_ = [(s * u, y + r * math.cos(a), z - r * math.sin(a)) for a in (math.pi * i / 6 for i in range(7))]
+            strap(x, m["frame"], [(s * u, y + r, z + r), *round_, (s * u, y - r, z + r)], X, 0.6, 0.18, 1.1)
+            for v in (-0.85, 0.85):
+                nut(x, (s * u, y + v, z + r + 0.28), "+z", m["raw"], 0.26, 0.18)
+    return [x.done()]
+
+
+__all__ = ["benches", "racks", "pedestal", "scrap", "plates", "skirts"]

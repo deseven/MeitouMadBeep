@@ -50,8 +50,8 @@ public sealed partial class MadBeepMod
             new SeatDefinition(new Vector3(5.8f, 9, -1.6f)) { Clip = Poses.Sit, Name = "Passenger", Side = -1, Secured = false },
         ],
         Inventory = new InventoryDefinition(5, 5) { Stacks = false },
-        // One searchlight on the front beam's right end (art/build_furnace.py).
-        Lights = [new VehicleLight(new Vector3(-9.3f, 4.7f, 34.9f), new Vector3(0, -0.1f, 1)) { Draw = LampDraw }],
+        // Searchlights on the front beam's ends (art/build_furnace.py).
+        Lights = HeadLights(9.3f, 4.7f, 34.9f),
         // Lower and rougher than the Mule's: one flat blast.
         Horn = new HornDefinition { Pitch = 150, Interval = 1.19f, Harmonics = 16, VolumeDb = 4, Reach = 2500 },
         // The funnel's mouth, as high as the crew's roof (art/build_furnace.py): every engine's smoke leaves through it.

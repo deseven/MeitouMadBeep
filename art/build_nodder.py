@@ -1,15 +1,14 @@
-"""Builds the Nodder of the drillers (Blender, headless) and writes its meshes: a well's pump on wheels. Two deep lattice girders carry everything: two
-seats in the open between them behind the front axle, a trestle of rolled beams that straddles the engine, and rocking on it a walking beam that reaches
-forward over the riders and hangs its curved head before them, its hook and the pump's rod under it; behind the engine the gear case and the cranks. On
-the right one pale tank, whose line runs over the twin wheels to the flare; behind, a free bed of gratings.
-The parts are rigkit's (the drillers' kit); the pump is made in nodder_pump.py, what the bed takes and the armour in nodder_kits.py, the measures of all are
-nodder_plan.py's.
+"""Builds the Keg of the drillers (Blender, headless) and writes its meshes: the field car that takes their men, tools and spares out to the wells. Two deep lattice
+girders carry everything: a breast of plate with the lamps, two seats in the open between them behind the front axle; behind those the boiler, an upright tank on the
+right, with its chimney, and the steam engine beside it between the girders; a headboard; and behind, level with the mudguards over the twin wheels, a free bed of
+gratings.
+The parts are rigkit's (the drillers' kit); what stands on the frame is made in nodder_body.py, the boiler with all that belongs to it in nodder_steam.py, what the
+bed takes and the armour in nodder_kits.py, the measures of all are nodder_plan.py's. The engine is steamkit's.
 
     KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python art/build_nodder.py -- art/textures mod [--picture <png>] [--icons mod/icons]
 
-Writes madbeep_nodder_body.mesh; _axles.mesh, _axles_lifted.mesh and _axles_long.mesh (the three suspensions at the wheels' rest height); the pump's moving parts
-_beam.mesh, _cranks.mesh, _rods.mesh and _bridle.mesh; the bed's kits _seats.mesh, _cargo.mesh and _turret.mesh; _armour_scrap.mesh, _armour_plates.mesh and
-_armour_skirts.mesh; and madbeep_nodder_body.material.
+Writes madbeep_nodder_body.mesh; _axles.mesh, _axles_lifted.mesh and _axles_long.mesh (the three suspensions at the wheels' rest height); the bed's kits
+_seats.mesh, _cargo.mesh and _turret.mesh; _armour_scrap.mesh, _armour_plates.mesh and _armour_skirts.mesh; and madbeep_nodder_body.material.
 """
 import math
 import os
@@ -17,12 +16,12 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bpy  # noqa: E402
-import enginekit as ek  # noqa: E402
+import nodder_body as body  # noqa: E402
 import nodder_kits as kits  # noqa: E402
-import nodder_pump as well  # noqa: E402
+import nodder_steam as steam  # noqa: E402
 import rigkit as wk  # noqa: E402
-from blendkit import PICTURE, join, picture, reset, suspension_frame, write_tiled_materials  # noqa: E402
-from build_poses import wheel  # noqa: E402
+import steamkit  # noqa: E402
+from blendkit import PICTURE, picture, reset, suspension_frame, write_tiled_materials  # noqa: E402
 from rigkit import *  # noqa: E402,F403
 from nodder_plan import *  # noqa: E402,F403
 
@@ -75,29 +74,36 @@ def side(m, s):
     return [x.done()]
 
 
+def bearer(x, m, z, stations, w=1.3, f=0.24, e=0.18):
+    """A beam across both girders over their lower chords, at each station (x, y) as high as what it carries there needs."""
+    y0 = LOW + CHORD[1]
+    x.loft([[V((u, v, z + q)) for q, v in ((-w / 2, y0), (w / 2, y0), (w / 2, y0 + f), (e, y0 + f), (e, y - f), (w / 2, y - f), (w / 2, y), (-w / 2, y), (-w / 2, y - f), (-e, y - f), (-e, y0 + f), (-w / 2, y0 + f))] for u, y in stations],
+           m["frame"], points=[0.95, 0.95, 1.15, 0.8, 0.8, 1.05, 1.02, 1.02, 1.05, 0.8, 0.8, 1.15], tones=[1.12 * wk._off(0.07) for _ in stations])
+
+
 def frame(m):
-    """The girders and what lies across them: the beams of the trestle, those under the engine, the seats and the feet."""
+    """The girders and what lies across them: on the right one two brackets that hold the boiler's bearer, each propped from the girder's foot; over the lower chords the
+    two bearers under the engine's rails; the beams under the front spring, the seats and the feet."""
     parts = side(m, 1) + side(m, -1)
-    x = Mould("across")
-    y = (TOP + FOOT_Y) / 2 - 0.03
-    for z, node in zip(FOOT_Z, (NODES[5], NODES[3])):                            # the trestle's: out to its left feet, and on the right under the tank's bearer
-        ibeam(x, m["frame"], (-11.4, y, z), (PUMP_X + FOOT_X + 1.3, y, z), Y, 1.9, FOOT_Y - TOP + 0.06, tone=1.12)
-        for a, b in ((8.9, 0.0), (-9.9, -1.05)):                                 # what stands outside the girders is propped from their nearest joints
-            s = math.copysign(1, a)
-            x.bar((a, TOP + b, z), (s * (GIRDER_X + 0.75), LOW + 0.55, node), 0.95, 0.8, m["frame"], "+z", (False, False), tones=[1.15, 1.0])
-            x.box(Frame((s * (GIRDER_X + 0.4), LOW + 0.3, node), "+y", "+z"), 1.7, 1.6, 0.36, m["frame"], 0.0, tone=1.15)
+    x, g = Mould("across"), GIRDER_X
+    for z, node in zip(BRACKETS, (NODES[5], NODES[3])):
+        ibeam(x, m["frame"], (BEARER_X - 0.85, TOP + 0.62, z), (-g + 1.05, TOP + 0.62, z), Y, 1.9, 1.36, tone=1.12)
+        x.bar((BEARER_X + 0.5, TOP - 1.05, z), (-g - 0.75, LOW + 0.55, node), 0.95, 0.8, m["frame"], "+z", (False, False), tones=[1.15, 1.0])
+        x.box(Frame((-g - 0.4, LOW + 0.3, node), "+y", "+z"), 1.7, 1.6, 0.36, m["frame"], 0.0, tone=1.15)
+        for u in (-g - 0.45, -g + 0.45, BEARER_X):
+            nut(x, (u, TOP + 1.3, z + 0.6), "+y", m["raw"], 0.28, 0.22)
+    ibeam(x, m["frame"], (BEARER_X, TOP - 0.55, BRACKETS[1] - 0.9), (BEARER_X, TOP - 0.55, BRACKETS[0] + 0.9), Y, 1.6, 1.1, tone=1.12)
+    low, high = SHAFT.y - 3.4, SHAFT.y - RAILS                                    # under the flywheel, and under the rails; between those the chain's case comes down
+    for z in BEARERS:
+        rail = [(-3.6, low), (-3.15, high), (-2.2, high), (-1.7, high - 0.9)]
+        bearer(x, m, z, [(-g - 0.18, low)] + [(SHAFT.x + u, y) for u, y in rail] + [(SHAFT.x - u, y) for u, y in rail[::-1]] + [(g + 0.18, low)])
         for s in (-1, 1):
-            nut(x, (s * GIRDER_X + s * 0.45, TOP + 0.3, z + 0.6), "+y", m["raw"], 0.28, 0.22)
-    ibeam(x, m["frame"], (-10.3, TOP - 0.55, FOOT_Z[1] - 0.9), (-10.3, TOP - 0.55, FOOT_Z[0] + 0.9), Y, 1.7, 1.1, tone=1.12)
-    for u in (-1.15, 1.15):                                                      # two bearers for whichever engine it gets, hung between the trestle's beams
-        ibeam(x, m["frame"], (ENGINE.x + u, ENGINE.y - 0.5, FOOT_Z[1] - 0.7), (ENGINE.x + u, ENGINE.y - 0.5, FOOT_Z[0] + 0.7), Y, 1.0, 1.0, f=0.26, e=0.18, tone=1.2)
-        for z in FOOT_Z:
-            for v in (-0.62, 0.62):
-                x.box(Frame((ENGINE.x + u + v, TOP + 0.05, z), (math.copysign(1, v), 0, 0), "+y"), 1.2, 2.9, 0.16, m["frame"], 0.0, tone=1.1)
-    ibeam(x, m["frame"], (-GIRDER_X, TOP - 0.6, FRONT[1]), (GIRDER_X, TOP - 0.6, FRONT[1]), Y, 1.7, 0.9, tone=1.1)          # the front spring's middle is clamped under this
+            for k in (-0.42, 0.42):
+                nut(x, (SHAFT.x + s * (2.7 + 0.27), high + 0.18, z + k), "+y", m["raw"], 0.13, 0.12)
+    ibeam(x, m["frame"], (-GIRDER_X, TOP - 0.6, FRONT[1]), (GIRDER_X, TOP - 0.6, FRONT[1]), Y, 1.6, 0.9, f=0.2, tone=1.1)          # the front spring's middle is clamped under this
     for z, h in ((SEAT_Z - 0.5, 1.0), (SEAT_Z + 4.2, 1.0)):                       # the seats lie on these
         ibeam(x, m["frame"], (-GIRDER_X, SEAT_Y + 2.7 - h / 2, z), (GIRDER_X, SEAT_Y + 2.7 - h / 2, z), Y, 0.9, h, f=0.22, e=0.16)
-    for z in (SEAT_Z + 6.6, SEAT_Z + 9.1):                                       # and the feet's gratings on these
+    for z in (SEAT_Z + 6.6, SEAT_Z + 9.0):                                       # and the feet's gratings on these
         x.box(Frame((0, FLOOR - 1.02, z), "-y", "+z"), 2 * GIRDER_X, 0.8, 0.22, m["frame"], 0.0, tone=1.1)
     parts.append(x.done())
     return parts
@@ -153,110 +159,18 @@ def nose(m):
             nut(x, (o.x + u, y0 + 1.35, z + 0.7), "+z", m["raw"], 0.28, 0.2)
         keep = [o + V((0, math.sin(a), math.cos(a))) * (r + 0.1) for a in (math.radians(b) for b in (24, 50, 78, 106, 134, 160))] + [V((o.x, y1 + 0.05, z + 0.2))]       # a strap over it, so that it stays there
         x.loft([[p + X * u * 0.42 + (V((0, 0.13, 0)) if i == len(keep) - 1 else (p - o).normalized() * 0.13) * v for u, v in ((-1, 0), (1, 0), (1, 1), (-1, 1))] for i, p in enumerate(keep)], m["flange"], points=[0.8, 0.8, 1.3, 1.3])
+    e = V((0, mid + 0.75, z + 0.42))                                              # and between the hooks, over the pipe, the eye to be towed by
+    x.box(Frame(e, "+z", "+y"), 1.3, 2.3, 0.3, m["iron"], 0.1, tone=1.2)
+    for v in (-0.8, 0.8):
+        nut(x, e + Y * v + Z * 0.3, "+z", m["raw"], 0.26, 0.2)
+    ring = []
+    for i in range(13):
+        a = math.tau * i / 12
+        o = V((math.sin(a), 0, -math.cos(a)))
+        ring.append([e + Z * 1.2 + o * (0.86 + u * 0.3) + Y * v * 0.3 for u, v in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
+    x.loft(ring, m["raw"], (False, False), points=[0.8, 1.2, 1.3, 1.0], tones=[1.0] * 13)
     parts.append(x.done())
     return parts
-
-
-# --- the riders' place --------------------------------------------------------------------------------------------------------------------------
-
-def riders(m):
-    """The open place between the girders: two seats, the grating for the feet, the bar over the feet that carries the wheel's column and the lamp, a step on each side."""
-    parts = []
-    for i, s in enumerate((-1, 1)):
-        parts += seat(f"seat{i}", m, (s * SEAT_X, SEAT_Y, SEAT_Z), SEAT_Y + 2.7, 4.6, height=5.6)
-        parts += grating(f"feet{i}", m, min(0.05 * s, 5.1 * s), max(0.05 * s, 5.1 * s), SEAT_Z + 6.0, SEAT_Z + 9.35, FLOOR, under=False)
-    z, y = SEAT_Z + 9.6, 1.0
-    x = Mould("bar")
-    x.pipe([(-GIRDER_X, TOP, z), (-GIRDER_X, y, z), (GIRDER_X, y, z), (GIRDER_X, TOP, z)], 0.52, m["lead"], 8, 1.3, 3, tones=[1.0, 1.0])
-    for s in (-1, 1):
-        x.turned((s * GIRDER_X, TOP - 0.02, z), "+y", [(0, 0.98), (0.35, 0.98), (0.45, 0.7)], m["flange"], 8, tones=[0.8, 1.2, 1.1])
-    parts += helm("helm", m, (-SEAT_X, SEAT_Y, SEAT_Z), z)
-    hub, way, _ = wheel((-SEAT_X, SEAT_Y, SEAT_Z), 2.0)
-    nut(x, V(hub) - V(way) * ((z - hub[2]) / -way[2]), -V(way), m["raw"], 0.62, 0.3)        # its column is screwed down under the bar
-    parts.append(x.done())
-    parts += lever("gear", m, (0, SEAT_Y + 2.7, SEAT_Z + 4.2), (0.0, 5.0, -0.8))
-    x = Mould("steps")
-    for s in (-1, 1):
-        x.pipe([(s * 6.0, -1.5, 13.0), (s * 8.0, -3.6, 13.0), (s * 8.0, -3.6, 16.0), (s * 6.0, -1.5, 16.0)], 0.36, m["lead"], 6, 0.6, 1, tones=[1.1, 1.1])
-    parts.append(x.done())
-    parts += lamp("lamp", m, (GIRDER_X - 0.6, y + 2.0, z + 0.4), "+z", None, 0.85)
-    return parts
-
-
-def cooler(m):
-    """The engine's radiator between the seats and the engine: a core in an iron frame, its header with the filler on top."""
-    x, z = Mould("cooler"), FOOT_Z[0] - 0.15
-    x0, x1, y0, y1 = PUMP_X - 3.4, PUMP_X + 3.4, FOOT_Y, FOOT_Y + 4.5
-    c = V((PUMP_X, (y0 + y1) / 2, z))
-    x.box(Frame(c - Z * 0.3, "+z"), x1 - x0 - 0.5, y1 - y0 - 0.4, 0.6, m["iron"], 0.0, tone=0.75)
-    n = 11
-    for i in range(n):                                                           # its tubes, before and behind
-        u = x0 + 0.5 + (x1 - x0 - 1.0) * i / (n - 1)
-        x.box(Frame((u, c.y, z - 0.42), "+z"), 0.26, y1 - y0 - 0.5, 0.84, m["raw"], 0.0, tone=0.95)
-    for u in (x0, x1):
-        x.box(Frame((u, c.y + 0.1, z - 0.55), "+z"), 0.55, y1 - y0 + 0.2, 1.1, m["frame"], 0.12, tone=1.25)
-    x.turned((x0 - 0.1, y1 + 0.25, z), X, [(0, 0.5), (0.12, 0.72), (x1 - x0 + 0.08, 0.72), (x1 - x0 + 0.2, 0.5)], m["lead"], 10, tones=[1.0, 1.05, 1.1, 1.0])
-    x.turned((PUMP_X + 2.1, y1 + 0.85, z), "+y", [(0, 0.42), (0.3, 0.42), (0.3, 0.6), (0.6, 0.6), (0.7, 0.4)], m["flange"], 8, (False, True), tones=[0.8, 0.9, 1.1, 1.3, 1.2])
-    return [x.done()]
-
-
-# --- the tank and its line ----------------------------------------------------------------------------------------------------------------------
-
-def vessel_(m):
-    """The upright tank: the kit's wall, its own hoop and lid held by dogs, and the two straps that hold it down on the bearer outside the girder."""
-    c, r, h = TANK, TANK_R, TANK_H
-    parts = tank("tank", m, c, r, h, lid="flat", hoops=0, runs=5, hatch=(-0.75, 0, 0.66), glass=None, vent=False)
-    x, top = Mould("lid"), c + Y * (h + 0.4)
-    ex, ey, _ = wk._axes(Y)
-    lock = V((-0.15, 0, 0.99))                                                   # the hoop's, clear of the manhole and the line
-    wk._hoop(x, m, c, Y, 3.2, r, 16, lug=math.atan2(lock.dot(ey), lock.dot(ex)))
-    x.turned(top, "+y", [(0, r + 0.72), (0.5, r + 0.72), (0.62, r + 0.5), (0.95, r * 0.86), (1.25, r * 0.55), (1.38, r * 0.2)], m["paint"], 16, (True, True), tones=[0.75, 1.15, 1.0, 0.92, 0.85, 0.7], place=(0.3, 0.12))
-    for i in range(6):                                                           # the dogs
-        a = math.tau * (i + 0.5) / 6
-        o = V((math.cos(a), 0, math.sin(a)))
-        x.box(Frame(top + o * (r + 0.2) + Y * 0.55, "+y", o), 0.9, 1.5, 0.34, m["frame"], 0.0, tone=1.15)
-        x.turned(top + o * (r + 0.88) - Y * 1.1, "+y", [(0, 0.26), (1.75, 0.26)], m["raw"], 5, (False, False), tones=[0.9, 1.1])
-        nut(x, top + o * (r + 0.88) + Y * 0.85, "+y", m["raw"], 0.46, 0.36)
-        x.box(Frame(top + o * (r - 0.1) - Y * 1.15, o, "+y"), 0.95, 0.6, 1.35, m["frame"], 0.0, tone=1.1)
-    f = V((-0.72, 0, 0.69))                                                      # the filler, on the side one gets to
-    g = top + f * r * 0.55 + Y * 0.95
-    x.turned(g, "+y", [(-0.3, 1.0), (0.45, 1.0), (0.45, 1.22), (0.8, 1.22), (0.95, 0.95)], m["accent"], 10, (False, True), tones=[0.6, 0.8, 1.15, 1.25, 1.1])
-    x.bar(g + Y * 1.1 - Z * 1.1, g + Y * 1.1 + Z * 1.1, 0.34, 0.34, m["raw"], tones=[1.2, 1.2])
-    e = top - f * r * 0.42 + Y * 0.9                                              # and the eye to lift it off by
-    x.pipe([e - X * 0.6, e - X * 0.6 + Y * 1.0, e + X * 0.6 + Y * 1.0, e + X * 0.6], 0.17, m["raw"], 6, 0.5, 2, tones=[1.0, 1.2])
-    parts.append(x.done())
-    x = Mould("straps")
-    for z in (-2.05, 2.05):                                                      # two flat straps over the shoulder of the foot, down on the bearer
-        a = math.asin(z / r)
-        o = V((-math.cos(a), 0, math.sin(a)))
-        along = V((o.z, 0, -o.x))
-        w = [(h * 0.5 + 0.7, r + 0.05), (h * 0.5 - 0.2, r + 0.36), (1.3, r + 0.12), (0.72, r + 0.85), (0.1, r + 1.0)]
-        for (y0, d0), (y1, d1) in zip(w, w[1:]):
-            p, q = c + o * d0 + Y * y0, c + o * d1 + Y * y1
-            k = (q - p).normalized().cross(along).normalized()
-            k = k if k.dot(o) > 0 else -k
-            x.loft([[e_ + along * u * 0.55 + k * v * 0.24 for u, v in ((-1, 0), (1, 0), (1, 1), (-1, 1))] for e_ in (p, q)], m["frame"], points=[0.9, 0.9, 1.45, 1.45])
-        x.box(Frame(c + o * (r + 1.0) + Y * 0.02, "+y", o), 1.3, 1.1, 0.3, m["frame"], 0.08, tone=1.2)
-        nut(x, c + o * (r + 1.05) + Y * 0.32, "+y", m["raw"], 0.34, 0.3)
-        nut(x, c + o * (r + 0.3) + Y * (h * 0.5 + 0.25), o, m["raw"], 0.34, 0.24)
-    parts.append(x.done())
-    return parts
-
-
-def pipes(m):
-    """The tank's line: out of the tank, through the valve, along the bed over the twin wheels as its rail, up into the flare; the engine's breath joins it from below."""
-    px, py, z = LINE_X, LINE_Y, BED_Z0 + 1.6
-    parts = pipe("line", m, [(px, py, TANK.z - 3.0), (px, py, z), (px, py + 2.2, z)], 0.95, (0.17,), bend=1.8)
-    parts += valve("tap", m, (px, py, -3.6), "+z", 0.95)
-    parts += pipe("breath", m, [(ENGINE.x - 3.2, -2.6, -1.6), (-4.4, -2.6, -1.6), (-4.4, -2.6, -8.2), (px, -2.6, -8.2), (px, py, -8.2)], 0.55, (0.93,), bend=1.7, sides=6)
-    parts += flare("flare", m, (px, py + 2.2, z), 2.6, 0.7, (-0.1, 0, -0.35))
-    x = Mould("stays")
-    for q in (-10.4, -19.6):
-        wk._band(x, m, V((px, py, q)), "+z", 0.95, mat=m["iron"])
-        x.bar((px, py - 1.0, q), (-BED_X - 0.1, BED_Y - 0.5, q), 0.9, 1.0, m["frame"], (0, 0, 1), tones=[1.2, 1.1])
-    x.bar((px, py - 0.6, z), (px + 0.9, TOP - 0.3, z - 0.6), 0.95, 1.1, m["frame"], (0, 0, 1), tones=[1.2, 1.1])
-    parts += bundle("tarp", m, (px - 0.1, py + 1.75, -15.0), 7.6, 1.0, (-2.4, 2.0), m["canvas"], ((px, py), 0.95))      # the bed's cover
-    return parts + [x.done()]
 
 
 # --- the bed ------------------------------------------------------------------------------------------------------------------------------------
@@ -285,7 +199,7 @@ def bed(m):
             x.box(Frame(c, X * s, "+y"), 0.9, 0.8, 0.2, m["raw"], 0.0, tone=1.1)
             ring = [[c + V((s * 0.32 + e * 0.12, 0, 0)) + V((0, math.sin(a), math.cos(a))) * (0.5 + f * 0.12) - Y * 0.38 for e, f in ((-1, 0), (0, 1), (1, 0), (0, -1))] for a in (math.tau * i / 8 for i in range(9))]
             x.loft(ring, m["raw"], (False, False), tones=[1.2] * 9)
-    ibeam(x, m["frame"], (-9.8, TOP - 0.85, BED_Z0 + 0.2), (8.4, TOP - 0.85, BED_Z0 + 0.2), Y, 1.4, 1.35, tone=1.2)                # the tail's beam, the flare's foot on its end
+    ibeam(x, m["frame"], (-7.6, TOP - 0.85, BED_Z0 + 0.2), (7.6, TOP - 0.85, BED_Z0 + 0.2), Y, 1.4, 1.35, tone=1.2)                # the tail's beam
     for u in (-0.45, 0.45):                                                      # and the jaw to tow by
         x.box(Frame((0, TOP - 0.75 + u, BED_Z0 - 0.4), "-z", "+y"), 1.7, 0.3, 1.5, m["iron"], 0.1, tone=1.3)
     x.turned((0, TOP - 1.7, BED_Z0 - 1.35), "+y", [(0, 0.26), (1.9, 0.26), (1.9, 0.5), (2.15, 0.5)], m["raw"], 7, tones=[1.1, 1.1, 1.1, 1.3])
@@ -311,8 +225,8 @@ def leaves(x, m, mid, along, half, rise, n=4, wide=1.0):
 
 
 def axles(m, drop=0.0):
-    """The suspension: the axles through the girders' open bays on their leaf springs, the rear one with its gear, the shaft to it from under the engine; and
-    the lower chord's pieces under both. drop: how much lower than the stock one's the hubs are: the springs are more bent by it, the rear ones on longer
+    """The suspension: the axles through the girders' open bays on their leaf springs, the chain in its case from the engine's shaft to the rear one; and the
+    lower chord's pieces under both. drop: how much lower than the stock one's the hubs are: the springs are more bent by it, the rear ones on longer
     shackles, and the chord's pieces hang on irons bolted to the posts."""
     x, hub = Mould("axles"), HUB_Y - drop
     wx, z = FRONT
@@ -325,7 +239,6 @@ def axles(m, drop=0.0):
     for s in (-1, 1):
         x.box(Frame((s * 7.2, hub + 0.35, z), "+y", X), 1.1, 0.7, 0.75, m["raw"], 0.08, tone=1.1)
     wx, z = REAR
-    x.turned((0, hub, z), "+z", [(-1.7, 0.7), (-1.25, 1.4), (-0.1, 1.65), (0.5, 1.4), (0.9, 0.75), (1.6, 0.6)], m["iron"], 10, tones=[0.9, 1.15, 1.2, 1.15, 0.9, 1.0])
     x.turned((-wx + 2.4, hub, z), X, [(0, 1.05), (0.5, 1.05), (0.6, 0.62), (2 * wx - 5.4, 0.62), (2 * wx - 5.3, 1.05), (2 * wx - 4.8, 1.05)], m["iron"], 8, tones=[1.1, 1.2, 1.0, 1.0, 1.2, 1.1])
     rise = 0.95 + 0.5 * drop
     for s in (-1, 1):
@@ -349,19 +262,17 @@ def axles(m, drop=0.0):
                 x.bar((c, LOW + 1.3, e + k * 0.22), (c, LOW - drop + 0.1, e + k * 0.22), 1.3, 0.44, m["frame"], "+z", tones=[1.15, 1.05])
                 for h in (0.3, 0.95):
                     nut(x, (c, LOW + h, e + k * 0.44), Z * k, m["raw"], 0.32, 0.22)
-    x.pipe([(0, hub, z + 1.2), (0, hub - 0.1 + drop * 0.4, z + 9.4), (ENGINE.x * 0.4, HUB_Y + 0.4, -2.4)], 0.42, m["raw"], 8, tones=[1.1, 1.1])
-    return [x.done()]
+    return [x.done()] + case("chain", m, SHAFT, (SHAFT.x, hub, z), 0.8, 1.15)
 
 
 def stock(m):
-    """The stock engine and tyres, for the picture: the game draws them from their slots."""
-    x, engine, hub = Mould("wheels"), [], HUB_Y
-    ek.build(ek.Place(engine.append, ek.materials(), tuple(ENGINE), tag="picture_engine"), "v6")
+    """The stock tyres, for the picture: the game draws them from their slot."""
+    x, hub = Mould("wheels"), HUB_Y
     for (at, z), places, w in ((FRONT, (0.07,), 1.36), (REAR, (-1.09, 1.31), 1.12)):                       # the rear ones are twins
         for s in (-1, 1):
             for e in places:
                 x.turned((s * (at + e), hub, z), X, [(-w, WHEEL_R * 0.6), (-w, WHEEL_R * 0.9), (-w * 0.7, WHEEL_R), (w * 0.7, WHEEL_R), (w, WHEEL_R * 0.9), (w, WHEEL_R * 0.6)], m["iron"], 24)
-    return [x.done(), join("picture_engine", engine)]
+    return [x.done()]
 
 
 def main():
@@ -369,17 +280,17 @@ def main():
     reset()
     m, prefix, used = finishes(), "madbeep_nodder_rig_", []
     reseed(5)
-    beam = well.walking(m)
-    parts = well.post(m) + well.gears(m) + well.gland(m) + frame(m) + nose(m) + riders(m) + cooler(m) + pipes(m) + bed(m)
-    reseed(27)                                                                   # the tank's own: its paint is light on the sides one sees
-    parts += vessel_(m)
-    meshes = [("body", parts), ("axles", axles(m)), ("axles_lifted", axles(m, 1.0)), ("axles_long", axles(m, 1.8)), ("beam", beam), ("cranks", well.cranks(m)), ("rods", well.rods(m)), ("bridle", well.bridle(m)),
-              ("seats", kits.benches(m)), ("cargo", kits.racks(m)), ("turret", kits.wellhead(m)), ("armour_scrap", kits.scrap(m)), ("armour_plates", kits.plates(m)), ("armour_skirts", kits.skirts(m))]
+    parts = frame(m) + nose(m) + body.breast(m) + body.riders(m) + body.headboard(m) + bed(m) + body.guards(m)
+    reseed(27)                                                                   # the boiler's own: its paint is light on the sides one sees
+    parts += steam.boiler(m) + steam.fire(m) + steam.glass(m) + steam.chimney(m) + steam.pipes(m) + steam.tanks(m) + steam.bar(m)
+    meshes = [("body", parts), ("axles", axles(m)), ("axles_lifted", axles(m, 1.0)), ("axles_long", axles(m, 1.8))]
+    meshes += [("seats", kits.benches(m)), ("cargo", kits.racks(m)), ("turret", kits.pedestal(m))]
+    meshes += [("armour_scrap", kits.scrap(m)), ("armour_plates", kits.plates(m)), ("armour_skirts", kits.skirts(m))]
     for name, made in meshes:
         used += finish(name, made, f"{out}/meshes/madbeep_nodder_{name}.mesh", prefix, low=-6.7, high=2.0)
     write_tiled_materials(f"{out}/materials/madbeep_nodder_body.material", prefix, used, out)
     if PICTURE:
-        picture([bpy.data.objects[n] for n in ("body", "axles", "beam", "cranks", "rods", "bridle")], PICTURE, stock(m),
+        picture([*(bpy.data.objects[n] for n in ("body", "axles")), *steamkit.engine(m, SHAFT)], PICTURE, stock(m),
                 beneath=[suspension_frame([(z, x - 1.3, HUB_Y) for x, z in (FRONT, (REAR[0] - 1.0, REAR[1]))])])
 
 

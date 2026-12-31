@@ -468,13 +468,13 @@ def build_track_link(m):
 
 def build_track_frame(m):
     """A track unit's frame, what does not turn: a triangular plate each side of the wheels from the hub down to the two idlers (the outer
-    one painted, with lightening holes), the idlers' axles, three bogie rollers on a beam along the sole, and the hub's cap."""
+    one with lightening holes), the idlers' axles, three bogie rollers on a beam along the sole, and the hub's cap."""
     parts = []
     add = parts.append
     (_, _, _), (fz, fy, _), (rz, ry, _) = TRACK_WHEELS
     outline = [(0.0, 1.0), (0.85, 0.55), (-0.85, 0.55), (fz + 0.45, fy + 0.3), (fz + 0.6, fy - 0.3), (fz, fy - 0.6),
                (rz - 0.45, ry + 0.3), (rz - 0.6, ry - 0.3), (rz, ry - 0.6)]
-    for side, mat in ((1, m["paint"]), (-1, m["dark"])):
+    for side, mat in ((1, m["track"]), (-1, m["dark"])):
         x0, x1 = sorted((side * 1.22, side * 1.38))
         add(hull(f"plate{side}", [(x, y, z) for x in (x0, x1) for (z, y) in outline], mat, 0.04))
     for i, (z, y) in enumerate(((1.9, -1.6), (-1.9, -1.6), (0.0, -2.9))):
@@ -677,6 +677,8 @@ def main():
         "canvas": tiled_material("Canvas", "Tiling_Cloth_diffuse.dds", 8, "Tiling_Cloth_normal.dds", rough=0.9, tint=(0.9, 0.82, 0.68)),
         "canvas_dark": tiled_material("Tarp", "Tiling_Cloth_diffuse.dds", 10, "Tiling_Cloth_normal.dds", rough=0.9, tint=(0.6, 0.55, 0.45)),
         "rubber": tiled_material("Rubber", "rubber.png", 5, own=True, rough=0.95, tint=(0.7, 0.7, 0.7)),
+        # As the loose track unit's (build_tyres.py): other cars than the Geep wear it too, so it has none of the Geep's paint.
+        "track": tiled_material("Track", "armour.png", 2.2, own=True, rough=0.95, tint=(0.68, 0.56, 0.44)),
         "glass": tiled_material("Glass", "engine.png", 30, own=True, rough=0.2, bump=False, tint=(0.55, 0.62, 0.7)),
         "tail": tiled_material("Tail", "engine.png", 30, own=True, rough=0.2, bump=False, tint=(1.0, 0.25, 0.18)),
     }

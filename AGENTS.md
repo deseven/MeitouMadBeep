@@ -11,6 +11,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) first (balance, style, art). What a defi
 | `src/MadBeep/Vehicles/<Vehicle>.cs` | One vehicle each: its chassis, slots and templates |
 | `src/MadBeep/Weapons/` | Weapons with behaviour of their own, on the framework's weapon API |
 | `src/MadBeep/Templates.cs`, `Poses.cs` | The ready fits every vehicle has (`upgraded`, `max`); the riders' poses |
+| `src/MadBeep/SteamEngine.cs`, `art/steamkit.py` | The engine drawn on the vehicles with a boiler: how it moves, its model |
 | `mod/` | Installed as is. The art is generated, don't edit it by hand (but the `.pu` particle scripts are written by hand) |
 | `mod/locale/`, `tools/texts.py` | Translations, and the script that lists every translatable text in the sources |
 | `tests/MadBeep.Tests` | The catalogue, templates, weapons, clearances of the MWP1's arm, the launcher's behaviour |
@@ -48,8 +49,8 @@ Don't "fix" these. Decisions about a single vehicle or part are in its comment, 
 - **Fuel** (owner's decisions): a Fuel item is 1 litre, and a vehicle burns about twice what a real one of its kind did, from tanks of the size real ones had. The Dromedary, the Dugong and the Cetus are mobile bases: their built-in tanks stay huge, take any number of workers at once (`FuelShared`, as the Mule's tanker does), and alone paid for their fuel's weight out of the chassis. The Mule's tanker holds what its modelled vessel would.
 - **No chassis sets a `FuelUse`**: the framework already burns by the load.
 - **Guns**: any mount takes any gun (the MWP1's arm only the mod's own); weight and electricity are the limit. No light turrets and no autoturrets. A new vehicle comes with empty mounts and no engine upgrades.
-- **Alike vehicles** (owner's decision): several of one kind, such as the Puma, the Deadhead and the Nodder, are the base for the vehicles of different factions later. They may be close in their figures.
-- **Engines on the model** (owner's decision): one is drawn as it is where the vehicle has an open place for it. Elsewhere it is inside, and its slot draws nothing.
+- **Alike vehicles** (owner's decision): several of one kind, such as the Puma, the Deadhead and the Keg, are the base for the vehicles of different factions later. They may be close in their figures.
+- **Engines on the model** (owner's decision): one is drawn as it is where the vehicle has an open place for it. Elsewhere it is inside, and its slot draws nothing. A vehicle with a boiler (the Furnace, the Keg, the Knot, the Loris) has its steam engine as a part of its body and looks the same whatever engine is fitted.
 - **Paint** (owner's decision): no green and no red but on the Geep.
 - **Side-grades stay side-grades**: the Hog's full track and the MWP1's leg sets each pay for what they do better.
 - **The Firefly is a transport, not a gunship**: what it can lift is held by a test.
@@ -61,7 +62,7 @@ Don't "fix" these. Decisions about a single vehicle or part are in its comment, 
 - **The rocket launcher** (owner's decisions): twenty tubes, at least six hostiles, and it puts itself away. Its behaviour stays in this mod. Keep decisions out of `SalvoTick`, the one part the tests can't reach.
 
 ## Saves
-Saves keep the ids of vehicles, components and slots, and a weapon's memory by its place: never rename or reorder them. Some losses with older saves are accepted: vehicles on the removed road tyres load without tyres, the game's turrets are silent until bolts are stocked, a Dogfish's old large thrusters are put out beside it, and boats load with their anchors up (owner's decision).
+Saves keep the ids of vehicles, components and slots, and a weapon's memory by its place: never rename or reorder them (the Keg's are `nodder`, as its files are). Some losses with older saves are accepted: vehicles on the removed road tyres load without tyres, the game's turrets are silent until bolts are stocked, a Dogfish's old large thrusters are put out beside it, and boats load with their anchors up (owner's decision).
 
 ## Texts
 - Names and descriptions are English literals in the code, never put together at run time: `tools/texts.py` has to find them. A new helper that takes a name needs its pattern there.
