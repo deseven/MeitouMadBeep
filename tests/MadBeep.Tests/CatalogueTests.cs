@@ -498,6 +498,32 @@ public class CatalogueTests
     }
 
     /// <summary>
+    /// The MWP1's armour goes over its legs too: under every kit each thigh of a set and its frame are that stage's, from the armor plates on the shins as
+    /// well, and the build script has written every one of them (the game would draw a leg without its mesh as nothing).
+    /// </summary>
+    [Fact]
+    public void TheMwp1sArmourGoesOverItsLegs()
+    {
+        string meshes = Path.Combine(AppContext.BaseDirectory, "../../../../../mod/meshes");
+        var stock = s_vehicles.Single(v => v.Id == MadBeepMod.Mwp1Id).Stocked;
+        foreach (var legs in (ComponentDefinition[])[Components.ForwardLegs, Components.ReverseLegs, Components.SpiderLegs, Components.QuadLegs])
+        {
+            var bare = stock.With("legs", legs);
+            foreach (var (kit, stage) in ((ComponentDefinition, string)[])[(Components.ScrapPlates, "scrap"), (Components.ArmourPlates, "plates"), (Components.HeavyPlating, "heavy")])
+            {
+                string Under(string mesh) => mesh.Replace(".mesh", $"_{stage}.mesh");
+                var plated = bare.With("armour", kit);
+                Assert.Equal(bare.Walker!.Legs.Select(l => l with { ThighMesh = Under(l.ThighMesh!), ShinMesh = stage == "scrap" ? l.ShinMesh : Under(l.ShinMesh!) }), plated.Walker!.Legs);
+                Assert.Equal(bare.Parts.Where(p => p.Mesh.Contains("frame")).Select(p => Under(p.Mesh)), plated.Parts.Where(p => p.Mesh.Contains("frame")).Select(p => p.Mesh));
+                Assert.All(plated.Walker.Legs.SelectMany(l => new[] { l.ThighMesh!, l.ShinMesh!, l.FootMesh! }).Concat(plated.Parts.Select(p => p.Mesh)),
+                    mesh => Assert.True(File.Exists(Path.Combine(meshes, mesh)), $"{legs.Id} under {kit.Id} draws {mesh}, which is not there"));
+            }
+        }
+
+        Assert.Null(stock.With("legs", null).With("armour", Components.HeavyPlating).Walker);
+    }
+
+    /// <summary>
     /// No storage grid is bigger than 20 by 20 (a bigger one fills the screen): a big storage is several grids. The Mule's covered bed and
     /// the Dogfish's deck cargo hold four, and a vehicle's own storage is a 5 by 5 glovebox where every item takes a cell.
     /// </summary>

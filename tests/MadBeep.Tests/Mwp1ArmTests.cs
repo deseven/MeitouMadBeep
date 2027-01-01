@@ -33,13 +33,15 @@ public class Mwp1ArmTests
     static readonly (Vector3 Low, Vector3 High) Barrel = (new(-0.55f, -0.55f, 7), new(0.55f, 0.55f, 12.9f));
 
     /// <summary>
-    /// The torso, its armour, nose, stacks and antenna as boxes (art/build_mwp1.py's build_body and build_armour, the heaviest tier), and
-    /// a pod on the back as tall as a launcher over the roof's rear (2 m wide, 1.5 m deep and tall).
+    /// The torso, its armour, nose and stacks as boxes (art/mwp1_torso.py and mwp1_armour.py, the heaviest tier, the cut front corners in
+    /// steps), and a pod on the back as tall as a launcher over the roof's rear (2 m wide, 1.5 m deep and tall).
     /// </summary>
     static readonly (Vector3 Low, Vector3 High)[] Body =
     [
         (new(-18.6f, -12, -15), new(18.6f, 12, 8)), (new(-16.6f, -12, 8), new(16.6f, 11.5f, 11)), (new(-13, -11, 11), new(13, 10, 15)),
-        (new(-7.5f, -9, 10), new(7.5f, 9, 19.5f)), (new(-8.5f, 9, -14.5f), new(8.5f, 21, -10)), (new(12, 10, -12.5f), new(14, 34, -9)),
+        (new(-18.6f, -9, 8), new(18.6f, 12, 9.2f)), (new(-18.2f, -9, 9.2f), new(18.2f, 12, 10.5f)), (new(-16.9f, -9, 10.5f), new(16.9f, 11.5f, 11.9f)),
+        (new(-15.5f, -9, 11.9f), new(15.5f, 11, 13.2f)), (new(-14.2f, -9, 13.2f), new(14.2f, 10.5f, 14.4f)),
+        (new(-7.5f, -9, 10), new(7.5f, 9, 19.5f)), (new(-8.5f, 9, -14.5f), new(8.5f, 21, -10)),
         (new(-10, 12, -16), new(10, 27, -1)),
     ];
 

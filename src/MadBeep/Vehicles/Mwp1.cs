@@ -6,7 +6,7 @@ namespace MadBeep;
 public sealed partial class MadBeepMod
 {
     /// <summary>
-    /// The MWP1: a two-legged walker of about 20 t welded from scrap, 7.2 m tall (art/build_mwp1.py makes its meshes and has
+    /// The MWP1: a two-legged walker of about 20 t a yard built of ship and mill plate, 7.2 m tall (art/build_mwp1.py makes its meshes and has
     /// these numbers). A wide torso (its physics box 36 by 24 by 30) with a nose cockpit for its one pilot, held in; a pelvis under it with
     /// the hips, and two legs of 4.8 m on splayed feet 1.1 by 2 m, which are a component (<see cref="Mwp1Slots"/>): the stock ones bend
     /// forward at the knee, and it takes sets of six and four legs as well. It walks on the framework's legs, as fast as the set fitted
@@ -38,7 +38,7 @@ public sealed partial class MadBeepMod
             // No legs of its own: what stands in the legs' slot makes it a walker, and without that it lies on its pelvis.
             // The pelvis under the torso, the hips' housings at its sides.
             Boxes = [new BodyBox(new Vector3(0, -15, -1), new Vector3(24, 8, 14))],
-            Seats = [new SeatDefinition(new Vector3(0, -4, 7)) { Clip = Poses.Sit, Name = "Pilot", Driver = true }],
+            Seats = [new SeatDefinition(new Vector3(0, -9.5f, 7)) { Clip = Poses.Sit, Name = "Pilot", Driver = true }],
             Lights = HeadLights(9.2f, 3, 15.5f),
             Horn = new HornDefinition { Pitch = 120, Interval = 1.3f, Harmonics = 16, VolumeDb = 4, Reach = 2500 },
             Exhausts = [Mwp1Stack(-1), Mwp1Stack(1)],
@@ -100,7 +100,7 @@ public sealed partial class MadBeepMod
     /// <summary>
     /// A pod slot of the MWP1 at <paramref name="place"/> (<paramref name="id"/> names its meshes, art/build_mwp1.py), taking a cargo box
     /// and, on a shoulder (<paramref name="arm"/>: the station's name there), a weapon arm, on the back a rocket launcher
-    /// (<see cref="Components.Mwp1Launcher"/>, drawn as it is); empty, it shows the bare joint. A cargo box's
+    /// (<see cref="Components.Mwp1Launcher"/>, drawn as it is); empty, the joint's cap is held shut by a bar across it. A cargo box's
     /// grids are added to those the other boxes already give (the framework takes one component's storage only). Each brings a box of its
     /// own, the cargo box's, or the arm its two as it stands at rest, held as the legs installed beside it ask (<see cref="Mwp1Armed"/>): its
     /// shoulder with the upper arm out to the elbow, and its gun pod with the yoke under the elbow.
@@ -112,11 +112,23 @@ public sealed partial class MadBeepMod
         {
             Kind = Components.Pod, Width = 10, Height = 10, Mount = place.Mount, Point = point, Box = box,
             Refuses = arm is null ? Not(Components.Mwp1Arm) : Not(Components.Mwp1Launcher),
+            Empty = d => d with
+            {
+                Parts =
+                [
+                    .. d.Parts,
+                    new VehiclePart("madbeep_mwp1_joint_cover.mesh")
+                    {
+                        Offset = place.Mount, Rotation = Quaternion.CreateFromAxisAngle(Vector3.UnitY, MathF.Atan2(-place.Out.Z, place.Out.X)),
+                    },
+                ],
+            },
             Adapt = pod => arm is not null && pod.Id == Components.Mwp1Arm.Id
                 ? pod
                 : Fitted((Components.Mwp1CargoPod, [new($"madbeep_mwp1_cargo_{id}.mesh")], null))(pod) with { Inventory = null },
             AdaptBeside = arm is null ? null : (pod, installed) => pod.Id == Components.Mwp1Arm.Id
-                ? Mwp1Armed(pod, id, place, arm, Mwp1ArmHeld(installed.GetValueOrDefault("legs")))
+                ? Mwp1Armed(pod, id, place, arm, Mwp1ArmHeld(installed.GetValueOrDefault("legs")),
+                    p => installed.ContainsKey(SlotDefinition.FittedId(id, p.Slot!)))
                 : pod,
             Fit = (d, pod) =>
             {
@@ -150,9 +162,10 @@ public sealed partial class MadBeepMod
     /// The weapon arm on a shoulder (<see cref="Components.Mwp1Arm"/>, made for the left one) as the legs hold it (<paramref name="held"/>):
     /// its shoulder with the upper arm raised out from hanging straight down by that angle and as long as they have it, both fixed (the
     /// upper arm's mesh, one a length, turned out to it), the elbow at its end and the turret there (its pivot the elbow), pointing as far
-    /// as they let it. On the right everything mirrored across, so that both turn out to their own side and across the front alike.
+    /// as they let it. On the right everything mirrored across, so that both turn out to their own side and across the front alike. A port
+    /// with no gun in it (<paramref name="gun"/>) is plugged.
     /// </summary>
-    static ComponentDefinition Mwp1Armed(ComponentDefinition arm, string id, Mwp1PodPlace place, string name, ArmHold held)
+    static ComponentDefinition Mwp1Armed(ComponentDefinition arm, string id, Mwp1PodPlace place, string name, ArmHold held, Func<WeaponPlace, bool> gun)
     {
         float side = place.Out.X, raise = held.Raise * MathF.PI / 180;
         Vector3 Across(Vector3 v) => v with { X = side * v.X };
@@ -179,7 +192,11 @@ public sealed partial class MadBeepMod
                         Pivot = Across(elbow), Down = MathF.Min(carriage.Down, held.Down * degrees),
                         Left = side > 0 ? inward : outward, Right = side > 0 ? outward : inward,
                         Turning = [new VehiclePart($"madbeep_mwp1_yoke_{id}.mesh")],
-                        Tilting = [new VehiclePart($"madbeep_mwp1_forearm_{id}.mesh")],
+                        Tilting =
+                        [
+                            new VehiclePart($"madbeep_mwp1_forearm_{id}.mesh"),
+                            .. station.Places.Where(p => !gun(p)).Select(p => new VehiclePart("madbeep_mwp1_port_cover.mesh") { Offset = Across(p.Position) }),
+                        ],
                     },
                     Places = [.. station.Places.Select(p => p with { Position = Across(p.Position) })],
                 },
@@ -235,10 +252,11 @@ public sealed partial class MadBeepMod
 
     /// <summary>
     /// The MWP1's slots: its engine (the heavy bay, laid across low in the back of the torso, where the longest heavy engine stays inside
-    /// the body) and its legs, both needed; a pod on each shoulder and on the back, and armour of every tier. The legs are drawn by
-    /// the framework between the hips and the feet, not at the slot's mount (the middle between the hips): the reverse-joint ones bend
-    /// backward at the knee and have their own thighs and shins (art/build_mwp1.py), the many-legged sets replace the legs
-    /// altogether (<see cref="Mwp1OnFrame"/>). With the slot empty it is no walker: a cabin lying on its pelvis.
+    /// the body) and its legs, both needed; a pod on each shoulder and on the back, and armour of every tier, over its legs too
+    /// (<see cref="Mwp1Plated"/>). The legs are drawn by the framework between the hips and the feet, not at the slot's mount (the middle
+    /// between the hips): the reverse-joint ones bend backward at the knee and have their own thighs and shins (art/build_mwp1.py), the
+    /// many-legged sets replace the legs altogether (<see cref="Mwp1OnFrame"/>). With the slot empty it is no walker: a cabin lying on its
+    /// pelvis.
     /// </summary>
     static SlotDefinition[] Mwp1Slots()
     {
@@ -267,7 +285,7 @@ public sealed partial class MadBeepMod
                 with { Name = "Right shoulder" },
             Mwp1Pod("back", new(new Vector3(0, 4, -15.5f), -Vector3.UnitZ, Vector3.UnitX), null, OnTop("mwp1", 0, -15.5f), Beside("mwp1", -1, -17.5f))
                 with { Name = "Back", Stock = Components.Mwp1CargoPod },
-            Armoured("mwp1", OnTop("mwp1", 0, 8), Beside("mwp1", -1, 11.2f), 600, 1500, 3500),
+            Armoured("mwp1", OnTop("mwp1", 0, 8), Beside("mwp1", -1, 11.2f), 600, 1500, 3500) with { Fit = Mwp1Plated },
         ];
     }
 
@@ -314,6 +332,23 @@ public sealed partial class MadBeepMod
         Walker = walker,
         Parts = [.. d.Parts, new VehiclePart(frame) { Offset = new Vector3(0, -16, -1) }],
     };
+
+    /// <summary>
+    /// The MWP1 under <paramref name="kit"/>, whose plates cover the rams in its legs and in their frame too: in the place of each bare thigh, shin and frame
+    /// the one of that stage (art/mwp1_guards.py; the scrap leaves the shins bare). The legs' slot comes before the armour's: what it fitted is on by then.
+    /// </summary>
+    static VehicleDefinition Mwp1Plated(VehicleDefinition d, ComponentDefinition kit)
+    {
+        string stage = kit.Id == Components.ScrapPlates.Id ? "scrap" : kit.Id == Components.ArmourPlates.Id ? "plates" : "heavy";
+        string Under(string mesh) => mesh.Replace(".mesh", $"_{stage}.mesh");
+        return d with
+        {
+            Walker = d.Walker is { } walker
+                ? walker with { Legs = [.. walker.Legs.Select(l => l with { ThighMesh = Under(l.ThighMesh!), ShinMesh = stage == "scrap" ? l.ShinMesh : Under(l.ShinMesh!) })] }
+                : null,
+            Parts = [.. d.Parts.Select(p => p.Mesh.StartsWith("madbeep_mwp1_frame_") ? p with { Mesh = Under(p.Mesh) } : p)],
+        };
+    }
 
     /// <summary>
     /// The spider legs on the MWP1 (art/build_mwp1.py has these numbers): three pairs of hips under the turrets of a

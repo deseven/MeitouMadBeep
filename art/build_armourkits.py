@@ -3,7 +3,7 @@
     KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python build_armourkits.py -- <textures dir> <out dir> [--preview <png>] [--icons <dir>]
 
 Drawn as the armour on the vehicles is (armourkit's materials, the game's textures tiled over the parts, ambient occlusion in the vertex
-colours), but generic: a kit to fit, not the plates as fitted on one vehicle (those are the vehicles' scripts' own, with armourkit). Writes
+colours), but generic: a kit to fit, not the plates as fitted on one vehicle (those are the vehicles' scripts' own). Writes
 madbeep_armour_<tier>.mesh for every tier of armourkit.TIERS (its origin the middle of its underside) and madbeep_armourkits.material (the
 materials MadBeepArmourKit<name>). --preview renders each beside a standing figure (path with -<tier>) and all of them in a row (path), as
 build_engines does; --icons draws their icons (icons.py: madbeep-armour-<tier>.png at the tier's footprint).

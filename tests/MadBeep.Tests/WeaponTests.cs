@@ -162,19 +162,19 @@ public class WeaponTests
     }
 
     /// <summary>
-    /// The tube box as art/build_guns.py draws it, in its own space (origin at the trunnions, +z along the tubes): its stubs across, its
-    /// bands under it and the lifting eye on its top, its back 0.3 m behind the trunnions and the tubes' fronts; the turntable's lowest
-    /// point under its middle (the lift's table) and the top of what stands on it under the box (the disc; the loader, behind the box's
-    /// back at level, stands lower than the box's bottom).
+    /// The tube box as art/mwp1_launcher.py draws it, in its own space (origin at the trunnions, +z along the tubes): its stubs across, its
+    /// bands under it, the sight on its top and the toothed quarter on its left stub, its back 0.3 m behind the trunnions and the tubes'
+    /// fronts; the turntable's lowest point under its middle (the lift's table) and the top of what stands on it under the box (the disc;
+    /// the loader, behind the box's back at level, stands lower than the box's bottom).
     /// </summary>
-    static readonly (Vector3 Low, Vector3 High) TubeBox = (new(-3.4f, -2.3f, -3.15f), new(3.4f, 2.5f, 9.05f));
+    static readonly (Vector3 Low, Vector3 High) TubeBox = (new(-3.45f, -2.3f, -3.25f), new(3.65f, 2.75f, 9.1f));
     const float TableBottom = -0.4f, TurntableTop = 0.6f, LoaderTop = 2.3f;
     /// <summary>
     /// A hatch leaf as it lies shut on the deck from the middle of the opening out to its hinge's axis (its knuckle is round about it), in
     /// the station's space (the left one, over +x; the right one is its mirror), the deck's opening (half its width) and the frame's floor
     /// plate.
     /// </summary>
-    static readonly (Vector3 Low, Vector3 High) Leaf = (new(0.01f, 0.01f, -4.8f), new(6, 0.36f, 4.8f));
+    static readonly (Vector3 Low, Vector3 High) Leaf = (new(0.01f, -0.09f, -4.8f), new(6, 0.5f, 4.8f));
     const float Opening = 4.6f, FloorPlate = 0.6f;
 
     static IEnumerable<Vector3> Corners((Vector3 Low, Vector3 High) b)

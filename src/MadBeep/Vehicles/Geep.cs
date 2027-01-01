@@ -36,7 +36,7 @@ public sealed partial class MadBeepMod
         Lights = HeadLights(3.65f, 2.5f, 11),
         // A scout's thin, high beep.
         Horn = new HornDefinition { Pitch = 640, Interval = 1.2f, Harmonics = 5 },
-        // The tailpipe under the back on the right, back, out and up a little (art/build_geep.py).
+        // The tailpipe under the back on the left, back, out and up a little (art/build_geep.py).
         Exhausts = [new ExhaustPipe(new Vector3(4.8f, -3, -11.2f), new Vector3(0.3f, 0.4f, -1.7f))],
         // On the bonnet over the engine (art/build_geep.py).
         WreckFire = new Vector3(0, 4, 7.2f),

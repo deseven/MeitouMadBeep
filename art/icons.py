@@ -246,6 +246,8 @@ COMPONENT_VIEWS["madbeep-deck-crayfish-benches"] = ((40, 40, 0),)
 COMPONENT_VIEWS["madbeep-pylon-shrimp-gun"] = ((150, 26, 0),)
 # The Loris' gun plate from a front corner and well above, so that one looks into the gunner's well beside it.
 COMPONENT_VIEWS["madbeep-bay-loris-frontgun"] = ((55, 50, 0),)
+# The MWP1's cargo box from the side it is locked on: on the other one is the joint it hangs by.
+COMPONENT_VIEWS["madbeep-pod-cargo"] = ((145, 30, 0),)
 # The Fly's blades lie side by side for their icon (build_fly.py: no mesh of the mod) and are seen steeply from above, across their length.
 COMPONENT_VIEWS.update({f"madbeep-rotor-{t}": ((0, 62, 0),) for t in ("scrap", "long")})
 

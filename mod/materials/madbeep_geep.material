@@ -1,3 +1,22 @@
+material MadBeepGeepTrack
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_armour_g04.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_armour_g04_n.png
+            }
+        }
+    }
+}
+
 material MadBeepGeepDark
 {
     technique
@@ -12,40 +31,6 @@ material MadBeepGeepDark
             texture_unit normal
             {
                 texture basicGate_n.dds
-            }
-        }
-    }
-}
-
-material MadBeepGeepPlate
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture Diamondplate2.dds
-            }
-        }
-    }
-}
-
-material MadBeepGeepPaint
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture horange1-cropped.dds
-            }
-            texture_unit normal
-            {
-                texture horange1-cropped_n.dds
             }
         }
     }
@@ -70,131 +55,6 @@ material MadBeepGeepSteel
     }
 }
 
-material MadBeepGeepSalvage
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture Severe_C_01.dds
-            }
-        }
-    }
-}
-
-material MadBeepGeepRust
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture Corrosion_C_12.dds
-            }
-            texture_unit normal
-            {
-                texture Corrosion_C_12_n.dds
-            }
-        }
-    }
-}
-
-material MadBeepGeepPatch
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture redpaintrust.dds
-            }
-            texture_unit normal
-            {
-                texture redpaintrust_n.dds
-            }
-        }
-    }
-}
-
-material MadBeepGeepGlass
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture madbeep_engine_g64.png
-            }
-        }
-    }
-}
-
-material MadBeepGeepLeather
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture madbeep_leather_g16.png
-            }
-            texture_unit normal
-            {
-                texture madbeep_leather_g16_n.png
-            }
-        }
-    }
-}
-
-material MadBeepGeepTarp
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture Tiling_Cloth_diffuse.dds
-            }
-            texture_unit normal
-            {
-                texture Tiling_Cloth_normal.dds
-            }
-        }
-    }
-}
-
-material MadBeepGeepCanvas
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture Tiling_Cloth_diffuse.dds
-            }
-            texture_unit normal
-            {
-                texture Tiling_Cloth_normal.dds
-            }
-        }
-    }
-}
-
 material MadBeepGeepRubber
 {
     technique
@@ -214,7 +74,7 @@ material MadBeepGeepRubber
     }
 }
 
-material MadBeepGeepTail
+material MadBeepGeepIron
 {
     technique
     {
@@ -223,13 +83,17 @@ material MadBeepGeepTail
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture madbeep_engine_g64.png
+                texture wall02.dds
+            }
+            texture_unit normal
+            {
+                texture wall02_n.dds
             }
         }
     }
 }
 
-material MadBeepGeepArmourWeld
+material MadBeepGeepDull
 {
     technique
     {
@@ -248,45 +112,7 @@ material MadBeepGeepArmourWeld
     }
 }
 
-material MadBeepGeepArmourRed
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture redpaintrust.dds
-            }
-            texture_unit normal
-            {
-                texture redpaintrust_n.dds
-            }
-        }
-    }
-}
-
-material MadBeepGeepArmourRust
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture metal14.dds
-            }
-            texture_unit normal
-            {
-                texture metal14_NML.dds
-            }
-        }
-    }
-}
-
-material MadBeepGeepArmourGrey
+material MadBeepGeepBurnt
 {
     technique
     {
@@ -305,7 +131,7 @@ material MadBeepGeepArmourGrey
     }
 }
 
-material MadBeepGeepArmourBolt
+material MadBeepGeepPit
 {
     technique
     {
@@ -314,17 +140,13 @@ material MadBeepGeepArmourBolt
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture basicGate.dds
-            }
-            texture_unit normal
-            {
-                texture basicGate_n.dds
+                texture wall02.dds
             }
         }
     }
 }
 
-material MadBeepGeepArmourSalvage
+material MadBeepGeepSheet
 {
     technique
     {
@@ -333,17 +155,17 @@ material MadBeepGeepArmourSalvage
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture MetalFloorsRusted0045_L.dds
+                texture Scratch_C_45.dds
             }
             texture_unit normal
             {
-                texture MetalFloorsRusted0045_L_n.dds
+                texture Scratch_C_45_n.dds
             }
         }
     }
 }
 
-material MadBeepGeepArmourSlit
+material MadBeepGeepTimber
 {
     technique
     {
@@ -352,17 +174,17 @@ material MadBeepGeepArmourSlit
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture basicGate.dds
+                texture OldTimber_DIF.dds
             }
             texture_unit normal
             {
-                texture basicGate_n.dds
+                texture OldTimber_NML.dds
             }
         }
     }
 }
 
-material MadBeepGeepTrack
+material MadBeepGeepTub
 {
     technique
     {
@@ -371,11 +193,140 @@ material MadBeepGeepTrack
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture madbeep_armour_g04.png
+                texture Scratch_C_13.dds
             }
             texture_unit normal
             {
-                texture madbeep_armour_g04_n.png
+                texture Scratch_C_13_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepGeepBonnet
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Scratch_C_13.dds
+            }
+            texture_unit normal
+            {
+                texture Scratch_C_13_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepGeepWorks
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture RefineryStem_Panel_DIF_HI.dds
+            }
+            texture_unit normal
+            {
+                texture RefineryStem_Panel_NML_HI.dds
+            }
+        }
+    }
+}
+
+material MadBeepGeepLamp
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Scratch_C_82.dds
+            }
+        }
+    }
+}
+
+material MadBeepGeepOchre
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Scratch_C_13.dds
+            }
+            texture_unit normal
+            {
+                texture Scratch_C_13_n.dds
+            }
+        }
+    }
+}
+
+material MadBeepGeepCord
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_rope_g04.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_rope_g04_n.png
+            }
+        }
+    }
+}
+
+material MadBeepGeepHide
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Leatheresque_DIF.dds
+            }
+            texture_unit normal
+            {
+                texture Leatheresque_NML.dds
+            }
+        }
+    }
+}
+
+material MadBeepGeepCloth
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Tiling_Cloth_diffuse.dds
+            }
+            texture_unit normal
+            {
+                texture Tiling_Cloth_normal.dds
             }
         }
     }

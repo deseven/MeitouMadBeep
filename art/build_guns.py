@@ -28,11 +28,12 @@ Writes, in the framework's carriage parts (src/MadBeep/Components/Turrets.cs has
     madbeep_gatling_round.mesh the Gatling gun's shot in flight, a smaller tracer.
     madbeep_ammo_762_can.mesh, madbeep_ammo_762_crate.mesh  a can of 500 and a crate of 3000 7.62 mm rounds (madbeep-ammo-762-can,
                               madbeep-ammo-762), their origins the middle of their undersides.
-    madbeep_mwp1_launcher.mesh the rocket launcher's frame on the MWP1's back (src/MadBeep/Components/Launchers.cs has these numbers), its
+    madbeep_mwp1_launcher.mesh the rocket launcher's frame on the MWP1's back (src/MadBeep/Components/Launchers.cs has its numbers,
+                              mwp1_launcher.py makes it and the next five, in that walker's paints: madbeep_mwp1.material), its
                               origin at the back slot's mount, x across, y up, z ahead (it stands behind the torso, toward -z): the
-                              coupling and a closed armoured box, the well the launcher sinks into under its deck's opening round
-                              LAUNCHER_TURNTABLE, the hatch's hinges, racks of rockets in the corners the well leaves free.
-    madbeep_launcher_turret.mesh the turntable on the lift's table, the yoke up to the trunnions LAUNCHER_ELBOW over it and the loader at
+                              coupling and a closed locker with the loader's door behind, the well the launcher sinks into under its
+                              deck's opening round LAUNCHER_TURNTABLE, the brackets of the hatch's hinges.
+    madbeep_launcher_turret.mesh the turntable on the lift's table, the fork up to the trunnions LAUNCHER_ELBOW over it and the loader at
                               its back, turning, its origin at the turntable's middle.
     madbeep_launcher_hatch_left.mesh, madbeep_launcher_hatch_right.mesh the hatch's two leaves over the well (left over +x), as they lie
                               shut, each with its origin on its hinge (LAUNCHER_HINGE): opened they turn three quarters of a turn
@@ -54,6 +55,8 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import enginekit as ek  # noqa: E402
+import mwp1_form  # noqa: E402
+import mwp1_launcher  # noqa: E402
 from blendkit import OUT_DIR, PREVIEW, bake_vertex_ao, export_tiled, join, reset, tiled_material, tint_for_render, write_tiled_materials  # noqa: E402
 from build_engines import render_preview  # noqa: E402
 from build_upgrades import settle  # noqa: E402
@@ -63,22 +66,6 @@ POST = 5.0
 NECK = 1.77
 MUZZLE = 12.9
 GATLING_MUZZLE = 11.8
-# The launcher: the turntable's middle in the back mount's space, the trunnions over it, the tubes' x and y in the box and their mouths.
-LAUNCHER_TURNTABLE = (0.0, 8.6, -7.5)
-LAUNCHER_ELBOW = 4.7
-LAUNCHER_TUBES = [(x, y) for y in (1.65, 0.55, -0.55, -1.65) for x in (-2.4, -1.2, 0.0, 1.2, 2.4)]
-# The tube box's half height (its bands) and the frame's floor plate (the well's floor on its top).
-LAUNCHER_BOX_HALF = 2.3
-LAUNCHER_FLOOR = (-6.7, -6.1)
-LAUNCHER_MOUTH = 9.1
-# The well the launcher sinks into when it puts itself away (src/MadBeep/Components/Launchers.cs's Stow): how far it sinks, the deck's
-# eight-sided opening round the turntable (its sides LAUNCHER_WELL from the middle, its corners cut where |x| + |z| reaches
-# LAUNCHER_WELL_CUT), and the hatch's two leaves over it: their hinges (across and up from the turntable's middle, along z) and their
-# half length along z.
-LAUNCHER_DEPTH = 14.1
-LAUNCHER_WELL, LAUNCHER_WELL_CUT = 4.6, 6.5
-LAUNCHER_HINGE = (6.0, 0.185)
-LAUNCHER_HATCH = 4.8
 
 
 def gun(P):
@@ -260,136 +247,9 @@ def ammo_crate_762(P):
     crate(P, 3.3, 2.5, 3.6, "ek_red")
 
 
-def rocket(P):
-    """An 80 mm rocket in flight: a body 1 m long, its nose ahead, four fins and the nozzle at its tail."""
-    P.cyl("body", (0, 0, -0.5), 0.4, 7.6, "ek_green", axis="z", segments=14, bevel=0.03)
-    P.cone("nose", (0, 0, 4.15), 0.4, 0.06, 1.7, "ek_red", segments=14)
-    P.cyl("band", (0, 0, 2.6), 0.46, 0.3, "ek_steel", axis="z", segments=14, bevel=0.0)
-    P.cone("nozzle", (0, 0, -4.6), 0.22, 0.32, 0.6, "ek_dark", segments=12)
-    for k, (dx, dy) in enumerate(((1, 0), (0, 1), (-1, 0), (0, -1))):
-        lo = (min(dx * 0.35, dx * 1.0) if dx else -0.04, min(dy * 0.35, dy * 1.0) if dy else -0.04, -4.5)
-        hi = (max(dx * 0.35, dx * 1.0) if dx else 0.04, max(dy * 0.35, dy * 1.0) if dy else 0.04, -3.0)
-        P.box(f"fin{k}", lo, hi, "ek_dark", 0.0)
-
-
 def ammo_rockets(P):
-    """A long wooden crate of ten rockets, as long as one, its bands painted red."""
-    crate(P, 5.8, 2.6, 2.8, "ek_red")
-
-
-def launcher_frame(P):
-    """The launcher's frame on the MWP1's back (the back mount at the origin, the frame behind it toward -z): the coupling let into the
-    body's joint and a closed armoured box behind it (front, back and side plates, a floor), its deck with an eight-sided opening round
-    LAUNCHER_TURNTABLE over the well the launcher sinks into, the hatch's hinge pins and brackets at the deck's edges, the lift's two lead
-    screws either side of the well, and racks of rockets standing in the four corners the well leaves free."""
-    tx, ty, tz = LAUNCHER_TURNTABLE
-    r, cut = LAUNCHER_WELL, LAUNCHER_WELL_CUT
-    P.cyl("coupling", (0, 0, -0.35), 3.0, 0.9, "ek_dark", axis="z", segments=18, bevel=0.15)
-    P.cyl("coupling_hub", (0, 0, -1.0), 1.8, 0.8, "ek_steel", axis="z", segments=14, bevel=0.1)
-    bottom, floor = LAUNCHER_FLOOR
-    P.box("front", (-5.1, floor - 0.1, -1.7), (5.1, ty - 0.4, -1.2), "ek_green", 0.1)
-    P.box("back", (-5.0, floor, -12.55), (5.0, ty - 0.6, tz - r - 0.05), "ek_green", 0.06)
-    P.box("floor", (-5.4, bottom, -12.6), (5.4, floor, -1.2), "ek_dark", 0.1)
-    for s in (-1, 1):
-        P.hull(f"side{s}", [(s * x, y, z) for x in (5.0, 5.45) for y, z in ((floor - 0.1, -1.2), (ty - 0.1, -1.2), (ty - 0.1, -12.6), (floor - 0.1, -12.6))],
-               "ek_green", 0.1)
-        for i, y in enumerate((-2.6, 2.4)):
-            P.box(f"brace{s}{i}", (s * 5.4, y - 0.3, -11.8), (s * 5.6, y + 0.3, -2.0), "ek_dark", 0.04)
-    for i, y in enumerate((-2.6, 2.4)):
-        P.box(f"back_brace{i}", (-4.8, y - 0.3, -12.75), (4.8, y + 0.3, -12.5), "ek_dark", 0.04)
-    # The deck round the opening: slabs ahead, behind and either side, and a triangle in each corner (the opening's eight sides).
-    lo, hi = ty - 0.6, ty
-    P.box("deck_front", (-5.7, lo, tz + r), (5.7, hi, -0.9), "ek_dark", 0.1)
-    P.box("deck_back", (-5.7, lo, -12.9), (5.7, hi, tz - r), "ek_dark", 0.1)
-    for s in (-1, 1):
-        P.box(f"deck_side{s}", (min(s * r, s * 5.7), lo, tz - r), (max(s * r, s * 5.7), hi, tz + r), "ek_dark", 0.02)
-        for t in (-1, 1):
-            corner = [(s * r, t * r), (s * (cut - r), t * r), (s * r, t * (cut - r))]
-            P.hull(f"deck_corner{s}{t}", [(tx + x, y, tz + z) for x, z in corner for y in (lo, hi)], "ek_dark", 0.0)
-    # The hatch's fixed half: a strip on each edge of the deck under its leaf's hinge, the pin through the leaf's knuckle and a bracket at
-    # each of its ends.
-    hx, hy = LAUNCHER_HINGE
-    for s in (-1, 1):
-        P.box(f"hinge_strip{s}", (min(s * 5.68, s * 5.78), lo + 0.05, tz - LAUNCHER_HATCH), (max(s * 5.68, s * 5.78), hi - 0.1, tz + LAUNCHER_HATCH),
-              "ek_steel", 0.02)
-        P.cyl(f"hinge_pin{s}", (s * hx, ty + hy, tz), 0.08, 2 * LAUNCHER_HATCH + 0.7, "ek_steel", axis="z", segments=8, bevel=0.0)
-        for t in (-1, 1):
-            z0, z1 = tz + t * (LAUNCHER_HATCH + 0.05), tz + t * (LAUNCHER_HATCH + 0.35)
-            P.box(f"hinge_bracket{s}{t}", (min(s * 5.6, s * (hx + 0.25)), lo + 0.1, min(z0, z1)), (max(s * 5.6, s * (hx + 0.25)), ty + hy + 0.2, max(z0, z1)),
-                  "ek_dark", 0.04)
-        # The lift's lead screws, either side of the well under the deck.
-        P.cyl(f"lead_screw{s}", (s * 4.8, (floor + lo) / 2, tz), 0.18, lo - floor, "ek_steel", segments=10, bevel=0.0)
-    # The racks: rockets standing nose up in the corners outside the well, through two shelves cut along its sides.
-    stood = {-1: [(4.5, 4.2), (3.65, 4.2), (4.5, 3.35)], 1: [(4.5, 4.5), (3.65, 4.5), (4.5, 3.65), (2.8, 4.5), (4.5, 2.8)]}
-    for t, spots in stood.items():
-        wall = 5.75 if t > 0 else tz - r - 0.05 - tz
-        for s in (-1, 1):
-            for i, (x, z) in enumerate(spots):
-                at = (tx + s * x, tz + t * z)
-                P.cone(f"stored_nozzle{s}{t}{i}", (at[0], floor + 0.3, at[1]), 0.3, 0.22, 0.6, "ek_dark", axis="y", segments=10)
-                P.cyl(f"stored{s}{t}{i}", (at[0], floor + 4.4, at[1]), 0.4, 7.6, "ek_green", segments=10, bevel=0.02)
-                P.cone(f"stored_nose{s}{t}{i}", (at[0], floor + 9.05, at[1]), 0.4, 0.06, 1.7, "ek_red", axis="y", segments=10)
-            edge = cut + 0.3
-            for j, y in enumerate((-3.6, 1.2)):
-                shelf = [(s * 4.95, t * abs(wall)), (s * (edge - abs(wall)), t * abs(wall)), (s * 4.95, t * (edge - 4.95))]
-                P.hull(f"shelf{s}{t}{j}", [(tx + x, yy, tz + z) for x, z in shelf for yy in (y - 0.15, y + 0.15)], "ek_dark", 0.02)
-
-
-def launcher_turret(P):
-    """The turntable (its origin its middle): the lift's table it stands on, filling the deck's opening, the disc over it, the yoke's
-    cheeks up to the trunnions, and the loader at its back with its ram, under the tube box's back at level. Low enough for the tube box's
-    back to clear it at every tilt up to straight up (the trunnions LAUNCHER_ELBOW over it)."""
-    e = LAUNCHER_ELBOW
-    P.cyl("table", (0, -0.15, 0), 4.45, 0.5, "ek_steel", segments=32, bevel=0.04)
-    ek.bolts(P, "table_bolt", [(4.38 * math.cos(a), 0.12, 4.38 * math.sin(a)) for a in [math.pi * (k + 0.5) / 6 for k in range(12)]], "y", 0.06, 0.06)
-    P.cyl("disc", (0, 0.325, 0), 4.3, 0.55, "ek_dark", segments=32, bevel=0.08)
-    P.cyl("hub", (0, 0.625, 0), 1.2, 0.15, "ek_steel", segments=16, bevel=0.03)
-    for s in (-1, 1):
-        P.hull(f"cheek{s}", [(s * x, y, z) for x in (3.25, 3.7) for y, z in ((0.55, -1.8), (0.55, 1.8), (e + 0.5, 0.8), (e + 0.5, -0.8))],
-               "ek_green", 0.08)
-        P.cyl(f"boss{s}", (s * 3.6, e, 0), 0.7, 0.6, "ek_steel", axis="x", segments=14, bevel=0.05)
-    P.box("loader", (-1.4, 0.55, -4.4), (1.4, 2.1, -3.3), "ek_steel", 0.08)
-    P.box("loader_lid", (-1.2, 2.1, -4.3), (1.2, 2.3, -3.4), "ek_dark", 0.04)
-    for s in (-1, 1):
-        P.cyl(f"ram{s}", (s * 1.6, 1.8, -3.85), 0.25, 1.0, "ek_dark", axis="z", segments=8, bevel=0.02)
-
-
-def launcher_hatch(P, side, hanging=False):
-    """A leaf of the hatch over the well (side 1 the left one, over +x), its origin on its hinge's axis (LAUNCHER_HINGE from the
-    turntable's middle, along z): an armour plate from the middle of the opening out to its knuckle, a rib along its inner edge and three across.
-    Shut it lies on the deck; opened it turns up, over and down to hang beside the frame's side (hanging: drawn so, for the item)."""
-    hx, _ = LAUNCHER_HINGE
-    half = 0.175
-    h = LAUNCHER_HATCH
-
-    def turned(x, y):
-        return (-side * y, side * x) if hanging else (x, y)
-
-    def plate(name, x0, x1, y0, y1, z0, z1, mat, bevel):
-        (ax, ay), (bx, by) = turned(side * x0, y0), turned(side * x1, y1)
-        P.box(name, (min(ax, bx), min(ay, by), z0), (max(ax, bx), max(ay, by), z1), mat, bevel)
-
-    plate("leaf", -(hx - 0.01), -0.15, -half, half, -h, h, "ek_green", 0.05)
-    P.cyl("knuckle", (0, 0, 0), half, 2 * h, "ek_steel", axis="z", segments=10, bevel=0.03)
-    plate("rib", -5.7, -5.4, half - 0.02, half + 0.1, -h + 0.2, h - 0.2, "ek_dark", 0.03)
-    for i, z in enumerate((-h + 0.4, 0.0, h - 0.4)):
-        plate(f"cross{i}", -5.4, -1.0, half - 0.03, half + 0.08, z - 0.15, z + 0.15, "ek_dark", 0.03)
-
-
-def launcher_tubes(P):
-    """The box of twenty tubes (its origin at its trunnions, 0.3 m from its back): the tubes in four rows of five with their bores dark,
-    three bands round them, a back plate, side plates, the trunnions' stubs and a lifting eye on top."""
-    h = LAUNCHER_BOX_HALF
-    for i, (x, y) in enumerate(LAUNCHER_TUBES):
-        P.cyl(f"tube{i}", (x, y, 3.0), 0.5, 12.0, "ek_green", axis="z", segments=12, bevel=0.03)
-        P.cyl(f"bore{i}", (x, y, LAUNCHER_MOUTH - 0.08), 0.38, 0.06, "ek_hose", axis="z", segments=12, bevel=0.0)
-    for i, z in enumerate((-2.3, 2.8, 8.1)):
-        P.box(f"band{i}", (-3.1, -h, z - 0.3), (3.1, h, z + 0.3), "ek_dark", 0.05)
-    P.box("back", (-3.0, -h + 0.1, -3.15), (3.0, h - 0.1, -2.9), "ek_dark", 0.04)
-    for s in (-1, 1):
-        P.box(f"side{s}", (s * 2.95, -h + 0.25, -2.5), (s * 3.05, h - 0.25, 7.7), "ek_green", 0.02)
-        P.cyl(f"stub{s}", (s * 3.2, 0, 0), 0.45, 0.4, "ek_steel", axis="x", segments=12, bevel=0.03)
-    P.box("eye", (-0.15, h - 0.05, 2.5), (0.15, h + 0.2, 3.1), "ek_steel", 0.03)
+    """A long wooden crate of ten rockets, as long as one, in two bands of steel."""
+    crate(P, 5.8, 2.6, 2.8, "ek_steel")
 
 
 def part(name, build, m, at=(0.0, 0.0, 0.0)):
@@ -403,13 +263,6 @@ def main():
     os.makedirs(OUT_DIR, exist_ok=True)
     m = ek.materials()
     m["ek_wood"] = tiled_material("Wood", "ConcretePlates0097_23_M.dds", 20, "ConcretePlates0097_23_M_n.dds", rough=0.8, tint=(0.8, 0.74, 0.6))
-    # The MWP1's launcher and its rockets keep that walker's paints.
-    walker = m | {
-        "ek_green": tiled_material("LauncherGreen", "Severe_C_01.dds", 10, rough=0.7, tint=(0.46, 0.55, 0.42)),
-        "ek_red": tiled_material("LauncherRed", "redpaintrust.dds", 8, "redpaintrust_n.dds", rough=0.7, tint=(0.7, 0.36, 0.28)),
-        "ek_steel": tiled_material("LauncherSteel", ek.GATE[0], 8, ek.GATE[1], rough=0.5, metal=0.6, tint=(0.7, 0.71, 0.69)),
-        "ek_dark": tiled_material("LauncherDark", ek.GATE[0], 6, ek.GATE[1], rough=0.55, metal=0.5, tint=(0.32, 0.32, 0.32)),
-    }
     used, items = [], []
 
     def export(name, ob, ground=False):
@@ -438,22 +291,13 @@ def main():
     export("ammo_762_can", join("ammo_762_can", part("can", ammo_can_762, m)), ground=True)
     export("ammo_762_crate", join("ammo_762_crate", part("crate", ammo_crate_762, m)), ground=True)
 
-    for name, build in (("mwp1_launcher", launcher_frame), ("launcher_turret", launcher_turret), ("launcher_tubes", launcher_tubes),
-                        ("launcher_hatch_left", lambda P: launcher_hatch(P, 1)), ("launcher_hatch_right", lambda P: launcher_hatch(P, -1))):
-        export(name, join(name, part(name, build, walker)))
-    turntable = LAUNCHER_TURNTABLE
-    trunnions = (turntable[0], turntable[1] + LAUNCHER_ELBOW, turntable[2])
-    hinges = {side: (turntable[0] + side * LAUNCHER_HINGE[0], turntable[1] + LAUNCHER_HINGE[1], turntable[2]) for side in (-1, 1)}
-    export("pod_launcher", join("pod_launcher", part("item_frame", launcher_frame, walker) + part("item_turret", launcher_turret, walker, turntable)
-                                + part("item_tubes", launcher_tubes, walker, trunnions)
-                                + [p for side in (-1, 1) for p in part(f"item_hatch{side}", lambda P, s=side: launcher_hatch(P, s, True), walker, hinges[side])]),
-           ground=True)
-    export("rocket", join("rocket", part("rocket", rocket, walker)))
-    export("ammo_rockets", join("ammo_rockets", part("crate", ammo_rockets, walker)), ground=True)
+    paints = mwp1_form.materials()
+    items.extend(mwp1_launcher.build(paints).items())
+    export("ammo_rockets", join("ammo_rockets", part("crate", ammo_rockets, m)), ground=True)
     write_tiled_materials(os.path.join(OUT_DIR, "madbeep_guns.material"), "MadBeepGuns", used, OUT_DIR)
 
     if PREVIEW:
-        for mat in m.values():
+        for mat in (*m.values(), *paints.values()):
             tint_for_render(mat)
         render_preview(PREVIEW, [item for item in items if item[0] in ("turret_mg", "mg", "ammo_hmg_can", "ammo_hmg_crate", "turret_gatling",
                                                                          "ammo_762_can", "ammo_762_crate", "pod_launcher", "rocket", "ammo_rockets")])

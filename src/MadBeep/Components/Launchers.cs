@@ -68,7 +68,7 @@ static partial class Components
             Parts = [new VehiclePart("madbeep_launcher_tubes.mesh")],
             Muzzle = new Vector3(0, 0, 9.1f),
             // The turntable on the pod's deck, the yoke's trunnions 0.47 m over it: high enough for the tall box's back to clear the
-            // turntable at every tilt up to straight up (art/build_guns.py's LAUNCHER_ELBOW).
+            // turntable at every tilt up to straight up (art/mwp1_launcher.py's LAUNCHER_ELBOW).
             Carriage = new CarriageDefinition
             {
                 Elbow = new Vector3(0, 4.7f, 0), Down = 0, Up = 1, TurnRate = 1,
@@ -98,14 +98,14 @@ static partial class Components
     public const float StowIdle = 15;
 
     /// <summary>
-    /// How far the launcher sinks into the frame's well (art/build_guns.py's LAUNCHER_DEPTH): the tube box standing straight up on the
-    /// turntable reaches 1.375 m over the deck, so sunk its top stands 3.5 cm under the deck and the shut hatch, and the lift's table 2 cm
+    /// How far the launcher sinks into the frame's well (art/mwp1_launcher.py's LAUNCHER_DEPTH): the tube box standing straight up on the
+    /// turntable reaches 1.375 m over the deck, so sunk its top stands 3 cm under the deck and the shut hatch, and the lift's table 2 cm
     /// over the well's floor.
     /// </summary>
     public const float StowDepth = 14.1f;
 
     /// <summary>
-    /// Where a hatch leaf's hinge lies from the turntable (art/build_guns.py's LAUNCHER_HINGE): at the deck's edge on its side, along z. A
+    /// Where a hatch leaf's hinge lies from the turntable (art/mwp1_launcher.py's LAUNCHER_HINGE): at the deck's edge on its side, along z. A
     /// property: <see cref="RocketLauncher"/> is made before the fields declared after it.
     /// </summary>
     static Vector3 HatchHinge => new(6, 0.185f, 0);
@@ -131,19 +131,19 @@ static partial class Components
 
     /// <summary>
     /// The launcher pod's physics box in the pod's own frame (u out from the body, v up, w along it; centre and size): the frame behind the
-    /// joint, from its floor 0.67 m under the joint to the top of the tube box over the deck at rest (the open hatch's leaves hang 0.06 m
+    /// joint, from its floor 0.67 m under the joint to the top of the tube box over the deck at rest (the open hatch's leaves hang 0.08 m
     /// outside it, drawn only).
     /// </summary>
     internal static readonly (Vector3 Centre, Vector3 Size) LauncherBox = (new Vector3(6.25f, 4.55f, 0), new Vector3(12.5f, 22.5f, 11));
 
     /// <summary>
-    /// The MWP1's rocket launcher, for its back only (art/build_guns.py's madbeep_mwp1_launcher.mesh, its origin at the back slot's mount): a
-    /// closed armoured box bolted to the back joint, 1.25 m deep, 1.1 m wide and 1.5 m tall, racks of rockets in its corners round the well under its
-    /// deck, and in the deck's opening the turntable with the tube box and the loader on the lift's table, which takes them down into the
-    /// well under a hatch of two leaves to load. The pilot works it (the driver's station), and it brings room for three crates of rockets
-    /// to the ammo store (8 by 12: thirty rockets, a full reload and half another, beside the twenty in the tubes). Weighed as 850 kg empty:
-    /// the box of twenty tubes 250, the turntable, its yoke and its drive 200, the loader, its lift and its racks 250, the frame and its
-    /// hatch 150 (the ten-tube launcher's 600 with what the bigger box, its taller yoke and the deeper well add).
+    /// The MWP1's rocket launcher, for its back only (art/build_guns.py's madbeep_mwp1_launcher.mesh, its origin at the back slot's mount):
+    /// a closed locker of plates in an angle-iron frame on the back joint, 1.25 m deep, 1.1 m wide and 1.5 m tall, the loader's door in its
+    /// back, the well under its deck, and in the deck's opening the turntable with the tube box and the loader on the lift's table, which
+    /// takes them down into the well under a hatch of two leaves to load. The pilot works it (the driver's station), and it brings room for
+    /// three crates of rockets to the ammo store (8 by 12: thirty rockets, a full reload and half another, beside the twenty in the tubes).
+    /// Weighed as 850 kg empty: the box of twenty tubes 250, the turntable, its yoke and its drive 200, the loader and its lift 250, the
+    /// frame and its hatch 150 (the ten-tube launcher's 600 with what the bigger box, its taller yoke and the deeper well add).
     /// </summary>
     public static readonly ComponentDefinition Mwp1Launcher = new("madbeep-pod-launcher")
     {

@@ -1,6 +1,6 @@
-"""The three armour tiers drawn the same on every vehicle (scrap plates, armour plates, heavy plating), built on blendkit's primitives. Each
-vehicle's script makes its own armour meshes (madbeep_<vehicle>_armour_<tier>.mesh) from these helpers, in its own vehicle space; build_hog.py
-(all three) and build_geep.py (scrap) show how. Import it as a module (import armourkit as ak): its names are common ones (grille, panel).
+"""The three armour tiers as plain plates (scrap plates, armour plates, heavy plating), built on blendkit's primitives. build_armourkits.py draws
+the kits themselves with them, build_dromedary.py (scrap and plates) its own armour meshes in its own vehicle space; the other vehicles' scripts
+make theirs in their own manner. Import it as a module (import armourkit as ak): its names are common ones (grille, panel).
 
     m.update(armourkit.materials())             the tiers' materials (keys below), added to the script's own before any of these is called
     panel(add, m, tier, name, outline, out, gap=GAP, slit=None, brackets=None, seams=None, scale=1)

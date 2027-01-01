@@ -130,7 +130,7 @@ public sealed partial class MadBeepMod : IMod, IModDataPhase
     {
         ["rat"] = new(24, 50), ["goby"] = new(20, 68), ["fly"] = new(83, 121), ["cart"] = new(13, 29), ["cicada"] = new(98, 524),
         ["cod"] = new(28, 136), ["dogfish"] = new(62, 235), ["dromedary"] = new(163, 438), ["dugong"] = new(151, 421),
-        ["firefly"] = new(105, 112), ["foxhound"] = new(8, 24), ["geep"] = new(17, 28), ["hog"] = new(29, 76), ["kayak"] = new(8, 43),
+        ["firefly"] = new(105, 112), ["foxhound"] = new(8, 24), ["geep"] = new(17, 27), ["hog"] = new(29, 76), ["kayak"] = new(8, 43),
         ["mule"] = new(28, 89), ["pelican"] = new(51, 157), ["puma"] = new(22, 50), ["rickshaw"] = new(18, 56), ["mwp1"] = new(41, 55),
         ["cetus"] = new(297, 949),
         ["halo"] = new(27, 51),
@@ -214,7 +214,7 @@ public sealed partial class MadBeepMod : IMod, IModDataPhase
     static readonly Dictionary<string, float> Heights = new()
     {
         ["rat"] = 450, ["goby"] = 480, ["fly"] = 480, ["cart"] = 480, ["cicada"] = 480, ["cod"] = 480, ["dogfish"] = 480, ["dromedary"] = 480,
-        ["dugong"] = 440, ["firefly"] = 480, ["foxhound"] = 480, ["geep"] = 355, ["hog"] = 480, ["kayak"] = 480, ["mule"] = 480,
+        ["dugong"] = 440, ["firefly"] = 480, ["foxhound"] = 480, ["geep"] = 342, ["hog"] = 480, ["kayak"] = 480, ["mule"] = 480,
         ["pelican"] = 480, ["puma"] = 480, ["rickshaw"] = 480, ["mwp1"] = 345, ["cetus"] = 430,
         ["halo"] = 405,
         ["knot"] = 415,
