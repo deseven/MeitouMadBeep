@@ -10,26 +10,25 @@ public sealed partial class MadBeepMod
     /// boiler); four wheels of 0.5 m radius on axles 5.1 m apart (long: steady, and wide in its turns), the rear ones twins and driven (or all
     /// four), the front ones steering. A flat deck over the front axle, for the crew's gear or a gun; a cab of sheet and angle iron for three,
     /// open above the elbows, with a 5 by 5 inventory; right behind it, on a platform across the frame, the upright boiler between its feed water
-    /// and its firewood; from there back the bare frame that takes a body, the steam engine between its rails (art/build_loris.py makes its
-    /// meshes, art/loris_bow.py what stands on the deck, art/loris_fittings.py its bodies and armour). Until the mod has steam engines a motor
-    /// of today drives it, out of sight, and smokes through the boiler's chimney. It runs over the characters it hits (past the impacts' heavy
-    /// mass). A 3520 kg chassis that needs an engine, springs and tyres (<see cref="LorisSlots"/>: its stock V6 diesel, stock suspension and
-    /// medium all-terrain tires make it 4.7 t, 110 kW, 85 km/h).
+    /// and its carbon; from there back the bare frame that takes a body, the steam engine between its rails (<see cref="SteamEngine"/>;
+    /// art/build_loris.py makes its meshes, art/loris_bow.py what stands on the deck, art/loris_fittings.py its bodies and armour). It runs over the
+    /// characters it hits (past the impacts' heavy mass). A 4380 kg chassis with its boiler and its engine of 110 kW in it, which go 45 km/h and no
+    /// faster, with a full bed as with an empty one; it needs springs and tyres (<see cref="LorisSlots"/>: with the stock suspension, medium
+    /// all-terrain tires and its stores full it weighs 5.7 t).
     /// </summary>
-    static VehicleDefinition Loris(string id, string name) => new(id)
+    static VehicleDefinition Loris(string id, string name) => Steamed(new(id)
     {
         Name = name,
         Size = new Vector3(24, 10, 78),
-        Mass = 3520,
+        Mass = 4380,
         // Its crew and some gear; a full bed sits it lower.
         DesignLoad = 600,
         Health = 2700,
         // The frame and the firebox low; between where it lies bare, the boiler and the cab ahead, and with a body on, since what a vehicle carries
         // doesn't move it: any further ahead, the driven rear wheels of the long frame have too little on them to start uphill at full lock.
         CentreOfMass = new Vector3(0, -1, 2.5f),
-        Power = VehiclePower.Engine(0),
         MaxSteer = 0.5f,
-        // A boxy medium truck's air drag (about 5.8 m²): flat out it runs to its gearbox's redline, 85 km/h on the V6 diesel.
+        // A boxy medium truck's air drag (about 5.8 m²).
         Drag = 0.35f,
         Resistance = 0.35f,
         Impacts = Impacts,
@@ -53,23 +52,23 @@ public sealed partial class MadBeepMod
         Lights = HeadLights(10.75f, 4.6f, 40.2f),
         // A truck's air horn: two low, brassy notes a major third apart, heard far.
         Horn = new HornDefinition { Pitch = 180, Interval = 1.26f, Harmonics = 14, VolumeDb = 4, Reach = 2500 },
-        // The boiler's chimney, under its cap (art/build_loris.py): every engine's smoke leaves through it.
-        Exhausts = [new ExhaustPipe(new Vector3(0, 24.7f, 7.2f), new Vector3(0, 1, -0.3f))],
+        // Under its cap (art/build_loris.py).
+        Exhausts = Chimney(new Vector3(0, 24.7f, 7.2f), new Vector3(0, 1, -0.3f)),
         // The boiler.
         WreckFire = new Vector3(0, 11, 7.2f),
         WreckFireSize = 18,
         Slots = LorisSlots(),
-    };
+    }, kw: 110, kmh: 45, dynamo: 18, heat: 218, size: 2, reach: 2000, louder: 2);
 
     /// <summary>
-    /// The Loris's slots: its engine (the medium bay, any of them out of sight), its gearbox, a fuel tank on either side of the platform, its
-    /// suspension (the off-road one on its lifted axles, the body 15 cm higher) and its tyres (twins behind); engine, suspension and tyres all
-    /// needed; a place for an AWD kit (without one only the rear wheels are driven); the frame behind the boiler for a body, each with a floor of
-    /// its own: a cargo deck, benches (eight riders back to back, looking out over the sides, in the open), a gun platform (one gun on the roof of
-    /// an ammunition store, from where it shoots over the boiler, the other low at the tail, facing back, each gunner on a stool before theirs, in
-    /// the open) or a fuel tank (it carries fuel for others, who refuel from it), all heavy (the tank once full): the springs are set for the
-    /// chassis with a body on; armour up to plates, which close the crew in; and the deck before the cab for a gun that turns full circle, its
-    /// gunner beside it in a well between the rails (behind a breastwork once the plates are on), low enough for the driver to see over them.
+    /// The Loris's slots: its water tank and its carbon bunker (the heavy size) on either side of the boiler, its suspension (the off-road one on
+    /// its lifted axles, the body 15 cm higher) and its tyres (twins behind), both needed; a place for an AWD kit (without one only the rear
+    /// wheels are driven); the frame behind the boiler for a body, each with a floor of its own: a cargo deck, benches (eight riders back to back,
+    /// looking out over the sides, in the open), a gun platform (one gun on the roof of an ammunition store, from where it shoots over the boiler,
+    /// the other low at the tail, facing back, each gunner on a stool before theirs, in the open) or a fuel tank (it carries fuel for others, who
+    /// refuel from it), all heavy (the tank once full): the springs are set for the chassis with a body on; armour up to plates, which close the
+    /// crew in; and the deck before the cab for a gun that turns full circle, its gunner beside it in a well between the rails (behind a breastwork
+    /// once the plates are on), low enough for the driver to see over them.
     /// </summary>
     static SlotDefinition[] LorisSlots()
     {
@@ -80,17 +79,15 @@ public sealed partial class MadBeepMod
         string[] rowNames = ["Row 1 right", "Row 1 left", "Row 2 right", "Row 2 left", "Row 3 right", "Row 3 left", "Row 4 right", "Row 4 left"];
         return
         [
-            Components.EngineBay("engine", "Engine", EngineTier.Medium) with
+            // The box for the feed water right of the boiler, the carbon left of it, on the side of the fire's door.
+            Components.WaterBay("water", "Water tank", EngineTier.Heavy) with
             {
-                Required = true, Stock = Components.V6Diesel,
-                // The steam engine is all that shows, whatever is fitted.
-                Mount = new Vector3(0, 0.5f, -6), Draws = false, Point = OnTop("loris", 0, -6), Box = Beside("loris", -1, -6),
-                Fit = (d, _) => Voiced(d, 2, 2000),
+                Mount = new Vector3(-8.9f, 7.3f, 7.5f), Point = OnTop("loris", -8.9f, 7.5f), Box = Beside("loris", -1, 5.83f),
             },
-            Components.GearboxBay(EngineTier.Medium, Components.StockGearbox(EngineTier.Medium)) with { Point = OnTop("loris", 0, 17), Box = Beside("loris", 1, 15.87f) },
-            // The box for the feed water beside the boiler, and the tank under the firewood.
-            .. Tanked(EngineTier.Medium, ("Right tank", new Vector3(-8.9f, 7.3f, 7.5f), OnTop("loris", -8.9f, 7.5f), Beside("loris", -1, 5.83f)),
-                ("Left tank", new Vector3(8.9f, -1.3f, 5), OnTop("loris", 8.9f, 5), Beside("loris", 1, 4.37f))),
+            Components.CarbonBay("carbon", "Carbon bunker", EngineTier.Heavy) with
+            {
+                Mount = new Vector3(8.9f, 7, 3.7f), Point = OnTop("loris", 8.9f, 3.7f), Box = Beside("loris", 1, 4.37f),
+            },
             Sprung(new SlotDefinition("suspension") { Point = OnTop("loris", -6.8f, 26.5f), Box = Beside("loris", -1, 28.83f) },
                 [new(Components.StockSprings, 200), new(Components.OffRoadSprings, 280, 1.5f, 1.3f)], LorisRest,
                 kit => [new(kit.Id == Components.StockSprings.Id ? "madbeep_loris_axles.mesh" : "madbeep_loris_axles_lifted.mesh")]),
@@ -198,45 +195,33 @@ public sealed partial class MadBeepMod
     }
 
     /// <summary>
-    /// The Loris's templates: a V8 diesel for the upgraded fit, the V10 diesel fully tuned for the top one; and a body each with what carries
-    /// it: the cargo bed and the benches on the V10 diesel with a twin turbo (the benches with armor plates), the gun platform with a mkII and a
-    /// double-barrel harpoon and one more mkII at the bow on the V10 diesel with a generator for them, with armor plates and off-road tires, and
-    /// the fuel tank on the V8 diesel set up to save fuel.
+    /// The Loris's templates: larger stores, the lifted axles, all wheels driven and scrap on it for the upgraded fit; the largest stores, off-road tires and
+    /// armor plates for the top one (its engine is what it is); and a body each: the cargo bed and the benches with the largest stores (the benches with armor
+    /// plates), the fuel tank as the upgraded fit, and the gun platform with a mkII and a double-barrel harpoon and one more mkII at the bow on the top fit.
     /// </summary>
     static VehicleTemplate[] LorisTemplates(VehicleDefinition loris) =>
     [
         Template(loris, Upgraded, LorisUpgraded(loris)),
         Template(loris, Max, LorisMax(loris)),
-        Template(loris, "cargo", [.. LorisUpgraded(loris), .. LorisHauler(loris), ("body", Components.LorisBed)]),
-        Template(loris, "transport", [.. LorisUpgraded(loris), .. LorisHauler(loris), ("armour", Components.ArmourPlates), ("body", Components.LorisBenches)]),
+        Template(loris, "cargo", [.. LorisUpgraded(loris), .. Tanks(loris, true), ("body", Components.LorisBed)]),
+        Template(loris, "transport", [.. LorisUpgraded(loris), .. Tanks(loris, true), ("armour", Components.ArmourPlates), ("body", Components.LorisBenches)]),
         Template(loris, "attack",
         [
-            .. LorisMax(loris), .. Engine("engine", Components.V10Diesel, EngineUpgrades.MediumTwinTurbo, EngineUpgrades.MediumIntercooler, EngineUpgrades.MediumGenerator),
-            ("body", Components.LorisGuns), .. Armed("body", Components.HarpoonTurretMk2, Components.DoubleHarpoonTurret),
+            .. LorisMax(loris), ("body", Components.LorisGuns), .. Armed("body", Components.HarpoonTurretMk2, Components.DoubleHarpoonTurret),
             ("front", Components.LorisFrontGun), .. Armed("front", Components.HarpoonTurretMk2),
         ]) with { Cargo = Heavies(10) },
-        Template(loris, "tanker",
-        [
-            .. LorisUpgraded(loris), .. Engine("engine", Components.V8Diesel, EngineUpgrades.MediumInjection, EngineUpgrades.MediumFuelInjection),
-            ("body", Components.LorisTanker),
-        ]),
+        Template(loris, "tanker", [.. LorisUpgraded(loris), ("body", Components.LorisTanker)]),
     ];
 
     static IEnumerable<(string, ComponentDefinition?)> LorisUpgraded(VehicleDefinition loris) =>
     [
-        .. Engine("engine", Components.V8Diesel, LightTune(EngineTier.Medium)), .. Tanks(loris, false), ("suspension", Components.OffRoadSprings),
-        ("tyres", Components.MediumAllTerrainTyres), ("drive", Components.TransferCase), ("armour", Components.ScrapPlates),
+        .. Tanks(loris, false), ("suspension", Components.OffRoadSprings), ("tyres", Components.MediumAllTerrainTyres), ("drive", Components.TransferCase),
+        ("armour", Components.ScrapPlates),
     ];
-
-    /// <summary>
-    /// What a loaded body wants: the V10 diesel with a twin turbo, and the long-range tanks.
-    /// </summary>
-    static IEnumerable<(string, ComponentDefinition?)> LorisHauler(VehicleDefinition loris) =>
-        [.. Engine("engine", Components.V10Diesel, EngineUpgrades.MediumTwinTurbo, EngineUpgrades.MediumInjection), .. Tanks(loris, true)];
 
     static IEnumerable<(string, ComponentDefinition?)> LorisMax(VehicleDefinition loris) =>
     [
-        .. Engine("engine", Components.V10Diesel, FullTune(EngineTier.Medium)), .. Tanks(loris, true), ("suspension", Components.OffRoadSprings),
-        ("tyres", Components.MediumOffRoadTyres), ("drive", Components.TransferCase), ("armour", Components.ArmourPlates),
+        .. Tanks(loris, true), ("suspension", Components.OffRoadSprings), ("tyres", Components.MediumOffRoadTyres), ("drive", Components.TransferCase),
+        ("armour", Components.ArmourPlates),
     ];
 }

@@ -119,6 +119,40 @@ material MadBeepFireflyRingsLens
     }
 }
 
+material MadBeepFireflyRingsLabel
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Scratch_C_82.dds
+            }
+        }
+    }
+}
+
+material MadBeepFireflyRingsCable
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_rope_g08.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_rope_g08_n.png
+            }
+        }
+    }
+}
+
 material MadBeepFireflyRingsOchre
 {
     technique

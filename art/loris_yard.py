@@ -1,5 +1,5 @@
 """What the Loris is made with (build_loris.py, loris_bow.py, loris_fittings.py): the Hog's thick bevelled plates and the Rat's bar irons and boards,
-with what a truck of sheet and angle iron needs besides them (plates by their corners, sheet bent along a line, the shells of drums, rows of rivets);
+with what a truck of sheet and angle iron needs besides them (plates by their corners, sheet bent along a line, the shells of drums, rows of rivets, coal);
 its materials; the years on it; and write, which makes a mesh of parts.
 
     parts = []
@@ -127,6 +127,44 @@ class Shop(hog_plates.Yard):
         """n rivet heads in a row from a to b."""
         return self.rivets(name, [(p, normal) for p in row(a, b, n)], mat, radius, height)
 
+    def coal(self, name, xs, zs, high, mat, lumps=40, cell=0.47):
+        """Coal heaped over the rectangle xs by zs, high(x, z) its height: its surface in facets about a cell wide, each with an edge to what lies beside it, and
+        on that lumps, their feet buried."""
+        bm, tones, u = bmesh.new(), [], self.rng.uniform
+        nx, nz = (round((s[1] - s[0]) / cell) for s in (xs, zs))
+
+        def spot(p, q, aside=0.0):
+            x, z = xs[0] + (xs[1] - xs[0]) * p + u(-aside, aside), zs[0] + (zs[1] - zs[0]) * q + u(-aside, aside)
+            return V((x, high(x, z) + u(-0.6, 0.6) * aside, z))
+
+        def face(corners, tone):
+            bm.faces.new(corners)
+            tones.append(tone)
+        at = [[bm.verts.new(B(spot(i / nx, k / nz, 0.16 if 0 < i < nx and 0 < k < nz else 0.0))) for k in range(nz + 1)] for i in range(nx + 1)]
+        for i in range(nx):
+            for k in range(nz):
+                a, b, c, d = at[i][k], at[i][k + 1], at[i + 1][k + 1], at[i + 1][k]
+                for three in ((a, b, c), (a, c, d)) if u(0, 1) < 0.5 else ((a, b, d), (b, c, d)):
+                    face(three, (u(0, 1), u(0, 1), u(0.45, 1.15)))
+        for e in bm.edges:
+            e.smooth = False
+        for i in range(lumps):
+            c, r, w = spot(0.06 + 0.88 * (i + u(0.2, 0.8)) / lumps, 0.06 + 0.88 * ((i * 0.38 + u(0, 0.15)) % 1)), u(0.2, 0.44), V((u(-0.5, 0.5), 1, u(-0.5, 0.5))).normalized()
+            ex, turn, own = w.orthogonal().normalized(), u(0, 6), (u(0, 1), u(0, 1), u(0.8, 1.75))
+            ey = w.cross(ex)
+            rings = [[bm.verts.new(B(c + (w * t + (ex * math.cos(turn + math.tau * k / 5) + ey * math.sin(turn + math.tau * k / 5)) * g * u(0.75, 1.2)) * r)) for k in range(5)]
+                     for t, g in ((-0.35, 0.95), (0.28, 0.95), (0.62, 0.5))]
+            for low, top in zip(rings, rings[1:]):
+                for k in range(5):
+                    face((low[k], low[(k + 1) % 5], top[(k + 1) % 5], top[k]), own)
+            face(rings[2], (*own[:2], own[2] * 1.25))
+        ob = mesh_object(name, bm, mat)
+        s, d = ob.data.attributes.new("uv_shift", "FLOAT2", "FACE"), ob.data.attributes.new("shade_delta", "FLOAT", "FACE")
+        for i, (p, q, tone) in enumerate(tones):
+            s.data[i].vector, d.data[i].value = (p, q), tone - 1
+        self.add(ob)
+        return ob
+
 
 # --- materials ------------------------------------------------------------------------------------------------------------------------------
 
@@ -150,7 +188,6 @@ def materials():
         "tank": mat("Tin", plain, 19, (0.52, 0.49, 0.46)),
         "tread": mat("Tread", ("Diamondplate2.dds", None), 6, (0.62, 0.53, 0.45), 0.9, 0.2),
         "board": mat("Boards", timber, 14, (0.78, 0.69, 0.58), 0.95, 0.0),
-        "bark": mat("Bark", timber, 8, (0.50, 0.42, 0.345), 0.95, 0.0),
         "billet": mat("Billets", timber, 11, (0.92, 0.79, 0.62), 0.95, 0.0),
         "hide": mat("Cushion", ("Leatheresque_DIF.dds", "Leatheresque_NML.dds"), 12, (0.56, 0.49, 0.50), 0.95, 0.0),
         "lagging": mat("Lagging", ("Tiling_Cloth_diffuse.dds", "Tiling_Cloth_normal.dds"), 5, (0.47, 0.455, 0.45), 0.95, 0.0),
@@ -160,6 +197,8 @@ def materials():
         "hose": mat("Hose", ("Leatheresque_DIF.dds", "Leatheresque_NML.dds"), 6, (0.36, 0.34, 0.37), 0.95, 0.0),
         "pit": tiled_material("Pit", "wall02.dds", 11, None, rough=1.0, tint=(0.30, 0.28, 0.27)),
         "glass": tiled_material("Lens", "Scratch_C_82.dds", 12, None, rough=0.3, tint=(0.66, 0.61, 0.52)),
+        "gauge": tiled_material("Gauge", "Scratch_C_82.dds", 12, None, rough=0.3, tint=(0.43, 0.475, 0.485)),
+        "coal": tiled_material("Coal", "steel.png", 5, own=True, rough=0.9, tint=(0.185, 0.185, 0.197)),
         "tyre": tiled_material("Tyre", "rubber.png", 5, own=True, rough=0.95, tint=(0.60, 0.59, 0.58)),
     }
 

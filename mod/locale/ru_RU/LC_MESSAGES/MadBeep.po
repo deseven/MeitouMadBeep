@@ -1940,3 +1940,219 @@ msgstr "Гусеницы"
 
 msgid "Well"
 msgstr "Уэлл"
+
+msgid "Light motor mkI"
+msgstr "Лёгкий электромотор mkI"
+
+msgid "Light motor mkII"
+msgstr "Лёгкий электромотор mkII"
+
+msgid "Light motor mkIII"
+msgstr "Лёгкий электромотор mkIII"
+
+msgid "Medium motor mkI"
+msgstr "Средний электромотор mkI"
+
+msgid "Medium motor mkII"
+msgstr "Средний электромотор mkII"
+
+msgid "Medium motor mkIII"
+msgstr "Средний электромотор mkIII"
+
+msgid "Heavy motor mkI"
+msgstr "Тяжёлый электромотор mkI"
+
+msgid "Heavy motor mkII"
+msgstr "Тяжёлый электромотор mkII"
+
+msgid "Heavy motor mkIII"
+msgstr "Тяжёлый электромотор mkIII"
+
+msgid "Light battery"
+msgstr "Лёгкая батарея"
+
+msgid "Dense light battery"
+msgstr "Лёгкая батарея повышенной ёмкости"
+
+msgid "Fast-charging light battery"
+msgstr "Лёгкая батарея быстрой зарядки"
+
+msgid "Medium battery"
+msgstr "Средняя батарея"
+
+msgid "Dense medium battery"
+msgstr "Средняя батарея повышенной ёмкости"
+
+msgid "Fast-charging medium battery"
+msgstr "Средняя батарея быстрой зарядки"
+
+msgid "Heavy battery"
+msgstr "Тяжёлая батарея"
+
+msgid "Dense heavy battery"
+msgstr "Тяжёлая батарея повышенной ёмкости"
+
+msgid "Fast-charging heavy battery"
+msgstr "Тяжёлая батарея быстрой зарядки"
+
+msgid "Light water tank"
+msgstr "Водяной бак (лёгкий)"
+
+msgid "Enlarged light water tank"
+msgstr "Увеличенный водяной бак (лёгкий)"
+
+msgid "Long-range light water tank"
+msgstr "Водяной бак дальнего хода (лёгкий)"
+
+msgid "Medium water tank"
+msgstr "Водяной бак (средний)"
+
+msgid "Enlarged medium water tank"
+msgstr "Увеличенный водяной бак (средний)"
+
+msgid "Long-range medium water tank"
+msgstr "Водяной бак дальнего хода (средний)"
+
+msgid "Heavy water tank"
+msgstr "Водяной бак (тяжёлый)"
+
+msgid "Enlarged heavy water tank"
+msgstr "Увеличенный водяной бак (тяжёлый)"
+
+msgid "Long-range heavy water tank"
+msgstr "Водяной бак дальнего хода (тяжёлый)"
+
+msgid "Light carbon bunker"
+msgstr "Угольный бункер (лёгкий)"
+
+msgid "Enlarged light carbon bunker"
+msgstr "Увеличенный угольный бункер (лёгкий)"
+
+msgid "Long-range light carbon bunker"
+msgstr "Угольный бункер дальнего хода (лёгкий)"
+
+msgid "Medium carbon bunker"
+msgstr "Угольный бункер (средний)"
+
+msgid "Enlarged medium carbon bunker"
+msgstr "Увеличенный угольный бункер (средний)"
+
+msgid "Long-range medium carbon bunker"
+msgstr "Угольный бункер дальнего хода (средний)"
+
+msgid "Heavy carbon bunker"
+msgstr "Угольный бункер (тяжёлый)"
+
+msgid "Enlarged heavy carbon bunker"
+msgstr "Увеличенный угольный бункер (тяжёлый)"
+
+msgid "Long-range heavy carbon bunker"
+msgstr "Угольный бункер дальнего хода (тяжёлый)"
+
+msgid "An old open motor, its windings bare to the dust: the weakest of its size, but light and cheap."
+msgstr "Старый открытый мотор, обмотки которого ничем не прикрыты от пыли: самый слабый в своём размере, зато лёгкий и дешёвый."
+
+msgid "A closed motor with cooling fins: clearly stronger than the mkI, for a little more weight."
+msgstr "Закрытый мотор с рёбрами охлаждения: заметно мощнее mkI, а весит лишь немногим больше."
+
+msgid "Cooled by a blower of its own: the strongest of its size, and the quickest to empty a battery."
+msgstr "Охлаждается собственным вентилятором: самый мощный в своём размере, но и батарею разряжает быстрее всех."
+
+msgid "Old cells in steel cases, cheap and plain. With enough power at hand they charge in eight hours."
+msgstr "Старые элементы в стальных ящиках, простые и дешёвые. Когда тока хватает, заряжаются за восемь часов."
+
+msgid "Better cells, packed tightly: half as much charge again, but it takes half as long again to fill."
+msgstr "Элементы получше, уложены плотно: заряда в полтора раза больше, но и заряжать в полтора раза дольше."
+
+msgid "Plates that take a charge three times as fast, where the place has the power. A little heavier."
+msgstr "Пластины, которые заряжаются втрое быстрее, если на месте хватает тока. Чуть тяжелее."
+
+msgid "A plain riveted tank for a boiler's water: the smallest, and the lightest."
+msgstr "Простой клёпаный бак для котловой воды: самый маленький и самый лёгкий."
+
+msgid "A strapped barrel for a boiler's water: a third more than the plain tank, for some more weight."
+msgstr "Бочка на стяжках для котловой воды: на треть больше простого бака ценой некоторого веса."
+
+msgid "A wide saddle tank for a boiler: the most water, and the most weight to haul."
+msgstr "Широкий седельный бак для котла: больше всего воды и больше всего веса."
+
+msgid "A plain hopper for a boiler's carbon: the smallest, and the lightest."
+msgstr "Простая воронка для котельного угля: самая маленькая и самая лёгкая."
+
+msgid "A big wooden box for a boiler's carbon: a third more than the hopper, for some more weight."
+msgstr "Большой деревянный ящик для котельного угля: на треть больше воронки ценой некоторого веса."
+
+msgid "Two bins of carbon side by side for a boiler: for the longest trips, and the most weight to haul."
+msgstr "Два ящика угля бок о бок для котла: для самых дальних поездок, но и больше всего веса."
+
+msgid "Motors: light"
+msgstr "Электромоторы: лёгкие"
+
+msgid "Motors: medium"
+msgstr "Электромоторы: средние"
+
+msgid "Motors: heavy"
+msgstr "Электромоторы: тяжёлые"
+
+msgid "Batteries: light"
+msgstr "Батареи: лёгкие"
+
+msgid "Batteries: medium"
+msgstr "Батареи: средние"
+
+msgid "Batteries: heavy"
+msgstr "Батареи: тяжёлые"
+
+msgid "Water tanks: light"
+msgstr "Водяные баки: лёгкие"
+
+msgid "Water tanks: medium"
+msgstr "Водяные баки: средние"
+
+msgid "Water tanks: heavy"
+msgstr "Водяные баки: тяжёлые"
+
+msgid "Carbon bunkers: light"
+msgstr "Угольные бункеры: лёгкие"
+
+msgid "Carbon bunkers: medium"
+msgstr "Угольные бункеры: средние"
+
+msgid "Carbon bunkers: heavy"
+msgstr "Угольные бункеры: тяжёлые"
+
+msgid "Water tank"
+msgstr "Водяной бак"
+
+msgid "Rear tank"
+msgstr "Задний бак"
+
+msgid "Carbon bunker"
+msgstr "Угольный бункер"
+
+msgid "Rear bunker"
+msgstr "Задний бункер"
+
+msgid "Rear motor"
+msgstr "Задний мотор"
+
+msgid "Front motor"
+msgstr "Передний мотор"
+
+msgid "Left motor"
+msgstr "Левый мотор"
+
+msgid "Right motor"
+msgstr "Правый мотор"
+
+msgid "Front battery"
+msgstr "Передняя батарея"
+
+msgid "Middle battery"
+msgstr "Центральная батарея"
+
+msgid "Left battery"
+msgstr "Левая батарея"
+
+msgid "Right battery"
+msgstr "Правая батарея"

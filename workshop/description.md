@@ -9,21 +9,21 @@
 ### Ground
 - **Rat**: a light buggy with a bay for two more seats, a trunk or a turret
 - **Halo**: a buggy cut out of an ancient pod, a little tougher
-- **Knot**: the oil drillers' buggy with a steam boiler behind its seats, and fuel for over 1,000 kilometers
-- **Blade**: two riders on an ancient casting, quick and easily broken
+- **Knot**: the oil drillers' steam buggy, slow and strong
+- **Blade**: two riders on an ancient casting, electric, quick and easily broken
 - **Puma**: the plain carrier, with a closed cab and a bed for seats, cargo or a turret
-- **Deadhead**: a heavier, tougher carrier with an ancient machine's head for a cab
-- **Keg**: the oil drillers' open carrier with an upright steam boiler behind its seats, on a frame that takes more than the Puma's
+- **Deadhead**: a heavier, tougher electric carrier with an ancient machine's head for a cab
+- **Keg**: the oil drillers' open steam carrier, slow and strong, on a frame that takes more than the Puma's
 - **Bard**: a carrier made to be armored like a war beast
 - **Biter**: a town gate on wheels, with the biggest engines and two turrets
 - **Mule**: a medium truck: a hauler, a troop carrier, a gun truck or a fuel truck
 - **Brick**: a heavier, sturdier truck with a gatehouse for a cab
-- **Loris**: a long truck with a steam boiler behind its cab, a fuel truck too, with room for a turret ahead of the driver
-- **Ox**: a short truck that turns in little space
+- **Loris**: a long steam truck, a fuel truck too, with room for a turret ahead of the driver
+- **Ox**: a short electric truck that turns in little space
 - **Hog**: an armored assault half-track, or a fully tracked one that turns on the spot
 - **Pangolin**: an assault carrier on four big wheels, under scales of beaten plate
 - **Bear**: a barge's tub on full tracks, slow and very tough
-- **Furnace**: a six-wheeled road engine with a boiler for a body
+- **Furnace**: a six-wheeled steam engine for the road
 - **Foxhound**: a motorcycle, with or without a sidecar
 - **Bones**: the lightest motorcycle, on a beast's skeleton
 - **Scabbard**: a heavy motorcycle that takes a sidecar on either side, or on both
@@ -50,9 +50,9 @@
 
 ### Air
 - **Fly**: a one-seat scout helicopter, small and nimble
-- **Well**: a wellhead that flies, slower, sturdier and with much more range
+- **Well**: a wellhead that flies on steam, sturdier but slower to climb and turn; two minutes from cold into the air
 - **Kite**: a helicopter of poles, cloth and rope, slow and very fragile
-- **Firefly**: a transport helicopter for five, with door guns and cargo for those who fit a stronger engine
+- **Firefly**: an electric transport helicopter for five, with door guns and cargo for those who fit stronger motors
 - **Skull**: a lighter, faster transport riveted from scrap sheets
 - **Derrick**: a transport built into a drilling mast
 - **Shrimp**: the armored transport, heavier and slower
@@ -60,18 +60,20 @@
 - **Cicada**: an airship with an open deck and four places for turrets
 
 ## Parts
-Most of the vehicles are built from parts that are in-game items: engines and their upgrades, gearboxes, fuel tanks, tires and tracks, suspensions, armor, propellers, rotors, seats, cargo bodies and turrets. Drag them in and out in the vehicle's window (Vehicle info in its menu); a part's tooltip has its figures and lists the vehicles it fits. The common ones are shared.
+Most of the vehicles are built from parts that are in-game items: engines and their upgrades, electric motors, gearboxes, tanks and batteries, tires and tracks, suspensions, armor, propellers, rotors, seats, cargo bodies and turrets. Drag them in and out in the vehicle's window (Vehicle info in its menu); a part's tooltip has its figures and lists the vehicles it fits. The common ones are shared.
 
 What you build has to work: an engine too weak for the weight doesn't move it, and a helicopter lifts only what its power allows.
 
-## Fuel, electricity and weapons
+## Fuel, steam, batteries and weapons
 - **Fuel**: engines burn the game's own Fuel item, 1 liter each. Choose Refuel in the vehicle's menu (with Shift held it becomes a job), and characters fill it up from what they carry, the vehicle's storage or another vehicle nearby.
-- **Electricity**: a running engine powers whatever requires the electricity. What it can't supply is switched off; generator upgrades or beefier engines make more.
+- **Steam**: five vehicles run on water and carbon. Water is drawn from lakes and rivers for free, and carbon is sold where fuel is. A cold boiler takes 2 to 6 minutes to heat up; the vehicle sets off by itself when it is ready.
+- **Batteries**: four vehicles are electric. Plug them in where there is a generator: in a town, in an outpost or on the deck of another vehicle. A charge takes many hours of the game's clock.
+- **Electricity**: a running engine or the batteries power whatever requires the electricity. What an engine can't supply is switched off; generator upgrades or beefier engines make more.
 - **Weapons**: turret mounts take the game's mounted crossbows and harpoon turrets, a heavy machine gun or a Gatling gun. Gunners fire the ammunition they carry, then what is in the vehicle's ammo store: bolts for the game's turrets, cans and crates of rounds for the guns.
 
 ## Window and HUD
-- **The vehicle's window** (Vehicle info in its menu) is where everything is controlled: condition, weapons and their switches, inventories, fuel tanks, what limits the speed, electricity and parts.
-- **The HUD** (in the Meitou interface) shows the health, fuel and ammunition of the vehicles you drive, with a toolbar for speed limit, flying height, combat AI, anchors, ramps and lights. Move, change or hide both in HUD Edit Mode.
+- **The vehicle's window** (Vehicle info in its menu) is where everything is controlled: condition, weapons and their switches, inventories, tanks, boiler or batteries, what limits the speed, electricity and parts.
+- **The HUD** (in the Meitou interface) shows the health, supplies and ammunition of the vehicles you drive, with a toolbar for speed limit, flying height, combat AI, anchors, ramps, lights, steam and charging. Move, change or hide both in HUD Edit Mode.
 
 ## Getting one
 Vehicles are not part of the world yet, so they have to be spawned:

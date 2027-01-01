@@ -7,22 +7,21 @@ public sealed partial class MadBeepMod
 {
     /// <summary>
     /// The Knot: the drillers' small car, 4.6 m long (its physics box 20 by 6 by 46, the boiler and the two hoops it lies between boxes of their own): a
-    /// light open buggy welded of old pipe that gets farther on a tankful than any other. Two seats side by side before the front hoop (the driver's on its
-    /// -x side), at their backs two flat tanks, the oil's (a size larger than other small cars have) and the water's; behind them the boiler lies across the
-    /// car, wider than its frame, over its firebox on the right and an open steam engine in the middle (<see cref="SteamEngine"/>), the only one to be seen
-    /// whatever the engine slot holds; and over the rear axle a small bay for one of its kits; a 5 by 5 inventory of its own (art/build_knot.py makes its
-    /// meshes). Four wheels 3.4 m apart (a front pair of 0.36 m radius, a wider rear one of 0.43 m), the rear ones driven (an AWD kit drives all), the
-    /// front ones steering; it hits the characters it runs into. A 785 kg chassis that needs an engine, a suspension and tyres (<see cref="KnotSlots"/>: its
-    /// stock Thumper single, springs and all-terrain tyres make it 1150 kg, 15 kW, 62 km/h); without tyres or suspension it lies on its frame.
+    /// light open buggy welded of old pipe that goes by steam. Two seats side by side before the front hoop (the driver's on its -x side), at the driver's
+    /// back a flat tank for the boiler's water, at the passenger's an open bunker for its carbon; behind them the boiler lies across the car, wider than its
+    /// frame, over its firebox on the right and an open steam engine in the middle (<see cref="SteamEngine"/>); and over the rear axle a small bay for one of
+    /// its kits; a 5 by 5 inventory of its own (art/build_knot.py makes its meshes). Four wheels 3.4 m apart (a front pair of 0.36 m radius, a wider rear one
+    /// of 0.43 m), the rear ones driven (an AWD kit drives all), the front ones steering; it hits the characters it runs into. A 1000 kg chassis with its boiler
+    /// and its engine of 20 kW in it, which go no faster than 50 km/h and pull it up whatever it has the grip for; it needs a suspension and tyres
+    /// (<see cref="KnotSlots"/>: with the stock ones and its stores full it weighs 1295 kg), and without either it lies on its frame.
     /// </summary>
-    static VehicleDefinition Knot(string id, string name) => Frame(id, name, VehiclePower.Engine(0)) with
+    static VehicleDefinition Knot(string id, string name) => Steamed(Frame(id, name, VehiclePower.Engine(0)) with
     {
         Size = new Vector3(20, 6, 46),
-        Mass = 785,
+        Mass = 1000,
         Health = 650,
         DesignLoad = OneRider,
-        // The air drag of an open car with a boiler across the wind; with its Resistance what holds it back: flat out 62 km/h on dirt with the Thumper
-        // single.
+        // The air drag of an open car with a boiler across the wind; what it rolls on holds it back more.
         Drag = 0.1f,
         Resistance = 0.04808f,
         // The engine on its bearers, its shaft in line with the chain's case (art/build_knot.py's SHAFT and SIZE).
@@ -44,35 +43,33 @@ public sealed partial class MadBeepMod
         Lights = HeadLights(6.4f, 1.9f, 21.3f),
         // A small car's horn, a little under the Geep's.
         Horn = new HornDefinition { Pitch = 500, Interval = 1.25f, Harmonics = 6 },
-        // The chimney's mouth, in its cage (art/build_knot.py's FLUE and MOUTH).
-        Exhausts = [new ExhaustPipe(new Vector3(-4.5f, 16.8f, -3.6f), Vector3.UnitY)],
+        // In its cage (art/build_knot.py's FLUE and MOUTH).
+        Exhausts = Chimney(new Vector3(-4.5f, 16.8f, -3.6f), Vector3.UnitY),
         // The boiler, over its firebox.
         WreckFire = new Vector3(-2, 5, -6),
         WreckFireSize = 12,
         Slots = KnotSlots(),
-    };
+    }, kw: 20, kmh: 50, dynamo: 3, heat: 109, size: 1, reach: 1200);
 
     /// <summary>
-    /// The Knot's slots: its engine (the light bay; none of its engines is drawn, what turns under the boiler is the car's own), its fuel tank (the medium
-    /// size, which gives it its range), its springs and its tyres (any but the track units), all needed; a place for an AWD kit (without one only the rear
-    /// wheels are driven); the bay over the rear axle (a floor of grating, its top at y -1, z -12.8 to -21.6 and 6.9 to either side, under the stays that slant
-    /// down from the second hoop to the tail): a bench whose two riders look back, their feet before the tube at the tail (-x is the vehicle's right), a tool
-    /// chest, or a stand for a gun with its gunner below; and armour, scrap or plates.
+    /// The Knot's slots: its water tank and its carbon bunker (the light size); its springs and its tyres (any but the track units), both needed; a place for an
+    /// AWD kit (without one only the rear wheels are driven); the bay over the rear axle (a floor of grating, its top at y -1, z -12.8 to -21.6 and 6.9 to
+    /// either side, under the stays that slant down from the second hoop to the tail): a bench whose two riders look back, their feet before the tube at the tail
+    /// (-x is the vehicle's right), a tool chest, or a stand for a gun with its gunner below; and armour, scrap or plates.
     /// </summary>
     static SlotDefinition[] KnotSlots()
     {
         return
         [
-            Components.EngineBay("engine", "Engine", EngineTier.Light) with
+            // At the riders' backs: the water behind the driver, its point on the tank's lid, the carbon behind the passenger.
+            Components.WaterBay("water", "Water tank", EngineTier.Light) with
             {
-                Required = true, Stock = Components.ThumperSingle,
-                // The steam engine is all that shows, whatever is fitted.
-                Mount = new Vector3(0, -0.4f, -6), Draws = false, Point = OnTop("knot", 0, -6.6f), Box = Beside("knot", -1, -6.6f),
-                Fit = (d, _) => Voiced(d, 0, 1200),
+                Mount = new Vector3(-3.5f, 2, 0.2f), Point = OnTop("knot", -4.3f, 0), Box = Beside("knot", -1, -3.3f),
             },
-            Components.GearboxBay(EngineTier.Light, Components.StockGearbox(EngineTier.Light)) with { Point = OnTop("knot", 0, -10.4f), Box = Beside("knot", 1, -10.53f) },
-            // The oil's tank behind the passenger's back, by its filler.
-            .. Tanked(EngineTier.Medium, ("Fuel tank", new Vector3(3.5f, 2, 0.2f), OnTop("knot", 5.5f, 0), Beside("knot", 1, -3.3f))),
+            Components.CarbonBay("carbon", "Carbon bunker", EngineTier.Light) with
+            {
+                Mount = new Vector3(3.5f, 3, 0), Point = OnTop("knot", 3.5f, 0), Box = Beside("knot", 1, -3.3f),
+            },
             Sprung(new SlotDefinition("suspension") { Mount = new Vector3(0, -4.5f, 16.4f), Point = OnTop("knot", -5.4f, 16.4f), Box = Beside("knot", -1, 16.81f), Draws = false },
                 [new(Components.StockSprings, 40), new(Components.OffRoadSprings, 55)]),
             new SlotDefinition("tyres")
@@ -139,30 +136,30 @@ public sealed partial class MadBeepMod
     }
 
     /// <summary>
-    /// The Knot's templates: a four for the upgraded fit; the aero six on an overdrive box, under the plates, for the top one (a small car with a helicopter's
-    /// engine outruns everything, on purpose); its bay with the bench or the chest on the upgraded fit; and a small gun car: the four fully tuned for the
-    /// weight of the turret and the plates, on off-road tires, a crossbow on the stand (it needs no electricity, which the four hardly has beside the lamps).
+    /// The Knot's templates: larger stores, off-road springs, all wheels driven and scrap on it for the upgraded fit; the largest stores, off-road tires and
+    /// plates for the top one (its engine is what it is); its bay with the bench or the chest on the upgraded fit; and a small gun car under plates on off-road
+    /// tires, a crossbow on the stand (it needs no electricity, of which the dynamo has little left beside the lamps).
     /// </summary>
     static VehicleTemplate[] KnotTemplates(VehicleDefinition knot) =>
     [
         Template(knot, Upgraded, KnotUpgraded(knot)),
         Template(knot, Max,
         [
-            .. Engine("engine", Components.Six, FullTune(EngineTier.Light)), ("gearbox", Components.LightOverdriveGearbox), .. Tanks(knot, true),
-            ("suspension", Components.OffRoadSprings), ("tyres", Components.OffRoadTyres), ("drive", Components.TransferCase), ("armour", Components.ArmourPlates),
+            .. Tanks(knot, true), ("suspension", Components.OffRoadSprings), ("tyres", Components.OffRoadTyres), ("drive", Components.TransferCase),
+            ("armour", Components.ArmourPlates),
         ]),
         Template(knot, "transport", [.. KnotUpgraded(knot), ("bay", Components.KnotBench)]),
         Template(knot, "cargo", [.. KnotUpgraded(knot), ("bay", Components.KnotTrunk)]),
         Template(knot, "attack",
         [
-            .. KnotUpgraded(knot), .. Engine("engine", Components.InlineFour, FullTune(EngineTier.Light)), ("tyres", Components.OffRoadTyres), ("armour", Components.ArmourPlates),
-            ("bay", Components.KnotTurret), .. Armed("bay", Components.MountedCrossbowMk2),
+            .. KnotUpgraded(knot), ("tyres", Components.OffRoadTyres), ("armour", Components.ArmourPlates), ("bay", Components.KnotTurret),
+            .. Armed("bay", Components.MountedCrossbowMk2),
         ]) with { Cargo = Regulars(4) },
     ];
 
     static IEnumerable<(string, ComponentDefinition?)> KnotUpgraded(VehicleDefinition knot) =>
     [
-        .. Engine("engine", Components.InlineFour, LightTune(EngineTier.Light)), .. Tanks(knot, false), ("suspension", Components.OffRoadSprings),
-        ("tyres", Components.AllTerrainTyres), ("drive", Components.TransferCase), ("armour", Components.ScrapPlates),
+        .. Tanks(knot, false), ("suspension", Components.OffRoadSprings), ("tyres", Components.AllTerrainTyres), ("drive", Components.TransferCase),
+        ("armour", Components.ScrapPlates),
     ];
 }

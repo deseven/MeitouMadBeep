@@ -1940,3 +1940,219 @@ msgstr "Lagartas"
 
 msgid "Well"
 msgstr ""
+
+msgid "Light motor mkI"
+msgstr "Motor elétrico leve mkI"
+
+msgid "Light motor mkII"
+msgstr "Motor elétrico leve mkII"
+
+msgid "Light motor mkIII"
+msgstr "Motor elétrico leve mkIII"
+
+msgid "Medium motor mkI"
+msgstr "Motor elétrico médio mkI"
+
+msgid "Medium motor mkII"
+msgstr "Motor elétrico médio mkII"
+
+msgid "Medium motor mkIII"
+msgstr "Motor elétrico médio mkIII"
+
+msgid "Heavy motor mkI"
+msgstr "Motor elétrico pesado mkI"
+
+msgid "Heavy motor mkII"
+msgstr "Motor elétrico pesado mkII"
+
+msgid "Heavy motor mkIII"
+msgstr "Motor elétrico pesado mkIII"
+
+msgid "Light battery"
+msgstr "Bateria leve"
+
+msgid "Dense light battery"
+msgstr "Bateria leve de alta capacidade"
+
+msgid "Fast-charging light battery"
+msgstr "Bateria leve de carga rápida"
+
+msgid "Medium battery"
+msgstr "Bateria média"
+
+msgid "Dense medium battery"
+msgstr "Bateria média de alta capacidade"
+
+msgid "Fast-charging medium battery"
+msgstr "Bateria média de carga rápida"
+
+msgid "Heavy battery"
+msgstr "Bateria pesada"
+
+msgid "Dense heavy battery"
+msgstr "Bateria pesada de alta capacidade"
+
+msgid "Fast-charging heavy battery"
+msgstr "Bateria pesada de carga rápida"
+
+msgid "Light water tank"
+msgstr "Tanque de água leve"
+
+msgid "Enlarged light water tank"
+msgstr "Tanque de água leve ampliado"
+
+msgid "Long-range light water tank"
+msgstr "Tanque de água de longo alcance leve"
+
+msgid "Medium water tank"
+msgstr "Tanque de água médio"
+
+msgid "Enlarged medium water tank"
+msgstr "Tanque de água médio ampliado"
+
+msgid "Long-range medium water tank"
+msgstr "Tanque de água de longo alcance médio"
+
+msgid "Heavy water tank"
+msgstr "Tanque de água pesado"
+
+msgid "Enlarged heavy water tank"
+msgstr "Tanque de água pesado ampliado"
+
+msgid "Long-range heavy water tank"
+msgstr "Tanque de água de longo alcance pesado"
+
+msgid "Light carbon bunker"
+msgstr "Depósito de carbono leve"
+
+msgid "Enlarged light carbon bunker"
+msgstr "Depósito de carbono leve ampliado"
+
+msgid "Long-range light carbon bunker"
+msgstr "Depósito de carbono de longo alcance leve"
+
+msgid "Medium carbon bunker"
+msgstr "Depósito de carbono médio"
+
+msgid "Enlarged medium carbon bunker"
+msgstr "Depósito de carbono médio ampliado"
+
+msgid "Long-range medium carbon bunker"
+msgstr "Depósito de carbono de longo alcance médio"
+
+msgid "Heavy carbon bunker"
+msgstr "Depósito de carbono pesado"
+
+msgid "Enlarged heavy carbon bunker"
+msgstr "Depósito de carbono pesado ampliado"
+
+msgid "Long-range heavy carbon bunker"
+msgstr "Depósito de carbono de longo alcance pesado"
+
+msgid "An old open motor, its windings bare to the dust: the weakest of its size, but light and cheap."
+msgstr "Um velho motor aberto, com os enrolamentos expostos à poeira: o mais fraco do seu tamanho, mas leve e barato."
+
+msgid "A closed motor with cooling fins: clearly stronger than the mkI, for a little more weight."
+msgstr "Um motor fechado com aletas de refrigeração: bem mais forte que o mkI, por um pouco mais de peso."
+
+msgid "Cooled by a blower of its own: the strongest of its size, and the quickest to empty a battery."
+msgstr "Resfriado por um ventilador próprio: o mais forte do seu tamanho, e o que mais depressa esvazia uma bateria."
+
+msgid "Old cells in steel cases, cheap and plain. With enough power at hand they charge in eight hours."
+msgstr "Células velhas em caixas de aço, baratas e simples. Com energia suficiente, carregam em oito horas."
+
+msgid "Better cells, packed tightly: half as much charge again, but it takes half as long again to fill."
+msgstr "Células melhores, bem apertadas: metade a mais de carga, mas levam metade a mais de tempo para encher."
+
+msgid "Plates that take a charge three times as fast, where the place has the power. A little heavier."
+msgstr "Placas que carregam três vezes mais rápido, onde houver energia para isso. Um pouco mais pesadas."
+
+msgid "A plain riveted tank for a boiler's water: the smallest, and the lightest."
+msgstr "Um tanque rebitado simples para a água da caldeira: o menor, e o mais leve."
+
+msgid "A strapped barrel for a boiler's water: a third more than the plain tank, for some more weight."
+msgstr "Um barril preso com cintas para a água da caldeira: um terço a mais que o tanque simples, por um pouco mais de peso."
+
+msgid "A wide saddle tank for a boiler: the most water, and the most weight to haul."
+msgstr "Um largo tanque de sela para a caldeira: o que leva mais água, e mais peso."
+
+msgid "A plain hopper for a boiler's carbon: the smallest, and the lightest."
+msgstr "Uma tremonha simples para o carbono da caldeira: a menor, e a mais leve."
+
+msgid "A big wooden box for a boiler's carbon: a third more than the hopper, for some more weight."
+msgstr "Um grande caixote de madeira para o carbono da caldeira: um terço a mais que a tremonha, por um pouco mais de peso."
+
+msgid "Two bins of carbon side by side for a boiler: for the longest trips, and the most weight to haul."
+msgstr "Duas caixas de carbono lado a lado para a caldeira: para as viagens mais longas, e com mais peso."
+
+msgid "Motors: light"
+msgstr "Motores elétricos: leves"
+
+msgid "Motors: medium"
+msgstr "Motores elétricos: médios"
+
+msgid "Motors: heavy"
+msgstr "Motores elétricos: pesados"
+
+msgid "Batteries: light"
+msgstr "Baterias: leves"
+
+msgid "Batteries: medium"
+msgstr "Baterias: médias"
+
+msgid "Batteries: heavy"
+msgstr "Baterias: pesadas"
+
+msgid "Water tanks: light"
+msgstr "Tanques de água: leves"
+
+msgid "Water tanks: medium"
+msgstr "Tanques de água: médios"
+
+msgid "Water tanks: heavy"
+msgstr "Tanques de água: pesados"
+
+msgid "Carbon bunkers: light"
+msgstr "Depósitos de carbono: leves"
+
+msgid "Carbon bunkers: medium"
+msgstr "Depósitos de carbono: médios"
+
+msgid "Carbon bunkers: heavy"
+msgstr "Depósitos de carbono: pesados"
+
+msgid "Water tank"
+msgstr "Tanque de água"
+
+msgid "Rear tank"
+msgstr "Tanque traseiro"
+
+msgid "Carbon bunker"
+msgstr "Depósito de carbono"
+
+msgid "Rear bunker"
+msgstr "Depósito traseiro"
+
+msgid "Rear motor"
+msgstr "Motor traseiro"
+
+msgid "Front motor"
+msgstr "Motor dianteiro"
+
+msgid "Left motor"
+msgstr "Motor esquerdo"
+
+msgid "Right motor"
+msgstr "Motor direito"
+
+msgid "Front battery"
+msgstr "Bateria dianteira"
+
+msgid "Middle battery"
+msgstr "Bateria central"
+
+msgid "Left battery"
+msgstr "Bateria esquerda"
+
+msgid "Right battery"
+msgstr "Bateria direita"

@@ -1939,3 +1939,219 @@ msgstr ""
 
 msgid "Well"
 msgstr ""
+
+msgid "Light motor mkI"
+msgstr ""
+
+msgid "Light motor mkII"
+msgstr ""
+
+msgid "Light motor mkIII"
+msgstr ""
+
+msgid "Medium motor mkI"
+msgstr ""
+
+msgid "Medium motor mkII"
+msgstr ""
+
+msgid "Medium motor mkIII"
+msgstr ""
+
+msgid "Heavy motor mkI"
+msgstr ""
+
+msgid "Heavy motor mkII"
+msgstr ""
+
+msgid "Heavy motor mkIII"
+msgstr ""
+
+msgid "Light battery"
+msgstr ""
+
+msgid "Dense light battery"
+msgstr ""
+
+msgid "Fast-charging light battery"
+msgstr ""
+
+msgid "Medium battery"
+msgstr ""
+
+msgid "Dense medium battery"
+msgstr ""
+
+msgid "Fast-charging medium battery"
+msgstr ""
+
+msgid "Heavy battery"
+msgstr ""
+
+msgid "Dense heavy battery"
+msgstr ""
+
+msgid "Fast-charging heavy battery"
+msgstr ""
+
+msgid "Light water tank"
+msgstr ""
+
+msgid "Enlarged light water tank"
+msgstr ""
+
+msgid "Long-range light water tank"
+msgstr ""
+
+msgid "Medium water tank"
+msgstr ""
+
+msgid "Enlarged medium water tank"
+msgstr ""
+
+msgid "Long-range medium water tank"
+msgstr ""
+
+msgid "Heavy water tank"
+msgstr ""
+
+msgid "Enlarged heavy water tank"
+msgstr ""
+
+msgid "Long-range heavy water tank"
+msgstr ""
+
+msgid "Light carbon bunker"
+msgstr ""
+
+msgid "Enlarged light carbon bunker"
+msgstr ""
+
+msgid "Long-range light carbon bunker"
+msgstr ""
+
+msgid "Medium carbon bunker"
+msgstr ""
+
+msgid "Enlarged medium carbon bunker"
+msgstr ""
+
+msgid "Long-range medium carbon bunker"
+msgstr ""
+
+msgid "Heavy carbon bunker"
+msgstr ""
+
+msgid "Enlarged heavy carbon bunker"
+msgstr ""
+
+msgid "Long-range heavy carbon bunker"
+msgstr ""
+
+msgid "An old open motor, its windings bare to the dust: the weakest of its size, but light and cheap."
+msgstr ""
+
+msgid "A closed motor with cooling fins: clearly stronger than the mkI, for a little more weight."
+msgstr ""
+
+msgid "Cooled by a blower of its own: the strongest of its size, and the quickest to empty a battery."
+msgstr ""
+
+msgid "Old cells in steel cases, cheap and plain. With enough power at hand they charge in eight hours."
+msgstr ""
+
+msgid "Better cells, packed tightly: half as much charge again, but it takes half as long again to fill."
+msgstr ""
+
+msgid "Plates that take a charge three times as fast, where the place has the power. A little heavier."
+msgstr ""
+
+msgid "A plain riveted tank for a boiler's water: the smallest, and the lightest."
+msgstr ""
+
+msgid "A strapped barrel for a boiler's water: a third more than the plain tank, for some more weight."
+msgstr ""
+
+msgid "A wide saddle tank for a boiler: the most water, and the most weight to haul."
+msgstr ""
+
+msgid "A plain hopper for a boiler's carbon: the smallest, and the lightest."
+msgstr ""
+
+msgid "A big wooden box for a boiler's carbon: a third more than the hopper, for some more weight."
+msgstr ""
+
+msgid "Two bins of carbon side by side for a boiler: for the longest trips, and the most weight to haul."
+msgstr ""
+
+msgid "Motors: light"
+msgstr ""
+
+msgid "Motors: medium"
+msgstr ""
+
+msgid "Motors: heavy"
+msgstr ""
+
+msgid "Batteries: light"
+msgstr ""
+
+msgid "Batteries: medium"
+msgstr ""
+
+msgid "Batteries: heavy"
+msgstr ""
+
+msgid "Water tanks: light"
+msgstr ""
+
+msgid "Water tanks: medium"
+msgstr ""
+
+msgid "Water tanks: heavy"
+msgstr ""
+
+msgid "Carbon bunkers: light"
+msgstr ""
+
+msgid "Carbon bunkers: medium"
+msgstr ""
+
+msgid "Carbon bunkers: heavy"
+msgstr ""
+
+msgid "Water tank"
+msgstr ""
+
+msgid "Rear tank"
+msgstr ""
+
+msgid "Carbon bunker"
+msgstr ""
+
+msgid "Rear bunker"
+msgstr ""
+
+msgid "Rear motor"
+msgstr ""
+
+msgid "Front motor"
+msgstr ""
+
+msgid "Left motor"
+msgstr ""
+
+msgid "Right motor"
+msgstr ""
+
+msgid "Front battery"
+msgstr ""
+
+msgid "Middle battery"
+msgstr ""
+
+msgid "Left battery"
+msgstr ""
+
+msgid "Right battery"
+msgstr ""

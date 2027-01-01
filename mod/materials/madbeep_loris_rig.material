@@ -328,7 +328,7 @@ material madbeep_loris_p_Hose
     }
 }
 
-material madbeep_loris_p_Bark
+material madbeep_loris_p_Gauge
 {
     technique
     {
@@ -337,17 +337,13 @@ material madbeep_loris_p_Bark
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture OldTimber_DIF.dds
-            }
-            texture_unit normal
-            {
-                texture OldTimber_NML.dds
+                texture Scratch_C_82.dds
             }
         }
     }
 }
 
-material madbeep_loris_p_Billets
+material madbeep_loris_p_Coal
 {
     technique
     {
@@ -356,11 +352,11 @@ material madbeep_loris_p_Billets
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture OldTimber_DIF.dds
+                texture madbeep_steel_g08.png
             }
             texture_unit normal
             {
-                texture OldTimber_NML.dds
+                texture madbeep_steel_g08_n.png
             }
         }
     }
@@ -399,6 +395,25 @@ material madbeep_loris_p_Rope
             texture_unit normal
             {
                 texture madbeep_rope_g04_n.png
+            }
+        }
+    }
+}
+
+material madbeep_loris_p_Billets
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture OldTimber_DIF.dds
+            }
+            texture_unit normal
+            {
+                texture OldTimber_NML.dds
             }
         }
     }

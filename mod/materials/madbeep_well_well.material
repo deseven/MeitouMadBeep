@@ -92,25 +92,6 @@ material madbeep_well_well_Frame
     }
 }
 
-material madbeep_well_well_Hole
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture wall02.dds
-            }
-            texture_unit normal
-            {
-                texture wall02_n.dds
-            }
-        }
-    }
-}
-
 material madbeep_well_well_Accent
 {
     technique
@@ -178,6 +159,63 @@ material madbeep_well_well_Glass
             texture_unit diffuse
             {
                 texture madbeep_steel_g24.png
+            }
+        }
+    }
+}
+
+material madbeep_well_well_Hole
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture wall02.dds
+            }
+            texture_unit normal
+            {
+                texture wall02_n.dds
+            }
+        }
+    }
+}
+
+material madbeep_well_well_Second
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture greywall02.dds
+            }
+            texture_unit normal
+            {
+                texture Scratch_C_13_n.dds
+            }
+        }
+    }
+}
+
+material madbeep_well_well_Coal
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_steel_g08.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_steel_g08_n.png
             }
         }
     }

@@ -7,29 +7,31 @@
 The head (POD) is one heavy shell from the neck's hoop to a closed, dented nose; everything laid on it follows its surface (skin() makes it with
 its openings, torn or sawn). The crew sits closed in: a slit under the brow's hoop to look out by, a door of planks in a sawn doorway on the
 driver's side (-x), a lid in the socket of a lost arm on the passenger's, two bars across the torn window over it, boards in the neck. The nose
-and the waist are ripped open aslant (GASH), from the left cheek over the crown to the right flank: the engine bay, where the engine installed
-shows as it is, on two bearers between the girders. The exhaust comes out from under the shell, runs below the doorway and ends in the pot on
-the stump of the machine's other arm. Behind the neck lies today's work: a plank bed with unequal sides on the two girders, their ends bare.
+and the waist are ripped open aslant (GASH), from the left cheek over the crown to the right flank: the battery bay, its floor raised over the front
+axle for the motor there. On the stump of the machine's other arm is the socket it is charged through, in the pot over that the lead. Behind the neck
+lies today's work: a plank bed with unequal sides on the two girders, their ends bare, and under it a tray for a second battery.
 
-Writes madbeep_deadhead_body.mesh, _axles.mesh, _axles_lifted.mesh, the bed's kits _seats.mesh, _cargo.mesh, _turret.mesh, the armour
-_armour_scrap.mesh, _armour_plates.mesh, and madbeep_deadhead_head.material.
+Writes madbeep_deadhead_body.mesh, _axles.mesh, _axles_lifted.mesh, what drives it (deadhead_drive.py; what comes with a motor or a battery is round
+its mount) _motor_front.mesh, _motor_rear.mesh, _cover_front.mesh, _cover_rear.mesh, _held_medium.mesh, _held_light.mesh, _held_second.mesh,
+_wedges.mesh, the bed's kits _seats.mesh, _cargo.mesh, _turret.mesh, the armour _armour_scrap.mesh, _armour_plates.mesh, and
+madbeep_deadhead_head.material.
 """
 import math
 import os
 import random
 import sys
 
-from mathutils import Vector, kdtree, noise
+from mathutils import Matrix, Vector, kdtree, noise
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import deadhead_drive as drive  # noqa: E402
 import deadhead_kits as kits  # noqa: E402
-import enginekit as ek  # noqa: E402
 import formkit as fk  # noqa: E402
-from blendkit import (OUT_DIR, PICTURE, bake_vertex_ao, box, cylinder, export_tiled, hull, join, picture, reset, steering_wheel,  # noqa: E402
+from blendkit import (B, OUT_DIR, PICTURE, bake_vertex_ao, box, cylinder, export_tiled, hull, join, picture, reset, steering_wheel,  # noqa: E402
                       suspension_frame, tiled_material, vary, write_tiled_materials)
-from deadhead_shell import (BED_BACK, BED_FRONT, BED_X, BED_Y, COLLAR_Z, DOORWAY, ENGINE, FLOOR_Y, FRONT_Z, GASH, GIRDER_X, HATCH, HUB_Y,  # noqa: E402
-                            LAMP, LOUVRES, LOW, POD, POT, REAR_Z, SEAT, SILL, SLIT, TORN, WHEEL_X, WINDOW, DOOR_BACK, DOOR_OUT, DOOR_PIN,
-                            _hoop, along, brow, collar, crown, cut_path, door_at, flank, grained, joint, lashing, lifted, lip,
+from deadhead_shell import (BATTERY, BED_BACK, BED_FRONT, BED_X, BED_Y, COLLAR_Z, DOORWAY, FLOOR_Y, FRONT_Z, GASH, GIRDER_X, HATCH, HUB_Y,  # noqa: E402
+                            LAMP, LOUVRES, LOW, MOTOR_Z, POD, POT, REAR_Z, SEAT, SECOND, SILL, SLIT, TORN, WHEEL_X, WINDOW, DOOR_BACK, DOOR_OUT, DOOR_PIN,
+                            along, brow, collar, crown, cut_path, door_at, flank, grained, joint, lashing, lifted, lip,
                             mend_uvs, neck, over, patch, peg, projected, ray, rim, ring, ripped, rounded, sawn, skin, smooth, socket, soft_roll,
                             solve, straighten, two_faced)
 from formkit import V, bar, bolts, capped, grid, pipe, revolve, sweep  # noqa: E402
@@ -98,7 +100,8 @@ def head(m, parts, rng):
     add(plate_)
     add(bolts("mend_bolts", lifted(spots, 0.02), m["frame"], 0.22, 0.18))
     stump(m, add)
-    exhaust(m, add)
+    parts += drive.charging(m, random.Random(20))
+    step(m, add)
 
 
 def nose(m, add):
@@ -179,14 +182,13 @@ def hatch(m, add):
 
 
 def stump(m, add):
-    """The stump of the machine's other arm behind the neck: a drum between two forged plates; its pot, on a crank, is the exhaust's end."""
+    """The stump of the machine's other arm behind the neck: a drum between two forged plates, a pot on a crank."""
     y, z = 2.5, -4.1
     iron, frame_ = m["iron"], m["frame"]
     for x0, x1, r in ((-8.5, -7.45, 2.65), (-10.95, -10.05, 2.25)):
         outline = [(r * math.cos(math.radians(a)), r * 1.12 * math.sin(math.radians(a))) for a in (18, 52, 90, 128, 162, 200, 240, 300, 340)]
         add(fk.bevel(capped(f"cheek{x0}", [[(x, y + v, z + u) for u, v in outline] for x in (x0, x1)], iron), 0.26))
     add(revolve("drum", (-10.15, y, z), (1, 0, 0), [(0, 1.7), (0.35, 1.95), (1.4, 1.95), (1.75, 1.7)], frame_, 16))
-    add(revolve("axle_end", (-11.35, y, z), (1, 0, 0), [(0, 0.6), (0.15, 0.85), (0.6, 0.85)], frame_, 10))
     add(bar("arm_root", (-7.9, 1.8, -2.2), (-7.9, y, z), 1.0, 2.6, iron, edge=0.2))
     top = V(POT)
     axis = Vector((0.0, 0.84, -0.54)).normalized()
@@ -204,19 +206,12 @@ def stump(m, add):
                   frame_, up=tuple(out), edge=0.05))
 
 
-def exhaust(m, add):
-    """The one pipe that comes out from under the shell: along the sill below the driver's door and up into the arm's drum."""
-    iron, frame_ = m["iron"], m["frame"]
-    add(pipe("exhaust", [(-3.4, -3.3, 13.0), (-6.0, -4.3, 10.4), (-9.85, -4.35, 8.3), (-9.9, -4.35, -0.6), (-9.45, -2.9, -3.4), (-9.25, 1.4, -4.1)],
-             0.72, iron, bend=2.4, sides=12))
-    for a, d in (((-9.88, -4.35, 6.2), (0, 0, 1)), ((-9.9, -4.35, 1.4), (0, 0, 1)), ((-8.05, -4.33, 9.27), (-0.88, 0, -0.48))):
-        add(fk._ring_solid(f"band{a[2]}", *_hoop(a, d, 0.9, 0.6), frame_, True, 0.05))
-    for z in (6.2, 1.4):
-        add(bar(f"hanger{z}", (-9.7, -3.62, z), (-8.4, -3.45, z), 0.8, 0.4, frame_, edge=0.05))
-    # A plank over the hot pipe, to climb in by.
+def step(m, add):
+    """A plank on two irons from the sill, to climb in by."""
     add(grained(box("tread", (-11.3, -3.55, 1.0), (-9.0, -3.12, 6.4), m["timber"], 0.08), (0, 0, 1), 14))
     for z in (1.7, 5.7):
-        add(bar(f"tread_strap{z}", (-11.0, -3.07, z), (-8.4, -3.0, z), 0.6, 0.18, frame_, edge=0.04))
+        add(bar(f"tread_strap{z}", (-11.0, -3.07, z), (-8.4, -3.0, z), 0.6, 0.18, m["frame"], edge=0.04))
+        add(hull(f"tread_iron{z}", [(x, y, z + dz) for dz in (-0.16, 0.16) for x, y in ((-8.8, -3.52), (-11.0, -3.52), (-11.0, -3.72), (-8.8, -4.2))], m["frame"], 0))
 
 
 # --- the frame and the bed ------------------------------------------------------------------------------------------------------------------
@@ -243,15 +238,10 @@ def frame(m, parts, rng):
         for z in (12.9, 20.2):
             add(hull(f"cradle{s}{z}", [(s * a, y, z + dz) for a, y in ((3.3, -3.62), (5.0, -3.62), (5.6, -2.2), (5.0, -2.4)) for dz in (-0.55, 0.55)],
                      m["frame"], 0.1))
-    # The engine's bearers.
-    for z in (ENGINE[2] - 2.1, ENGINE[2] + 1.5):
-        add(bar(f"engine_bearer{z}", (-3.7, ENGINE[1] - 0.35, z), (3.7, ENGINE[1] - 0.35, z), 1.0, 0.66, m["frame"], edge=0.08))
-    # Its radiator in the nose, ahead of the longest engine's fan.
-    add(box("radiator", (-3.4, -2.8, 21.95), (2.5, 1.0, 22.6), m["dark"], 0.12))
-    add(box("radiator_tank", (-3.6, 0.9, 21.85), (2.7, 1.6, 22.7), m["plate"], 0.15))
-    add(peg("radiator_cap", (-2.0, 1.8, 22.25), 0.45, 0.5, m["iron"]))
-    for z in (-6.8, -9.6, -15.9, -19.4):
-        add(bar(f"bearer{z}", (-7.0, -1.72, z), (7.0, -1.72, z), 0.9, 0.6, m["frame"]))
+    parts += drive.bay(m) + drive.rack(m) + drive.conduit(m)
+    # The first one ends short of the second battery.
+    for z, x in ((-6.8, 5.0), (-9.6, 7.0), (-15.9, 7.0), (-19.4, 7.0)):
+        add(bar(f"bearer{z}", (-7.0, -1.72, z), (x, -1.72, z), 0.9, 0.6, m["frame"]))
     add(hull("floor", [(s * x, y, z) for s in (-1, 1) for x, z in ((6.9, -1.9), (7.3, 3.5), (6.6, 8.0), (5.4, 11.2))
                        for y in (FLOOR_Y - 0.4, FLOOR_Y)], m["dark"], 0.08))
     loop = [p for p, _ in cut_path(POD, lambda x, y: 11.4, LOW, 180 - LOW, lift=-0.85)]
@@ -272,13 +262,6 @@ def frame(m, parts, rng):
         c, axis = (x, y, neck(x, y) - 0.1), (dx, dy, -1)
         add(revolve(f"stub{i}", c, axis, [(0, r), (long, r)], m[mat], 14, r * 0.28))
         add(revolve(f"stub_collar{i}", c, axis, [(-0.06, r + 0.32), (0.4, r + 0.32), (0.55, r + 0.15)], m["frame"], 14))
-    # The fuel tank under the bed.
-    tank = (7.0, -3.3, -7.1)
-    add(revolve("tank", tank, (0, 0, 1), [(0, 0.2), (0.12, 0.9), (0.45, 1.35), (0.9, 1.5), (3.6, 1.5), (4.05, 1.35), (4.38, 0.9), (4.5, 0.2)], m["plate"], 18))
-    add(revolve("tank_cap", (8.1, -2.4, -4.4), (0.75, 0.66, 0), [(0, 0.5), (0.35, 0.5), (0.4, 0.62), (0.75, 0.62)], m["iron"], 10))
-    for t in (1.1, 3.0):
-        add(revolve(f"tank_band{t}", tank, (0, 0, 1), [(t, 1.6), (t + 0.5, 1.6)], m["frame"], 18, 0.2))
-        add(bar(f"tank_hanger{t}", (7.0, -2.0, tank[2] + t + 0.25), (4.6, -1.7, tank[2] + t + 0.25), 0.4, 0.4, m["frame"]))
 
 
 def bed(m, parts, rng):
@@ -365,10 +348,9 @@ def cab(m, parts):
     add(box("gauges", (-6.0, 3.0, 8.35), (-1.6, 4.5, 8.8), m["relief"], 0.12))
     steering_wheel(add, (-sx, sy, sz), 1.7, 0.18, m["frame"], m["frame"], 8.8)
     add(box("column_bearing", (-sx - 0.45, 1.3, 8.55), (-sx + 0.45, 2.8, 9.35), m["frame"], 0.08))
-    # Levers between the seats, pedals under the wheel.
-    for x, z, lx, lz in ((-0.5, 5.0, -0.2, 0.7), (0.5, 5.6, 0.1, -0.4)):
-        add(pipe(f"lever{x}", [(x, FLOOR_Y, z), (x + lx, 0.6, z + lz)], 0.17, m["frame"], sides=7))
-        add(peg(f"knob{x}", (x + lx, 0.8, z + lz), 0.34, 0.6, m["hide"]))
+    # The brake's lever between the seats, pedals under the wheel.
+    add(pipe("lever", [(-0.5, FLOOR_Y, 5.0), (-0.7, 0.6, 5.7)], 0.17, m["frame"], sides=7))
+    add(peg("knob", (-0.7, 0.8, 5.7), 0.34, 0.6, m["hide"]))
     for x in (-4.9, -2.7):
         add(box(f"pedal{x}", (x - 0.55, FLOOR_Y + 0.5, 10.86), (x + 0.55, FLOOR_Y + 2.1, 11.24), m["frame"], 0.05))
 
@@ -389,33 +371,34 @@ def leaves(add, name, x, z, seat, eyes, reach, m, count=5):
 
 
 def axles(m, drop=0.0):
-    """The axles as they stand at rest, the hubs drop lower for the raised suspensions: a beam that dips under the engine ahead, a driven axle
-    behind, leaf springs between them and the girders."""
-    parts = []
-    add = parts.append
+    """The axles as they stand at rest, the hubs drop lower for the raised suspensions: ahead a beam that dips under its shafts, in its middle the motor's
+    cradle, behind a live axle with its gear case, leaf springs between them and the girders."""
     y = HUB_Y - drop
-    beam = [(-7.6, y), (-6.7, y), (-5.9, y - 1.2), (5.9, y - 1.2), (6.7, y), (7.6, y)]
-    add(sweep("beam", [(x, h, FRONT_Z) for x, h in beam],
-              [(-0.5, -0.55), (0.5, -0.55), (0.5, -0.3), (0.26, -0.2), (0.26, 0.2), (0.5, 0.3), (0.5, 0.55), (-0.5, 0.55), (-0.5, 0.3), (-0.26, 0.2),
-                                                                 (-0.26, -0.2), (-0.5, -0.3)], m["frame"]))
+    parts = drive.cradle(m, y) + drive.gear(m, y)
+    add = parts.append
     for s in (-1, 1):
+        add(sweep(f"beam{s}", [(s * x, h, FRONT_Z) for x, h in ((7.6, y), (6.7, y), (5.95, y - 1.63), (2.3, y - 1.63))],
+                  [(-0.5, -0.5), (0.5, -0.5), (0.5, -0.28), (0.26, -0.18), (0.26, 0.18), (0.5, 0.28), (0.5, 0.5), (-0.5, 0.5), (-0.5, 0.28), (-0.26, 0.18),
+                                                                 (-0.26, -0.18), (-0.5, -0.28)], m["frame"]))
+        if not drop:        # the shafts pass through the girders
+            add(revolve(f"girder_bush{s}", (s * GIRDER_X, y, FRONT_Z), (1, 0, 0), [(-0.54, 0.31), (0.54, 0.31)], m["iron"], 10))
         add(peg(f"kingpin{s}", (s * (WHEEL_X - 2.25), y, FRONT_Z), 0.52, 2.3, m["iron"]))
         add(revolve(f"front_drum{s}", (s * (WHEEL_X - 2.1), y, FRONT_Z), (s, 0, 0), [(0, 0.9), (0.2, 1.25), (0.75, 1.25)], m["frame"], 16))
-        leaves(add, f"front_leaf{s}", s * 5.3, FRONT_Z, y - 0.64, -3.75, 5.0, m)
+        # Under the shafts.
+        leaves(add, f"front_leaf{s}", s * 5.3, FRONT_Z, y - 1.12, -3.75, 5.0, m, 4)
         for z in (FRONT_Z - 5.0, FRONT_Z + 5.0):
             add(box(f"front_hanger{s}{z}", (min(s * 4.3, s * 5.9), -4.3, z - 0.45), (max(s * 4.3, s * 5.9), -3.45, z + 0.45), m["frame"], 0.08))
-        # The steering's arm to the track rod, which passes under the girders; both inside the turned tyre's reach.
-        add(bar(f"steer_arm{s}", (s * 7.2, y - 0.5, FRONT_Z), (s * 5.8, y - 0.9, FRONT_Z + 2.1), 0.5, 0.45, m["iron"], edge=0.06))
+        # The steering's arm to the track rod, which passes under the girders and the springs; both inside the turned tyre's reach.
+        add(bar(f"steer_arm{s}", (s * 7.2, y - 0.5, FRONT_Z), (s * 5.8, y - 1.2, FRONT_Z + 2.1), 0.5, 0.45, m["iron"], edge=0.06))
         add(revolve(f"rear_drum{s}", (s * (WHEEL_X - 2.15), y, REAR_Z), (s, 0, 0), [(0, 1.0), (0.2, 1.4), (0.75, 1.4)], m["frame"], 16))
         leaves(add, f"rear_leaf{s}", s * 5.4, REAR_Z, y + 0.58, -2.0, 4.8, m)
         for z in (REAR_Z - 4.8, REAR_Z + 4.8):
             add(box(f"rear_hanger{s}{z}", (min(s * 4.3, s * 6.0), -2.6, z - 0.45), (max(s * 4.3, s * 6.0), -1.7, z + 0.45), m["frame"], 0.08))
-    add(pipe("track_rod", [(-5.9, y - 0.9, FRONT_Z + 2.1), (5.9, y - 0.9, FRONT_Z + 2.1)], 0.22, m["frame"], sides=8))
+    add(pipe("track_rod", [(-5.9, y - 1.2, FRONT_Z + 2.1), (5.9, y - 1.2, FRONT_Z + 2.1)], 0.22, m["frame"], sides=8))
     add(revolve("axle", (0, y, REAR_Z), (1, 0, 0), [(-7.4, 0.55), (-2.4, 0.62), (-1.2, 0.95), (1.2, 0.95), (2.4, 0.62), (7.4, 0.55)], m["frame"], 14))
-    add(revolve("diff", (0, y, REAR_Z), (0, 0, 1), [(-1.55, 0.35), (-1.35, 1.0), (-0.7, 1.5), (0.4, 1.5), (1.1, 0.95), (1.9, 0.6)], m["iron"], 16))
+    add(revolve("diff", (0, y, REAR_Z), (0, 0, 1), [(-1.55, 0.35), (-1.35, 1.0), (-0.7, 1.5), (0.4, 1.5), (1.0, 1.05), (1.25, 0.4)], m["iron"], 16))
     add(bolts("diff_bolts", [((1.1 * math.cos(a), y + 1.1 * math.sin(a), REAR_Z - 1.25), (0.4 * math.cos(a), 0.4 * math.sin(a), -1))
                              for a in (math.tau * k / 8 for k in range(8))], m["frame"], 0.17, 0.14))
-    add(pipe("shaft", [(0, y + 0.05, REAR_Z + 1.8), (0, -4.3, 1.0)], 0.32, m["frame"], sides=8))
     return parts
 
 
@@ -439,6 +422,8 @@ def materials():
         "rope": t("Rope", "Tiling_Cloth_diffuse.dds", 3, "Tiling_Cloth_normal.dds", rough=1.0, tint=(0.29, 0.262, 0.245)),
         "relief": t("Relief", "GreeblePanel01_DIF_HI.dds", 9, "GreeblePanel01_NML_HI.dds", rough=0.85),
         "glass": t("Glass", "HarpoonLight_DIF.dds", 3.2, None, rough=0.4, tint=(0.92, 0.82, 0.62)),
+        "cable": t("Cable", "rope.png", 0.9, own=True, rough=0.9, tint=(0.13, 0.133, 0.145)),
+        "sign": t("Sign", "Scratch_C_82.dds", 5, rough=0.95, tint=(0.475, 0.42, 0.315)),
         "ochre": t("Ochre", PALE, 13, "BoneLoop_NML.dds", rough=1.0, tint=(0.46, 0.42, 0.36)),
     }
 
@@ -485,8 +470,14 @@ def body(m):
 
 
 # What it writes: madbeep_deadhead_<name>.mesh.
-MESHES = {"body": body, "axles": axles, "axles_lifted": lambda m: axles(m, 1.0), "seats": kits.benches, "cargo": kits.racks,
-          "turret": kits.pedestal, "armour_scrap": kits.scrap, "armour_plates": kits.plates}
+MESHES = {"body": body, "axles": axles, "axles_lifted": lambda m: axles(m, 1.0),
+          "motor_front": drive.front_motor, "motor_rear": drive.rear_motor, "cover_front": drive.front_cover, "cover_rear": drive.rear_cover,
+          "held_medium": lambda m: drive.held(m, "medium"), "held_light": lambda m: drive.held(m, "light"),
+          "held_second": lambda m: drive.held(m, "light", True), "wedges": drive.wedges,
+          "seats": kits.benches, "cargo": kits.racks, "turret": kits.pedestal, "armour_scrap": kits.scrap, "armour_plates": kits.plates}
+# Those that are made round the mount their slot draws them from: where it is, and how it is turned.
+MOUNTS = {"motor_front": ((0, HUB_Y - drive.DOWN, FRONT_Z), 0), "motor_rear": ((0, HUB_Y - drive.DOWN, MOTOR_Z), 0), "held_medium": (BATTERY, 0),
+          "held_light": (BATTERY, 0), "wedges": (BATTERY, 0), "held_second": (SECOND, 90)}
 
 
 def main():
@@ -499,9 +490,11 @@ def main():
         ob = made[name] = join(name, MESHES[name](m))
         mend_uvs(ob)
         straighten(ob)
+        at, turn = MOUNTS.get(name, ((0, 0, 0), 0))
+        ob.matrix_world = Matrix.Translation(B(at)) @ Matrix.Rotation(math.radians(turn), 4, "Z")
         bake_vertex_ao(ob, 24 if "--draft" in sys.argv else 48)
         dirt = rust(((neck, 1.05), (brow, 0.8), (collar, 0.65)), True) if name == "body" else rust()
-        export_tiled(ob, prefix, os.path.join(OUT_DIR, f"madbeep_deadhead_{name}.mesh"), dirt)
+        export_tiled(ob, prefix, os.path.join(OUT_DIR, f"madbeep_deadhead_{name}.mesh"), lambda p, mat: dirt(tuple(V(p) + V(at)), mat))
         ob.data.calc_loop_triangles()
         print(f"{name}: {len(ob.data.loop_triangles)} triangles")
         # The body stays, to shade what stands on it.
@@ -512,9 +505,10 @@ def main():
 
 
 def window(m, body_):
-    """The picture for the vehicle's window: the body with the stock engine and the wheels, which the game draws from their slots."""
-    parts, wheels, r, w = [], [], 4.07, 2.84
-    ek.build(ek.Place(parts.append, ek.materials(), ENGINE, tag="picture_engine"), "v6")
+    """The picture for the vehicle's window: the body with the stock battery and the wheels, which the game draws from their slots."""
+    wheels, r, w, (x, y, z) = [], 4.07, 2.84, BATTERY
+    battery = [box("battery", (x - 2.35, y, z - 4.7), (x + 2.35, y + 2.0, z + 4.7), m["dark"], 0.1), box("battery_lid", (x - 2.0, y + 1.9, z - 4.3), (x + 2.0, y + 2.2, z + 4.3), m["dark"], 0.1)]
+    battery += [cylinder(f"terminal{s}", (x + s * 1.35, y + 2.5, z + s * 3.05), 0.25, 0.6, m["dark"], axis="y", segments=10, bevel=0) for s in (-1, 1)]
     for z in (FRONT_Z, REAR_Z):
         for s in (-1, 1):
             tyre = [cylinder("tyre", (s * WHEEL_X, HUB_Y, z), r, w, m["dark"], axis="x", segments=28, bevel=0.4)]
@@ -522,7 +516,7 @@ def window(m, body_):
                          (s * WHEEL_X + w / 2 + 0.05, HUB_Y + r + 0.12, z + k * r + 0.22), m["dark"], 0)
                      for k in (-0.55, -0.2, 0.2, 0.55)]
             wheels.append(join(f"wheel{z}{s}", tyre, weighted=False))
-    picture([body_, join("picture_engine", parts)], PICTURE, wheels, beneath=[suspension_frame([(z, WHEEL_X - w / 2, HUB_Y) for z in (FRONT_Z, REAR_Z)])])
+    picture([body_, join("picture_battery", battery)], PICTURE, wheels, beneath=[suspension_frame([(z, WHEEL_X - w / 2, HUB_Y) for z in (FRONT_Z, REAR_Z)])])
 
 
 main()

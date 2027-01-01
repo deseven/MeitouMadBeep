@@ -7,10 +7,11 @@ public sealed partial class MadBeepMod
 {
     /// <summary>
     /// The Blade: a long low drop with thin walls, nose down, that the Ancients poured in one piece, 4.5 m long; small wheels of 0.32 m radius
-    /// far out on slim axles, the hind ones driven (or all four), the front ones steering, 3.1 m apart. In its back are a hollow for two riders,
-    /// a bay with the old winding round today's engine, and a ring whose deck of boards takes a small bay's kit; between riders and engine lies a
-    /// thick round arm; a 5 by 5 inventory of its own (art/build_blade.py makes its meshes). It hits the characters it runs into. The lightest
-    /// carrier: a 590 kg chassis that needs an engine, springs and tyres (<see cref="BladeSlots"/>).
+    /// far out on slim axles, the hind ones driven (or the front ones, or all four), the front ones steering, 3.1 m apart. In its back are a hollow
+    /// for two riders, a bay with the old machine's winding round the batteries it runs on, and a ring whose deck of boards takes a small bay's kit;
+    /// between riders and batteries lies a thick round arm; a 5 by 5 inventory of its own (art/build_blade.py makes its meshes). It hits the
+    /// characters it runs into. The lightest carrier: a 590 kg chassis that needs a motor, springs and tyres, and a battery to go anywhere
+    /// (<see cref="BladeSlots"/>: the stock ones make it 955 kg, 40 kW, 81 km/h).
     /// </summary>
     static VehicleDefinition Blade(string id, string name) => new(id)
     {
@@ -19,10 +20,11 @@ public sealed partial class MadBeepMod
         Mass = 590,
         DesignLoad = OneRider,
         Health = 600,
-        // The riders over the middle, the engine behind it, both low in the casting.
+        // The riders over the middle, the batteries behind it, both low in the casting.
         CentreOfMass = new Vector3(0, -2.6f, 0.5f),
-        Power = VehiclePower.Engine(0),
-        // Low and light, but open, and the arm lies across the wind: the stock V6 makes 105 km/h, only the tuned engines its gearbox's 130.
+        Power = OnBatteries,
+        // Low and light, but open, and the arm lies across the wind: one motor of 40 kW makes 81 km/h, two 105, the strongest two the 110 of their
+        // gearing.
         Drag = 0.26f,
         Resistance = 0.10f,
         Impacts = Impacts,
@@ -43,51 +45,52 @@ public sealed partial class MadBeepMod
         Lights = HeadLights(8.95f, 9.35f, 4.4f),
         // A car's twin horn (the framework's).
         Horn = new HornDefinition(),
-        // Out through the right window of the engine's bay and back along the flank (art/build_blade.py).
-        Exhausts = [new ExhaustPipe(new Vector3(-8.9f, 1.5f, -10.5f), new Vector3(-0.1f, 0.3f, -1))],
+        // The batteries' bay.
         WreckFire = new Vector3(0, 4, -3.2f),
         WreckFireSize = 15,
         Slots = BladeSlots(),
     };
 
     /// <summary>
-    /// The Blade's slots: its engine, standing as it is in the open bay behind the arm between the old winding's loops (the V10 diesel just fits
-    /// its 9.9), its gearbox (an overdrive one: it is light and low), its suspension (the off-road and the lifted ones on its lifted axles, the
-    /// body 10 and 18 cm higher) and its tyres, all needed, a place for an AWD kit (without one only the rear wheels are driven), and its bed, a
-    /// small bay on the boards of the tail's ring (y 0.75, z -9.7 to -20, 10.8 wide; art/build_blade.py): a bench for two, a trunk or a turret;
-    /// and scrap armour, more its walls don't carry.
+    /// The Blade's slots: a motor for each axle (the light size: no larger one fits under it), its batteries (on a tray in the open bay behind the
+    /// arm, between the old winding's loops: a medium one and, beside it, a light one), its suspension (the off-road and the lifted ones on its
+    /// lifted axles, the body 10 and 18 cm higher) and its tyres; one of the motors, suspension and tyres needed; and its bed, a small bay on the
+    /// boards of the tail's ring (y 0.75, z -9.7 to -20, 10.8 wide; art/build_blade.py): a bench for two, a trunk or a turret; and scrap armour,
+    /// more its walls don't carry.
     /// </summary>
     static SlotDefinition[] BladeSlots()
     {
         // The boards' top; the bench's riders have their feet on it, and so has the gunner.
         const float deck = 0.75f;
+        Springing[] springs = [new(Components.StockSprings, 40), new(Components.OffRoadSprings, 55, 1), new(Components.LongSprings, 70, 1.8f, 1.2f)];
         return
         [
-            Components.EngineBay("engine", "Engine", EngineTier.Medium) with
+            // The rear one hung on its axle ahead of the differential, the front one in the middle of its axle, in the nose's arch.
+            .. AxleMotors(EngineTier.Light, BladeRest, springs, radius: 3.2f, reach: 1500, louder: 0,
+                rear: (-10.85f, OnTop("blade", 0, -10.85f), Beside("blade", 1, -6), "madbeep_blade_motor_rear.mesh"),
+                front: (16.9f, OnTop("blade", 0, 16.9f), Beside("blade", 1, 16.9f), "madbeep_blade_motor_front.mesh")),
+            Components.BatteryBay("battery", "Right battery", EngineTier.Medium) with
             {
-                Required = true, Stock = Components.V6,
-                Mount = new Vector3(0, -2, -3.4f), Point = OnTop("blade", 0, -3.4f), Box = Beside("blade", -1, -3.4f),
-                Fit = (d, _) => Voiced(d, 0, 1500),
+                Stock = Components.MediumBattery, Mount = new Vector3(-1.7f, -2, -3.4f), Point = OnTop("blade", -1.7f, -3.4f), Box = Beside("blade", -1, -3.4f),
+                Adapt = battery => Held("blade", battery, EngineTier.Medium),
             },
-            Components.GearboxBay(EngineTier.Medium, Components.MediumOverdriveGearbox) with { Point = OnTop("blade", 0, 0), Box = Beside("blade", 1, 1.8f) },
-            // In the flank behind the left end of the arm, its filler on the bay's rim.
-            .. Tanked(EngineTier.Medium, ("Fuel tank", new Vector3(6.9f, 1, -3.4f), OnTop("blade", 6.9f, -3.4f), Beside("blade", 1, -5.2f))),
+            // A quarter turned, its length along the bay.
+            Components.BatteryBay("battery2", "Left battery", EngineTier.Light) with
+            {
+                Mount = new Vector3(2.6f, -2, -1.2f), Rotation = Quaternion.CreateFromAxisAngle(Vector3.UnitY, MathF.PI / 2), Point = OnTop("blade", 2.6f, -1.2f),
+                Box = Beside("blade", 1, 2), Adapt = battery => Held("blade", battery, EngineTier.Light, "second"),
+            },
             // The lifted suspension on the off-road one's axles, set 8 cm lower under longer springs.
-            Sprung(new SlotDefinition("suspension") { Point = OnTop("blade", -6, 16.9f), Box = Beside("blade", -1, 17.4f) },
-                [new(Components.StockSprings, 40), new(Components.OffRoadSprings, 55, 1), new(Components.LongSprings, 70, 1.8f, 1.2f)], BladeRest,
+            Covered(Sprung(new SlotDefinition("suspension") { Point = OnTop("blade", -6, 16.9f), Box = Beside("blade", -1, 17.4f) }, springs, BladeRest,
                 kit => kit.Id == Components.StockSprings.Id ? [new("madbeep_blade_axles.mesh")]
                     : kit.Id == Components.LongSprings.Id ? [new("madbeep_blade_axles_lifted.mesh") { Offset = new Vector3(0, -0.8f, 0) }]
-                    : [new("madbeep_blade_axles_lifted.mesh")]),
+                    : [new("madbeep_blade_axles_lifted.mesh")]), springs, "madbeep_blade_cover_rear.mesh", "madbeep_blade_cover_front.mesh"),
             new SlotDefinition("tyres")
             {
                 Name = "Wheels", Kind = Components.Tyres, Width = 6, Height = 6, Required = true, Stock = Components.AllTerrainTyres,
                 Mount = new Vector3(10, -3, -13.8f), Point = OnTop("blade", 10, -13.8f), Box = Beside("blade", 1, -13.8f), Draws = false, Empty = SlotDefinition.NoWheels,
                 Refuses = Not(Components.TrackUnits),
                 Fit = (d, tyres) => Shod(d, tyres),
-            },
-            new SlotDefinition("drive")
-            {
-                Name = "AWD", Kind = Components.Drive, Width = 6, Height = 4, Mount = new Vector3(0, -3, 5), Point = OnTop("blade", 4, 16.9f), Box = Beside("blade", 1, 16.9f), Draws = false,
             },
             new SlotDefinition("bed")
             {
@@ -99,7 +102,7 @@ public sealed partial class MadBeepMod
                         new SeatDefinition(new Vector3(3.1f, deck - 2.5f, -18.1f)) { Clip = Poses.SitLowTucked, Name = "Rear left", Side = 1, Secured = false },
                     ]),
                     (Components.BladeTrunk, [new("madbeep_blade_cargo.mesh")], null),
-                    // On its column behind the radiator, where even the longest barrel turns short of the arm.
+                    // On its column so far back on the boards that even the longest barrel turns short of the arm.
                     (Components.BladeTurret, [new("madbeep_blade_turret.mesh")],
                         [Gunner("Gunner", new Vector3(0, deck + 8.3f, -18), deck, 0, s => s with { Secured = false })])),
             },
@@ -114,9 +117,9 @@ public sealed partial class MadBeepMod
 
     /// <summary>
     /// The Blade's four wheels resting at (+-10.4, -3, 16.9), under the neck and clear of it when they steer, and at (+-10, -3, -13.8) under the tail's
-    /// ring, both on the drawn axles (its suspension's slot sets their mounts over that by their travel), small and narrow: radius 3.2. The rear ones
-    /// driven (an AWD kit drives all), the front ones steering, the left ones mirrored. Their travel is the off-road springs' (the stock ones have
-    /// 0.6 of it: 2).
+    /// ring, both on the drawn axles (its suspension's slot sets their mounts over that by their travel), small and narrow: radius 3.2. The front ones
+    /// steer, each pair is driven by its axle's motor (<see cref="AxleMotors"/>), the left ones mirrored. Their travel is the off-road springs' (the
+    /// stock ones have 0.6 of it: 2).
     /// </summary>
     static WheelDefinition[] BladeWheels()
     {
@@ -127,31 +130,31 @@ public sealed partial class MadBeepMod
         [
             wheel with { Mount = new Vector3(frontX, y, front), Steers = true },
             wheel with { Mount = new Vector3(-frontX, y, front), Steers = true, Mirrored = true },
-            wheel with { Mount = new Vector3(rearX, y, rear), Driven = true },
-            wheel with { Mount = new Vector3(-rearX, y, rear), Driven = true, Mirrored = true },
+            wheel with { Mount = new Vector3(rearX, y, rear) },
+            wheel with { Mount = new Vector3(-rearX, y, rear), Mirrored = true },
         ];
     }
 
     /// <summary>
-    /// The Blade's templates: a V8, off-road springs and all four wheels driven for the upgraded fit, the V10 fully tuned on long springs and
-    /// off-road tires for the top one; the bench or the trunk on the upgraded fit; and three gun cars: a double-barrel harpoon with the V10, a
-    /// twin turbo and a generator for the harpoon's electricity, and the machine gun and the Gatling gun on the upgraded fit, each spawned with
-    /// a crate of its rounds; and an off-road fit, a V8 diesel on low gears, lifted.
+    /// The Blade's templates: a motor at the front too, a dense battery and off-road springs for the upgraded fit, the strongest motors on long springs and
+    /// off-road tires and a dense battery in the flank as well for the top one; the bench on the upgraded fit, the trunk with the second battery; and three
+    /// gun cars, whose electricity comes out of the batteries: a double-barrel harpoon with the strongest motors, and the machine gun and the Gatling gun on
+    /// the upgraded fit, each spawned with a crate of its rounds; and an off-road fit, lifted, which climbs on the strongest motors with no more battery than it
+    /// comes with.
     /// </summary>
     static VehicleTemplate[] BladeTemplates(VehicleDefinition blade) =>
     [
         Template(blade, Upgraded, BladeUpgraded(blade)),
         Template(blade, Max,
         [
-            .. Engine("engine", Components.V10, FullTune(EngineTier.Medium)), .. Tanks(blade, true), ("suspension", Components.LongSprings),
-            ("tyres", Components.OffRoadTyres), ("drive", Components.TransferCase), ("armour", Components.ScrapPlates),
+            .. Motors(blade, Components.LightMotor3), .. Dense(blade, every: true), ("suspension", Components.LongSprings), ("tyres", Components.OffRoadTyres),
+            ("armour", Components.ScrapPlates),
         ]),
         Template(blade, "transport", [.. BladeUpgraded(blade), ("bed", Components.BladeBench)]),
-        Template(blade, "cargo", [.. BladeUpgraded(blade), .. Tanks(blade, true), ("bed", Components.BladeTrunk)]),
+        Template(blade, "cargo", [.. BladeUpgraded(blade), .. Dense(blade, every: true), ("bed", Components.BladeTrunk)]),
         Template(blade, "attack",
         [
-            .. BladeUpgraded(blade), .. Engine("engine", Components.V10, EngineUpgrades.MediumTwinTurbo, EngineUpgrades.MediumIntercooler, EngineUpgrades.MediumGenerator),
-            ("tyres", Components.OffRoadTyres), ("armour", Components.ScrapPlates),
+            .. BladeUpgraded(blade), .. Motors(blade, Components.LightMotor3), ("tyres", Components.OffRoadTyres),
             ("bed", Components.BladeTurret), .. Armed("bed", Components.DoubleHarpoonTurret),
         ]) with { Cargo = Heavies(2) },
         Template(blade, "machinegun", [.. BladeUpgraded(blade), ("bed", Components.BladeTurret), .. Armed("bed", Components.MachineGun)])
@@ -160,15 +163,13 @@ public sealed partial class MadBeepMod
             with { Cargo = new Dictionary<string, int> { [Components.GatlingCrateId] = 1 } },
         Template(blade, "off-road",
         [
-            .. Engine("engine", Components.V8Diesel, LightTune(EngineTier.Medium)), ("gearbox", Components.MediumLowGearbox), .. Tanks(blade, false),
-            ("suspension", Components.LongSprings), ("tyres", Components.OffRoadTyres), ("drive", Components.TransferCase),
-            ("armour", Components.ScrapPlates),
+            .. Motors(blade, Components.LightMotor3), ("suspension", Components.LongSprings), ("tyres", Components.OffRoadTyres), ("armour", Components.ScrapPlates),
         ]),
     ];
 
     static IEnumerable<(string, ComponentDefinition?)> BladeUpgraded(VehicleDefinition blade) =>
     [
-        .. Engine("engine", Components.V8, LightTune(EngineTier.Medium)), .. Tanks(blade, false), ("suspension", Components.OffRoadSprings),
-        ("tyres", Components.AllTerrainTyres), ("drive", Components.TransferCase), ("armour", Components.ScrapPlates),
+        .. Motors(blade, Components.LightMotor2), .. Dense(blade), ("suspension", Components.OffRoadSprings), ("tyres", Components.AllTerrainTyres),
+        ("armour", Components.ScrapPlates),
     ];
 }

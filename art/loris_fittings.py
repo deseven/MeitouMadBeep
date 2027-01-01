@@ -488,8 +488,8 @@ def plates(y, m):
     # The boiler between its bands, but for the steam pipe and what the cab covers.
     for name, h0, h1, a0, a1 in (("upper_left", 16.25, 20.85, -92, 47), ("upper_right", 16.25, 20.85, 133, 236), ("lower_left", 11.05, 14.95, -92, -6), ("lower_right", 11.05, 14.95, 133, 236)):
         jacket(y, m, f"jacket_{name}", h0, h1, a0, a1)
-    # The feed water beside the boiler, the tank below the platform with its filler left free.
-    bolted(y, m, "feed_plate", [(-12.5, 3.5, 3.0), (-12.5, 3.5, 12.2), (-12.5, 10.4, 12.2), (-12.5, 10.4, 3.0)], (-1, 0, 0))
+    # The feed water beside the boiler, its glass left free; the tank below the platform, its bent pipe left free.
+    bolted(y, m, "feed_plate", [(-12.5, 3.5, 3.0), (-12.5, 3.5, 11.15), (-12.5, 10.4, 11.15), (-12.5, 10.4, 3.0)], (-1, 0, 0))
     bolted(y, m, "feed_back_plate", [(-11.5, 3.5, 1.75), (-6.4, 3.5, 1.75), (-6.4, 10.4, 1.75), (-11.5, 10.4, 1.75)], (0, 0, -1))
     y.wall("low_plate", "+x", 11.85, [(1.5, -3.7), (8.5, -3.7), (8.5, 1.5), (6.6, 1.5), (6.6, -1.1), (3.5, -1.1), (3.5, 1.5), (1.5, 1.5)], 0.38, m["steel"], 0.1, worn=0.35)
     y.rivets("low_plate_bolts", [((12.23, h, z), (1, 0, 0)) for z in (2.4, 7.6) for h in (0.8, -2.9)], iron, 0.27, 0.17)

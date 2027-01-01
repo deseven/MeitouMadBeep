@@ -10,21 +10,21 @@ A code mod for [MeitouClient](https://github.com/VlcekM/MeitouClient) (an open r
 |---|---|---|
 | **Rat** | 2–4 | A buggy of planks and angle iron: light, open and cheap to run, with a bay for two more seats, a trunk or a turret. |
 | **Halo** | 2–4 | A buggy cut out of an ancient pod, on big rear wheels: a little heavier and tougher than the Rat. |
-| **Knot** | 2–4 | The oil drillers' buggy, with a big steam boiler behind its seats and fuel for over 1,000 kilometers. |
-| **Blade** | 2–4 | Two riders on an ancient casting with small wheels: the lightest car with a car's engine, quick and easily broken. |
+| **Knot** | 2–4 | The oil drillers' buggy, with a steam engine and its boiler behind the seats: heavy for its size, slow and strong. |
+| **Blade** | 2–4 | Two riders on an ancient casting with small wheels: a light electric car, quick and easily broken. |
 | **Puma** | 2–6 | The plain carrier: a closed cab and a bed for seats, cargo or a turret. |
-| **Deadhead** | 2–6 | A carrier whose cab is an ancient machine's head: heavier than the Puma, slower off the mark and much harder to break. |
-| **Keg** | 2–6 | The oil drillers' carrier: open seats before an upright steam boiler, on a frame that takes more than the Puma's. |
+| **Deadhead** | 2–6 | An electric carrier whose cab is an ancient machine's head: heavier than the Puma and much harder to break. |
+| **Keg** | 2–6 | The oil drillers' steam carrier: open seats before an upright boiler, on a frame that takes more than the Puma's. Slow and strong. |
 | **Bard** | 2–6 | A carrier made to be armored like a war beast: two riders in the open, until laced plates shut them in. |
 | **Biter** | 2–8 | A town gate on wheels: as heavy as a truck, with a bay for the biggest engines and room for two turrets. |
 | **Mule** | 3–13 | A medium truck: a hauler, a troop carrier, a gun truck or a fuel truck by what goes on its frame. |
 | **Brick** | 3–11 | A truck with a gatehouse for a cab: heavier, sturdier and slower than the Mule, and the only truck that takes heavy plating. |
-| **Loris** | 3–12 | A long truck with a steam boiler behind its cab and all of the Mule's uses, the fuel truck too. A turret fits on the deck ahead of the driver. |
-| **Ox** | 3–11 | A short truck that turns in little space, its cab sawn out of an ancient ring. |
+| **Loris** | 3–12 | A long steam truck, its boiler behind the cab, with all of the Mule's uses, the fuel truck too. A turret fits on the deck ahead of the driver. |
+| **Ox** | 3–11 | A short electric truck that turns in little space, its cab sawn out of an ancient ring. |
 | **Hog** | 3–9 | An armored assault half-track for a troop cabin or a gun deck. On full tracks it turns on the spot. |
 | **Pangolin** | 3–9 | An assault carrier on four big wheels, under scales of beaten plate: tougher and heavier than the Hog. |
 | **Bear** | 3–11 | A barge's tub on full tracks with a hold for cargo, troops or guns: the slowest and the toughest of the armored cars. |
-| **Furnace** | 3–9 | A six-wheeled road engine, a boiler with an open stand for its crew: heavy, strong and slow. |
+| **Furnace** | 3–9 | A six-wheeled steam engine for the road, a boiler with an open stand for its crew: heavy, strong and slow. |
 | **Foxhound** | 1–2 | A motorcycle, quick and with no protection at all. It leans into turns and can fall; a sidecar steadies it and takes a passenger, a turret or cargo. |
 | **Bones** | 1 | A motorcycle on a beast's skeleton: the lightest of all, with no sidecar. |
 | **Scabbard** | 1–3 | A heavy motorcycle that takes armor plates and a sidecar on either side, or on both. |
@@ -56,9 +56,9 @@ A code mod for [MeitouClient](https://github.com/VlcekM/MeitouClient) (an open r
 | Vehicle | Crew | Description |
 |---|---|---|
 | **Fly** | 1 | A one-seat scout helicopter: small, nimble and easily broken. |
-| **Well** | 1 | A wellhead that flies: slower and sturdier than the Fly, with a tank that takes it nearly four times as far. |
+| **Well** | 1 | A wellhead that flies on steam: about as fast as the Fly and sturdier, but slower to climb and to turn. From cold it takes two minutes to get into the air, and it can land in the shallows to draw water. |
 | **Kite** | 1 | A helicopter of poles, cloth and rope: the lightest and the slowest, and a hard knock breaks it. |
-| **Firefly** | 5–7 | A transport helicopter for five between two ringed rotors. Door guns, a cargo bay and armor are there too, but all of it together needs a stronger engine. |
+| **Firefly** | 5–7 | An electric transport helicopter for five between two ringed rotors. Door guns, a cargo bay and armor are there too, but all of it together needs stronger motors. |
 | **Skull** | 5–7 | A transport with a skull's face, riveted from scrap sheets: lighter and faster than the Firefly, and easier to bring down. |
 | **Derrick** | 5–7 | The plain transport, a drilling mast on its side: open seats and a frame that takes more than the Firefly's. |
 | **Shrimp** | 5–7 | The armored transport: heavier, slower and much tougher. |
@@ -68,7 +68,8 @@ A code mod for [MeitouClient](https://github.com/VlcekM/MeitouClient) (an open r
 ## Parts
 Most vehicles are built from parts: real items with a weight and a size, dragged in and out in the vehicle's window (Vehicle info in its menu) and shown on the model where they can be. A part's tooltip has its figures and lists the vehicles it fits. The common parts are shared, so a buggy's engine drives a skiff and a helicopter's makes a buggy very quick.
 
-- **Engines** come in three tiers (light, medium, heavy) and have slots of their own for upgrades such as turbos and generators. A bay takes its tier's engines and the smaller ones. A vehicle whose engine is too weak for its weight does not move, and says so.
+- **Engines** come in three tiers (light, medium, heavy) and have slots of their own for upgrades such as turbos and generators. A bay takes its tier's engines and the smaller ones. A vehicle whose engine is too weak for its weight does not move, and says so. Steam engines are built in and can't be changed.
+- **Electric motors** come in the same tiers and need no gearbox. Each drives an axle or a rotor: a car or a truck takes one or two, and where you put them decides which wheels are driven.
 - **Gearboxes** trade speed for pull: a low-range one moves a heavy load with a weak engine, an overdrive one needs a strong engine to show its speed.
 - **Tires and tracks** are each good on some ground and slower than all-terrain tires elsewhere. There are no road tires: Kenshi has few roads.
 - **Armor** comes as scrap plates, armor plates and heavy plating; the heavier kits are for the vehicles that can carry them.
@@ -76,14 +77,28 @@ Most vehicles are built from parts: real items with a weight and a size, dragged
 - **Bodies** for a vehicle's bays: seats, cabins, cargo and turret mounts.
 
 ## Fuel
-Engines burn the game's own Fuel item, 1 liter each, by the work they do: a diesel less than a petrol engine, a big one more than a small one, and about twice what a real vehicle of that kind would. At full throttle a tankful takes most cars and trucks 130 to 400 kilometers and most helicopters 40 to 85; the Knot and the Well are built to go much further.
+Engines burn the game's own Fuel item, 1 liter each, by the work they do: a diesel less than a petrol engine, a big one more than a small one, and about twice what a real vehicle of that kind would. At full throttle a tankful takes most cars and trucks 130 to 400 kilometers and most helicopters 40 to 85.
 
 - **To refuel**, choose Refuel in the vehicle's menu (with Shift held it becomes a permanent job). The fuel comes from what the character carries, the vehicle's storage or another vehicle nearby.
 - **Tanks** are parts in three sizes, each also as a bigger and heavier version. A tank keeps its fuel when it is taken out. The barges have theirs built in.
 - **A Mule or a Loris with a fuel tank on its frame** is a fuel truck: characters fill the vehicles around it from its 5,600 or 4,500 liters.
 
+## Steam
+The Knot, the Keg, the Loris, the Furnace and the Well run on water and carbon. On firm ground full stores take the cars and trucks about 50 kilometers until the water is gone and twice as far on the carbon, in sand and hills less; the Well flies about 35.
+
+- **Water** is free where there is a lake or a river: stop beside it and choose Draw water. A car or a truck that you send there drives into the shallows by itself. The game's Water item gives 10 liters.
+- **Carbon** is sold by whoever sells fuel, 2 kilograms a piece. Refill water and carbon in the vehicle's menu sends characters to fill both, as Refuel does.
+- **A cold boiler** takes 2 to 6 minutes to heat up, a big one the longest. You can send the vehicle off at once: it leaves when it is ready. The fire burns while the driver is aboard, and with Keep steam up also without them.
+- **Water tanks and bunkers** are parts in three sizes, each also as two bigger versions.
+
+## Batteries
+The Blade, the Deadhead, the Ox and the Firefly are electric. A full charge takes the cars and the truck 55 to 80 kilometers, less with a second motor, and the Firefly about 30.
+
+- **To charge**, choose Plug in where there is a generator: in a town, in an outpost or on the deck of another vehicle. The stock batteries are full after 8 hours of the game's clock at best, since they get only what the place has to spare. Until you unplug it the vehicle doesn't move, but its lamps and turrets work.
+- **Batteries** are parts in three sizes, each also as one that holds more and one that charges faster. They can't be filled by hand, but one that is taken out keeps its charge.
+
 ## Electricity
-A running engine makes electricity, a bigger one more, and a generator upgrade adds as much again. It powers the lamps, the turrets that need it while somebody mans them, and the buildings on a deck. What it can't supply is switched off, buildings first and lamps last. Only the driver starts and stops the engine, so leave it running if a parked gun truck needs its turrets.
+A running engine makes electricity, a bigger one more, and a generator upgrade adds as much again. It powers the lamps, the turrets that need it while somebody mans them, and the buildings on a deck. What it can't supply is switched off, buildings first and lamps last. Only the driver starts and stops the engine, so leave it running if a parked gun truck needs its turrets. A steam engine makes none until it is hot; an electric vehicle has it from its batteries at any time.
 
 ## Weapons
 Turret mounts come empty and take any of these; a mount without a gun is a plain seat.
@@ -102,9 +117,9 @@ Gunners fire what they carry first, then what is in the vehicle's ammo store, wh
 Every boat with an engine has one or two, dropped and weighed from its menu. Nothing else holds a boat in place, and a ship lowers its ramp only at anchor or aground.
 
 ## The vehicle's window and the HUD
-Vehicle info in a vehicle's menu opens its window, where everything about it is controlled: its condition, weapons and their switches, inventories, tanks, what limits its speed, its electricity and its parts.
+Vehicle info in a vehicle's menu opens its window, where everything about it is controlled: its condition, weapons and their switches, inventories, tanks, boiler or batteries, what limits its speed, its electricity and its parts.
 
-In the Meitou interface the vehicles you drive also show on the HUD: a panel with each one's health, fuel and ammunition, and a toolbar for speed limit, flying height, combat AI, anchors, ramps and lights. Both can be moved, changed and hidden in HUD Edit Mode. More about them is in the [framework's README](https://github.com/deseven/MeitouVehicleFramework#features).
+In the Meitou interface the vehicles you drive also show on the HUD: a panel with each one's health, what it runs on and its ammunition, and a toolbar for speed limit, flying height, combat AI, anchors, ramps, lights, steam and charging. Both can be moved, changed and hidden in HUD Edit Mode. More about them is in the [framework's README](https://github.com/deseven/MeitouVehicleFramework#features).
 
 ## Getting one
 Vehicles and parts can't be bought or built in the world yet, so they come from the console or the debug menu (F10):

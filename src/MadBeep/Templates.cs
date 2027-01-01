@@ -5,10 +5,10 @@ namespace MadBeep;
 /// <summary>
 /// The vehicles' templates (the framework's <see cref="VehicleTemplate"/>: the dev tools spawn a vehicle with one or refit one to it). Every
 /// vehicle with slots has the framework's <c>bare</c> and <c>stock</c>; the line every vehicle with an engine adds is the same by name,
-/// each better than the one before: <see cref="Upgraded"/> (a decent fit: a bigger engine with a light tune, bigger tanks, the rough-ground
-/// running gear, the lightest armour) and <see cref="Max"/> (the base vehicle at its best: the biggest engine its bay takes, fully tuned,
-/// the longest-range tanks and the best running gear and armour, which may roll harder). Neither adds an
-/// attachment (a bay's kit, a turret): the stock ones stay.
+/// each better than the one before: <see cref="Upgraded"/> (a decent fit: a bigger engine with a light tune or a motor for every axle, bigger
+/// tanks or dense batteries, the rough-ground running gear, the lightest armour) and <see cref="Max"/> (the base vehicle at its best: the biggest
+/// engine its bay takes, fully tuned, or the strongest motors, the longest-range tanks or a dense battery in every bay, and the best running gear
+/// and armour, which may roll harder). A steam engine stays what it is. Neither adds an attachment (a bay's kit, a turret): the stock ones stay.
 /// A vehicle's own templates (in its file) are fits for a role, mostly around an attachment with what it needs to carry it.
 /// </summary>
 public sealed partial class MadBeepMod
@@ -116,23 +116,24 @@ public sealed partial class MadBeepMod
     };
 
     /// <summary>
-    /// Every stocked tank bay of <paramref name="vehicle"/> with its stock tank's size's enlarged tank, or long-range one
+    /// Every stocked tank bay of <paramref name="vehicle"/>, or its bays for water and for carbon, with its stock one's size's enlarged one, or long-range one
     /// (<paramref name="longRange"/>); the bays a new one has empty stay so.
     /// </summary>
     static IEnumerable<(string, ComponentDefinition?)> Tanks(VehicleDefinition vehicle, bool longRange) =>
-        vehicle.Slots.Where(s => s.Kind == Components.TankKind && s.Stock is not null).Select(s =>
-        {
-            var size = Components.TankTier(s.Stock!);
-            return (s.Id, (ComponentDefinition?)((size, longRange) switch
-            {
-                (EngineTier.Light, false) => Components.LightEnlargedTank,
-                (EngineTier.Light, true) => Components.LightLongRangeTank,
-                (EngineTier.Medium, false) => Components.MediumEnlargedTank,
-                (EngineTier.Medium, true) => Components.MediumLongRangeTank,
-                (_, false) => Components.HeavyEnlargedTank,
-                _ => Components.HeavyLongRangeTank,
-            }));
-        });
+        vehicle.Slots.Where(s => s.Kind is Components.TankKind or Components.WaterKind or Components.CarbonKind && s.Stock is not null)
+            .Select(s => (s.Id, (ComponentDefinition?)Components.Larger(s.Stock!, longRange)));
+
+    /// <summary>
+    /// <paramref name="motor"/> in every motor slot of <paramref name="vehicle"/>.
+    /// </summary>
+    static IEnumerable<(string, ComponentDefinition?)> Motors(VehicleDefinition vehicle, ComponentDefinition motor) =>
+        vehicle.Slots.Where(s => s.Kind == Components.MotorKind).Select(s => (s.Id, (ComponentDefinition?)motor));
+
+    /// <summary>
+    /// The dense battery of its bay's size in every bay of <paramref name="vehicle"/> that comes with a battery, or in <paramref name="every"/> one.
+    /// </summary>
+    static IEnumerable<(string, ComponentDefinition?)> Dense(VehicleDefinition vehicle, bool every = false) =>
+        vehicle.Slots.Where(s => s.Kind == Components.BatteryKind && (every || s.Stock is not null)).Select(s => (s.Id, (ComponentDefinition?)Components.DenseBatteryFor(s)));
 
     /// <summary>
     /// <paramref name="turrets"/> in the mounts of the kit (or the MWP1's arm) in <paramref name="slot"/>, in their order.

@@ -1940,3 +1940,219 @@ msgstr "履带"
 
 msgid "Well"
 msgstr "韦尔"
+
+msgid "Light motor mkI"
+msgstr "轻型电机 mkI"
+
+msgid "Light motor mkII"
+msgstr "轻型电机 mkII"
+
+msgid "Light motor mkIII"
+msgstr "轻型电机 mkIII"
+
+msgid "Medium motor mkI"
+msgstr "中型电机 mkI"
+
+msgid "Medium motor mkII"
+msgstr "中型电机 mkII"
+
+msgid "Medium motor mkIII"
+msgstr "中型电机 mkIII"
+
+msgid "Heavy motor mkI"
+msgstr "重型电机 mkI"
+
+msgid "Heavy motor mkII"
+msgstr "重型电机 mkII"
+
+msgid "Heavy motor mkIII"
+msgstr "重型电机 mkIII"
+
+msgid "Light battery"
+msgstr "轻型电池"
+
+msgid "Dense light battery"
+msgstr "轻型高密度电池"
+
+msgid "Fast-charging light battery"
+msgstr "轻型快充电池"
+
+msgid "Medium battery"
+msgstr "中型电池"
+
+msgid "Dense medium battery"
+msgstr "中型高密度电池"
+
+msgid "Fast-charging medium battery"
+msgstr "中型快充电池"
+
+msgid "Heavy battery"
+msgstr "重型电池"
+
+msgid "Dense heavy battery"
+msgstr "重型高密度电池"
+
+msgid "Fast-charging heavy battery"
+msgstr "重型快充电池"
+
+msgid "Light water tank"
+msgstr "轻型水箱"
+
+msgid "Enlarged light water tank"
+msgstr "轻型加大水箱"
+
+msgid "Long-range light water tank"
+msgstr "轻型远程水箱"
+
+msgid "Medium water tank"
+msgstr "中型水箱"
+
+msgid "Enlarged medium water tank"
+msgstr "中型加大水箱"
+
+msgid "Long-range medium water tank"
+msgstr "中型远程水箱"
+
+msgid "Heavy water tank"
+msgstr "重型水箱"
+
+msgid "Enlarged heavy water tank"
+msgstr "重型加大水箱"
+
+msgid "Long-range heavy water tank"
+msgstr "重型远程水箱"
+
+msgid "Light carbon bunker"
+msgstr "轻型碳仓"
+
+msgid "Enlarged light carbon bunker"
+msgstr "轻型加大碳仓"
+
+msgid "Long-range light carbon bunker"
+msgstr "轻型远程碳仓"
+
+msgid "Medium carbon bunker"
+msgstr "中型碳仓"
+
+msgid "Enlarged medium carbon bunker"
+msgstr "中型加大碳仓"
+
+msgid "Long-range medium carbon bunker"
+msgstr "中型远程碳仓"
+
+msgid "Heavy carbon bunker"
+msgstr "重型碳仓"
+
+msgid "Enlarged heavy carbon bunker"
+msgstr "重型加大碳仓"
+
+msgid "Long-range heavy carbon bunker"
+msgstr "重型远程碳仓"
+
+msgid "An old open motor, its windings bare to the dust: the weakest of its size, but light and cheap."
+msgstr "老旧的开放式电机，绕组裸露在灰尘中：同尺寸中最弱，但又轻又便宜。"
+
+msgid "A closed motor with cooling fins: clearly stronger than the mkI, for a little more weight."
+msgstr "带散热片的封闭式电机：只重一点，却明显强于mkI。"
+
+msgid "Cooled by a blower of its own: the strongest of its size, and the quickest to empty a battery."
+msgstr "自带鼓风机冷却：同尺寸中最强，耗尽电池也最快。"
+
+msgid "Old cells in steel cases, cheap and plain. With enough power at hand they charge in eight hours."
+msgstr "装在钢壳里的旧电芯，便宜而朴素。电力充足时八小时即可充满。"
+
+msgid "Better cells, packed tightly: half as much charge again, but it takes half as long again to fill."
+msgstr "更好的电芯，排得更紧：电量多一半，充满所需的时间也多一半。"
+
+msgid "Plates that take a charge three times as fast, where the place has the power. A little heavier."
+msgstr "充电速度达三倍的极板，前提是当地电力充足。略重一些。"
+
+msgid "A plain riveted tank for a boiler's water: the smallest, and the lightest."
+msgstr "装锅炉用水的简单铆接水箱：最小，也最轻。"
+
+msgid "A strapped barrel for a boiler's water: a third more than the plain tank, for some more weight."
+msgstr "用绑带固定、装锅炉用水的大桶：比简单水箱多装三分之一，也重一些。"
+
+msgid "A wide saddle tank for a boiler: the most water, and the most weight to haul."
+msgstr "锅炉用的宽大鞍式水箱：装水最多，负重也最大。"
+
+msgid "A plain hopper for a boiler's carbon: the smallest, and the lightest."
+msgstr "装锅炉用碳的简单料斗：最小，也最轻。"
+
+msgid "A big wooden box for a boiler's carbon: a third more than the hopper, for some more weight."
+msgstr "装锅炉用碳的大木箱：比料斗多装三分之一，也重一些。"
+
+msgid "Two bins of carbon side by side for a boiler: for the longest trips, and the most weight to haul."
+msgstr "并排的两个碳箱，供锅炉使用：适合最远的路程，负重也最大。"
+
+msgid "Motors: light"
+msgstr "电机：轻型"
+
+msgid "Motors: medium"
+msgstr "电机：中型"
+
+msgid "Motors: heavy"
+msgstr "电机：重型"
+
+msgid "Batteries: light"
+msgstr "电池：轻型"
+
+msgid "Batteries: medium"
+msgstr "电池：中型"
+
+msgid "Batteries: heavy"
+msgstr "电池：重型"
+
+msgid "Water tanks: light"
+msgstr "水箱：轻型"
+
+msgid "Water tanks: medium"
+msgstr "水箱：中型"
+
+msgid "Water tanks: heavy"
+msgstr "水箱：重型"
+
+msgid "Carbon bunkers: light"
+msgstr "碳仓：轻型"
+
+msgid "Carbon bunkers: medium"
+msgstr "碳仓：中型"
+
+msgid "Carbon bunkers: heavy"
+msgstr "碳仓：重型"
+
+msgid "Water tank"
+msgstr "水箱"
+
+msgid "Rear tank"
+msgstr "后水箱"
+
+msgid "Carbon bunker"
+msgstr "碳仓"
+
+msgid "Rear bunker"
+msgstr "后碳仓"
+
+msgid "Rear motor"
+msgstr "后电机"
+
+msgid "Front motor"
+msgstr "前电机"
+
+msgid "Left motor"
+msgstr "左电机"
+
+msgid "Right motor"
+msgstr "右电机"
+
+msgid "Front battery"
+msgstr "前电池"
+
+msgid "Middle battery"
+msgstr "中部电池"
+
+msgid "Left battery"
+msgstr "左电池"
+
+msgid "Right battery"
+msgstr "右电池"

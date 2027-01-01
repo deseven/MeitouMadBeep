@@ -83,6 +83,7 @@ STRUT = [((4.3, -3.3, -4.2), 1.15), ((4.2, -3.35, -7.6), 0.80), ((4.9, -0.6, -11
 EYE = (0, 20.7, 1.05)                                                           # the old bore down through the nose, its towing eye now: x, z, radius
 SEAT = (14.05, 2.5, 0.62)                                                       # the seat of a part long gone, across the deck: z, half its width and length
 ARCH = (-3.45, 16.9, 1.95)                                                      # what the front axle goes through: y, z, radius
+PIT = (2.45, 1.8, -0.95)                                                        # the room over its motor in the roof of that: half its width and length, its top
 ARM, ARM_Y, ARM_Z = 1.5, 6.2, 2.6                                               # the arm across it: its radius, where it lies
 """The three openings in its back, in plan: the middle along z, half the width and the length, their corners in front and behind, the floor."""
 HOLLOW = dict(z=7.45, w=6.75, h=4.55, r=(3.8, 2.0), floor=-3.1)
@@ -194,7 +195,7 @@ class Drop:
         d = smin(d, np.maximum(np.hypot(mouth - 0.1, skin + 1.35) - 0.42, 0.6 - y), 0.2)
         d = smin(d, top(bay, 0.58), 0.28)
         d = smin(d, top(bed, 0.62), 0.28)
-        # Through the flanks: the long windows of the engine's bay, the row of holes along the bed.
+        # Through the flanks: the long windows of the batteries' bay, the row of holes along the bed.
         side = np.abs(x - self.wide(z)) - 2.4
         d = np.maximum(d, -np.maximum(window, 5.6 - x))
         d = smin(d, np.maximum(np.hypot(window - 0.35, skin - 0.05) - 0.46, side), 0.22)
@@ -207,6 +208,7 @@ class Drop:
         d = np.maximum(d, -np.maximum(rho - 0.12, np.abs(y + 1.5) - 4))
         arch = np.where(y > ARCH[0], np.hypot(y - ARCH[0], z - ARCH[1]), np.abs(z - ARCH[1])) - ARCH[2]
         d = np.maximum(d, -arch)
+        d = np.maximum(d, -np.maximum(x - PIT[0], oblong(z - ARCH[1], y + 3, PIT[1], PIT[2] + 3, 0.5)))
         d = np.maximum(d, -np.maximum(np.maximum(self.seat(P), -(skin + 0.50)), -y))
         for b in self.bites:
             d = np.maximum(d, -b(P))

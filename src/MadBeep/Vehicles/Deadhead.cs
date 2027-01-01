@@ -7,12 +7,12 @@ public sealed partial class MadBeepMod
 {
     /// <summary>
     /// The Deadhead: the head of an ancient machine, closed over its driver and passenger and carried on two girders, 5.2 m long (its physics box
-    /// 21 by 8 by 50, the dome over the riders a box of its own); its rear wheels of 0.41 m radius driven (or all four), the front ones steering,
-    /// 2.9 m apart. The engine stands in the head's waist between the front wheels, in view through the tear over it; a lamp sits in a barrel
-    /// on each cheek of the nose, and the plank bed behind takes a bay's kit; a 5 by 5 inventory of its own (art/build_deadhead.py makes its
-    /// meshes). It hits the characters it runs into. A 1420 kg chassis that needs an engine, springs and tyres (<see cref="DeadheadSlots"/>: its
-    /// stock V6, springs and all-terrain tyres make it 1894 kg, 80 kW, 85 km/h): the shell is as thick as a hand, so it is hard to break and slow
-    /// off the mark.
+    /// 21 by 8 by 50, the dome over the riders a box of its own); its rear wheels of 0.41 m radius driven (or the front ones, or all four), the front
+    /// ones steering, 2.9 m apart. The batteries it runs on stand in the head's waist between the front wheels, in view through the tear over them;
+    /// a lamp sits in a barrel on each cheek of the nose, and the plank bed behind takes a bay's kit; a 5 by 5 inventory of its own
+    /// (art/build_deadhead.py makes its meshes). It hits the characters it runs into. A 1420 kg chassis that needs a motor, springs and tyres, and a
+    /// battery to go anywhere (<see cref="DeadheadSlots"/>: the stock ones make it 1785 kg, 40 kW, 90 km/h): the shell is as thick as a hand, so it
+    /// is hard to break and slow off the mark.
     /// </summary>
     static VehicleDefinition Deadhead(string id, string name) => new(id)
     {
@@ -21,10 +21,10 @@ public sealed partial class MadBeepMod
         Mass = 1420,
         DesignLoad = OneRider,
         Health = 1300,
-        // The engine up front and the girders below, under a shell that is heavy itself.
+        // The batteries up front and the girders below, under a shell that is heavy itself.
         CentreOfMass = new Vector3(0, -3, 2),
-        Power = VehiclePower.Engine(0),
-        // The air drag of a blunt, closed head (about 2 m²): flat out it runs to its gearbox's redline, 85 km/h on the V6.
+        Power = OnBatteries,
+        // The air drag of a blunt, closed head (about 2 m²).
         Drag = 0.12f,
         Resistance = 0.12f,
         Impacts = Impacts,
@@ -46,50 +46,51 @@ public sealed partial class MadBeepMod
         Lights = HeadLights(5.25f, -0.35f, 25.7f),
         // A car's twin horn (the framework's).
         Horn = new HornDefinition(),
-        // Along under the doorway and up into the pot on the stump of the machine's arm (art/deadhead_shell.py's POT).
-        Exhausts = [new ExhaustPipe(new Vector3(-9, 10, -5.5f), new Vector3(0, 0.84f, -0.54f)) { Scale = 1.5f }],
-        // The tear over the engine.
+        // The tear over the batteries.
         WreckFire = new Vector3(-1, 3, 17),
         WreckFireSize = 15,
         Slots = DeadheadSlots(),
     };
 
     /// <summary>
-    /// The Deadhead's slots: its engine (the medium bay: every engine is drawn as it is, on two bearers between the girders, under a tear as wide as
-    /// the V10 diesel needs), its suspension (the off-road and the lifted ones on its lifted axles, the body 10 and 18 cm higher) and its tyres,
-    /// all three needed, a place for an AWD kit (without one only the rear wheels are driven), and its bed (planks at y -0.4, z -2.3 to -21.35):
-    /// four seats back to back, racks under half a shell, or a gun on a stand over the rear axle; and armour up to plates, which wall the bed in
-    /// but don't close it over its riders: their seats stay open.
+    /// The Deadhead's slots: a motor for each axle (the light size: a larger one has no room under the batteries), its batteries (a medium one standing
+    /// as it is between the girders, under the tear, and a place for a light one behind the cab), its suspension (the off-road and the lifted ones on
+    /// its lifted axles, the body 10 and 18 cm higher) and its tyres; one of the motors, suspension and tyres needed; and its bed (planks at y -0.4,
+    /// z -2.3 to -21.35): four seats back to back, racks under half a shell, or a gun on a stand over the rear axle; and armour up to plates, which
+    /// wall the bed in but don't close it over its riders: their seats stay open.
     /// </summary>
     static SlotDefinition[] DeadheadSlots()
     {
+        Springing[] springs = [new(Components.StockSprings, 40), new(Components.OffRoadSprings, 55, 1), new(Components.LongSprings, 70, 1.8f, 1.2f)];
         return
         [
-            Components.EngineBay("engine", "Engine", EngineTier.Medium) with
+            // The rear one at its differential's nose, the front one in line with the axle, under the batteries.
+            .. AxleMotors(EngineTier.Light, DeadheadRest, springs, radius: 3.95f, reach: 1500, louder: 0,
+                rear: (-10.1f, OnTop("deadhead", 0, -10.1f), Beside("deadhead", 1, -5.5f), "madbeep_deadhead_motor_rear.mesh"),
+                front: (15.8f, OnTop("deadhead", 0, 14.6f), Beside("deadhead", 1, 10.5f), "madbeep_deadhead_motor_front.mesh")),
+            // Over the front motor, as far ahead as leaves room for its cable behind.
+            Components.BatteryBay("battery", "Front battery", EngineTier.Medium) with
             {
-                Required = true, Stock = Components.V6,
-                Mount = new Vector3(0, -3.7f, 16.8f), Point = OnTop("deadhead", 0, 16.8f), Box = Beside("deadhead", 1, 16.8f),
-                Fit = (d, _) => Voiced(d, 0, 1500),
+                Stock = Components.MediumBattery, Mount = new Vector3(0, -2.2f, 17.3f), Point = OnTop("deadhead", 0, 20), Box = Beside("deadhead", 1, 19.5f),
+                Adapt = battery => Held("deadhead", battery, EngineTier.Medium),
             },
-            Components.GearboxBay(EngineTier.Medium, Components.StockGearbox(EngineTier.Medium)) with { Point = OnTop("deadhead", 0, 9), Box = Beside("deadhead", -1, 8.5f) },
-            // Under the bed, behind the cab.
-            .. Tanked(EngineTier.Medium, ("Fuel tank", new Vector3(7, -3.3f, -4.9f), OnTop("deadhead", 7, -5), Beside("deadhead", 1, -5))),
+            // Under the bed, behind the cab, turned to fit between the girder and the planks' edge.
+            Components.BatteryBay("battery2", "Left battery", EngineTier.Light) with
+            {
+                Mount = new Vector3(7, -4.8f, -5.7f), Rotation = Quaternion.CreateFromAxisAngle(Vector3.UnitY, MathF.PI / 2),
+                Point = OnTop("deadhead", 7, -5), Box = Beside("deadhead", 1, 2), Adapt = battery => Held("deadhead", battery, EngineTier.Light, "second"),
+            },
             // The lifted suspension on the off-road one's axles, set 8 cm lower under longer springs.
-            Sprung(new SlotDefinition("suspension") { Point = OnTop("deadhead", -5.3f, 15.2f), Box = Beside("deadhead", -1, 15.7f) },
-                [new(Components.StockSprings, 40), new(Components.OffRoadSprings, 55, 1), new(Components.LongSprings, 70, 1.8f, 1.2f)], DeadheadRest,
+            Covered(Sprung(new SlotDefinition("suspension") { Point = OnTop("deadhead", -5.3f, 15.2f), Box = Beside("deadhead", -1, 15.7f) }, springs, DeadheadRest,
                 kit => kit.Id == Components.StockSprings.Id ? [new("madbeep_deadhead_axles.mesh")]
                     : kit.Id == Components.LongSprings.Id ? [new("madbeep_deadhead_axles_lifted.mesh") { Offset = new Vector3(0, -0.8f, 0) }]
-                    : [new("madbeep_deadhead_axles_lifted.mesh")]),
+                    : [new("madbeep_deadhead_axles_lifted.mesh")]), springs, "madbeep_deadhead_cover_rear.mesh", "madbeep_deadhead_cover_front.mesh"),
             new SlotDefinition("tyres")
             {
                 Name = "Wheels", Kind = Components.Tyres, Width = 6, Height = 6, Required = true, Stock = Components.AllTerrainTyres,
                 Mount = new Vector3(9.5f, DeadheadRest, -13.5f), Point = OnTop("deadhead", -9.5f, -13.5f), Box = Beside("deadhead", -1, -13.5f), Draws = false, Empty = SlotDefinition.NoWheels,
                 Refuses = Not(Components.TrackUnits),
                 Fit = (d, tyres) => Shod(d, tyres),
-            },
-            new SlotDefinition("drive")
-            {
-                Name = "AWD", Kind = Components.Drive, Width = 6, Height = 4, Mount = new Vector3(0, -3, 2), Point = OnTop("deadhead", 0, 4), Box = Beside("deadhead", 1, 4), Draws = false,
             },
             new SlotDefinition("bed")
             {
@@ -121,8 +122,8 @@ public sealed partial class MadBeepMod
 
     /// <summary>
     /// The Deadhead's four wheels resting at (+-9.5, -4.6, 15.8), out beside the head's waist, and (+-9.5, -4.6, -13.5) beside the bed (its
-    /// suspension's slot sets their mounts over that by their travel), radius 3.95 without a tyre's own: the rear ones driven (an AWD kit drives
-    /// all), the front ones steering, the left ones mirrored. Their travel is the off-road springs' (the stock ones have 0.6 of it: 2).
+    /// suspension's slot sets their mounts over that by their travel), radius 3.95 without a tyre's own: the front ones steer, each pair is driven by
+    /// its axle's motor (<see cref="AxleMotors"/>), the left ones mirrored. Their travel is the off-road springs' (the stock ones have 0.6 of it: 2).
     /// </summary>
     static WheelDefinition[] DeadheadWheels()
     {
@@ -133,32 +134,32 @@ public sealed partial class MadBeepMod
         [
             wheel with { Mount = new Vector3(x, y, front), Steers = true },
             wheel with { Mount = new Vector3(-x, y, front), Steers = true, Mirrored = true },
-            wheel with { Mount = new Vector3(x, y, rear), Driven = true },
-            wheel with { Mount = new Vector3(-x, y, rear), Driven = true, Mirrored = true },
+            wheel with { Mount = new Vector3(x, y, rear) },
+            wheel with { Mount = new Vector3(-x, y, rear), Mirrored = true },
         ];
     }
 
     /// <summary>
-    /// The Deadhead's templates: a V8 and scrap plates for the upgraded fit; the V10 fully tuned, lifted, under armor plates for the top one; the
-    /// benches and the racks on the upgraded fit; an off-road fit (a V8 diesel on low gears, lifted); and three gun trucks: a double-barrel
-    /// harpoon behind armor plates, the V10 with a twin turbo and a generator for its electricity; the heavy machine gun on the upgraded fit,
-    /// its ammo store full (a crate and four cans: 1400 rounds); and the Gatling gun on the same fit, turned by the V8's own electricity, with a
-    /// crate and four cans of its rounds (5000: over 4 minutes of fire).
+    /// The Deadhead's templates: a motor at the front too, a dense battery, off-road springs and scrap plates for the upgraded fit; the strongest motors,
+    /// lifted, under armor plates with a dense battery behind the cab as well for the top one; the benches on the upgraded fit, the racks with the second
+    /// battery; an off-road fit, lifted, which climbs on the strongest motors with no more battery than it comes with; and three gun trucks, whose
+    /// electricity comes out of the batteries: a double-barrel harpoon behind armor plates with the strongest motors; the heavy machine gun on the
+    /// upgraded fit, its ammo store full (a crate and four cans: 1400 rounds); and the Gatling gun on the same fit, with a crate and four cans of its
+    /// rounds (5000: over 4 minutes of fire).
     /// </summary>
     static VehicleTemplate[] DeadheadTemplates(VehicleDefinition deadhead) =>
     [
         Template(deadhead, Upgraded, DeadheadUpgraded(deadhead)),
         Template(deadhead, Max,
         [
-            .. Engine("engine", Components.V10, FullTune(EngineTier.Medium)), .. Tanks(deadhead, true), ("suspension", Components.LongSprings),
-            ("tyres", Components.OffRoadTyres), ("drive", Components.TransferCase), ("armour", Components.ArmourPlates),
+            .. Motors(deadhead, Components.LightMotor3), .. Dense(deadhead, every: true), ("suspension", Components.LongSprings),
+            ("tyres", Components.OffRoadTyres), ("armour", Components.ArmourPlates),
         ]),
         Template(deadhead, "transport", [.. DeadheadUpgraded(deadhead), ("bed", Components.DeadheadBenches)]),
-        Template(deadhead, "cargo", [.. DeadheadUpgraded(deadhead), .. Tanks(deadhead, true), ("bed", Components.DeadheadRacks)]),
+        Template(deadhead, "cargo", [.. DeadheadUpgraded(deadhead), .. Dense(deadhead, every: true), ("bed", Components.DeadheadRacks)]),
         Template(deadhead, "attack",
         [
-            .. DeadheadUpgraded(deadhead), .. Engine("engine", Components.V10, EngineUpgrades.MediumTwinTurbo, EngineUpgrades.MediumIntercooler, EngineUpgrades.MediumGenerator),
-            ("tyres", Components.OffRoadTyres), ("armour", Components.ArmourPlates),
+            .. DeadheadUpgraded(deadhead), .. Motors(deadhead, Components.LightMotor3), ("tyres", Components.OffRoadTyres), ("armour", Components.ArmourPlates),
             ("bed", Components.DeadheadGunTub), .. Armed("bed", Components.DoubleHarpoonTurret),
         ]) with { Cargo = Heavies(4) },
         Template(deadhead, "machinegun", [.. DeadheadUpgraded(deadhead), ("bed", Components.DeadheadGunTub), .. Armed("bed", Components.MachineGun)])
@@ -167,15 +168,14 @@ public sealed partial class MadBeepMod
             with { Cargo = new Dictionary<string, int> { [Components.GatlingCrateId] = 1, [Components.GatlingCanId] = 4 } },
         Template(deadhead, "off-road",
         [
-            .. Engine("engine", Components.V8Diesel, LightTune(EngineTier.Medium)), ("gearbox", Components.MediumLowGearbox), .. Tanks(deadhead, false),
-            ("suspension", Components.LongSprings), ("tyres", Components.OffRoadTyres), ("drive", Components.TransferCase),
+            .. Motors(deadhead, Components.LightMotor3), ("suspension", Components.LongSprings), ("tyres", Components.OffRoadTyres),
             ("armour", Components.ScrapPlates),
         ]),
     ];
 
     static IEnumerable<(string, ComponentDefinition?)> DeadheadUpgraded(VehicleDefinition deadhead) =>
     [
-        .. Engine("engine", Components.V8, LightTune(EngineTier.Medium)), .. Tanks(deadhead, false), ("suspension", Components.OffRoadSprings),
-        ("tyres", Components.AllTerrainTyres), ("drive", Components.TransferCase), ("armour", Components.ScrapPlates),
+        .. Motors(deadhead, Components.LightMotor2), .. Dense(deadhead), ("suspension", Components.OffRoadSprings), ("tyres", Components.AllTerrainTyres),
+        ("armour", Components.ScrapPlates),
     ];
 }

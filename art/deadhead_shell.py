@@ -2,7 +2,7 @@
 vehicle with it, deadhead_kits.py what is bought for it.
 
 Everything is in the vehicle's own space (units of 10 cm; +x left, y up, z forward, the origin in the middle of the physics box). The ground at
-rest is at y -8.7. What Vehicles/Deadhead.cs has too: SEAT, WHEEL_X, FRONT_Z, REAR_Z, HUB_Y, LAMP, POT, ENGINE, BENCH, GUN, GUNNER.
+rest is at y -8.7. What Vehicles/Deadhead.cs has too: SEAT, WHEEL_X, FRONT_Z, REAR_Z, HUB_Y, LAMP, MOTOR_Z, BATTERY, SECOND, BENCH, GUN, GUNNER.
 """
 import math
 import random
@@ -19,14 +19,15 @@ from formkit import Body, V, bolts, capped, grid, revolve
 SEAT = (3.8, -5.9, 1.6)            # the riders' seat points (+-x, y, z): the driver at -x
 WHEEL_X, FRONT_Z, REAR_Z, HUB_Y = 9.5, 15.8, -13.5, -4.6
 LAMP = (5.2, -0.3, 25.0)           # the left lamp's glass, in the barrel on the nose's cheek; the right one at -x
-POT = (-9.0, 10.0, -5.5)           # the mouth of the pot on the arm's stump: the exhaust's end
-ENGINE = (0.0, -3.7, 16.8)         # the middle of the engine's underside
+MOTOR_Z = -10.1                    # the rear motor's shaft, as high as the hubs; the front one is in line with its axle
+BATTERY, SECOND = (0.0, -2.2, 17.3), (7.0, -4.8, -5.7)  # the middles of the batteries' undersides; the second is turned, its +x to the rear
 BENCH = (3.35, -2.9, -12.25)       # the four on the bed: +-x, y, and the z they sit 1.05 before and behind, back to back
 GUN, GUNNER = (0.0, 9.6, -13.5), (0.0, -0.4, -9.4)  # the foot of the gun on the pedestal, its gunner's seat point (on the planks)
 
 # --- the bed (the bay's kits stand on it: keep its floor) ------------------------------------------------------------------------------------
 BED_Y, BED_FRONT, BED_BACK, BED_X = -0.4, -2.3, -21.35, 7.1
 
+POT = (-9.0, 10.0, -5.5)           # the mouth of the pot on the arm's stump
 FLOOR_Y = SEAT[1] + 2.5
 SILL = -3.4
 GIRDER_X = 3.9
@@ -82,7 +83,7 @@ class Placed(Body):
         return self._turn(self.body.normal(z, angle))
 
 
-# The head: shoulders over the riders, a waist between the front wheels just wide enough for the largest engine, a blunt heavy nose. Its dents:
+# The head: shoulders over the riders, a waist between the front wheels for the batteries, a blunt heavy nose. Its dents:
 # (z, angle, radius, depth).
 POD = Pod([(-3.2, 8.6, -5.4, 9.7, 2.6), (0.5, 9.3, -5.6, 10.4, 2.6), (3.5, 9.5, -5.6, 10.6, 2.6), (6.4, 9.4, -5.4, 10.2, 2.6), (8.3, 9.1, -5.2, 9.45, 2.6),
            (9.6, 8.6, -5.0, 8.1, 2.55), (10.8, 7.9, -4.75, 6.85, 2.5), (12.4, 7.0, -4.4, 6.05, 2.45), (14.5, 6.3, -4.1, 5.6, 2.4), (17.0, 6.2, -4.1, 5.3, 2.45),
@@ -630,8 +631,7 @@ def joint(name, m, add, body, cut, a, height, wide):
 
 LOW = flank(POD, 3.0, SILL, 1)      # where the shell ends over the sills
 
-# The tear over the engine, its tips (z, angle, how far each is bent out): from the left cheek over the crown to the right flank. It is as wide as
-# the largest engine needs, whose top reaches out of it.
+# The tear over the batteries, its tips (z, angle, how far each is bent out): from the left cheek over the crown to the right flank.
 GASH = [(21.3, 13, 0.5), (22.1, 38, 1.7), (21.5, 70, 0.6), (21.2, 84, 1.3), (19.5, 121, 0.5), (18.9, 133, 1.0), (17.7, 161, 0.6), (15.8, 174, 0.7),
         (13.7, 168, 1.2), (13.3, 140, 0.4), (12.9, 124, 0.9), (13.0, 80, 0.4), (13.7, 59, 0.8), (17.3, 45, 0.5), (19.0, 21, 0.9), (20.1, 8, 0.2)]
 # The louvres on the left flank (z).

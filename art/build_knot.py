@@ -2,8 +2,9 @@
 drillers have no angle iron, they have old pipe, so its frame is welded of that: two rails along the floor, a hoop behind the seats and a second one behind the
 boiler, tubes from one to the other over it and under its ends, two stays from the second hoop down to the tail, a low hoop in front under a short nose of
 sheet. The boiler is a pale pressure vessel that lies across between the hoops, wider than the frame, over its firebox on the right and the open steam engine in the
-middle (build_steam.py's meshes, placed by Knot.cs); oil and water are in a flat tank behind the seats' backs. A small bay lies over the rear axle. Beside the
-body: what the bay takes (a bench, a tool chest, a gun's stand) and the armour.
+middle (build_steam.py's meshes, placed by Knot.cs). Behind the seats' backs its water is in a flat tank on the right and its coal in an open bunker on the left,
+and a pail of coal stands ready by the fire's door. A small bay lies over the rear axle. Beside the body: what the bay takes (a bench, a tool chest, a gun's stand)
+and the armour.
 
     KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python build_knot.py -- <textures dir> <out dir> [--quick] [--picture <png>] [--icons <dir>]
 
@@ -44,9 +45,10 @@ DRUM_Y, DRUM_Z, DRUM_R, DRUM_HALF, SADDLE = 7.8, -6.3, 4.5, 8.4, 7.05
 FLUE, MOUTH = V((-4.5, 0, -3.6)), 16.4     # where the chimney stands on it, and the height of its mouth (Knot.cs)
 END = 11.9                                 # how far out what stands before its ends lies
 FIRE = (-6.0, -3.0), (-8.9, -2.5), -1.94   # the firebox: its sides, its back and front, its bottom
-BURNER = V((-4.5, -0.7, FIRE[1][1]))       # the middle of the burner's back, on the firebox's front
 SHAFT, SIZE = V((0, -0.45, -9.0)), 0.8     # the steam engine: the middle of its shaft and its size (Knot.cs); its measures are steamkit.py's times that
 LINE = -1.3                                # the z of the steam's pipes between the boiler and what stands on the hoop
+# What the boiler lives on, at the riders' backs: the foot of the water's tank and of the coal's bunker, the tank's top, how far from the middle they begin and end.
+STORE, TOP, INNER, OUTER = LOW + THIN + 0.05, 5.7, 0.08, WIDE - RAIL - 0.12
 # What the bay takes: its riders' and its gunner's seats' z, their points as low over the grating as the front ones over theirs, and the gun's foot (Knot.cs).
 # The foot is as low as the longest barrel lets it be (3.5 over it, 12.9 long): turned to any side and tilted down as far as it goes, by 20 degrees, that
 # passes 0.2 over the manhole's handle and the ties between the hoops. It is so far back that the barrel ends 0.5 before the chimney's cage, and what hangs up
@@ -323,8 +325,8 @@ def boiler(m):
 
 
 def firebox(m):
-    """The fire under the boiler's right half: a box of plate up to its belly, irons round its edges riveted to both. In its outer side the door, in its front, behind
-    the water, the burner. The chimney stands on the boiler over it, the drillers' cage on its mouth to catch the sparks, strapped to the tie over the boiler."""
+    """The fire under the boiler's right half: a box of plate up to its belly, irons round its edges riveted to both, in its outer side the door. The chimney stands
+    on the boiler over it, the drillers' cage on its mouth to catch the sparks, strapped to the tie over the boiler."""
     x, iron, wall, dark = Mould("firebox"), m["iron"], m["flange"], m["burnt"]
     (x0, x1), (z0, z1), low = FIRE
     zs = [z0 + (z1 - z0) * i / 8 for i in range(9)]
@@ -349,8 +351,6 @@ def firebox(m):
         x.box(f, 0.24, 0.66, 0.03, m["hole"], 0.0, z=0.45, u=u, tone=0.35)
     x.bar(f.p(0.95, 0.0, 0.5), f.p(1.85, 0.0, 0.5), 0.3, 0.16, m["raw"], f.out, tones=[1.1, 1.2])
     x.turned(f.p(1.15, 0.0, 0.5), f.out, [(0, 0.13), (0.5, 0.13), (0.55, 0.2), (0.75, 0.2)], m["raw"], 7)
-    # the burner
-    x.turned(BURNER, "+z", [(-0.05, 0.8), (0.14, 0.8), (0.18, 0.55), (0.5, 0.52), (0.56, 0.28), (0.9, 0.25)], iron, 10, tones=[0.7, 1.15, 0.8, 1.0, 1.2, 1.2])
     # the chimney: its foot fitted to the boiler's shoulder, two lengths of pipe
     level = lambda q, y: [V((p.x, y, p.z)) for p in collar_on(FLUE, q, 0)]
     x.loft([collar_on(FLUE, 1.5, -0.05), collar_on(FLUE, 1.5, 0.16), collar_on(FLUE, 1.0, 0.2)], m["paint"], (False, False), tones=[0.6, 0.95, 0.7])
@@ -403,37 +403,146 @@ def steam(m):
     return [x.done()]
 
 
-def tanks(m):
-    """The two flat tanks behind the seats' backs, on the tube between the front hoop's feet and between two irons from leg to leg: the right one, before the fire, has
-    the water, the left one the oil. Each has its own filler; a thin pipe with a cock in it takes the oil to the burner."""
-    x, y0, y1, iron = Mould("tanks"), LOW + THIN + 0.05, 5.7, m["iron"]
-    half, y = WIDE - RAIL - 0.12, (y0 + y1) / 2
+def water(m):
+    """The water's flat tank behind the driver, on the tube between the front hoop's feet. In its top a wide mouth for a bucket under a hinged lid, on its front,
+    where both riders see it between the seats' backs, a gauge glass. A thin pipe takes the water up to the boiler's belly, through a cock and a valve that lets
+    nothing back. Two irons from leg to leg hold it, and the bunker beside it."""
+    x, y, iron, raw = Mould("water"), (STORE + TOP) / 2, m["iron"], m["raw"]
     f = Frame((0, y, hoop_z(y)), (0, LEAN, 1), (0, 1, -LEAN))
-    w, h = half - 0.08, y1 - y0
-    for s, mat in ((-1, m["lead"]), (1, m["plain"])):
-        x.rect(f, w, h, [(-0.42, -0.16), (-0.28, 0), (0.62, 0), (0.76, -0.16)], mat, 0.6, 2, (True, True), u=s * (w / 2 + 0.08), tones=[0.9, 1.1, 1.1, 1.0])
-        neck = f.p(s * 5.5, h / 2 - 0.05, 0.17)
-        x.turned(neck, "+y", [(-0.15, 0.66), (0.5, 0.62), (0.52, 0.84), (0.95, 0.84), (1.03, 0.7)], m["flange"], 10, (False, True), tones=[0.7, 1.0, 1.0, 1.25, 1.2])
-        x.bar(neck + V((-0.8, 1.12, 0.1)), neck + V((0.8, 1.12, -0.1)), 0.24, 0.22, m["raw"])
-        if s > 0:
-            x.oil.append((tuple(neck), 3.0))
-        for v, e in ((1.7, 0.84), (1.7, -0.5)):                               # the irons they are held between
-            x.bar(f.p(s * (WIDE - 0.3), v, e), f.p(0, v, e), 0.16, 0.8, iron, f.up, tones=[1.1, 1.1])
-
-    def tap(u, y):                                                            # a cock on a tank's back; returns where the pipe goes on
-        p = V((u, y, hoop_z(y) - 0.42))
-        x.turned(p, "-z", [(-0.05, 0.36), (0.1, 0.36), (0.13, 0.22), (0.4, 0.22)], m["flange"], 8, tones=[0.8, 1.15, 0.9, 1.0])
-        x.turned(p + V((0, -0.1, -0.27)), "+y", [(0, 0.14), (0.42, 0.14)], m["raw"], 6)
-        x.bar(p + V((-0.34, 0.36, -0.27)), p + V((0.34, 0.36, -0.27)), 0.16, 0.1, m["raw"])
-        return p + V((0, 0, -0.3))
-    p, q = tap(1.1, BURNER.y), BURNER + V((0, 0, 0.8))
-    x.pipe([p, (p.x, p.y, -0.72), (q.x, p.y, -0.72), q], 0.16, m["raw"], 6, 0.5, 2)
-    # the water's goes up to the boiler's belly, through a valve that lets nothing back
-    p = tap(-2.7, -1.3)
+    w, h = OUTER - INNER, TOP - STORE
+    x.rect(f, w, h, [(-0.42, -0.16), (-0.28, 0), (0.62, 0), (0.76, -0.16)], m["lead"], 0.6, 2, (True, True), u=-(w / 2 + INNER), tones=[0.9, 1.1, 1.1, 1.0])
+    for s in (-1, 1):
+        for e in (0.84, -0.5):
+            x.bar(f.p(s * (WIDE - 0.3), 1.7, e), f.p(0, 1.7, e), 0.16, 0.8, iron, f.up, tones=[1.1, 1.1])
+    # the mouth and its lid
+    c = f.p(-4.3, h / 2, 0.15)
+    oval = lambda e, g: [c + V((u, e, v)) for u, v in rrect(2.7 + 2 * g, 1.1 + 2 * g, 0.5 + g, 3)]
+    x.loft([oval(-0.1, 0), oval(0.4, 0), oval(0.4, 0.13), oval(0.52, 0.13)], m["lead"], (False, True), tones=[0.7, 1.0, 1.15, 1.2])
+    x.loft([oval(0.53, 0.1), oval(0.55, 0.17), oval(0.68, 0.17), oval(0.8, -0.05), oval(0.84, -0.3)], m["blue"], (False, True), tones=[0.6, 1.0, 1.25, 1.1, 1.0])
+    for u in (-0.7, 0.7):                                                     # its hinge, and the bow it is lifted by
+        x.turned(c + V((u - 0.25, 0.6, -0.78)), "+x", [(0, 0.15), (0.5, 0.15)], raw, 6)
+    x.pipe([c + V((-0.55, 0.75, 0.05)), c + V((-0.45, 1.2, 0.05)), c + V((0.45, 1.2, 0.05)), c + V((0.55, 0.75, 0.05))], 0.1, raw, 5, 0.25, 2, (False, False))
+    # the gauge glass, before the irons
+    g, low, mid, high = f.moved(-0.44, 0, 1.13), -1.0, 1.1, 3.0
+    for v in (low, high):
+        x.turned(g.p(0, v, -0.4), g.out, [(0, 0.26), (0.08, 0.26), (0.1, 0.14), (0.22, 0.14), (0.24, 0.2), (0.56, 0.2), (0.6, 0.12)], m["accent"], 7, (False, True), tones=[0.8, 1.2, 0.8, 0.9, 1.1, 1.3, 1.2])
+    for a, b, tone in ((low, mid, (0.62, 0.78, 0.9)), (mid, high, 1.7)):
+        x.turned(g.p(0, a), g.up, [(0, 0.11), (b - a, 0.11)], m["glass"], 6, (False, False), tones=[tone, tone])
+    for u in (-0.17, 0.17):
+        x.bar(g.p(u, low, 0.06), g.p(u, high, 0.06), 0.06, 0.06, raw, g.out, (False, False), tones=[1.1, 1.2])
+    # the pipe to the boiler
+    p = V((-2.7, -1.3, hoop_z(-1.3) - 0.42))
+    x.turned(p, "-z", [(-0.05, 0.36), (0.1, 0.36), (0.13, 0.22), (0.4, 0.22)], m["flange"], 8, tones=[0.8, 1.15, 0.9, 1.0])
+    x.turned(p + V((0, -0.1, -0.27)), "+y", [(0, 0.14), (0.42, 0.14)], raw, 6)
+    x.bar(p + V((-0.34, 0.36, -0.27)), p + V((0.34, 0.36, -0.27)), 0.16, 0.1, raw)
+    p.z -= 0.3
     n = V((0, -0.62, 0.785)).normalized()
     q = V((p.x, DRUM_Y, DRUM_Z)) + n * DRUM_R
     x.turned(q, n, [(-0.1, 0.55), (0.12, 0.55), (0.15, 0.3), (0.3, 0.3), (0.35, 0.42), (0.75, 0.42), (0.8, 0.24), (0.95, 0.24)], m["flange"], 8, tones=[0.7, 1.15, 0.8, 0.9, 1.1, 1.2, 0.9, 1.0])
-    x.pipe([p, p + V((0, 0.7, -0.1)), (p.x, q.y - 1.1, -0.9), q + n * 0.9], 0.16, m["raw"], 6, 0.6, 2)
+    x.pipe([p, (p.x, 0.85, -0.38), (p.x, 1.6, -0.9), (p.x, q.y - 1.1, -0.9), q + n * 0.9], 0.16, raw, 6, 0.5, 2)      # before the used steam's pipe, then behind the iron
+    return [x.done()]
+
+
+def lump(x, m, at, r):
+    """A lump of coal, its foot buried, but for what a slope leaves of it."""
+    ex, ey, w = wk._axes(V((wk.RNG.uniform(-0.5, 0.5), 1, wk.RNG.uniform(-0.5, 0.5))))
+    turn = wk.RNG.uniform(0, 6)
+    ring = lambda t, g: [at + w * t * r + (ex * math.cos(turn + math.tau * i / 5) + ey * math.sin(turn + math.tau * i / 5)) * r * g * wk.RNG.uniform(0.75, 1.2) for i in range(5)]
+    x.loft([ring(-0.35, 0.95), ring(0.28, 0.95), ring(0.62, 0.5)], m["coal"], shade=wk.RNG.uniform(0.8, 1.75), caps_tone=(0.6, 1.25), wrap=False)
+
+
+def facet(x, m, *points):
+    """A bit of the coal's surface, counter-clockwise from outside, with an edge to what lies beside it."""
+    x.new().face(points, m["coal"], None, wk.RNG.uniform(0.45, 1.15))
+
+
+def lining(x, mat, rings, tones):
+    """The inner side of an open wall: a loft turned inside out."""
+    n = len(x.faces)
+    x.loft(rings, mat, (False, False), tones=tones)
+    x.faces[n:] = [(ids[::-1], mt, uvs[::-1] if uvs else None, ts[::-1], shift) for ids, mt, uvs, ts, shift in x.faces[n:]]
+
+
+def bunker(m):
+    """The coal's bunker behind the passenger, who stokes: an open bin of plate, a thin pipe welded round its rim. Above the irons its back leans out to the boiler,
+    so that the coal slides to the shovel, and it is higher there, so that none falls on the engine; its corners are cut off before the steam's pipe and the bolt of
+    the boiler's strap. The shovel stands in a clip on the hoop's leg."""
+    x, mat, front = Mould("bunker"), m["plain"], lambda y: hoop_z(y) + 0.76
+
+    def ring(y, back, cut, g=0.0, rise=0.0):                                 # its corners at y, g inwards; rise: how much higher the back is to a unit
+        shape = [(OUTER, front(y), -1, -1), (OUTER, cut, -1, 0.6), (5.2, back, -0.4, 1), (1.3, back, 0.6, 1), (INNER, cut, 1, 0.5), (INNER, front(y), 1, -1)]
+        return [V((u + a * g, y + (front(y) - v) * rise, v + b * g)) for u, v, a, b in shape]
+    flat_ = lambda y, g=0.0: ring(y, hoop_z(y) - 0.42, hoop_z(y) - 0.42, g)
+    edge = lambda g, y=6.2: ring(y, -1.25, -0.48, g, 0.48)
+    x.loft([flat_(STORE, 0.14), flat_(STORE + 0.14), flat_(4.05), ring(5.1, -1.3, -0.55), edge(0.0)], mat, (True, False), tones=[0.8, 1.0, 1.0, 1.0, 1.1])
+    lining(x, mat, [edge(0.1), edge(0.1, 5.3)], [0.9, 0.5])
+    rim = edge(0.05)
+    start = rim[0].lerp(rim[-1], 0.35)
+    line = bent([start] + rim + [start], 0.3, 2)
+    rings, _ = wk._sweep(line, [0.16] * len(line), 6)
+    x.loft(rings, m["lead"], (False, False), tones=[RUST] + [(0.95, 0.9, 0.86)] * (len(line) - 2) + [RUST])
+    # the coal: heaped against the back, lower where the shovel takes it
+    nx, nz, lumps = 12, 4, 22
+
+    def put(u, v):
+        px = INNER + 0.15 + (OUTER - INNER - 0.3) * u
+        ahead, behind = front(6.2) - 0.12, -1.13 + 0.77 * max(0.0, (1.3 - px) / (1.3 - INNER), (px - 5.2) / (OUTER - 5.2))
+        swell = (math.sin(math.pi * u) * math.sin(math.pi * v)) ** 0.6 * (0.9 + 0.2 * math.sin(7 * u + 1)) * (1 - 0.65 * max(0.0, 1 - abs(u - 0.8) / 0.2))
+        return V((px, 5.85 + 0.8 * v + 1.1 * swell, ahead + (behind - ahead) * v))
+    jolt = lambda: V((wk.RNG.uniform(-1, 1), wk.RNG.uniform(-0.6, 0.6), wk.RNG.uniform(-1, 1))) * 0.16
+    at = [[put(i / nx, j / nz) + jolt() * (0 < i < nx and 0 < j < nz) for j in range(nz + 1)] for i in range(nx + 1)]
+    for i in range(nx):
+        for j in range(nz):
+            a, b, c, d = at[i][j], at[i][j + 1], at[i + 1][j + 1], at[i + 1][j]
+            for tri in ((c, b, a), (d, c, a)) if wk.RNG.random() < 0.5 else ((d, b, a), (d, c, b)):
+                facet(x, m, *tri)
+    for i in range(lumps):                                                   # none through a wall
+        u, v = (i + wk.RNG.uniform(0.2, 0.8)) / lumps, (i * 0.38 + wk.RNG.uniform(0.0, 0.15)) % 0.84 + 0.08
+        lump(x, m, put(min(max(u, 0.06), 0.92), min(max(v, 0.18), 0.82)), wk.RNG.uniform(0.2, 0.44))
+    # the shovel
+    a, b = V((5.0, 6.35, -0.5)), V((6.2, 11.4, -0.72))
+    d = (b - a).normalized()
+    across = (V((1, 0, 0)) - d * d.x).normalized()
+    face = across.cross(d)
+    x.pipe([a + d * 0.9, b], 0.14, m["wood"], 6, caps=(False, False), tones=[0.9, 1.1])
+    x.bar(b - across * 0.45, b + across * 0.45, 0.24, 0.24, m["wood"], d)
+    blade = lambda t, half, bow: [a + d * t + across * u * half + face * (bow * u * u + e) for u, e in ((-1, 0), (0, 0), (1, 0), (1, 0.08), (0, 0.08), (-1, 0.08))]
+    x.loft([blade(-0.7, 0.75, 0.16), blade(0.75, 0.85, 0.24), blade(1.0, 0.66, 0.16), blade(1.2, 0.2, 0.0), blade(1.75, 0.16, 0.0)], m["raw"], tones=[1.2, 1.0, 1.15, 1.1, 0.9])
+    c = a.lerp(b, (9.8 - a.y) / (b.y - a.y))
+    x.turned(c, d, [(-0.15, 0.14), (-0.14, 0.24), (0.14, 0.24), (0.15, 0.14)], m["iron"], 7, (False, False), tones=[0.7, 1.2, 1.2, 0.7])
+    x.bar(c + across * 0.2, (WIDE - RAIL + 0.1, c.y, hoop_z(c.y)), 0.3, 0.12, m["iron"], (0, 0, 1))
+    return [x.done()]
+
+
+def scuttle(m):
+    """A pail of coal beside the fire's door, to be tipped in there over its lip: it stands in a ring of flat iron at the second hoop's leg."""
+    x, up, leg = Mould("scuttle"), V((0, 1, 0)), V((-WIDE, 3.7, BACK))
+    c, lip = V((-9.0, 2.85, -13.35)), V((-0.6, 0, 0.8))
+    side, n = up.cross(lip), 12
+
+    def ring(y, r, out=0.0, rise=0.0):                                       # out, rise: how much further and higher its lip is
+        around = []
+        for i in range(n):
+            o = lip * math.cos(math.tau * i / n) + side * math.sin(math.tau * i / n)
+            k = max(0.0, o.dot(lip)) ** 2
+            around.append(c + o * (r + out * k) + up * (y + rise * k))
+        return around
+    x.loft([ring(0, 0.82), ring(0.85, 0.99), ring(1.5, 1.12, 0.1), ring(2.1, 1.24, 0.45, 0.3), ring(2.16, 1.22, 0.45, 0.3)], m["raw"], (True, False), tones=[0.85, 1.0, 1.05, 1.3, 1.1])
+    lining(x, m["raw"], [ring(2.16, 1.22, 0.45, 0.3), ring(1.5, 1.06, 0.1)], [1.0, 0.5])
+    edge, hill = ring(1.75, 1.1, 0.15), [c + lip * math.cos(q) * 0.55 + side * math.sin(q) * 0.55 + up * wk.RNG.uniform(2.05, 2.3) for q in (math.tau * i / 6 for i in range(6))]
+    top = c + up * 2.35
+    for i in range(6):
+        a, b, p, q, r = hill[i], hill[(i + 1) % 6], edge[2 * i], edge[2 * i + 1], edge[(2 * i + 2) % n]
+        for tri in ((a, p, q), (a, q, b), (b, q, r), (a, b, top)):
+            facet(x, m, *tri)
+    for i in range(8):
+        q, r = wk.RNG.uniform(0, math.tau), 0.8 * math.sqrt(wk.RNG.random())
+        lump(x, m, c + (lip * math.cos(q) + side * math.sin(q)) * r + up * (2.3 - 0.45 * r), wk.RNG.uniform(0.24, 0.4))
+    # the ring it stands in
+    x.turned(c + up * 0.85, up, [(-0.16, 0.97), (-0.16, 1.1), (0.16, 1.14), (0.16, 1.03), (-0.16, 0.97)], m["iron"], n, (False, False), tones=[0.7, 1.1, 1.25, 0.8, 0.7])
+    way = V((c.x - leg.x, 0, c.z - leg.z))
+    clip(x, m, leg, "+y", RAIL)
+    x.bar(leg + way.normalized() * (RAIL + 0.1), leg + way - way.normalized() * 1.06, 0.26, 0.5, m["iron"], tones=[1.0, 1.15])
     return [x.done()]
 
 
@@ -790,7 +899,7 @@ def scrap(m):
     """Scrap plates: what lay about, strapped to the tubes before what is hit first. A piece of grating and a sheet stand on the bumper before the front hoop,
     corrugated iron before the driver and at the driver's side, a sheet at the passenger's. The boiler has two pieces at its back, hung in the second hoop, and
     one before each end, on two irons from hoop to hoop; three more stand at the engine, clear of its flywheel and of the fire's door. One still climbs in
-    over the low end of either side; the lamps, the view ahead and the tanks' fillers stay free."""
+    over the low end of either side; the lamps, the view ahead, the water's lid and the coal stay free."""
     x, iron = Mould("scrap"), m["iron"]
     up = V((0, FACE_TOP - LOW, -0.8)).normalized()
     out = V((1, 0, 0)).cross(up)
@@ -1068,8 +1177,9 @@ def main():
     m["plain"] = T("Plain", "Scratch_C_45.dds", 18, "Scratch_C_45_n.dds", rough=0.8, metal=0.2, tint=(0.262, 0.243, 0.222))
     m["sheet"]["tint"] = (0.42, 0.352, 0.338)
     m["brown"] = T("Brown", "Corrosion_C_12.dds", 15, "Corrosion_C_12_n.dds", rough=0.9, metal=0.1, tint=(0.232, 0.2, 0.178))
+    m["coal"] = T("Coal", "steel.png", 5, own=True, rough=0.9, tint=(0.185, 0.185, 0.197))
     parts = []
-    for part, seed in ((frame, 4), (boiler, 5), (nose, 6), (floor, 7), (helm, 12), (cradle, 11), (axles, 8), (firebox, 9), (steam, 14), (tanks, 15), (details, 10)):
+    for part, seed in ((frame, 4), (boiler, 5), (nose, 6), (floor, 7), (helm, 12), (cradle, 11), (axles, 8), (firebox, 9), (steam, 14), (water, 15), (bunker, 16), (scuttle, 17), (details, 10)):
         reseed(seed)
         parts += part(m)
     used = finish("body", parts, f"{OUT}/meshes/madbeep_knot_body.mesh", "madbeep_knot_", low=-8, high=4, samples=SAMPLES)

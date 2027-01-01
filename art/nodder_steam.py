@@ -1,5 +1,5 @@
 """What drives the Keg, but for the engine itself (SteamEngine.cs draws it, the same on every steam vehicle): the boiler with the fire in its foot, the chimney behind it, the
-steam's pipe to the engine and the used steam's to the chimney, the tanks for fuel and water with their lines, the bar before the flywheel. What all of it stands on is
+steam's pipe to the engine and the used steam's to the chimney, the water's tank with its hose, the coal's bunker, the bar before the flywheel. What all of it stands on is
 build_nodder.py's frame."""
 import math
 
@@ -112,8 +112,8 @@ def boiler(m):
 
 
 def fire(m):
-    """The fire in the boiler's foot: a cast front bolted to the wall, the iron door in it on two hinges, and under the door the opening for the air with the oil burner's
-    thin pipe in its middle. The pipe goes down between the foot and its bearer and back under both to the fuel tank."""
+    """The fire in the boiler's foot: a cast front bolted to the wall, in it the iron door on two hinges, through which the coal goes in, and under the door the barred
+    opening for the air, where the ashes are raked out onto a shelf."""
     x, o = Mould("fire"), way(DOOR)
     f = Frame(BOILER + Y * 2.45 + o * BOILER_R * 0.97, o, Y)
     x.rect(f, 2.5, 3.5, [(-0.35, 0), (0.42, 0), (0.54, -0.1)], m["iron"], 0.4, 2, tones=[0.7, 1.0, 1.3])
@@ -121,8 +121,8 @@ def fire(m):
         for v in (-1.5, -0.62, 1.5):
             nut(x, f.p(u, v, 0.54), o, m["raw"], 0.17, 0.12)
     x.box(f, 1.55, 0.62, 0.05, m["hole"], 0.0, (False, True), z=0.54, v=-1.18, tone=0.8)
-    for u in (-0.52, 0.52):
-        x.box(f, 0.18, 0.7, 0.1, m["iron"], 0.0, (False, True), z=0.55, v=-1.18, tone=1.2)
+    for u in (-0.27, 0.27):
+        x.box(f, 0.18, 0.7, 0.1, m["iron"], 0.0, (False, True), z=0.55, u=u, v=-1.18, tone=1.2)
     d = f.moved(0, 0.42)
     x.rect(d, 1.9, 2.2, [(0.5, 0.06), (0.8, 0.0), (0.88, -0.09)], m["flange"], 0.35, 2, tones=[0.6, 1.3, 1.6], caps_tone=(1, 1.45))
     for v in (-0.66, 0.66):                                                      # its hinges
@@ -130,10 +130,9 @@ def fire(m):
         x.turned(d.p(1.08, v - 0.26, 0.86), Y, [(0, 0.19), (0.52, 0.19)], m["raw"], 7, tones=[0.9, 1.2])
     x.bar(d.p(-0.35, 0, 0.98), d.p(-1.12, 0, 0.98), 0.3, 0.2, m["raw"], o, tones=[1.1, 1.2])          # and the latch
     x.turned(d.p(-0.45, 0, 0.88), o, [(0, 0.24), (0.3, 0.24), (0.36, 0.16)], m["raw"], 7, (False, True), tones=[0.8, 1.1, 1.25])
-    x.turned(f.p(0, -1.18, 0.58), o, [(0, 0.4), (0.14, 0.4), (0.18, 0.3), (0.5, 0.26)], m["raw"], 8, (False, True), tones=[0.8, 1.2, 1.2, 1.0])
+    x.box(f, 1.6, 0.12, 0.48, m["iron"], 0.0, (False, True), z=0.52, v=-1.56, tone=1.0)
+    x.box(f, 1.6, 0.26, 0.1, m["iron"], 0.0, z=0.98, v=-1.49, tone=1.25)
     x.soot.append((tuple(f.p(0, 2.7, 0.1)), 1.9))
-    p, q = f.p(0, -1.18, 1.0), BOILER + o * (BOILER_R + 0.98)
-    x.pipe([p, V((q.x, p.y, q.z)), V((q.x, -2.0, q.z)), V((-8.4, -2.4, 4.6)), V((-8.4, -2.4, -2.3)), V((-4.3, -2.4, -3.2)), V((-4.3, -2.4, TANK_Z[1] - 0.05))], 0.17, m["raw"], 6, 0.5, 2, tones=[1.15, 0.9])
     return [x.done()]
 
 
@@ -237,8 +236,9 @@ def pipes(m):
 
 
 def tanks(m):
-    """Two flat riveted tanks low between the girders, on two irons over the lower chords, a flat iron over each: fuel on the right, its filler with the ochre cap; water on the
-    left under a wide lid. One fills both from beside the car, over the girder before the headboard. The water's thin pipe goes up into the boiler's foot."""
+    """Two flat riveted tanks low between the girders, on two irons over the lower chords, a flat iron over each. The left one is the water's: one fills it from beside the
+    car, over the girder before the headboard, through a wide mouth under a lid; its thin pipe goes up into the boiler's foot. The right one is the foot of the coal's
+    bunker."""
     parts, (a, b), (y0, y1), (z0, z1) = [], TANK_X, TANK_Y, TANK_Z
     wide, long, irons = b - a, z1 - z0, (z1 - 0.6, z1 - 2.8)                    # further back the chain's case hangs as low as these on the longest springs
     for s in (-1, 1):
@@ -255,13 +255,11 @@ def tanks(m):
             for k in (-1, 1):
                 x.rivet((mid + k * (wide / 2 - 0.3), y1, z0 + 0.95 + (long - 1.9) * i / 5), Y, m["raw"], 0.15, 1.2)
         strap(x, m["flange"], [(mid + s * k * (wide / 2 + 0.02), y, irons[1]) for k, y in ((-1, y0 - 0.03), (-1, y1 + 0.02), (1, y1 + 0.02), (1, y0 - 0.03))], Z * s, 0.6, 0.12, 1.15)
-        g = V((s * 3.75, y1, z1 - 1.25))
-        if s < 0:
-            x.turned(g, Y, [(0, 0.72), (0.5, 0.72), (0.5, 0.94), (0.86, 0.94), (0.96, 0.78)], m["accent"], 10, (False, True), tones=[0.6, 0.95, 1.3, 1.5, 1.35])
-            x.bar(g + Y * 1.04 - X * 0.82, g + Y * 1.04 + X * 0.82, 0.24, 0.22, m["raw"], tones=[1.2, 1.2])
-            x.oil.append((tuple(g + V((0, -0.2, -0.9))), 1.0))
+        if s < 0:                                                                # the foot of the bin's front on the girder
+            wk._angle(x, (-b - 0.1, TOP + 0.01, BIN_Z[1]), (BIN_X[1], TOP + 0.01, BIN_Z[1]), -Y, -Z, 0.6, 0.12, m["frame"])
         else:
-            x.turned(g, Y, [(0, 0.95), (0.42, 0.95), (0.46, 1.12), (0.66, 1.12), (0.74, 0.98)], m["iron"], 12, (False, True), tones=[0.6, 0.85, 1.15, 1.35, 1.2])
+            g = V((3.75, y1 + 0.95, z1 - 1.25))                                  # its mouth over the girder's edge
+            x.turned(g, Y, [(-0.95, 0.95), (0.42, 0.95), (0.46, 1.12), (0.66, 1.12), (0.74, 0.98)], m["paint"], 12, (False, True), tones=[0.6, 0.85, 1.15, 1.25, 1.1])
             x.box(Frame(g + Y * 0.72 + Z * 0.0, Y, Z), 0.5, 2.5, 0.14, m["raw"], 0.0, tone=1.15)
             x.pipe([g + V((-0.3, 0.8, 0.55)), g + V((-0.3, 1.2, 0.55)), g + V((0.3, 1.2, 0.55)), g + V((0.3, 0.8, 0.55))], 0.09, m["raw"], 5, 0.2, 1, tones=[1.0, 1.2])
         parts.append(x.done())
@@ -269,9 +267,115 @@ def tanks(m):
     for z in irons:
         low = LOW + CHORD[1] - 0.02
         x.bar((-GIRDER_X + 0.35, (y0 + low) / 2, z), (GIRDER_X - 0.35, (y0 + low) / 2, z), 0.7, y0 - low, m["frame"], tones=[1.0, 1.0])
-    y = -2.8                                                                     # under the burner's
+    y = -2.8                                                                     # under the chain's case, on the longest springs too
     x.pipe([(1.5, y, z1 - 0.05), (1.5, y, z1 + 0.6), (-4.78, y, z1 + 0.6), (-4.78, y, 1.6), (-4.78, BOILER.y + 0.05, 1.6)], 0.19, m["raw"], 6, 0.5, 2, tones=[1.0, 1.0])
     return parts + [x.done()]
+
+
+def water(m):
+    """What belongs to the water's tank: on its front, where one sees it over the engine, a gauge glass between two cocks; and over its lid, on a peg of the headboard, the
+    canvas hose to fill it with."""
+    x, f, half = Mould("gauge"), Frame((2.2, sum(TANK_Y) / 2, TANK_Z[1]), "+z"), 1.1
+    for v in (-half, half):
+        x.turned(f.p(0, v, -0.05), Z, [(0, 0.28), (0.1, 0.28), (0.12, 0.15), (0.3, 0.15), (0.32, 0.21), (0.6, 0.21), (0.64, 0.13)], m["raw"], 7, (False, True), tones=[0.8, 1.2, 0.8, 0.9, 1.1, 1.3, 1.2])
+    for a, b, tone in ((-half, 0.5, (0.62, 0.78, 0.9)), (0.5, half, 1.7)):
+        x.turned(f.p(0, a, 0.42), Y, [(0, 0.13), (b - a, 0.13)], m["glass"], 6, (False, False), tones=[tone, tone])
+    for u in (-0.2, 0.2):
+        x.bar(f.p(u, -half, 0.5), f.p(u, half, 0.5), 0.07, 0.07, m["raw"], Z, (False, False), tones=[1.1, 1.2])
+    parts = [x.done()]
+
+    x, c, r, turns, n = Mould("hose"), V((3.4, 4.85, BED_Z1 + 1.35)), 0.25, 3, 11
+    line = []
+    for i in range(turns * n + 1):                                               # one length, none of its turns quite like the last
+        q, k = i / n, math.tau * i / n
+        big = 1.55 + 0.09 * math.sin(2.3 * q)
+        line.append(c + V((big * math.cos(k) + 0.06 * math.sin(1.7 * q), -big * 1.06 * math.sin(k), 1.8 * r * (q - 0.3))))
+    line = line[:-1] + [line[-1] + V(p) for p in ((0, 0.15, 0.0), (0.05, -0.7, 0.02), (0.0, -1.4, 0.04), (-0.08, -2.0, 0.04))]
+    rings, _ = wk._sweep(line, [r] * len(line), 8)
+    x.loft(rings, m["canvas"], tones=[wk._off(0.1) * 0.9 for _ in rings])
+    x.turned(line[-1] + Y * 0.1, -Y, [(0, r + 0.02), (0.02, r + 0.12), (0.3, r + 0.12), (0.34, r - 0.02), (0.62, r - 0.02), (0.66, r + 0.1), (0.95, r + 0.1)], m["accent"], 7, (False, True), tones=[0.7, 1.1, 1.2, 0.8, 0.9, 1.2, 1.3], caps_tone=(1, 0.4))
+    y = c.y + 1.3                                                                # the peg, through the grating
+    strap(x, m["raw"], [(c.x, y - 0.12, BED_Z1 + 0.85), (c.x, y - 0.12, line[-1].z + 0.4), (c.x, y + 0.45, line[-1].z + 0.52)], X, 0.42, 0.12, 1.1)
+    return parts + [x.done()]
+
+
+def lump(x, m, at, r):
+    """A lump of coal, its foot buried, but for what a slope leaves of it."""
+    ex, ey, w = wk._axes(V((wk.RNG.uniform(-0.5, 0.5), 1, wk.RNG.uniform(-0.5, 0.5))))
+    turn = wk.RNG.uniform(0, 6)
+    ring = lambda t, g: [at + w * t * r + (ex * math.cos(turn + math.tau * i / 5) + ey * math.sin(turn + math.tau * i / 5)) * r * g * wk.RNG.uniform(0.75, 1.2) for i in range(5)]
+    x.loft([ring(-0.35, 0.95), ring(0.28, 0.95), ring(0.62, 0.5)], m["coal"], shade=wk.RNG.uniform(0.8, 1.75), caps_tone=(0.6, 1.25), wrap=False)
+
+
+def bunker(m):
+    """The coal's bunker: the right tank, its top cut open before the headboard, and round the hole a bin of plate, higher behind, so that the coal leans on that and not on
+    the engine. It reaches over the girder, where three boards between two irons close it: they are lifted out one by one as the coal sinks, and one shovels from beside
+    the car, two steps from the fire's door. The shovel stands in the coal, between two pegs on the headboard's rail."""
+    x, mat, t = Mould("bunker"), m["other"], 0.12
+    (x0, x1), (z0, z1), (low, high), (y0, y1), edge = BIN_X, BIN_Z, BIN_Y, TANK_Y, -TANK_X[1] - 0.05
+    foot = TOP + 0.04                                                            # on the girder
+    plate(x, mat, [(x0, y1 - 0.55, z1 - t), (edge, y1 - 0.55, z1 - t), (edge, foot, z1 - t), (x1, foot, z1 - t), (x1, low, z1 - t), (x0, low, z1 - t)], Z, t, tone=0.95)
+    plate(x, mat, [(x0 - t, y1 + 0.2, z0), (edge, y1 + 0.2, z0), (edge, foot, z0), (x1, foot, z0), (x1, low + 0.35, z0), (x1 + 1.0, high, z0), (x0 - t, high, z0)], Z, t, tone=0.9)
+    back = z0 + 0.06                                                             # before the tank's strap
+    plate(x, mat, [(x0 - t, y1 - 0.45, z1 - t), (x0 - t, low, z1 - t), (x0 - t, high, back), (x0 - t, y1 - 0.45, back)], X, t, tone=0.95)
+    for i in range(6):                                                           # riveted to the tank
+        x.rivet((x0 - 0.35 - 0.7 * i, y1 - 0.33, z1), Z, m["raw"], 0.15, 1.2)
+    for i in range(4):
+        x.rivet((x0, y1 - 0.25, z1 - 0.4 - 0.55 * i), X, m["raw"], 0.15, 1.2)
+    # its rims, and an iron down its front
+    wk._angle(x, (x1 - 0.02, low + 0.08, z1 + t), (x0 + 0.02, low + 0.08, z1 + t), Y, Z, 0.5, t, m["frame"], (0.35, 0.7), tone=0.95)
+    for i in range(7):
+        x.rivet((x0 - 0.4 - 0.86 * i, low - 0.2, z1 + t), Z, m["raw"], 0.15, 1.3)
+    strap(x, m["frame"], [(x1, low + 0.33, z0 + 0.1), (x1 + 1.0, high - 0.02, z0 + 0.1), (x0, high - 0.02, z0 + 0.1)], Z, 0.3, 0.1, 1.0)
+    strap(x, m["frame"], [(x0 - 0.06, low + 0.02, z1 - 0.16), (x0 - 0.06, high - 0.02, z0 + 0.28)], X, 0.3, 0.1, 0.95)
+    x.box(Frame((-2.55, (y1 - 0.5 + low - 0.45) / 2, z1), "+z", "+y"), 0.62, low - y1 + 0.05, 0.1, m["frame"], 0.0, tone=1.1)
+    for y in (y1 - 0.1, low - 0.85):
+        nut(x, (-2.55, y, z1 + 0.1), Z, m["raw"], 0.22, 0.13)
+    # the boards in its end and the irons they stand behind
+    n, wide = 3, (low - 0.1 - foot) / 3
+    for i in range(n):
+        y = foot + wide * (i + 0.5)
+        plank(x, m, (x1 + 0.4, y, z1 - t - 0.02), (x1 + 0.4, y, z0 + t + 0.02), -X, wide - 0.05, 0.38, wk._off(0.12))
+    for z, top in ((z1 - 0.27, low + 0.05), (z0 + 0.27, low + 0.3)):
+        x.box(Frame((x1 + 0.01, (foot + top) / 2, z), -X, "+y"), 0.52, top - foot, 0.13, m["frame"], 0.0, tone=1.2)
+        for y in (foot + 0.35, low - 0.4):
+            nut(x, (x1 - 0.12, y, z), -X, m["raw"], 0.2, 0.13)
+    nut(x, (-5.9, foot + 0.08, z1 + 0.34), Y, m["raw"], 0.22, 0.15)
+
+    # The coal: it lies against the back, lowest where one shovels.
+    nx, nz, lumps = 11, 4, 21
+
+    def put(u, v):
+        px = x0 - t - 0.02 + (x1 + 0.42 - x0 + t) * u
+        h = low - 0.25 + (high - low + 0.1) * v ** 0.8 + 1.0 * (math.sin(math.pi * min(1, 1.15 * u + 0.1)) * math.sin(math.pi * v)) ** 0.7
+        h = min(h, low - 0.26 + (px - x1 - 0.42) * (0.8 + 0.4 * math.sin(math.pi * v)), low - 0.2 + (high - low) * v + x0 - px)          # under both ends' rims
+        return V((px, h, z1 - t - 0.01 + (z0 - z1 + 2 * t + 0.02) * v))
+    jolt = lambda: V((wk.RNG.uniform(-1, 1), wk.RNG.uniform(-0.6, 0.6), wk.RNG.uniform(-1, 1))) * 0.16
+    at = [[put(i / nx, j / nz) + jolt() * (0 < i < nx and 0 < j < nz) for j in range(nz + 1)] for i in range(nx + 1)]
+    for i in range(nx):
+        for j in range(nz):
+            a, b, c, d = at[i][j], at[i][j + 1], at[i + 1][j + 1], at[i + 1][j]
+            for tri in ((a, b, c), (a, c, d)) if wk.RNG.random() < 0.5 else ((a, b, d), (b, c, d)):
+                x.new().face(tri, m["coal"], None, wk.RNG.uniform(0.45, 1.15))              # each with an edge to what lies beside it
+    a, b = V((-4.55, 3.5, -6.75)), V((-5.0, 10.3, 0))                            # the shovel's blade and its grip
+    for i in range(lumps):
+        p = put(min(max((i + wk.RNG.uniform(0.2, 0.8)) / lumps, 0.09), 0.93), (i * 0.38 + wk.RNG.uniform(0.0, 0.15)) % 0.84 + 0.08)          # none through an end
+        if (p - a).length > 1.15:
+            lump(x, m, p, wk.RNG.uniform(0.2, 0.44))
+
+    # The shovel.
+    b.z = BED_Z1 + 1.43 + 0.18 - (b.y - HEAD_Y) * 0.22
+    d = (b - a).normalized()
+    across = (X - d * d.x).normalized()
+    face = across.cross(d)
+    x.pipe([a + d * 0.9, b], 0.15, m["wood"], 6, caps=(False, False), tones=[0.9, 1.1])
+    x.bar(b - across * 0.5, b + across * 0.5, 0.26, 0.26, m["wood"], d)
+    blade = lambda t, half, bow: [a + d * t + across * u * half + face * (bow * u * u + e) for u, e in ((-1, 0), (0, 0), (1, 0), (1, 0.08), (0, 0.08), (-1, 0.08))]
+    x.loft([blade(-0.8, 0.8, 0.16), blade(0.75, 0.9, 0.24), blade(1.0, 0.7, 0.16), blade(1.2, 0.22, 0.0), blade(1.8, 0.18, 0.0)], m["raw"], tones=[1.2, 1.0, 1.15, 1.1, 0.9])
+    c = a.lerp(b, (HEAD_Y - 0.1 - a.y) / (b.y - a.y))
+    for k in (-1, 1):
+        x.bar((c.x + k * 0.3, c.y, BED_Z1 + 1.4), (c.x + k * 0.3, c.y + 0.1, c.z + 0.3), 0.14, 0.14, m["raw"], tones=[1.0, 1.3])
+    return [x.done()]
 
 
 def bar(m):
@@ -285,4 +389,4 @@ def bar(m):
     return [x.done()]
 
 
-__all__ = ["boiler", "fire", "glass", "chimney", "pipes", "tanks", "bar"]
+__all__ = ["boiler", "fire", "glass", "chimney", "pipes", "tanks", "bar", "bunker", "water"]

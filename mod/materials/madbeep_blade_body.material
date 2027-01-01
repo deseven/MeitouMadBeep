@@ -112,25 +112,6 @@ material madbeep_blade_Copper.001
     }
 }
 
-material madbeep_blade_Hole
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture madbeep_relic_dark_g08.png
-            }
-            texture_unit normal
-            {
-                texture madbeep_relic_dark_g08_n.png
-            }
-        }
-    }
-}
-
 material madbeep_blade_Lamp
 {
     technique
@@ -165,6 +146,25 @@ material madbeep_blade_Rope
     }
 }
 
+material madbeep_blade_Hole
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_relic_dark_g08.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_relic_dark_g08_n.png
+            }
+        }
+    }
+}
+
 material madbeep_blade_Leather
 {
     technique
@@ -179,6 +179,40 @@ material madbeep_blade_Leather
             texture_unit normal
             {
                 texture madbeep_leather_g20_n.png
+            }
+        }
+    }
+}
+
+material madbeep_blade_Cable
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_rope_g08.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_rope_g08_n.png
+            }
+        }
+    }
+}
+
+material madbeep_blade_Sign
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Scratch_C_82.dds
             }
         }
     }

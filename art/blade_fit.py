@@ -221,10 +221,9 @@ def hooks(x, m, d, s, z, a0, a1, pad=0.0, w=0.7, mid=None):
     belt(x, over(d, mid or (s * 7.45, 2.4, z), (s, 0, 0), a0, a1, 14, 0.03 + pad), (0, 0, 1), w, 0.15, m["raw"], closed=False)
 
 
-def scrap(m, d, radiator, tyre):
+def scrap(m, d, tyre):
     """The scrap armour, what was at hand, strapped over what is hit first: a sheet and boards before the riders, a sheet beside the driver, a hide over the other
-    side, boards and half a sheet across the engine's windows, boards behind the radiator (its tank's height and place along z), a hood of boards over each hind tyre
-    (its hoop's middle, y and z, and radius)."""
+    side, boards and a sheet across the windows of the batteries' bay, a hood of boards over each hind tyre (its hoop's middle, y and z, and radius)."""
     x = wk.Mould("scrap")
     x.soft, fwd = False, V((0, 0, 1))
     # Before the riders, leaning back on irons hooked over the hollow's lip: a sheet low enough for the driver to look over, boards higher up before the
@@ -255,7 +254,7 @@ def scrap(m, d, radiator, tyre):
     wk._sheet(x, [(q, (q - mid).normalized()) for q in path], 2.6, m["hide"], fwd, 0.26, 6, 0.32, seed=21)
     x.soft = False
     hooks(x, m, d, 1, 7.7, -70, 176, 0.33)
-    # The engine's windows: two boards on the left, half a sheet on the right, where the exhaust comes out behind it.
+    # The windows of the batteries' bay: two boards on the left, a sheet on the right.
     for y, z0, z1, w in ((0.95, -7.7, 0.0, 1.3), (2.75, -7.2, -0.3, 1.2)):
         q = max(skin_at(d, z, y) for z in (-7.0, -3.4, -0.2)) + 0.5
         plank(x, m, (q, y - 0.08, z0), (q, y + 0.08, z1), (1, 0.05, 0), w)
@@ -264,26 +263,22 @@ def scrap(m, d, radiator, tyre):
     for z in (-6.4, -1.1):
         rim = over(d, (6.95, 3.9, z), (1, 0, 0), 40, 175, 8)[::-1]
         belt(x, [*rim, (far + 0.02, 3.3, z), (far + 0.02, 0.35, z), (skin_at(d, z, 0.2) - 0.1, -0.75, z)], fwd, 0.7, 0.15, m["raw"], closed=False)
-    q = max(skin_at(d, z, 1.7) for z in (-3.6, -0.2)) + 0.5
-    plate(x, [((-q, 1.7, -4.3), (-1, 0, 0), -1.25, 1.0), ((-q, 1.7, -2.4), (-1, 0, 0), -1.5, 1.65), ((-q + 0.1, 1.7, 0.1), (-1, 0, 0), -1.2, 1.5)], UP, 0.12, m["sheet"])
-    rim = over(d, (-6.95, 3.9, -1.7), (-1, 0, 0), 40, 175, 8)[::-1]
-    belt(x, [*rim, (-q - 0.15, 3.3, -1.7), (-q - 0.15, 0.3, -1.7), (-skin_at(d, -1.7, 0.2) + 0.1, -0.8, -1.7)], fwd, 0.7, 0.15, m["raw"], closed=False)
-    # Behind the radiator, on two irons over its tank.
-    y, z = radiator
-    for u in (-2.2, 2.2):
-        belt(x, [(u, y + 0.2, z + 0.75), (u, y + 0.62, z + 0.3), (u, y + 0.66, z - 0.3), (u, y + 0.3, z - 0.72), (u, y - 2.0, z - 0.78)], (1, 0, 0), 0.5, 0.13, m["raw"], closed=False)
-    for v, l, u in ((-1.55, 6.6, 0.15), (-0.35, 7.3, -0.1)):
-        plank(x, m, (u - l / 2, y + v, z - 0.95), (u + l / 2, y + v + 0.07, z - 0.95), (0, 0.03, -1), 1.0, 0.34)
-    # Over the hind tyres: boards laid across two hoops, on irons out of the ring's holes and stayed from its edge; the right one is shorter, for the exhaust.
+    lie = lambda z, y, k=0.0: V((0.15 * (y - 1.7) - 0.047 * (z + 3.75) - 8.45 - k, y, z))             # leaning in: the window's lower lip stands out further than its upper one
+    plate(x, [(lie(-3.75, y), (-1, 0.15, 0), a, b) for y, a, b in ((0.35, -3.8, 3.5), (1.2, -3.85, 3.85), (2.3, -3.7, 3.8), (3.25, -3.4, 3.6))], lie(1, 0) - lie(0, 0), 0.12, m["sheet"])
+    for z in (-6.1, -1.7):
+        rim = over(d, (-6.95, 3.9, z), (-1, 0, 0), 40, 175, 8)[::-1]
+        belt(x, [*rim, lie(z, 3.45, 0.15), lie(z, 0.1, 0.15), (-skin_at(d, z, 0.2) + 0.1, -0.8, z)], fwd, 0.7, 0.15, m["raw"], closed=False)
+    # Over the hind tyres: boards laid across two hoops, on irons out of the ring's holes and stayed from its edge.
     y0, z0, r = tyre
-    for s, turns in ((1, (-63, -42, -21, 0, 21, 42)), (-1, (-63, -42, -21, 0))):
+    for s in (1, -1):
+        turns = (-63, -42, -21, 0, 21, 42)
         at = lambda a, k=0.0: V((0, y0 + (r + k) * math.cos(math.radians(a)), z0 + (r + k) * math.sin(math.radians(a))))
         for a in turns:
             o, l = at(a) - V((0, y0, z0)), 4.2 * wk._off(0.05)
             plank(x, m, at(a) + V((s * 7.25, 0, 0)), at(a) + V((s * (7.25 + l), 0, 0)), o, 1.5, 0.36)
         for X in (8.0, 10.75):
             belt(x, [at(t, -0.16) + V((s * X, 0, 0)) for t in np.linspace(turns[0] - 11, turns[-1] + 11, 9)], (1, 0, 0), 0.6, 0.15, m["raw"], closed=False)
-        for hz, _ in (bc.HOLES[3], bc.HOLES[0])[:1 if s < 0 else 2]:
+        for hz, _ in (bc.HOLES[3], bc.HOLES[0]):
             y = y0 + math.sqrt((r - 0.2) ** 2 - (hz - z0) ** 2) - 0.22
             belt(x, [(s * (skin_at(d, hz, 1.95) - 1.6), 1.62, hz), (s * (skin_at(d, hz, 1.95) + 0.25), y + 0.15, hz), (s * 11.2, y, hz)], fwd, 0.7, 0.2, m["raw"], closed=False)
         edge = over(d, (s * 6.1, 2.7, z0), (s, 0, 0), 20, 178, 10)

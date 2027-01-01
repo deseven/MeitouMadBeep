@@ -1,12 +1,15 @@
 """Builds the Blade in Blender (headless): a long thin-walled drop the Ancients poured in one piece, nose down, with a hollow for two riders and a thick
 arm across it (blade_cast.py), and what people of today put on it: axles hung on iron bands, seats of slats and hide, a lamp on each end of the arm, a deck
-of boards on the tail's ring, and the kits and the scrap armour strapped to it (blade_fit.py).
+of boards on the tail's ring, and the kits and the scrap armour strapped to it (blade_fit.py); what drives it is in blade_drive.py.
 
     KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python art/build_blade.py -- <textures dir> <out dir> [--picture <png>] [--icons <dir>]
 
 Writes madbeep_blade_body.mesh; the suspensions at the wheels' rest height, axles (the stock one) and axles_lifted (the off-road one, which the lifted
-one hangs lower); the kits of the deck, seats (the bench), cargo (the trunk) and turret (the gun's column); armour_scrap; and madbeep_blade_body.material,
-which all of them use. --picture draws the vehicle from above for its window, --icons the kits' icons.
+one hangs lower); what hangs a motor on its axle, motor_front and motor_rear (each round the motor's mount), and what closes an axle without one,
+cover_front and cover_rear (at the stock suspension's height); what holds a battery down and leads its current (each round the middle of its underside),
+held_medium and held_light in the big one's place, held_second in the small one's, and the wedges beside a light one in the big one's; the kits of the deck,
+seats (the bench), cargo (the trunk) and turret (the gun's column); armour_scrap; and madbeep_blade_body.material, which all of them use. --picture draws the
+vehicle from above for its window, --icons the kits' icons.
 
 The game's space: 10 units a metre, +x left, y up, z forward, the origin in the middle of the physics box; the ground at rest at y -6.3. What the
 code shares with it (src/MadBeep/Vehicles/Blade.cs) is in the constants marked "Blade.cs".
@@ -18,11 +21,13 @@ import time
 
 import bpy
 import numpy as np
+from mathutils import Matrix
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from blendkit import PICTURE, picture, reset, steering_wheel, write_tiled_materials  # noqa: E402
+from blendkit import PICTURE, B, picture, reset, steering_wheel, write_tiled_materials  # noqa: E402
 from build_poses import wheel  # noqa: E402
 import blade_cast as bc  # noqa: E402
+import blade_drive as drive  # noqa: E402
 import blade_fit as fit  # noqa: E402
 import relickit as wk  # noqa: E402
 from blade_cast import ARM, ARM_Y, ARM_Z, V, ramp  # noqa: E402
@@ -31,14 +36,12 @@ from relickit import Frame, finish, graft, lamp, materials, reseed  # noqa: E402
 
 FRONT_X, REAR_X, FRONT_Z, REAR_Z, HUB = 10.4, 10.0, 16.9, -13.8, -3.0          # Blade.cs: the wheels at rest
 SEATS, SEAT_Y, SEAT_Z = (-3.05, 3.05), -5.6, 4.8                              # Blade.cs: the seats' points, the driver at -x
-ENGINE = (0, -2.0, -3.4)                                                     # Blade.cs: the engine's underside
 LAMP = (8.95, 9.35, 4.4)                                                      # Blade.cs: the left one, the other its mirror image
-OUTLET = (-8.9, 1.5, -10.2)                                                   # Blade.cs: the exhaust's end
 DECK = 0.75                                                                   # Blade.cs: the boards' top on the tail's ring
 BENCH = ((-3.1, -1.75, -18.1), (3.1, -1.75, -18.1))                             # Blade.cs: the bench's seats' points
 GUN = (0, DECK + 8.3, -18)                                                     # Blade.cs: the gun's foot
-RADIATOR = (3.6, -8.8)                                                         # its core's foot and its middle along z
 SHOE = -1.95                                                                  # the underside of the blocks the springs are bolted to
+PACK = 3.45                                                                   # how far out the front ones are, either side of the motor
 LIFT, LONG = 1.0, 0.8                                                         # Blade.cs: how much lower the off-road axles hang, and the lifted ones still
 
 
@@ -82,7 +85,7 @@ def lips(m, d):
     n = (top((0, bc.EYE[1] - 1.6)) - top((0, bc.EYE[1] + 1.6))).cross(V((1, 0, 0))).normalized()
     n = n if n.y > 0 else -n
     r = bc.EYE[2]
-    x.turned(e, n, [(-2.2, r * 0.96), (-0.2, r * 0.94), (0.16, r * 0.98), (0.34, r + 0.12), (0.38, r + 0.36), (0.26, r + 0.60), (-0.10, r + 0.74), (-0.7, r + 0.76)], m["cast"], 20, (False, False), tones=[0.25, 0.5, 0.95, 1.2, 1.2, 1.0, 0.6, 0.45], wrap=False)
+    ring(x, e, n, [(-2.2, r * 0.96), (-0.2, r * 0.94), (0.16, r * 0.98), (0.34, r + 0.12), (0.38, r + 0.36), (0.26, r + 0.60), (-0.10, r + 0.74), (-0.7, r + 0.76)], m["cast"], 20, (False, False), tones=[0.25, 0.5, 0.95, 1.2, 1.2, 1.0, 0.6, 0.45], wrap=False)
     z0, w, h = bc.SEAT
     rings, up = [], V((0, 1, 0))
     for sx, a0 in ((1, 0), (-1, math.pi)):
@@ -93,11 +96,22 @@ def lips(m, d):
     x.loft(rings + rings[:1], m["cast"], caps=(False, False), side=[1.1, 1.2, 1.1, 0.6, 0.5, 0.7])
     for u in (-1.7, 1.7):                                                               # and the stubs of the bolts that held it
         x.turned(top((u, z0)) - V((0, 0.55, 0)), (0, 1, 0.3), [(-0.1, 0.24), (0.26, 0.24), (0.34, 0.12)], m["iron"], 7, (False, True), tones=[0.5, 1.1, 1.3])
+    y = wk.Mould("rims")
     for s in SIDES:
         for z, r in bc.HOLES:
             q, axis = on_flank(d, s, bc.HOLES_Y, z)
-            x.turned(q, axis, [(-1.5, r * 0.98), (0.0, r * 0.92), (0.22, r * 1.0), (0.30, r + 0.14), (0.20, r + 0.34), (-0.3, r + 0.42)], m["cast"], 12, (False, False), tones=[0.3, 0.7, 1.15, 1.3, 1.1, 0.55], wrap=False)
-    return [x.done()]
+            ring(y, q, axis, [(-0.8, r * 0.98), (0.0, r * 0.92), (0.22, r * 1.0), (0.30, r + 0.14), (0.20, r + 0.34), (-0.3, r + 0.42)], m["cast"], 12, (False, False), tones=[0.25, 0.5, 0.75, 0.9, 0.8, 0.5], wrap=False)
+    return [x.done(), bc.shaded(y.done(), lambda P, N, names: 1 + (np.array((0.72, 0.56, 0.44)) - 1) * np.clip(d.damp(P) * (0.75 + 0.5 * wk._waves(43, 1.6)(P)), 0, 1)[:, None])]
+
+
+def ring(x, at, axis, *shape, **k):
+    """A turned ring without a bottom, its faces out of its metal: loft knows a solid's outside by its volume, which such a ring hasn't got."""
+    n = len(x.faces)
+    x.turned(at, axis, *shape, **k)
+    a, b, c = (x.points[i] for i in x.faces[n][0][:3])                                        # on its inner wall, which looks at the axis
+    w = V(axis).normalized()
+    if (b - a).cross(c - b).dot(a - V(at) - w * (a - V(at)).dot(w)) > 0:
+        x.faces[n:] = [(ids[::-1], mat, uvs and uvs[::-1], tones[::-1], *rest) for ids, mat, uvs, tones, *rest in x.faces[n:]]
 
 
 def not_chipped(d, p):
@@ -164,13 +178,9 @@ def helm(m):
     return parts + [x.done()]
 
 
-def engine_bay(m):
-    """What holds the engine, the old winding's two loops beside it, the radiator behind it."""
-    x = wk.Mould("bay")
-    x.soft = False
-    for w in (-2.35, 2.35):
-        x.bar((-6.1, ENGINE[1] - 0.42, ENGINE[2] + w), (6.1, ENGINE[1] - 0.42, ENGINE[2] + w), 0.95, 0.84, m["raw"], tones=[0.8, 0.8])
-    x.soft = True
+def winding(m):
+    """The old winding's two loops, either side of the batteries."""
+    x = wk.Mould("winding")
     coil = dict(m)["copper"]
     n = 6
     for s in SIDES:
@@ -190,20 +200,6 @@ def engine_bay(m):
             tones.append(1.0 if q[1] > 0 else 0.7)
         hue = [wk.RNG.choice((0.7, 0.85, 1.0, 1.15, 1.35)) for _ in range(n)]
         x.loft(rings, coil, caps=(False, False), tones=tones, side=[wk._t(hue[min(j // 2, n - 1)], 0.1) if j % 2 else wk._t(0.45, 0.7) for j in range(2 * n + 1)] + [wk._t(0.35, 0.9)] * 2)
-    # The radiator on the wall behind it: a core of upright fins between two tanks.
-    (low, z), w = RADIATOR, 3.3
-    x.soft = False
-    for j in range(15):
-        u = -w + 0.35 + j * (2 * w - 0.7) / 14
-        x.bar((u, low + 0.4, z), (u, low + 2.9, z), 0.16, 0.75, m["iron"], up=(0, 0, 1), caps=(False, False), tones=[1.0, 1.3])
-    x.bar((-w, low + 1.6, z), (w, low + 1.6, z), 0.3, 0.45, m["hole"], up=(0, 1, 0), caps=(False, False))
-    for s in SIDES:
-        x.bar((s * w, low - 0.6, z), (s * w, low + 3.0, z), 0.42, 1.0, m["raw"], up=(0, 0, 1), tones=[0.8, 1.15])
-    x.bar((-w - 0.3, low + 0.15, z), (w + 0.3, low + 0.15, z), 1.15, 0.55, m["raw"], tones=[0.9, 1.0])
-    x.soft = True
-    x.turned((-w - 0.35, low + 3.25, z), "+x", [(0, 0.3), (0.12, 0.62), (2 * w + 0.58, 0.62), (2 * w + 0.7, 0.3)], m["raw"], 9, tones=[0.8, 1.15, 1.05, 0.8])
-    x.turned((1.5, low + 3.8, z), "+y", [(0, 0.6), (0.24, 0.6), (0.30, 0.45)], m["iron"], 8, tones=[0.9, 1.3, 1.2])
-    x.pipe([(2.3, low + 0.2, z + 0.2), (2.3, low + 0.1, z + 1.5), (1.8, low - 1.2, z + 2.4)], 0.36, m["hole"], 7)
     return [x.done()]
 
 
@@ -240,13 +236,8 @@ def deck(m):
 
 
 def tack(m, d):
-    """Exhaust, lamps, the ropes on the arm."""
-    x, parts = wk.Mould("tack"), []
-    x.pipe([(-4.6, 0.0, -5.6), (-7.4, 0.55, -5.9), (-8.55, 0.7, -6.3), (-8.75, 1.0, -8.6), OUTLET], 0.46, m["raw"], 9, bend=1.1, steps=3, caps=(False, False), tones=[0.7, 1.0])
-    o = (V(OUTLET) - V((-8.75, 1.0, -8.6))).normalized()
-    x.turned(V(OUTLET) - o * 0.5, o, [(0, 0.5), (0.1, 0.62), (0.75, 0.66), (0.8, 0.5), (0.2, 0.42)], m["iron"], 10, (False, True), tones=[0.9, 1.1, 1.3, 0.8, 0.3])
-    parts += [x.done()]
-    r, (h, z) = 2.43, LAMP[1:]                                                                 # r: round the ring the arm's end lies in
+    """Lamps, the ropes on the arm."""
+    parts, r, (h, z) = [], 2.43, LAMP[1:]                                                      # r: round the ring the arm's end lies in
     for s in SIDES:
         at, inner = s * LAMP[0], s * (LAMP[0] - 0.4)
         parts += lamp(f"lamp{s}", m, (at, h, z), (0, -0.10, 1), mount="none", size=0.82, mat=m["raw"])
@@ -260,7 +251,7 @@ def tack(m, d):
 
 
 def fittings(m, d):
-    """What is left of the old machine on it, and small things of today: the beads along the edge; the staples in a crack, a step, the fuel's filler."""
+    """What is left of the old machine on it, and small things of today: the beads along the edge; the staples in a crack, a step."""
     x = wk.Mould("fittings")
     for s in SIDES:
         for z in np.arange(14.5, 5.4, -0.61):
@@ -276,9 +267,6 @@ def fittings(m, d):
         e = float(d.of(z)[1])
         belt(x, [(6.0, -4.2, z), (9.1, -3.75, z), (9.56, -3.45, z), (9.54, -2.7, z)], (0, 0, 1), 0.62, 0.16, m["raw"], closed=False)
         x.bar((8.6, -3.8, z), (6.6, e - 0.1, z), 0.3, 0.3, m["raw"], up=(0, 0, 1))
-    x.soft = True
-    q, n = V((6.95, 5.15, -3.4)), V((0.35, 1, 0)).normalized()
-    x.turned(q - n * 0.7, n, [(0, 0.95), (0.55, 0.92), (0.75, 0.62), (1.25, 0.60), (1.28, 0.86), (1.62, 0.86), (1.72, 0.62)], m["raw"], 10, (False, True), tones=[0.6, 0.9, 0.7, 0.8, 1.2, 1.3, 1.2])
     return [x.done()]
 
 
@@ -302,51 +290,72 @@ def crack(x, m, d):
     x.soft = True
 
 
-def spring(x, m, z, half, low, leaves, arch):
-    """A pack of leaves across the vehicle, its top at low, its ends in shackles on the axle."""
+def spring(x, m, z, half, low, leaves, arch, root=0.0):
+    """A pack of leaves across the vehicle, its top at low, its ends in shackles on the axle; root: where its blocks are, one either side (0: one in the
+    middle): then it is two packs, each from its block outwards."""
     x.soft = False
     t = 0.17
     for i, share in enumerate(leaves):
-        l, n = half * share, 8 if i == 0 else 4
-        rings = []
-        for j in range(n + 1):
-            u = -l + 2 * l * j / n
-            c = V((u, low - t * (len(leaves) - 0.5 - i) - arch * (u / half) ** 2, z))
-            k = 1.0 if 0 < j < n else 0.8
-            rings.append([c + V((0, t * b * 0.48, 0.62 * k * a)) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
-        x.loft(rings, m["iron"], tones=[wk._off(0.06) * 1.15 for _ in rings], side=[0.7, 1.2, 1.3, 1.2])
+        for s in SIDES if root else (0,):
+            a, b = (root - 0.72, root + (half - root) * share) if s else (-half * share, half * share)
+            n = 8 if i == 0 and not s else 4
+            rings = []
+            for j in range(n + 1):
+                u = a + (b - a) * j / n
+                c = V(((s or 1) * u, low - t * (len(leaves) - 0.5 - i) - arch * (max(0, abs(u) - root) / (half - root)) ** 2, z))
+                k = 1.0 if 0 < j < n else 0.8
+                rings.append([c + V((0, t * q * 0.48, 0.62 * k * p)) for p, q in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
+            x.loft(rings, m["iron"], tones=[wk._off(0.06) * 1.15 for _ in rings], side=[0.7, 1.2, 1.3, 1.2])
 
 
 def mounts(m, d):
-    """What the axles hang on: a block under the neck in iron bands round the casting, and one under two bars slung from the old holes in the tail's ring."""
+    """What the axles hang on: two blocks under the neck, the motor's room between them, in iron bands over the casting, and one block under two bars slung from
+    the old holes in the tail's ring; and where the motors' cables go into the casting."""
     x = wk.Mould("mounts")
     x.soft = False
-    for z in (FRONT_Z, REAR_Z):
-        x.box(Frame((0, SHOE, z), "+y", (0, 0, 1)), 3.6, 2.3, 0.95, m["raw"], 0, tone=0.85)
-    for w in (-0.95, 0.95):
-        belt(x, girth(d, FRONT_Z + w, (0, 0.2), [(s * 1.85, SHOE + (0.05 if q else 0.6)) for s in SIDES for q in (0, 1)]), (0, 0, 1), 0.85, 0.20, m["raw"])
+    for u, z, w in ((-PACK, FRONT_Z, 1.5), (PACK, FRONT_Z, 1.5), (0, REAR_Z, 3.6)):
+        x.box(Frame((u, SHOE, z), "+y", (0, 0, 1)), w, 2.3, 0.95, m["raw"], 0, tone=0.85)
+    for w in (-1.06, 1.06):                                                            # beside the leaves, which are bolted to the same blocks
+        path = girth(d, FRONT_Z + w, (0, 0.2), [(s * (PACK + 0.77), SHOE + (-0.02 if q else 0.6)) for s in SIDES for q in (0, 1)])
+        belt(x, hooked(path, PACK - 0.50, SHOE - 0.02), (0, 0, 1), 0.80, 0.20, m["raw"], closed=False)
     for z, r in d_holes():
         x.bar((-6.7, SHOE + 0.42, z), (6.7, SHOE + 0.42, z), 0.7, 0.62, m["raw"], tones=[0.95, 0.95])
         for s in SIDES:
             sling(x, m, d, s, z, r)
+    for at in ((0, bc.PIT[2] + 0.05, FRONT_Z), (0, -0.30, drive.CABLE)):
+        drive.gland(x, m, at, (0, -1, 0), 0.32)
     return [x.done()]
 
 
+def hooked(path, inner, low):
+    """A band's path opened at the bottom: from under one block, up round the casting and down to under the other."""
+    keep = [p for p in path if p[1] > low + 0.05 or abs(p[0]) > inner]
+    i = max(range(len(keep)), key=lambda i: math.dist(keep[i - 1], keep[i]))
+    keep = keep[i:] + keep[:i]
+    return [(math.copysign(inner, keep[0][0]), low, path[0][2]), *keep, (math.copysign(inner, keep[-1][0]), low, path[0][2])]
+
+
 def axles(m, lifted=False):
-    """An axle in front and one behind, each under a pack of leaves bolted to its block: a flat pack, or the off-road springs, arched and on a stack of iron,
-    LIFT lower. The stack and the bolts reach LONG up into the block, as the lifted suspension hangs that much lower still."""
+    """An axle in front, its tubes' ends apart for a motor between them, and one behind with the case of its gear, each under leaves bolted to its blocks: flat
+    packs, or the off-road springs, arched and on a stack of iron, LIFT lower. The stack and the bolts reach LONG up into the block, as the lifted suspension
+    hangs that much lower still."""
     x = wk.Mould("axles")
     leaves, arch, stack, up = ((1.0, 0.82, 0.64, 0.46, 0.28), 0.62, 0.42, LONG) if lifted else ((1.0, 0.70, 0.42), 0.20, 0.0, 0.5)
     hub, low = HUB - (LIFT if lifted else 0), SHOE - stack - 0.03
     foot = low - 0.17 * len(leaves)
     for z, X, front in ((FRONT_Z, FRONT_X, True), (REAR_Z, REAR_X, False)):
-        spring(x, m, z, X - 3.0, low, leaves, arch)
-        if lifted:
-            x.box(Frame((0, low, z), "+y", (0, 0, 1)), 3.0, 1.5, stack + up, m["iron"], 0, tone=0.8)
-        for u in (-1.25, 1.25):
-            belt(x, [(u, SHOE + up, z - 0.72), (u, foot - 0.09, z - 0.72), (u, foot - 0.09, z + 0.72), (u, SHOE + up, z + 0.72)], (1, 0, 0), 0.42, 0.14, m["iron"], closed=False)
+        spring(x, m, z, X - 3.0, low, leaves, arch, PACK if front else 0)
+        for c, w, bolts in ((-PACK, 1.4, 0.42), (PACK, 1.4, 0.42)) if front else ((0, 3.0, 1.25),):
+            if lifted:
+                x.box(Frame((c, low, z), "+y", (0, 0, 1)), w, 1.5, stack + up, m["iron"], 0, tone=0.8)
+            for u in (c - bolts, c + bolts):
+                belt(x, [(u, SHOE + up, z - 0.72), (u, foot - 0.09, z - 0.72), (u, foot - 0.09, z + 0.72), (u, SHOE + up, z + 0.72)], (1, 0, 0), 0.42, 0.14, m["iron"], closed=False)
         x.soft = True
-        x.pipe([(-X + 1.5, hub, z), (X - 1.5, hub, z)], 0.43, m["raw"], 9, tones=[0.95, 0.95])
+        if front:
+            for s in SIDES:
+                x.turned((s * 2.28, hub, z), (s, 0, 0), [(0, 1.05), (0.2, 1.05), (0.26, 0.82), (1.1, 0.43), (X - 3.78, 0.43)], m["raw"], 10, (True, False), tones=[1.0, 1.1, 0.85, 0.95, 0.95])
+        else:
+            x.pipe([(-X + 1.5, hub, z), (X - 1.5, hub, z)], 0.43, m["raw"], 9, tones=[0.95, 0.95])
         for s in SIDES:
             x.turned((s * (X - 2.1), hub, z), (s, 0, 0), [(0, 0.5), (0.15, 0.95), (0.45, 1.0), (0.55, 1.5), (1.05, 1.55), (1.2, 1.2), (1.75, 0.75), (2.0, 0.5)], m["raw"], 12, tones=[0.7, 1.0, 1.1, 0.8, 1.1, 1.2, 1.1, 0.9])
             x.soft = False
@@ -360,7 +369,7 @@ def axles(m, lifted=False):
             x.pipe([(-X + 2.6, hub - 0.7, z - 1.9), (X - 2.6, hub - 0.7, z - 1.9)], 0.20, m["raw"], 6)
         else:
             x.turned((-1.35, hub, z), "+x", [(0, 0.5), (0.35, 1.0), (0.95, 1.32), (1.2, 1.45), (1.5, 1.45), (1.75, 1.32), (2.35, 1.0), (2.7, 0.5)], m["raw"], 12, tones=[0.8, 1.0, 1.05, 1.15, 1.15, 1.05, 1.0, 0.8])
-            x.pipe([(0, hub, z + 1.0), (0, HUB + 0.35, z + 6.6), (0, HUB + 0.75, z + 8.4)], 0.34, m["raw"], 7)
+            drive.gear(x, m, hub)
     return [x.done()]
 
 
@@ -409,6 +418,14 @@ def under(m):
 
 
 TRIS = {"drop": 13500}
+# Where in the run of chance (the shades of its pieces) each part starts, so that one can change and the others stay as they are.
+CHANCE = dict(lips=4, mounts=192, caps=394, seats=402, winding=694, deck=807, tack=935, fittings=1163, helm=1351, body=1355, axles=1385, axles_lifted=1617, bench=1913, trunk=2121, gun=3235, scrap=3487,
+              tray=4000, loom=4100, charging=4200, motor_front=4300, motor_rear=4400, cover_front=4500, cover_rear=4600, held_medium=4700, held_light=4800, held_second=4900, wedges=5000)
+
+
+def chance(name):
+    reseed(4)
+    wk.RNG.getrandbits(32 * CHANCE[name])
 
 
 def main():
@@ -422,19 +439,46 @@ def main():
         m[key]["tint"] = tint
     m["sheet"] = wk.T("Sheet", "relic_worn.png", 22, own=True, rough=0.93, tint=(0.165, 0.128, 0.102))                  # today's iron, rusted through
     m["copper"] = wk.T("Copper", "relic.png", 11, own=True, rough=0.95, tint=(0.235, 0.138, 0.084))
+    m["cable"] = wk.T("Cable", "rope.png", 0.9, own=True, rough=0.9, tint=(0.13, 0.133, 0.145))                         # the batteries' own
+    m["sign"] = wk.T("Sign", "Scratch_C_82.dds", 5, rough=0.95, tint=(0.475, 0.42, 0.315))
     m["cast"] = bc.cast_iron("Cast2", (0.290, 0.281, 0.266))
     d, body = drop(m)
-    parts = [body]
+    parts, used = [body], []
     print(f"PART drop {time.time() - clock:.1f} s")
-    for build in (lambda m: lips(m, d), lambda m: mounts(m, d), caps, seats, engine_bay, deck, lambda m: tack(m, d), lambda m: fittings(m, d), helm):
-        made = wk.flat(build(m))
-        print(f"PART {build.__name__}: {sum(len(q.vertices) - 2 for ob in made if ob.type == 'MESH' for q in ob.data.polygons)} triangles, {time.time() - clock:.1f} s")
-        parts += made
-    used = finish("body", parts, f"{out}/meshes/madbeep_blade_body.mesh", prefix, runs=1.0)
-    for name, made in (("axles", axles(m)), ("axles_lifted", axles(m, True))):
-        used += finish(name, made, f"{out}/meshes/madbeep_blade_{name}.mesh", prefix, low=-6.3, high=1.5, runs=0)
-    for name, made in (("seats", fit.bench(m, d, BENCH)), ("cargo", fit.trunk(m, d, DECK)), ("turret", fit.gun(m, d, DECK, GUN)), ("armour_scrap", fit.scrap(m, d, (RADIATOR[0] + 3.25, RADIATOR[1]), (HUB + 0.8, REAR_Z, 4.45)))):
-        used += finish(name, made, f"{out}/meshes/madbeep_blade_{name}.mesh", prefix, low=DECK - 1, high=DECK + 6, runs=0)
+
+    def built(name, build):
+        chance(name)
+        made = wk.flat(build())
+        print(f"PART {name}: {sum(len(q.vertices) - 2 for ob in made if ob.type == 'MESH' for q in ob.data.polygons)} triangles, {time.time() - clock:.1f} s")
+        return made
+
+    def wrote(name, made, low, high, runs=0, at=None, turn=0):
+        """at, turn: the mount its slot draws it from (none: it is in the vehicle's space): what stands round it there is put round it, for its shadows."""
+        place = Matrix.Translation(B(at or (0, 0, 0))) @ Matrix.Rotation(math.radians(turn), 4, "Z")
+        rest = [ob for ob in bpy.context.scene.objects if at and ob not in made]
+        for ob in rest:
+            ob.matrix_world = place.inverted() @ ob.matrix_world
+        used.extend(finish(name, made, f"{out}/meshes/madbeep_blade_{name}.mesh", prefix, low=low, high=high, runs=runs))
+        for ob in rest:
+            ob.matrix_world = place @ ob.matrix_world
+    for name, build in (("lips", lambda: lips(m, d)), ("mounts", lambda: mounts(m, d)), ("caps", lambda: caps(m)), ("seats", lambda: seats(m)), ("winding", lambda: winding(m)), ("deck", lambda: deck(m)),
+                        ("tack", lambda: tack(m, d)), ("fittings", lambda: fittings(m, d)), ("helm", lambda: helm(m)), ("tray", lambda: drive.tray(m, d)), ("loom", lambda: drive.loom(m)),
+                        ("charging", lambda: drive.charging(m))):
+        parts += built(name, build)
+    chance("body")
+    wrote("body", parts, None, None, 1.0)
+    for name, lifted in (("axles", False), ("axles_lifted", True)):
+        wrote(name, built(name, lambda: axles(m, lifted)), -6.3, 1.5)
+    bpy.data.objects["axles_lifted"].hide_render = True
+    for name, build, at, turn in (("motor_front", lambda: drive.front_motor(m), (0, HUB - drive.DOWN, FRONT_Z), 0), ("motor_rear", lambda: drive.rear_motor(m), (0, HUB - drive.DOWN, drive.MOTOR), 0),
+                                  ("cover_front", lambda: drive.front_cover(m), None, 0), ("cover_rear", lambda: drive.rear_cover(m), None, 0), ("held_medium", lambda: drive.held(m, "medium"), drive.BATTERY, 0),
+                                  ("held_light", lambda: drive.held(m, "light"), drive.BATTERY, 0), ("wedges", lambda: drive.wedges(m), drive.BATTERY, 0), ("held_second", lambda: drive.held(m, "light", True), drive.SECOND, 90)):
+        wrote(name, built(name, build), -6.3 - (at[1] if at else 0), 1.5 - (at[1] if at else 0), at=at, turn=turn)
+        bpy.data.objects[name].hide_render = True                                       # the kits are shaded by what is always there
+    bpy.data.objects["axles_lifted"].hide_render = False
+    for name, part, build in (("seats", "bench", lambda: fit.bench(m, d, BENCH)), ("cargo", "trunk", lambda: fit.trunk(m, d, DECK)), ("turret", "gun", lambda: fit.gun(m, d, DECK, GUN)),
+                              ("armour_scrap", "scrap", lambda: fit.scrap(m, d, (HUB + 0.8, REAR_Z, 4.45)))):
+        wrote(name, built(part, build), DECK - 1, DECK + 6)
     write_tiled_materials(f"{out}/materials/madbeep_blade_body.material", prefix, used, out)
     if PICTURE:
         tyres = [tyre(m, s * X, z) for s in SIDES for X, z in ((FRONT_X, FRONT_Z), (REAR_X, REAR_Z))]

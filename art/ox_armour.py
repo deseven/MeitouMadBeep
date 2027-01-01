@@ -1,8 +1,9 @@
-"""The Ox's armour, made of what its cab and its engine's shell are made of. Scrap: broken pieces of both, hung over what is hit first (the engine's
-flanks, the front tyres, the driver's door, the right tank), gaps between them. Plates: ribs fitted across the pod's openings inside their pale rims
-with slits to see through, round the engine's flanks and over the front wheels, and cast skirts along the bed, a rimmed opening round each rear wheel.
+"""The Ox's armour, made of what its cab and its batteries' shell are made of. Scrap: broken pieces of both, hung over what is hit first (the front
+battery's flanks, the front tyres, the driver's door, the right battery), gaps between them. Plates: ribs fitted across the pod's openings inside their
+pale rims with slits to see through, round the front battery's flanks and over the front wheels, and cast skirts along the bed, a rimmed opening round
+each rear wheel.
 
-build_ox.py exports build_scrap and build_plates; both lie clear of every engine, body, gun and turned wheel (on the bump stop a balloon tyre alone
+build_ox.py exports build_scrap and build_plates; both lie clear of every battery, body, gun and turned wheel (on the bump stop a balloon tyre alone
 cuts into them, by less than a unit). Units and places as in ox_salvage.py.
 """
 import math
@@ -57,7 +58,7 @@ def across(place, a):
 
 
 def ribbed(name, curve, xs, m, add, half=0.55, depth=1.1):
-    """A shell of ribs over a skin, as the engine's: curve(x, t, lift) its crest's points, a rib at each of xs."""
+    """A shell of ribs over a skin, as the batteries': curve(x, t, lift) its crest's points, a rib at each of xs."""
     n = 11
     lo, hi = min(xs), max(xs)
     for i, x in enumerate(xs):
@@ -81,7 +82,7 @@ SKIRT_ENDS, OPENING = (1.9, -35.7), 7.3
 
 
 def skirt(side, m, add):
-    """A slab of cast skin along the bed's side over the tanks, sawn through one of the pod's round openings: the rear wheel stands in it (any tyre passes
+    """A slab of cast skin along the bed's side over the batteries, sawn through one of the pod's round openings: the rear wheel stands in it (any tyre passes
     out through it). Claws off the bed's edge grasp its sawn lower edge."""
     z0, z1 = SKIRT_ENDS
     zs = [z0, -3, -7, -9.5, -12.5, -16, -19.5, -22.5, -26, -31, z1]
@@ -115,7 +116,7 @@ def skirt(side, m, add):
 
 
 def flank(side, m, add):
-    """The engine's flank closed by ribs that follow the shell's own crest inward, a plate with a round port in their middle."""
+    """The front battery's flank closed by ribs that follow the shell's own crest inward, a plate with a round port in their middle."""
     for j, (hi, lo) in enumerate(((-2.1, -4.3), (-4.5, -6.6))):
         # From the sill to the leg behind.
         ts = [t / 60 for t in range(61) if shell_at(7.3, t / 60, lo)[1] > 1.9 and shell_at(7.3, t / 60, lo)[2] > 21.0]
@@ -212,7 +213,7 @@ def build_scrap(m):
             y = top - fall * u * u - (top - fall * u * u - low) * v + turn * (u - 0.5)
             return side * (x + belly * math.sin(math.pi * min(1.0, 0.08 + 0.84 * v)) + lift), y, z0 + (z1 - z0) * u - turn * (v - 0.5)
         return surface
-    # The engine's right flank: a piece of pod broken through a port; its left one: ribs and skin off the same shell.
+    # The front battery's right flank: a piece of pod broken through a port; its left one: ribs and skin off the same shell.
     s = side_piece(-1, 21.4, 29.4, 11.4, 3.3, 8.45, 1.0, 2.2, 0.8)
     piece = shard("flank_r", s, m, 3.0, cutters=[cylinder("port_cut", (-9.4, 6.4, 29.0), 2.0, 5.0, m["inner"], axis="x", segments=28, bevel=0)])
     add(piece)
@@ -256,9 +257,9 @@ def build_scrap(m):
     ribs_on("door_rib", door_piece, 10.0, ((0.14, 0.02, 0.96), (0.82, 0.0, 0.9)), m, add, 0.45, 0.45)
     for i, z in enumerate((PZ - 3.6, PZ + 2.6)):
         hook(f"door_hook{i}", [(-11.2, 13.75, z), (-12.0, 13.95, z), (-12.95, 13.6, z), (-13.0, 12.2, z), (-12.6, 11.9, z)], m, add)
-    # The right tank: a piece of pod on two ropes from the bed's edge.
+    # The right battery: a piece of pod on two ropes from the bed's edge.
     s = side_piece(-1, 1.2, -8.0, 3.6, -3.2, 12.55, 0.7, 0.0, 0.5)
-    add(shard("tank_piece", s, m, 64.0))
+    add(shard("battery_piece", s, m, 64.0))
     for i, z in enumerate((-1.2, -6.2)):
-        add(pipe(f"tank_rope{i}", [(-11.9, 5.95, z), (-12.55, 5.9, z), (-13.1, 4.4, z), (-13.35, 2.9, z), (-13.0, 2.3, z), (-12.2, 2.9, z), (-12.0, 4.2, z)], 0.2, m["rope"], bend=0.6, sides=6, steps=2))
+        add(pipe(f"battery_rope{i}", [(-11.9, 5.95, z), (-12.55, 5.9, z), (-13.1, 4.4, z), (-13.35, 2.9, z), (-13.0, 2.3, z), (-12.2, 2.9, z), (-12.0, 4.2, z)], 0.2, m["rope"], bend=0.6, sides=6, steps=2))
     return parts

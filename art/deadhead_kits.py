@@ -2,8 +2,7 @@
 writes them, deadhead_shell.py has the surfaces they follow and the numbers the code has too.
 
 The bed: planks at y -0.4 between a curb (to x -6.05), a panel (from x 6.5), the neck's stubs (to z -2.6) and the tail board (from z -21.9).
-Armour keeps clear of the largest tyres (balloon: up to y 1.55 at full bump), of the tallest engine (up to 1.0 over the shell's surface, left
-of the crown only) and of the guns, whose lowest parts swing at the pedestal's top.
+Armour keeps clear of the largest tyres (balloon: up to y 1.55 at full bump) and of the guns, whose lowest parts swing at the pedestal's top.
 """
 import math
 import random
@@ -11,8 +10,8 @@ import random
 from mathutils import Vector
 
 from blendkit import box, hull, vary
-from deadhead_shell import (BED_BACK, BED_Y, BENCH, COLLAR_Z, DOOR_BACK, DOOR_OUT, FRONT_Z, GUN, GUNNER, HUB_Y, LOUVRES, POD, REAR_Z, Placed, Pod,
-                            Raised, along, block, brim, cramp, door_at, fitted, flank, grained, lashing, lifted, lip, on_flank, on_top, over,
+from deadhead_shell import (BED_BACK, BED_Y, BENCH, COLLAR_Z, DOOR_BACK, DOOR_OUT, FRONT_Z, GUN, GUNNER, HUB_Y, LOUVRES, POD, REAR_Z, SECOND, Placed,
+                            Pod, Raised, along, block, brim, cramp, door_at, fitted, flank, grained, lashing, lifted, lip, on_flank, on_top, over,
                             patch, projected, rim, ripped, rounded, sawn, shard, skin, smooth, soft_roll, strap, two_faced)
 from formkit import Body, V, bar, bolts, capped, grid, pipe, revolve
 
@@ -282,8 +281,8 @@ def scrap(m):
 
 
 def plates(m):
-    """Fitted plates of shell bound in iron: the flanks and the door clad, shutters on the slit and the window, a lid over the tear that shows the
-    engine through its slots, guards over the tyres, and the bed walled in between hoops."""
+    """Fitted plates of shell bound in iron: the flanks and the door clad, shutters on the slit and the window, a lid over the tear whose slots air the
+    batteries, guards over the tyres and before the battery behind the cab, and the bed walled in between hoops."""
     parts, rng = [], random.Random(15)
     add = parts.append
     # The flanks between the hoops, over the mended place and through to the louvres; cut away where the turned tyres reach.
@@ -292,7 +291,7 @@ def plates(m):
     fitted(add, "flank_left", side, on_flank(POD, [(8.95, -2.3), (11.7, -2.3), (13.5, -0.8), (15.1, -0.2), (15.15, 3.6), (13.2, 4.6), (9.2, 6.2)], 1), m, slots)
     fitted(add, "flank_right", Raised(POD, 0.5),
            on_flank(POD, [(8.95, -2.2), (11.2, -2.2), (12.6, -0.1), (13.1, 1.0), (12.5, 1.7), (11.9, 4.6), (9.2, 6.0)], -1), m)
-    # The lid: down on the right, standing off the engine on the left.
+    # The lid: down on the right, standing off on the left.
     def lift(z, a):
         t = min(1.0, max(0.0, (a - 108) / 56))
         return 2.05 - 1.25 * t * t * (3 - 2 * t)
@@ -347,10 +346,11 @@ def plates(m):
     for x in (-4.9, 4.9):
         a = over(tail, 2.0, x)
         strap(add, f"tail_hinge{x}", tail, [(h, a, 0.05) for h in (0.95, 1.8, 3.0, 4.2)], m, 0.9, 0.24, "frame")
-    # Before the fuel tank.
-    add(hull("tank_plate", [(x, y, z) for x, y0, y1 in ((9.0, -5.2, -1.4), (9.45, -5.2, -1.4))
-                            for z, cut in ((-8.1, 0.0), (-7.4, 0.7), (-3.9, 0.7), (-3.2, 0.0)) for y in (y0 + 0.7 - cut, y1 - 0.7 + cut)], m["plate"], 0.1))
-    add(bolts("tank_plate_bolts", [((9.45, y, z), (1, 0, 0)) for y in (-4.6, -2.0) for z in (-7.4, -5.6, -3.9)], m["iron"], 0.24, 0.18))
-    for z in (-7.0, -4.3):
-        add(bar(f"tank_plate_iron{z}", (6.6, -1.75, z), (9.2, -1.75, z), 0.6, 0.4, m["frame"], edge=0.05))
+    # Before the battery behind the cab.
+    add(hull("battery_plate", [(x, y, z) for x, y0, y1 in ((9.0, -5.3, -1.5), (9.45, -5.3, -1.5))
+                               for z, cut in ((-8.4, 0.0), (-7.7, 0.7), (-3.7, 0.7), (-3.0, 0.0)) for y in (y0 + 0.7 - cut, y1 - 0.7 + cut)], m["plate"], 0.1))
+    spots = [(y, SECOND[2] + dz) for y in (-4.7, -2.65) for dz in (-1.7, 1.7)]               # on the straps of its tray
+    add(bolts("battery_plate_bolts", [((9.45, y, z), (1, 0, 0)) for y, z in spots], m["iron"], 0.24, 0.18))
+    for y, z in spots:
+        add(box(f"battery_plate_pad{y}{z}", (8.87, y - 0.25, z - 0.2), (9.05, y + 0.25, z + 0.2), m["frame"], 0))
     return parts

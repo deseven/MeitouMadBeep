@@ -11,12 +11,13 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) first (balance, style, art). What a defi
 | `src/MadBeep/Vehicles/<Vehicle>.cs` | One vehicle each: its chassis, slots and templates |
 | `src/MadBeep/Weapons/` | Weapons with behaviour of their own, on the framework's weapon API |
 | `src/MadBeep/Templates.cs`, `Poses.cs` | The ready fits every vehicle has (`upgraded`, `max`); the riders' poses |
-| `src/MadBeep/SteamEngine.cs`, `art/steamkit.py` | The engine drawn on the vehicles with a boiler: how it moves, its model |
+| `src/MadBeep/Drives.cs` | What the vehicles on steam and on batteries share: their engine and its sound, the chimney, the motors on the axles, and the shops that sell carbon |
+| `src/MadBeep/SteamEngine.cs`, `art/steamkit.py` | The steam engine drawn on the vehicles with a boiler: how it moves, its model |
 | `mod/` | Installed as is. The art is generated, don't edit it by hand (but the `.pu` particle scripts are written by hand) |
 | `mod/locale/`, `tools/texts.py` | Translations, and the script that lists every translatable text in the sources |
 | `tests/MadBeep.Tests` | The catalogue, templates, weapons, clearances of the MWP1's arm, the launcher's behaviour |
 | `art/build_<vehicle>.py` | A vehicle's model, one Blender script each; what gets too long for it is in `art/<vehicle>_*.py` |
-| `art/build_<parts>.py`, `art/*kit.py` | Parts as loose items with their icons (engines, tyres, guns, ...), and the models scripts share |
+| `art/build_<parts>.py`, `art/*kit.py` | Parts as loose items with their icons (engines, motors, batteries, tyres, guns, ...), and the models scripts share |
 | `art/blendkit.py`, `formkit.py`, `boatkit.py`, `make_assets.py`, `icons.py` | Common helpers (`formkit`: thick, bent and torn plates), the mesh writer, what each icon shows |
 | `art/bargekit.py`, `dieselkit.py`, `lacedkit.py`, `nestkit.py`, `relickit.py`, `rigkit.py` | The standard parts of one kind of builders each, for the vehicles that are theirs; its docstring says how they build |
 | `art/build_poses.py`, `build_animal_poses.py`, `posekit.py`, `ogre_*.py` | The riders' poses, people's and animals' (plain Python, no Blender) |
@@ -30,7 +31,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) first (balance, style, art). What a defi
 - **Code and model go together.** Seats, wheels, lamps, exhausts, slot mounts, anchors, screws and rudders are placed both in the vehicle's file and in its build script. Change both and build the mesh again.
 - **A component says what it is, a slot says what it is on this vehicle.** The component has its size, weight and effect on any vehicle (`Apply`). The slot has its look, seats and weight there (`Adapt`), changes to this chassis (`Fit`) and what it refuses (`Refuses`, through `Only` or `Not`).
 - **Order matters**: slots apply in the order they are listed (tyres after the suspension), and a component's `Apply` runs before its slot's `Fit`.
-- **Kind and footprint decide what fits.** A bigger bay takes smaller tiers too, except gearboxes and engine upgrades, which fit their own tier only.
+- **Kind and footprint decide what fits.** A bigger bay takes smaller tiers too, except gearboxes, motors and engine upgrades, which fit their own tier only.
 - **A new component is added once** and then fitted to every vehicle that has its slot. A shared part never names a vehicle; a part for one vehicle carries that vehicle's name and is listed in `VehicleGroups` and `Owners` in `Components.cs`.
 - **`Mass` is the chassis without components.** The stock total is the tuned figure, so when a stock part gets heavier, take the difference out of the chassis.
 - **The vehicle's window**: a slot's `Point` is over the thing itself, its `Box` is placed with `Beside`. The boxes have to fit with the longest translated names (a test checks it).
@@ -47,10 +48,12 @@ Don't "fix" these. Decisions about a single vehicle or part are in its comment, 
 - **No road tyres**: the game's ground has no use for them. All-terrain tyres are the baseline and the fastest on dirt; a tyre changes rolling, grip and steering, never drag.
 - **Gauges and tyre widths differ** between vehicles so that their ruts differ.
 - **Fuel** (owner's decisions): a Fuel item is 1 litre, and a vehicle burns about twice what a real one of its kind did, from tanks of the size real ones had. The Dromedary, the Dugong and the Cetus are mobile bases: their built-in tanks stay huge, take any number of workers at once (`FuelShared`, as the Mule's tanker does), and alone paid for their fuel's weight out of the chassis. The Mule's tanker holds what its modelled vessel would.
+- **Steam vehicles** (owner's decisions): the steam engine belongs to the vehicle and nothing upgrades it, and there is no gearbox. They are heavy and slow and pull very hard. Their water tanks and bunkers are parts like fuel tanks. The Well flies on steam only, and its short range is meant. Carbon is sold by whoever sells Fuel.
+- **Electric vehicles** (owner's decisions): one motor an axle, and an axle without one isn't driven, so there is no AWD kit; no gearbox. The Firefly has a motor for each rotor and needs both.
 - **No chassis sets a `FuelUse`**: the framework already burns by the load.
 - **Guns**: any mount takes any gun (the MWP1's arm only the mod's own); weight and electricity are the limit. No light turrets and no autoturrets. A new vehicle comes with empty mounts and no engine upgrades.
 - **Alike vehicles** (owner's decision): several of one kind, such as the Puma, the Deadhead and the Keg, are the base for the vehicles of different factions later. They may be close in their figures.
-- **Engines on the model** (owner's decision): one is drawn as it is where the vehicle has an open place for it. Elsewhere it is inside, and its slot draws nothing. A vehicle with a boiler (the Furnace, the Keg, the Knot, the Loris) has its steam engine as a part of its body and looks the same whatever engine is fitted.
+- **Engines on the model** (owner's decision): one is drawn as it is where the vehicle has an open place for it. Elsewhere it is inside, and its slot draws nothing. A vehicle with a boiler (the Furnace, the Keg, the Knot, the Loris, the Well) has its steam engine as a part of its body. Motors and batteries are drawn by their slots, but not the Firefly's; water tanks and bunkers are never drawn, and no store looks bigger for holding more.
 - **Paint** (owner's decision): no green and no red but on the Geep.
 - **Side-grades stay side-grades**: the Hog's full track and the MWP1's leg sets each pay for what they do better.
 - **The Firefly is a transport, not a gunship**: what it can lift is held by a test.
@@ -62,7 +65,7 @@ Don't "fix" these. Decisions about a single vehicle or part are in its comment, 
 - **The rocket launcher** (owner's decisions): twenty tubes, at least six hostiles, and it puts itself away. Its behaviour stays in this mod. Keep decisions out of `SalvoTick`, the one part the tests can't reach.
 
 ## Saves
-Saves keep the ids of vehicles, components and slots, and a weapon's memory by its place: never rename or reorder them (the Keg's are `nodder`, as its files are). Some losses with older saves are accepted: vehicles on the removed road tyres load without tyres, the game's turrets are silent until bolts are stocked, a Dogfish's old large thrusters are put out beside it, and boats load with their anchors up (owner's decision).
+Saves keep the ids of vehicles, components and slots, and a weapon's memory by its place: never rename or reorder them (the Keg's are `nodder`, as its files are). Nothing is converted for older saves: a part that is gone gives way to its slot's stock one, and a vehicle that has lost a slot comes back as a stock one (owner's decision). Boats saved before they had anchors load with them up (owner's decision), and the game's turrets saved before they took bolts are silent until some are stocked.
 
 ## Texts
 - Names and descriptions are English literals in the code, never put together at run time: `tools/texts.py` has to find them. A new helper that takes a name needs its pattern there.

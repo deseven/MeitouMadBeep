@@ -1,7 +1,7 @@
 """Builds the Keg of the drillers (Blender, headless) and writes its meshes: the field car that takes their men, tools and spares out to the wells. Two deep lattice
 girders carry everything: a breast of plate with the lamps, two seats in the open between them behind the front axle; behind those the boiler, an upright tank on the
-right, with its chimney, and the steam engine beside it between the girders; a headboard; and behind, level with the mudguards over the twin wheels, a free bed of
-gratings.
+right, with its chimney, and the steam engine beside it between the girders; the water's tank on the left and the coal's bunker on the right; a headboard; and behind,
+level with the mudguards over the twin wheels, a free bed of gratings.
 The parts are rigkit's (the drillers' kit); what stands on the frame is made in nodder_body.py, the boiler with all that belongs to it in nodder_steam.py, what the
 bed takes and the armour in nodder_kits.py, the measures of all are nodder_plan.py's. The engine is steamkit's.
 
@@ -286,6 +286,8 @@ def main():
     meshes = [("body", parts), ("axles", axles(m)), ("axles_lifted", axles(m, 1.0)), ("axles_long", axles(m, 1.8))]
     meshes += [("seats", kits.benches(m)), ("cargo", kits.racks(m)), ("turret", kits.pedestal(m))]
     meshes += [("armour_scrap", kits.scrap(m)), ("armour_plates", kits.plates(m)), ("armour_skirts", kits.skirts(m))]
+    reseed(28)
+    parts += steam.bunker(m) + steam.water(m)
     for name, made in meshes:
         used += finish(name, made, f"{out}/meshes/madbeep_nodder_{name}.mesh", prefix, low=-6.7, high=2.0)
     write_tiled_materials(f"{out}/materials/madbeep_nodder_body.material", prefix, used, out)

@@ -73,13 +73,15 @@ public sealed partial class MadBeepMod : IMod, IModDataPhase
     }
 
     /// <summary>
-    /// The components' items: a record for each, made from its definition (the framework's); the machine gun's rounds; the riders' poses.
+    /// The components' items: a record for each, made from its definition (the framework's); the machine gun's rounds; the riders' poses; the boilers'
+    /// carbon in the shops.
     /// </summary>
     public void EditData(ModDataContext context)
     {
         VehicleComponents.AddRecords(context, Catalogue.Value.Components);
         Components.AddAmmoRecords(context);
         Poses.AddRecords(context);
+        SellCarbon(context);
     }
 
     /// <summary>
@@ -209,12 +211,13 @@ public sealed partial class MadBeepMod : IMod, IModDataPhase
     /// <summary>
     /// How tall each vehicle's picture is drawn in its window (layout pixels, <see cref="VehicleDefinition.PictureSize"/>: the pictures are all
     /// taller than wide): as tall as the framework's doll room (660 x 500 with a margin of 10), or as its columns of boxes
-    /// (<see cref="Beside"/>) at their widest leave room for between them. The Cetus' leaves some height under it, for the boxes of its crowded stern.
+    /// (<see cref="Beside"/>) at their widest leave room for between them. The Cetus' leaves some height under it, for the boxes of its crowded stern, and
+    /// the Firefly's some on all sides: its boxes, five a side, would hide its rotors.
     /// </summary>
     static readonly Dictionary<string, float> Heights = new()
     {
         ["rat"] = 450, ["goby"] = 480, ["fly"] = 480, ["cart"] = 480, ["cicada"] = 480, ["cod"] = 480, ["dogfish"] = 480, ["dromedary"] = 480,
-        ["dugong"] = 440, ["firefly"] = 480, ["foxhound"] = 480, ["geep"] = 342, ["hog"] = 480, ["kayak"] = 480, ["mule"] = 480,
+        ["dugong"] = 440, ["firefly"] = 400, ["foxhound"] = 480, ["geep"] = 342, ["hog"] = 480, ["kayak"] = 480, ["mule"] = 480,
         ["pelican"] = 480, ["puma"] = 480, ["rickshaw"] = 480, ["mwp1"] = 345, ["cetus"] = 430,
         ["halo"] = 405,
         ["knot"] = 415,
@@ -256,11 +259,11 @@ public sealed partial class MadBeepMod : IMod, IModDataPhase
     /// <summary>
     /// The gap of the vehicles that need another one: the ships with side thrusters (blocks up to 241 wide, in Russian); the MWP1, as only its
     /// pods reach the picture's sides; the Shrimp, whose slots lie so close together that its lines need the length to spread; and the other
-    /// helicopters, whose blocks stand on their pictures, in the free corners beside the rotors.
+    /// helicopters, whose blocks stand on their pictures, in the free corners beside the rotors (the Firefly's over the outer edge of its rings).
     /// </summary>
     static readonly Dictionary<string, float> ColumnGaps = new()
     {
-        ["dogfish"] = 50, ["dugong"] = 50, ["cetus"] = 50, ["firefly"] = -80, ["mwp1"] = 17, ["fly"] = -75,
+        ["dogfish"] = 50, ["dugong"] = 50, ["cetus"] = 50, ["firefly"] = -41, ["mwp1"] = 17, ["fly"] = -75,
         ["crayfish"] = 50,
         ["well"] = -40,
         ["kite"] = -75,

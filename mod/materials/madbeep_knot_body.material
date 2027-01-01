@@ -278,6 +278,59 @@ material madbeep_knot_Lagging
     }
 }
 
+material madbeep_knot_Glass
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_steel_g24.png
+            }
+        }
+    }
+}
+
+material madbeep_knot_Coal
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_steel_g08.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_steel_g08_n.png
+            }
+        }
+    }
+}
+
+material madbeep_knot_Wood
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture OldTimber_DIF.dds
+            }
+            texture_unit normal
+            {
+                texture OldTimber_NML.dds
+            }
+        }
+    }
+}
+
 material madbeep_knot_Lamp
 {
     technique

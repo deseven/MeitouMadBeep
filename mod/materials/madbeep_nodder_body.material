@@ -342,6 +342,25 @@ material madbeep_nodder_rig_Second
     }
 }
 
+material madbeep_nodder_rig_Coal
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_steel_g08.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_steel_g08_n.png
+            }
+        }
+    }
+}
+
 material madbeep_nodder_rig_Sheet
 {
     technique

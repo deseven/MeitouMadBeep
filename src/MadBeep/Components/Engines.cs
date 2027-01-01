@@ -50,7 +50,7 @@ static partial class Components
 
     /// <summary>
     /// The heavy tier, 12 by 8 cells with four upgrade slots of 6 by 6: the petrol V's of fighters and bombers, light enough to fly
-    /// (the V12 has the most power for its weight, which is what limits the Firefly's lift), and the tanks', locomotives' and ships'
+    /// (the V12 has the most power for its weight, which is what limits a helicopter's lift), and the tanks', locomotives' and ships'
     /// diesels.
     /// </summary>
     public static readonly ComponentDefinition

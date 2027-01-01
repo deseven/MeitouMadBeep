@@ -313,7 +313,7 @@ FOOT = TOP + 1.35                                                               
 
 
 def plates(m):
-    """The second stage: tank plate all round: a cabin over both seats, plates round the boiler, beside the engine, before the tanks and on the headboard."""
+    """The second stage: tank plate all round: a cabin over both seats, plates round the boiler, beside the engine, before the water and the coal and on the headboard."""
     return cabin(m) + sides(m) + mantle(m)
 
 
@@ -373,7 +373,8 @@ def cabin(m):
 
 def sides(m):
     """Beside the engine two plates, open above and hooked on so that they lift off: one with louvres at the cylinders, one with a slot over the flywheel, to turn it by hand,
-    which falls towards the headboard, so that one can fill the tanks over its end. One behind the lattice before each tank, and one on the headboard."""
+    which falls towards the headboard, so that one can fill the water's tank over its end. Behind the lattice one before that tank and one before the bunker's foot; and one
+    on the headboard."""
     x, tank, at = Mould("sideplates"), m["plate"], lambda z, y, w=0.0: V((6.45 + w, y, z))          # outside the flywheel's bar
     z0, z1, high, slots = 2.8, CAB_BACK - 0.55, 4.3, [(0.95, 1.35), (1.95, 2.35), (2.95, 3.35)]
     cut(x, tank, at, X, [z0, z0 + 1.1, z1 - 1.1, z1], [TOP + 0.03, *(v for q in slots for v in q), high], [(1, j) for j in (1, 3, 5)], tone=0.94)
@@ -389,7 +390,7 @@ def sides(m):
     for z in (bend - 0.6, SHAFT.z + 2.6):                                        # hung on the bar by two hooks
         strap(x, m["frame"], [at(z, 1.45, -0.02), at(z, 2.62, -0.02), at(z, 2.62, -0.95), at(z, 1.85, -0.95)], Z, 0.8, 0.16, 1.2)
         nut(x, at(z, 1.75, 0.28), X, m["raw"], 0.28, 0.18)
-    for s in (-1, 1):                                                            # before the tanks, bolted to the upper chord's stem from within
+    for s in (-1, 1):                                                            # before the tank and the bunker, bolted to the upper chord's stem from within
         cut(x, tank, lambda z, y: V((s * 5.44, y, z)), X * s, [NODES[2] + 0.68, NODES[3] - 0.68], [LOW + 1.1, TOP - 0.5], thick=0.25, tone=1.1)
         for z in (NODES[2] + 1.4, (NODES[2] + NODES[3]) / 2, NODES[3] - 1.4):
             nut(x, (s * 5.69, LOW + 1.6, z), X * s, m["raw"], 0.26, 0.16)

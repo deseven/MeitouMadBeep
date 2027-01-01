@@ -1,7 +1,7 @@
 """Builds the Loris in Blender (headless): a long plain truck built for steam. A low deck of boards over the front axle, a lamp in each of its front
 corners and mudguards bent from sheet under it; a cab of sheet and angle iron for three with a flat front, two doors and a flat roof; right behind it,
-on a platform across the frame, the upright boiler on its firebox: the feed water in a tank on its right, on its left the firewood and the stoker's
-place before the fire door. Behind the platform the bare frame, on which the bodies lie, with the bearers and the pipes of the steam engine between its
+on a platform across the frame, the upright boiler on its firebox: the feed water in a tank on its right, on its left the coal in a bunker of boards and
+the stoker's place before the fire door. Behind the platform the bare frame, on which the bodies lie, with the bearers and the pipes of the steam engine between its
 rails (the engine's own meshes are build_steam.py's).
 
     KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python build_loris.py -- <textures dir> <out dir> [--stock] [--count] [--picture <png>] [--icons <dir>]
@@ -16,7 +16,6 @@ box of 24 by 10 by 78): the wheels rest at (+-10.2, -3, 26.5) and, twins, (+-9, 
 """
 import math
 import os
-import random
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -52,6 +51,9 @@ SEATS = [(x, FLOOR, 16.0) for x in (-5.8, 0.0, 5.8)]
 # The platform's floor and ends; the boiler's middle, its firebox's top, its drum's radius and top, its chimney's mouth (Loris.cs has the smoke there).
 DECK, PLATFORM = 3.4, (1.0, 13.2)
 FIRE, FIRE_TOP, DRUM_R, DRUM_TOP, CHIMNEY = V((0.0, 0.0, 7.2)), 9.4, 5.15, 21.9, 24.45
+# The coal's bunker: the middles of its stakes' places across and along, where the tops of its boards are before and outside, where one shovels, and behind and
+# beside the boiler, and how far across its front is as high as those.
+STAKES, LOW, HIGH, CHEEK = ((6.1, 11.7), (1.35, 6.1)), 9.25, 11.2, 8.5
 # The steam engine between the rails: the middle of its shaft and its size (Loris.cs draws it there; its measures are build_steam.py's); where its chain
 # drives the propeller shaft.
 ENGINE, SIZE, DRIVEN = V((-0.75, 0.2, -9.7)), 0.88, -10.9
@@ -287,8 +289,8 @@ def roof(y, m):
 # --- the boiler's platform --------------------------------------------------------------------------------------------------------------------
 
 def platform(y, m):
-    """The floor of tread plate behind the cab, on two beams across the rails and an edge of channel; under it, behind the running boards, a water tank on the
-    left and a tool chest on the right."""
+    """The floor of tread plate behind the cab, on two beams across the rails and an edge of channel; under it, behind the running boards, the hot well on the left,
+    which takes what turns to water of the used steam, and a tool chest on the right."""
     iron, small, (z0, z1) = m["beam"], m["iron"], PLATFORM
     for z in (z0 + 1.0, z1 - 1.0):
         y.girder(f"bearer{z}", (-11.34, 1.95, z), (11.34, 1.95, z), 1.4, 1.8, iron, 0.4, 0.36, 0)
@@ -298,12 +300,12 @@ def platform(y, m):
     for z, d in ((z0, -1), (z1, 1)):
         y.block(f"end{z}", (-11.4, 1.55, min(z, z - 0.5 * d)), (11.4, 3.05, max(z, z - 0.5 * d)), iron, 0.08)
     y.block("tread", (-12.1, 3.0, z0 - 0.05), (12.1, DECK, z1 + 0.05), m["tread"], 0.07)
-    # The water tank below, slung in two straps.
+    # The hot well, slung in two straps, a bent pipe to let its air out.
     y.wall("low_tank", "+z", 1.6, cham(6.3, -3.7, 11.4, 1.1, 1.25), 6.9, m["tank"], 0.14)
     for z in (2.9, 7.0):
         q = [(x, h, z) for x, h in cham(6.2, -3.8, 11.5, 1.6, 1.3)]
         y.flat(f"sling{z}", [(11.5, 1.6, z), q[3], q[2], q[1], (6.2, 1.6, z)], (0, 0, 1), small, w=0.8, t=0.18)
-    y.turned("low_filler", (11.0, 0.2, 5.0), (0.7, 0.7, 0), [(0, 0.8), (0.7, 0.8), (0.7, 1.0), (1.05, 1.0), (1.15, 0.8)], small, 10)
+    y.pipe("low_vent", [(10.5, 0.2, 5.0), (11.2, 0.9, 5.0), (12.0, 0.9, 5.0), (12.0, -0.5, 5.0)], 0.3, small, bend=0.5, sides=8)
     # The tool chest.
     y.block("chest", (-11.4, -2.9, 2.0), (-6.6, 1.2, 9.4), m["board"], 0.1)
     for z in (3.1, 8.3):
@@ -396,8 +398,9 @@ def propeller(z, lift=0.0):
 
 def engine_room(y, m):
     """What holds and feeds the steam engine: two slings under its bed and half a one at its cranks, bolted under the rails; a bearing on the left rail for the
-    shaft's end outside the flywheel; the steam pipe from the boiler to its chest; the used steam's to the low tank, where it turns to water again;
-    the case of the chain from its shaft down to the propeller shaft."""
+    shaft's end outside the flywheel; the steam pipe from the boiler to its chest; the used steam's into a pot under the platform's edge, where it leaves its water,
+    which runs on to the hot well, and up behind the boiler into the chimney, where it draws the fire; the case of the chain from its shaft down to the
+    propeller shaft."""
     small, lagging, c, k = m["iron"], m["lagging"], ENGINE, SIZE
     low = c.y - 1.8 * k - 0.16
     for z, x in ((-3.4, 1), (-6.7, 1), (-11.0, 0)):
@@ -409,8 +412,8 @@ def engine_room(y, m):
     y.pipe("steam_in", [(-1.9, DECK + 0.1, 1.25), (-1.9, 2.45, 1.25), (c.x, 3.1, c.z + 7.4 * k), (c.x, c.y + 2.4 * k + 0.1, c.z + 7.4 * k)], 0.55, lagging, bend=0.75, sides=9, steps=2)
     y.turned("steam_in_foot", (c.x, c.y + 2.4 * k, c.z + 7.4 * k), (0, 1, 0), [(0, 0.79), (0.26, 0.79), (0.3, 0.55)], small, 10)
     y.turned("steam_in_collar", (-1.84, 2.52, 1.02), (0, 0, -1), [(0, 0.85), (0.2, 0.85), (0.26, 0.55)], small, 10)
-    way, at = (c.x, c.y + 0.6 * k, c.z + 9.3 * k), (8.2, -0.35, 1.62)
-    y.pipe("steam_out", [(way[0], way[1], way[2] + 0.05), (way[0], way[1], way[2] + 0.7), (way[0], at[1], 0.78), (at[0], at[1], 0.78), (at[0], at[1], at[2] - 0.05)], 0.42, small, bend=0.7, sides=8)
+    way, at, pot = (c.x, c.y + 0.6 * k, c.z + 9.3 * k), (8.2, -0.35, 1.62), (-0.45, -0.95, 0.5)
+    y.pipe("steam_out", [(way[0], way[1], way[2] + 0.05), (way[0], way[1], pot[2])], 0.42, small, sides=8)
     y.turned("steam_out_head", way, (0, 0, 1), [(-0.02, 0.79), (0.26, 0.79), (0.3, 0.42)], small, 10)
     y.turned("steam_out_foot", at, (0, 0, -1), [(-0.02, 0.8), (0.24, 0.8), (0.28, 0.42)], small, 10)
     # The chain's case, between the two eccentrics: round about either wheel, straight between them.
@@ -420,10 +423,17 @@ def engine_room(y, m):
     line = [tuple((q + V((math.cos(turn + w + t), math.sin(turn + w + t), 0)) * r).xy) for q, w in ((b, 0.0), (a, math.pi)) for t in (math.pi / 5 * i - math.pi / 2 for i in range(6))]
     y.wall("chain_case", "+x", c.x - 0.31, line, 0.62, m["sheet"], 0.1, worn=0.4)
     y.rivets("chain_rivets", [((c.x + 0.31, q.y + 0.85 * math.sin(t), q.x + 0.85 * math.cos(t)), (1, 0, 0)) for q, w in ((b, 0.0), (a, math.pi)) for t in (turn + w - 1.2, turn + w, turn + w + 1.2)], small, 0.17, 0.09)
+    # The used steam's pot, its water's pipe and its own, tied to the boiler's pipe beside it.
+    y.turned("pot", pot, (0, 1, 0), [(0, 0.4), (0.15, 0.72), (2.0, 0.72), (2.2, 0.45)], small, 12)
+    y.pipe("water_out", [(pot[0] + 0.5, at[1], 0.78), (at[0], at[1], 0.78), (at[0], at[1], at[2] - 0.05)], 0.42, small, bend=0.7, sides=8)
+    y.pipe("steam_up", [(pot[0], 1.2, pot[2]), (pot[0], 23.5, pot[2]), (pot[0], 23.5, FIRE.z - 1.3)], 0.42, small, bend=1.3, sides=8, steps=4)
+    y.turned("steam_up_band", (pot[0], 17.4, pot[2]), (0, 1, 0), [(0, 0.4), (0, 0.6), (0.45, 0.6), (0.45, 0.4)], small, 10)
+    y.flat("steam_up_tie", [(-1.3, 17.62, 0.94), (-0.9, 17.62, 0.73)], (0, 1, 0), small, w=0.34, t=0.3)
 
 
 def feed_tank(y, m):
-    """The feed water beside the boiler on the right: a riveted box with angle iron round its edges, a lid to fill it by and the hose it drinks through."""
+    """The feed water beside the boiler on the right: a riveted box with angle iron round its edges, a lid to fill it by, the hose it drinks through and, on its
+    outside, a glass between two cocks that shows how much is in it."""
     x0, x1, z0, z1, h0, h1 = -11.8, -6.0, 2.4, 12.6, DECK, 11.2
     tin, iron, small = m["tank"], m["iron"], m["iron"]
     y.block("feed", (x0 + 0.15, h0 + 0.06, z0 + 0.15), (x1 - 0.1, h1 - 0.12, z1 - 0.15), m["pit"], 0)
@@ -451,63 +461,57 @@ def feed_tank(y, m):
         y.flat(f"hose_clip{a}", [(-8.8 + c * 2.0, h1 + 0.27, 5.8 + n * 2.0), (-8.8 + c * 2.66, h1 + 0.27, 5.8 + n * 2.66), (-8.8 + c * 2.66, h1 + 1.5, 5.8 + n * 2.66)], (-n, 0, c), small, w=0.6, t=0.14)
     # To the boiler.
     y.pipe("feed_pipe", [(-6.6, h1 - 0.1, 10.9), (-6.6, 12.8, 10.9), (-3.6, 12.8, 10.6)], 0.34, small, bend=0.8, sides=7)
+    # The glass, its cocks between the edge's rivets.
+    x, z, low, high, full = x0 - 0.55, 11.78, 4.72, 9.97, 8.3
+    for h in (low, high):
+        y.turned(f"glass_cock{h}", (x0 + 0.05, h, z), (-1, 0, 0), [(0, 0.3), (0.25, 0.3), (0.25, 0.15), (0.35, 0.26), (0.85, 0.26), (0.95, 0.16)], m["bare"], 8)
+    for name, a, b, tone in (("water", low, full, 0.65), ("air", full, high, 1.2)):
+        y.turned(f"glass_{name}", (x, a, z), (0, 1, 0), [(0, 0.17), (b - a, 0.17)], m["gauge"], 8, caps=False, shade=(tone, tone))
+    for d in (-0.3, 0.3):
+        y.pipe(f"glass_guard{d}", [(x, low, z + d * 0.5), (x - 0.15, low + 0.1, z + d), (x - 0.15, high - 0.1, z + d), (x, high, z + d * 0.5)], 0.06, m["bare"], bend=0.15, sides=5, steps=1)
 
 
-def sawn(ob, rng):
-    """Lays the clear middle of one board of the timber's texture on ob's ends across x: no seam or nail in a log."""
-    me = ob.data
-    own = me.attributes.get("uv_own") or me.attributes.new("uv_own", "FLOAT_VECTOR", "CORNER")
-    v = rng.random()
-    for f in me.polygons:
-        if abs(f.normal.x) > 0.8:
-            for i in f.loop_indices:
-                d = me.vertices[me.loops[i].vertex_index].co - f.center
-                own.data[i].vector = (0.594 + d.y * 0.045, v + d.z * 0.05, 1.0)
-
-
-def firewood(y, m):
-    """The firewood behind the stoker's place: logs and split billets across the platform between four stakes and two boards, a chain before them."""
-    x0, x1, z0, z1, top = 6.1, 11.7, 1.35, 6.1, 12.6
-    rng = random.Random(7)
+def bunker(y, m):
+    """The coal behind the stoker's place, in a bunker of boards between four stakes of angle iron. Behind and beside the boiler it is higher, so that the coal
+    lies against that and slides to whoever shovels it, from the platform or from the ground; the shovel stands in it, what the fire is raked with hangs before it."""
+    (x0, x1), (z0, z1), small, timber, top, wide = *STAKES, m["iron"], m["board"], 12.6, 1.9
     for z in (z0, z1):
         for x, way in ((x0, 1), (x1, -1)):
-            y.iron(f"stake{x}{z}", [(x - 0.1 * way, DECK, z), (x - 0.1 * way, top - (0.7 if x == x1 else 0), z)], (way, 0, 0), (0, 0, 1 if z == z0 else -1), m["iron"], w=0.95, t=0.22)
-        for i, h in enumerate((5.0, 7.6, 10.2)):
-            d = -0.25 if z == z0 else 0.25
-            y.plank(f"rack{z}{i}", (x0 - 0.1, h, z + d), (x1 + 0.2, h + rng.uniform(-0.1, 0.1), z + d), (0, 1, 0), 1.9, 0.36, m["board"], 0.07)
-    n, h, ends = 0, DECK, []
-    while h < top - 0.7:
-        size = rng.uniform(1.25, 1.5)
-        z = z0 + 0.35 + (0.55 if n % 2 else 0.0)
-        while z + size * 0.75 < z1 - 0.1:
-            w = min(size * rng.uniform(0.85, 1.15), z1 - 0.15 - z)
-            r, long = w / 2, rng.uniform(5.1, 5.75)
-            end = x1 + (rng.uniform(-0.4, -0.25) if z < z0 + 0.95 or z + w > z1 - 0.95 else rng.uniform(-0.15, 0.35))      # behind the stakes or between them
-            while any(abs(end - e) < 0.05 and math.hypot(h + size / 2 - a, z + r - b) < r + q for a, b, q, e in ends):
-                end -= 0.06
-            ends.append((h + size / 2, z + r, r, end))
-            at, name = (end - long, h + size / 2, z + r), f"{n}{z:.1f}"
-            if rng.random() < 0.7:
-                y.without(y.turned(f"log{name}", at, (1, 0, 0), [(0, r * 0.95), (long, r)], m["bark"], 8, shade=(0.65, 1.0)), lambda p, w: w.x < -0.9)
-                sawn(y.turned(f"log_end{name}", (at[0] + long - 0.02, *at[1:]), (1, 0, 0), [(0, r * 0.84), (0.07, r * 0.82)], m["billet"], 8, shade=(0.75, 1.0), shift=False), rng)
-            else:                                                            # one split, its bark below
-                turn = rng.uniform(1.25, 1.9) * math.pi
-                line = [(0.0, r * 0.75)] + [(math.cos(turn + a) * r * 1.05, math.sin(turn + a) * r * 1.05) for a in (-1.35, -0.7, 0, 0.7, 1.35)]
-                ob = y.wedge(f"billet{name}", [(at[0] + q, at[1] + b, at[2] + a) for q in (0, long) for a, b in line], m["billet"], 0, shade=(0.65, 0.95), shift=False)
-                ob.data.materials.append(m["bark"])
-                for f in ob.data.polygons:
-                    if abs(f.normal.x) < 0.5 and f.normal.z < 0.25:
-                        f.material_index = 1
-                sawn(ob, rng)
-            z += w + 0.05
-        h += size * 0.87
-        n += 1
+            y.iron(f"stake{x}{z}", [(x - 0.1 * way, DECK, z), (x - 0.1 * way, top - (0.7 if x == x1 else 0), z)], (way, 0, 0), (0, 0, 1 if z == z0 else -1), small, w=0.95, t=0.22)
+    for i in range(4):
+        h, low = HIGH - wide * (3.5 - i) - 0.05 * (3 - i), i < 3
+        y.plank(f"bin_back{i}", (x0 - 0.1, h, z0 - 0.25), (x1 + 0.2, h, z0 - 0.25), (0, 1, 0), wide, 0.36, timber, 0.07)
+        y.plank(f"bin_front{i}", (x0 + 0.35, h, z1 + 0.25), (x1 + 0.2 if low else CHEEK, h, z1 + 0.25), (0, 1, 0), wide, 0.36, timber, 0.07)      # clear of the fire door's hinges
+        for x in (x0 + 0.32, x1 - 0.32)[:2 if low else 1]:
+            y.plank(f"bin_side{x}{i}", (x, h, z0 + 0.25), (x, h, z1 - 0.25), (0, 1, 0), wide, 0.36, timber, 0.07)
+        y.rivets(f"bunker_bolts{i}", [((x, h + 0.3, z + d * 0.43), (0, 0, d)) for z, d in ((z0, -1), (z1, 1)) for x in (x0 + 0.68, x1 - 0.4) if low or d < 0 or x < CHEEK]
+                 + [((x1 + 0.1, h - 0.3, z), (1, 0, 0)) for z in (z0 + 0.5, z1 - 0.5) if low], small, 0.24, 0.15, 4)
+    y.flat("cheek_iron", [(CHEEK - 0.29, DECK + 0.05, z1 + 0.5), (CHEEK - 0.29, HIGH - 0.1, z1 + 0.5)], (1, 0, 0), small, w=0.58, t=0.18)
+    y.flat("rack_bar", [(x1 + 0.35, 8.9, z0 - 0.5), (x1 + 0.35, 8.9, z1 + 0.5)], (0, 1, 0), small, w=0.8, t=0.2)
+    # The coal: at rest against the high boards, sloping to where it is taken from.
+    (a, b), (c, d) = (x0 + 0.45, x1 - 0.45), (z0 - 0.12, z1 + 0.12)
+
+    def high(x, z):
+        ahead = d - z
+        return min(LOW - 0.25 + 0.95 * min(math.hypot(ahead, max(0.0, CHEEK - x)), b - x), HIGH - 0.3 + 0.7 * min(z - c, x - a), 12.0)
+    y.coal("coal", (a, b), (c, d), high, m["coal"])
+    # The shovel.
+    foot, grip = V((9.5, 0, 5.1)), V((9.85, 15.6, 6.5))
+    foot.y = high(foot.x, foot.z)
+    way = (grip - foot).normalized()
+    across = way.cross(V((0, 0, 1))).normalized()
+    face = across.cross(way)
+    for ob in (y.pipe("shovel_shaft", [foot + way * 1.5, grip], 0.15, timber, sides=7), y.pipe("shovel_grip", [grip - across * 0.6, grip + across * 0.6], 0.18, timber, sides=6)):
+        for q in ob.data.attributes["uv_own"].data:                          # the grain runs along them
+            q.vector = (q.vector[1], q.vector[0], q.vector[2])
+    blade = [[foot + way * t + across * u * half + face * bow * u * u for u in (-1, -0.5, 0, 0.5, 1)] for t, half, bow in ((-1.1, 0.6, 0.15), (-0.8, 0.9, 0.25), (0.9, 1.0, 0.35), (1.25, 0.7, 0.2))]
+    y.rub(fk.grid("shovel_blade", blade, m["roof"], 0.1, outward=tuple(foot - face * 9)), 0, shade=(1.15, 1.2))
+    y.turned("shovel_socket", tuple(foot + way * 0.9), tuple(way), [(0, 0.1), (0.15, 0.24), (1.2, 0.21), (1.25, 0.15)], m["bare"], 7)
     # What the fire is raked with, in two hooks on the boards.
     y.pipe("poker", [(8.4, DECK + 0.3, z1 + 1.0), (7.6, DECK + 0.3, z1 + 0.85), (7.5, 11.4, z1 + 0.7)], 0.15, m["bare"], bend=0.4, sides=6)
     y.ring("poker_grip", (7.5, 11.9, z1 + 0.7), (0, 0, 1), 0.5, 0.13, m["bare"], 10)
     for h in (5.4, 9.8):
-        y.block(f"poker_hook{h}", (7.2, h - 0.2, z1 + 0.4), (7.85, h + 0.2, z1 + 1.0), m["iron"], 0.05)
-    y.flat("rack_bar", [(x1 + 0.35, 8.9, z0 - 0.5), (x1 + 0.35, 8.9, z1 + 0.5)], (0, 1, 0), m["iron"], w=0.8, t=0.2)
+        y.block(f"poker_hook{h}", (7.2, h - 0.2, z1 + 0.4), (7.85, h + 0.2, z1 + 1.0), small, 0.05)
 
 
 # --- the axles ------------------------------------------------------------------------------------------------------------------------------
@@ -582,7 +586,7 @@ def main():
         for i, build in enumerate(builds):
             build(Shop(parts.append, 5 + i), m)
         return parts
-    body = made(frame, bumper, deck, guards, cab, roof, platform, boiler, feed_tank, firewood, engine_room)
+    body = made(frame, bumper, deck, guards, cab, roof, platform, boiler, feed_tank, bunker, engine_room)
     count("body", body)
     # Soot runs from the chimney down the boiler and lies on the roof before it and round the fire door.
     soot = [((FIRE.x, CHIMNEY - 0.6, FIRE.z), 10.5, 1.0), ((FIRE.x + 5.6, 8.8, FIRE.z + 1.6), 4.2, 0.7), ((FIRE.x, 20.6, 12.0), 6.0, 0.6)]

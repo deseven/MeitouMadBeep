@@ -9,33 +9,35 @@ public sealed partial class MadBeepMod
     /// The Furnace: a road locomotive, 6.2 m long and as wide as the Mule (its physics box 24 by 10 by 62, the barrel and the crew boxes of
     /// their own over it): one enormous lying boiler with a round door for a face, on two girders and six wheels, the front ones steering, the four
     /// behind driven. The boiler's back is cut open from above, and the crew of three sits there side by side under a sheet roof, in the open, with a
-    /// 5 by 5 inventory without stacking; behind them a low flat bed takes a body (art/build_furnace.py makes its meshes). It is built for steam:
-    /// until the mod has steam engines a motor of today runs out of sight in the boiler and smokes through the funnel. Heavier, tougher and slower
-    /// than the trucks, and it runs over the characters it hits.
+    /// 5 by 5 inventory without stacking; behind them a low flat bed takes a body (art/build_furnace.py makes its meshes). Heavier, tougher and slower
+    /// than the trucks, and it runs over the characters it hits. A 7090 kg chassis with its boiler and its engine of 160 kW in it, which go no faster
+    /// than 40 km/h and take 5 minutes to get up steam; it needs wheels and springs (<see cref="FurnaceSlots"/>: with the stock ones and its stores full
+    /// it weighs 8.8 t).
     /// </summary>
-    static VehicleDefinition Furnace(string id, string name) => new(id)
+    static VehicleDefinition Furnace(string id, string name) => Steamed(new(id)
     {
         Name = name,
         Size = new Vector3(24, 10, 62),
-        Mass = 5800,
+        Mass = 7090,
         // Its crew and an attachment's riders.
         DesignLoad = 700,
         Health = 4000,
         // Where six equal springs carry it level: the middle of its axles.
         CentreOfMass = new Vector3(0, -1.5f, -2.7f),
-        Power = VehiclePower.Engine(0),
         MaxSteer = 0.5f,
-        // A blunt boiler's air drag, the crew's roof over it (about 5.8 m², the Mule's): its low-range gearbox holds it to its speed, not the air.
+        // A blunt boiler's air drag, the crew's roof over it (about 5.8 m², the Mule's).
         Drag = 0.35f,
         Resistance = 0.35f,
         Impacts = Impacts,
         Parts =
         [
             new VehiclePart("madbeep_furnace_body.mesh"),
-            // The flywheel on the left, geared down so that the eye can follow it at full revolutions; alike every sixth of a turn (its six holes).
+            // The engine hangs on the right girder; its crankshaft, a longer one without the engine's own flywheel, goes on across the vehicle to the left.
+            .. SteamEngine(new Vector3(-8.9f, -3.25f, 7), 0.85f).Select(p => p.Mesh == "madbeep_steam_crank.mesh" ? p with { Mesh = "madbeep_furnace_crank.mesh" } : p),
+            // There a chain turns the flywheel with it, turn for turn.
             new VehiclePart("madbeep_furnace_flywheel.mesh")
             {
-                Motion = new PartMotion(PartInput.Engine) { Pivot = new Vector3(11.55f, 5.4f, 1.9f), Axis = Vector3.UnitX, Turn = MathF.Tau / 14, Blades = 6 },
+                Motion = new PartMotion(PartInput.Engine) { Pivot = new Vector3(11.55f, 5.4f, 1.9f), Axis = Vector3.UnitX, Turn = MathF.Tau },
             },
         ],
         Wheels = FurnaceWheels(),
@@ -54,19 +56,20 @@ public sealed partial class MadBeepMod
         Lights = HeadLights(9.3f, 4.7f, 34.9f),
         // Lower and rougher than the Mule's: one flat blast.
         Horn = new HornDefinition { Pitch = 150, Interval = 1.19f, Harmonics = 16, VolumeDb = 4, Reach = 2500 },
-        // The funnel's mouth, as high as the crew's roof (art/build_furnace.py): every engine's smoke leaves through it.
-        Exhausts = [new ExhaustPipe(new Vector3(6.1f, 26.7f, 20.6f), new Vector3(0.07f, 1, -0.2f)) { Scale = 2 }],
+        // The funnel, its mouth as high as the crew's roof (art/build_furnace.py).
+        Exhausts = Chimney(new Vector3(6.1f, 26.7f, 20.6f), new Vector3(0.07f, 1, -0.2f), 2),
         // On the barrel before the crew.
         WreckFire = new Vector3(0, 17, 14),
         WreckFireSize = 18,
         Slots = FurnaceSlots(),
-    };
+    }, kw: 160, kmh: 40, dynamo: 24, heat: 327, size: 2.6f, reach: 2200, louder: 3);
 
     /// <summary>
-    /// The Furnace's slots: its engine (the medium bay), its running gear and its suspension, all three needed; armour of every tier; and its bed (its
-    /// floor's top at y 4, over the wheels' highest, from z -4.7 to -30.5; art/build_furnace.py): racks, open benches for six along its sides
-    /// facing inward, or a deck with two guns, each gunner facing out over the rim of an iron tub (held in), the right one ahead of the left one to
-    /// keep the guns apart.
+    /// The Furnace's slots: two water tanks and two carbon bunkers, a heavy one of each beside the crew and a medium one under the bed's tail; its
+    /// running gear and its suspension, both needed; a place for an AWD kit (without one the front wheels only roll); armour of every
+    /// tier; and its bed (its floor's top at y 4, over the wheels' highest, from z -4.7 to -30.5; art/build_furnace.py): racks, open benches for six
+    /// along its sides facing inward, or a deck with two guns, each gunner facing out over the rim of an iron tub (held in), the right one ahead of
+    /// the left one to keep the guns apart.
     /// </summary>
     static SlotDefinition[] FurnaceSlots()
     {
@@ -75,18 +78,24 @@ public sealed partial class MadBeepMod
         string[] rowNames = ["Row 1 right", "Row 1 left", "Row 2 right", "Row 2 left", "Row 3 right", "Row 3 left"];
         return
         [
-            Components.EngineBay("engine", "Engine", EngineTier.Medium) with
+            // The feed tank on the left and, hung from the tail beam, what more it takes to get as far as the others.
+            Components.WaterBay("water", "Water tank", EngineTier.Heavy) with
             {
-                Required = true, Stock = Components.V6Diesel,
-                // No motor of today shows: this one is a steam engine to look at. A steam engine's own machine will stand where the big pipe from the
-                // boiler comes down on the right of the frame, now a turbine's casing in the body's mesh, its middle at (-10.7, -0.7, 9.4).
-                Mount = new Vector3(0, 6, 12), Draws = false, Point = OnTop("furnace", 2, 17), Box = Beside("furnace", 1, 18),
-                Fit = (d, _) => Voiced(d, 3, 2200),
+                Mount = new Vector3(9.6f, 0.2f, 11.2f), Point = OnTop("furnace", 11.5f, 11.2f), Box = Beside("furnace", 1, 8),
             },
-            Components.GearboxBay(EngineTier.Medium, Components.MediumLowGearbox) with { Point = OnTop("furnace", 0, 3), Box = Beside("furnace", -1, 3) },
-            // The feed tank on the left, the coal box's lower half on the right.
-            .. Tanked(EngineTier.Medium, ("Right tank", new Vector3(-11.5f, 4.5f, -0.4f), OnTop("furnace", -11.8f, -0.4f), Beside("furnace", -1, -7)),
-                ("Left tank", new Vector3(9.6f, 0.2f, 11.2f), OnTop("furnace", 11.5f, 11.2f), Beside("furnace", 1, 8))),
+            Components.WaterBay("water2", "Rear tank", EngineTier.Medium) with
+            {
+                Mount = new Vector3(8.7f, -1.7f, -31.3f), Point = OnTop("furnace", 8.7f, -32.5f), Box = Beside("furnace", 1, -32),
+            },
+            // The coal box at the driver's side, and a reserve between the girders' ends, open behind the tail beam.
+            Components.CarbonBay("carbon", "Carbon bunker", EngineTier.Heavy) with
+            {
+                Mount = new Vector3(-11.5f, 4.5f, -0.4f), Point = OnTop("furnace", -11.8f, -0.4f), Box = Beside("furnace", -1, -7),
+            },
+            Components.CarbonBay("carbon2", "Rear bunker", EngineTier.Medium) with
+            {
+                Mount = new Vector3(0, -1.5f, -30.5f), Point = OnTop("furnace", -1.8f, -32.8f), Box = Beside("furnace", -1, -32),
+            },
             new SlotDefinition("tyres")
             {
                 Name = "Wheels", Kind = Components.Tyres, Width = 8, Height = 8, Required = true, Stock = Components.MediumAllTerrainTyres,
@@ -150,35 +159,29 @@ public sealed partial class MadBeepMod
     }
 
     /// <summary>
-    /// The Furnace's templates, each on the standard gearbox: a V8 diesel for the upgraded fit, the V10 diesel fully tuned under heavy plating for the
-    /// top one; the benches under armor plates on the V10 diesel with a twin turbo; the assault fit: the gun deck with two multi-barrel harpoons under
-    /// heavy plating, the V10 diesel with a twin turbo and two generators for their electricity.
+    /// The Furnace's templates: larger stores, off-road springs, all wheels driven and scrap on it for the upgraded fit; the largest stores, the longest
+    /// springs and off-road tires under heavy plating for the top one (its engine is what it is); the benches under armor plates with the largest stores; and
+    /// the assault fit: the gun deck with two multi-barrel harpoons on the top fit.
     /// </summary>
     static VehicleTemplate[] FurnaceTemplates(VehicleDefinition furnace) =>
     [
         Template(furnace, Upgraded, FurnaceUpgraded(furnace)),
         Template(furnace, Max, FurnaceMax(furnace)),
         Template(furnace, "transport",
-        [
-            .. FurnaceUpgraded(furnace), .. Engine("engine", Components.V10Diesel, EngineUpgrades.MediumTwinTurbo, EngineUpgrades.MediumIntercooler, EngineUpgrades.MediumInjection),
-            .. Tanks(furnace, true), ("bed", Components.FurnaceBenches), ("armour", Components.ArmourPlates),
-        ]),
+            [.. FurnaceUpgraded(furnace), .. Tanks(furnace, true), ("bed", Components.FurnaceBenches), ("armour", Components.ArmourPlates)]),
         Template(furnace, "attack",
-        [
-            .. FurnaceMax(furnace), .. Engine("engine", Components.V10Diesel, EngineUpgrades.MediumTwinTurbo, EngineUpgrades.MediumGenerator, EngineUpgrades.MediumGenerator),
-            ("bed", Components.FurnaceGunDeck), .. Armed("bed", Components.MultiHarpoonTurret, Components.MultiHarpoonTurret),
-        ]) with { Cargo = Heavies(6) },
+            [.. FurnaceMax(furnace), ("bed", Components.FurnaceGunDeck), .. Armed("bed", Components.MultiHarpoonTurret, Components.MultiHarpoonTurret)]) with { Cargo = Heavies(6) },
     ];
 
     static IEnumerable<(string, ComponentDefinition?)> FurnaceUpgraded(VehicleDefinition furnace) =>
     [
-        .. Engine("engine", Components.V8Diesel, LightTune(EngineTier.Medium)), .. Tanks(furnace, false), ("suspension", Components.OffRoadSprings),
-        ("tyres", Components.MediumAllTerrainTyres), ("drive", Components.TransferCase), ("armour", Components.ScrapPlates), ("gearbox", Components.MediumGearbox),
+        .. Tanks(furnace, false), ("suspension", Components.OffRoadSprings), ("tyres", Components.MediumAllTerrainTyres), ("drive", Components.TransferCase),
+        ("armour", Components.ScrapPlates),
     ];
 
     static IEnumerable<(string, ComponentDefinition?)> FurnaceMax(VehicleDefinition furnace) =>
     [
-        .. Engine("engine", Components.V10Diesel, FullTune(EngineTier.Medium)), .. Tanks(furnace, true), ("suspension", Components.LongSprings),
-        ("tyres", Components.MediumOffRoadTyres), ("drive", Components.TransferCase), ("armour", Components.HeavyPlating), ("gearbox", Components.MediumGearbox),
+        .. Tanks(furnace, true), ("suspension", Components.LongSprings), ("tyres", Components.MediumOffRoadTyres), ("drive", Components.TransferCase),
+        ("armour", Components.HeavyPlating),
     ];
 }

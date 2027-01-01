@@ -1,16 +1,17 @@
-"""Builds the Well in Blender (headless) and writes the game meshes: the drillers' wellhead that flies (rigkit.py), all of it pipe. One upright line and one
-lying one make it, and they meet in a casting on three bent legs. Upright: the drill bit drawn up into the gear case, the wellhead's column with its main
-valve and its cross, on top of it the rotor. Lying: a long pipe that carries the fuel in a round tank of thin sheet, then climbs to the small rotor, narrower
-from joint to joint. The pilot sits before the column between the two front legs, the engine hangs behind it under the lying pipe, on two bearers across its
-own exhausts, which run back into the pipe and out of the flare over the hind leg.
+"""Builds the Well in Blender (headless) and writes the game meshes: the drillers' wellhead that flies by steam (rigkit.py), all of it pipe. One upright line and
+one lying one make it, and they meet in a casting on three bent legs. Upright: the drill bit drawn up into the gear case, the wellhead's column with its main
+valve and its cross, on top of it the rotor. Lying: a long pipe that carries the boiler, a riveted ball over an upright firebox, and the chimney, then climbs to the
+small rotor, narrower from joint to joint. Under it hang two thinner pipes side by side. They hold the water's tank, a drum under the seat before the column, and
+behind the column the open steam engine (build_steam.py's meshes, placed by Well.cs), in line with the gears that turn the rotor; on its right is the bunker, whose
+screw feeds the fire. Then they go on along the tail with fins, where the used steam turns to water again. The pilot sits before the column between the two front legs.
 
     KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python build_well.py -- <textures dir> <out dir> [--count] [--picture <png>]
 
-Writes madbeep_well_body.mesh, madbeep_well_armour_scrap.mesh, madbeep_well_rotor.mesh, madbeep_well_rotor_long.mesh, madbeep_well_tailrotor.mesh and
-madbeep_well_well.material.
+Writes madbeep_well_body.mesh, madbeep_well_screw.mesh, madbeep_well_armour_scrap.mesh, madbeep_well_rotor.mesh, madbeep_well_rotor_long.mesh,
+madbeep_well_tailrotor.mesh and madbeep_well_well.material.
 
 Geometry is in the game's vehicle space (units of 10 cm; x across, +x the left, y up, z forward, origin at the physics box's middle), the ground at
-rest at y -11.2. HUB, TAIL, SEAT, FEET, ENGINE, BALL and the flare's mouth are Well.cs's.
+rest at y -11.2. HUB, TAIL, SEAT, FEET, SHAFT, SIZE, FEED, WATER, BIN, the chimney's mouth and the condenser's vent are Well.cs's.
 """
 import math
 import os
@@ -20,7 +21,8 @@ import bpy
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import rigkit as wk
-from blendkit import B, PICTURE, picture, reset, write_tiled_materials
+import steamkit
+from blendkit import B, PICTURE, picture, reset, tiled_material as T_, write_tiled_materials
 from rigkit import *
 
 TEXTURES, OUT = sys.argv[sys.argv.index("--") + 1:][:2]
@@ -35,20 +37,33 @@ HUB = V((0, 18, TREE))
 TAIL = V((2.5, 12.4, -38.0))                   # its paddles pass under the main blades' tips, the long ones' too, which reach 48
 SEAT = V((0, -6.0, 16.0))
 FEET = [V((11.5, GROUND, 21)), V((-11.5, GROUND, 21)), V((0, GROUND, -15.75))]       # a third of the weight on each, round the centre of mass at z 8.75
-ENGINE = V((0, -6.3, 4.7))                     # the bay's mount: the tops of the two bearers
-BALL, BALL_R = V((0, 8.2, -5.6)), 4.9
+SHAFT, SIZE = V((0, -4.15, 5.0)), 0.6           # the steam engine: the middle of its crankshaft, in line with the gears under the column, and its size; its
+                                               # cylinders lie to the left and its flywheel is behind (on_engine); its measures are steamkit.py's times that
+BALL, BALL_R = V((0, 8.2, -5.6)), 4.9          # the boiler; its firebox stands under its middle
 FLARE_TOP = V((0, 11.2, -15.4))
 
 KEEL, R = 1.6, 1.05                            # the lying pipe's middle where it is straight, its radius (the legs' too)
 T = 1.3                                        # the column's radius
-SHAFT = ENGINE.y + 2.15                        # the aero engines' shaft on the bearers (Well.cs lets their sump down to them)
 CROSS = -13.6                                  # the fitting the hind leg and the flare stand on
-LOG, LOG_X, LOG_R = ENGINE.y - 0.45, 3.72, 0.46      # the exhausts under the engine's stubs
+LOG, LOG_X, LOG_R = -6.75, 3.9, 0.46           # the two pipes under it that carry the rest, from the water's tank past the fire to the condenser
+FIRE_R, FIRE_TOP, GRATE, PAN = 3.35, -0.1, -5.15, -5.98      # the firebox: its radius, its lid's top, its grate and the underside of its ash pan
+FINS, YOKE = (-16.6, -28.2), -22.0             # from where to where the lower pipes have fins, beside the tail; the yoke that holds them there
+DOOR = math.radians(20)                        # how far behind the right side its door looks
+FEED = V((-2.45, -2.6, 1.0))                   # the screw that takes it its coal: where it comes out of the bunker
+BIN, RIM = ((-1.77, -6.1), (1.0, 6.7)), 0.3    # the bunker beside the engine: its sides, its back and front, and its rim's height
+WATER, WATER_R, WATER_HALF = V((0, -5.95, 16.9)), 1.8, 5.6      # the water's tank under the seat
 
 reset()
 reseed(4)
 m = materials("cream", "lead")
+m["coal"] = T_("Coal", "steel.png", 5, own=True, rough=0.9, tint=(0.185, 0.185, 0.197))
 NECK = V((0, KEEL, TREE))
+
+
+def chance(seed, past):
+    """The kit's chance (reseed), past numbers after its start: a part that begins with its own has the same wear whatever is built before it."""
+    reseed(seed)
+    wk.RNG.getrandbits(32 * past)
 
 
 # --- pipe work --------------------------------------------------------------------------------------------------------------------------------
@@ -100,9 +115,11 @@ def collar(x, at, axis, r, wide=0.55, t=0.2, studs=6, sides=12, blind=False, ton
     x.oil.append((at, r * 1.5))
 
 
-def mouth(x, at, axis, r, mat=None, deep=1.2):
-    """An open pipe's end at at, looking along axis: its thin wall and the dark in it."""
-    x.turned(V(at), axis, [(-0.6, r), (0, r), (0, r * 0.8), (-deep, r * 0.78)], mat or m["lead"], 8, (False, True), tones=[1.0, 1.35, 0.6, 0.25], caps_mat=(None, m["hole"]), caps_tone=(1, 0.4))
+def mouth(x, at, axis, r, mat=None, deep=0.8):
+    """The open end at at of run's pipe with eight sides, looking along axis: its thin wall and the dark in it. Inside the pipe the wall goes back past the
+    dark: without that the kit takes the hollow for the solid and turns it all inside out."""
+    wall = [(-deep - 0.1, r * 0.88), (-0.06, r * 0.88), (-0.05, r), (0, r), (0, r * 0.8), (-deep, r * 0.78)]
+    x.turned(V(at), axis, wall, mat or m["lead"], 8, (False, True), start=math.pi / 8, tones=[1.0, 1.0, 1.0, 1.35, 0.6, 0.25], caps_mat=(None, m["hole"]), caps_tone=(1, 0.4))
 
 
 def handwheel_(x, at, axis, big, n=14):
@@ -132,12 +149,56 @@ def cord(x, points, r=0.2, closed=False, mat=None):
 
 
 def keel(z):
-    """The middle of the lying pipe at z: straight under the tank, then up to the small rotor."""
+    """The middle of the lying pipe at z: straight as far as the hind leg, then up to the small rotor."""
     return V((0, KEEL + (TAIL.y - KEEL) * (max(0.0, -12.0 - z) / (-12.0 - TAIL.z)) ** 1.9, z))
 
 
 def uphill(z):
     return (keel(z - 0.1) - keel(z + 0.1)).normalized()
+
+
+def on_engine(x, y, z):
+    """A point of steamkit's engine as it lies here."""
+    return SHAFT + V((z, y, -x)) * SIZE
+
+
+def onto(p, d, lift=0.0, c=BALL, r=BALL_R, axis=None):
+    """Where the line from p along d meets the ball, or another round thing with its middle at c (axis: a drum that lies that way), lift over its wall."""
+    q, w = V(p) - c, V(d)
+    if axis is not None:
+        q, w = q - axis * q.dot(axis), w - axis * w.dot(axis)
+    k, b = w.length_squared, q.dot(w)
+    return V(p) - V(d) * ((b + math.sqrt(b * b - k * (q.length_squared - (r + lift) ** 2))) / k)
+
+
+def fitted(x, outline, d, wide=0.42, every=1, c=BALL, r=BALL_R, axis=None):
+    """The iron round a duct's end on a round wall (as onto has it), cut to it and riveted on. outline(g): the duct's outline grown by g; d: its way to the wall."""
+    ring = lambda g, lift: [onto(p, d, lift, c, r, axis) for p in outline(g)]
+    x.loft([ring(0.0, 0.16), ring(wide, 0.16), ring(wide + 0.06, 0.1), ring(wide + 0.06, -0.06)], m["iron"], (False, False), tones=[1.0, 1.3, 1.1, 0.7])
+    for p in ring(wide * 0.6, 0.15)[::every]:
+        o = p - c
+        x.rivet(p, o - axis * o.dot(axis) if axis is not None else o, m["raw"], 0.17, 1.2)
+
+
+def circle(at, d, r, n=12):
+    """The outline of a pipe through at along d, for fitted."""
+    ex, ey, _ = wk._axes(d)
+    return lambda g: [V(at) + (ex * math.cos(math.tau * i / n) + ey * math.sin(math.tau * i / n)) * (r + g) for i in range(n)]
+
+
+def strap(x, path, wide, t, side, mat=None, tone=1.0):
+    """Flat iron bent along a path that lies in the plane square to side, wide along that, t thick."""
+    path, side, rings = [V(p) for p in path], V(side), []
+    for i, p in enumerate(path):
+        u, v = ((b - a).normalized() for a, b in ((path[max(i - 1, 0)], path[max(i, 1)]), (path[min(i, len(path) - 2)], path[min(i + 1, len(path) - 1)])))
+        n = side.cross(u + v).normalized() / max(0.5, math.cos(u.angle(v, 0.0) / 2))
+        rings.append([p + side * a * wide / 2 + n * b * t / 2 for a, b in ((1, -1), (1, 1), (-1, 1), (-1, -1))])
+    x.loft(rings, mat or m["frame"], points=[0.95, 1.2, 1.2, 0.95], shade=tone)
+
+
+def clip(x, at, axis, r, long=0.36, mat=None, sides=9):
+    """A clamp's ring round a pipe."""
+    x.turned(at, axis, [(-long, r * 0.99), (-long + 0.02, r + 0.17), (long - 0.02, r + 0.17), (long, r * 0.99)], mat or m["frame"], sides, (False, False), tones=[0.7, 1.05, 1.05, 0.7])
 
 
 # --- what it stands on ------------------------------------------------------------------------------------------------------------------------
@@ -200,39 +261,85 @@ def tail():
     return [x.done()] + bit("tailbit", m, c + d * 0.6, d, 1.3)
 
 
-def exhaust():
-    """The engine's bearers and what they lie on: a pipe under the exhaust stubs on each side, hung from the casting before the engine, bent up behind it into
-    the lying pipe, which ends in the flare."""
-    x = Mould("exhaust")
+def cradle():
+    """What hangs under the lying pipe: two lengths of pipe side by side, from the tank under the seat back past the fire and up beside the cross fitting, held by
+    a pipe from the casting before the engine and a yoke round the lying pipe behind the fire. On them lie the engine's two bearers and the irons under the ash pan."""
+    x = Mould("cradle")
     for k in (-1, 1):
-        path = bent([(k * 1.2, KEEL - 0.35, 7.5), (k * LOG_X, KEEL - 0.9, 7.5), (k * LOG_X, LOG, 7.5), (k * LOG_X, LOG, -3.6), (k * 0.7, KEEL - 0.4, -10.6)], [1.7, 1.7, 3.2], 4)
+        path = log(k)
         run(x, path, LOG_R, 9, mat=m["burnt"], tones=[0.55 + 0.25 * abs(math.sin(i * 1.7)) for i in range(len(path))])
-        for z in (ENGINE.z - 1.8, ENGINE.z + 1.2):
-            x.turned((k * LOG_X, LOG, z), AHEAD, [(-0.5, LOG_R), (-0.5, LOG_R + 0.17), (0.5, LOG_R + 0.17), (0.5, LOG_R)], m["frame"], 9, (False, False), tones=[0.55, 0.95, 0.95, 0.55])
-        p, d = along(path, 0.955)
-        x.turned(p, d, [(-0.5, LOG_R), (-0.4, LOG_R + 0.3), (0.9, LOG_R + 0.42)], m["lead"], 9, (False, False), tones=[0.8, 1.2, 0.9])
-    for z in (ENGINE.z - 1.8, ENGINE.z + 1.2):                                 # the bearers: channel irons, their backs up
-        for w, y, h in ((0.85, -0.14, 0.28), (0.24, -0.45, 0.62)):
-            x.bar((-LOG_X + 0.1, ENGINE.y + y, z), (LOG_X - 0.1, ENGINE.y + y, z), w, h, m["frame"], tones=[1.25, 1.25])
+        drop = bent([(k * 1.3, KEEL - 0.6, 8.5), (k * LOG_X, KEEL - 1.3, 8.5), (k * LOG_X, LOG, 8.5)], 1.7, 4)
+        run(x, drop, LOG_R, 9, mat=m["burnt"], tones=[0.6 + 0.2 * abs(math.sin(i * 1.3)) for i in range(len(drop))])
+        for z, long in ((8.5, 0.85), (SHAFT.z + 2.7 * SIZE, 0.5), (SHAFT.z - 2.7 * SIZE, 0.5), (BALL.z + 1.8, 0.45), (BALL.z - 1.8, 0.45)):
+            x.turned((k * LOG_X, LOG, z), AHEAD, [(-long, LOG_R), (-long, LOG_R + 0.17), (long, LOG_R + 0.17), (long, LOG_R)], m["frame"], 9, (False, False), tones=[0.55, 0.95, 0.95, 0.55])
+    top = SHAFT.y - 1.8 * SIZE                                                # the underside of the engine's bed
+    for z in (SHAFT.z + 2.7 * SIZE, SHAFT.z - 2.7 * SIZE):                    # the bearers: channel irons, their backs up
+        for w, y, h in ((0.85, -0.14, 0.28), (0.24, -0.58, 0.62)):
+            x.bar((-LOG_X - 0.3, top + y, z), (LOG_X + 0.3, top + y, z), w, h, m["frame"], tones=[1.25, 1.25])
+    for z in (BALL.z + 1.8, BALL.z - 1.8):
+        x.bar((-LOG_X - 0.3, PAN - 0.13, z), (LOG_X + 0.3, PAN - 0.13, z), 0.7, 0.26, m["frame"], tones=[1.2, 1.2])
+    return [x.done()]
+
+
+def log(k):
+    """The way of the lower pipe on that side, as far as the condenser."""
+    return bent([(k * LOG_X, LOG, 15.0), (k * LOG_X, LOG, -9.8), (k * 2.1, KEEL + 0.1, -11.5), flank(k, FINS[0])], [1.9, 1.5], 4)
+
+
+def flank(k, z):
+    """The finned pipe's middle on that side of the tail at z: the farther back, the higher over it, so that the water runs down."""
+    return keel(z) + LEFT * k * 1.9 + LEFT.cross(uphill(z)) * (0.5 + 0.7 * (z - FINS[0]) / (FINS[1] - FINS[0]))
+
+
+def condenser():
+    """What turns the used steam to water again under the rotor's wind: the two lower pipes go on along the tail, one on either side of it, with a fin at every
+    half unit, and end in a small drum across it. The steam comes up the left one, the water runs down the right one to the tank; what stays steam leaves by the
+    vent on the drum. Two yokes round the tail hold them."""
+    x, r, big = Mould("condenser"), 0.34, 0.72
+    n = lambda z: LEFT.cross(uphill(z))
+    c = keel(FINS[1] - 0.9) + n(FINS[1] - 0.9) * 1.45
+    for k in (-1, 1):
+        zs = [FINS[0] + (FINS[1] - FINS[0]) * i / 6 for i in range(7)]
+        way = [flank(k, z) for z in zs]
+        run(x, way + [V((way[-1].x, c.y - 0.1, c.z))], r, 8, mat=m["lead"])
+        x.turned(way[0], way[1] - way[0], [(-0.5, LOG_R), (-0.3, LOG_R + 0.16), (0.25, LOG_R + 0.16), (0.5, r)], m["iron"], 9, (False, False), tones=[0.7, 1.1, 1.2, 0.8])
+        fins = round((way[-1] - way[0]).length / 0.52)
+        for i in range(2, fins):
+            z = FINS[0] + (FINS[1] - FINS[0]) * i / fins
+            if abs(z - YOKE) > 0.45:
+                x.turned(flank(k, z), uphill(z), [(-0.05, r * 0.9), (-0.05, big), (0.05, big), (0.05, r * 0.9)], m["raw"], 10, (False, False), tones=[0.6, 1.1, 1.35, 0.6], shade=wk._off(0.1))
+    for z, thick in ((FINS[0] + 0.35, 0.92), (YOKE, 0.92)):
+        d, o = uphill(z), keel(z)
+        clip(x, o, d, thick, 0.3, sides=11)
         for k in (-1, 1):
-            x.bolt((k * 2.75, ENGINE.y, z), UP, m["raw"], 0.26)
-    x.turned((0, KEEL, CROSS), UP, [(0.5, 1.3), (1.75, 1.15), (1.85, 0.75)], m["lead"], 10, (False, False), tones=[0.8, 1.1, 0.8])
-    foot_ = V((0, KEEL + 1.6, CROSS))
-    x.soot.append((FLARE_TOP, 7))
-    return [x.done()] + flare("flare", m, foot_, FLARE_TOP.y - foot_.y, 0.58, (0, 0, FLARE_TOP.z - foot_.z))
+            q = flank(k, z)
+            side = (q - o).normalized()
+            x.bar(o + side * (thick + 0.1), q - side * 0.25, 0.5, 0.2, m["frame"], d.cross(side), tones=[1.1, 1.1])
+            clip(x, q, d, LOG_R + 0.04 if z > FINS[0] else r, 0.3)                 # the front one over the pipe's sleeve
+    # the drum they end in, strapped to the tail, its vent
+    x.turned(c, LEFT, [(-2.62, 0.2), (-2.6, 0.45), (-2.4, 0.62), (2.4, 0.62), (2.6, 0.45), (2.62, 0.2)], m["lead"], 12, tones=[0.9, 1.1, 1.0, 1.0, 1.1, 0.9])
+    for k in (-1, 1):
+        x.turned(c + LEFT * k * 1.9, LEFT, [(-0.55, 0.6), (-0.55, 0.72), (0.55, 0.72), (0.55, 0.6)], m["iron"], 12, (False, False), tones=[0.7, 1.1, 1.1, 0.7])
+    z = FINS[1] - 0.9
+    d, o = uphill(z), n(z)
+    round_ = [(0.86 * math.sin(a), 0.86 * math.cos(a)) for a in (math.radians(20 - 220 * i / 6) for i in range(7))]
+    x.loft([[keel(z) + o * a + LEFT * b + d * w for a, b in round_ + [(1.7, -0.8), (2.14, -0.5), (2.14, 0.5), (1.7, 0.8)]] for w in (-0.2, 0.2)], m["frame"], (False, False), tones=[1.0, 1.0])
+    x.turned(c + UP * 0.5, UP, [(0, 0.34), (0.22, 0.34), (0.26, 0.2), (1.0, 0.2), (1.02, 0.36), (1.3, 0.3), (1.32, 0.2)], m["accent"], 8, (False, True), tones=[0.8, 1.2, 0.9, 1.0, 0.8, 1.2, 1.2])
+    return [x.done()]
 
 
 # --- the upright line -------------------------------------------------------------------------------------------------------------------------
 
 def column():
+    chance(4, 712)
     x, at = Mould("column"), V((0, 0, TREE))
     x.turned(NECK, UP, [(-2.35, 1.1), (-2.1, 1.75), (-1.3, 2.15), (1.1, 2.15), (2.0, 1.75), (2.35, T)], m["lead"], 14, tones=[0.7, 0.85, 1.0, 1.08, 1.15, 0.9])      # where the four pipes meet
     x.oil.append((NECK - UP * 2.0, 2.4))
     # the gear case under it: the engine's shaft comes in behind, the bit's rod runs down through it
-    case = V((0, SHAFT, TREE))
+    case = V((0, SHAFT.y, TREE))
     x.turned(case, UP, [(-1.55, 1.42), (-1.95, 1.42), (-1.95, 1.72), (-1.5, 1.95), (1.0, 1.95), (1.4, 1.65), (1.55, 1.12)], m["iron"], 14, (False, False), tones=[0.35, 1.1, 1.4, 1.5, 1.45, 1.6, 1.2])
-    x.turned(at, UP, [(SHAFT + 1.4, 1.0), (KEEL - 2.0, 1.0)], m["lead"], 10, (False, False), tones=[0.9, 0.8])
-    collar(x, (0, (SHAFT + 1.5 + KEEL - 2.3) / 2, TREE), UP, 1.0, 0.5, 0.2, 6, 10)
+    x.turned(at, UP, [(SHAFT.y + 1.4, 1.0), (KEEL - 2.0, 1.0)], m["lead"], 10, (False, False), tones=[0.9, 0.8])
+    collar(x, (0, (SHAFT.y + 1.5 + KEEL - 2.3) / 2, TREE), UP, 1.0, 0.5, 0.2, 6, 10)
     x.turned(case, -AHEAD, [(1.5, 1.4), (2.3, 1.15), (2.45, 1.15), (2.45, 1.5), (2.74, 1.5)], m["iron"], 12, (False, True), tones=[1.0, 1.3, 0.8, 1.5, 1.6])
     for i in range(8):
         a = math.tau * (i + 0.5) / 8
@@ -254,7 +361,7 @@ def column():
     x.turned(main, LEFT, [(1.5, 1.6), (2.4, 1.2), (3.1, 1.2)], m["lead"], 12, (False, False), tones=[0.8, 1.05, 1.0])
     collar(x, main + LEFT * 3.2, LEFT, 1.2, 0.62, 0.22, 8, 12, True)
     x.oil.append((main - LEFT * 2.8, 1.8))
-    # the cross: a blind arm on the left, the tank's line behind, the shaft's gland on top
+    # the cross: a blind arm on the left, the boiler's line behind, the shaft's gland on top
     c = at + UP * 13.35
     x.turned(at, UP, [(11.2, T), (12.0, T)], m["lead"], 12, (False, False))
     x.turned(c, UP, [(-1.55, T), (-1.2, 1.68), (0.95, 1.68), (1.35, 1.3)], m["lead"], 12, (True, True), tones=[0.8, 1.05, 1.15, 0.9])
@@ -272,62 +379,64 @@ def column():
         cord(x, [o + V((0, math.cos(math.tau * q / 10) * b, math.sin(math.tau * q / 10) * a)) for q in range(10)], 0.21, True)
     x.oil.append((c + UP * 1.4, 2.0))
     reseed(6)                                                                 # a chance that leaves all five strokes readable
-    return [x.done()] + mark("tally", m, Frame(main + LEFT * 3.42, LEFT), "tally", 2.7, 2.4, lift=0.05) + bit("bit", m, (0, SHAFT - 0.05, TREE), "-y", 1.25)
+    return [x.done()] + mark("tally", m, Frame(main + LEFT * 3.42, LEFT), "tally", 2.7, 2.4, lift=0.05) + bit("bit", m, (0, SHAFT.y - 0.05, TREE), "-y", 1.25)
 
 
-# --- the tank ---------------------------------------------------------------------------------------------------------------------------------
+# --- the boiler -------------------------------------------------------------------------------------------------------------------------------
 
-def ball():
-    """The round pale tank: thin sheet, beaten round, dented; its two halves bolted together at a narrow lip. Four straps hang it in a ring on the
-    lying pipe, and over each runs a weld up to the lid. A gauge glass on its left, its lid on top, its line over to the column."""
-    x, c, r, sides, rows = Mould("ball"), BALL, BALL_R, 32, 14
+def seam(x, way, n, pitch=0.62, half=0.42, high=0.09, tone=1.0):
+    """The strip over the joint of two of the ball's plates, a row of rivets on either side of it. way: the direction from the ball's middle at a share of its
+    length, of n pieces."""
+    at = [way(i / n).normalized() for i in range(n + 1)]
+    sides = [d.cross(at[min(i + 1, n)] - at[max(i - 1, 0)]).normalized() for i, d in enumerate(at)]
+    if (at[0] - at[-1]).length < 1e-4:
+        sides[0] = sides[-1] = at[0].cross(at[1] - at[-2]).normalized()
+    x.loft([[BALL + d * (BALL_R + h) + s_ * half * a for a, h in ((-1, -0.05), (1, -0.05), (0.84, high), (-0.84, high))] for d, s_ in zip(at, sides)], m["paint"], (False, False), skip=(0,), points=[0.55, 0.55, 0.9, 0.9], tones=[tone * wk._off(0.05) for _ in at], place=(RNG.random(), 0.35))
+    many = round(sum((b - a).length for a, b in zip(at, at[1:])) * BALL_R / pitch)
+    for i in range(many):
+        q = (i + 0.5) / many * n
+        j = min(int(q), n - 1)
+        d, s_ = at[j].lerp(at[j + 1], q - j).normalized(), sides[j].lerp(sides[j + 1], q - j)
+        for k in (-1, 1):
+            x.rivet(BALL + d * (BALL_R + high - 0.01) + s_ * k * half * 0.5, d, m["paint"], 0.15, 0.95)
+
+
+def boiler():
+    """The round boiler: two halves of thick plates riveted over their joints and bolted together at a lip, on a saddle before and one behind on the lying pipe and
+    on the two flues that come up from the fire on either side of it. On its lid the safety valve, which a weight on a lever keeps shut; on its left its gauge glass
+    and its pressure gauge; its line over to the column, and the water's into its belly with a cock."""
+    x, c, r, sides, rows = Mould("boiler"), BALL, BALL_R, 30, 14
     turns = [math.radians(-78 + 158 * j / rows) for j in range(rows + 1)]
-    dents = [(V((-0.66, 0.36, 0.60)).normalized(), 0.34, 0.13), (V((0.66, 0.42, 0.50)).normalized(), 0.28, 0.10), (V((0.80, -0.30, -0.45)).normalized(), 0.32, 0.10), (V((-0.55, 0.3, -0.75)).normalized(), 0.35, 0.12)]
+    round_ = lambda a, b: V((math.cos(a) * math.cos(b), math.sin(b), math.sin(a) * math.cos(b)))           # a: round from the left ahead, b: up
 
-    def way(i, a):
-        t = math.tau * (i + 0.25) / sides                                     # no column under a weld or a strap: their shade would spread over two
-        return V((math.cos(t) * math.cos(a), math.sin(a), math.sin(t) * math.cos(a)))
-
-    def skin(d):
-        k = 1 + 0.012 * wk.noise.noise(d * 1.9 + V((3, 1, 7)))
-        return c + d * r * (k - sum(deep * math.exp(-(d.angle(q) / wide) ** 2) for q, wide, deep in dents))
     tall = math.pi * r * 1.02
     places = lambda u, v: (0.31 + u / sides * 2, 0.96 - (turns[-1] - (turns[0] + (turns[-1] - turns[0]) * v / rows)) * r / tall)
-    g = wk._Round([[skin(way(i, a)) for i in range(sides)] for a in turns], places, [0.78 + 0.27 * min(1, 1.5 * j / rows) for j in range(rows + 1)])
-    down = [("v", u, half, [0.0 if j <= end else 0.4 + 0.5 * (j - end) / (rows - end) for j in range(rows + 1)]) for u, half, end in ((5.0, 0.22, 9), (13.0, 0.3, 8), (23.0, 0.2, 10))]
+    g = wk._Round([[c + round_(math.tau * (i + 0.25) / sides, a) * r for i in range(sides)] for a in turns], places, [0.62 + 0.4 * min(1, 1.3 * j / rows) for j in range(rows + 1)])
+    down = [("v", u, half, [0.0 if j <= end else 0.4 + 0.5 * (j - end) / (rows - end) for j in range(rows + 1)]) for u, half, end in ((8.0, 0.25, 9), (17.0, 0.3, 8), (26.0, 0.2, 10))]
     g.wall(x, m["paint"], down)
-    for i in (3.75, 11.75, 19.75, 27.75):                                     # the welds
-        rings = []
-        for j in range(7, rows + 1):
-            d = way(i, turns[j])
-            s, p = V((-d.z, 0, d.x)).normalized(), skin(d)
-            rings.append([p - s * 0.13 - d * 0.05, p + s * 0.13 - d * 0.05, p + s * 0.06 + d * 0.05, p - s * 0.06 + d * 0.05])
-        x.loft(rings, m["paint"], (False, False), skip=(0,), tones=[0.95] * (rows - 6))
+    x.turned(c - UP * r * 0.99, UP, [(0.0, 0.2), (0.1, 1.15)], m["paint"], 12, (True, False), tones=[0.5, 0.5])
+    for i in range(6):                                                        # its plates: six round the middle above and below, a dished one on top
+        a = math.tau * i / 6
+        seam(x, lambda t: round_(a, math.radians(2 + 45 * t)), 5)
+        seam(x, lambda t: round_(a, math.radians(-2 - (38 if i % 3 == 0 else 50) * t)), 5, tone=0.95)
+    seam(x, lambda t: round_(math.tau * t, math.radians(50)), 24, 0.66)
     x.turned(c, UP, [(-0.2, r * 0.97), (-0.2, r + 0.4), (-0.03, r + 0.4), (0.0, r + 0.28), (0.03, r + 0.4), (0.2, r + 0.4), (0.2, r * 0.97)], m["flange"], sides, (False, False), tones=[0.6, 1.1, 1.0, 0.4, 1.1, 1.35, 0.9])
     for i in range(16):
         a = math.tau * (i + 0.5) / 16
         for k in (-1, 1):
             x.rivet(c + V((math.cos(a) * (r + 0.2), k * 0.2, math.sin(a) * (r + 0.2))), (0, k, 0), m["raw"], 0.2, 1.2)
-    # the ring it sits in, on two saddles, and the straps up to the lip
-    ring_r = 2.7
-    low = c.y - math.sqrt(r * r - ring_r ** 2) - 0.12
-    x.turned((c.x, low, c.z), UP, [(-0.25, ring_r - 0.35), (-0.25, ring_r + 0.3), (0.15, ring_r + 0.3), (0.15, ring_r - 0.35), (-0.25, ring_r - 0.35)], m["frame"], 16, (False, False), tones=[0.7, 1.1, 1.4, 1.0, 0.7])
-    for i in range(4):
-        a = math.tau * (i + 0.5) / 4
-        o = V((math.cos(a), 0, math.sin(a)))
-        s = V((-o.z, 0, o.x))
-        x.bar(V((c.x, low - 0.1, c.z)) + o * ring_r, V((math.copysign(0.95, o.x), KEEL + 0.35, c.z + math.copysign(1.9, o.z))), 0.75, 0.34, m["frame"], o, tones=[1.25, 1.0])
-        rings = []
-        for j in range(7):
-            b = math.radians(-52 + 52 * j / 6)
-            d = o * math.cos(b) + UP * math.sin(b)
-            q = c + d * (r + 0.05)
-            rings.append([q - s * 0.32, q + s * 0.32, q + s * 0.32 + d * 0.11, q - s * 0.32 + d * 0.11])
-        x.loft(rings, m["frame"], (True, True), points=[0.9, 0.9, 1.3, 1.3])
-        x.turned(c + o * (r + 0.42) - UP * 1.1, UP, [(0, 0.12), (0.2, 0.26), (0.75, 0.26), (0.9, 0.12), (1.45, 0.12)], m["raw"], 6, tones=[1.0, 1.1, 1.1, 1.0, 1.2])
-    for z in (c.z - 1.9, c.z + 1.9):
+    for k in (-1, 1):                                                         # the saddles
+        z = c.z + k * 2.55
         x.turned((0, KEEL, z), AHEAD, [(-0.5, R), (-0.5, R + 0.2), (0.5, R + 0.2), (0.5, R)], m["frame"], 12, (False, False), tones=[0.55, 0.95, 0.95, 0.55])
-    wk._manhole(x, m, Frame(c + UP * r * 0.965, UP), 0.95, 0.42, bolts=6)
+        us = [-1.3, -0.65, 0.0, 0.65, 1.3]
+        x.loft([[onto((u, 0, z + w), UP, -0.03) for u in us] + [V((0.75, KEEL + 0.9, z + w)), V((-0.75, KEEL + 0.9, z + w))] for w in (-0.3, 0.3)], m["frame"], points=[1.2, 1.0, 1.0, 1.0, 1.2, 0.9, 0.9])
+    # the lid, and on it the safety valve
+    wk._manhole(x, m, Frame(c + UP * r * 0.965, UP), 0.95, 0.42, bolts=6, handle=False)
+    p, d = c + UP * (r * 0.965 + 1.2), V((-0.8, 0, -0.6))
+    x.turned(p, UP, [(0, 0.5), (0.14, 0.5), (0.17, 0.3), (0.42, 0.3), (0.46, 0.44), (0.7, 0.44), (0.76, 0.16), (1.02, 0.13)], m["accent"], 9, (False, True), tones=[0.7, 1.1, 0.8, 0.9, 1.1, 1.25, 1.0, 1.2])
+    x.bar(p - d * 0.46 + UP * 0.05, p - d * 0.46 + UP * 1.2, 0.2, 0.3, m["iron"], d)
+    x.bar(p - d * 0.66 + UP * 1.1, p + d * 2.0 + UP * 1.1, 0.15, 0.26, m["raw"])
+    x.turned(p + d * 1.7 + UP * 1.1, d, [(-0.34, 0.36), (-0.27, 0.46), (0.27, 0.46), (0.34, 0.36)], m["iron"], 10, tones=[1.2, 1.0, 1.0, 1.2])
     # the gauge glass
     d = V((0.94, 0, 0.34)).normalized()
     ends = [(c + d * r * 0.86 + UP * h, c + d * (r + 0.72) + UP * h) for h in (-2.3, 2.3)]
@@ -335,8 +444,15 @@ def ball():
         run(x, [a, b], 0.2, 6, (False, True), m["raw"])
         x.turned(b - UP * 0.4, UP, [(0, 0.3), (0.8, 0.3)], m["raw"], 6, tones=[0.9, 1.3])
     lo, hi = ends[0][1], ends[1][1]
-    x.turned(lo, UP, [(0.3, 0.19), ((hi - lo).length * 0.3, 0.19)], m["accent"], 6, (False, False), tones=[0.9, 1.2])
-    x.turned(lo, UP, [((hi - lo).length * 0.3, 0.19), ((hi - lo).length - 0.3, 0.19)], m["glass"], 6, (False, False), tones=[1.6, 1.6])
+    x.turned(lo, UP, [(0.3, 0.19), ((hi - lo).length * 0.45, 0.19)], m["glass"], 6, (False, False), tones=[(0.62, 0.78, 0.9)] * 2)
+    x.turned(lo, UP, [((hi - lo).length * 0.45, 0.19), ((hi - lo).length - 0.3, 0.19)], m["glass"], 6, (False, False), tones=[1.6, 1.6])
+    # the pressure gauge on its bent pipe
+    d = round_(math.radians(40), math.radians(22))
+    a, b = c + d * r * 0.98, c + d * (r + 0.75)
+    f = Frame(b + UP * 1.15, V((d.x, 0.12, d.z)))
+    run(x, bent([a, b, f.at - UP * 0.6], 0.45, 3), 0.13, 6, mat=m["raw"])
+    x.turned(f.at, f.out, [(-0.3, 0.55), (-0.2, 0.72), (0.14, 0.72), (0.16, 0.82), (0.3, 0.8), (0.3, 0.64), (0.22, 0.62)], m["raw"], 12, (True, True), tones=[0.8, 1.0, 0.9, 1.2, 1.35, 1.1, 0.7], caps_mat=(None, m["paint"]), caps_tone=(1.0, 1.1))
+    x.bar(f.p(0.12, -0.12, 0.25), f.p(-0.36, 0.34, 0.25), 0.1, 0.05, m["hole"], f.out)
     # the line to the column, its valve
     a = math.radians(33)
     s = c + V((0, math.cos(a), math.sin(a))) * r
@@ -346,14 +462,240 @@ def ball():
     corner = s + o * ((y - s.y) / o.y)
     run(x, bent([s, corner, V((0, y, TREE - 1.6))], 1.0, 4), 0.5, 8)
     wk._valve(x, m, (0, y, 4.2), AHEAD, 0.5, (-0.62, 0.78, 0), 1.45, 0.35)
-    # the line to the engine out of its belly, its cock on the left
-    e = V((0.62, -0.70, 0.36)).normalized()
+    # the water's, out of the right one of the lower pipes, its cock towards whoever stands at the fire's door
+    e = V((-0.70, -0.52, 0.49)).normalized()
     s = c + e * r * 0.97
     x.turned(s - e * 0.2, e, [(0, 0.62), (0.45, 0.62), (0.5, 0.36)], m["flange"], 8, (False, True), tones=[0.7, 1.2, 1.1])
-    at = V((s.x + 0.35, 0.5, s.z + 0.5))
-    run(x, bent([s, V((at.x, s.y - 0.9, at.z)), at, V((at.x, -2.0, at.z)), V((1.2, -3.1, ENGINE.z - 2.2))], [0.5, 0.2, 0.9], 4), 0.27, 8, (False, True))
-    wk._valve(x, m, at, UP, 0.44, LEFT, 1.2, 0.3, False)
+    at = V((-LOG_X, -0.2, -3.0))
+    run(x, bent([s, s + e * 1.1, V((at.x, s.y - 2.0, at.z)), at, V((at.x, LOG + 0.3, at.z))], [0.6, 0.6, 0.2], 4), 0.24, 8)
+    x.turned((at.x, LOG, at.z), UP, [(0.35, 0.5), (0.75, 0.42), (0.8, 0.3)], m["lead"], 8, (False, True), tones=[0.8, 1.1, 1.0])
+    wk._valve(x, m, at, UP, 0.42, -LEFT, 1.1, 0.3, False)
     x.oil.append((c + UP * r, 1.7))
+    x.soot.append((c - UP * (r + 1.5), 4.5))
+    return [x.done()]
+
+
+def flue(x, k):
+    """The flue on that side, from the firebox's lid up into the ball beside the lying pipe: bent plate, an iron riveted round it at both ends."""
+    outline = lambda g: [V((k * 2.1 + u, 0, BALL.z + v)) for u, v in rrect(1.7 + 2 * g, 3.1 + 2 * g, 0.7 + g, 2)]
+    low = lambda g, y: [p + UP * (FIRE_TOP + y) for p in outline(g)]
+    high = lambda lift: [onto(p, UP, lift) for p in outline(0)]
+    x.loft([low(0, -0.05), low(0, 1.6), high(1.2), high(-0.06)], m["flange"], (False, False), tones=[0.9, 1.15, 1.05, 0.7])
+    x.loft([low(0.34, -0.02), low(0.34, 0.12), low(0.28, 0.17), low(0.0, 0.17)], m["iron"], (False, False), tones=[0.7, 1.1, 1.3, 1.0])
+    for p in low(0.17, 0.16)[::2]:
+        x.rivet(p, UP, m["raw"], 0.16, 1.2)
+    fitted(x, outline, UP)
+
+
+def firebox():
+    """The fire under the ball: a length of wide casing upright on the irons between the lower pipes, with a lid that the two flues stand on, and the ash pan under
+    its grate, open all round for the air. Its door, which one reaches from the ground, looks to the right and a little back."""
+    x, c = Mould("firebox"), V((0, 0, BALL.z))
+    wall, iron = m["flange"], m["iron"]
+    x.turned(c, UP, [(GRATE, FIRE_R), (-3.4, FIRE_R), (-1.8, FIRE_R), (FIRE_TOP - 0.3, FIRE_R)], wall, 24, (False, False), tones=[1.05, 1.2, 1.1, 0.95])
+    x.turned(c, UP, [(FIRE_TOP - 0.34, FIRE_R), (FIRE_TOP - 0.34, FIRE_R + 0.3), (FIRE_TOP - 0.04, FIRE_R + 0.3), (FIRE_TOP, FIRE_R + 0.26), (FIRE_TOP, 0.1)], iron, 24, (False, True), tones=[0.6, 1.0, 1.3, 1.25, 0.8])
+    x.turned(c, UP, [(GRATE - 0.18, 2.9), (GRATE - 0.18, FIRE_R + 0.3), (GRATE + 0.12, FIRE_R + 0.3), (GRATE + 0.12, FIRE_R)], iron, 24, (False, False), tones=[0.5, 1.0, 1.3, 0.8])
+    x.turned(c, UP, [(PAN, 2.75), (PAN + 0.12, 2.95), (GRATE - 0.18, 2.95)], wall, 24, (True, False), tones=[0.7, 1.0, 0.7])
+    for i in range(12):
+        a = math.tau * (i + 0.5) / 12
+        o = V((math.cos(a), 0, math.sin(a)))
+        x.rivet(c + o * (FIRE_R + 0.15) + UP * (GRATE + 0.11), UP, m["raw"], 0.2, 1.2)
+        x.rivet(c + o * (FIRE_R + 0.15) + UP * (FIRE_TOP - 0.01), UP, m["raw"], 0.2, 1.2)
+        f = Frame(c + o * 2.9 + UP * ((PAN + GRATE) / 2 - 0.05), o)
+        x.box(f, 0.95, 0.36, 0.09, m["hole"], 0.0, tone=0.4)
+    # the door in its frame: two hinges, three slots for the air, the latch
+    o = V((-math.cos(DOOR), 0, -math.sin(DOOR)))
+    f = Frame(c + o * (FIRE_R - 0.5) + UP * -2.95, o)
+    x.rect(f, 3.0, 2.6, [(0.0, 0.0), (0.72, 0.0), (0.78, -0.08)], iron, 0.35, 1, tones=[0.7, 1.1, 1.3])
+    x.rect(f, 2.5, 2.1, [(0.74, 0.0), (1.0, 0.0), (1.06, -0.1)], m["burnt"], 0.3, 1, tones=[0.4, 0.85, 1.05], caps_tone=(1, 0.9))
+    for v in (-0.62, 0.62):
+        x.bar(f.p(1.45, v, 1.1), f.p(-0.75, v, 1.1), 0.38, 0.13, iron, f.out, tones=[1.1, 1.2])
+        x.turned(f.p(1.45, v - 0.3, 1.0), UP, [(0, 0.19), (0.6, 0.19)], m["raw"], 7)
+    for u in (-0.5, 0.0, 0.5):
+        x.box(f, 0.22, 0.6, 0.03, m["hole"], 0.0, z=1.05, u=u, tone=0.35)
+    x.bar(f.p(-0.85, 0.0, 1.1), f.p(-1.55, 0.0, 1.1), 0.28, 0.15, m["raw"], f.out, tones=[1.1, 1.2])
+    x.turned(f.p(-1.05, 0.0, 1.1), f.out, [(0, 0.12), (0.45, 0.12), (0.5, 0.2), (0.7, 0.2)], m["raw"], 7)
+    x.soot.append((f.p(0, 1.6, 1.0), 2.2))
+    for k in (-1, 1):
+        flue(x, k)
+    # the neck that the screw brings the coal in by, welded on
+    r, drum = 0.7, dict(c=c, r=FIRE_R, axis=UP)
+    neck = circle((FEED.x, FEED.y, 20), -AHEAD, r)
+    mouth_ = [V((p.x, p.y, -2.3)) for p in neck(0)]
+    x.loft([[onto(p, -AHEAD, -0.05, **drum) for p in neck(0)], mouth_, [V((p.x, p.y, -2.3)) for p in neck(-0.1)], [V((p.x, p.y, -3.3)) for p in neck(-0.1)]], wall, (False, True), tones=[0.9, 1.2, 1.3, 0.2], caps_mat=(None, m["hole"]), caps_tone=(1, 0.3))
+    return [x.done()]
+
+
+def chimney():
+    """The chimney over the hind leg, on a blind branch of the cross fitting: the flare with its cage, which catches the sparks; a short flue brings it the smoke
+    from the back of the ball."""
+    x, foot_, r = Mould("chimney"), V((0, KEEL + 1.6, CROSS)), 0.74
+    x.turned((0, KEEL, CROSS), UP, [(0.5, 1.3), (1.75, 1.15), (1.85, 0.75)], m["lead"], 10, (False, False), tones=[0.8, 1.1, 0.8])
+    y = 5.15
+    up = (FLARE_TOP - foot_).normalized()
+    meets = foot_ + up * ((y - foot_.y) / up.y)
+    duct = circle((0, y, -20), AHEAD, r)
+    x.loft([[onto(p, AHEAD, -0.05) for p in duct(0)]] + [[V((p.x, p.y, z)) for p in duct(0)] for z in (-10.9, meets.z + 0.3)], m["burnt"], (False, False), tones=[0.55, 0.7, 0.55])
+    fitted(x, duct, AHEAD, every=2)
+    x.turned((0, y, meets.z + r), AHEAD, [(-0.05, r), (0.0, r + 0.2), (0.45, r + 0.2), (0.5, r)], m["iron"], 12, (False, False), tones=[0.7, 1.1, 1.2, 0.8])
+    x.soot.append((FLARE_TOP, 7))
+    return [x.done()] + flare("flare", m, foot_, FLARE_TOP.y - foot_.y, r, (0, 0, FLARE_TOP.z - foot_.z))
+
+
+# --- the engine's pipes and what it drives ----------------------------------------------------------------------------------------------------
+
+def steam():
+    """The steam's way through the engine: down the column, out of the lying pipe before its first joint and round to the chest's lid; used, out of the chest's end
+    and down into the left one of the lower pipes. The crankshaft goes on into the gears under the column, through the case of the chain that drives the screw."""
+    x, r = Mould("steam"), 0.36
+    a, b = on_engine(0, 2.4, 7.4), on_engine(0, 0.6, 9.3)
+    z = TREE - 3.85
+    x.turned((0, KEEL, z), LEFT, [(0.6, 0.66), (1.3, 0.62), (1.35, 0.72), (1.6, 0.72), (1.65, r)], m["lead"], 9, (False, False), tones=[0.8, 1.05, 1.2, 1.2, 0.8])
+    run(x, bent([(1.5, KEEL, z), (2.9, KEEL, z), (a.x, KEEL, a.z), a + UP * 0.1], [0.9, 1.0]), r, 8)
+    x.turned(a, UP, [(0.0, 0.54), (0.16, 0.54), (0.19, r + 0.06), (0.4, r)], m["flange"], 9, (False, False), tones=[0.8, 1.3, 1.0, 0.9])
+    x.turned(b, LEFT, [(0.0, 0.54), (0.16, 0.54), (0.19, r + 0.06), (0.4, r)], m["flange"], 9, (False, False), tones=[0.8, 1.3, 1.0, 0.9])
+    run(x, bent([b + LEFT * 0.1, b + LEFT * 0.66, (b.x + 0.66, LOG, b.z), (LOG_X + 0.7, LOG, b.z)], [0.5, 0.9]), r, 8)
+    x.turned((LOG_X, LOG, b.z), LEFT, [(0.3, 0.55), (0.75, 0.5), (0.8, r)], m["lead"], 9, (False, False), tones=[0.8, 1.1, 0.8])
+    for p in (a, b):
+        x.oil.append((p, 1.0))
+    x.turned((0, SHAFT.y, TREE - 2.95), AHEAD, [(0, 0.3), (0.3, 0.3)], m["raw"], 8, (False, False), tones=[1.1, 1.1])
+    drive = case("drive", m, (0, SHAFT.y, 0), (0, FEED.y, FEED.x), 0.62, 1.2, 0.6)        # drawn with its shafts across
+    return [x.done()] + moved(drive, 0, 0, TREE - 3.18, 90)
+
+
+# --- what it lives on -------------------------------------------------------------------------------------------------------------------------
+
+def lump(x, at, r):
+    """A lump of coal, its foot buried."""
+    ex, ey, w = wk._axes(V((RNG.uniform(-0.5, 0.5), 1, RNG.uniform(-0.5, 0.5))))
+    turn = RNG.uniform(0, 6)
+    ring = lambda t, g: [at + w * t * r + (ex * math.cos(turn + math.tau * i / 5) + ey * math.sin(turn + math.tau * i / 5)) * r * g * RNG.uniform(0.75, 1.2) for i in range(5)]
+    x.loft([ring(-0.3, 0.95), ring(0.28, 0.95), ring(0.62, 0.5)], m["coal"], (False, True), shade=RNG.uniform(0.8, 1.75), caps_tone=(0.6, 1.25), wrap=False)
+
+
+def coal(x, put, nx, nz, lumps, big):
+    """Coal over a square of (u, v), 0 to 1 each, as high as put(u, v): a broken surface with lumps on it."""
+    jolt = lambda: V((RNG.uniform(-1, 1), RNG.uniform(-0.6, 0.6), RNG.uniform(-1, 1))) * 0.14
+    at = [[put(i / nx, j / nz) + jolt() * (0 < i < nx and 0 < j < nz) for j in range(nz + 1)] for i in range(nx + 1)]
+    for i in range(nx):
+        for j in range(nz):
+            a, b, c, d = at[i][j], at[i][j + 1], at[i + 1][j + 1], at[i + 1][j]
+            for tri in ((a, b, c), (a, c, d)) if RNG.random() < 0.5 else ((a, b, d), (b, c, d)):
+                x.new().face(tri, m["coal"], None, RNG.uniform(0.45, 1.15), UP)
+    for i in range(lumps):
+        lump(x, put(0.1 + 0.8 * ((i * 0.382 + RNG.uniform(0, 0.15)) % 1), 0.07 + 0.86 * (i + RNG.uniform(0.2, 0.8)) / lumps), RNG.uniform(*big))
+
+
+def bunker():
+    """The bunker on the right of the engine: a bin of sheet whose floor slopes down to the gutter in which the screw lies, heaped with coal under a grating that
+    keeps it there in flight, hinged on the side of the lying pipe. Two irons bent round it from below stand on the lower pipe, two hang it from the lying one.
+    Behind it the gutter is open as far as the fire's neck."""
+    x, sheet_, r = Mould("bunker"), m["other"], 0.68
+    (x0, x1), (z0, z1) = BIN
+    slope = math.radians(32)
+    arc = [V((FEED.x + r * math.cos(a), FEED.y - r * math.sin(a), 0)) for a in ((math.pi / 2 + slope) * i / 5 for i in range(6))]
+    low = arc[-1].y + (arc[-1].x - x1) * math.tan(slope)                      # where the floor meets the outer side
+    shape = [V((x0, RIM, 0))] + arc + [V((x1, low, 0)), V((x1, RIM, 0))]
+    at = lambda z: [p + AHEAD * z for p in shape]
+    x.loft([at(z0), at(z0 + 0.5), at((z0 + z1) / 2), at(z1 - 0.5), at(z1)], sheet_, skip=(len(shape) - 1,), points=[1.05, 0.8, 0.7, 0.7, 0.7, 0.7, 0.75, 1.0, 1.1], tones=[1.05, 0.95, 1.0, 0.95, 1.05])
+    # its inner sides, as far as one sees them, and the grating's frame on its edge
+    inner = lambda y: [V((a, y, b)) for a, b in ((x0 - 0.1, z0 + 0.1), (x0 - 0.1, z1 - 0.1), (x1 + 0.1, z1 - 0.1), (x1 + 0.1, z0 + 0.1))]
+    for (a, b), (c, d) in zip(zip(inner(RIM), inner(RIM)[1:] + inner(RIM)[:1]), zip(inner(RIM - 0.6), inner(RIM - 0.6)[1:] + inner(RIM - 0.6)[:1])):
+        x.new().face([a, b, d, c], sheet_, None, [0.8, 0.8, 0.4, 0.4], V(((x0 + x1) / 2, RIM, (z0 + z1) / 2)) - (a + b) / 2)
+    y, w = RIM + 0.08, 0.3
+    for z in (z0 + w / 2, z1 - w / 2):
+        x.bar((x0 - 0.03, y, z), (x1 - 0.06, y, z), w, 0.16, m["iron"], tones=[1.15, 1.15])
+    for a in (x0 - w / 2 - 0.03, x1 + w / 2 - 0.06):
+        x.bar((a, y - 0.01, z0 + w), (a, y - 0.01, z1 - w), w, 0.16, m["iron"], (0, 1, 0), (False, False), tones=[1.15, 1.15])
+    bow = lambda t: RIM + 0.14 + 0.72 * math.sin(math.pi * t) ** 0.7
+    n = 6
+    for i in range(n):
+        z = z0 + (z1 - z0) * (i + 0.5) / n
+        run(x, [V((x0 - 0.2 + (x1 + 0.1 - x0 + 0.2) * t, bow(t), z)) for t in (0, 0.14, 0.36, 0.64, 0.86, 1)], 0.1, 5, mat=m["raw"], tones=[1.0, 1.1, 1.25, 1.25, 1.1, 1.0])
+    for t in (0.27, 0.73):
+        run(x, [V((x0 - 0.2 + (x1 + 0.1 - x0 + 0.2) * t, bow(t) + 0.15, z)) for z in (z0 + 0.3, z1 - 0.3)], 0.09, 5, (True, True), m["raw"], [1.15, 1.15])
+    for z in (z0 + 0.9, z1 - 0.9):                                            # its two hinges
+        x.turned((x0 + 0.06, y + 0.02, z), AHEAD, [(-0.3, 0.14), (0.3, 0.14)], m["raw"], 6, tones=[1.1, 1.1])
+    z = (z0 + z1) / 2                                                         # its hasp, a pin through it
+    strap(x, [(x1 + 0.1, y + 0.13, z), (x1 - 0.16, y + 0.13, z), (x1 - 0.16, y - 0.75, z)], 0.5, 0.1, AHEAD, m["raw"], 1.1)
+    x.turned((x1 - 0.2, y - 0.5, z), -LEFT, [(0, 0.1), (0.3, 0.1)], m["iron"], 6, (False, True), tones=[1.0, 1.3])
+    # what carries it
+    for z in (z0 + 1.0, z1 - 1.5):
+        clip(x, (-LOG_X, LOG, z), AHEAD, LOG_R)
+        foot_ = arc[-1].y + (arc[-1].x + LOG_X) * math.tan(slope)
+        strap(x, [(-LOG_X, LOG + LOG_R, z), (-LOG_X, foot_ - 0.1, z), (x1 - 0.09, low - 0.05, z), (x1 - 0.09, RIM - 0.25, z)], 0.62, 0.16, AHEAD, tone=1.1)
+        for p in ((x1 - 0.16, RIM - 0.5, z), (x1 - 0.16, low + 0.35, z)):
+            x.rivet(p, -LEFT, m["raw"], 0.17, 1.2)
+    for z in (z0 + 1.75, z1 - 1.5):
+        strap(x, [(-R - 0.05, KEEL + 0.5, z), (-R - 0.05, KEEL - 0.45, z), (x0 + 0.09, KEEL - 1.1, z), (x0 + 0.09, RIM - 0.9, z)], 0.6, 0.15, AHEAD, tone=1.1)
+        x.bolt((x0 + 0.15, RIM - 0.6, z), LEFT, m["raw"], 0.2)
+        x.bolt((-R - 0.1, KEEL + 0.15, z), -LEFT, m["raw"], 0.2)
+    # the coal: heaped in the middle, as high as its grating lets it
+    put = lambda u, v: V((x0 - 0.12 + (x1 - x0 + 0.24) * u, RIM - 0.25 + 0.72 * (math.sin(math.pi * u) * math.sin(math.pi * v)) ** 0.55, z0 + 0.12 + (z1 - z0 - 0.24) * v))
+    coal(x, put, 6, 8, 20, (0.24, 0.42))
+    # the gutter behind it, and what lies in it between the thread's turns
+    ring = lambda q, z: [V((FEED.x + q * math.cos(a), FEED.y - q * math.sin(a), z)) for a in (math.pi * i / 6 for i in range(7))]
+    x.loft([ring(r, z) + ring(r - 0.1, z)[::-1] for z in (z0, -0.7, -2.3)], sheet_, (False, False), points=[1.25] + [0.85] * 5 + [1.25, 1.2] + [0.6] * 5 + [1.2], tones=[0.8, 1.0, 0.9])
+    coal(x, lambda u, v: V((FEED.x + 0.55 - 1.1 * u, FEED.y - 0.17, z0 - 3.4 * v)), 2, 8, 0, (0, 0))
+    x.turned((FEED.x, FEED.y, z0), -AHEAD, [(-0.02, r + 0.25), (0.1, r + 0.25), (0.12, r - 0.1)], m["iron"], 12, (False, False), tones=[0.8, 1.2, 0.8])      # a ring round its way out
+    x.turned((FEED.x, FEED.y, z1 - 0.05), AHEAD, [(0, 0.5), (0.13, 0.5), (0.16, 0.24), (0.5, 0.24)], m["iron"], 9, (False, False), tones=[0.8, 1.2, 0.9, 1.0])
+    return [x.done()]
+
+
+def screw():
+    """The screw that pushes the coal to the fire, drawn from FEED back, as far as one sees it. Its thread runs back as it turns with its top to the left."""
+    x, pitch, n, r0, r1 = Mould("screw"), 1.05, 10, 0.12, 0.5
+    x.turned((0, 0, 0.2), -AHEAD, [(0, r0), (4.0, r0)], m["raw"], 7, (False, False), tones=[1.1, 1.1])
+    at = lambda i, r, e: V((r * math.cos(math.tau * i / n), r * math.sin(math.tau * i / n), 0.15 - pitch * i / n + e))
+    x.new()
+    for i in range(round(3.9 / pitch * n)):
+        for e, way in ((0.035, 1), (-0.035, -1)):
+            x.face([at(i, r0, e), at(i, r1, e), at(i + 1, r1, e), at(i + 1, r0, e)], m["raw"], None, [0.8, 1.2, 1.2, 0.8], AHEAD * way)
+        x.face([at(i, r1, -0.035), at(i, r1, 0.035), at(i + 1, r1, 0.035), at(i + 1, r1, -0.035)], m["raw"], None, 1.45, at(i + 0.5, 1, 0) - at(i + 0.5, 0, 0))
+    return [x.done()]
+
+
+def water():
+    """The water's tank, a drum across under the seat, which stands on its two hoops: both lower pipes end in its back and hold it, and the right one has its water. On
+    its left a wide mouth under a hinged lid and, in the middle of its end, a gauge glass."""
+    x, c, r, sides, raw = Mould("water"), WATER, WATER_R, 18, m["raw"]
+    half = WATER_HALF
+    at = (-half + 0.5, -1.6, 1.6, half - 0.5)
+    ring = lambda t: [c + V((t, r * math.cos(math.tau * i / sides), r * math.sin(math.tau * i / sides))) for i in range(sides)]
+    places = lambda u, v: (0.1 + (at[int(v)] + (at[min(3, int(v) + 1)] - at[int(v)]) * (v - int(v)) + half) / 18, 0.92 - min(u % sides, sides - u % sides) / sides * math.tau * r / 18)
+    wk._Round([ring(t) for t in at], places, [1.0] * 4).wall(x, m["paint"], [("u", 0.6, 0.15, [max(0.0, 0.9 - abs(j - 3) * 0.25) for j in range(sides)]), ("u", 2.2, 0.1, [max(0.0, 0.8 - abs(j - 14) * 0.2) for j in range(sides)])])
+    for k in (-1, 1):
+        # its flat end, on the clean part of the paint's picture, and the hoop where it begins
+        end = [(half - 0.5, r), (half - 0.12, r * 0.95), (half, r * 0.85)]
+        x.turned(c, LEFT * k, end, m["paint"], sides, (False, False), tones=[0.8, 0.9, 0.85], place=(0.3, 0.25))
+        x.new()
+        x.shift = (-0.4 * k, 0.05)
+        x.face(circle(c + LEFT * k * half, LEFT * k, r * 0.85, sides)(0), m["paint"], None, 0.85, LEFT * k)
+        wk._hoop(x, m, c, LEFT, k * (half - 0.66), r, sides, m["frame"], 0.16, 0.1)
+        # the seat's pipes on the hoops, before the lever that lifts
+        wk._hoop(x, m, c, LEFT, k * 2.3, r, sides, m["frame"], 0.32, 0.12)
+        q = V((k * 2.3, SEAT.y + 3.2, c.z + 0.65))
+        x.bar((q.x, c.y + r - 0.06, q.z), (q.x, q.y - 0.3, q.z), 0.62, 0.3, m["frame"], tones=[1.1, 1.1])
+        clip(x, q, AHEAD, 0.36, 0.34)
+        # the lower pipes' ends
+        d = dict(c=c, r=r, axis=LEFT)
+        end = circle((k * LOG_X, LOG, 0), AHEAD, LOG_R, 9)
+        x.loft([[V((p.x, p.y, 15.0)) for p in end(0)], [onto(p, AHEAD, -0.04, **d) for p in end(0)]], m["burnt"], (False, False), tones=[0.7, 0.6])
+        fitted(x, end, AHEAD, 0.32, 2, **d)
+    # the mouth, its lid with a hinge behind and a bow
+    o = V((0, 0.86, 0.51)).normalized()
+    f = Frame(c + LEFT * 3.85 + o * r * 0.9, o, (0, -0.51, 0.86))
+    lid = lambda e, g: [f.p(u, v, e) for u, v in rrect(1.2 + 2 * g, 1.6 + 2 * g, 0.55 + g, 3)]
+    x.loft([lid(-0.3, 0), lid(0.5, 0), lid(0.5, 0.13), lid(0.61, 0.13)], m["lead"], (False, True), tones=[0.7, 1.0, 1.15, 1.2])
+    x.loft([lid(0.62, 0.1), lid(0.64, 0.17), lid(0.75, 0.17), lid(0.85, -0.05), lid(0.89, -0.3)], raw, (False, True), tones=[0.7, 1.15, 1.4, 1.3, 1.2], caps_tone=(1, 1.25))
+    x.turned(f.p(-0.35, -0.98, 0.7), f.across, [(0, 0.14), (0.6, 0.14)], m["iron"], 6)
+    x.pipe([f.p(-0.42, 0.1, 0.83), f.p(-0.34, 0.1, 1.2), f.p(0.34, 0.1, 1.2), f.p(0.42, 0.1, 0.83)], 0.1, m["iron"], 5, 0.25, 2, (False, False))
+    # the gauge glass
+    g, low, mid, high = Frame(c + LEFT * half, LEFT), -1.1, 0.35, 1.25
+    for v in (low, high):
+        x.turned(g.p(0, v, -0.3), g.out, [(0, 0.24), (0.42, 0.24), (0.44, 0.15), (0.5, 0.2), (0.82, 0.2), (0.86, 0.12)], m["accent"], 7, (False, True), tones=[0.8, 1.2, 0.8, 1.1, 1.3, 1.2])
+    for a, b, tone in ((low, mid, (0.62, 0.78, 0.9)), (mid, high, 1.7)):
+        x.turned(g.p(0, a, 0.37), UP, [(0, 0.11), (b - a, 0.11)], m["glass"], 6, (False, False), tones=[tone, tone])
     return [x.done()]
 
 
@@ -362,6 +704,7 @@ def ball():
 def place():
     """A pipe chair between the front legs, its back's bow strapped to their roots, its front run down to a foot rail; on it the pedals, the stick with its two
     grips and, on the left, a small panel on a stalk; by the hip the lever that lifts."""
+    chance(6, 940)
     x, s = Mould("place"), SEAT
     p = lambda u, v, w: s + V((u, v, w))
     hw = 2.3
@@ -373,7 +716,7 @@ def place():
         q = NECK + out * 5.35
         x.turned(q, out, [(-0.42, R), (-0.42, R + 0.17), (0.42, R + 0.17), (0.42, R)], m["frame"], 12, (False, False), tones=[0.55, 0.95, 0.95, 0.55])
         x.turned(p(k * hw, 7.75, -1.43), UP, [(-0.5, 0.4), (-0.5, 0.56), (0.5, 0.56), (0.5, 0.4)], m["frame"], 8, (False, False), tones=[0.55, 0.95, 0.95, 0.55])
-        x.bar(p(k * 0.9, 2.75, -0.6), V((k * 0.9, SHAFT + 0.4, TREE + 1.5)), 0.5, 0.7, m["frame"], tones=[1.1, 1.0])       # the stay to the gear case
+        x.bar(p(k * 0.9, 2.75, -0.6), V((k * 0.9, SHAFT.y + 0.4, TREE + 1.5)), 0.5, 0.7, m["frame"], tones=[1.1, 1.0])       # the stay to the gear case
     # the rail, two pedals hinged on it
     rail_ = p(0, -0.55, 7.0)
     run(x, [rail_ - LEFT * 3.5, rail_, rail_ + LEFT * 3.5], 0.42, 8)
@@ -421,15 +764,15 @@ def wrench(a, b, up, size=1.0):
 
 
 def things():
-    """What the driller carries: the big wrench strapped to the tail, the bedroll belted on the lying pipe between the column and the tank."""
-    a, b = keel(-22.0) + V((-1.0, 0.1, 0)), keel(-15.8) + V((-1.08, 0.1, 0))
-    parts, x = wrench(a, b, -LEFT, 0.85), Mould("straps")
-    for z in (-17.6, -20.6):
-        q, d = keel(z), uphill(z)
-        side = UP.cross(d).normalized()
-        n = d.cross(side)
+    """What the driller carries: the big wrench strapped on the tail between the finned pipes, the bedroll belted on the lying pipe between the column and the
+    boiler."""
+    over = lambda z, h: keel(z) + LEFT.cross(uphill(z)) * h
+    parts, x = wrench(over(-22.6, 0.95) - LEFT * 0.1, over(-16.4, 0.95) - LEFT * 0.1, UP, 0.78), Mould("straps")
+    for z in (-17.9, -20.9):
+        q, d = over(z, 0.36), uphill(z)
+        n = LEFT.cross(d)
         ring = [(math.cos(math.tau * i / 10), math.sin(math.tau * i / 10)) for i in range(10)]
-        x.loft([[q - LEFT * 0.40 + d * w + side * u * (1.36 + e) + n * v * (1.02 + e) for u, v in ring] for w, e in ((-0.36, -0.1), (-0.3, 0.05), (0.3, 0.05), (0.36, -0.1))], m["hide"], (False, False), tones=[0.5, 0.8, 0.8, 0.5])
+        x.loft([[q + d * w + LEFT * u * (1.0 + e) + n * v * (1.34 + e) for u, v in ring] for w, e in ((-0.36, -0.1), (-0.3, 0.05), (0.3, 0.05), (0.36, -0.1))], m["hide"], (False, False), tones=[0.5, 0.8, 0.8, 0.5])
     c, big = V((0, KEEL + R + 0.85, 2.85)), 0.95
     for k in (-1, 1):
         def belt(w, e):
@@ -482,7 +825,9 @@ def shackle(x, p, d, r, to, out):
 
 def armour():
     """What was at hand: a walkway's grating before the pilot's legs, a sheet of an old tank's wall under the bend of each front leg beside the seat, and one bent
-    round the engine from below, all on clamps round the pipes. Above the hips the pilot stays in the open."""
+    round the engine from below and from the left, where nothing else stands before it, all on clamps round the pipes. Above the hips the pilot stays in the
+    open."""
+    chance(6, 1424)
     x = Mould("armour")
     # the grating, on the foot rail's ends and the chair's front pipes
     f, w, h = Frame((0, -4.35, 24.75), (0, 0.12, 0.99)), 7.4, 5.8
@@ -522,29 +867,27 @@ def armour():
             p, q = along(way, share)
             t, out = at(u, v)
             shackle(x, p, q, R, t + out * 0.25, out)
-    # the trough round the engine from below, its corners bolted to the exhausts it lies against
-    half = [(5.05, -3.5), (5.15, -4.7), (5.0, -5.8), (4.55, -6.85), (3.75, -7.45), (2.5, -7.75)]
-    shape = [V((-a, b, 0)) for a, b in half] + [V((0, -7.85, 0))] + [V((a, b, 0)) for a, b in half[::-1]]
-    mid = V((0, -4.0, 0))
+    # the sheet round the engine from below and from the left, bolted to the lower pipes' clamps and held by two irons
+    shape = [V((u, v, 0)) for u, v in ((-5.0, -6.8), (-4.6, -7.28), (-3.9, -7.5), (-2.0, -7.58), (0.0, -7.6), (2.0, -7.58), (3.9, -7.52), (5.3, -7.42), (6.5, -6.95), (7.1, -6.05), (7.25, -4.9), (7.2, -3.7), (7.05, -2.6))]
 
     def round_(u, v):
         q = u * (len(shape) - 1)
         i = min(int(q), len(shape) - 2)
         p = shape[i].lerp(shape[i + 1], q - i)
-        s, t = shape[max(0, i - 1)], shape[min(len(shape) - 1, i + 2)]
-        o = V((t.y - s.y, -(t.x - s.x), 0)).normalized()
-        o = o if o.dot(p - mid) > 0 else -o
-        z = -0.3 + 7.0 * v
-        if u in (0.0, 1.0):                                                   # its upper edges cut by eye
-            p = p + UP * (0.35 * math.sin(v * 5 + u * 2))
-        return V((p.x, p.y, z)), o
+        d = shape[min(len(shape) - 1, i + 2)] - shape[max(0, i - 1)]
+        if u == 1.0:                                                          # its upper edge cut by eye
+            p = p + UP * (0.3 * math.sin(v * 5 + 2))
+        return V((p.x, p.y, 0.7 + 7.1 * v)), V((d.y, -d.x, 0)).normalized()
     shell(x, round_, 12, m["paint"], (0.2, 0.8), rows=5, tone=0.82)
-    for k in (-1, 1):
-        for z in (1.4, 4.4):
-            p, o = V((k * 4.4, -7.02, z)), V((k * 0.75, -0.66, 0))
-            x.turned(p, o, [(0.15, 0.5), (0.3, 0.5)], m["raw"], 8, tones=[0.8, 1.1])
-            x.bolt(p + o * 0.3, o, m["raw"], 0.28)
-        shackle(x, (k * LOG_X, -4.0, 7.5), UP, LOG_R, (k * 5.2, -4.1, 6.2), (k, 0, 0))
+    for z in (SHAFT.z - 2.7 * SIZE, SHAFT.z + 2.7 * SIZE):
+        for k in (-1, 1):
+            x.turned((k * LOG_X, -7.7, z), -UP, [(-0.05, 0.42), (0.1, 0.42)], m["raw"], 8, tones=[0.8, 1.1])
+            x.bolt((k * LOG_X, -7.8, z), -UP, m["raw"], 0.26)
+    for p, d, side, way, bolt in (((LOG_X, -3.1, 8.5), UP, UP, [(4.4, -3.1, 8.32), (7.02, -3.1, 7.4), (7.05, -3.1, 6.5)], (7.3, -3.1, 6.9)),
+                                  ((LOG_X, LOG, 1.5), AHEAD, AHEAD, [(4.35, -6.45, 1.5), (7.15, -4.6, 1.5), (7.13, -3.7, 1.5)], (7.4, -4.15, 1.5))):
+        clip(x, p, d, LOG_R, 0.4)
+        strap(x, way, 0.62, 0.16, side)
+        x.bolt(bolt, LEFT, m["raw"], 0.26)
     return [x.done()]
 
 
@@ -595,15 +938,25 @@ def tailrotor():
 
 TURN = 7                                      # how the rotor stands at rest
 
-parts = legs() + tail() + exhaust() + column() + ball() + place() + things()
+
+def alone(name, make, seed):
+    """Finishes a part that turns. It is built round the origin, where anything else that stands there would shade it."""
+    for ob in bpy.data.objects:
+        ob.hide_render = True
+    return finish(name, make(), f"{OUT}/meshes/madbeep_well_{name}.mesh", PREFIX, low=-40, high=-39, seed=seed)
+
+
+parts = legs() + tail() + cradle() + column() + boiler() + firebox() + chimney() + steam() + condenser() + bunker() + water() + place() + things()
 if "--count" in sys.argv:
     for ob in flat(parts):
         print("TRIANGLES", ob.name, sum(len(q.vertices) - 2 for q in ob.data.polygons))
 used = finish("body", parts, f"{OUT}/meshes/madbeep_well_body.mesh", PREFIX, low=GROUND, high=2.0)
 used += finish("armour_scrap", armour(), f"{OUT}/meshes/madbeep_well_armour_scrap.mesh", PREFIX, low=GROUND, high=2.0, seed=2)
-used += finish("rotor", rotor(42), f"{OUT}/meshes/madbeep_well_rotor.mesh", PREFIX, low=-40, high=-39, seed=3)
-used += finish("rotor_long", rotor(48), f"{OUT}/meshes/madbeep_well_rotor_long.mesh", PREFIX, low=-40, high=-39, seed=3)
-used += finish("tailrotor", tailrotor(), f"{OUT}/meshes/madbeep_well_tailrotor.mesh", PREFIX, low=-40, high=-39, seed=5)
+used += alone("screw", screw, 4)
+chance(6, 1864)
+used += alone("rotor", lambda: rotor(42), 3)
+used += alone("rotor_long", lambda: rotor(48), 3)
+used += alone("tailrotor", tailrotor, 5)
 write_tiled_materials(f"{OUT}/materials/madbeep_well_well.material", PREFIX, used, OUT)
 
 if PICTURE:
@@ -611,4 +964,8 @@ if PICTURE:
     for ob, at in zip(turning, (HUB, TAIL)):
         ob.location = B(at)
     turning[0].rotation_euler.z = math.radians(45 - TURN)                      # its blades between the slots' places
-    picture([bpy.data.objects["body"]], PICTURE, turning)
+    stands = [bpy.data.objects[name] for name in ("body", "screw")]
+    stands[1].location = B(FEED)
+    for ob in turning + stands:
+        ob.hide_render = False
+    picture(stands + steamkit.engine(m, SHAFT, SIZE, 90), PICTURE, turning)

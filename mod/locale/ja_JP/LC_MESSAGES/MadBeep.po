@@ -1940,3 +1940,219 @@ msgstr "履帯"
 
 msgid "Well"
 msgstr "ウェル"
+
+msgid "Light motor mkI"
+msgstr "軽量モーター mkI"
+
+msgid "Light motor mkII"
+msgstr "軽量モーター mkII"
+
+msgid "Light motor mkIII"
+msgstr "軽量モーター mkIII"
+
+msgid "Medium motor mkI"
+msgstr "中型モーター mkI"
+
+msgid "Medium motor mkII"
+msgstr "中型モーター mkII"
+
+msgid "Medium motor mkIII"
+msgstr "中型モーター mkIII"
+
+msgid "Heavy motor mkI"
+msgstr "大型モーター mkI"
+
+msgid "Heavy motor mkII"
+msgstr "大型モーター mkII"
+
+msgid "Heavy motor mkIII"
+msgstr "大型モーター mkIII"
+
+msgid "Light battery"
+msgstr "軽量バッテリー"
+
+msgid "Dense light battery"
+msgstr "軽量大容量バッテリー"
+
+msgid "Fast-charging light battery"
+msgstr "軽量急速充電バッテリー"
+
+msgid "Medium battery"
+msgstr "中型バッテリー"
+
+msgid "Dense medium battery"
+msgstr "中型大容量バッテリー"
+
+msgid "Fast-charging medium battery"
+msgstr "中型急速充電バッテリー"
+
+msgid "Heavy battery"
+msgstr "大型バッテリー"
+
+msgid "Dense heavy battery"
+msgstr "大型大容量バッテリー"
+
+msgid "Fast-charging heavy battery"
+msgstr "大型急速充電バッテリー"
+
+msgid "Light water tank"
+msgstr "軽量水タンク"
+
+msgid "Enlarged light water tank"
+msgstr "軽量増量水タンク"
+
+msgid "Long-range light water tank"
+msgstr "軽量長距離水タンク"
+
+msgid "Medium water tank"
+msgstr "中型水タンク"
+
+msgid "Enlarged medium water tank"
+msgstr "中型増量水タンク"
+
+msgid "Long-range medium water tank"
+msgstr "中型長距離水タンク"
+
+msgid "Heavy water tank"
+msgstr "大型水タンク"
+
+msgid "Enlarged heavy water tank"
+msgstr "大型増量水タンク"
+
+msgid "Long-range heavy water tank"
+msgstr "大型長距離水タンク"
+
+msgid "Light carbon bunker"
+msgstr "軽量カーボン貯蔵庫"
+
+msgid "Enlarged light carbon bunker"
+msgstr "軽量増量カーボン貯蔵庫"
+
+msgid "Long-range light carbon bunker"
+msgstr "軽量長距離カーボン貯蔵庫"
+
+msgid "Medium carbon bunker"
+msgstr "中型カーボン貯蔵庫"
+
+msgid "Enlarged medium carbon bunker"
+msgstr "中型増量カーボン貯蔵庫"
+
+msgid "Long-range medium carbon bunker"
+msgstr "中型長距離カーボン貯蔵庫"
+
+msgid "Heavy carbon bunker"
+msgstr "大型カーボン貯蔵庫"
+
+msgid "Enlarged heavy carbon bunker"
+msgstr "大型増量カーボン貯蔵庫"
+
+msgid "Long-range heavy carbon bunker"
+msgstr "大型長距離カーボン貯蔵庫"
+
+msgid "An old open motor, its windings bare to the dust: the weakest of its size, but light and cheap."
+msgstr "巻線がほこりにむき出しの古い開放型モーター。同じ大きさでは最も弱いが、軽くて安い。"
+
+msgid "A closed motor with cooling fins: clearly stronger than the mkI, for a little more weight."
+msgstr "冷却フィン付きの密閉型モーター。重さは少し増えるが、mkIより明らかに強い。"
+
+msgid "Cooled by a blower of its own: the strongest of its size, and the quickest to empty a battery."
+msgstr "専用の送風機で冷やすモーター。同じ大きさでは最も強く、バッテリーを空にするのも最も早い。"
+
+msgid "Old cells in steel cases, cheap and plain. With enough power at hand they charge in eight hours."
+msgstr "鋼のケースに入った古いセル。安くて簡素。十分な電力があれば8時間で充電できる。"
+
+msgid "Better cells, packed tightly: half as much charge again, but it takes half as long again to fill."
+msgstr "より良いセルを隙間なく詰めたもの。容量は1.5倍だが、充電にも1.5倍の時間がかかる。"
+
+msgid "Plates that take a charge three times as fast, where the place has the power. A little heavier."
+msgstr "その場に十分な電力があれば、3倍の速さで充電できる極板。少し重い。"
+
+msgid "A plain riveted tank for a boiler's water: the smallest, and the lightest."
+msgstr "ボイラーの水を入れる、リベット留めの簡素なタンク。最も小さく、最も軽い。"
+
+msgid "A strapped barrel for a boiler's water: a third more than the plain tank, for some more weight."
+msgstr "ベルトで固定した、ボイラーの水を入れる樽。重さが少し増えるかわりに、簡素なタンクより3分の1多く入る。"
+
+msgid "A wide saddle tank for a boiler: the most water, and the most weight to haul."
+msgstr "ボイラー用の幅広いサドルタンク。水は最も多く、運ぶ重さも最も大きい。"
+
+msgid "A plain hopper for a boiler's carbon: the smallest, and the lightest."
+msgstr "ボイラーのカーボンを入れる簡素なホッパー。最も小さく、最も軽い。"
+
+msgid "A big wooden box for a boiler's carbon: a third more than the hopper, for some more weight."
+msgstr "ボイラーのカーボンを入れる大きな木箱。重さが少し増えるかわりに、ホッパーより3分の1多く入る。"
+
+msgid "Two bins of carbon side by side for a boiler: for the longest trips, and the most weight to haul."
+msgstr "ボイラー用のカーボンを二箱並べたもの。最も長い旅に向き、運ぶ重さも最も大きい。"
+
+msgid "Motors: light"
+msgstr "モーター：軽量"
+
+msgid "Motors: medium"
+msgstr "モーター：中型"
+
+msgid "Motors: heavy"
+msgstr "モーター：大型"
+
+msgid "Batteries: light"
+msgstr "バッテリー：軽量"
+
+msgid "Batteries: medium"
+msgstr "バッテリー：中型"
+
+msgid "Batteries: heavy"
+msgstr "バッテリー：大型"
+
+msgid "Water tanks: light"
+msgstr "水タンク：軽量"
+
+msgid "Water tanks: medium"
+msgstr "水タンク：中型"
+
+msgid "Water tanks: heavy"
+msgstr "水タンク：大型"
+
+msgid "Carbon bunkers: light"
+msgstr "カーボン貯蔵庫：軽量"
+
+msgid "Carbon bunkers: medium"
+msgstr "カーボン貯蔵庫：中型"
+
+msgid "Carbon bunkers: heavy"
+msgstr "カーボン貯蔵庫：大型"
+
+msgid "Water tank"
+msgstr "水タンク"
+
+msgid "Rear tank"
+msgstr "後部タンク"
+
+msgid "Carbon bunker"
+msgstr "カーボン貯蔵庫"
+
+msgid "Rear bunker"
+msgstr "後部貯蔵庫"
+
+msgid "Rear motor"
+msgstr "後部モーター"
+
+msgid "Front motor"
+msgstr "前部モーター"
+
+msgid "Left motor"
+msgstr "左モーター"
+
+msgid "Right motor"
+msgstr "右モーター"
+
+msgid "Front battery"
+msgstr "前部バッテリー"
+
+msgid "Middle battery"
+msgstr "中央バッテリー"
+
+msgid "Left battery"
+msgstr "左バッテリー"
+
+msgid "Right battery"
+msgstr "右バッテリー"

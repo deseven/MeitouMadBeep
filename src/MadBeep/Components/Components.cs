@@ -15,12 +15,13 @@ static partial class Components
     public const string Engine = "engine", Tyres = "tyres", Suspension = "suspension", Drive = "drive", Gear = "gear",
         Propeller = "propeller", Thrusters = "thrusters", Rotor = "rotor", Armour = "armour", Cover = "cover", Gas = "gas",
         Steering = "steering", Bay = "bay", Sidecar = "sidecar", Carriage = "carriage", Body = "body", Deck = "deck", Pylon = "pylon",
-        Hold = "hold", EngineUpgrade = "engine-upgrade", GearboxKind = "gearbox", Legs = "legs", Pod = "pod", Turret = "turret", TankKind = "tank";
+        Hold = "hold", EngineUpgrade = "engine-upgrade", GearboxKind = "gearbox", Legs = "legs", Pod = "pod", Turret = "turret", TankKind = "tank",
+        MotorKind = "motor", BatteryKind = "battery", WaterKind = "water", CarbonKind = "carbon";
 
     /// <summary>
     /// Where the debug menu's item picker lists the components: one category (the mod's name, not translated), and in it groups
     /// named "{what}: {type}", or "{what}" alone where it has no types. The parts many vehicles share are in groups by what they are
-    /// (<see cref="KindGroups"/>, named after the slots they go into; the engines and their upgrades by tier, <see cref="TierGroups"/>);
+    /// (<see cref="KindGroups"/>, named after the slots they go into; the engines and what else comes in their tiers by tier, <see cref="TierGroups"/>);
     /// a part only one vehicle takes is in that vehicle's own group (<see cref="VehicleGroups"/>).
     /// </summary>
     public const string PickerCategory = "MadBeep";
@@ -45,6 +46,13 @@ static partial class Components
         [(GearboxKind, EngineTier.Heavy)] = "Gearboxes: heavy",
         [(TankKind, EngineTier.Light)] = "Fuel tanks: light", [(TankKind, EngineTier.Medium)] = "Fuel tanks: medium",
         [(TankKind, EngineTier.Heavy)] = "Fuel tanks: heavy",
+        [(MotorKind, EngineTier.Light)] = "Motors: light", [(MotorKind, EngineTier.Medium)] = "Motors: medium", [(MotorKind, EngineTier.Heavy)] = "Motors: heavy",
+        [(BatteryKind, EngineTier.Light)] = "Batteries: light", [(BatteryKind, EngineTier.Medium)] = "Batteries: medium",
+        [(BatteryKind, EngineTier.Heavy)] = "Batteries: heavy",
+        [(WaterKind, EngineTier.Light)] = "Water tanks: light", [(WaterKind, EngineTier.Medium)] = "Water tanks: medium",
+        [(WaterKind, EngineTier.Heavy)] = "Water tanks: heavy",
+        [(CarbonKind, EngineTier.Light)] = "Carbon bunkers: light", [(CarbonKind, EngineTier.Medium)] = "Carbon bunkers: medium",
+        [(CarbonKind, EngineTier.Heavy)] = "Carbon bunkers: heavy",
     };
 
     /// <summary>
@@ -142,7 +150,7 @@ static partial class Components
         : component.Kind == Engine ? TierGroups[(Engine, TierOf(component))]
         : component.Kind == EngineUpgrade ? TierGroups[(EngineUpgrade, UpgradeTier(component))]
         : component.Kind == GearboxKind ? TierGroups[(GearboxKind, GearboxTier(component))]
-        : component.Kind == TankKind ? TierGroups[(TankKind, TankTier(component))]
+        : component.Kind is TankKind or MotorKind or BatteryKind or WaterKind or CarbonKind ? TierGroups[(component.Kind, TankTier(component))]
         : KindGroups[component.Kind];
 
     /// <summary>
@@ -160,7 +168,12 @@ static partial class Components
     /// Every shared component.
     /// </summary>
     public static ComponentDefinition[] All =>
-        [.. new[] { Engines, EngineUpgrades.All, Gearboxes, Tanks, Running, Fittings, Attachments, Turrets, Launchers }.SelectMany(c => c).Select(c => c with { Description = Description(c) })];
+        [
+            .. new[]
+            {
+                Engines, EngineUpgrades.All, Gearboxes, Tanks, Motors, Batteries, SteamStores, Running, Fittings, Attachments, Turrets, Launchers,
+            }.SelectMany(c => c).Select(c => c with { Description = Description(c) }),
+        ];
 
     /// <summary>
     /// What the parts are good for and what they cost, as their items' descriptions say: a short sentence or two, without what the
@@ -183,6 +196,18 @@ static partial class Components
         (LightTank, StockTankText), (MediumTank, StockTankText), (HeavyTank, StockTankText),
         (LightEnlargedTank, EnlargedTankText), (MediumEnlargedTank, EnlargedTankText), (HeavyEnlargedTank, EnlargedTankText),
         (LightLongRangeTank, LongRangeTankText), (MediumLongRangeTank, LongRangeTankText), (HeavyLongRangeTank, LongRangeTankText),
+        (LightMotor1, Motor1Text), (MediumMotor1, Motor1Text), (HeavyMotor1, Motor1Text),
+        (LightMotor2, Motor2Text), (MediumMotor2, Motor2Text), (HeavyMotor2, Motor2Text),
+        (LightMotor3, Motor3Text), (MediumMotor3, Motor3Text), (HeavyMotor3, Motor3Text),
+        (LightBattery, StandardBatteryText), (MediumBattery, StandardBatteryText), (HeavyBattery, StandardBatteryText),
+        (LightDenseBattery, DenseBatteryText), (MediumDenseBattery, DenseBatteryText), (HeavyDenseBattery, DenseBatteryText),
+        (LightFastBattery, FastBatteryText), (MediumFastBattery, FastBatteryText), (HeavyFastBattery, FastBatteryText),
+        (LightWaterTank, StockWaterText), (MediumWaterTank, StockWaterText), (HeavyWaterTank, StockWaterText),
+        (LightEnlargedWaterTank, EnlargedWaterText), (MediumEnlargedWaterTank, EnlargedWaterText), (HeavyEnlargedWaterTank, EnlargedWaterText),
+        (LightLongRangeWaterTank, LongRangeWaterText), (MediumLongRangeWaterTank, LongRangeWaterText), (HeavyLongRangeWaterTank, LongRangeWaterText),
+        (LightBunker, StockBunkerText), (MediumBunker, StockBunkerText), (HeavyBunker, StockBunkerText),
+        (LightEnlargedBunker, EnlargedBunkerText), (MediumEnlargedBunker, EnlargedBunkerText), (HeavyEnlargedBunker, EnlargedBunkerText),
+        (LightLongRangeBunker, LongRangeBunkerText), (MediumLongRangeBunker, LongRangeBunkerText), (HeavyLongRangeBunker, LongRangeBunkerText),
         (MuleTanker, "A fuel truck's tank: workers refuel other vehicles from it. The Mule's own engine doesn't use it."),
         (StockScrew, StockScrewText),
         (LargeStockScrew, StockScrewText),
@@ -299,6 +324,22 @@ static partial class Components
     const string StockTankText = "A plain welded drum: the smallest tank, and the lightest.",
         EnlargedTankText = "A longer tank strapped in place: more fuel for some more weight.",
         LongRangeTankText = "Twin saddle tanks for long trips: the most fuel, and the most weight to haul.";
+
+    const string Motor1Text = "An old open motor, its windings bare to the dust: the weakest of its size, but light and cheap.",
+        Motor2Text = "A closed motor with cooling fins: clearly stronger than the mkI, for a little more weight.",
+        Motor3Text = "Cooled by a blower of its own: the strongest of its size, and the quickest to empty a battery.";
+
+    const string StandardBatteryText = "Old cells in steel cases, cheap and plain. With enough power at hand they charge in eight hours.",
+        DenseBatteryText = "Better cells, packed tightly: half as much charge again, but it takes half as long again to fill.",
+        FastBatteryText = "Plates that take a charge three times as fast, where the place has the power. A little heavier.";
+
+    const string StockWaterText = "A plain riveted tank for a boiler's water: the smallest, and the lightest.",
+        EnlargedWaterText = "A strapped barrel for a boiler's water: a third more than the plain tank, for some more weight.",
+        LongRangeWaterText = "A wide saddle tank for a boiler: the most water, and the most weight to haul.";
+
+    const string StockBunkerText = "A plain hopper for a boiler's carbon: the smallest, and the lightest.",
+        EnlargedBunkerText = "A big wooden box for a boiler's carbon: a third more than the hopper, for some more weight.",
+        LongRangeBunkerText = "Two bins of carbon side by side for a boiler: for the longest trips, and the most weight to haul.";
 
     const string PlainSpringsText = "Plain springs: light, but with little travel for rough ground.",
         ShortBladesText = "Short blades: light and easy to keep clear of things, but they lift less.",

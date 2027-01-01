@@ -184,25 +184,6 @@ material MadBeepOxSalvageOxLens
     }
 }
 
-material MadBeepOxSalvageOxYellow
-{
-    technique
-    {
-        pass
-        {
-            diffuse vertexcolour
-            texture_unit diffuse
-            {
-                texture Severe_C_25.dds
-            }
-            texture_unit normal
-            {
-                texture Severe_C_25_n.dds
-            }
-        }
-    }
-}
-
 material MadBeepOxSalvageBedWood
 {
     technique
@@ -260,7 +241,7 @@ material MadBeepOxSalvageOxRope
     }
 }
 
-material MadBeepOxSalvageOxGrating
+material MadBeepOxSalvageOxCable
 {
     technique
     {
@@ -269,7 +250,26 @@ material MadBeepOxSalvageOxGrating
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture metalstep.dds
+                texture madbeep_rope_g08.png
+            }
+            texture_unit normal
+            {
+                texture madbeep_rope_g08_n.png
+            }
+        }
+    }
+}
+
+material MadBeepOxSalvageOxLabel
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Scratch_C_82.dds
             }
         }
     }
@@ -289,6 +289,21 @@ material MadBeepOxSalvageOxCanvas
             texture_unit normal
             {
                 texture Tiling_Cloth_normal.dds
+            }
+        }
+    }
+}
+
+material MadBeepOxSalvageOxGrating
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture metalstep.dds
             }
         }
     }

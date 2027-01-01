@@ -84,16 +84,19 @@ static partial class Components
         var (kmh, pull, gears, kg, value) = GearboxFigures[kind];
         var (width, height) = GearboxSize(tier);
         string t = tier.ToString().ToLowerInvariant();
-        // A hair over, as the game cuts the speed it shows.
-        float top = kmh[(int)tier] / KmhPerUnit * 1.0002f;
         return new($"madbeep-gearbox-{kind}-{t}")
         {
             Name = name, Kind = GearboxKind, Width = width, Height = height, Weight = kg * TierScale(tier), Value = (int)(value * TierPrice(tier)),
             Mesh = $"madbeep_gearbox_{kind}_{t}.mesh",
-            Gearing = new Gearing { TopSpeed = top, PullSpeed = pull * 10, Gears = gears },
+            Gearing = new Gearing { TopSpeed = Redline(kmh[(int)tier]), PullSpeed = pull * 10, Gears = gears },
             Details = [Detail("Gears", gears.ToString(CultureInfo.InvariantCulture))],
         };
     }
+
+    /// <summary>
+    /// A gearing's top speed of <paramref name="kmh"/> (units a second): a hair over, as the game cuts the speed it shows.
+    /// </summary>
+    public static float Redline(float kmh) => kmh / KmhPerUnit * 1.0002f;
 
     /// <summary>
     /// km/h in a unit a second (10 units a metre).

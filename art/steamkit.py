@@ -6,6 +6,8 @@ leaves the room, two bearers under the rails and pipes to the two flanges (rigki
 """
 import math
 
+from mathutils import Matrix
+
 from blendkit import B, join
 from rigkit import *  # noqa: F403
 from rigkit import V, _dir
@@ -203,13 +205,13 @@ def parts(m):
             "rod": lambda: [rod(m)], "slide": lambda: [slide(m)], "valve": lambda: [valve(m)]}
 
 
-def engine(m, at, size=1.0):
-    """The engine as it stands, its crankshaft's middle at at: objects for a vehicle's picture."""
-    made, out = parts(m), []
+def engine(m, at, size=1.0, turned=0.0):
+    """The engine as it stands, its crankshaft's middle at at, its cylinders turned so many degrees from ahead to the left: objects for a vehicle's picture."""
+    made, out, way = parts(m), [], Matrix.Rotation(math.radians(turned), 3, "Z")
 
     def put(name, x=0.0, y=0.0, z=0.0, tilt=0.0):
         ob = join(f"steam_{name}", made[name]())
-        ob.location, ob.scale, ob.rotation_euler = B(V(at) + V((x, y, z)) * size), (size,) * 3, (-tilt, 0, 0)
+        ob.location, ob.scale, ob.rotation_euler = B(V(at)) + way @ B(V((x, y, z)) * size), (size,) * 3, (-tilt, 0, math.radians(turned))
         out.append(ob)
     put("engine")
     put("crank")

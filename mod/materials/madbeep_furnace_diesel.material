@@ -292,11 +292,11 @@ material madbeep_furnace_diesel_Coal
             diffuse vertexcolour
             texture_unit diffuse
             {
-                texture madbeep_steel_g36.png
+                texture madbeep_steel_g08.png
             }
             texture_unit normal
             {
-                texture madbeep_steel_g36_n.png
+                texture madbeep_steel_g08_n.png
             }
         }
     }
@@ -335,6 +335,21 @@ material madbeep_furnace_diesel_Tank
             texture_unit normal
             {
                 texture Scratch_C_13_n.dds
+            }
+        }
+    }
+}
+
+material madbeep_furnace_diesel_Gauge
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture madbeep_steel_g24.png
             }
         }
     }

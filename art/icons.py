@@ -66,6 +66,42 @@ COMPONENT_ICONS = {
     "madbeep-tank-stock-heavy": (8, 6, ["madbeep_tank_stock_heavy.mesh"]),
     "madbeep-tank-enlarged-heavy": (8, 6, ["madbeep_tank_enlarged_heavy.mesh"]),
     "madbeep-tank-longrange-heavy": (8, 6, ["madbeep_tank_longrange_heavy.mesh"]),
+    "madbeep-motor-mk1-light": (4, 3, ["madbeep_motor_mk1_light.mesh"]),
+    "madbeep-motor-mk2-light": (4, 3, ["madbeep_motor_mk2_light.mesh"]),
+    "madbeep-motor-mk3-light": (4, 3, ["madbeep_motor_mk3_light.mesh"]),
+    "madbeep-motor-mk1-medium": (6, 4, ["madbeep_motor_mk1_medium.mesh"]),
+    "madbeep-motor-mk2-medium": (6, 4, ["madbeep_motor_mk2_medium.mesh"]),
+    "madbeep-motor-mk3-medium": (6, 4, ["madbeep_motor_mk3_medium.mesh"]),
+    "madbeep-motor-mk1-heavy": (8, 6, ["madbeep_motor_mk1_heavy.mesh"]),
+    "madbeep-motor-mk2-heavy": (8, 6, ["madbeep_motor_mk2_heavy.mesh"]),
+    "madbeep-motor-mk3-heavy": (8, 6, ["madbeep_motor_mk3_heavy.mesh"]),
+    "madbeep-battery-standard-light": (4, 3, ["madbeep_battery_standard_light.mesh"]),
+    "madbeep-battery-dense-light": (4, 3, ["madbeep_battery_dense_light.mesh"]),
+    "madbeep-battery-fast-light": (4, 3, ["madbeep_battery_fast_light.mesh"]),
+    "madbeep-battery-standard-medium": (6, 4, ["madbeep_battery_standard_medium.mesh"]),
+    "madbeep-battery-dense-medium": (6, 4, ["madbeep_battery_dense_medium.mesh"]),
+    "madbeep-battery-fast-medium": (6, 4, ["madbeep_battery_fast_medium.mesh"]),
+    "madbeep-battery-standard-heavy": (8, 6, ["madbeep_battery_standard_heavy.mesh"]),
+    "madbeep-battery-dense-heavy": (8, 6, ["madbeep_battery_dense_heavy.mesh"]),
+    "madbeep-battery-fast-heavy": (8, 6, ["madbeep_battery_fast_heavy.mesh"]),
+    "madbeep-water-stock-light": (4, 3, ["madbeep_water_stock_light.mesh"]),
+    "madbeep-water-enlarged-light": (4, 3, ["madbeep_water_enlarged_light.mesh"]),
+    "madbeep-water-longrange-light": (4, 3, ["madbeep_water_longrange_light.mesh"]),
+    "madbeep-water-stock-medium": (6, 4, ["madbeep_water_stock_medium.mesh"]),
+    "madbeep-water-enlarged-medium": (6, 4, ["madbeep_water_enlarged_medium.mesh"]),
+    "madbeep-water-longrange-medium": (6, 4, ["madbeep_water_longrange_medium.mesh"]),
+    "madbeep-water-stock-heavy": (8, 6, ["madbeep_water_stock_heavy.mesh"]),
+    "madbeep-water-enlarged-heavy": (8, 6, ["madbeep_water_enlarged_heavy.mesh"]),
+    "madbeep-water-longrange-heavy": (8, 6, ["madbeep_water_longrange_heavy.mesh"]),
+    "madbeep-carbon-stock-light": (4, 3, ["madbeep_carbon_stock_light.mesh"]),
+    "madbeep-carbon-enlarged-light": (4, 3, ["madbeep_carbon_enlarged_light.mesh"]),
+    "madbeep-carbon-longrange-light": (4, 3, ["madbeep_carbon_longrange_light.mesh"]),
+    "madbeep-carbon-stock-medium": (6, 4, ["madbeep_carbon_stock_medium.mesh"]),
+    "madbeep-carbon-enlarged-medium": (6, 4, ["madbeep_carbon_enlarged_medium.mesh"]),
+    "madbeep-carbon-longrange-medium": (6, 4, ["madbeep_carbon_longrange_medium.mesh"]),
+    "madbeep-carbon-stock-heavy": (8, 6, ["madbeep_carbon_stock_heavy.mesh"]),
+    "madbeep-carbon-enlarged-heavy": (8, 6, ["madbeep_carbon_enlarged_heavy.mesh"]),
+    "madbeep-carbon-longrange-heavy": (8, 6, ["madbeep_carbon_longrange_heavy.mesh"]),
     "madbeep-suspension-stock": (8, 5, ["madbeep_suspension_stock.mesh"]),
     "madbeep-suspension-offroad": (8, 5, ["madbeep_suspension_offroad.mesh"]),
     "madbeep-suspension-lifted": (8, 5, ["madbeep_suspension_lifted.mesh"]),
@@ -225,6 +261,12 @@ COMPONENT_VIEWS.update({f"madbeep-armour-{t}": ((35, 45, 0),) for t in ("scrap",
 # The AWD kit from the shafts' side, well above, so the case doesn't hide them.
 COMPONENT_VIEWS["madbeep-drive-transfer"] = ((70, 45, 0),)
 COMPONENT_VIEWS.update({f"madbeep-thrusters{s}": ((150, 22, 0),) for s in ("", "-hp", "-medium", "-medium-hp")})
+# The electric motors all from the same side, so that the three types of a tier are told apart by what they have there: the open bell, the box, the blower.
+COMPONENT_VIEWS.update({f"madbeep-motor-{t}-{s}": ((140, 27, 0),) for t in ("mk1", "mk2", "mk3") for s in ("light", "medium", "heavy")})
+# The batteries from the side of their fronts, the water tanks from that of the gauge, the bunkers from that of the chute and high enough to see the coal.
+COMPONENT_VIEWS.update({f"madbeep-battery-{t}-{s}": ((145, 32, 0),) for t in ("standard", "dense", "fast") for s in ("light", "medium", "heavy")})
+COMPONENT_VIEWS.update({f"madbeep-{k}-{t}-{s}": ((140, up, 0),) for k, up in (("water", 27), ("carbon", 32)) for t in ("stock", "enlarged", "longrange")
+                        for s in ("light", "medium", "heavy")})
 # The Firefly's rotor from hardly over its plane, its footprint being so flat; its gunner's place and its load from outside and ahead.
 COMPONENT_VIEWS.update({f"madbeep-rotor-broad-{t}": ((18, 8, 0),) for t in ("scrap", "long")})
 COMPONENT_VIEWS.update({"madbeep-pylon-gun": ((142, 36, 0),), "madbeep-hold-cargo": ((125, 34, 0),)})

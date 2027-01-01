@@ -2,7 +2,7 @@
 axles), nodder_body.py (what stands on the frame), nodder_steam.py (what drives it) and nodder_kits.py (what it is fitted with) share. Import it with *.
 
 The vehicle's space: units of 10 cm, x across (+x the left), y up, z forward, the origin in the physics box's middle; the ground is at y -6.7. Wheels, seats, the
-engine, the boiler, the fuel tank, the lamps and the chimney's mouth stand in src/MadBeep/Vehicles/Nodder.cs as well.
+engine, the boiler, the water's tank, the bunker, the lamps and the chimney's mouth stand in src/MadBeep/Vehicles/Nodder.cs as well.
 """
 import math
 
@@ -38,8 +38,11 @@ BEARER_X, BRACKETS = -11.8, (9.0, -2.6)
 SHAFT, RAILS, BEARERS = V((0.2, 0.35, -2.1)), 1.8, (5.4, -3.3)
 # The chimney behind the boiler: its axis (x, z), its radius, its mouth's height: over the heads on the bed's benches, well to the side of a gun that shoots ahead.
 STACK, STACK_R, MOUTH = (-9.4, -4.9), 0.95, 15.3
-# The two tanks low between the girders behind the engine, one on either side of the chain's case (+-x from, to; y; z): fuel on the right, water on the left.
+# The two tanks low between the girders behind the engine, one on either side of the chain's case (+-x from, to; y; z): the left one is the water's, the right one the
+# foot of the coal's bunker. The bin over that one, before the headboard, by its outer faces: from the chain's case to the girder's outer edge; z; its front's height
+# and its back's.
 TANK_X, TANK_Y, TANK_Z = (0.9, 5.0), (-3.7, -0.5), (-11.0, -5.7)
+BIN_X, BIN_Z, BIN_Y = (-0.78, -6.72), (-8.24, -5.56), (2.9, 4.2)
 # The bed's floor, its half width (between the twins) and its ends; the headboard at its front: how high it is.
 BED_Y, BED_X, BED_Z0, BED_Z1 = TOP + 1.0, 6.5, Z0 - 0.3, -9.4
 HEAD_Y = 8.2
@@ -59,6 +62,7 @@ def finishes():
                       "flange": (0.335, 0.262, 0.208), "deck": (0.275, 0.255, 0.232), "rope": (0.43, 0.425, 0.43), "canvas": (0.43, 0.42, 0.395), "other": (0.375, 0.315, 0.245), "wood": (0.53, 0.468, 0.398), "sheet": (0.365, 0.268, 0.222), "paint": (0.50, 0.45, 0.375)}.items():
         m[key]["tint"] = tint
     m["plate"] = tiled_material("Plate", "Scratch_C_82.dds", 15, None, rough=0.85, tint=(0.405, 0.352, 0.318))
+    m["coal"] = tiled_material("Coal", "steel.png", 5, own=True, rough=0.9, tint=(0.185, 0.185, 0.197))
     return m
 
 

@@ -1,13 +1,13 @@
 """The Ox's stock look: a short, high hauler whose cab is a pod sawn off one of the ancients' rings and laid across the frame, over the front axle.
 Its right end is the pod's own flared mouth (the driver's door, half closed with boards), its left end the raw saw cut. Ahead of it a ribbed shell
-off another machine stands on four feet over the engine, its flanks open, so the engine shows as it is; ahead of that, on two arms, the bumper: a
-length of a giant's gear rack. Behind the pod a plank bed between stakes, with a chest at its head.
+off another machine stands on four feet over the batteries, its flanks open, so they show as they are; ahead of that, on two arms, the bumper: a
+length of a giant's gear rack. Behind the pod a plank bed between stakes, with a chest at its head. What drives it is in ox_drive.py.
 
 build_ox.py exports what is made here: build_body (pod, shell, rack, frame, the bed's floor), build_bed (stakes, sides and chest, drawn while no
 body is fitted) and build_axles (each suspension's).
 
 Game points: units of 10 cm, x across (+x the vehicle's left, the driver at -6), y up, z forward, the origin in the middle of the physics box
-(24 x 10 x 74). Ox.cs has the same places: the wheels, seats, lamps, exhaust, engine mount and tanks.
+(24 x 10 x 74). Ox.cs has the same places: the wheels, seats and lamps.
 """
 import math
 import os
@@ -33,10 +33,7 @@ SEATS, SEAT_Z, SEAT_TOP = (-6.0, 0.0, 6.0), 8.2, FLOOR + 4.5
 # Its openings in the skin: x of their middle, from where to where round the pod (degrees), half their width, their squareness (2: round).
 WINDOW = (-3.0, 75, 171, 6.4, 3.0)
 PORT = (0.6, -2, 28, 2.4, 2.1)
-# The engine's mount (the middle of its underside), on two bearers between the rails.
-ENGINE = (0.0, 0.9, 24.6)
 LAMP = (8.6, 3.9, 36.0)
-STACK = (10.6, 21.4, -0.2)
 BED_TOP, BED_FRONT, BED_BACK, BED_X = 5.5, -1.6, -36.0, 11.4
 # The chest's back, and the middle of the spare wheel leaning on it.
 CHEST_BACK, SPARE = -9.6, (-4.2, 10.3, -11.9)
@@ -62,22 +59,30 @@ def materials():
         "canvas": t("OxCanvas", "Tiling_Cloth_diffuse.dds", 11, "Tiling_Cloth_normal.dds", tint=(0.40, 0.395, 0.385)),
         "hide": t("OxHide", "Tiling_Cloth_diffuse.dds", 14, "Tiling_Cloth_normal.dds", tint=(0.55, 0.545, 0.53)),
         "rope": t("OxRope", "rope.png", 3, own=True, rough=0.9, tint=(0.56, 0.60, 0.68)),
-        "yellow": t("OxYellow", "Severe_C_25.dds", 13, "Severe_C_25_n.dds", tint=(0.80, 0.70, 0.62)),
+        # As on the shared motors and batteries (partskit.materials).
+        "cable": t("OxCable", "rope.png", 0.9, own=True, rough=0.9, tint=(0.13, 0.133, 0.145)),
+        "label": t("OxLabel", "Scratch_C_82.dds", 5, rough=0.95, tint=(0.475, 0.42, 0.315)),
         "lens": t("OxLens", "Scratch_C_45.dds", 30, rough=0.3, bump=False, tint=(1.0, 0.86, 0.58)),
     }
 
 
 # --- helpers --------------------------------------------------------------------------------------------------------------------------------
 
-def collector(parts, shade=(0.86, 1.0)):
-    """An `add` that gives every mesh its own place in its texture and a shade of its own."""
+def collector(parts, shade=(0.86, 1.0), source=None):
+    """An `add` that gives every mesh its own place in its texture and a shade of its own, out of `source` (rng)."""
     def add(ob):
         for o in ob if isinstance(ob, (list, tuple)) else (ob,):
             if o.type == "MESH" and o.data.attributes.get("uv_shift") is None:
-                vary(o, rng, shade)
+                vary(o, source or rng, shade)
             parts.append(o)
         return ob
     return add
+
+
+def passed(count):
+    """Draws what `count` more parts would, so that all after this place keep their shades and textures."""
+    for _ in range(3 * count):
+        rng.random()
 
 
 def block(name, lo, hi, mat, edge=0.12):
@@ -371,8 +376,8 @@ def closed_over(name, side, x, lean, m, add):
 
 
 def cab(m, add):
-    """Inside the pod: the floor, the bench of three, the driver's console, wheel, stick and pedals; the half door in the mouth, the wall in the
-    sawn end, what closes both over them; the steps."""
+    """Inside the pod: the floor, the bench of three, the driver's console, wheel and pedals; the half door in the mouth, the wall in the sawn end,
+    what closes both over them; the steps."""
     add(block("cab_floor", (-10.4, FLOOR - 0.7, 4.8), (10.6, FLOOR, 15.6), m["wood2"], 0))
     add(block("bench_base", (-9.5, FLOOR, SEAT_Z - 1.9), (9.3, SEAT_TOP - 1.2, SEAT_Z + 1.7), m["iron"]))
     for i, x in enumerate(SEATS):
@@ -386,10 +391,10 @@ def cab(m, add):
         add(cylinder(f"gauge{i}", (x, 14.1, 15.8), r, 0.7, m["worn"], axis="z", segments=12, bevel=0))
         add(cylinder(f"dial{i}", (x, 14.1, 15.44), r - 0.15, 0.1, m["lens"], axis="z", segments=10, bevel=0))
     steering_wheel(add, (dx, FLOOR, SEAT_Z - 1.5), 2.2, 0.24, m["worn"], m["iron"], 16.0, column_radius=0.3, spokes=3)
-    add(pipe("gear", [(-3.0, FLOOR, 12.6), (-3.0, FLOOR + 3.4, 12.4), (-2.9, FLOOR + 6.0, 11.4)], 0.18, m["iron"], sides=6))
-    add(cylinder("knob", (-2.9, FLOOR + 6.3, 11.3), 0.42, 0.7, m["yellow"], axis="y", segments=8, bevel=0.12))
-    for i, x in enumerate((dx - 1.2, dx + 0.2, dx + 1.5)):
+    passed(2)
+    for i, x in enumerate((dx - 1.2, dx + 0.2)):
         add(block(f"pedal{i}", (x - 0.45, FLOOR + 0.5, 13.8), (x + 0.45, FLOOR + 1.6, 14.1), m["worn"], 0))
+    passed(1)
 
     # The half door in the mouth: boards on an iron strap and a rail, a ring to pull it by; the wall in the sawn end, an upright over it.
     top, slant = MID - 0.6, 0.9
@@ -418,7 +423,7 @@ def cab(m, add):
             add(grained(block(f"tread{side}{i}", (side * 9.9, y - 0.35, 2.8), (side * 13.0, y + 0.35, 8.8), m["wood"]), 2))
 
 
-# --- the ribbed shell over the engine ---------------------------------------------------------------------------------------------------------
+# --- the ribbed shell over the batteries --------------------------------------------------------------------------------------------------------
 
 # Its crest from its front foot up and over to the pod (y, z), in its middle; toward its sides it falls and draws back.
 CREST = ((1.8, 31.7), (4.2, 33.2), (7.0, 33.8), (9.7, 33.0), (11.8, 31.0), (13.1, 28.0), (13.7, 24.4), (13.8, 20.0))
@@ -466,7 +471,7 @@ def shell_rib(name, x, half, depth, m, t0=0.0, t1=0.985, n=19):
 
 
 def shell(m, add):
-    """Seven thick ribs over a skin, on a sill ahead and two legs behind; the radiator stands behind them, the flanks stay open."""
+    """Seven thick ribs over a skin, on a sill ahead and two legs behind; the flanks stay open."""
     for i in range(7):
         x = CHEEK * (i / 3 - 1)
         outer = i in (0, 6)
@@ -491,13 +496,7 @@ def shell(m, add):
     xs = [-8.2 + 16.4 * i / 10 for i in range(11)]
     rows = [[(x, y, shell_at(x, 0.0)[2] + dz) for x in xs] for y, dz in ((0.7, 0.35), (2.3, 0.35), (2.3, -2.3), (0.7, -2.3))]
     add(fk._ring_solid("shell_sill", [*rows, rows[0]], m["iron"], False, 0.16))
-    # The radiator behind the ribs, its header and cap.
-    add(block("radiator", (-4.0, 3.2, 29.9), (4.0, 8.8, 30.9), m["grating"], 0))
-    for i, (y0, y1) in enumerate(((2.3, 3.3), (8.7, 9.9))):
-        add(block(f"header{i}", (-4.2, y0, 29.7), (4.2, y1, 31.0 - 0.5 * (1 - i)), m["dark"], 0.2))
-    # What the engine stands on.
-    for i, z in enumerate((ENGINE[2] - 2.0, ENGINE[2] + 2.0)):
-        add(block(f"bearer_engine{i}", (-RAIL_X, ENGINE[1] - 1.1, z - 0.55), (RAIL_X, ENGINE[1], z + 0.55), m["iron"]))
+    passed(5)
 
 
 # --- the rack ahead, the frame, what hangs on it ------------------------------------------------------------------------------------------------
@@ -574,33 +573,12 @@ def girders(m, add):
 
 
 def hung(m, add):
-    """What hangs on the frame: the two tanks, the chest behind the left one, the stack, the tail beam."""
-    # Right: a capsule in two straps.
-    c, r, half = (-8.7, -1.1, -4.4), 2.3, 4.9
-    dome = [(-half, 0.05), (-half + 0.15, 0.9), (-half + 0.6, 1.6), (-half + 1.4, 2.1), (-half + 2.2, r)]
-    add(revolve("tank", c, (0, 0, 1), dome + [(-t, q) for t, q in reversed(dome)], m["pod"], 20))
-    for dz in (-2.4, 2.4):
-        add(lathe(f"tank_strap{dz}", (c[0], c[1], c[2] + dz), (0, 0, 1), [(-0.4, r - 0.05), (-0.4, r + 0.3), (0.4, r + 0.3), (0.4, r - 0.05)], m["iron"], 20))
-        add(block(f"tank_hanger{dz}", (-9.2, 0.8, c[2] + dz - 0.3), (-RAIL_X, 1.9, c[2] + dz + 0.3), m["iron"], 0))
-    add(cylinder("tank_cap", (c[0] - 1.0, c[1] + 2.3, c[2]), 0.6, 0.8, m["yellow"], axis="y", segments=10, bevel=0.12))
-    # Left: a drum lying across, a chest behind it.
-    x0, y, z = 5.9, -1.0, -1.4
-    add(revolve("drum", (x0, y, z), (1, 0, 0), [(0, 0.05), (0, 1.9), (0.3, 2.2), (5.1, 2.2), (5.4, 1.95), (5.2, 1.85), (5.2, 0.05)], m["iron"], 18))
-    for t in (1.2, 4.0):
-        add(lathe(f"drum_strap{t}", (x0 + t, y, z), (1, 0, 0), [(-0.35, 2.15), (-0.35, 2.5), (0.35, 2.5), (0.35, 2.15)], m["dark"], 18))
-    add(cylinder("drum_cap", (x0 + 5.4, y + 1.0, z + 0.3), 0.5, 0.6, m["yellow"], axis="x", segments=10, bevel=0.1))
-    add(block("drum_hanger", (RAIL_X, 1.0, z - 1.6), (x0 + 4.6, 1.9, z + 1.6), m["iron"], 0))
+    """What hangs on the frame: a chest on the left, the tail beam."""
+    passed(11)
     add(grained(block("locker", (6.0, -3.2, -9.4), (11.2, 1.6, -4.4), m["wood"]), 2))
     for zz in (-8.6, -5.2):
         add(block(f"locker_band{zz}", (5.8, -3.4, zz - 0.4), (11.4, 1.8, zz + 0.4), m["iron"], 0.08))
-    # The stack up behind the pod's left end, out of the frame, held to the pod by two straps: short and wide, with a mouth like the pod's.
-    x, top, z = STACK
-    add(pipe("stack", [(5.4, -0.4, 3.0), (x, -0.4, 1.4), (x, 1.8, z), (x, top - 2.6, z)], 1.0, m["iron"], bend=1.8, sides=14, steps=4))
-    add(lathe("stack_mouth", (x, top - 3.4, z), (0, 1, 0), [(0, 1.0), (0, 1.15), (1.2, 1.2), (2.2, 1.45), (2.9, 1.9), (3.3, 2.05), (3.55, 1.95), (3.5, 1.7), (2.6, 1.25), (1.2, 0.8)], m["iron"], 16))
-    add(revolve("stack_shield", (x, 7.6, z), (0, 1, 0), [(0, 1.4), (7.4, 1.4)], m["grating"], 14, thickness=0.15))
-    for yy in (8.6, 14.2):
-        add(lathe(f"stack_clamp{yy}", (x, yy, z), (0, 1, 0), [(-0.4, 1.3), (-0.4, 1.7), (0.4, 1.7), (0.4, 1.3)], m["iron"], 14))
-        add(block(f"stack_stay{yy}", (x - 0.45, yy - 0.35, z + 1.4), (x + 0.45, yy + 0.35, PZ - half_depth(yy, 0.95)), m["iron"], 0))
+    passed(7)
     # The tail: a forged beam with a hook and a lamp.
     add(lump("tail", [(x, y, z) for x, k in ((-11.6, 0.7), (-9.6, 1), (9.6, 1), (11.6, 0.7)) for y in (1.4 - 1.8 * k, 1.4 + 1.5 * k) for z in (TAIL_Z - 0.9, TAIL_Z + 1.0)], m["iron"], 0.25))
     add(lathe("ring", (0, -0.5, TAIL_Z - 1.6), (1, 0, 0), [(-0.32, 0.8), (-0.32, 1.3), (0.32, 1.3), (0.32, 0.8)], m["worn"], 12))
@@ -724,7 +702,7 @@ def build_bed(m):
 
 def build_axles(m, lifted):
     """A suspension: each axle's differential and housing at the wheels' rest height, a spring pack under each rail with its hangers, a damper by each
-    wheel, the transfer box and the shafts, the front pair's track rod. The lifted one sits LIFT lower, on blocks, with a second damper."""
+    wheel, the front pair's track rod. The lifted one sits LIFT lower, on blocks, with a second damper."""
     parts = []
     add = collector(parts)
     y = HUB_Y - (LIFT if lifted else 0.0)
@@ -745,11 +723,7 @@ def build_axles(m, lifted):
                 add(pipe(f"damper{side}{z}{dz}", [top.lerp(low, 0.3), low], 0.28, m["worn"], sides=7))
                 add(pipe(f"damper_body{side}{z}{dz}", [top, top.lerp(low, 0.55)], 0.5, m["dark"], sides=8))
     add(bar("track_rod", (-6.2, y - 0.2, FRONT_Z - 2.6), (6.2, y - 0.2, FRONT_Z - 2.6), 0.5, 0.5, m["worn"], edge=0))
-    tz = 0.5
-    add(block("transfer", (-1.5, y + 0.4, tz - 1.7), (1.5, 1.2, tz + 1.7), m["iron"], 0.2))
-    add(pipe("shaft_front", [(0, y + 0.8, tz + 1.6), (0, y, FRONT_Z - 1.6)], 0.42, m["dark"], sides=8))
-    add(pipe("shaft_rear", [(0, y + 0.8, tz - 1.6), (0, y, REAR_Z + 1.6)], 0.45, m["dark"], sides=8))
-    add(pipe("shaft_in", [(0, 2.4, ENGINE[2] - 4.0), (0, y + 2.6, tz + 1.4)], 0.45, m["dark"], sides=8))
+    passed(4)
     return parts
 
 

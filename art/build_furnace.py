@@ -1,33 +1,38 @@
 """Builds the Furnace in Blender (headless) and writes its game meshes: a road locomotive as the engine-builders would make one. One enormous black
 barrel lies between two girders on six wheels, its own end the face: a round pale door in a ring of dogs, a hood over it. A squat kiln of a funnel stands
-off the middle on its left shoulder, a square steam chest on its crown; from that one fat bandaged pipe goes down the right flank into the turbine's snail
-casing at the frame. The barrel's last third is cut open from above: the crew of three sits in it as in a tub, looking over the rest of it, levers and
-dials before them, a sheet roof over them; the coal box hangs beside them on the right, the flywheel turns on the left, the feed tank hangs before it.
-Behind lies the low flat bed, which takes racks, benches in two halves of a boiler shell, or two gunners' tubs. The armour is boiler plate, one pale piece in
-every stage.
+off the middle on its left shoulder, a square steam chest on its crown; from that one fat bandaged pipe goes down the right flank to an open steam
+engine hung on the girder. The engine's crankshaft goes on across under the barrel, to the bevel wheels of the axles' shaft and to the chain that turns
+the flywheel on the left. The barrel's last third is cut open from above: the crew of three sits in it as in a tub, looking over the rest of it, levers
+and dials before them, a sheet roof over them; the coal box hangs beside them on the right, the feed tank before the flywheel. Behind lies the low flat
+bed, which takes racks, benches in two halves of a boiler shell, or two gunners' tubs; under its tail hang a second bunker and a second tank. The armour
+is boiler plate, one pale piece in every stage.
 
     KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python build_furnace.py -- <textures dir> <out dir> [--picture <png>] [--icons <dir>]
 
 Everything is made of the engine-builders' kit (dieselkit.py) or in its manner. Writes madbeep_furnace_<body, flywheel, racks, benches, guns, armour_scrap,
 armour_plates, armour_heavy>.mesh, all in the vehicle's space (the game turns the flywheel about FLY), and their materials
-(madbeep_furnace_diesel.material).
+(madbeep_furnace_diesel.material); and madbeep_furnace_crank.mesh, which takes the crank's place among the steam engine's meshes (steamkit.py), in their
+space and of their materials.
 
 Geometry is in the game's vehicle space (units of 10 cm; x across, -x the driver's side, y up, z forward), the physics box (24 by 10 by 62) round the
 origin, the ground at GROUND. Vehicles/Furnace.cs has the seats, the lamps, the funnel's mouth, the flywheel, the bed's floor and the boxes at the
 constants below.
 """
+from contextlib import contextmanager
 import math
 import os
-import random
 import sys
 
+import bmesh
 import bpy
-from mathutils import Vector, noise
+from mathutils import Vector, geometry, noise
 from mathutils.bvhtree import BVHTree
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import formkit as fk  # noqa: E402
 import dieselkit as wk  # noqa: E402
+import rigkit as rk  # noqa: E402
+import steamkit  # noqa: E402
 from blendkit import OUT_DIR, PICTURE, picture, reset, suspension_frame, write_tiled_materials  # noqa: E402
 from dieselkit import *  # noqa: E402,F401,F403
 from dieselkit import Mould, _axes, _dir, _off, RNG  # noqa: E402
@@ -48,13 +53,18 @@ SADDLES = (15.35, 29.0)                             # clear of the turned front 
 GIRDER_X, GIRDER_Y = 4.6, -0.3                      # their middle line; 3.8 high
 FUNNEL, FUNNEL_H = (21.4, 60.0), 8.2                # where on the barrel it stands (z, angle), its height
 CHEST = (-0.9, 12.0)                                # the steam chest's middle (x, z)
-PIPE_X, SNAIL = -12.0, (-10.7, -0.7, 9.4)           # the fat pipe's fall beside the flank, the turbine casing's middle
+PIPE_X, PIPE_END = -12.0, (-10.8, 2.2, 12.1)        # the fat pipe's fall beside the flank, its lower end
+# The steam engine: the middle of its crankshaft and its size (Furnace.cs); its measures are steamkit.py's times that. Then the brackets that carry it (z), how
+# far across its shaft goes on, and the chain from there to the flywheel (x).
+ENGINE, SIZE = V((-8.9, -3.25, 7.0)), 0.85
+BRACKETS, SHAFT_END, CHAIN_X = (8.7, 12.7), 10.65, 9.9
 # The crew: the tub's floor, the seats' points across, along (the driver at -x).
 FLOOR, SEATS, SEAT_Z = 9.0, (-5.8, 0.0, 5.8), -1.6
 # The cut that opens the tub: (z, how far over the barrel's waist its rim is on the left, on the right, in degrees), low at the ladder on the right.
 CUT = [(-3.4, 22, 22), (-1.2, 22, 22), (1.0, 22, 22), (2.6, 22, 21), (3.2, 23, 12), (3.7, 24, 3), (5.9, 32, 3), (6.4, 38, 14), (6.9, 45, 36), (7.4, 53, 52), (7.95, 62, 62)]
 FLY, FLY_R = (11.55, 5.4, 1.9), 6.2                 # the flywheel
 COAL = (-10.0, -13.7, -3.9, 3.2)                    # the coal box at its rim: x, x, z, z
+TAIL_BIN, TAIL_TANK = 3.4, (5.95, 11.45)            # the second bunker's half width, between the girders; the second tank's ends (x), beside them
 LAMP = (9.3, 4.7, 33.6)
 BED_TOP, BED_FRONT, BED_BACK = 4.0, -4.7, -30.5
 ROWS = (-9.0, -17.0, -25.0)                         # the benches' rows, their seats at x +-9
@@ -76,6 +86,18 @@ class Barrel(fk.Body):
 
 
 BARREL = Barrel(STATIONS)
+
+
+@contextmanager
+def apart(seed, over=0):
+    """What is made inside takes its chance from seed; the kit's own goes on after it as if over numbers had been drawn, so that the dents and the wear of
+    everything else stay as they are, whatever is made here."""
+    state = RNG.getstate()
+    reseed(seed)
+    yield
+    RNG.setstate(state)
+    for _ in range(over):
+        RNG.random()
 
 
 # --- shapes the kit lacks -------------------------------------------------------------------------------------------------------------------
@@ -128,6 +150,40 @@ def tin(x, mat, x0, x1, path, seed, pitch=1.3, amp=0.24, thick=0.24, skew=0.0, t
         top = [V((x0 + (x1 - x0) * i / n + skew * k / (len(path) - 1), y + sag + amp * (0, 1, 0, -1)[i % 4] + 0.16 * noise.noise(V((i / 7 + seed, k * 0.7, 0))), z)) for i in range(n + 1)]
         rings.append(top + [p - V((0, thick, 0)) for p in top[::-1]])
     x.loft(rings, mat, shade=tone, tones=[1.15] + [_off(0.08) for _ in rings[1:-1]] + [1.15], caps_tone=(1.2, 1.2))
+
+
+def filler(x, m, paint, f, w, h):
+    """A tank's mouth for water, wide enough for a bucket, under a lid: f lies on the tank's skin, its up the way to the lid's hinge; w by h the mouth."""
+    x.rect(f, w, h, [(-0.4, 0.0), (0.5, 0.0)], paint, 0.45, 2, (False, False), tones=[0.7, 1.05])
+    x.rect(f, w, h, [(0.48, 0.17), (0.7, 0.17), (0.78, 0.07)], m["raw"], 0.55, 2, (True, True), tones=[0.75, 1.15, 1.25], caps_tone=(0.5, 1.05))
+    x.box(f.moved(v=0.2, w=0.76), 0.42, h + 0.55, 0.12, m["frame"], 0.0, tone=1.25)
+    x.turned(f.p(-0.45, h / 2 + 0.36, 0.72), f.across, [(0, 0.17), (0.9, 0.17)], m["frame"], 6, tones=[1.1, 1.1])
+    e = -h / 2 + 0.3
+    x.pipe([f.p(-0.36, e, 0.74), f.p(-0.36, e, 1.12), f.p(0.36, e, 1.12), f.p(0.36, e, 0.74)], 0.09, m["raw"], 5, 0.2, 1, tones=[1.0, 1.2])
+
+
+def heap(x, coal, put, across, along, lumps, clear=()):
+    """Coal, its surface at put(u, v) (each from 0 to 1): broken into bits across by along, each with an edge to what lies beside it, and lumps on it, none
+    through a wall and none nearer than 0.55 to one of the lines clear (two points each)."""
+    jolt = lambda: V((RNG.uniform(-1, 1), RNG.uniform(-0.6, 0.6), RNG.uniform(-1, 1))) * 0.16
+    at = [[put(i / across, k / along) + jolt() * (0 < i < across and 0 < k < along) for k in range(along + 1)] for i in range(across + 1)]
+    for i in range(across):
+        for k in range(along):
+            a, b, c, d = at[i][k], at[i][k + 1], at[i + 1][k + 1], at[i + 1][k]
+            for tri in ((a, b, c), (a, c, d)) if RNG.random() < 0.5 else ((a, b, d), (b, c, d)):
+                x.new().face(tri, coal, None, RNG.uniform(0.45, 1.15), (0, 1, 0))
+    for i in range(lumps):
+        p = put(0.14 + 0.72 * ((i * 0.38 + RNG.uniform(0.0, 0.15)) % 1.0), 0.12 + 0.78 * (i + RNG.uniform(0.2, 0.8)) / lumps)
+        if all((p - geometry.intersect_point_line(p, *line)[0]).length > 0.55 for line in clear):
+            lump(x, coal, p, RNG.uniform(0.2, 0.44))
+
+
+def lump(x, coal, at, r):
+    """A lump of coal, its foot buried."""
+    ex, ey, w = _axes(V((RNG.uniform(-0.5, 0.5), 1, RNG.uniform(-0.5, 0.5))))
+    turn = RNG.uniform(0, 6)
+    ring = lambda t, g: [at + w * t * r + (ex * math.cos(turn + math.tau * i / 5) + ey * math.sin(turn + math.tau * i / 5)) * r * g * RNG.uniform(0.75, 1.2) for i in range(5)]
+    x.loft([ring(-0.35, 0.95), ring(0.28, 0.95), ring(0.62, 0.5)], coal, shade=RNG.uniform(0.8, 1.75), caps_tone=(0.6, 1.25), wrap=False)
 
 
 # --- the barrel -----------------------------------------------------------------------------------------------------------------------------
@@ -274,8 +330,7 @@ def chest(m):
     x.bar(a + V((1.0, 0, 0)), a + V((1.0, 2.1, 0)), 0.5, 0.4, m["frame"], (0, 0, 1))
     x.turned(a + V((-3.3, 0.25, 0)), "+y", [(0, 0.85), (0.1, 0.95), (1.2, 0.95), (1.3, 0.8)], mat, 10, tones=[0.9, 1.1, 1.15, 1.2])
     # The pipe.
-    sx = SNAIL[0]
-    path = [(cx - 3.4, 19.6, cz), (-8.7, 19.2, cz), (PIPE_X, 14.6, cz), (PIPE_X, 5.4, cz + 0.1), (sx - 0.1, 2.2, cz + 0.1)]
+    path = [(cx - 3.4, 19.6, cz), (-8.7, 19.2, cz), (PIPE_X, 14.6, cz), (PIPE_X, 5.4, cz + 0.1), PIPE_END]
     x.pipe(path, 1.3, mat, 10, 2.9, 3, tones=[1.0, 1.0])
     x.flange((cx - 4.35, 19.55, cz), (1, 0.03, 0), 1.3, mat, 10, 1.1, bolts=6)
     x.flange((PIPE_X, 4.9, cz + 0.1), (0, 1, 0), 1.3, mat, 10, 1.1, bolts=6)
@@ -298,25 +353,65 @@ def chest(m):
     return parts
 
 
-def snail(m):
-    """The turbine's casing at the frame, a snail the steam comes down into: where a steam engine's own machine will stand."""
-    sx, sy, sz = SNAIL
-    x, mat = Mould("snail"), m["iron"]
-    f = Frame((sx + 2.2, sy, sz), "-x", "+y")
-    k = 1 if f.across.z > 0 else -1                        # so that the pipe comes in on its front side
-    line = [(4.3, 2.9), (4.3, 0.0)] + [(math.cos(a) * r, -math.sin(a) * r) for a, r in ((math.radians(q), 4.3 - 1.6 * q / 320) for q in range(24, 316, 24))] + [(1.55, 1.9), (1.55, 2.9)]
-    shape = [(k * u, v) for u, v in line]
-    x.outline(f, shape, [(0.0, -0.45), (0.45, 0.0), (3.9, 0.0), (4.4, -0.5)], mat, (True, True), tones=[0.9, 1.05, 1.15, 1.1])
-    g = f.moved(w=4.35)
-    x.turned(g.p(0, 0, 0), f.out, [(0, 2.35), (0.35, 2.35), (0.5, 2.15), (0.5, 1.3), (0.95, 1.1), (1.05, 0.7)], mat, 16, (False, True), tones=[0.8, 1.15, 1.25, 0.9, 1.15, 1.2])
-    for i in range(8):
-        a = math.tau * (i + 0.5) / 8
-        x.bolt(g.p(math.cos(a) * 1.75, math.sin(a) * 1.75, 0.5), f.out, m["raw"], 0.34)
-    x.rect(Frame(f.p(k * 2.92, 2.75, 1.95), "+y", "+z"), 4.3, 3.6, [(0, 0), (0.8, 0), (0.95, -0.12)], mat, 0.5, 1, tones=[0.9, 1.15, 1.2])
-    for z in (sz - 2.3, sz + 2.3):                         # it hangs on the girder
-        x.bar((-5.4, -1.0, z), (sx + 2.4, -1.0, z), 1.0, 1.5, m["frame"])
-    x.oil.append((V((sx - 1.5, sy - 2.5, sz)), 5.0))
-    return [x.done()]
+# --- what belongs to the steam engine, which itself is steamkit.py's --------------------------------------------------------------------------
+
+def engine_room(m):
+    """Two brackets from the right girder under the engine's bed; the fat pipe drawn in to its steam chest, its used steam under the girder into the barrel's
+    nose, where the funnel stands. And along its crankshaft, which goes on across: the case of the bevel wheels that drive the axles' shaft, hung on a bar
+    between the girders, a bearing under the left girder, and the case of the chain that turns the flywheel."""
+    x, mat, (ex, ey, ez), at = Mould("engine_room"), m["iron"], ENGINE, lambda *p: ENGINE + V(p) * SIZE
+    bed = at(0, steamkit.BED, 0).y + 0.04
+    for z in BRACKETS:
+        line = [(-4.7, -1.2), (-4.7, -2.7), (-6.4, -5.9), (-11.7, -5.3), (-11.95, -5.1), (-11.95, bed), (-6.7, bed), (-6.05, -4.1), (-6.05, -0.6)]
+        x.loft([[V((px, py, z + e)) for px, py in line] for e in (-0.35, 0.35)], m["frame"], side=[0.8, 0.85, 0.9, 1.1, 1.2, 1.2, 1.1, 1.1, 1.2], shade=1.05)
+    # The steam in: a cone on the fat pipe's end, a thinner pipe to the flange on the chest's lid.
+    end, way, lid = V(PIPE_END), (V(PIPE_END) - V((PIPE_X, 5.4, PIPE_END[2]))).normalized(), at(0, 2.4, 7.4)
+    x.turned(end, way, [(-0.3, 1.32), (-0.25, 1.5), (0.05, 1.5), (0.15, 1.3), (1.4, 0.62), (1.65, 0.62), (1.7, 0.5)], mat, 10, (False, False), tones=[0.8, 1.15, 1.2, 1.0, 1.05, 1.2, 0.8])
+    x.pipe([end + way * 1.6, end + way * 2.25, lid + V((0, 1.35, 0)), lid], 0.5, mat, 8, 0.8, 3, tones=[1.0, 1.05])
+    x.turned(lid, "+y", [(0.0, 0.74), (0.24, 0.74), (0.3, 0.52)], mat, 10, (False, False), tones=[0.9, 1.2, 1.2])
+    for i in range(5):
+        a = math.tau * (i + 0.5) / 5
+        x.bolt(lid + V((math.cos(a) * 0.64, 0.24, math.sin(a) * 0.64)), "+y", m["raw"], 0.14, 0.12)
+    # The steam out, close to the flange: the widest tyres come near when they turn.
+    out, inner = at(0, 0.6, 9.3), -2.55
+    z = out.z + 0.38
+    x.turned(out, "+z", [(0.0, 0.74), (0.2, 0.74), (0.26, 0.4)], mat, 10, (False, False), tones=[0.9, 1.2, 1.2])
+    x.pipe([out, (ex, out.y, z), (inner, out.y, z), (inner, -0.5, z)], 0.34, mat, 8, 0.38, 2, tones=[1.0, 1.0])
+    x.turned((inner, -1.4, z), "+y", [(0, 0.36), (0, 0.72), (0.9, 0.72)], mat, 9, (False, False), tones=[0.8, 1.1, 1.1])
+    # The bevel wheels' case over the end of the axles' shaft, the bar it hangs on. The ash pan's front leans over the crankshaft, half a unit from its middle.
+    x.bar((-3.75, -1.84, 8.0), (3.75, -1.84, 8.0), 0.84, 0.6, m["frame"])
+    line = [(7.5, -2.0), (8.0, -2.0), (8.5, -2.95), (8.5, -4.25), (7.9, -4.85), (6.5, -4.85), (6.05, -4.4), (6.35, -3.45)]
+    x.loft([[V((px, ey + (b - ey) * k, ez + (a - ez) * k)) for a, b in line] for px, k in ((-1.1, 0.9), (-0.95, 1.0), (0.95, 1.0), (1.1, 0.9))], mat, tones=[1.15, 1.0, 1.0, 1.15])
+    for s in (-1, 1):
+        x.turned((s * 1.05, ey, ez), (s, 0, 0), [(0, 0.45), (0.35, 0.45)], m["raw"], 9, (False, True), tones=[0.9, 1.2])
+    # The bearing under the left girder.
+    line = [(7.5, -2.05), (8.6, -2.05), (8.45, -2.6), (7.8, -3.6), (7.25, -3.95), (6.7, -3.85), (6.45, -3.3)]
+    x.loft([[V((px, b, a)) for a, b in line] for px in (4.15, 5.05)], m["frame"], shade=1.05)
+    x.turned((4.0, ey, ez), "+x", [(0, 0.45), (1.2, 0.45)], m["raw"], 9, tones=[1.1, 1.1])
+    x.oil.append((V((-12.2, -3.2, 9.4)), 5.0))
+    return [x.done()] + rk.case("chain_case", m, (CHAIN_X, *FLY[1:]), (CHAIN_X, ey, ez), 0.85, 0.85, 0.6)
+
+
+def crank(path):
+    """The engine's crankshaft as it is here: steamkit's without its flywheel, for which the girder leaves no room, and on across the vehicle through the bevel
+    wheels' case and a coupling to the chain's, out of which its nut shows. In steamkit's space and materials, drawn at SIZE like the engine's other meshes."""
+    reset()
+    rk.reseed(4)
+    m, X, end, r = steamkit.materials("cream", "lead"), steamkit.X, (SHAFT_END - ENGINE.x) / SIZE, 0.42
+    part, shape = steamkit.crank(m), bmesh.new()
+    shape.from_mesh(part.data)                      # Blender's x is the game's the other way round
+    bmesh.ops.delete(shape, geom=[f for f in shape.faces if any(v.co.x < -(steamkit.RAIL + 0.6) for v in f.verts)], context="FACES")
+    shape.to_mesh(part.data)
+    shape.free()
+    x, a, b = rk.Mould("across"), steamkit.SIDE + 0.46, steamkit.RAIL + 0.6
+    x.turned(X * a, X, [(0, 0.34), (b - a, 0.34), (b - a + 0.05, r)] + [(b - a + 0.05 + (end - b - 0.5) * i / 4, r) for i in range(1, 5)], m["raw"], 10, (False, True), tones=[1.0] * 7)
+    c = (7.4 - ENGINE.x) / SIZE                     # the coupling, in sight between the left girder and the chain's case
+    for s in (-1, 1):
+        x.turned(X * c, X * s, [(0.02, 0.9), (0.24, 0.9), (0.3, 0.82), (0.32, 0.6), (0.85, 0.56), (0.9, 0.4)], m["iron"], 12, tones=[0.9, 1.2, 1.3, 0.9, 1.1, 1.2])
+        for i in range(4):
+            x.bolt(X * (c + s * 0.3) + steamkit.turn(45 + 90 * i, 0.72), X * s, m["raw"], 0.13, 0.12, 1.3)
+    x.turned(X * (end - 0.45), X, [(0, 0.62), (0.1, 0.62), (0.12, 0.5), (0.42, 0.5), (0.45, 0.42)], m["raw"], 6, tones=[1.0, 1.2, 0.9, 1.2, 1.3])
+    return rk.finish("crank", [part, x.done()], path, "madbeep_steam_", low=-6, high=2)
 
 
 # --- the crew's tub -------------------------------------------------------------------------------------------------------------------------
@@ -444,21 +539,17 @@ def roof(m, sheet, tarp_):
     return parts
 
 
-def lump(x, coal, rng, p, r):
-    """A lump of coal."""
-    ex, ey, w = _axes(V((rng.uniform(-1, 1), rng.uniform(-1, 1), rng.uniform(-1, 1))).normalized())
-    rings = [[p + w * h * r + (ex * math.cos(math.tau * j / 5 + h) + ey * math.sin(math.tau * j / 5 + h)) * r * g * rng.uniform(0.75, 1.15) for j in range(5)] for h, g in ((-0.75, 0.55), (0.0, 1.0), (0.7, 0.6))]
-    x.loft(rings, coal, shade=rng.uniform(0.8, 1.6))
-
-
 def coal_box(m, coal):
-    """The coal box on the barrel's flank beside the crew, wider at its rim, heaped; its lower part is the right tank, its filler outside; a shovel stuck in
-    the coal. Before it the ladder up to the tub."""
+    """The coal box on the barrel's flank beside the crew, wider at its rim, heaped; a shovel stuck in the coal, in reach of whoever stands on the bed before
+    the fire door. Before it the ladder up to the tub."""
     (xi, xo, z0, z1), x, black, mat = COAL, Mould("coalbox"), m["paint"], m["iron"]
     top, low, t = 10.6, 1.9, 0.45
     ring = lambda y, k, g=0.0: [V((xi + 1.4 * k, y, z0 + 0.7 * k - g)), V((xi + 1.4 * k, y, z1 - 0.5 * k + g)), V((xo + 1.7 * k - g, y, z1 - 0.5 * k + g)), V((xo + 1.7 * k - g, y, z0 + 0.7 * k - g))]
     x.loft([ring(low, 1.0), ring(4.4, 0.8), ring(top, 0.0)], black, (True, False), side=[1.0, 1.05, 1.0, 1.0], tones=[0.85, 1.0, 1.1])
-    x.loft([ring(top, 0.0), ring(top - 2.6, 0.2, -t)], mat, (False, False), tones=[1.0, 0.6])
+    x.new()
+    for i, inward in enumerate(((-1, 0, 0), (0, 0, -1), (1, 0, 0), (0, 0, 1))):
+        (a, b), (d, c) = ((r[i], r[(i + 1) % 4]) for r in (ring(top, 0.0), ring(top - 2.6, 0.2, -t)))
+        x.face([a, b, c, d], mat, None, [1.0, 1.0, 0.6, 0.6], inward)
     # The angle iron round its rim, a band at its foot, two ribs down the outside.
     a, b, c, d = ring(top, 0.0, 0.25)
     for p, q in ((b, c), (c, d), (d, a)):
@@ -470,23 +561,14 @@ def coal_box(m, coal):
     for z in (z0 + 0.9, (z0 + z1) / 2 + 0.05, z1 - 0.8):
         for y, k in ((3.0, 0.92), (6.0, 0.6), (8.6, 0.26)):
             x.rivet((xo + 1.7 * k, y, z), "-x", black, tone=1.3)
-    x.turned((xo + 1.55, 3.2, z1 - 2.05), "-x", [(0, 0.9), (0.75, 0.9), (0.8, 1.15), (1.25, 1.15), (1.4, 0.9)], m["raw"], 9, (False, True), tones=[0.8, 0.9, 1.1, 1.2, 1.1])
     for z in (z0 + 1.4, z1 - 1.2):                  # its brackets out from the girder
         x.loft([[V((px, py, z + e)) for px, py in ((-5.4, 1.2), (-5.4, -1.6), (-6.2, -1.6), (-12.0, 1.2), (-12.0, 1.9), (-5.4, 1.9))] for e in (-0.4, 0.4)], m["frame"], side=[1, 1, 1.1, 1.2, 1.2, 1])
-    # The heap.
-    rng, nx, nz = random.Random(5), 6, 9
-    high = lambda u, v: top - 0.7 + 1.9 * (math.sin(math.pi * min(1, max(0, u))) ** 0.7) * (math.sin(math.pi * min(1, max(0, v))) ** 0.6) * (0.75 + 0.35 * v)
-    put = lambda u, v: V((xi + 0.1 + (xo - xi + 0.3) * u, high(u, v) + 0.25 * noise.noise(V((u * 5, v * 7, 1))), z0 + 0.3 + (z1 - z0 - 0.6) * v))
-    x.new()
-    for i in range(nx):
-        for k in range(nz):
-            q = [put(i / nx, k / nz), put((i + 1) / nx, k / nz), put((i + 1) / nx, (k + 1) / nz), put(i / nx, (k + 1) / nz)]
-            x.face(q, coal, None, rng.uniform(0.7, 1.1), (0, 1, 0))
-    for i in range(90):
-        u, v, r = rng.uniform(0.05, 0.95), rng.uniform(0.04, 0.96), 0.28 + 0.42 * rng.random() ** 2
-        lump(x, coal, rng, put(u, v) + V((0, r * 0.25, 0)), r)
+    # The heap, from wall to wall.
+    a, b = V((-12.1, 11.3, -1.0)), V((-12.6, 17.3, -3.2))                 # the shovel's shaft
+    high = lambda u, v: top - 0.7 + 2.15 * (max(0.0, math.sin(math.pi * u)) ** 0.7) * (max(0.0, math.sin(math.pi * v)) ** 0.6) * (0.75 + 0.35 * v)
+    with apart(21, 184):
+        heap(x, coal, lambda u, v: V((xi + 0.1 + (xo - xi + 0.08) * u, high(u, v), z0 + 0.14 + (z1 - z0 - 0.27) * v)), 8, 13, 42, [(a + V((e, 0, 0)), b + V((e, 0, 0))) for e in (-1, 0, 1)])
     # The shovel.
-    a, b = V((-12.1, 11.3, -1.0)), V((-12.6, 17.3, -3.2))
     d = (b - a).normalized()
     x.pipe([a, b], 0.22, m["wood"], 6, tones=[0.9, 1.1])
     x.bar(b - V((0.8, 0, 0)), b + V((0.8, 0, 0)), 0.35, 0.35, m["wood"], d)
@@ -504,8 +586,8 @@ def coal_box(m, coal):
 
 
 def feed(m, paint):
-    """The feed tank on the left between the front wheel and the flywheel, shaped to the barrel above it; a filler on its shoulder, its pipe into the
-    barrel with a valve."""
+    """The feed tank on the left between the front wheel and the flywheel, shaped to the barrel above it: its lidded mouth on its shoulder, a gauge glass down
+    its side, its pipe into the barrel with a valve."""
     x, z0, z1, mat = Mould("feed"), 8.5, 14.0, m["iron"]
     shape = [(6.6, -4.8), (11.0, -4.8), (12.0, -4.4), (12.5, -3.4), (12.5, 3.4), (12.1, 4.6), (11.1, 5.2), (9.8, 5.4), (8.2, 3.0), (6.6, 1.2)]
     mid = V((9.6, 0.2, 0))
@@ -516,7 +598,15 @@ def feed(m, paint):
         for y in (-3.0, -0.9, 1.2, 3.2):
             for e in (-0.22, 0.22):
                 x.rivet((12.8, y + e * 2, z + e), "+x", paint, tone=1.35)
-    x.turned((11.5, 4.7, (z0 + z1) / 2), (0.5, 1, 0), [(0, 1.05), (0.7, 1.05), (0.75, 1.35), (1.2, 1.35), (1.35, 1.05)], m["raw"], 10, (False, True), tones=[0.8, 0.9, 1.1, 1.2, 1.1])
+    with apart(27, 2):
+        filler(x, m, paint, Frame((11.5, 4.7, (z0 + z1) / 2), (0.5, 1, 0), (-1, 0.5, 0)), 1.45, 1.7)
+        low, full, high, z = -2.7, 1.3, 2.7, (z0 + z1) / 2                     # the glass: no further out than the armour's plate leaves room for
+        for y in (low, high):
+            x.turned((12.45, y, z), "+x", [(0, 0.3), (0.13, 0.3), (0.15, 0.16), (0.2, 0.16), (0.22, 0.22), (0.42, 0.22), (0.46, 0.14)], m["raw"], 7, (False, True), tones=[0.8, 1.2, 0.8, 0.9, 1.1, 1.3, 1.2])
+        for a, b, tone in ((low, full, (0.62, 0.78, 0.9)), (full, high, 1.7)):
+            x.turned((12.76, a, z), "+y", [(0, 0.14), (b - a, 0.14)], m["gauge"], 7, (False, False), tones=[tone, tone])
+        for e in (-0.24, 0.24):
+            x.bar((12.84, low, z + e), (12.84, high, z + e), 0.09, 0.09, m["raw"], "+x", (False, False), tones=[1.1, 1.2])
     x.pipe([(11.2, 4.6, 9.6), (11.9, 7.0, 9.6), (11.5, 9.3, 9.6), (9.6, 9.6, 9.6)], 0.42, m["raw"], 7, 1.0, 2, tones=[1.0, 0.9])
     x.flange((10.75, 9.45, 9.6), (1, -0.15, 0), 0.42, mat, 8, 1.1, 0.28)
     hand_wheel(x, m, (11.95, 7.3, 9.6), (1, 0.1, 0.25), 0.85, 0.8)
@@ -686,6 +776,42 @@ def guards(m, grey):
     return [x.done()]
 
 
+def tail(m, paint, coal):
+    """The second stores, hung behind the last axle, where one gets at them from the ground. Between the girders a bunker of plate, open behind the tail beam,
+    where the coal slides down to whoever shovels it; on the left, under the beam, a tank across, its lidded mouth behind the beam."""
+    x, black, half, (low, lip), fore = Mould("rear_bunker"), m["paint"], TAIL_BIN, (-3.1, -1.05), -31.3
+    line = [(-25.6, 0.9), (-28.4, low), (-33.0, low), (-33.7, -2.5), (-33.7, lip), (fore, 0.5), (-30.0, 0.6)]
+    x.loft([[V((px, y, z)) for z, y in line] for px in (-half, half)], black, side=[0.8, 0.7, 0.9, 1.05, 0.6, 0.7, 0.7])
+    rim = [((-half - 0.1, lip + 0.2, -33.8), (half + 0.1, lip + 0.2, -33.8))]
+    rim += [((s * (half + 0.02), lip + 0.12, -34.0), (s * (half + 0.02), 0.98, -31.62)) for s in (-1, 1)]
+    for a, b in rim:                                # the angle iron round its mouth
+        x.bar(a, b, 0.5, 0.7, m["frame"], (0, 1, 0), tones=[1.15, 1.15])
+    for px in (-1.7, 1.7):
+        x.box(Frame((px, (low + lip) / 2 + 0.2, -33.68), "-z"), 0.6, 1.5, 0.2, m["frame"], 0.08, tone=1.1)
+    for px in (-2.8, -0.85, 0.85, 2.8):
+        x.rivet((px, -2.2, -33.7), "-z", black, tone=1.3)
+    for z in (-28.9, -30.05):                       # the irons it lies in, from girder to girder
+        path = [(-4.6, -2.15), (-4.6, low - 0.14), (4.6, low - 0.14), (4.6, -2.15)]
+        for (ax, ay), (bx, by) in zip(path, path[1:]):
+            x.bar((ax, ay, z), (bx, by, z), 0.7 if ay == by else 0.85, 0.34, m["frame"], (0, 1, 0) if ay == by else (1, 0, 0))
+
+    def put(u, v):
+        bulge = math.sin(math.pi * u) ** 0.5 * math.sin(math.pi * v) ** 0.8
+        return V(((u - 0.5) * (2 * half - 0.3), lip + 0.1 + (0.62 - lip) * v ** 0.85 + 0.35 * bulge, -33.62 + (fore + 33.62) * v))
+    heap(x, coal, put, 13, 5, 33)
+    parts, x, (x0, x1) = [x.done()], Mould("rear_tank"), TAIL_TANK
+    line, (cz, cy) = [(-29.4, -3.3), (-30.0, -3.95), (-32.5, -3.95), (-33.2, -3.25), (-33.2, -1.0), (-31.85, 0.45), (-31.4, 0.6), (-29.9, 0.6), (-29.4, 0.1)], (-31.3, -1.65)
+    ring = lambda px, k: [V((px, cy + (y - cy) * k, cz + (z - cz) * k)) for z, y in line]
+    x.loft([ring(x0, 0.72), ring(x0 + 0.3, 0.93), ring(x0 + 0.75, 1.0), ring(x1 - 0.75, 1.0), ring(x1 - 0.3, 0.93), ring(x1, 0.72)], paint, tones=[0.95, 1.15, 1.05, 1.0, 1.15, 0.95])
+    for px in (x0 + 1.3, x1 - 1.25):                # its bands, the lid clear of both
+        x.loft([ring(px - 0.35, 0.98), ring(px - 0.32, 1.07), ring(px + 0.32, 1.07), ring(px + 0.35, 0.98)], paint, (False, False), tones=[0.8, 1.25, 1.25, 0.8])
+        for y in (-2.9, -2.1, -1.3):
+            x.rivet((px, y, -33.33), "-z", paint, tone=1.35)
+        x.box(Frame((px, 0.5, -30.65), "+y", "+z"), 0.8, 1.0, 0.5, m["frame"], 0.0)          # by them it hangs from the beam
+    filler(x, m, paint, Frame(((x0 + x1) / 2 + 0.05, -0.3, -32.53), (0, 1.35, -1.45), (0, 1.45, 1.35)), 1.6, 1.15)
+    return parts + [x.done()]
+
+
 # --- what the bed takes ---------------------------------------------------------------------------------------------------------------------
 
 def benches(m, grey):
@@ -812,7 +938,7 @@ def racks(m, grey, tank, coal):
     # The load.
     for i, (px, pz, mat) in enumerate(((7.3, -8.6, black), (1.1, -8.3, tank), (7.0, -15.0, tank))):
         parts += drum(f"drum{i}", m, (px, BED_TOP + 4.45, pz), "+y", 2.85, 8.7, False, mat)
-    x, wood, y0, rng = Mould("load"), m["wood"], BED_TOP + 0.02, random.Random(3)
+    x, wood, y0 = Mould("load"), m["wood"], BED_TOP + 0.02
     case(x, wood, (-10.0, y0, -13.0), (-2.6, y0 + 6.6, -5.4), m["iron"], 0.95)
     case(x, wood, (-8.8, y0 + 6.95, -11.4), (-3.2, y0 + 10.6, -6.4), m["iron"], 1.1)
     case(x, wood, (-10.0, y0, -29.5), (-2.4, y0 + 4.4, -22.3), m["iron"], 0.88)
@@ -824,9 +950,10 @@ def racks(m, grey, tank, coal):
     c = V((8.1, y0, -20.4))
     ring = lambda y, r: [c + V((math.cos(a) * r * (1 + 0.07 * math.sin(3 * a + y)), y, math.sin(a) * r * (1 - 0.06 * math.cos(2 * a + y)))) for a in (math.tau * i / 14 for i in range(14))]
     x.loft([ring(0.0, 1.5), ring(0.4, 1.85), ring(2.6, 1.98), ring(4.9, 1.75), ring(5.35, 1.95), ring(5.7, 2.0), ring(5.75, 1.8), ring(5.2, 1.55)], m["canvas"], shade=0.58, tones=[0.7, 0.9, 1.05, 1.0, 0.95, 1.2, 1.15, 0.6], caps_mat=(None, coal))
-    for i in range(16):
-        a, r = rng.uniform(0, math.tau), 1.25 * math.sqrt(rng.random())
-        lump(x, coal, rng, c + V((math.cos(a) * r, 5.45 + 0.35 * (1 - r / 1.25), math.sin(a) * r)), rng.uniform(0.35, 0.6))
+    with apart(23, 32):
+        for i in range(20):
+            a, r = math.tau * 0.382 * i, 1.15 * math.sqrt((i + 0.5) / 20)
+            lump(x, coal, c + V((math.cos(a) * r, 5.3 + 0.4 * (1 - r / 1.15), math.sin(a) * r)), RNG.uniform(0.25, 0.44))
     parts.append(x.done())
     x, trees = Mould("ropes"), [under(ob) for ob in parts]
     for a, b in (((-12.45, 5.3, -8.2), (12.45, 5.3, -8.2)), ((-12.45, 5.3, -15.0), (12.45, 5.3, -18.0)), ((-12.45, 5.3, -21.8), (12.45, 5.3, -27.4))):
@@ -1053,9 +1180,16 @@ def cabin(x, m, mat, door, t, brow):
         x.pipe([(e, 14.8 if sx < 0 else 16.8, 8.0 + t * 0.4), (e, 19.3, 8.0 + t * 0.4), (e, 26.5, 6.15 + t * 0.4)], r, m["frame"], 8, 0.8, 1)
 
 
+def arms(x, m, to):
+    """What the plate before the steam engine hangs on, out to it at to: an arm over the engine from the girder, one from the end of each bracket under it."""
+    x.bar((-5.8, -0.85, BRACKETS[0]), (to, -0.85, BRACKETS[0]), 0.6, 0.6, m["frame"])
+    for z, e in zip(BRACKETS, (-0.4, -1.1)):
+        x.bar((-11.6, -5.05, z), (to, -3.0, z + e), 0.6, 0.5, m["frame"])
+
+
 def armour_plates(m, lid, grey):
     """Fitted plates: the crew closed in, a second skin on the barrel's flanks, cheeks on the boards over the front wheels, skirts over the hind ones, a
-    plate before the feed tank and one before the turbine's casing. The door over the ladder is off another machine."""
+    plate before the feed tank and one before the steam engine. The door over the ladder is off another machine."""
     x, black, raw = Mould("plates"), m["paint"], m["raw"]
     cabin(x, m, black, lid, 0.5, 1.7)
     for z, a, w, h in ((18.95, 11, 4.9, 8.4), (25.95, 2, 7.7, 5.4), (18.95, 163, 4.9, 10.4), (25.95, 178, 7.7, 5.4)):
@@ -1069,6 +1203,8 @@ def armour_plates(m, lid, grey):
             x.bolt((s * 15.4, 3.6, z), (s, 0, 0), raw, 0.45)
     laid(x, on_side(1, 13.05, 1.0, 11.25), 5.4, 9.0, black, 0.5, 1.2, 0.0, 1.1, (2, 4))
     laid(x, on_side(-1, 14.3, -0.7, 9.6), 6.4, 7.0, grey, 0.5, 1.6, 0.0, 1.0, (2, 3), raw)
+    with apart(24):
+        arms(x, m, -14.35)
     return [x.done()]
 
 
@@ -1120,6 +1256,8 @@ def armour_heavy(m, lid, grey):
                 d = V((math.cos(math.radians(q)), 0, math.sin(math.radians(q))))
                 x.rivet(V((PIPE_X, y, CHEST[1])) + d * 2.95, d, black, tone=1.3)
     laid(x, on_side(-1, 14.4, -1.0, 9.7), 7.0, 8.0, black, 0.9, 1.6, 0.0, 1.0, (3, 3), dark)
+    with apart(24):
+        arms(x, m, -14.45)
     laid(x, on_side(1, 13.1, 0.8, 11.25), 5.6, 10.6, black, 0.9, 1.4, 0.0, 1.1, (2, 4), dark)
     for s in (-1, 1):
         # The sponson on the front board, closed at its ends.
@@ -1154,6 +1292,8 @@ def tyre(m, x, z):
 
 
 def main():
+    out = lambda n: f"{OUT_DIR}/meshes/madbeep_furnace_{n}.mesh"
+    crank(out("crank"))
     reset()
     reseed(7)
     T = wk.T
@@ -1168,6 +1308,8 @@ def main():
     m["rope"] = T("Hemp", "rope.png", 3, own=True, rough=0.95, tint=(0.40, 0.425, 0.48))
     m["leather"] = m["hide"] = T("OldHide", "Leatheresque_DIF.dds", 11, "Leatheresque_NML.dds", rough=0.95, tint=(0.36, 0.355, 0.40))
     m["canvas"] = T("Sail", "Tiling_Cloth_diffuse.dds", 14, "Tiling_Cloth_normal.dds", rough=0.95, tint=(0.42, 0.46, 0.50))
+    # The water's gauge: no shinier than another vehicle's glass, whose texture it shares.
+    m["gauge"] = T("Gauge", "steel.png", 40, own=True, rough=0.7, bump=False, tint=(0.36, 0.40, 0.41))
     # The door's paint: the kit's cream, gone dull with oil and soot (ochre on a round lid is taken for brass).
     lid = T("Lid", "Scratch_C_13.dds", 30, "Scratch_C_13_n.dds", rough=0.95, tint=(0.52, 0.462, 0.402))
     # The guards': the kit's worn grey, darker and with less green in it, which the sun brings out on faces as large as these; the hood's a step
@@ -1176,10 +1318,14 @@ def main():
     hood = T("Hood", "Scratch_C_13.dds", 24, "Scratch_C_13_n.dds", rough=0.95, tint=(0.215, 0.20, 0.187))
     tank = T("Tank", "Scratch_C_13.dds", 17, "Scratch_C_13_n.dds", rough=0.95, tint=(0.30, 0.272, 0.248))
     sheet = T("Sheet", "Scratch_C_13.dds", 19, "Scratch_C_13_n.dds", rough=0.95, tint=(0.32, 0.302, 0.288))
-    coal = T("Coal", "steel.png", 5, own=True, rough=0.55, tint=(0.15, 0.15, 0.158))
-    out = lambda n: f"{OUT_DIR}/meshes/madbeep_furnace_{n}.mesh"
-    body = barrel(m) + end(m, lid, hood) + funnel(m) + chest(m) + snail(m) + tub(m, sheet) + stand(m, grey) + roof(m, sheet, m["canvas"])
+    coal = T("Coal", "steel.png", 5, own=True, rough=0.9, tint=(0.185, 0.185, 0.197))
+    body = barrel(m) + end(m, lid, hood) + funnel(m) + chest(m)
+    with apart(20, 34):
+        body += engine_room(m)
+    body += tub(m, sheet) + stand(m, grey) + roof(m, sheet, m["canvas"])
     body += coal_box(m, coal) + feed(m, tank) + bearing(m) + frame(m) + bed(m, m["wood"], grey) + front(m) + guards(m, grey)
+    with apart(44):
+        body += tail(m, tank, coal)
     used = finish("body", body, out("body"), PREFIX, GROUND, 6.0)
     used += finish("flywheel", flywheel_(m), out("flywheel"), PREFIX, GROUND, 6.0)
     used += finish("racks", racks(m, grey, tank, coal), out("racks"), PREFIX, GROUND, 6.0)
@@ -1189,7 +1335,8 @@ def main():
         used += finish(f"armour_{stage}", made(m, lid, grey), out(f"armour_{stage}"), PREFIX, GROUND, 6.0)
     write_tiled_materials(f"{OUT_DIR}/materials/madbeep_furnace_diesel.material", PREFIX, used, OUT_DIR)
     if PICTURE:
-        picture([bpy.data.objects["body"], bpy.data.objects["flywheel"]], PICTURE, [tyre(m, s * 10.6, z) for s in (-1, 1) for z in (FRONT, *REAR)],
+        engine = steamkit.engine({**m, **dict.fromkeys(("accent", "flange", "frame", "raw", "stave"), m["iron"])}, ENGINE, SIZE)
+        picture([bpy.data.objects["body"], bpy.data.objects["flywheel"], *engine], PICTURE, [tyre(m, s * 10.6, z) for s in (-1, 1) for z in (FRONT, *REAR)],
                 beneath=[suspension_frame([(z, 8.7, WHEEL_Y) for z in (FRONT, *REAR)])])
 
 

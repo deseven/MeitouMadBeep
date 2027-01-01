@@ -7,8 +7,8 @@ public sealed partial class MadBeepMod
 {
     /// <summary>
     /// The steam engine of the vehicles with a boiler, the same on each: an open twin with the middle of its crankshaft at <paramref name="shaft"/>, its
-    /// cylinders ahead and its flywheel on the left, its measures as in art/steamkit.py. It stands as it is drawn there and turns while the vehicle's engine
-    /// does, geared down so that the eye can follow it at full revolutions.
+    /// cylinders ahead and its flywheel on the left, its measures as in art/steamkit.py. It stands as it is drawn there and turns with the crank
+    /// (<see cref="CrankTurns"/>), forward and back with the wheels, in step with the beats heard and the steam from the chimney.
     /// </summary>
     /// <remarks>
     /// A part's motions are turns at a steady rate, one after the other, so the rest is made of them. A crosshead's straight line: two circles of half the
@@ -53,6 +53,20 @@ public sealed partial class MadBeepMod
 
         static PartMotion? Turns(ReadOnlySpan<(Vector3 Pivot, Vector3 Axis, float Way)> turns) => turns.IsEmpty
             ? null
-            : new PartMotion(PartInput.Engine) { Pivot = turns[0].Pivot, Axis = turns[0].Axis, Turn = turns[0].Way * MathF.Tau / 14, Blades = 6, Then = Turns(turns[1..]) };
+            : new PartMotion(PartInput.Engine) { Pivot = turns[0].Pivot, Axis = turns[0].Axis, Turn = turns[0].Way * MathF.Tau, Then = Turns(turns[1..]) };
+    }
+
+    /// <summary>
+    /// The same engine <paramref name="turned"/> about the middle of its crankshaft, where its cylinders lie another way than ahead.
+    /// </summary>
+    internal static IEnumerable<VehiclePart> SteamEngine(Vector3 shaft, float size, Quaternion turned)
+    {
+        return SteamEngine(shaft, size).Select(p => p with { Offset = About(p.Offset), Rotation = turned * p.Rotation, Motion = Around(p.Motion) });
+
+        Vector3 About(Vector3 point) => shaft + Vector3.Transform(point - shaft, turned);
+
+        PartMotion? Around(PartMotion? motion) => motion is null
+            ? null
+            : motion with { Pivot = About(motion.Pivot), Axis = Vector3.Transform(motion.Axis, turned), Then = Around(motion.Then) };
     }
 }

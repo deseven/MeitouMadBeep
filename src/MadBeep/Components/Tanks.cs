@@ -44,7 +44,7 @@ static partial class Components
     ];
 
     /// <summary>
-    /// A tank's footprint by size (also its bay's).
+    /// A tank's footprint by size (also its bay's), and that of a motor, a battery, a water tank and a bunker of the same tier.
     /// </summary>
     public static (int Width, int Height) TankSize(EngineTier size) => size switch
     {
@@ -63,17 +63,24 @@ static partial class Components
     /// </summary>
     public static SlotDefinition[] TankBays(EngineTier size, int count, int? stocked = null) =>
     [
-        .. Enumerable.Range(0, count).Select(i =>
+        .. Enumerable.Range(0, count).Select(i => StoreBay(i == 0 ? "tank" : $"tank{i + 1}", "", TankKind, size) with
         {
-            var (width, height) = TankSize(size);
-            return new SlotDefinition(i == 0 ? "tank" : $"tank{i + 1}")
-            {
-                Kind = TankKind, Width = width, Height = height, Required = i == 0,
-                Stock = i < (stocked ?? count) ? StockTankOf(size) : null, Draws = false,
-                Smaller = [.. Enum.GetValues<EngineTier>().Where(t => t < size).Select(TankSize)],
-            };
+            Required = i == 0, Stock = i < (stocked ?? count) ? StockTankOf(size) : null, Draws = false,
         }),
     ];
+
+    /// <summary>
+    /// A bay of <paramref name="tier"/> for a store of <paramref name="kind"/> (fuel, water, carbon, charge: all have the tanks' footprints), taking
+    /// the smaller tiers' too.
+    /// </summary>
+    static SlotDefinition StoreBay(string id, string name, string kind, EngineTier tier)
+    {
+        var (width, height) = TankSize(tier);
+        return new SlotDefinition(id)
+        {
+            Name = name, Kind = kind, Width = width, Height = height, Smaller = [.. Enum.GetValues<EngineTier>().Where(t => t < tier).Select(TankSize)],
+        };
+    }
 
     /// <summary>
     /// The stock tank of <paramref name="size"/>.
@@ -84,6 +91,16 @@ static partial class Components
         EngineTier.Medium => MediumTank,
         _ => HeavyTank,
     };
+
+    /// <summary>
+    /// The enlarged one of a stock tank's size in its place, or the long-range one (<paramref name="longRange"/>): of a fuel tank, a water tank or a
+    /// bunker.
+    /// </summary>
+    public static ComponentDefinition Larger(ComponentDefinition stock, bool longRange)
+    {
+        string id = stock.Id.Replace($"-{StockTank}-", $"-{(longRange ? LongRangeTank : EnlargedTank)}-", StringComparison.Ordinal);
+        return Tanks.Concat(SteamStores).First(t => t.Id == id);
+    }
 
     static ComponentDefinition Tank(EngineTier size, string type, string name)
     {
