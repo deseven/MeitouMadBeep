@@ -3,18 +3,25 @@ using VehicleFramework.Vehicles;
 
 namespace MadBeep;
 
-public sealed partial class MadBeepMod
+static class Ox
 {
+    public static VehicleEntry Entry => new(OxId, "Ox", Top, Chassis, Templates)
+    {
+        Own = new("Ox: components", Components.OxCover, Components.OxBenches, Components.OxGuns),
+    };
+
+    static readonly TopView Top = new(32, 81, 480);
+
     /// <summary>
     /// The Ox: a short, high hauler, 7.4 m long (its physics box 24 by 10 by 74, the pod and the batteries' shell boxes of their own over it), on four
     /// wheels of 0.5 m radius only 3.2 m apart, so that it turns short and pitches more. Its cab is a pod sawn off one of the ancients' rings, laid
     /// across the frame over the front axle, a bench of three in it. Ahead of the axle the batteries it runs on stand in the open under a ribbed shell,
     /// and a length of gear rack on two arms is the bumper; behind the pod lies a plank bed that hauls as it is until a body takes its place
-    /// (art/build_ox.py makes its meshes). It runs over the characters it hits (past the impacts' heavy mass). A 3420 kg chassis that needs a motor,
-    /// springs and tyres, and a battery to go anywhere (<see cref="OxSlots"/>: the stock ones on medium all-terrain tires make it 4.5 t, 80 kW,
+    /// (art/vehicles/ox/build.py makes its meshes). It runs over the characters it hits (past the impacts' heavy mass). A 3420 kg chassis that needs a motor,
+    /// springs and tyres, and a battery to go anywhere (<see cref="Slots"/>: the stock ones on medium all-terrain tires make it 4.5 t, 80 kW,
     /// 75 km/h).
     /// </summary>
-    static VehicleDefinition Ox(string id, string name) => new(id)
+    static VehicleDefinition Chassis(string id, string name) => new(id)
     {
         Name = name,
         Size = new Vector3(24, 10, 74),
@@ -32,7 +39,7 @@ public sealed partial class MadBeepMod
         Resistance = 0.35f,
         Impacts = Impacts,
         Parts = [new VehiclePart("madbeep_ox_body.mesh")],
-        Wheels = OxWheels(),
+        Wheels = Wheels(),
         // The stock springs' differentials (the lifted axles' are lower), the rods as thick for the wheels as the Puma's.
         Drivetrain = Drivetrain with { Height = -3, Radius = 0.45f },
         // The pod and the shell over the main box.
@@ -45,14 +52,14 @@ public sealed partial class MadBeepMod
             new SeatDefinition(new Vector3(6, 6.7f, 6.7f)) { Clip = Poses.Sit, Name = "Passenger", Side = 1 },
         ],
         Inventory = new InventoryDefinition(5, 5) { Stacks = false },
-        // On brackets off the rack (art/ox_salvage.py).
+        // On brackets off the rack (art/vehicles/ox/salvage.py).
         Lights = HeadLights(8.6f, 3.9f, 37.4f),
         // A truck's air horn: two low, brassy notes a major third apart, heard far.
         Horn = new HornDefinition { Pitch = 180, Interval = 1.26f, Harmonics = 14, VolumeDb = 4, Reach = 2500 },
         // Out of the shell's flanks.
         WreckFire = new Vector3(0, 9, 24.6f),
         WreckFireSize = 18,
-        Slots = OxSlots(),
+        Slots = Slots(),
     };
 
     /// <summary>
@@ -63,7 +70,7 @@ public sealed partial class MadBeepMod
     /// a covered bed (four such grids), benches (eight seats along its sides facing each other, in the open) or a gun platform (two nests one behind the
     /// other, the rear one higher, the gunners held in), all heavy: the truck's springs are set for its chassis with a body on; and armour up to plates.
     /// </summary>
-    static SlotDefinition[] OxSlots()
+    static SlotDefinition[] Slots()
     {
         float[] places = [-7.2f, -14.6f, -22.4f, -29.8f];
         string[] placeNames = ["Row 1 right", "Row 1 left", "Row 2 right", "Row 2 left", "Row 3 right", "Row 3 left", "Row 4 right", "Row 4 left"];
@@ -71,37 +78,37 @@ public sealed partial class MadBeepMod
         return
         [
             // Each ahead of its axle's differential, hung on the axle.
-            .. AxleMotors(EngineTier.Medium, OxRest, springs, radius: 5, reach: 2000, louder: 2,
-                rear: (-12.05f, OnTop("ox", 0, -12.05f), Beside("ox", 1, -4), "madbeep_ox_motor.mesh"),
-                front: (19.95f, OnTop("ox", 0, 19.95f), Beside("ox", 1, 19.7f), "madbeep_ox_motor.mesh")),
+            .. AxleMotors(EngineTier.Medium, Rest, springs, radius: 5, reach: 2000, louder: 2,
+                rear: (-12.05f, Top.At(0, -12.05f), Top.Beside(1, -4), "madbeep_ox_motor.mesh"),
+                front: (19.95f, Top.At(0, 19.95f), Top.Beside(1, 19.7f), "madbeep_ox_motor.mesh")),
             // On a tray between the rails.
             Components.BatteryBay("battery", "Front battery", EngineTier.Heavy) with
             {
-                Stock = Components.HeavyBattery, Mount = new Vector3(0, 1.75f, 24.15f), Point = OnTop("ox", 0, 26), Box = Beside("ox", 1, 30.5f),
+                Stock = Components.HeavyBattery, Mount = new Vector3(0, 1.75f, 24.15f), Point = Top.At(0, 26), Box = Top.Beside(1, 30.5f),
                 Adapt = battery => Held("ox", battery, EngineTier.Heavy),
             },
             // On trays off the frame's sides between the wheels.
             Components.BatteryBay("battery2", "Right battery", EngineTier.Medium) with
             {
-                Mount = new Vector3(-8.7f, -2.6f, -4.4f), Point = OnTop("ox", -8.7f, -4.4f), Box = Beside("ox", -1, -3),
+                Mount = new Vector3(-8.7f, -2.6f, -4.4f), Point = Top.At(-8.7f, -4.4f), Box = Top.Beside(-1, -3),
                 Adapt = battery => Held("ox", battery, EngineTier.Medium),
             },
             Components.BatteryBay("battery3", "Left battery", EngineTier.Light) with
             {
-                Mount = new Vector3(8.7f, -2.3f, -1.4f), Point = OnTop("ox", 8.7f, -1.4f), Box = Beside("ox", 1, 8),
+                Mount = new Vector3(8.7f, -2.3f, -1.4f), Point = Top.At(8.7f, -1.4f), Box = Top.Beside(1, 8),
                 Adapt = battery => Held("ox", battery, EngineTier.Light),
             },
-            Sprung(new SlotDefinition("suspension") { Point = OnTop("ox", -6.8f, 16), Box = Beside("ox", -1, 25.1f) }, springs, OxRest,
+            Sprung(new SlotDefinition("suspension") { Point = Top.At(-6.8f, 16), Box = Top.Beside(-1, 25.1f) }, springs, Rest,
                 kit => [new(kit.Id == Components.StockSprings.Id ? "madbeep_ox_axles.mesh" : "madbeep_ox_axles_lifted.mesh")]),
             new SlotDefinition("tyres")
             {
                 Name = "Wheels", Kind = Components.Tyres, Width = 8, Height = 8, Required = true, Stock = Components.MediumAllTerrainTyres,
-                Mount = new Vector3(8.9f, -3, -16), Point = OnTop("ox", 8.9f, -16), Box = Beside("ox", 1, -17.9f), Draws = false, Empty = SlotDefinition.NoWheels,
+                Mount = new Vector3(8.9f, -3, -16), Point = Top.At(8.9f, -16), Box = Top.Beside(1, -17.9f), Draws = false, Empty = SlotDefinition.NoWheels,
                 Fit = (d, tyres) => Shod(d, tyres, twin: w => !w.Steers),
             },
             new SlotDefinition("body")
             {
-                Name = "Bed", Kind = Components.Body, Width = 12, Height = 20, Point = OnTop("ox", 0, -19), Box = Beside("ox", -1, -19),
+                Name = "Bed", Kind = Components.Body, Width = 12, Height = 20, Point = Top.At(0, -19), Box = Top.Beside(-1, -19),
                 // Its own stakes, sides and chest, a spare wheel leaning on the chest: every body takes their place.
                 Empty = d => d with
                 {
@@ -127,25 +134,25 @@ public sealed partial class MadBeepMod
                     (Components.OxGuns, [new("madbeep_ox_turrets.mesh")],
                         [Gunner("Front gunner", new Vector3(0, 13.8f, -13.3f), 5.5f, 0), Gunner("Rear gunner", new Vector3(0, 18.8f, -34.7f), 10.5f, 0)])),
             },
-            Armoured("ox", OnTop("ox", 0, 14), Beside("ox", -1, 14), 250, 600),
+            Armoured("ox", Top.At(0, 14), Top.Beside(-1, 14), 250, 600),
         ];
     }
 
     /// <summary>
     /// Where the Ox's hubs rest under its stock axles.
     /// </summary>
-    const float OxRest = -3;
+    const float Rest = -3;
 
     /// <summary>
     /// The Ox's wheels resting at (+-10, -3, 16) under the pod and, twins on one hub 0.61 m wide (drawn with the twin models), at (+-8.9, -3, -16),
     /// radius 5: the front ones steer, each pair is driven by its axle's motor (<see cref="AxleMotors"/>), the left ones mirrored. Their travel is the
     /// off-road springs' (the stock ones have 0.6 of it: 2.5).
     /// </summary>
-    static WheelDefinition[] OxWheels()
+    static WheelDefinition[] Wheels()
     {
         const float x = 10, rearX = 8.9f, front = 16, rear = -16, radius = 5, travel = 2.5f / 0.6f;
         var wheel = new WheelDefinition(Vector3.Zero, radius) { Travel = travel, Width = 3.2f, Mesh = StockTyre, MeshSize = Vector2.One };
-        float y = OxRest + (1 - wheel.Rest) * travel;
+        float y = Rest + (1 - wheel.Rest) * travel;
         return
         [
             wheel with { Mount = new Vector3(x, y, front), Steers = true },
@@ -161,17 +168,17 @@ public sealed partial class MadBeepMod
     /// strongest motors and every bay filled (the benches with armor plates), and the gun platform on the top fit, a harpoon mkII and a double-barrel one on
     /// the batteries' electricity.
     /// </summary>
-    static VehicleTemplate[] OxTemplates(VehicleDefinition ox) =>
+    static VehicleTemplate[] Templates(VehicleDefinition ox) =>
     [
-        Template(ox, Upgraded, OxUpgraded(ox)),
-        Template(ox, Max, OxMax(ox)),
-        Template(ox, "cargo", [.. OxUpgraded(ox), .. OxHauler(ox), ("body", Components.OxCover)]),
-        Template(ox, "transport", [.. OxUpgraded(ox), .. OxHauler(ox), ("armour", Components.ArmourPlates), ("body", Components.OxBenches)]),
-        Template(ox, "attack", [.. OxMax(ox), ("body", Components.OxGuns), .. Armed("body", Components.HarpoonTurretMk2, Components.DoubleHarpoonTurret)])
+        Template(ox, Upgraded, UpgradedFit(ox)),
+        Template(ox, Max, MaxFit(ox)),
+        Template(ox, "cargo", [.. UpgradedFit(ox), .. Hauler(ox), ("body", Components.OxCover)]),
+        Template(ox, "transport", [.. UpgradedFit(ox), .. Hauler(ox), ("armour", Components.ArmourPlates), ("body", Components.OxBenches)]),
+        Template(ox, "attack", [.. MaxFit(ox), ("body", Components.OxGuns), .. Armed("body", Components.HarpoonTurretMk2, Components.DoubleHarpoonTurret)])
             with { Cargo = Heavies(6) },
     ];
 
-    static IEnumerable<(string, ComponentDefinition?)> OxUpgraded(VehicleDefinition ox) =>
+    static IEnumerable<(string, ComponentDefinition?)> UpgradedFit(VehicleDefinition ox) =>
     [
         .. Motors(ox, Components.MediumMotor2), .. Dense(ox), ("suspension", Components.OffRoadSprings), ("tyres", Components.MediumAllTerrainTyres),
         ("armour", Components.ScrapPlates),
@@ -180,8 +187,8 @@ public sealed partial class MadBeepMod
     /// <summary>
     /// What a loaded body wants: the strongest motors, and a dense battery in every bay.
     /// </summary>
-    static IEnumerable<(string, ComponentDefinition?)> OxHauler(VehicleDefinition ox) => [.. Motors(ox, Components.MediumMotor3), .. Dense(ox, every: true)];
+    static IEnumerable<(string, ComponentDefinition?)> Hauler(VehicleDefinition ox) => [.. Motors(ox, Components.MediumMotor3), .. Dense(ox, every: true)];
 
-    static IEnumerable<(string, ComponentDefinition?)> OxMax(VehicleDefinition ox) =>
-        [.. OxHauler(ox), ("suspension", Components.OffRoadSprings), ("tyres", Components.MediumOffRoadTyres), ("armour", Components.ArmourPlates)];
+    static IEnumerable<(string, ComponentDefinition?)> MaxFit(VehicleDefinition ox) =>
+        [.. Hauler(ox), ("suspension", Components.OffRoadSprings), ("tyres", Components.MediumOffRoadTyres), ("armour", Components.ArmourPlates)];
 }

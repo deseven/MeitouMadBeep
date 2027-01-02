@@ -145,7 +145,7 @@ Environment variables with their defaults are listed at the top of `build.sh` (`
 The models are made by Blender scripts in `art/`, one per vehicle, and their output in `mod/` is committed, so Blender is needed only to change them:
 
 ```sh
-KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python art/build_rat.py -- art/textures mod [--preview rat.png]
+KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python art/vehicles/rat/build.py -- art/textures mod [--preview rat.png]
 ```
 
 ## Contributing

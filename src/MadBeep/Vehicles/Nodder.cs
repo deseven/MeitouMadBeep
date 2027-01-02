@@ -3,19 +3,26 @@ using VehicleFramework.Vehicles;
 
 namespace MadBeep;
 
-public sealed partial class MadBeepMod
+static class Nodder
 {
+    public static VehicleEntry Entry => new(NodderId, "Keg", Top, Chassis, Templates)
+    {
+        Own = new("Keg: components", Components.NodderBenches, Components.NodderRacks, Components.NodderGunTub),
+    };
+
+    static readonly TopView Top = new(27, 60, 480);
+
     /// <summary>
     /// The Keg (nodder in every id, mesh and name in the code: saves keep them): the drillers' field car, which takes their men, tools and spares out to the
     /// wells, 5.6 m long (its physics box 20 by 8 by 54): two deep lattice girders, two riders in the open between them behind the front axle, a breast of plate
     /// before their legs and a bent pipe to hold on to; behind them on the right the boiler, an upright tank with a fire in its foot, its chimney after it
-    /// and the steam engine beside it (<see cref="SteamEngine"/>); behind that a flat tank for its water, low between the girders on the left, and on the right
+    /// and the steam engine beside it (<see cref="SteamEngineModel"/>); behind that a flat tank for its water, low between the girders on the left, and on the right
     /// an open bunker for its carbon; and behind a headboard a free bed that takes a bay's kit. Its wheels of 0.36 m radius are 3.7 m apart, the rear ones
-    /// twins, driven (or all of them), the front ones steering; a 5 by 5 inventory of its own (art/build_nodder.py makes its meshes). It hits the characters it
+    /// twins, driven (or all of them), the front ones steering; a 5 by 5 inventory of its own (art/vehicles/nodder/build.py makes its meshes). It hits the characters it
     /// runs into. A 2156 kg chassis with its boiler and its engine of 60 kW in it, which go no faster than 50 km/h; it needs springs and tyres
-    /// (<see cref="NodderSlots"/>: with the stock ones and its stores full it weighs 2650 kg).
+    /// (<see cref="Slots"/>: with the stock ones and its stores full it weighs 2650 kg).
     /// </summary>
-    static VehicleDefinition Nodder(string id, string name) => Steamed(new(id)
+    static VehicleDefinition Chassis(string id, string name) => Steamed(new(id)
     {
         Name = name,
         Size = new Vector3(20, 8, 54),
@@ -35,7 +42,7 @@ public sealed partial class MadBeepMod
             new BodyBox(new Vector3(-7.6f, 7.2f, 3.2f), new Vector3(7.8f, 7.2f, 7.8f)), new BodyBox(new Vector3(0, 6.2f, -8.9f), new Vector3(16, 4.4f, 1.2f)),
             new BodyBox(new Vector3(-9.4f, 9.5f, -4.9f), new Vector3(2, 11.8f, 2)) { Carries = false },
         ],
-        Wheels = NodderWheels(),
+        Wheels = Wheels(),
         // The stock springs' axles (the lifted ones are lower).
         Drivetrain = Drivetrain with { Height = -3 },
         // The cushions' tops at y -1.4, the grating under the feet at -3.4: the knees between the front wheels, the heads in the open.
@@ -49,53 +56,53 @@ public sealed partial class MadBeepMod
         Lights = HeadLights(5.05f, 1.75f, 26.2f),
         // A car's twin horn (the framework's).
         Horn = new HornDefinition(),
-        // Over the heads on the bed (art/nodder_steam.py).
+        // Over the heads on the bed (art/vehicles/nodder/steam.py).
         Exhausts = Chimney(new Vector3(-9.4f, 15.3f, -4.9f), new Vector3(0, 1, -0.1f), 1.5f),
         // The fire in the boiler's foot.
         WreckFire = new Vector3(-7, 2, 3.2f),
         WreckFireSize = 16,
-        Slots = NodderSlots(),
+        Slots = Slots(),
     }, kw: 60, kmh: 50, dynamo: 8, heat: 164, size: 1.5f, reach: 1500);
 
     /// <summary>
     /// The Keg's slots: its water tank and its carbon bunker (the medium size), its suspension (the off-road springs set the body 10 cm higher, the long ones 18)
     /// and its tyres (twins behind), both needed, a place for an AWD kit (without one only the rear wheels are driven), and its bed (its floor at y 0.9, z -9.4
-    /// to -26.4; art/nodder_kits.py): two benches for four who look ahead, a cargo basket, or a gun on a stand, its foot 1.7 m over the ground; and armour, scrap
+    /// to -26.4; art/vehicles/nodder/kits.py): two benches for four who look ahead, a cargo basket, or a gun on a stand, its foot 1.7 m over the ground; and armour, scrap
     /// or plates.
     /// </summary>
-    static SlotDefinition[] NodderSlots()
+    static SlotDefinition[] Slots()
     {
         return
         [
             // Before the headboard, each filled from beside the car: the water's mouth over the left girder, the coal on the boiler's side.
             Components.WaterBay("water", "Water tank", EngineTier.Medium) with
             {
-                Mount = new Vector3(2.95f, -2.1f, -8.35f), Point = OnTop("nodder", 3.75f, -6.95f), Box = Beside("nodder", 1, -3.4f),
+                Mount = new Vector3(2.95f, -2.1f, -8.35f), Point = Top.At(3.75f, -6.95f), Box = Top.Beside(1, -3.4f),
             },
             Components.CarbonBay("carbon", "Carbon bunker", EngineTier.Medium) with
             {
-                Mount = new Vector3(-3.6f, 1.5f, -6.9f), Point = OnTop("nodder", -3.8f, -6.9f), Box = Beside("nodder", -1, -5.75f),
+                Mount = new Vector3(-3.6f, 1.5f, -6.9f), Point = Top.At(-3.8f, -6.9f), Box = Top.Beside(-1, -5.75f),
             },
             // Each on axles of its own, which hang as much lower as it sets the body higher, their springs more bent and on longer shackles.
-            Sprung(new SlotDefinition("suspension") { Point = OnTop("nodder", -4.9f, 21.6f), Box = Beside("nodder", -1, 21.6f) },
-                [new(Components.StockSprings, 40), new(Components.OffRoadSprings, 55, 1), new(Components.LongSprings, 70, 1.8f, 1.2f)], NodderRest,
+            Sprung(new SlotDefinition("suspension") { Point = Top.At(-4.9f, 21.6f), Box = Top.Beside(-1, 21.6f) },
+                [new(Components.StockSprings, 40), new(Components.OffRoadSprings, 55, 1), new(Components.LongSprings, 70, 1.8f, 1.2f)], Rest,
                 kit => kit.Id == Components.StockSprings.Id ? [new("madbeep_nodder_axles.mesh")]
                     : kit.Id == Components.LongSprings.Id ? [new("madbeep_nodder_axles_long.mesh")]
                     : [new("madbeep_nodder_axles_lifted.mesh")]),
             new SlotDefinition("tyres")
             {
                 Name = "Wheels", Kind = Components.Tyres, Width = 6, Height = 6, Required = true, Stock = Components.AllTerrainTyres,
-                Mount = new Vector3(9.4f, -3, -15.1f), Point = OnTop("nodder", 9.4f, -15.1f), Box = Beside("nodder", 1, -15.1f), Draws = false, Empty = SlotDefinition.NoWheels,
+                Mount = new Vector3(9.4f, -3, -15.1f), Point = Top.At(9.4f, -15.1f), Box = Top.Beside(1, -15.1f), Draws = false, Empty = SlotDefinition.NoWheels,
                 Refuses = Not(Components.TrackUnits),
                 Fit = (d, tyres) => Shod(d, tyres, twin: w => !w.Steers),
             },
             new SlotDefinition("drive")
             {
-                Name = "AWD", Kind = Components.Drive, Width = 6, Height = 4, Mount = new Vector3(0, -3, 2), Point = OnTop("nodder", 0, 12), Box = Beside("nodder", 1, 12), Draws = false,
+                Name = "AWD", Kind = Components.Drive, Width = 6, Height = 4, Mount = new Vector3(0, -3, 2), Point = Top.At(0, 12), Box = Top.Beside(1, 12), Draws = false,
             },
             new SlotDefinition("bed")
             {
-                Name = "Bed", Kind = Components.Bay, Width = 10, Height = 8, Point = OnTop("nodder", 0, -17), Box = Beside("nodder", -1, -17),
+                Name = "Bed", Kind = Components.Bay, Width = 10, Height = 8, Point = Top.At(0, -17), Box = Top.Beside(-1, -17),
                 Adapt = Fitted(
                     (Components.NodderBenches, [new("madbeep_nodder_seats.mesh")],
                     [
@@ -114,7 +121,7 @@ public sealed partial class MadBeepMod
             },
             // The plates make a closed cabin of the riders' place, with an opening under a flap for each and a solid box of its own. What they hang before the tyres
             // has no room beside balloon tyres.
-            Armoured("nodder", OnTop("nodder", -5.95f, 12), Beside("nodder", -1, 12), 160, 400) with
+            Armoured("nodder", Top.At(-5.95f, 12), Top.Beside(-1, 12), 160, 400) with
             {
                 Fit = (d, kit) => kit.Id != Components.ArmourPlates.Id ? d : d with
                 {
@@ -129,18 +136,18 @@ public sealed partial class MadBeepMod
     /// <summary>
     /// Where the Keg's hubs rest under its stock axles.
     /// </summary>
-    const float NodderRest = -3;
+    const float Rest = -3;
 
     /// <summary>
     /// The Keg's wheels resting at (+-10, -3, 21.6) and, twins on one hub (drawn with the twin models), (+-9.4, -3, -15.1) outside its frame, under the drawn axles
     /// (its suspension's slot sets their mounts over that by their travel), radius 3.6: the rear ones driven (an AWD kit drives
     /// all), the front ones steering, the left ones mirrored. Their travel is the off-road springs' (the stock ones have 0.6 of it: 2).
     /// </summary>
-    static WheelDefinition[] NodderWheels()
+    static WheelDefinition[] Wheels()
     {
         const float across = 10, twins = 9.4f, front = 21.6f, rear = -15.1f, radius = 3.6f, travel = 2 / 0.6f;
         var wheel = new WheelDefinition(Vector3.Zero, radius) { Travel = travel, Width = 2.6f, Mesh = StockTyre, MeshSize = Vector2.One };
-        float y = NodderRest + (1 - wheel.Rest) * travel;
+        float y = Rest + (1 - wheel.Rest) * travel;
         return
         [
             wheel with { Mount = new Vector3(across, y, front), Steers = true },
@@ -156,29 +163,29 @@ public sealed partial class MadBeepMod
     /// off-road one that climbs, the same running gear without the plates' weight. The gun trucks: a double-barrel harpoon under plates; a heavy machine gun,
     /// spawned with a crate and four cans of its rounds; and a Gatling gun with as much of its own.
     /// </summary>
-    static VehicleTemplate[] NodderTemplates(VehicleDefinition nodder) =>
+    static VehicleTemplate[] Templates(VehicleDefinition nodder) =>
     [
-        Template(nodder, Upgraded, NodderUpgraded(nodder)),
+        Template(nodder, Upgraded, UpgradedFit(nodder)),
         Template(nodder, Max,
         [
             .. Tanks(nodder, true), ("suspension", Components.LongSprings), ("tyres", Components.OffRoadTyres), ("drive", Components.TransferCase),
             ("armour", Components.ArmourPlates),
         ]),
-        Template(nodder, "transport", [.. NodderUpgraded(nodder), ("bed", Components.NodderBenches)]),
-        Template(nodder, "cargo", [.. NodderUpgraded(nodder), .. Tanks(nodder, true), ("bed", Components.NodderRacks)]),
+        Template(nodder, "transport", [.. UpgradedFit(nodder), ("bed", Components.NodderBenches)]),
+        Template(nodder, "cargo", [.. UpgradedFit(nodder), .. Tanks(nodder, true), ("bed", Components.NodderRacks)]),
         Template(nodder, "attack",
         [
-            .. NodderUpgraded(nodder), ("tyres", Components.OffRoadTyres), ("armour", Components.ArmourPlates),
+            .. UpgradedFit(nodder), ("tyres", Components.OffRoadTyres), ("armour", Components.ArmourPlates),
             ("bed", Components.NodderGunTub), .. Armed("bed", Components.DoubleHarpoonTurret),
         ]) with { Cargo = Heavies(4) },
-        Template(nodder, "machinegun", [.. NodderUpgraded(nodder), ("bed", Components.NodderGunTub), .. Armed("bed", Components.MachineGun)])
-            with { Cargo = new Dictionary<string, int> { [Components.CrateId] = 1, [Components.CanId] = 4 } },
-        Template(nodder, "gatling", [.. NodderUpgraded(nodder), ("bed", Components.NodderGunTub), .. Armed("bed", Components.GatlingGun)])
-            with { Cargo = new Dictionary<string, int> { [Components.GatlingCrateId] = 1, [Components.GatlingCanId] = 4 } },
-        Template(nodder, "off-road", [.. NodderUpgraded(nodder), ("suspension", Components.LongSprings), ("tyres", Components.OffRoadTyres)]),
+        Template(nodder, "machinegun", [.. UpgradedFit(nodder), ("bed", Components.NodderGunTub), .. Armed("bed", Components.MachineGun)])
+            with { Cargo = new Dictionary<string, int> { [Ammunition.CrateId] = 1, [Ammunition.CanId] = 4 } },
+        Template(nodder, "gatling", [.. UpgradedFit(nodder), ("bed", Components.NodderGunTub), .. Armed("bed", Components.GatlingGun)])
+            with { Cargo = new Dictionary<string, int> { [Ammunition.GatlingCrateId] = 1, [Ammunition.GatlingCanId] = 4 } },
+        Template(nodder, "off-road", [.. UpgradedFit(nodder), ("suspension", Components.LongSprings), ("tyres", Components.OffRoadTyres)]),
     ];
 
-    static IEnumerable<(string, ComponentDefinition?)> NodderUpgraded(VehicleDefinition nodder) =>
+    static IEnumerable<(string, ComponentDefinition?)> UpgradedFit(VehicleDefinition nodder) =>
     [
         .. Tanks(nodder, false), ("suspension", Components.OffRoadSprings), ("tyres", Components.AllTerrainTyres), ("drive", Components.TransferCase),
         ("armour", Components.ScrapPlates),

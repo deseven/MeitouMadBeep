@@ -16,7 +16,7 @@ public class SteamEngineTests
     {
         var shaft = new Vector3(1, 4, -6);
         var turned = Quaternion.CreateFromAxisAngle(Vector3.UnitY, float.DegreesToRadians(degrees));
-        var parts = (degrees == 0 ? MadBeepMod.SteamEngine(shaft, size) : MadBeepMod.SteamEngine(shaft, size, turned)).ToArray();
+        var parts = (degrees == 0 ? SteamEngineModel.SteamEngine(shaft, size) : SteamEngineModel.SteamEngine(shaft, size, turned)).ToArray();
         VehiclePart[] Of(string name) => [.. parts.Where(p => p.Mesh == $"madbeep_steam_{name}.mesh")];
         var crank = Of("crank").Single();
         float slip = 0.12f * size;
@@ -48,7 +48,7 @@ public class SteamEngineTests
     }
 
     /// <summary>
-    /// The far end of a valve's rod, where its spindle begins (art/steamkit.py).
+    /// The far end of a valve's rod, where its spindle begins (art/parts/steam/steamkit.py).
     /// </summary>
     static readonly Vector3 Spindle = new(0, 1.1f, MathF.Sqrt(4.7f * 4.7f - 1.1f * 1.1f));
 

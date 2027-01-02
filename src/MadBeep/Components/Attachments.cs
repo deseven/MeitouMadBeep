@@ -1,6 +1,5 @@
 using System.Numerics;
 using VehicleFramework.Vehicles;
-using VehicleFramework;
 
 namespace MadBeep;
 
@@ -92,7 +91,7 @@ static partial class Components
         };
 
     /// <summary>
-    /// The litres the Mule's fuel tank carries: what the vessel holds as modelled (art/mule_bodies.py: 1.76 by 1.16 m oval, 3.68 m
+    /// The litres the Mule's fuel tank carries: what the vessel holds as modelled (art/vehicles/mule/bodies.py: 1.76 by 1.16 m oval, 3.68 m
     /// long, 5,865 l outside), less its shell and some 4% left free for the fuel to expand.
     /// </summary>
     const float TankerLitres = 5600;
@@ -247,73 +246,9 @@ static partial class Components
         BeamCargoNet = Kit(Hold, "beam-cargo", "Beam cargo net", 8, 8, 600, 1600, Chest, storage: new InventoryDefinition(20, 20));
 
     /// <summary>
-    /// The litres the Loris' fuel tank carries: about what its vessel holds as modelled (art/loris_fittings.py), less some 4% left free.
+    /// The litres the Loris' fuel tank carries: about what its vessel holds as modelled (art/vehicles/loris/fittings.py), less some 4% left free.
     /// </summary>
     const float LorisTankerLitres = 4500;
-
-    /// <summary>
-    /// What hangs on a walker's shoulder or back, 10 by 10 cells: a cargo box, or on a shoulder a weapon arm (<see cref="Mwp1Arm"/>).
-    /// </summary>
-    public static readonly ComponentDefinition
-        Mwp1CargoPod = Kit(Pod, "cargo", "MWP1 cargo box", 10, 10, 300, 1500, "madbeep_mwp1_cargo.mesh", storage: new InventoryDefinition(20, 20) { Count = 2 });
-
-    static readonly string[] ArmGunNames = ["Inner gun", "Outer gun"];
-
-    const string ArmRefusesText = "A turret needs a mount of its own: only a gun fits on the arm.";
-
-    /// <summary>
-    /// The MWP1 arm's shoulder (its hinge's middle, the hinge along the body) from its slot's mount, its upper arm's length from there to
-    /// the elbow as the stock legs hold it, and how far under the elbow the pod's trunnions stand (units): before the arm, which is made of
-    /// them.
-    /// </summary>
-    internal static readonly Vector3 Mwp1ArmShoulder = new(4.5f, 8, 3);
-    internal const float Mwp1ArmLength = 15, Mwp1ArmTrunnion = 9;
-
-    /// <summary>
-    /// The MWP1's weapon arm (art/build_mwp1.py's ARM_* has these numbers), as it hangs on the left shoulder (the slot mirrors it on the
-    /// right and holds it out as far as the legs fitted ask, <see cref="Mwp1ArmHeld"/>). A bulky armoured shoulder on the torso's upper flank
-    /// with a hinge along the body, a thick upper arm from it down to the elbow that does not move as it aims (held out as the legs ask),
-    /// and at the elbow a plain turret (the framework's carriage; the owner's decision: no arm kinematics in the framework): the forearm
-    /// turns under the elbow on its ring and tilts in a yoke's
-    /// trunnions under it, a level gun pod 0.97 m wide, 1.1 m tall and 2.6 m long out beside them, carried near its back, with its two
-    /// guns side by side in its front, their barrels out through it, and their magazine along its outer side: its own two slots, each taking
-    /// a gun (not one of the game's turrets, which stand only on a mount of their own). The pilot aims it (the driver's station) and its
-    /// guns take their rounds from the vehicle's ammo store, to which the arm brings four crates' room (8 by 8, the most of any part); with
-    /// no gun in it, it does nothing. It points from 75 degrees down to 60 up, 85 out to its own side and 28 across the front (the two arms'
-    /// arcs overlap ahead), never behind it, as far as the legs let it. Its limits keep it clear of the torso, its armour, the other pods
-    /// and the legs standing and stepping, and the pod of its own upper arm and elbow (Mwp1ArmTests). It turns and tilts at 1.2 rad/s: brisk, but
-    /// seen to swing from one target to the next (at 2 it looked instant). Weighed as
-    /// 1.2 t: the pod's welded plate round its guns and ammunition, the armoured upper arm and the shoulder.
-    /// </summary>
-    public static readonly ComponentDefinition Mwp1Arm = Kit(Pod, "arm", "MWP1 weapon arm", 10, 10, 1200, 6000, "madbeep_mwp1_arm.mesh") with
-    {
-        AmmoStore = new AmmoStoreDefinition(8, 8),
-        Slots =
-        [
-            .. ArmGunNames.Select((name, i) => new SlotDefinition(MountId(i))
-            {
-                Name = name, Kind = Turret, Width = TurretWidth, Height = TurretHeight,
-                Refuses = gun => gun.Weapon is { Building: not null } ? ArmRefusesText : null,
-            }),
-        ],
-        Weapons =
-        [
-            new WeaponStationDefinition("arm", Vector3.Zero, 0)
-            {
-                Operator = WeaponOperator.Driver,
-                Carriage = new CarriageDefinition
-                {
-                    Pivot = Mwp1ArmShoulder - new Vector3(0, Mwp1ArmLength, 0), Elbow = new Vector3(0, -Mwp1ArmTrunnion, 0),
-                    Left = 28 * MathF.PI / 180, Right = 85 * MathF.PI / 180, Down = 75 * MathF.PI / 180, Up = 60 * MathF.PI / 180, TurnRate = 1.2f,
-                    Turning = [new VehiclePart("madbeep_mwp1_yoke_left.mesh")],
-                    Tilting = [new VehiclePart("madbeep_mwp1_forearm_left.mesh")],
-                },
-                // The guns side by side in the pod's front half, their trunnions 1.3 m ahead of the pod's: the receivers inside, the
-                // barrels out through its front.
-                Places = [new WeaponPlace(new Vector3(7.3f, 0, 13)) { Slot = MountId(0) }, new WeaponPlace(new Vector3(12, 0, 13)) { Slot = MountId(1) }],
-            },
-        ],
-    };
 
     static ComponentDefinition[] Attachments =>
     [

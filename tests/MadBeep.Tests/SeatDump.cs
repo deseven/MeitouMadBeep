@@ -5,7 +5,7 @@ namespace MadBeep.Tests;
 
 /// <summary>
 /// Writes every vehicle's seat layouts (stock and with each component that changes them: the seats and the parts drawn) for
-/// art/seatcheck.py, to the file <c>MADBEEP_SEATS</c> names; does nothing without it.
+/// art/checks/seatcheck.py, to the file <c>MADBEEP_SEATS</c> names; does nothing without it.
 /// </summary>
 public class SeatDump
 {
@@ -15,7 +15,7 @@ public class SeatDump
         string? path = Environment.GetEnvironmentVariable("MADBEEP_SEATS");
         if (string.IsNullOrEmpty(path))
             return;
-        var (vehicles, components) = MadBeepMod.Catalogue.Value;
+        var (vehicles, components) = (Catalogue.Vehicles, Catalogue.Parts);
         var layouts = new List<object>();
         var seen = new HashSet<string>();
         foreach (var v in vehicles)

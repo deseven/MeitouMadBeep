@@ -3,23 +3,31 @@ using VehicleFramework.Vehicles;
 
 namespace MadBeep;
 
-public sealed partial class MadBeepMod
+static class Firefly
 {
+    public static VehicleEntry Entry => new(FireflyId, "Firefly", Top, Chassis, Templates)
+    {
+        Own = new("Firefly: components", Components.DoorGun, Components.LashedCargo),
+    };
+
+    // Small, and the boxes over the outer edge of its rings: five a side, they would hide its rotors.
+    static readonly TopView Top = new(105, 112, 400, -41);
+
     /// <summary>
     /// The Firefly: a transport that hangs between two ringed rotors, 10.6 m long and 10 m wide: a riveted barrel of large plates between equal
-    /// hoops, a beam across its back and level at each end of the beam a ring 3.9 m across (their middles <see cref="FireflyRing"/>, their
+    /// hoops, a beam across its back and level at each end of the beam a ring 3.9 m across (their middles <see cref="Ring"/>, their
     /// undersides 2 m over the ground, so one walks under them), an electric motor upright in a ribbed case over each rotor and the batteries
-    /// under a hood on the beam's middle and in a box along either side (art/build_firefly.py makes its meshes). Its physics box is the barrel's
+    /// under a hood on the beam's middle and in a box along either side (art/vehicles/firefly/build.py makes its meshes). Its physics box is the barrel's
     /// (24 by 18 by 60, its floor's top at y -8); the bow, the tail with its two fins, the hood and the rings are boxes of their own. The pilot
     /// sits alone in the bow behind a gallery of ribs, two riders side by side behind the front doorways, two behind the rear ones, all held in
     /// by the barrel; one climbs in through a doorway ahead of each leg, over the step there. It stands on four feet: legs without wheels. A 5 by
     /// 5 inventory without stacking and a lamp in the collar at its bow. A 1470 kg airframe of 1100 health that needs both motors and its rotors
-    /// (<see cref="FireflySlots"/>: as it comes 2910 kg, 800 kW, 136 km/h, 27 km on a charge, taking off with 4280 kg at most: its five seats
+    /// (<see cref="Slots"/>: as it comes 2910 kg, 800 kW, 136 km/h, 27 km on a charge, taking off with 4280 kg at most: its five seats
     /// filled and 870 kg more. With the cargo net and both door guns, or under heavy plating, it only just lifts its crew; the net, the guns and
-    /// armor plates together need the strongest motors). What it lifts is worked out for one rotor of <see cref="FireflyRotor"/> at
-    /// <see cref="FireflyHub"/>, whatever is drawn.
+    /// armor plates together need the strongest motors). What it lifts is worked out for one rotor of <see cref="Rotor"/> at
+    /// <see cref="Hub"/>, whatever is drawn.
     /// </summary>
-    static VehicleDefinition Firefly(string id, string name) => new(id)
+    static VehicleDefinition Chassis(string id, string name) => new(id)
     {
         Name = name,
         Medium = VehicleMedium.Air,
@@ -37,7 +45,7 @@ public sealed partial class MadBeepMod
         // The drag of a blunt cabin with open doorways: it leans about 7 degrees at its stock top speed.
         Drag = 0.3f,
         Parts = [new VehiclePart("madbeep_firefly_body.mesh")],
-        Wheels = FireflySkids(),
+        Wheels = Skids(),
         Boxes =
         [
             // The bow, the hood on its back, the tail and the fins at the ends of its bar.
@@ -46,7 +54,7 @@ public sealed partial class MadBeepMod
             new BodyBox(new Vector3(0, 4, -39), new Vector3(11, 11, 18)),
             new BodyBox(new Vector3(14, 14, -47), new Vector3(4, 27, 11)),
             new BodyBox(new Vector3(-14, 14, -47), new Vector3(4, 27, 11)),
-            .. FireflyRingBoxes(1), .. FireflyRingBoxes(-1),
+            .. RingBoxes(1), .. RingBoxes(-1),
             // The feet's pads, solid from 0.6 over their undersides (their legs carry it till then): a hard landing strikes them, not
             // the barrel over them with the feet through the ground.
             new BodyBox(new Vector3(13.5f, -13.4f, 14), new Vector3(5, 2, 5)), new BodyBox(new Vector3(-13.5f, -13.4f, 14), new Vector3(5, 2, 5)),
@@ -63,12 +71,12 @@ public sealed partial class MadBeepMod
             new SeatDefinition(new Vector3(3.4f, -8, -27)) { Clip = Poses.Sit, Name = "Bench left", Side = 1 },
         ],
         Inventory = new InventoryDefinition(5, 5) { Stacks = false },
-        // The lamp in the bow's collar, looking ahead and down (art/build_firefly.py).
+        // The lamp in the bow's collar, looking ahead and down (art/vehicles/firefly/build.py).
         Lights = [new VehicleLight(new Vector3(0, -3.9f, 52), new Vector3(0, -0.35f, 1)) { Radius = 500, Draw = 2 * LampDraw }],
         Flight = new FlightDefinition
         {
-            RotorRadius = FireflyRotor,
-            Hub = FireflyHub,
+            RotorRadius = Rotor,
+            Hub = Hub,
             // Heavier than the Fly and a real airframe: slower to turn and to run its rotor up, and steady in the air (the Fly's 0).
             TurnRate = 0.9f,
             SpoolSeconds = 5,
@@ -78,40 +86,40 @@ public sealed partial class MadBeepMod
             TouchRate = 12,
             // On feet 60 cm tall: it stands in 40 cm of water, its floor dry.
             Wade = 4,
-            // Both rotors are the rotor slot's component (FireflySlots): without one the rings are empty.
+            // Both rotors are the rotor slot's component (Slots): without one the rings are empty.
             // Five broad blades in a deep ring: a throb rather than a beat, heard far.
-            Sound = new RotorSoundDefinition { Blades = 5, Rpm = FireflyRpm, VolumeDb = 3, Reach = 3500 },
+            Sound = new RotorSoundDefinition { Blades = 5, Rpm = Rpm, VolumeDb = 3, Reach = 3500 },
         },
         // Stiff feet and a real frame under it: sturdier than the Fly, a hard landing still counts for most.
         Crashes = new CrashDefinition { VerticalShare = 0.8f, BreakSpeed = 8, RiderFullG = 18, RiderBlunt = 100 },
         Horn = null,
-        // Out of the batteries' hood (art/build_firefly.py).
+        // Out of the batteries' hood (art/vehicles/firefly/build.py).
         WreckFire = new Vector3(0, 20, -4),
         WreckFireSize = 16,
-        Slots = FireflySlots(),
+        Slots = Slots(),
     };
 
-    internal static readonly Vector3 FireflyHub = new(0, 20, -4);
+    internal static readonly Vector3 Hub = new(0, 20, -4);
 
-    internal const float FireflyRotor = 67;
+    internal const float Rotor = 67;
 
     /// <summary>
     /// Its rotors' turns a minute.
     /// </summary>
-    const float FireflyRpm = 324;
+    const float Rpm = 324;
 
     /// <summary>
     /// The middle of the rotor in the Firefly's ring on <paramref name="side"/> (1 the left, +x): its hub, in the plane its blades turn in.
     /// </summary>
-    internal static Vector3 FireflyRing(int side) => new(side * 30.5f, 10.4f, -4);
+    internal static Vector3 Ring(int side) => new(side * 30.5f, 10.4f, -4);
 
     /// <summary>
     /// A Firefly's ring as four solid boxes round its opening (19.7 from its axis outside, 14.8 inside, y 4.6 to 16.6).
     /// </summary>
-    static BodyBox[] FireflyRingBoxes(int side)
+    static BodyBox[] RingBoxes(int side)
     {
         const float middle = 17.2f, thick = 5, length = 21, y = 10.6f, height = 12;
-        var at = FireflyRing(side) with { Y = y };
+        var at = Ring(side) with { Y = y };
         return
         [
             new BodyBox(at + new Vector3(0, 0, middle), new Vector3(length, height, thick)),
@@ -125,13 +133,13 @@ public sealed partial class MadBeepMod
     /// The disc of the rotor in the ring on <paramref name="side"/> as a solid box (the square inside its circle, a hand thick): what its
     /// blades strike.
     /// </summary>
-    static BodyBox FireflyDisc(int side) => new(FireflyRing(side), new Vector3(18, 1.2f, 18)) { Carries = false };
+    static BodyBox Disc(int side) => new(Ring(side), new Vector3(18, 1.2f, 18)) { Carries = false };
 
     /// <summary>
     /// The Firefly's feet: four short, stiff legs without wheels (+-13.5, z 14 and -22), their pads' undersides 15 under its origin (the
     /// feet themselves are in the body's mesh).
     /// </summary>
-    static WheelDefinition[] FireflySkids()
+    static WheelDefinition[] Skids()
     {
         static WheelDefinition Leg(float x, float z) => new(new Vector3(x, -13.5f, z), 0.6f) { Travel = 1.5f, Frequency = 3, Damping = 0.7f };
 
@@ -139,7 +147,7 @@ public sealed partial class MadBeepMod
     }
 
     /// <summary>
-    /// The Firefly's slots (art/build_firefly.py): a motor for each rotor, out of sight in the case over it, and the rotors, all needed, the
+    /// The Firefly's slots (art/vehicles/firefly/build.py): a motor for each rotor, out of sight in the case over it, and the rotors, all needed, the
     /// pair drawn turning against each other in the rings with their discs as solid boxes (the last of the boxes): more power lifts more and
     /// climbs faster, and since both rotors have to pull alike, of two unequal motors the stronger gives no more than the weaker; the batteries,
     /// a heavy one under the hood and a medium one in each box, out of sight too; armour of every tier; in each front doorway a pylon for a
@@ -147,11 +155,11 @@ public sealed partial class MadBeepMod
     /// not held in, except by the guard that armor plates or heavy plating put round them; and the cargo bay: crates in the closed bay under
     /// the hood and a netted load on the roof ahead of the hood and behind it, in balance about the rotors. All heavy for what lifts them.
     /// </summary>
-    static SlotDefinition[] FireflySlots()
+    static SlotDefinition[] Slots()
     {
         static SlotDefinition Pylon(string id, string name, int side, string mesh, string gunner) => new(id)
         {
-            Name = name, Kind = Components.Pylon, Width = 6, Height = 8, Point = OnTop("firefly", side * 14, 24.2f), Box = Beside("firefly", side, 25),
+            Name = name, Kind = Components.Pylon, Width = 6, Height = 8, Point = Top.At(side * 14, 24.2f), Box = Top.Beside(side, 25),
             Adapt = Fitted((Components.DoorGun, [new(mesh)],
             [
                 Manning(new SeatDefinition(new Vector3(side * 7.2f, -7.4f, 20)) { Clip = Poses.Drive, Name = gunner, Side = side, Yaw = side * MathF.PI / 2, Secured = false },
@@ -163,14 +171,14 @@ public sealed partial class MadBeepMod
         static SlotDefinition Motor(SlotDefinition bay, int side) => bay with
         {
             Required = true, Stock = Components.StockMotor(EngineTier.Heavy), Draws = false,
-            Mount = FireflyRing(side) with { Y = 12.3f }, Point = OnTop("firefly", side * 30.5f, -4), Box = Beside("firefly", side, -9),
+            Mount = Ring(side) with { Y = 12.3f }, Point = Top.At(side * 30.5f, -4), Box = Top.Beside(side, -9),
             AdaptBeside = (motor, installed) =>
             {
                 var both = installed.Values.Where(c => c.Kind == Components.MotorKind).ToArray();
                 return motor with
                 {
                     Watts = both.Min(c => c.Watts),
-                    Sound = MotorSound(EngineTier.Heavy, both.Length, RotorMotorTurns, FireflyRpm * RotorMotorTurns, reach: 2500, louder: 3),
+                    Sound = MotorSound(EngineTier.Heavy, both.Length, RotorMotorTurns, Rpm * RotorMotorTurns, reach: 2500, louder: 3),
                 };
             },
         };
@@ -182,23 +190,23 @@ public sealed partial class MadBeepMod
             new SlotDefinition("rotor")
             {
                 Name = "Rotor", Kind = Components.Rotor, Width = 12, Height = 2, Required = true, Stock = Components.BroadScrapBlades,
-                Mount = FireflyHub, Point = OnTop("firefly", 23, 3.5f), Box = Beside("firefly", 1, 8), Draws = false,
+                Mount = Hub, Point = Top.At(23, 3.5f), Box = Top.Beside(1, 8), Draws = false,
                 Fit = (d, blades) => d.Flight is not { } flight ? d : d with
                 {
-                    Boxes = [.. d.Boxes, FireflyDisc(1), FireflyDisc(-1)],
+                    Boxes = [.. d.Boxes, Disc(1), Disc(-1)],
                     Flight = flight with
                     {
                         Rotors =
                         [
-                            new RotorDefinition(RotorOf("firefly", blades), FireflyRing(1), Vector3.UnitY) { Rpm = FireflyRpm, Blades = 5 },
-                            new RotorDefinition(RotorOf("firefly", blades, "_right"), FireflyRing(-1), -Vector3.UnitY) { Rpm = FireflyRpm, Blades = 5 },
+                            new RotorDefinition(RotorOf("firefly", blades), Ring(1), Vector3.UnitY) { Rpm = Rpm, Blades = 5 },
+                            new RotorDefinition(RotorOf("firefly", blades, "_right"), Ring(-1), -Vector3.UnitY) { Rpm = Rpm, Blades = 5 },
                         ],
                     },
                 },
             },
-            Armoured("firefly", OnTop("firefly", 0, 41.5f), Beside("firefly", 1, 42), 150, 350, 850) with
+            Armoured("firefly", Top.At(0, 41.5f), Top.Beside(1, 42), 150, 350, 850) with
             {
-                AdaptBeside = (kit, installed) => kit with { Parts = [.. kit.Parts ?? [], .. FireflyDoorway(kit, installed, "left"), .. FireflyDoorway(kit, installed, "right")] },
+                AdaptBeside = (kit, installed) => kit with { Parts = [.. kit.Parts ?? [], .. Doorway(kit, installed, "left"), .. Doorway(kit, installed, "right")] },
                 Fit = (d, kit) => kit.Id == Components.ScrapPlates.Id
                     ? d
                     : d with { Seats = [.. d.Seats.Select(s => s.Name is "Left gunner" or "Right gunner" ? s with { Secured = true } : s)] },
@@ -207,23 +215,23 @@ public sealed partial class MadBeepMod
             Components.BatteryBay("battery", "Middle battery", EngineTier.Heavy) with
             {
                 Stock = Components.HeavyBattery, Draws = false,
-                Mount = new Vector3(0, 10, -4), Point = OnTop("firefly", 0, -3.5f), Box = Beside("firefly", -1, 8),
+                Mount = new Vector3(0, 10, -4), Point = Top.At(0, -3.5f), Box = Top.Beside(-1, 8),
             },
             Components.BatteryBay("battery2", "Right battery", EngineTier.Medium) with
             {
                 Stock = Components.MediumBattery, Draws = false,
-                Mount = new Vector3(-12.25f, -10, -4), Point = OnTop("firefly", -11.8f, -8.5f), Box = Beside("firefly", -1, -26),
+                Mount = new Vector3(-12.25f, -10, -4), Point = Top.At(-11.8f, -8.5f), Box = Top.Beside(-1, -26),
             },
             Components.BatteryBay("battery3", "Left battery", EngineTier.Medium) with
             {
                 Stock = Components.MediumBattery, Draws = false,
-                Mount = new Vector3(12.25f, -10, -4), Point = OnTop("firefly", 11.8f, -8.5f), Box = Beside("firefly", 1, -26),
+                Mount = new Vector3(12.25f, -10, -4), Point = Top.At(11.8f, -8.5f), Box = Top.Beside(1, -26),
             },
             Pylon("left", "Left side", 1, "madbeep_firefly_turret_left.mesh", "Left gunner"),
             Pylon("right", "Right side", -1, "madbeep_firefly_turret_right.mesh", "Right gunner"),
             new SlotDefinition("bay")
             {
-                Name = "Cargo bay", Kind = Components.Hold, Width = 8, Height = 8, Point = OnTop("firefly", 0, -28), Box = Beside("firefly", -1, -43),
+                Name = "Cargo bay", Kind = Components.Hold, Width = 8, Height = 8, Point = Top.At(0, -28), Box = Top.Beside(-1, -43),
                 Adapt = Fitted((Components.LashedCargo, [new("madbeep_firefly_cargo.mesh"), new("madbeep_firefly_cargo_aft.mesh")], null)),
             },
         ];
@@ -233,7 +241,7 @@ public sealed partial class MadBeepMod
     /// What a set of armour has in the front doorway on <paramref name="side"/> (a pylon slot's id): its own door, or where a gunner sits there a
     /// guard round them, which scrap plates have none of.
     /// </summary>
-    static VehiclePart[] FireflyDoorway(ComponentDefinition kit, IReadOnlyDictionary<string, ComponentDefinition> installed, string side)
+    static VehiclePart[] Doorway(ComponentDefinition kit, IReadOnlyDictionary<string, ComponentDefinition> installed, string side)
     {
         string stage = kit.Id == Components.ScrapPlates.Id ? "scrap" : kit.Id == Components.ArmourPlates.Id ? "plates" : "heavy";
         return !installed.ContainsKey(side) ? [new($"madbeep_firefly_armour_{stage}_{side}.mesh")]
@@ -246,7 +254,7 @@ public sealed partial class MadBeepMod
     /// mkII in each door for their range, under armor plates, with the long blades for the lift. The last two keep the stock batteries: dense ones
     /// weigh as much more as two people with their gear.
     /// </summary>
-    static VehicleTemplate[] FireflyTemplates(VehicleDefinition firefly)
+    static VehicleTemplate[] Templates(VehicleDefinition firefly)
     {
         (string, ComponentDefinition?)[] motors = [.. Motors(firefly, Components.HeavyMotor3)], lifter = [.. motors, ("rotor", Components.BroadLongBlades)];
         return

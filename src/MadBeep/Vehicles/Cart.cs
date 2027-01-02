@@ -3,15 +3,19 @@ using VehicleFramework.Vehicles;
 
 namespace MadBeep;
 
-public sealed partial class MadBeepMod
+static class Cart
 {
+    public static VehicleEntry Entry => new(CartId, "Cart", Top, Chassis, null);
+
+    static readonly TopView Top = new(13, 29, 480);
+
     /// <summary>
-    /// The Cart: a hand cart 0.9 m wide and 1.6 m long, pushed by its bar (art/build_cart.py makes the meshes and has these numbers). It
+    /// The Cart: a hand cart 0.9 m wide and 1.6 m long, pushed by its bar (art/vehicles/cart/build.py makes the meshes and has these numbers). It
     /// drives as any ground vehicle does, on its pusher's strength: two big wheels under its back (driven: where the push goes), two
     /// casters under its nose that steer it, a turning circle of about 1.8 m. Its only seat is a walking one (the framework's): the pusher
     /// walks 36 cm behind the bar. Big narrow wheels roll easier over sand than a car's. A 20 by 20 inventory, stacking.
     /// </summary>
-    static VehicleDefinition Cart(string id, string name)
+    static VehicleDefinition Chassis(string id, string name)
     {
         const float ground = -5, radius = 3.5f, wheelX = 5.3f, axleZ = -2, caster = 1.4f, casterX = 2.6f, casterZ = 6.5f;
         // The wheels' centres stand this far under their mounts at rest (the travel past its rest share).

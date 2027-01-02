@@ -1,6 +1,4 @@
 using System.Numerics;
-using Meitou.Data.Fcs;
-using Meitou.Modding;
 using VehicleFramework.Vehicles;
 
 namespace MadBeep;
@@ -37,55 +35,7 @@ static partial class Components
         MultiHarpoonTurret = Gun("harpoon-multi", "Multi-barrel harpoon turret", "2874-gamedata.base", 10, 150, 9000, "turret02.mesh", TurretWeapon.HeavyBolts);
 
     /// <summary>
-    /// Those bolts as the game's data has them: footprint (cells across and down) and shots (charges) of a quiver of regulars and a bundle of heavies.
-    /// </summary>
-    internal static readonly (string Id, int Width, int Height, int Shots)[] GameBolts =
-    [
-        (TurretWeapon.RegularBolts, 4, 1, 30),
-        (TurretWeapon.HeavyBolts, 3, 2, 20),
-    ];
-
-    /// <summary>
-    /// The heavy machine gun's rounds, items of the mod's own (<see cref="AddAmmoRecords"/>), a round used a shot: a can of 100 and a crate of
-    /// 1000 (the crate keeps the id the single box of 1000 had, so an older save's boxes are crates).
-    /// </summary>
-    public const string CanId = "madbeep-ammo-hmg-can", CrateId = "madbeep-ammo-hmg";
-    public const int CanRounds = 100, CrateRounds = 1000;
-    const string CanName = "Ammo can [12.7mm]";
-    const string CanText = "Belted rounds for heavy machine guns. Keep them in the vehicle's ammo store or on the gunner.";
-    const string CrateName = "Ammo crate [12.7mm]";
-    const string CrateText = "Rounds for heavy machine guns, ten cans' worth. Too heavy to carry far: load it into the ammo store.";
-
-    /// <summary>
-    /// The Gatling gun's rounds (7.62 mm, linked): a can of 500 and a crate of 3000.
-    /// </summary>
-    public const string GatlingCanId = "madbeep-ammo-762-can", GatlingCrateId = "madbeep-ammo-762";
-    public const int GatlingCanRounds = 500, GatlingCrateRounds = 3000;
-    const string GatlingCanName = "Ammo can [7.62mm]";
-    const string GatlingCanText = "Belted rounds for Gatling guns, 25 seconds of fire. Keep them in the ammo store or on the gunner.";
-    const string GatlingCrateName = "Ammo crate [7.62mm]";
-    const string GatlingCrateText = "Rounds for Gatling guns, six cans' worth. Too heavy to carry far: load it into the ammo store.";
-
-    /// <summary>
-    /// The ammunition's items: id, name, description, rounds, footprint (cells across and down), weight (kg), price (cats) and mesh. Priced
-    /// by weight at the 12.7 mm round's rate, about 33 cats a kilogram of it: a 12.7 mm cartridge weighs about 0.12 kg linked (4 cats), a
-    /// 7.62 mm one about 0.028 kg with its link (1 cat), a rocket 8 kg (270 cats, <see cref="RocketCrateId"/>). A can of 100 12.7 mm rounds
-    /// with its can is 15 kg, a crate of 1000 (ten cans' worth in a wooden case) 130 kg; a can of 500 7.62 mm rounds 16 kg (an M2A1-sized
-    /// can), a crate of 3000 96 kg; a crate of ten rockets 95 kg. Crates are too heavy for a character to carry far: they are loaded into a
-    /// vehicle. Each fits the smallest ammo store (4 by 4), but the rockets' crate, as long as a rocket, which only the launcher's store and
-    /// the stores stacked with it are wide enough for (8 by 4). Dearer a shot than bolts: Bolts [Regulars] are 30 for 500.
-    /// </summary>
-    internal static readonly (string Id, string Name, string Text, int Rounds, int Width, int Height, float Kg, int Value, string Mesh)[] AmmoItems =
-    [
-        (CanId, CanName, CanText, CanRounds, 2, 2, 15, 400, "madbeep_ammo_hmg_can.mesh"),
-        (CrateId, CrateName, CrateText, CrateRounds, 4, 4, 130, 4000, "madbeep_ammo_hmg_crate.mesh"),
-        (GatlingCanId, GatlingCanName, GatlingCanText, GatlingCanRounds, 2, 2, 16, 500, "madbeep_ammo_762_can.mesh"),
-        (GatlingCrateId, GatlingCrateName, GatlingCrateText, GatlingCrateRounds, 4, 4, 96, 3000, "madbeep_ammo_762_crate.mesh"),
-        (RocketCrateId, RocketCrateName, RocketCrateText, CrateRockets, 8, 4, 95, CrateRockets * 270, "madbeep_ammo_rockets.mesh"),
-    ];
-
-    /// <summary>
-    /// The heavy machine gun (art/build_guns.py makes its meshes: the gun, its origin at its trunnions, +z along the barrel, the muzzle
+    /// The heavy machine gun (art/parts/guns/build_guns.py makes its meshes: the gun, its origin at its trunnions, +z along the barrel, the muzzle
     /// 12.9 ahead). Two shots a second as long as it bears and the vehicle's ammo store has rounds (a can before a crate; a started one
     /// before either), never reloading: steady fire against the harpoons' volleys. A 12.7 mm round hits harder than any of the game's turrets'
     /// harpoons (a harpoon mkII's 67 to 112 pierce, the multi-barrel's 37 to 62): 100 to 135 pierce, so it still wounds through the best plate
@@ -102,7 +52,7 @@ static partial class Components
         Weapon = GunWeapon.Of(new GunDefinition
         {
             Range = 1200, ShotSpeed = 2000, Interval = 0.5f, DamageMin = 100, DamageMax = 135, Spread = 0.35f, Deviation = 6,
-            Mesh = "madbeep_mg_round.mesh", TracerLength = BulletTracer, Ammo = [CanId, CrateId],
+            Mesh = "madbeep_mg_round.mesh", TracerLength = BulletTracer, Ammo = [Ammunition.CanId, Ammunition.CrateId],
         }) with
         {
             Parts = [new VehiclePart("madbeep_mg.mesh")],
@@ -116,7 +66,7 @@ static partial class Components
     };
 
     /// <summary>
-    /// The Gatling gun (art/build_guns.py makes its meshes: the body, its origin at its trunnions, +z along the barrels, and the six barrels
+    /// The Gatling gun (art/parts/guns/build_guns.py makes its meshes: the body, its origin at its trunnions, +z along the barrels, and the six barrels
     /// apart, turning about the body's axis; the muzzles 11.8 ahead): a rifle-calibre rotary gun of the M134's kind, 20 shots a second
     /// (1200 a minute, the slow end of such guns: every shot is a real bolt and a round, and the MWP1 carries one on each arm) once its
     /// electric drive has spun the barrels up, 1.2 s from rest, running down over 3 s. A 7.62 mm round does 40 to 60 pierce: it wounds the
@@ -133,7 +83,7 @@ static partial class Components
         Weapon = GunWeapon.Of(new GunDefinition
         {
             Range = 800, ShotSpeed = 2000, Interval = 0.05f, DamageMin = 40, DamageMax = 60, Spread = 2.5f, Deviation = 4, SpinUp = 1.2f, SpinDown = 3,
-            Mesh = "madbeep_gatling_round.mesh", TracerLength = BulletTracer, Ammo = [GatlingCanId, GatlingCrateId],
+            Mesh = "madbeep_gatling_round.mesh", TracerLength = BulletTracer, Ammo = [Ammunition.GatlingCanId, Ammunition.GatlingCrateId],
         }) with
         {
             Draw = 3,
@@ -161,7 +111,7 @@ static partial class Components
     };
 
     /// <summary>
-    /// What stands between a mount and its gun (art/build_guns.py). The post sets the pintle higher on a mount whose gunner sits close under it:
+    /// What stands between a mount and its gun (art/parts/guns/build_guns.py). The post sets the pintle higher on a mount whose gunner sits close under it:
     /// its height; how high over the seat's point a gun's trunnions clear the head of the tallest gunner, and within how far of the seat its
     /// barrel would sweep that head. The game's crossbows and harpoon guns stand high enough by themselves (12 and more over their foot), but
     /// the harpoon guns' column ends 1.8 over it, held by four feet set wider than most mounts are: the neck carries it.
@@ -239,48 +189,4 @@ static partial class Components
         Name = name, Kind = Turret, Width = TurretWidth, Height = TurretHeight, Weight = kg, Value = value, Mesh = mesh,
         Weapon = TurretWeapon.Of(building, draw) with { Ammo = [bolts] },
     };
-
-    /// <summary>
-    /// The guns' rounds and the launcher's rockets as ITEM records (<see cref="AmmoItems"/>): used up a round a shot as a quiver of bolts is (the records' charges)
-    /// and gone with the last; they do not stack. Each one's icon is the picture the mod ships (art/build_guns.py), its name and description
-    /// shown through the mod's catalogues (<see cref="AmmoTexts"/>).
-    /// </summary>
-    public static void AddAmmoRecords(ModDataContext data)
-    {
-        foreach (var ammo in AmmoItems)
-        {
-            var record = data.Add(ammo.Id, FcsRecordType.Item, ammo.Name);
-            record.Floats["weight kg"] = ammo.Kg;
-            record.Ints["inventory footprint width"] = ammo.Width;
-            record.Ints["inventory footprint height"] = ammo.Height;
-            record.Ints["value"] = ammo.Value;
-            record.Ints["stackable"] = 1;
-            record.Floats["charges"] = ammo.Rounds;
-            record.Strings["description"] = ammo.Text;
-            record.Filenames["mesh"] = ammo.Mesh;
-            record.Filenames["ground mesh"] = ammo.Mesh;
-            bool shipped = File.Exists(Path.Combine(data.Folder, VehicleComponents.IconsFolder, ammo.Id + VehicleComponents.IconExtension));
-            record.Bools["auto icon image"] = !shipped;
-            if (shipped) record.Filenames["icon"] = ammo.Id + VehicleComponents.IconExtension;
-        }
-    }
-
-    /// <summary>
-    /// The ammunition in the debug menu's item picker, in a group of its own.
-    /// </summary>
-    public static void AddAmmoPicker(ModContext c)
-    {
-        foreach (var ammo in AmmoItems) c.AddItemPickerCategory(ammo.Id, PickerCategory, c.Tr(AmmoGroupName));
-    }
-
-    /// <summary>
-    /// The ammunition's names and descriptions in the player's language: the engine doesn't translate a record a mod adds.
-    /// </summary>
-    public static string? AmmoTexts(string record, string field, Func<string, string> tr)
-    {
-        foreach (var ammo in AmmoItems)
-            if (ammo.Id == record) return field == "name" ? tr(ammo.Name) : field == "description" ? tr(ammo.Text) : null;
-
-        return null;
-    }
 }

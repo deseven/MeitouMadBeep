@@ -8,8 +8,8 @@ namespace MadBeep.Tests;
 /// it (<see cref="Components.Mwp1ArmHeld"/>): its gun pod with the guns' barrels and its yoke stay clear of the torso with its armour and
 /// its stacks, of a pod on the back as tall as a launcher, of the other pods and the other arm, of every set of legs standing and stepping,
 /// and of its own shoulder, upper arm and elbow, on both shoulders; its upper arm and elbow, which do not move, clear the legs too. Each set
-/// holds the arm out no further and lets it point down no less than that takes. The parts are boxes standing for art/build_mwp1.py's
-/// meshes (ARM_*, MadBeepMod.Mwp1ArmShoulderBox, Mwp1UpperArmHalf, Mwp1ArmElbowHousing, Mwp1ArmYoke and Mwp1ArmPod), the torso and the
+/// holds the arm out no further and lets it point down no less than that takes. The parts are boxes standing for art/vehicles/mwp1/build.py's
+/// meshes (ARM_*, Mwp1Pods.ArmShoulderBox, UpperArmHalf, ArmElbowHousing, ArmYoke and ArmPod), the torso and the
 /// legs' frames boxes over its shapes, each leg capsules from its hip through its knee to its ankle as the framework stands it, a ball for
 /// its foot.
 /// </summary>
@@ -25,7 +25,7 @@ public class Mwp1ArmTests
     /// </summary>
     const float StepDegrees = 2.5f, Spacing = 1.2f, RaiseStep = 5, DownStep = 2.5f, Far = 6;
 
-    static readonly VehicleDefinition s_mwp1 = MadBeepMod.Catalogue.Value.Vehicles.Single(v => v.Id == MadBeepMod.Mwp1Id);
+    static readonly VehicleDefinition s_mwp1 = Fleet.Vehicle(MadBeepMod.Mwp1Id);
 
     /// <summary>
     /// Each gun's barrel out of the pod's front (the gun's jacket, barrel and muzzle brake round its place's axis, to the muzzle), from its place.
@@ -33,7 +33,7 @@ public class Mwp1ArmTests
     static readonly (Vector3 Low, Vector3 High) Barrel = (new(-0.55f, -0.55f, 7), new(0.55f, 0.55f, 12.9f));
 
     /// <summary>
-    /// The torso, its armour, nose and stacks as boxes (art/mwp1_torso.py and mwp1_armour.py, the heaviest tier, the cut front corners in
+    /// The torso, its armour, nose and stacks as boxes (art/vehicles/mwp1/torso.py and art/vehicles/mwp1/armour.py, the heaviest tier, the cut front corners in
     /// steps), and a pod on the back as tall as a launcher over the roof's rear (2 m wide, 1.5 m deep and tall).
     /// </summary>
     static readonly (Vector3 Low, Vector3 High)[] Body =
@@ -56,7 +56,7 @@ public class Mwp1ArmTests
 
     const float ThighRadius = 4.8f, ShinRadius = 5.5f, FootRadius = 6.5f, KneeCap = 4;
 
-    static IEnumerable<ComponentDefinition> LegSetsFitted() => MadBeepMod.Catalogue.Value.Components.Where(c => c.Kind == Components.Legs);
+    static IEnumerable<ComponentDefinition> LegSetsFitted() => Fleet.Parts.Where(c => c.Kind == Components.Legs);
 
     public static TheoryData<string> LegSets() => [.. LegSetsFitted().Select(c => c.Id)];
 
@@ -79,7 +79,7 @@ public class Mwp1ArmTests
             Assert.True(worst >= Clearance, $"{station.Id} on {legs}: {worst:0.00} units clear at {pose}");
             float side = MathF.Sign(station.Definition.Position.X);
             Assert.Equal(held.Down * MathF.PI / 180, station.Carriage!.Down, 4);
-            Assert.Equal(MadBeepMod.Mwp1ArmElbow(held) with { X = side * MadBeepMod.Mwp1ArmElbow(held).X }, station.Carriage.Pivot);
+            Assert.Equal(Mwp1Pods.ArmElbow(held) with { X = side * Mwp1Pods.ArmElbow(held).X }, station.Carriage.Pivot);
         }
     }
 
@@ -105,20 +105,20 @@ public class Mwp1ArmTests
     /// </summary>
     static (VehicleDefinition, List<(Vector3, Vector3, float)>) Fitted(string legs)
     {
-        var d = s_mwp1.WithInstalled(s_mwp1.Template("assault")!).With("legs", MadBeepMod.Catalogue.Value.Components.Single(c => c.Id == legs));
+        var d = s_mwp1.Fitted("assault").With("legs", Fleet.Parts.Single(c => c.Id == legs));
         Assert.Null(d.Problem());
         return (d, Limbs(d.Walker!, moving: true));
     }
 
     /// <summary>
-    /// <paramref name="station"/> (a left or right arm's) held as <paramref name="held"/> has it (as MadBeepMod.Mwp1Armed makes it).
+    /// <paramref name="station"/> (a left or right arm's) held as <paramref name="held"/> has it (as Mwp1Pods.HeldArm makes it).
     /// </summary>
     static WeaponStation Held(WeaponStation station, ArmHold held)
     {
         const float degrees = MathF.PI / 180;
         var carriage = station.Carriage!;
         float side = MathF.Sign(carriage.Pivot.X);
-        var elbow = MadBeepMod.Mwp1ArmElbow(held);
+        var elbow = Mwp1Pods.ArmElbow(held);
         var made = carriage with
         {
             Pivot = elbow with { X = side * elbow.X }, Down = held.Down * degrees,
@@ -138,12 +138,12 @@ public class Mwp1ArmTests
         var shoulder = Components.Mwp1ArmShoulder with { X = side * Components.Mwp1ArmShoulder.X };
         var line = carriage.Pivot - shoulder;
         float raise = MathF.Atan2(MathF.Abs(line.X), -line.Y);
-        var half = MadBeepMod.Mwp1UpperArmHalf;
-        var upper = Points((new(-half.X, -(line.Length() - MadBeepMod.Mwp1ArmElbowHousing.X), -half.Y), new(half.X, 0, half.Y)), 1);
+        var half = Mwp1Pods.UpperArmHalf;
+        var upper = Points((new(-half.X, -(line.Length() - Mwp1Pods.ArmElbowHousing.X), -half.Y), new(half.X, 0, half.Y)), 1);
         var frame = Matrix4x4.CreateRotationZ(side * raise) * Matrix4x4.CreateTranslation(shoulder);
-        var housing = MadBeepMod.Mwp1ArmElbowHousing;
+        var housing = Mwp1Pods.ArmElbowHousing;
         var elbow = Points((new(-housing.X, housing.Y, -housing.X), new(housing.X, housing.Z, housing.X)), 1).Select(p => p + carriage.Pivot).ToArray();
-        return (Points(MadBeepMod.Mwp1ArmShoulderBox, side), [.. upper.Select(p => Vector3.Transform(p, frame))], frame, elbow);
+        return (Points(Mwp1Pods.ArmShoulderBox, side), [.. upper.Select(p => Vector3.Transform(p, frame))], frame, elbow);
     }
 
     /// <summary>
@@ -151,10 +151,10 @@ public class Mwp1ArmTests
     /// </summary>
     static (Vector3[] Pod, Vector3[] Yoke) Moving(WeaponStation station, float side)
     {
-        var pod = Points(MadBeepMod.Mwp1ArmPod, side).ToList();
+        var pod = Points(Mwp1Pods.ArmPod, side).ToList();
         foreach (var place in station.Definition.Places)
             pod.AddRange(Points((place.Position + Barrel.Low, place.Position + Barrel.High), 1));
-        return ([.. pod], Points(MadBeepMod.Mwp1ArmYoke, side));
+        return ([.. pod], Points(Mwp1Pods.ArmYoke, side));
     }
 
     /// <summary>
@@ -198,7 +198,7 @@ public class Mwp1ArmTests
     static float Own(Vector3[] points, Matrix4x4 frame, List<(Vector3 Low, Vector3 High)> boxes, (Vector3[] Shoulder, Vector3[] Upper, Matrix4x4 UpperFrame, Vector3[] Elbow) still,
         Vector3? elbow = null)
     {
-        var housing = MadBeepMod.Mwp1ArmElbowHousing;
+        var housing = Mwp1Pods.ArmElbowHousing;
         Matrix4x4.Invert(still.UpperFrame, out var back);
         var upper = (still.Upper.Select(p => Vector3.Transform(p, back)).Aggregate(Vector3.Min), still.Upper.Select(p => Vector3.Transform(p, back)).Aggregate(Vector3.Max));
         float least = Far;

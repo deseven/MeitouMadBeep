@@ -113,8 +113,8 @@ static partial class Components
     /// Armour in three tiers, each a share more of the vehicle's health and a crash harder before it breaks the vehicle: a scrap
     /// plates kit (5 by 5 cells) most vehicles take, an armor plates kit (6 by 6) all but the light ones take, and heavy plating
     /// (8 by 8) for the vehicles built for it; a bigger slot takes the smaller kits too. The weight given is the item's: what it
-    /// weighs covering a vehicle and what it looks like there are that vehicle's (its armour slot's, <see cref="MadBeepMod"/>'s
-    /// <c>Armoured</c>); its own mesh is the kit as an item, the same for every vehicle.
+    /// weighs covering a vehicle and what it looks like there are that vehicle's (its armour slot's, <see cref="Bays.Armoured"/>);
+    /// its own mesh is the kit as an item, the same for every vehicle.
     /// </summary>
     public static readonly ComponentDefinition
         ScrapPlates = Plates("scrap", "Scrap plates kit", 5, 80, 0.2f, 2000, 0),
@@ -181,8 +181,7 @@ static partial class Components
         };
 
     /// <summary>
-    /// A lifting rotor of <paramref name="radius"/>, its own mesh the one it is drawn turning with; the chassis' resistance times
-    /// <paramref name="resistance"/>.
+    /// A lifting rotor of <paramref name="radius"/>, its own mesh the one it is drawn turning with.
     /// </summary>
     static ComponentDefinition Blades(string id, string name, int width, float radius, float kg, int value, string mesh) =>
         new($"madbeep-rotor-{id}")

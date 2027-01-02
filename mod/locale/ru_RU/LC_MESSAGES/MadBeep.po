@@ -645,6 +645,12 @@ msgstr "Гребец"
 msgid "Passenger"
 msgstr "Пассажир"
 
+msgid "Left passenger"
+msgstr "Пассажир слева"
+
+msgid "Right passenger"
+msgstr "Пассажир справа"
+
 msgid "Pelican"
 msgstr "Пеликан"
 

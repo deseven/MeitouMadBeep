@@ -645,6 +645,12 @@ msgstr "漕ぎ手"
 msgid "Passenger"
 msgstr "乗客"
 
+msgid "Left passenger"
+msgstr "乗客 左"
+
+msgid "Right passenger"
+msgstr "乗客 右"
+
 msgid "Pelican"
 msgstr "ペリカン"
 

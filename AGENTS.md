@@ -6,22 +6,22 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) first (balance, style, art). What a defi
 ## Layout
 | Path | What |
 |---|---|
-| `src/MadBeep/MadBeepMod.cs` | The entry point, the `Catalogue` of vehicles and components, and what vehicles share (helpers for slots, seats, lights, anchors) |
-| `src/MadBeep/Components/` | The shared catalogue of parts, one file a group; `Components.cs` has their kinds, picker groups and descriptions |
-| `src/MadBeep/Vehicles/<Vehicle>.cs` | One vehicle each: its chassis, slots and templates |
-| `src/MadBeep/Weapons/` | Weapons with behaviour of their own, on the framework's weapon API |
-| `src/MadBeep/Templates.cs`, `Poses.cs` | The ready fits every vehicle has (`upgraded`, `max`); the riders' poses |
-| `src/MadBeep/Drives.cs` | What the vehicles on steam and on batteries share: their engine and its sound, the chimney, the motors on the axles, and the shops that sell carbon |
-| `src/MadBeep/SteamEngine.cs`, `art/steamkit.py` | The steam engine drawn on the vehicles with a boiler: how it moves, its model |
+| `src/MadBeep/MadBeepMod.cs`, `Catalogue.cs` | The entry point with the vehicles' ids; the list of vehicles and components |
+| `src/MadBeep/Vehicles/<Vehicle>.cs` | One vehicle each: its `Entry` (name, picture's size, own parts), chassis, slots and templates |
+| `src/MadBeep/Shared/` | What several vehicles have alike, a file a subject: bodywork, bays, running gear, hull gear, steam and battery drives, the common templates (`upgraded`, `max`) |
+| `src/MadBeep/Components/` | The shared catalogue of parts, one file a group; `Components.cs` has their kinds and picker groups, `Descriptions.cs` their descriptions |
+| `src/MadBeep/Weapons/` | Weapons with behaviour of their own, on the framework's weapon API, and all ammunition |
+| `src/MadBeep/Poses.cs`, `CarbonTrade.cs` | The riders' poses; the shops that sell carbon |
+| `src/MadBeep/Shared/SteamEngine.cs`, `art/parts/steam/steamkit.py` | The steam engine drawn on the vehicles with a boiler: how it moves, its model |
 | `mod/` | Installed as is. The art is generated, don't edit it by hand (but the `.pu` particle scripts are written by hand) |
 | `mod/locale/`, `tools/texts.py` | Translations, and the script that lists every translatable text in the sources |
-| `tests/MadBeep.Tests` | The catalogue, templates, weapons, clearances of the MWP1's arm, the launcher's behaviour |
-| `art/build_<vehicle>.py` | A vehicle's model, one Blender script each; what gets too long for it is in `art/<vehicle>_*.py` |
-| `art/build_<parts>.py`, `art/*kit.py` | Parts as loose items with their icons (engines, motors, batteries, tyres, guns, ...), and the models scripts share |
-| `art/blendkit.py`, `formkit.py`, `boatkit.py`, `make_assets.py`, `icons.py` | Common helpers (`formkit`: thick, bent and torn plates), the mesh writer, what each icon shows |
-| `art/bargekit.py`, `dieselkit.py`, `lacedkit.py`, `nestkit.py`, `relickit.py`, `rigkit.py` | The standard parts of one kind of builders each, for the vehicles that are theirs; its docstring says how they build |
-| `art/build_poses.py`, `build_animal_poses.py`, `posekit.py`, `ogre_*.py` | The riders' poses, people's and animals' (plain Python, no Blender) |
-| `art/seatcheck.py`, `art/zcheck.py` | Checks: how riders sit, z-fighting |
+| `tests/MadBeep.Tests` | What every vehicle and part must hold in any fit, the files and texts they name, templates, the MWP1's clearances, the launcher's behaviour |
+| `art/vehicles/<vehicle>/` | A vehicle's model: `build.py`, the Blender script that writes it, and what it is made of beside it, a file a subject (`form.py` or `plan.py`: the measures) |
+| `art/parts/<group>/` | Parts as loose items with their icons (engines, tyres, tanks, guns, ...), a `build_<parts>.py` each, and the models (`*kit.py`) the vehicles' scripts draw too |
+| `art/kits/` | The standard parts of one kind of builders each, for the vehicles that are theirs; its docstring says how they build. `mouldkit`, `platekit` and `castkit` are what these kits are made with |
+| `art/common/` | Helpers of all scripts: `blendkit`, `formkit` (thick, bent and torn plates), `boatkit`, `ogre_*` (the game's file formats), `icons` (what each icon shows) |
+| `art/poses/` | The riders' poses, people's and animals' (plain Python, no Blender) |
+| `art/checks/` | `seatcheck.py`: how riders sit; `zcheck.py`: z-fighting |
 | `workshop.py`, `workshop/` | The Steam Workshop page. `create`, `upload` and `page` publish: the owner runs them |
 
 `build.sh`, `Directory.Build.props`, `global.json`, `.gitignore` and `workshop.py` are identical copies in the Meitou mods: a change goes to all of them.
@@ -32,7 +32,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) first (balance, style, art). What a defi
 - **A component says what it is, a slot says what it is on this vehicle.** The component has its size, weight and effect on any vehicle (`Apply`). The slot has its look, seats and weight there (`Adapt`), changes to this chassis (`Fit`) and what it refuses (`Refuses`, through `Only` or `Not`).
 - **Order matters**: slots apply in the order they are listed (tyres after the suspension), and a component's `Apply` runs before its slot's `Fit`.
 - **Kind and footprint decide what fits.** A bigger bay takes smaller tiers too, except gearboxes, motors and engine upgrades, which fit their own tier only.
-- **A new component is added once** and then fitted to every vehicle that has its slot. A shared part never names a vehicle; a part for one vehicle carries that vehicle's name and is listed in `VehicleGroups` and `Owners` in `Components.cs`.
+- **A new component is added once** and then fitted to every vehicle that has its slot. A shared part never names a vehicle; a part for one vehicle carries that vehicle's name and is listed in its `Entry`.
 - **`Mass` is the chassis without components.** The stock total is the tuned figure, so when a stock part gets heavier, take the difference out of the chassis.
 - **The vehicle's window**: a slot's `Point` is over the thing itself, its `Box` is placed with `Beside`. The boxes have to fit with the longest translated names (a test checks it).
 - **Missing looks are fine**: where a combination has no mesh of its own, the vehicle draws the nearest one or nothing.
@@ -41,7 +41,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) first (balance, style, art). What a defi
 Don't "fix" these. Decisions about a single vehicle or part are in its comment, marked the same way.
 
 - **Parts are unified**: one catalogue of armour, suspensions, wheels, AWD and propellers in tiers or sizes, not a set per vehicle.
-- **Top speeds are outcomes, never set.** `Drag` and `Resistance` describe the vehicle and are not fitted to a wished speed. The table in `CatalogueTests` records the result: update it when a change moves a speed on purpose, don't tune towards it.
+- **Top speeds are outcomes, never set.** `Drag` and `Resistance` describe the vehicle and are not fitted to a wished speed. The table in `VehicleTests` records the result: update it when a change moves a speed on purpose, don't tune towards it.
 - **Most stock vehicles run at their gearbox's top speed**, so a stronger engine is faster only with an overdrive box.
 - **A weak fit doesn't move at all**: an engine and gearbox that can't climb 15 degrees on dirt stay put (`LeastGroundClimb`). The Geep's stock engine on track units is such a fit.
 - **A light vehicle with an aircraft engine outruns everything.**
@@ -74,15 +74,15 @@ Saves keep the ids of vehicles, components and slots, and a weapon's memory by i
 - Vehicle names are only transliterated, and only for other scripts. Engine names stay untranslated (an empty `msgstr`).
 
 ## Art
-- **Seats** use the shared poses. Place a seat by its point, with the backrest just behind the pose's back (`Poses.cs`). After moving a seat or changing a pose run `art/seatcheck.py` for both sexes. The steering wheel follows the driver's seat, so build the mesh again.
-- **A new component** needs a mesh that stands on its own, with its origin at its slot's mount, and an entry in `art/icons.py`. Armour is made with `armourkit`, or in the manner of the vehicle's builders where they have one.
+- **Seats** use the shared poses. Place a seat by its point, with the backrest just behind the pose's back (`Poses.cs`). After moving a seat or changing a pose run `art/checks/seatcheck.py` for both sexes. The steering wheel follows the driver's seat, so build the mesh again.
+- **A new component** needs a mesh that stands on its own, with its origin at its slot's mount, and an entry in `art/common/icons.py`. Armour is made with `armourkit`, or in the manner of the vehicle's builders where they have one.
 - **Own textures** are shared between the models: `blendkit.own_texture_name` names them, so there is no copy per vehicle.
-- **Look at the result**: render a `--preview`, and run `art/zcheck.py`.
+- **Look at the result**: render a `--preview`, and run `art/checks/zcheck.py`.
 
 ## Building and testing
 - `./build.sh build` compiles this mod and the framework (found among the sibling folders) against the engine's built Release assemblies. `./build.sh test` also runs the tests. Plain `./build.sh` installs both mods into the game.
-- A model: `KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python art/build_<vehicle>.py -- art/textures mod [--preview <png>] [--picture <png>] [--icons mod/icons]`. Blender exits with 0 even when the script fails: look for `Traceback` in its output.
-- The poses: `KENSHI_PATH=<Kenshi> python3 art/build_poses.py mod`, the animals' with `art/build_animal_poses.py`.
+- A model: `KENSHI_PATH=<Kenshi> Blender -b --factory-startup --python art/vehicles/<vehicle>/build.py -- art/textures mod [--preview <png>] [--picture <png>] [--icons mod/icons]`. Blender exits with 0 even when the script fails: look for `Traceback` in its output.
+- The poses: `KENSHI_PATH=<Kenshi> python3 art/poses/build_poses.py mod`, the animals' with `art/poses/build_animal_poses.py`.
 - In the game's console `vehicle-spawn <name>` puts a vehicle at the camera's target and `vehicles` lists them with their state.
 
 ## Rules

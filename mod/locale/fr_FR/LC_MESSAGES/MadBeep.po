@@ -645,6 +645,12 @@ msgstr "Pagayeur"
 msgid "Passenger"
 msgstr "Passager"
 
+msgid "Left passenger"
+msgstr "Passager gauche"
+
+msgid "Right passenger"
+msgstr "Passager droite"
+
 msgid "Pelican"
 msgstr ""
 

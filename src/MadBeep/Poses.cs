@@ -8,7 +8,7 @@ namespace MadBeep;
 
 /// <summary>
 /// The riders' poses, shared by the vehicles' seats (<c>SeatDefinition.Clip</c>): still clips in the mod's own skeleton files, one a sex
-/// (art/build_poses.py), linked to every person's body. The seated ones rest on a cushion 4.5 over the seat's point, the back 0.42 behind
+/// (art/poses/build_poses.py), linked to every person's body. The seated ones rest on a cushion 4.5 over the seat's point, the back 0.42 behind
 /// it: a seat's point stands that far before its backrest. An animal whose body sits well on a seat has a riding clip
 /// (<see cref="AnimalBodies"/>, <c>SeatDefinition.AnimalClip</c>) for all of them.
 /// </summary>
@@ -36,7 +36,7 @@ static class Poses
     public const string SitLowTucked = "madbeep sit low tucked";
 
     /// <summary>
-    /// As <see cref="Sit"/>, the hands on a steering wheel at the place art/build_poses.py gives (<c>WHEEL</c>).
+    /// As <see cref="Sit"/>, the hands on a steering wheel at the place art/poses/build_poses.py gives (<c>WHEEL</c>).
     /// </summary>
     public const string Drive = "madbeep drive";
 
@@ -58,12 +58,12 @@ static class Poses
     const string FileId = "madbeep-poses", Stock = "sitting chair";
 
     /// <summary>
-    /// The animals' riding clip, its record and its name in their skeleton files (art/build_animal_poses.py's <c>RIDE</c>).
+    /// The animals' riding clip, its record and its name in their skeleton files (art/poses/build_animal_poses.py's <c>RIDE</c>).
     /// </summary>
     const string RideId = "madbeep-pose-ride", Ride = "madbeep ride";
 
     /// <summary>
-    /// The bodies (the races' meshes) that have a riding clip, each in a file of its own (art/build_animal_poses.py's <c>BODIES</c>): only those
+    /// The bodies (the races' meshes) that have a riding clip, each in a file of its own (art/poses/build_animal_poses.py's <c>BODIES</c>): only those
     /// that look right on a seat at any age. A grown bull, garru, gorillo or raptor hides the seat however it sits, so they stand as they do.
     /// </summary>
     static readonly string[] AnimalBodies = ["dog", "goat"];

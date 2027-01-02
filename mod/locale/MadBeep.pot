@@ -644,6 +644,12 @@ msgstr ""
 msgid "Passenger"
 msgstr ""
 
+msgid "Left passenger"
+msgstr ""
+
+msgid "Right passenger"
+msgstr ""
+
 msgid "Pelican"
 msgstr ""
 

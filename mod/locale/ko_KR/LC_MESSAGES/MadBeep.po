@@ -645,6 +645,12 @@ msgstr "노 젓는 사람"
 msgid "Passenger"
 msgstr "승객"
 
+msgid "Left passenger"
+msgstr "승객 왼쪽"
+
+msgid "Right passenger"
+msgstr "승객 오른쪽"
+
 msgid "Pelican"
 msgstr "펠리컨"
 

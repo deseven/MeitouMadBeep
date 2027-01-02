@@ -3,14 +3,18 @@ using VehicleFramework.Vehicles;
 
 namespace MadBeep;
 
-public sealed partial class MadBeepMod
+static class Kayak
 {
+    public static VehicleEntry Entry => new(KayakId, "Kayak", Top, Chassis, null);
+
+    static readonly TopView Top = new(8, 43, 480);
+
     /// <summary>
     /// The kayak: 0.7 by 0.4 by 4 m, floating 15 cm deep, paddled by its rider's strength, who sits on its floor in the cockpit: the seat's
-    /// point is ahead of the cockpit's middle, as the clip's body sits behind it (art/build_kayak.py). No anchor on purpose (the owner's
+    /// point is ahead of the cockpit's middle, as the clip's body sits behind it (art/vehicles/kayak/build.py). No anchor on purpose (the owner's
     /// decision: absurd on a paddled boat).
     /// </summary>
-    static VehicleDefinition Kayak(string id, string name) => new(id)
+    static VehicleDefinition Chassis(string id, string name) => new(id)
     {
         Name = name,
         Medium = VehicleMedium.Water,

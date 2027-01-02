@@ -3,17 +3,24 @@ using VehicleFramework.Vehicles;
 
 namespace MadBeep;
 
-public sealed partial class MadBeepMod
+static class Brick
 {
+    public static VehicleEntry Entry => new(BrickId, "Brick", Top, Chassis, Templates)
+    {
+        Own = new("Brick: components", Components.BrickBed, Components.BrickBox, Components.BrickGuns),
+    };
+
+    static readonly TopView Top = new(28, 90, 480);
+
     /// <summary>
     /// The Brick: a hauler made of a town's old gate, 7.8 m long (its physics box 24 by 10 by 78, the cab and the lid boxes of their own over it),
     /// heavier and sturdier than the Mule and slower; four wheels of 0.55 m radius 4.4 m apart, the rear ones driven (or all four), the front
     /// ones steering. A portcullis in its own posts for a front, the engine in the open behind it under a curved lid, a closed cab of timbers
     /// between the gate's four posts (three riders on a bench, held in, who look out through slits) with a 5 by 5 inventory, and behind it a bare
-    /// frame that takes a body (art/build_brick.py makes its meshes). It runs over the characters it hits (past the impacts' heavy mass). It needs
-    /// an engine, springs and tyres (<see cref="BrickSlots"/>).
+    /// frame that takes a body (art/vehicles/brick/build.py makes its meshes). It runs over the characters it hits (past the impacts' heavy mass). It needs
+    /// an engine, springs and tyres (<see cref="Slots"/>).
     /// </summary>
-    static VehicleDefinition Brick(string id, string name) => new(id)
+    static VehicleDefinition Chassis(string id, string name) => new(id)
     {
         Name = name,
         Size = new Vector3(24, 10, 78),
@@ -30,7 +37,7 @@ public sealed partial class MadBeepMod
         Resistance = 0.5f,
         Impacts = Impacts,
         Parts = [new VehiclePart("madbeep_brick_body.mesh")],
-        Wheels = BrickWheels(),
+        Wheels = Wheels(),
         // At the stock springs' differentials (the lifted axles' hang lower).
         Drivetrain = Drivetrain with { Height = -3, Radius = 0.45f },
         // The cab and the lid over the main box.
@@ -44,27 +51,27 @@ public sealed partial class MadBeepMod
             new SeatDefinition(new Vector3(6, 4, 8)) { Clip = Poses.Sit, Name = "Passenger", Side = 1 },
         ],
         Inventory = new InventoryDefinition(5, 5) { Stacks = false },
-        // On either side of the portcullis, on its posts (art/build_brick.py).
+        // On either side of the portcullis, on its posts (art/vehicles/brick/build.py).
         Lights = HeadLights(10.9f, 6.5f, 39.8f),
         // A truck's air horn: two low, brassy notes a major third apart, heard far.
         Horn = new HornDefinition { Pitch = 180, Interval = 1.26f, Harmonics = 14, VolumeDb = 4, Reach = 2500 },
-        // The pipe out to the left between the tank and the rear wheel (art/build_brick.py).
+        // The pipe out to the left between the tank and the rear wheel (art/vehicles/brick/build.py).
         Exhausts = [new ExhaustPipe(new Vector3(12.3f, -2.05f, -10), new Vector3(1, -0.25f, -0.3f))],
         // The engine under its lid.
         WreckFire = new Vector3(0, 10, 27),
         WreckFireSize = 18,
-        Slots = BrickSlots(),
+        Slots = Slots(),
     };
 
     /// <summary>
     /// The Brick's slots: its engine (the medium bay, open on both sides under the lid: any engine it takes stands there as it is), its suspension
     /// (the off-road one on its lifted axles, the body 15 cm higher) and its tyres (twins behind), all three needed, a place for an AWD kit
-    /// (without one only the rear wheels are driven), the frame behind the cab, and three stages of armor (art/brick_armour.py). The frame takes a
-    /// body (art/brick_bodies.py; its floor at y 5.5 from z 0.6 to -38.8): a covered bed (four stacking grids of 20 by 20), a passenger box
+    /// (without one only the rear wheels are driven), the frame behind the cab, and three stages of armor (art/vehicles/brick/armour.py). The frame takes a
+    /// body (art/vehicles/brick/bodies.py; its floor at y 5.5 from z 0.6 to -38.8): a covered bed (four stacking grids of 20 by 20), a passenger box
     /// (four rows of two on either side of an aisle, facing ahead, held in) or a gun platform (three turrets down its middle on tiers stepping
     /// up toward the back, each gunner on a stool ahead of theirs, behind its walls and so held in).
     /// </summary>
-    static SlotDefinition[] BrickSlots()
+    static SlotDefinition[] Slots()
     {
         float[] rows = [-6.1f, -14.1f, -22.1f, -30.1f];
         // The tiers' floors and the middles of their stools; a turret's foot stands 3.5 behind its gunner's feet and 8.3 over them, clear of the walls.
@@ -76,32 +83,32 @@ public sealed partial class MadBeepMod
             Components.EngineBay("engine", "Engine", EngineTier.Medium) with
             {
                 Required = true, Stock = Components.V6Diesel,
-                // On its two bearers between the girders, the lid a hand over the tallest one's intake (art/build_brick.py).
-                Mount = new Vector3(0, 2.6f, 26.4f), Point = OnTop("brick", 0, 27), Box = Beside("brick", 1, 29.9f),
+                // On its two bearers between the girders, the lid a hand over the tallest one's intake (art/vehicles/brick/build.py).
+                Mount = new Vector3(0, 2.6f, 26.4f), Point = Top.At(0, 27), Box = Top.Beside(1, 29.9f),
                 Fit = (d, _) => Voiced(d, 2, 2000),
             },
-            Components.GearboxBay(EngineTier.Medium, Components.StockGearbox(EngineTier.Medium)) with { Point = OnTop("brick", 0, 20), Box = Beside("brick", 1, 18.7f) },
+            Components.GearboxBay(EngineTier.Medium, Components.StockGearbox(EngineTier.Medium)) with { Point = Top.At(0, 20), Box = Top.Beside(1, 18.7f) },
             // Saddle tanks on the frame's sides behind the cab.
-            .. Tanked(EngineTier.Medium, ("Right tank", new Vector3(-8.5f, -0.5f, -4.3f), OnTop("brick", -8.5f, -4.3f), Beside("brick", -1, -4.3f)),
-                ("Left tank", new Vector3(8.8f, -0.7f, -4.8f), OnTop("brick", 8.8f, -4.8f), Beside("brick", 1, -4.8f))),
-            Sprung(new SlotDefinition("suspension") { Point = OnTop("brick", -6.8f, 26), Box = Beside("brick", -1, 26) },
-                [new(Components.StockSprings, 200), new(Components.OffRoadSprings, 280, 1.5f, 1.3f)], BrickRest,
+            .. Tanked(EngineTier.Medium, ("Right tank", new Vector3(-8.5f, -0.5f, -4.3f), Top.At(-8.5f, -4.3f), Top.Beside(-1, -4.3f)),
+                ("Left tank", new Vector3(8.8f, -0.7f, -4.8f), Top.At(8.8f, -4.8f), Top.Beside(1, -4.8f))),
+            Sprung(new SlotDefinition("suspension") { Point = Top.At(-6.8f, 26), Box = Top.Beside(-1, 26) },
+                [new(Components.StockSprings, 200), new(Components.OffRoadSprings, 280, 1.5f, 1.3f)], Rest,
                 kit => [new(kit.Id == Components.StockSprings.Id ? "madbeep_brick_axles.mesh" : "madbeep_brick_axles_lifted.mesh")]),
             new SlotDefinition("tyres")
             {
                 Name = "Wheels", Kind = Components.Tyres, Width = 8, Height = 8, Required = true, Stock = Components.MediumAllTerrainTyres,
-                Mount = new Vector3(9, -3, -18), Point = OnTop("brick", 9, -18), Box = Beside("brick", 1, -18), Draws = false, Empty = SlotDefinition.NoWheels,
+                Mount = new Vector3(9, -3, -18), Point = Top.At(9, -18), Box = Top.Beside(1, -18), Draws = false, Empty = SlotDefinition.NoWheels,
                 Fit = (d, tyres) => Shod(d, tyres, twin: w => !w.Steers),
             },
             new SlotDefinition("drive")
             {
-                Name = "AWD", Kind = Components.Drive, Width = 6, Height = 4, Mount = new Vector3(0, -3, 4), Point = OnTop("brick", 0, 9), Box = Beside("brick", 1, 7.4f), Draws = false,
+                Name = "AWD", Kind = Components.Drive, Width = 6, Height = 4, Mount = new Vector3(0, -3, 4), Point = Top.At(0, 9), Box = Top.Beside(1, 7.4f), Draws = false,
                 // A truck's heavier transfer case and shafts.
                 Adapt = kit => kit with { Weight = 90 },
             },
             new SlotDefinition("body")
             {
-                Name = "Bed", Kind = Components.Body, Width = 12, Height = 20, Point = OnTop("brick", 0, -19), Box = Beside("brick", -1, -19),
+                Name = "Bed", Kind = Components.Body, Width = 12, Height = 20, Point = Top.At(0, -19), Box = Top.Beside(-1, -19),
                 // The winch, the spare wheel and the ramps the bare frame carries where a body would stand (only a look).
                 Empty = d => d with { Parts = [.. d.Parts, new VehiclePart("madbeep_brick_deck.mesh")] },
                 Adapt = Fitted(
@@ -121,25 +128,25 @@ public sealed partial class MadBeepMod
                             Manning(new SeatDefinition(new Vector3(0, g.Floor, g.Z - 1.5f)) { Name = gunnerNames[i] }, new Vector3(0, g.Floor + 8.3f, g.Z - 5), 0)),
                     ])),
             },
-            Armoured("brick", OnTop("brick", 0, 14), Beside("brick", -1, 14), 300, 700, 1600),
+            Armoured("brick", Top.At(0, 14), Top.Beside(-1, 14), 300, 700, 1600),
         ];
     }
 
     /// <summary>
     /// Where the Brick's hubs rest under its stock axles.
     /// </summary>
-    const float BrickRest = -3;
+    const float Rest = -3;
 
     /// <summary>
     /// The Brick's wheels resting at (+-10, -3, 26) and, twins on one hub 0.64 m wide (drawn with the twin models), (+-9, -3, -18) under the drawn
     /// axles (its suspension's slot sets their mounts over that by their travel), radius 5.5: the rear ones driven (an AWD kit drives all), the
     /// front ones steering, the left ones mirrored. Their travel is the off-road springs' (the stock ones have 0.6 of it: 2.5).
     /// </summary>
-    static WheelDefinition[] BrickWheels()
+    static WheelDefinition[] Wheels()
     {
         const float x = 10, rearX = 9, front = 26, rear = -18, radius = 5.5f, travel = 2.5f / 0.6f;
         var wheel = new WheelDefinition(Vector3.Zero, radius) { Travel = travel, Width = 3.7f, Mesh = StockTyre, MeshSize = Vector2.One };
-        float y = BrickRest + (1 - wheel.Rest) * travel;
+        float y = Rest + (1 - wheel.Rest) * travel;
         return
         [
             wheel with { Mount = new Vector3(x, y, front), Steers = true },
@@ -155,21 +162,21 @@ public sealed partial class MadBeepMod
     /// (the box with armor plates on the cab), the gun platform with a double-barrel harpoon between two mkII's, shut in heavy plating, a
     /// generator on its V10 diesel for the turrets.
     /// </summary>
-    static VehicleTemplate[] BrickTemplates(VehicleDefinition brick) =>
+    static VehicleTemplate[] Templates(VehicleDefinition brick) =>
     [
-        Template(brick, Upgraded, BrickUpgraded(brick)),
-        Template(brick, Max, BrickMax(brick)),
-        Template(brick, "cargo", [.. BrickUpgraded(brick), .. BrickHauler(brick), ("body", Components.BrickBed)]),
-        Template(brick, "transport", [.. BrickUpgraded(brick), .. BrickHauler(brick), ("armour", Components.ArmourPlates), ("body", Components.BrickBox)]),
+        Template(brick, Upgraded, UpgradedFit(brick)),
+        Template(brick, Max, MaxFit(brick)),
+        Template(brick, "cargo", [.. UpgradedFit(brick), .. Hauler(brick), ("body", Components.BrickBed)]),
+        Template(brick, "transport", [.. UpgradedFit(brick), .. Hauler(brick), ("armour", Components.ArmourPlates), ("body", Components.BrickBox)]),
         Template(brick, "attack",
         [
-            .. BrickMax(brick), .. Engine("engine", Components.V10Diesel, EngineUpgrades.MediumTwinTurbo, EngineUpgrades.MediumIntercooler, EngineUpgrades.MediumGenerator),
+            .. MaxFit(brick), .. Engine("engine", Components.V10Diesel, EngineUpgrades.MediumTwinTurbo, EngineUpgrades.MediumIntercooler, EngineUpgrades.MediumGenerator),
             ("body", Components.BrickGuns),
             .. Armed("body", Components.HarpoonTurretMk2, Components.DoubleHarpoonTurret, Components.HarpoonTurretMk2),
         ]) with { Cargo = Heavies(8) },
     ];
 
-    static IEnumerable<(string, ComponentDefinition?)> BrickUpgraded(VehicleDefinition brick) =>
+    static IEnumerable<(string, ComponentDefinition?)> UpgradedFit(VehicleDefinition brick) =>
     [
         .. Engine("engine", Components.V8Diesel, LightTune(EngineTier.Medium)), .. Tanks(brick, false), ("suspension", Components.OffRoadSprings),
         ("tyres", Components.MediumAllTerrainTyres), ("drive", Components.TransferCase), ("armour", Components.ScrapPlates),
@@ -178,10 +185,10 @@ public sealed partial class MadBeepMod
     /// <summary>
     /// What a loaded body wants: the V10 diesel with a twin turbo, and the long-range tanks.
     /// </summary>
-    static IEnumerable<(string, ComponentDefinition?)> BrickHauler(VehicleDefinition brick) =>
+    static IEnumerable<(string, ComponentDefinition?)> Hauler(VehicleDefinition brick) =>
         [.. Engine("engine", Components.V10Diesel, EngineUpgrades.MediumTwinTurbo, EngineUpgrades.MediumInjection), .. Tanks(brick, true)];
 
-    static IEnumerable<(string, ComponentDefinition?)> BrickMax(VehicleDefinition brick) =>
+    static IEnumerable<(string, ComponentDefinition?)> MaxFit(VehicleDefinition brick) =>
     [
         .. Engine("engine", Components.V10Diesel, FullTune(EngineTier.Medium)), .. Tanks(brick, true), ("suspension", Components.OffRoadSprings),
         ("tyres", Components.MediumOffRoadTyres), ("drive", Components.TransferCase), ("armour", Components.HeavyPlating),

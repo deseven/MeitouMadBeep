@@ -139,7 +139,7 @@ static class EngineUpgrades
     static UpgradeEffect? Of(ComponentDefinition component) =>
         component.Kind == Components.EngineUpgrade && component.Id.Split('-') is [_, _, var kind, _] ? Effects.GetValueOrDefault(kind) : null;
 
-    static string? KindOf(ComponentDefinition component) => component.Id.Split('-') is [_, "upgrade", var kind, _] ? kind : null;
+    internal static string? KindOf(ComponentDefinition component) => component.Id.Split('-') is [_, "upgrade", var kind, _] ? kind : null;
 
     /// <summary>
     /// The share of its engine's burn <paramref name="e"/> adds (without an intercooler): as much as the power it adds, and what it

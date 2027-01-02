@@ -3,11 +3,18 @@ using VehicleFramework.Vehicles;
 
 namespace MadBeep;
 
-public sealed partial class MadBeepMod
+static class Rickshaw
 {
+    public static VehicleEntry Entry => new(RickshawId, "Rickshaw", Top, Chassis, Templates)
+    {
+        Own = new("Rickshaw: components", Components.PassengerSeat, Components.CargoBox),
+    };
+
+    static readonly TopView Top = new(18, 56, 480);
+
     /// <summary>
     /// The Rickshaw: a carriage on two tall wheels pulled by a team of up to four, 1.5 m wide and 5 m long with its pulling frame
-    /// (art/build_rickshaw.py makes the meshes and has these numbers). Four walking seats (the framework's) in two lanes of two between
+    /// (art/vehicles/rickshaw/build.py makes the meshes and has these numbers). Four walking seats (the framework's) in two lanes of two between
     /// the frame's poles, behind its front and its middle bar (nobody behind the one by the footboard), any of them
     /// driving it where it is told: they are its engine, each adding its strength's work, and it goes no faster than the slowest of them runs. Twice a
     /// pedaller's work each, as the Cart's pusher: four of strength 100 make 3.2 kW (4.3 hp), under a third of the weakest car
@@ -16,7 +23,7 @@ public sealed partial class MadBeepMod
     /// it (a turning circle of about 6.8 m). Its carriage takes a passenger seat (a cushioned bench under a hood for one, not held in;
     /// what a new one has) or a cargo box. A paper lantern by its footboard.
     /// </summary>
-    static VehicleDefinition Rickshaw(string id, string name)
+    static VehicleDefinition Chassis(string id, string name)
     {
         const float ground = -8, radius = 5.5f, wheelX = 7.4f, axleZ = -18, lane = 3.1f, floor = -1.6f;
         const float travel = 1.5f, drop = travel * 0.6f;
@@ -68,7 +75,7 @@ public sealed partial class MadBeepMod
                 new SlotDefinition("carriage")
                 {
                     Name = "Carriage", Kind = Components.Carriage, Width = 8, Height = 8, Stock = Components.PassengerSeat,
-                    Point = OnTop("rickshaw", 0, -18), Box = Beside("rickshaw", 1, -18),
+                    Point = Top.At(0, -18), Box = Top.Beside(1, -18),
                     Adapt = Fitted(
                         (Components.PassengerSeat, [new("madbeep_rickshaw_seat.mesh")],
                             [new SeatDefinition(new Vector3(0, floor, -21)) { Clip = Poses.Sit, Name = "Passenger", Secured = false }]),
@@ -81,5 +88,5 @@ public sealed partial class MadBeepMod
     /// <summary>
     /// The Rickshaw's templates: nothing to upgrade, only its carriage as a cargo box.
     /// </summary>
-    static VehicleTemplate[] RickshawTemplates(VehicleDefinition rickshaw) => [Template(rickshaw, "cargo", [("carriage", Components.CargoBox)])];
+    static VehicleTemplate[] Templates(VehicleDefinition rickshaw) => [Template(rickshaw, "cargo", [("carriage", Components.CargoBox)])];
 }
